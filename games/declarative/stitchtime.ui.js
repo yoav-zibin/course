@@ -122,7 +122,9 @@ var gameUI = {
       options.forEach(function (p, k) {
         var def = ST_PATCHES[p], cx = 100 + k * 200, afford = view.buttons[turn >= 0 ? turn : me] >= def.cost;
         var base = stShape(p, 0);
-        pieces = pieces.concat(patchCells('market-' + p, p, 0, 0, 0, 'market', MARKET_SCALE, acting && !afford ? {opacity: 0.4} : {}, {x: cx, y: 64}));
+        // Tall patches lie sideways on their card so every patch fits inside it.
+        var shown = stShape(p, 0).h > stShape(p, 0).w ? 1 : 0;
+        pieces = pieces.concat(patchCells('market-' + p, p, shown, 0, 0, 'market', MARKET_SCALE, acting && !afford ? {opacity: 0.4} : {}, {x: cx, y: 64}));
         if (acting && !leathering) targets.push({id: 'buy-' + k, board: 'market', position: {x: cx, y: 64}, asset: local.pick === k ? 'card_on' : 'card',
                                                  hit_area: {x: -95, y: -62, width: 190, height: 124}, aria_label: fill(afford ? S.buy_label : S.cannot_afford, {cost: def.cost, time: def.time, income: def.income})});
         labels.push({id: 'price-' + k, text: fill(S.price_line, {cost: def.cost, time: def.time, income: def.income}), x: cx - 80, y: 140 + 134, font_size: 16,
