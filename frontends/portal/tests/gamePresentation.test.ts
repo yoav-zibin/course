@@ -16,6 +16,7 @@ import {chessMatchPresentation,connectFourMatchPresentation} from '../src/game/m
 const root=resolve(import.meta.dirname,'../../..');
 const read=(name:string)=>JSON.parse(readFileSync(resolve(root,name),'utf8'));
 const digest=async(source:string)=>createHash('sha256').update(source).digest('hex');
+const savedBackgammonRules=readFileSync(resolve(root,'tests/fixtures/declarative/backgammon-v12.server.js'),'utf8');
 const game=()=>({id:'5f5293c3-2a3a-4eec-b631-9debf59be0ca',version:1,
   server_code:readFileSync(resolve(root,'games/declarative/backgammon.server.js'),'utf8'),
   declarative_ui:read('tests/fixtures/declarative/backgammon-v1-ui.json')});
@@ -77,7 +78,7 @@ test('bundled repair hash, independent result copies and fail-safe cryptography 
 
 test('exact modern Backgammon opening repair preserves saved rules and package pins and rejects other hashes',async()=>{
   const modern=()=>({...game(),version:7,
-    server_code:read('games/declarative/backgammon.json').server_code,
+    server_code:savedBackgammonRules,
     declarative_ui:read('tests/fixtures/declarative/backgammon-v7-ui.json')});
   const input=modern(),before=JSON.stringify(input);
   const result=await reviewedPresentation(input,digest);
@@ -101,7 +102,7 @@ test('retained Backgammon boards with malformed grain paths receive the correcte
   for(const corrected of [replacement,pkg.declarative_ui]){
     const saved=structuredClone(corrected);
     saved.assets.board_art=oldBoard;
-    const input={...game(),version:10,server_code:pkg.server_code,declarative_ui:saved};
+    const input={...game(),version:10,server_code:savedBackgammonRules,declarative_ui:saved};
     assert.notDeepEqual(saved,corrected);
     assert.deepEqual(await reviewedPresentation(input,digest),corrected);
     assert.deepEqual(input.declarative_ui.assets.board_art,oldBoard);
@@ -109,7 +110,6 @@ test('retained Backgammon boards with malformed grain paths receive the correcte
 });
 
 test('the exact saved Backgammon version9 receives the corrected board and dice action cue',async()=>{
-  const pkg=read('games/declarative/backgammon.json');
   // Version 9 added checker layering to the previously reviewed presentation.
   const original=read('frontends/portal/src/game/reviewedBackgammon.json');
   const startHandler="    if (message.type === 'ui_event' && active && setup && message.event.type === 'tap' && message.event.id === 'start_game')";
@@ -124,7 +124,7 @@ test('the exact saved Backgammon version9 receives the corrected board and dice 
   original.assets.board_art=read('tests/fixtures/declarative/backgammon-v7-ui.json').assets.board_art;
   original.ui_code=original.ui_code.replace(startHandler,historicalLayering+'\n'+startHandler);
   original.piece_types.die.action_outline='none';
-  const input={...game(),version:9,server_code:pkg.server_code,declarative_ui:original};
+  const input={...game(),version:9,server_code:savedBackgammonRules,declarative_ui:original};
   const before=JSON.stringify(input),expected=structuredClone(original);
   expected.assets.board_art=replacement.assets.board_art;
   expected.piece_types.die.action_outline='rect';
