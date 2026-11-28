@@ -2457,8 +2457,6 @@ def create_app(
     app.include_router(make_game_test_router(_get_platform))
     from game_platform.game_proposals import make_router as make_proposals_router
     app.include_router(make_proposals_router(_get_platform, _check_master_password))
-    from game_platform.game_bugs import make_router as make_game_bugs_router
-    app.include_router(make_game_bugs_router(_get_platform, _check_master_password))
     from game_platform.bug_reports import make_router as make_bug_reports_router
     app.include_router(make_bug_reports_router(
         _get_platform, _check_master_password, _get_caller_id_or_anonymous, _check_admin_automation))

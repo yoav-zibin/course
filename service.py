@@ -3469,7 +3469,6 @@ class GamePlatform:
         args: Sequence[Any] | None = None,
         invocation: dict[str, Any] | None = None,
     ) -> None:
-        from game_platform.game_bugs import add_game_server_bug
         evidence = getattr(error, "bug_report", None)
         if isinstance(error, InvalidMoveError):
             evidence = getattr(error, "rejected_call_report", None)
@@ -3482,10 +3481,7 @@ class GamePlatform:
                         "seed_type": "integer", "effective_seed": GameLogic._effective_seed(invocation["seed"]),
                         "frozen_time_millis": int(invocation["now"].timestamp() * 1000),
                         "input_json": json.dumps({"args": list(args or ()), "ctx": invocation["ctx"]})}
-        add_game_server_bug(
-            self._store, game=game, function=function, error=error, match=match,
-            evidence=evidence,
-        )
+        self._log_logic_error(game, function, error, match, args, evidence=evidence)
         self._store.add_game_version_error(
             GameVersionError(
                 id=self._new_id(),
@@ -3496,7 +3492,6 @@ class GamePlatform:
                 created_at=self._clock(),
             )
         )
-        self._log_logic_error(game, function, error, match, args)
 
     def _game_log_fields(self, game: Game, match: Match | None, function: str) -> dict[str, Any]:
         """Who and what a game-function log line is about, to find it again."""
@@ -3522,6 +3517,8 @@ class GamePlatform:
         error: Exception,
         match: Match | None,
         args: Sequence[Any] | None,
+        *,
+        evidence: dict[str, Any] | None = None,
     ) -> None:
         """A bug in a game's server code: a timeout, too much memory, an exception, a
         bad result, or a computer's move that the game itself rejects. Logged with the
@@ -3543,6 +3540,16 @@ class GamePlatform:
             fields["ctx"] = observability.capture(self._game_ctx(match), limit)
         if args is not None:
             fields["inputs"] = observability.capture(list(args), limit, keep_long_strings=True)
+        if evidence is not None:
+            from game_platform.game_replay_log import log_replay
+
+            fields.update(log_replay(game, function, match, evidence))
+            for metric in ("duration_seconds", "time_limit_seconds",
+                           "memory_used_bytes", "memory_limit_bytes"):
+                if metric in evidence:
+                    fields[metric] = evidence[metric]
+        else:
+            fields["replay_available"] = False
         observability.log_event(
             event,
             f"{function} failed in {game.name} v{game.version}: {str(error)[:300]}",

@@ -146,6 +146,7 @@ def log_event(
     alert: Alert | None = None,
     exc_info: Any = None,
     log: logging.Logger | None = None,
+    file_only: bool = False,
     **fields: Any,
 ) -> None:
     """Writes one structured log line. [event] is a short snake_case name that stays the
@@ -154,7 +155,7 @@ def log_event(
         level,
         message or event,
         exc_info=exc_info,
-        extra={"_event": event, "_alert": alert, "_fields": fields},
+        extra={"_event": event, "_alert": alert, "_fields": fields, "_file_only": file_only},
     )
 
 
@@ -217,6 +218,9 @@ def setup_logging(level: str, log_format: Literal["text", "json"], log_file: str
     (which is where the Ops Agent reads it). A file that can't be opened is reported, not
     fatal: the server still runs."""
     handler = logging.StreamHandler()
+    # Exact game replays can contain hidden state. The protected structured
+    # file feeds Cloud Logging. Keep replay chunks out of stderr and journald.
+    handler.addFilter(lambda record: not getattr(record, "_file_only", False))
     handler.setFormatter(JsonFormatter() if log_format == "json" else TextFormatter())
     root = logging.getLogger()
     for existing in list(root.handlers):

@@ -12,6 +12,7 @@
 #   ./investigate.sh browser              # errors the browsers reported (client_error)
 #   ./investigate.sh request 3f9c2a1b7d4e8a60   # everything one request did
 #   ./investigate.sh match MATCH_ID       # everything about one match
+#   ./investigate.sh replay REPLAY_ID     # private chunks for an exact game replay
 #   ./investigate.sh digest               # the summary of the last hours
 # Options through the environment: PROJECT_ID, FRESHNESS (default 6h), LIMIT (default 500).
 set -euo pipefail
@@ -31,6 +32,14 @@ case "${1:-}" in
   browser) read_logs "$BASE AND jsonPayload.event=(\"client_error\" OR \"client_error_spike\")" ;;
   request) read_logs "$BASE AND (jsonPayload.request_id=\"${2:?a request id}\" OR jsonPayload.request_id_stuck=\"$2\")" ;;
   match)   read_logs "$BASE AND jsonPayload.match_id=\"${2:?a match id}\"" ;;
+  replay)
+    replay_id=${2:?a replay id}
+    [[ "$replay_id" =~ ^[0-9a-f]{32}$ ]] || { echo "Invalid replay id" >&2; exit 2; }
+    # Unlike general investigations, this query needs every part.
+    gcloud ${PROJECT_ID:+--project="$PROJECT_ID"} logging read \
+      "$BASE AND jsonPayload.event=\"game_function_replay\" AND jsonPayload.replay_id=\"$replay_id\"" \
+      --freshness="$FRESHNESS" --format=json
+    ;;
   digest)  read_logs "$BASE" | python3 "$(dirname "${BASH_SOURCE[0]}")/../../tools/log_digest.py" - ;;
   *) sed -n '2,15p' "${BASH_SOURCE[0]}"; exit 1 ;;
 esac

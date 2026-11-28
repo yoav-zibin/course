@@ -84,4 +84,4 @@ def test_google_html_gate_does_not_redirect_private_api_automation():
                       follow_redirects=False).status_code == 303
     queue = client.get("/game-server-bugs", auth=("admin", "fixture-master"),
                        headers={"Accept": "application/json"})
-    assert queue.status_code == 200 and "items" in queue.json()
+    assert queue.status_code == 404
