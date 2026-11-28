@@ -17,6 +17,10 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_STATE = Path.home() / ".local/share/buildplay-game-server-bugs"
+SERVER_ERROR_EVENTS = (
+    "game_function_timeout", "game_function_error", "game_function_memory",
+    "computer_illegal_move", "unexpected_exception", "http_5xx",
+)
 
 
 def save_json(path, value):
@@ -119,13 +123,61 @@ class BugAPI:
         return any(page for page in self.pages(limit=1))
 
 
+def cloud_errors(project, start, end):
+    events = " OR ".join(json.dumps(event) for event in SERVER_ERROR_EVENTS)
+    query = (
+        f'log_id("game_platform") AND jsonPayload.event=({events}) '
+        f'AND receiveTimestamp >= "{start}" AND receiveTimestamp < "{end}"'
+    )
+    result = subprocess.run(
+        ["gcloud", "logging", "read", query, f"--project={project}", "--freshness=30d",
+         "--format=json", "--quiet"],
+        capture_output=True, text=True, timeout=45,
+        env={**os.environ, "DD_TRACE_ENABLED": "false", "DD_REMOTE_CONFIGURATION_ENABLED": "false"},
+    )
+    if result.returncode:
+        raise RuntimeError("Cloud Logging read failed; check the project's gcloud access")
+    try:
+        entries = json.loads(result.stdout)
+    except ValueError:
+        raise RuntimeError("Cloud Logging did not return valid JSON") from None
+    if not isinstance(entries, list):
+        raise RuntimeError("Cloud Logging did not return a list of entries")
+    return entries
+
+
+def scan_server_errors(state_dir, project, *, dry_run=False, now=None):
+    """Persist the scan and its checkpoint together before handing it to Codex."""
+    directory = state_dir / "server-errors"
+    previous = max((path.name.split(".", 1)[0] for path in directory.glob("*.json")), default=None)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    # Use ingestion time, including delayed arrivals, with a buffer for indexing.
+    end = (now - dt.timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    start = previous or (now - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if start >= end:
+        return False
+    entries = cloud_errors(project, start, end)
+    if not dry_run:
+        directory.mkdir(mode=0o700, exist_ok=True)
+        status = "pending" if entries else "reviewed"
+        save_json(directory / f"{end}.{status}.json", {
+            "received_from": start, "received_before": end, "entries": entries,
+        })
+    return bool(entries)
+
+
 def watch(state_dir, *, dry_run=False, day=None):
     config = configuration(state_dir)
     day = day or dt.datetime.now(dt.timezone.utc).date().isoformat()
     receipt = state_dir / ("queued-" + day + ".json")
     if receipt.exists():
         return "Daily game-bug review already queued for " + day
-    if not BugAPI(config).has_pending():
+    project = config.get("cloud_logging_project")
+    new_errors = scan_server_errors(state_dir, project, dry_run=dry_run) if project else False
+    pending_errors = project and any((state_dir / "server-errors").glob("*.pending.json"))
+    if not (new_errors or pending_errors or BugAPI(config).has_pending()):
+        if project:
+            return "No new server errors or unexamined game-server bugs"
         return "No unexamined game-server bugs"
     if dry_run:
         return "Would queue daily game-bug review for " + day
@@ -133,6 +185,8 @@ def watch(state_dir, *, dry_run=False, day=None):
     prompt += ("\nReview date (UTC): " + day + ".\n"
                "Scheduler state directory: " + str(state_dir.resolve()) + ".\n"
                "Repository: " + config["repository_path"] + ".\n")
+    if project:
+        prompt += "\nCloud Logging batches: " + str(state_dir.resolve() / "server-errors") + ".\n"
     result = subprocess.run(
         ["/usr/bin/codex", "queue", "--thread", config["thread_id"],
          "--message", prompt, "--resume"],

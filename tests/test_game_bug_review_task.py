@@ -1,5 +1,6 @@
 """The daily trigger must never acknowledge game bugs on the agent's behalf."""
 
+import datetime as dt
 import importlib.util
 import json
 from pathlib import Path
@@ -68,6 +69,47 @@ def test_dry_run_has_no_side_effects(state, monkeypatch):
     monkeypatch.setattr(review.subprocess, "run", lambda *a, **k: pytest.fail("Unexpected queue"))
     assert "Would queue" in review.watch(state, day="2026-11-19", dry_run=True)
     assert not list(state.glob("queued-*"))
+
+
+def test_cloud_error_alone_queues_review_and_keeps_evidence_private(state, monkeypatch):
+    config_path = state / "config.json"
+    config = json.loads(config_path.read_text())
+    config["cloud_logging_project"] = "example-production"
+    config_path.write_text(json.dumps(config))
+
+    def run(args, **kwargs):
+        if args[0] == "gcloud":
+            assert 'jsonPayload.event=("game_function_timeout"' in args[3]
+            assert "receiveTimestamp" in args[3]
+            return subprocess.CompletedProcess(args, 0, stdout='[{"private": "fixture evidence"}]')
+        assert "Cloud Logging batches:" in args[-2]
+        assert "fixture evidence" not in args[-2]
+        return subprocess.CompletedProcess(args, 0, stdout="Queued", stderr="")
+
+    monkeypatch.setattr(review.subprocess, "run", run)
+    monkeypatch.setattr(review.BugAPI, "has_pending", lambda self: False)
+    assert "Queued daily" in review.watch(state, day="2026-11-19")
+    (batch,) = (state / "server-errors").glob("*.pending.json")
+    assert json.loads(batch.read_text())["entries"] == [{"private": "fixture evidence"}]
+    assert not batch.stat().st_mode & 0o077
+
+
+def test_cloud_scan_resumes_from_last_saved_window(state, monkeypatch):
+    def read(project, start, end):
+        windows.append((start, end))
+        return []
+
+    windows = []
+    monkeypatch.setattr(review, "cloud_errors", read)
+    now = dt.datetime(2026, 11, 19, 7, tzinfo=dt.timezone.utc)
+    assert not review.scan_server_errors(state, "project", now=now)
+    next_day = now + dt.timedelta(days=1)
+    assert not review.scan_server_errors(state, "project", now=next_day, dry_run=True)
+    assert windows == [
+        ("2026-11-12T07:00:00Z", "2026-11-19T06:55:00Z"),
+        ("2026-11-19T06:55:00Z", "2026-11-20T06:55:00Z"),
+    ]
+    assert len(list((state / "server-errors").glob("*.json"))) == 1
 
 
 def test_snapshot_follows_empty_cursor_pages_and_fetches_full_private_evidence(state, monkeypatch):

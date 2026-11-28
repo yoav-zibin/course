@@ -29,6 +29,7 @@ def main():
     parser.add_argument("--state-dir", type=Path,
                         default=Path.home() / ".local/share/buildplay-game-server-bugs")
     parser.add_argument("--api-base", default="https://buildplay.fun")
+    parser.add_argument("--cloud-logging-project", help="Google Cloud project with the game_platform log")
     args = parser.parse_args()
     uuid.UUID(args.thread_id)
     if args.server_config is not None:
@@ -43,6 +44,8 @@ def main():
     state.chmod(0o700)
     config = {"repository": "yoav-zibin/course", "branch": "main", "thread_id": args.thread_id,
               "api_base": args.api_base, "repository_path": str(REPOSITORY), **credential}
+    if args.cloud_logging_project:
+        config["cloud_logging_project"] = args.cloud_logging_project
     sys.path.insert(0, str(ROOT))
     from review import BugAPI, save_json
     BugAPI(config)  # Validate the configured origin before installing a live timer.
@@ -57,7 +60,7 @@ def main():
         "After=network-online.target codex-remote-control.service\n\n"
         "[Service]\nType=oneshot\nWorkingDirectory=" + str(REPOSITORY).replace("%", "%%") + "\n"
         "ExecStart=/usr/bin/python3 " + unit_path(ROOT / "review.py") +
-        " --state-dir " + unit_path(state) + " watch\nTimeoutStartSec=100\nUMask=0077\n"
+        " --state-dir " + unit_path(state) + " watch\nTimeoutStartSec=180\nUMask=0077\n"
     )
     timer.write_text(
         "[Unit]\nDescription=Review game-server bugs daily at 07:00 UTC\n\n"

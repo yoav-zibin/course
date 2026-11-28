@@ -22,8 +22,9 @@ The API has the following endpoints.
 ## Daily Codex task
 
 The scheduler follows the existing user systemd/Codex queue pattern. Each day at
-**07:00 UTC**, it checks for unexamined bugs and resumes the user's existing Codex
-thread when work exists. `Persistent=true` runs a missed check after the user
+**07:00 UTC**, it checks for unexamined bugs and, when configured, production
+Cloud Logging errors. It resumes the user's existing Codex thread when work
+exists. `Persistent=true` runs a missed check after the user
 service manager returns. Codex and this machine must be available, signed in and
 able to reach the server; scheduler state and evidence are private local files.
 A queue receipt prevents duplicate successful triggers on the same UTC date. A
@@ -35,7 +36,8 @@ Install from a durable checkout as the signed-in Codex user:
 ```bash
 python3 ops/game-server-bugs/install.py \
   --thread-id <existing-user-Codex-thread-id> \
-  --server-config /opt/game-platform/config.json
+  --server-config /opt/game-platform/config.json \
+  --cloud-logging-project <project-id>
 ```
 
 This creates `buildplay-game-server-bugs.service` and `.timer` in the user's
@@ -43,6 +45,12 @@ systemd directory and a private
 `~/.local/share/buildplay-game-server-bugs/config.json`. The scheduler reads the
 master password directly from the server config. For a scheduler on another
 machine, `--password-file` accepts a mode-600 file containing the master password.
+The Cloud Logging option uses the scheduler user's existing `gcloud` access.
+The first scan covers seven days. Later scans resume from the last saved
+ingestion-time checkpoint. Batches are private and stay pending until reviewed.
+The scan includes game timeouts, memory and other game-function errors,
+computer move rejections, uncaught request exceptions and HTTP 5xx responses.
+Ordinary human move rejections are INFO events and do not trigger repair.
 Use the following commands to inspect or retry the timer.
 
 ```bash
@@ -71,6 +79,12 @@ failure and textual rules, reproduces it, changes game server logic, and adds a
 regression that verifies the rules as well as the repair. Existing resource
 limits and JSON schemas remain requirements. Unknown peak memory measurements
 must stay identified as unknown; they are not reconstructed exact peaks.
+
+For timeouts, run exactly ten sequential local replays of the original operation
+before editing and keep every timing. If one exceeds the original threshold or
+times out, try to optimize the cause and repeat the ten replays against the
+candidate. Record missing reproduction evidence and cases that complete within
+the threshold on every attempt.
 
 A fix must reach the same stored game through
 [`PATCH /games/{game_id}`](agent-game-import.md#updating-a-game). Put the game's
