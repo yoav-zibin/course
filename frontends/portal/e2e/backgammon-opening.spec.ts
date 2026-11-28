@@ -5,16 +5,15 @@ import {createUser,uniqueName} from './helpers';
 
 const load=(name:string)=>JSON.parse(readFileSync(path.resolve(__dirname,'../../..',name),'utf8'));
 const packageBody=load('games/declarative/backgammon.json');
-const originalUI=load('tests/fixtures/declarative/backgammon-v7-ui.json');
-const game={...packageBody,id:'5f5293c3-2a3a-4eec-b631-9debf59be0ca',version:7,
-  name:'Backgammon',game_logic_rules:packageBody.rules,renderer_type:'declarative',declarative_ui:originalUI,
+const game={...packageBody,id:'5f5293c3-2a3a-4eec-b631-9debf59be0ca',version:13,
+  name:'Backgammon',game_logic_rules:packageBody.rules,renderer_type:'declarative',
   game_schemas:Object.fromEntries(['state','move','view'].map(key=>[key,packageBody.unit_tests[key+'_schema']]))};
 
 async function saved(page:Page,id:string){
   return page.evaluate(id=>{
     const key=Object.keys(localStorage).find(key=>key.startsWith('buildplay.shared.v1.')&&key.endsWith('.'+localStorage.getItem('game-platform.current-account.v1')));
     const data=key?JSON.parse(localStorage.getItem(key)!):null;
-    return {match:data?.local[id],pinned:data?.responses['/games/5f5293c3-2a3a-4eec-b631-9debf59be0ca/versions/7']};
+    return {match:data?.local[id],pinned:data?.responses['/games/5f5293c3-2a3a-4eec-b631-9debf59be0ca/versions/13']};
   },id);
 }
 
@@ -26,11 +25,11 @@ test('saved Backgammon opening ties remain clear after computer rerolls and the 
     if(window!==window.top)return;
     localStorage.setItem('game-platform.accounts.v1',JSON.stringify([owner]));
     localStorage.setItem('game-platform.current-account.v1',owner.id);
-    // Host-only randomness: seat1 and seed2147542395 give opening faces
+    // Host-only randomness: seat1 and seed2147542396 give opening faces
     // 5,5,5,5,5,6. The isolated authoritative game RNG remains unchanged.
-    Math.random=()=>2147542395/4294967296;
+    Math.random=()=>2147542396/4294967296;
   },owner);
-  await page.route(url=>new RegExp(`^/games/${game.id}(?:/versions/7)?$`).test(url.pathname),route=>route.fulfill({json:game}));
+  await page.route(url=>new RegExp(`^/games/${game.id}(?:/versions/13)?$`).test(url.pathname),route=>route.fulfill({json:game}));
   // This immutable package fixture has no server catalog record. Model the
   // cloud acknowledgement explicitly; actual persistence is covered separately.
   const cloud=new Map<string,any>();
@@ -49,6 +48,9 @@ test('saved Backgammon opening ties remain clear after computer rerolls and the 
   const id=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
   const roll=page.getByRole('button',{name:'Roll one die: Select',exact:true});
   await expect(roll).toBeEnabled();
+  await expect(page.getByText('Play to',{exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:/Start game|Double/})).toHaveCount(0);
+  expect((await saved(page,id)).match.logicState).toMatchObject({opening:true,difficulty:1,goal:1,cube_enabled:false});
   await expect(page.getByText('Each player rolls one die.',{exact:true})).toBeVisible();
   await expect(page.getByTestId('game-stage').getByRole('button',{name:'Help: Select',exact:true})).toHaveCount(0);
   await page.getByTestId('match-menu-button').click();
@@ -58,7 +60,7 @@ test('saved Backgammon opening ties remain clear after computer rerolls and the 
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Die 1: 5: Select',exact:true})).toHaveCount(0);
   await expect(page.getByRole('img',{name:'Die 1: 5',exact:true})).toBeVisible();
-  for(const moveCount of [4,6]){
+  for(const moveCount of [3,5]){
     await roll.click();
     await expect.poll(async()=>(await saved(page,id)).match?.move_count).toBe(moveCount);
     await expect(roll).toBeEnabled({timeout:15000});
@@ -70,12 +72,12 @@ test('saved Backgammon opening ties remain clear after computer rerolls and the 
   await expect(roll).toBeEnabled();
   await expect(page.getByText('Tie 5–5: roll one die again.',{exact:true})).toBeVisible();
   const retained=await saved(page,id);
-  expect(retained.match.game_version).toBe(7);
-  expect(retained.pinned.declarative_ui).toEqual(originalUI);
+  expect(retained.match.game_version).toBe(13);
+  expect(retained.pinned.declarative_ui).toEqual(packageBody.declarative_ui);
   expect(retained.pinned.server_code).toBe(packageBody.server_code);
-  await page.screenshot({path:info.outputPath('opening-tie-retained-version7.png'),fullPage:true});
+  await page.screenshot({path:info.outputPath('opening-tie-after-reload.png'),fullPage:true});
   await roll.click();
-  await expect.poll(async()=>(await saved(page,id)).match?.move_count).toBe(7);
+  await expect.poll(async()=>(await saved(page,id)).match?.move_count).toBe(6);
   await expect(page.getByRole('img',{name:'Die 1: 5',exact:true})).toBeVisible();
   await expect(page.getByRole('img',{name:'Die 2: 6',exact:true})).toBeVisible();
   const ready=(await saved(page,id)).match;
@@ -127,7 +129,7 @@ test('saved Backgammon opening ties remain clear after computer rerolls and the 
   await destination.scrollIntoViewIfNeeded();const targetBox=(await destination.boundingBox())!;
   if(isMobile)await page.touchscreen.tap(targetBox.x+targetBox.width/2,targetBox.y+targetBox.height/2);
   else await page.mouse.click(targetBox.x+targetBox.width/2,targetBox.y+targetBox.height/2);
-  await expect.poll(async()=>(await saved(page,id)).match?.move_count).toBeGreaterThan(7);
+  await expect.poll(async()=>(await saved(page,id)).match?.move_count).toBeGreaterThan(6);
   expect((await saved(page,id)).match.logicState.cnt).not.toEqual(ready.logicState.cnt);
   await expect(page.getByRole('alert')).toHaveCount(0);
   await page.screenshot({path:info.outputPath('opening-resolved-legal-checker-move.png'),fullPage:true});

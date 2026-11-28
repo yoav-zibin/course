@@ -46,8 +46,6 @@ test('an unavailable reviewed presentation preserves play and sends a safe warni
   await page.getByRole('button',{name:'Play against the computer',exact:true}).click();
   await expect(page).toHaveURL(/#match=local-/);
   const id=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
-  const start=page.getByRole('button',{name:'Start game: Select',exact:true});
-  await expect(start).toBeEnabled();await start.click();
   const roll=page.getByRole('button',{name:/^Roll (?:one die|dice)(?:: Select)?$/}).first();
   await expect(roll).toBeEnabled();
   expect(failedChunks).toBeGreaterThan(0);

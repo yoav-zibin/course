@@ -139,9 +139,6 @@ def test_two_central_dice_replace_the_roll_button_and_only_offer_legal_rolls(bod
                 assert 'make_move' not in ui.reduce({**event, 'state_changed': passive}, frame['local_state'])
 
     result = rules.call('newMatch', ctx=ctx, seed=7)
-    result = rules.call('applyMove', result['state'], 'a',
-                        {'action': 'configure', 'difficulty': 1, 'goal': 5, 'cube_enabled': True}, ctx=ctx, seed=7)
-    ctx['move_count'] = 1
     check_roll_controls(result, [(0, 1), (0, 1)], [['tap'], []])
     # The first player has now rolled: only the other opening die is actionable.
     result = apply_with_counted_random(body.server_code, result['state'], ctx,
@@ -526,11 +523,9 @@ def test_standard_import_catalog_pinned_match_and_cheat_rejections(payload):
                    {'action': 'roll', 'last_roll': {'seat': 0, 'turn': 0, 'values': [6, 6], 'move_count': 1}},
                    {'action': 'roll', 'payouts': {alice: 100000}}, {'action': 'move', 'from': 1, 'to': 'off', 'die': 6}):
         rejected(forged)
-    setup = api.ok('POST', f'/matches/{match_id}/moves', as_user=current,
-                   json={'move': {'action': 'configure', 'difficulty': 1, 'goal': 1, 'cube_enabled': True}})
-    assert setup['move_count'] == before['move_count'] + 1
+    rejected({'action': 'configure', 'difficulty': 1, 'goal': 1, 'cube_enabled': True})
     rolled = api.ok('POST', f'/matches/{match_id}/moves', as_user=current, json={'move': {'action': 'roll'}})
-    assert rolled['move_count'] == setup['move_count'] + 1
+    assert rolled['move_count'] == before['move_count'] + 1
     # Equal opening dice reroll; the higher seat plays the original non-double
     # pair even when the player who clicked Roll is the other seat.
     for _ in range(10):

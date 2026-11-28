@@ -1,7 +1,7 @@
 [
   {
     "name": "Combined four ones",
-    "description": "Each player rolls one opening die; reroll ties. The higher roll starts using both dice. Move all 15 checkers home and bear them off; doubles give four moves. Enter captured checkers from the bar first. Two opposing checkers block a point; a lone checker is hit. Use the maximum possible dice and the higher die if only one is usable. Undo a move only while your turn is unfinished. Choose a match goal of 1, 3, 5, 7, 11 or 15 points. A gammon scores double and a backgammon triple. If enabled, offer the doubling cube before rolling; the opponent may take or drop. The cube changes match points, never the platform token pot. First to the chosen goal wins.",
+    "description": "Each player rolls one opening die; reroll ties. The higher roll starts using both dice. Move all 15 checkers home and bear them off; doubles give four moves. Enter captured checkers from the bar first. Two opposing checkers block a point; a lone checker is hit. Use the maximum possible dice and the higher die if only one is usable. Undo a move only while your turn is unfinished. The match is one point. The first player to bear off all 15 checkers wins.",
     "kind": "intermediate",
     "ctx": {
       "players": [
@@ -114,8 +114,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -233,8 +233,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -333,8 +333,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -427,8 +427,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -686,15 +686,15 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
       ],
       "round_winner": null,
       "can_undo": false,
-      "can_double": true
+      "can_double": false
     },
     "expected_view_of_other": {
       "owner": [
@@ -859,15 +859,15 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
       ],
       "round_winner": null,
       "can_undo": false,
-      "can_double": true
+      "can_double": false
     },
     "images": [
       {
@@ -890,7 +890,7 @@
   },
   {
     "name": "Combined one and four",
-    "description": "Each player rolls one opening die; reroll ties. The higher roll starts using both dice. Move all 15 checkers home and bear them off; doubles give four moves. Enter captured checkers from the bar first. Two opposing checkers block a point; a lone checker is hit. Use the maximum possible dice and the higher die if only one is usable. Undo a move only while your turn is unfinished. Choose a match goal of 1, 3, 5, 7, 11 or 15 points. A gammon scores double and a backgammon triple. If enabled, offer the doubling cube before rolling; the opponent may take or drop. The cube changes match points, never the platform token pot. First to the chosen goal wins.",
+    "description": "Each player rolls one opening die; reroll ties. The higher roll starts using both dice. Move all 15 checkers home and bear them off; doubles give four moves. Enter captured checkers from the bar first. Two opposing checkers block a point; a lone checker is hit. Use the maximum possible dice and the higher die if only one is usable. Undo a move only while your turn is unfinished. The match is one point. The first player to bear off all 15 checkers wins.",
     "kind": "intermediate",
     "ctx": {
       "players": [
@@ -999,8 +999,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -1112,8 +1112,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -1208,8 +1208,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -1302,8 +1302,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -1545,15 +1545,15 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
       ],
       "round_winner": null,
       "can_undo": false,
-      "can_double": true
+      "can_double": false
     },
     "expected_view_of_other": {
       "owner": [
@@ -1710,15 +1710,15 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
       ],
       "round_winner": null,
       "can_undo": false,
-      "can_double": true
+      "can_double": false
     },
     "images": [
       {
@@ -1741,7 +1741,7 @@
   },
   {
     "name": "Forced combined hit",
-    "description": "Each player rolls one opening die; reroll ties. The higher roll starts using both dice. Move all 15 checkers home and bear them off; doubles give four moves. Enter captured checkers from the bar first. Two opposing checkers block a point; a lone checker is hit. Use the maximum possible dice and the higher die if only one is usable. Undo a move only while your turn is unfinished. Choose a match goal of 1, 3, 5, 7, 11 or 15 points. A gammon scores double and a backgammon triple. If enabled, offer the doubling cube before rolling; the opponent may take or drop. The cube changes match points, never the platform token pot. First to the chosen goal wins.",
+    "description": "Each player rolls one opening die; reroll ties. The higher roll starts using both dice. Move all 15 checkers home and bear them off; doubles give four moves. Enter captured checkers from the bar first. Two opposing checkers block a point; a lone checker is hit. Use the maximum possible dice and the higher die if only one is usable. Undo a move only while your turn is unfinished. The match is one point. The first player to bear off all 15 checkers wins.",
     "kind": "intermediate",
     "ctx": {
       "players": [
@@ -1850,8 +1850,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -1957,8 +1957,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -2053,8 +2053,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -2147,8 +2147,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -2390,15 +2390,15 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
       ],
       "round_winner": null,
       "can_undo": false,
-      "can_double": true
+      "can_double": false
     },
     "expected_view_of_other": {
       "owner": [
@@ -2555,15 +2555,15 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
       ],
       "round_winner": null,
       "can_undo": false,
-      "can_double": true
+      "can_double": false
     },
     "images": [
       {
@@ -2586,7 +2586,7 @@
   },
   {
     "name": "Ambiguous combined hit stays single",
-    "description": "Each player rolls one opening die; reroll ties. The higher roll starts using both dice. Move all 15 checkers home and bear them off; doubles give four moves. Enter captured checkers from the bar first. Two opposing checkers block a point; a lone checker is hit. Use the maximum possible dice and the higher die if only one is usable. Undo a move only while your turn is unfinished. Choose a match goal of 1, 3, 5, 7, 11 or 15 points. A gammon scores double and a backgammon triple. If enabled, offer the doubling cube before rolling; the opponent may take or drop. The cube changes match points, never the platform token pot. First to the chosen goal wins.",
+    "description": "Each player rolls one opening die; reroll ties. The higher roll starts using both dice. Move all 15 checkers home and bear them off; doubles give four moves. Enter captured checkers from the bar first. Two opposing checkers block a point; a lone checker is hit. Use the maximum possible dice and the higher die if only one is usable. Undo a move only while your turn is unfinished. The match is one point. The first player to bear off all 15 checkers wins.",
     "kind": "intermediate",
     "ctx": {
       "players": [
@@ -2695,8 +2695,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -2803,8 +2803,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -2899,8 +2899,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -2997,15 +2997,15 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
       ],
       "round_winner": null,
       "undo_stack": [
-        "{\"bar\":[0,0],\"cnt\":[0,0,0,0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,13],\"configured\":true,\"cube\":{\"offer\":null,\"owner\":null,\"value\":1},\"cube_enabled\":true,\"cur\":0,\"dice\":[1,4],\"difficulty\":1,\"goal\":5,\"last_roll\":null,\"moves\":[1,4],\"n\":0,\"needRoll\":false,\"off\":[14,0],\"opening\":false,\"opening_roll\":null,\"owner\":[-1,-1,-1,-1,-1,-1,1,-1,-1,1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1],\"round_winner\":null,\"scores\":[0,0],\"winner\":null}"
+        "{\"bar\":[0,0],\"cnt\":[0,0,0,0,0,0,1,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,13],\"configured\":true,\"cube\":{\"offer\":null,\"owner\":null,\"value\":1},\"cube_enabled\":false,\"cur\":0,\"dice\":[1,4],\"difficulty\":1,\"goal\":1,\"last_roll\":null,\"moves\":[1,4],\"n\":0,\"needRoll\":false,\"off\":[14,0],\"opening\":false,\"opening_roll\":null,\"owner\":[-1,-1,-1,-1,-1,-1,1,-1,-1,1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,1],\"round_winner\":null,\"scores\":[0,0],\"winner\":null}"
       ],
       "last_move": {
         "seat": 0,
@@ -3245,8 +3245,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0
@@ -3410,8 +3410,8 @@
       },
       "configured": true,
       "difficulty": 1,
-      "cube_enabled": true,
-      "goal": 5,
+      "cube_enabled": false,
+      "goal": 1,
       "scores": [
         0,
         0

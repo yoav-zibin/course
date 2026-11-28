@@ -95,7 +95,7 @@ def test_nonchecker_commands_replace_move_metadata_and_legacy_views_fall_back(ga
     rules, ui = games
     ctx = context()
     state = rules.call('newMatch', ctx=ctx, seed=7)['state']
-    result = rules.call('applyMove', state, 'a', {'action': 'configure', 'difficulty': 1, 'goal': 5, 'cube_enabled': True}, ctx=ctx, seed=7)
+    result = rules.call('applyMove', state, 'a', {'action': 'roll'}, ctx=ctx, seed=7)
     changed = message(rules, result, {**ctx, 'move_count': 1}, 'b')
     assert changed['view']['last_move'] == {'seat': 0, 'move_count': 1, 'steps': []}
     assert ui.reduce(changed)['last_move_animations'] == []

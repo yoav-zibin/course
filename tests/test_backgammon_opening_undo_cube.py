@@ -37,10 +37,8 @@ def board(rules, ctx, own=None, enemy=None, dice=(1, 2), bar=0):
     return state
 
 
-def configured(rules, ctx):
-    state = rules.call('newMatch', ctx=ctx, seed=7)['state']
-    return rules.call('applyMove', state, 'a', {'action': 'configure', 'difficulty': 1, 'goal': 5,
-                                             'cube_enabled': True}, ctx=ctx, seed=7)['state']
+def opening_state(rules, ctx):
+    return rules.call('newMatch', ctx=ctx, seed=7)['state']
 
 
 def opening_pair(code, state, ctx, draws):
@@ -60,7 +58,7 @@ def opening_pair(code, state, ctx, draws):
 ])
 def test_each_seat_rolls_once_and_higher_opens_with_those_dice(code, rules, draws, seat, faces):
     ctx = context()
-    original = configured(rules, ctx)
+    original = opening_state(rules, ctx)
     assert original['opening'] and original['opening_roll'] == [None, None]
     first_seat = original['cur']
     first = apply_with_counted_random(code, original, ctx, {'action': 'roll'}, (draws[first_seat],))
@@ -88,7 +86,7 @@ def test_each_seat_rolls_once_and_higher_opens_with_those_dice(code, rules, draw
 
 def test_an_opening_tie_is_visible_and_rerolls_without_creating_four_moves(code, rules):
     ctx = context()
-    original = configured(rules, ctx)
+    original = opening_state(rules, ctx)
     tied = opening_pair(code, original, ctx, (.4, .4))
     state = tied['result']['state']
     assert tied['count'] == 2 and state['opening_roll'] == [3, 3]
@@ -110,35 +108,34 @@ def test_an_opening_tie_is_visible_and_rerolls_without_creating_four_moves(code,
 def test_two_automatic_computer_rerolls_still_let_the_human_finish_opening_and_move(rules):
     ctx = context()
     ctx['players'][0]['kind'] = 'computer'
-    seed = 7420
+    seed = 7421
     state = rules.call('newMatch', ctx=ctx, seed=seed)['state']
-    for count in range(6):
+    for count in range(5):
         actor = ctx['players'][state['cur']]['id']
         current = {**ctx, 'move_count': count}
         move = rules.call('computerMove', state, actor, ctx=current, seed=seed + count)
         state = rules.call('applyMove', state, actor, move, ctx=current, seed=seed + count)['state']
-    # Configure, computer roll, human tie, computer reroll, human tie, computer
-    # reroll: the settled six-action position has just one visible die again.
+    # The computer has rerolled after the second tie, so one die is visible.
     assert state['opening'] and state['opening_roll'] == [5, None]
     assert state['cur'] == 1 and state['last_roll']['values'] == [5, 5]
     assert state['needRoll'] and state['moves'] == []
     continued = rules.call('applyMove', state, 'b', {'action': 'roll'},
-                           ctx={**ctx, 'move_count': 6}, seed=seed + 6)
+                           ctx={**ctx, 'move_count': 5}, seed=seed + 5)
     assert not continued['state']['opening']
     assert continued['state']['opening_roll'] == [5, 6]
     assert continued['turn'] == ['b']
-    current = {**ctx, 'move_count': 7}
-    view = rules.call('viewFor', continued['state'], 'b', ctx=current, seed=seed + 7)
+    current = {**ctx, 'move_count': 6}
+    view = rules.call('viewFor', continued['state'], 'b', ctx=current, seed=seed + 6)
     move = view['legalMoves'][0]
     moved = rules.call('applyMove', continued['state'], 'b',
                        {'action': 'move', 'from': move['from'], 'to': move['to']},
-                       ctx=current, seed=seed + 7)
+                       ctx=current, seed=seed + 6)
     assert moved['state']['cnt'] != state['cnt']
 
 
 def test_opening_respects_current_player_and_malformed_move_schema(rules):
     ctx = context()
-    state = configured(rules, ctx)
+    state = opening_state(rules, ctx)
     other = ctx['players'][1-state['cur']]['id']
     with pytest.raises(InvalidMoveError, match='not your turn'):
         rules.call('applyMove', state, other, {'action': 'roll'}, ctx=ctx, seed=7)
@@ -292,35 +289,27 @@ def test_modern_matches_do_not_settle_at_arbitrary_action_or_turn_counts(rules):
     assert combined['state']['winner'] is None
 
 
-def test_setup_is_authoritative_and_cannot_be_changed_after_starting(rules):
+def test_match_starts_at_opening_roll_with_fixed_settings(rules):
     ctx = context()
     initial = rules.call('newMatch', ctx=ctx, seed=7)
     state = initial['state']
-    assert initial['turn'] == ['a'] and state['configured'] is False
-    assert state['goal'] == 5 and state['difficulty'] == 1 and state['cube_enabled']
+    assert initial['turn'] == ['a'] and state['configured'] and state['opening']
+    assert state['goal'] == 1 and state['difficulty'] == 1 and state['cube_enabled'] is False
     view = rules.call('viewFor', state, 'a', ctx=ctx, seed=7)
     assert not view['legalMoves'] and not view['can_double'] and not view['can_undo']
     for malformed in (
-        {'action': 'roll'},
-        {'action': 'configure', 'difficulty': 4, 'goal': 5, 'cube_enabled': True},
-        {'action': 'configure', 'difficulty': 3, 'goal': 2, 'cube_enabled': True},
-        {'action': 'configure', 'difficulty': 3, 'goal': 15, 'cube_enabled': 'yes'},
-        {'action': 'configure', 'difficulty': 3, 'goal': 15, 'cube_enabled': True, 'scores': [15, 0]},
+        {'action': 'configure', 'difficulty': 3, 'goal': 15, 'cube_enabled': True},
+        {'action': 'next'}, {'action': 'take'}, {'action': 'drop'},
     ):
         with pytest.raises(InvalidMoveError):
             rules.call('applyMove', state, 'a', malformed, ctx=ctx, seed=7)
-    settings = {'action': 'configure', 'difficulty': 3, 'goal': 15, 'cube_enabled': False}
+    assert rules.call('computerMove', state, 'a', ctx=ctx, seed=7) == {'action': 'roll'}
+    started = rules.call('applyMove', state, 'a', {'action': 'roll'}, ctx=ctx, seed=7)
+    assert started['turn'] == ['b']
+    ready = {**state, 'opening': False}
+    assert not rules.call('viewFor', ready, 'a', ctx=ctx, seed=7)['can_double']
     with pytest.raises(InvalidMoveError):
-        rules.call('applyMove', state, 'b', settings, ctx=ctx, seed=7)
-    started = rules.call('applyMove', state, 'a', settings, ctx=ctx, seed=7)['state']
-    assert started['configured'] and started['difficulty'] == 3 and started['goal'] == 15
-    assert started['cube_enabled'] is False and started['scores'] == [0, 0]
-    with pytest.raises(InvalidMoveError):
-        rules.call('applyMove', started, 'a', settings, ctx=ctx, seed=7)
-    started.update(opening=False, needRoll=True)
-    assert not rules.call('viewFor', started, 'a', ctx=ctx, seed=7)['can_double']
-    with pytest.raises(InvalidMoveError):
-        rules.call('applyMove', started, 'a', {'action': 'double'}, ctx=ctx, seed=7)
+        rules.call('applyMove', ready, 'a', {'action': 'double'}, ctx=ctx, seed=7)
 
 
 @pytest.mark.parametrize('enemy,bar,multiplier', [
@@ -395,22 +384,15 @@ def test_difficulty_changes_real_legal_choices_without_seeing_future_dice(code, 
         assert observed['count'] == 2 and observed['result']['state']['last_roll']['values'] == [1, 5]
 
 
-def test_real_computer_match_continues_across_rounds_until_goal_and_pays_once(rules):
+def test_computer_match_ends_after_the_first_game_and_pays_once(rules):
     ctx = context()
     result = rules.call('newMatch', ctx=ctx, seed=7)
-    result = rules.call('applyMove', result['state'], 'a',
-                        {'action': 'configure', 'difficulty': 2, 'goal': 3, 'cube_enabled': True},
-                        ctx=ctx, seed=7)
-    completed_rounds = 0
-    for count in range(1, 1500):
+    for count in range(1500):
         ctx['move_count'] = count
         state = result['state']
         player = result['turn'][0]
         move = rules.call('computerMove', state, player, ctx=ctx, seed=count + 11)
-        if state['round_winner'] is not None:
-            completed_rounds += 1
-            assert move == {'action': 'next'}
-            assert max(state['scores']) < state['goal'] and 'payouts' not in result
+        assert state['round_winner'] is None and 'payouts' not in result
         result = rules.call('applyMove', state, player, move, ctx=ctx, seed=count + 11)
         after = result['state']
         for seat in range(2):
@@ -418,8 +400,7 @@ def test_real_computer_match_continues_across_rounds_until_goal_and_pays_once(ru
                 amount for owner, amount in zip(after['owner'], after['cnt']) if owner == seat) == 15
         if result['turn'] is None:
             assert after['off'][after['winner']] == 15
-            assert after['scores'][after['winner']] >= 3 and sum(result['payouts'].values()) == 10
-            assert completed_rounds > 0
+            assert after['scores'][after['winner']] >= 1 and sum(result['payouts'].values()) == 10
             break
     else:
         pytest.fail('The deterministic computer match did not reach its real score goal')

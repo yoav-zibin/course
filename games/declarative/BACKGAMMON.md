@@ -15,23 +15,19 @@ The package appends three reviewed layers:
 - `backgammon-combined-moves.js` offers server-checked multi-die destinations
   only when all permitted routes have the same complete result. Ambiguous
   intermediate hits remain separate moves.
-- `backgammon-opening-undo.js` adds match options, one opening die per player,
-  ties, reversible moves within the unfinished turn, cube offers/responses,
-  four computer levels, gammon/backgammon scores and subsequent games until
-  the selected match goal. The cube changes match points; token-pot payouts
-  occur once at the match end.
+- `backgammon-opening-undo.js` starts new matches at the opening roll, with
+  one die per player and rerolls for ties. Each match is one point and computer
+  opponents play at Medium. Players can undo moves within an unfinished turn.
 
-Modern matches end by bearing off or dropping a cube. They do not inherit the
-old casual authority's arbitrary action/turn cutoff. Legacy states without the
-modern metadata preserve their original rules, computer behavior and cutoff.
+New matches end as soon as a player bears off all 15 checkers. Saved matches
+use their pinned game version, including any previously configured match options.
 All dice, legal moves, undo snapshots, scores and settlement remain authoritative;
 changing presentation data cannot grant an illegal move or choose a die result.
 Undo snapshots are bounded to four and cannot recursively contain undo history.
 
 `backgammon.ui.js` projects the filtered state into the wood board, bar, bear-off
 trays, thirty stable checker identities, pip/score cards and interactive controls.
-Options support color exchange, match goal 1/3/5/7/11/15, cube enablement and
-computer difficulty. Selecting a checker reveals hatched legal destinations;
+Selecting a checker reveals hatched legal destinations;
 tapping or dragging emits the same accepted source/destination command.
 Doubles show four physical dice, and each spent die turns gray. The opening
 has one die per seat. Undo never changes or rerolls accepted dice. Hint selects

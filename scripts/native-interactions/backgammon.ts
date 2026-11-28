@@ -27,7 +27,7 @@ const seat=()=>players.findIndex(p=>p.id===current.turn[0]);
 const view=()=>structuredClone(rules.viewFor(current.state,current.turn[0],ctx));
 const initialTurn=[seat()], initialState=view(), moves=[];
 let lastActor=seat();
-for(const move of [{action:'configure',difficulty:1,goal:1,cube_enabled:true},{action:'roll'},{action:'roll'}]){
+for(const move of [{action:'roll'},{action:'roll'}]){
   lastActor=seat();
   current=rules.applyMove(current.state,current.turn[0],move,ctx);
   ctx.move_count++;

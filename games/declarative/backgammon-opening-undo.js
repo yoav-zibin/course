@@ -48,10 +48,12 @@
 
   game.newMatch = function (ctx) {
     const result = ordinaryNewMatch.call(game, ctx);
+    // New matches start at the opening roll. Keep the existing state shape
+    // for the shared presenter and the historical rule fixtures.
     Object.assign(result.state, {
       cur: 0, opening: true, opening_roll: [null, null], undo_stack: [],
-      cube: {value: 1, owner: null, offer: null}, configured: false,
-      difficulty: 1, cube_enabled: true, goal: 5, scores: [0, 0], round_winner: null,
+      cube: {value: 1, owner: null, offer: null}, configured: true,
+      difficulty: 1, cube_enabled: false, goal: 1, scores: [0, 0], round_winner: null,
       last_move: null,
     });
     result.turn = bgTurnFor(ctx, 0);
