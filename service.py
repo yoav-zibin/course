@@ -1843,6 +1843,7 @@ class GamePlatform:
         description: str,
         rules: GameRules,
         alternative_names: tuple[str, ...] = (),
+        hidden_alternative_names: tuple[str, ...] = (),
         all_state_public: bool = False,
         code: str,
         server_code: str | None = None,
@@ -1871,6 +1872,7 @@ class GamePlatform:
                 name=name,
                 description=description,
                 alternative_names=alternative_names,
+                hidden_alternative_names=hidden_alternative_names,
                 rules=rules,
                 all_state_public=all_state_public,
                 code=code,
@@ -1890,6 +1892,7 @@ class GamePlatform:
         description: str,
         rules: GameRules,
         alternative_names: tuple[str, ...] | None = None,
+        hidden_alternative_names: tuple[str, ...] | None = None,
         all_state_public: bool = False,
         code: str,
         server_code: str | None = None,
@@ -1946,6 +1949,7 @@ class GamePlatform:
                     name=name,
                     description=description,
                     alternative_names=alternative_names,
+                    hidden_alternative_names=hidden_alternative_names,
                     allowed_player_counts=rules.allowed_player_counts,
                     allows_leave_mid_match=rules.allows_leave_mid_match,
                     allows_join_mid_match=rules.allows_join_mid_match,
@@ -1964,6 +1968,7 @@ class GamePlatform:
                     name=name,
                     description=description,
                     alternative_names=alternative_names or (),
+                    hidden_alternative_names=hidden_alternative_names or (),
                     rules=rules,
                     all_state_public=all_state_public,
                     code=code,
@@ -2411,8 +2416,8 @@ class GamePlatform:
     def list_games(
         self, *, query: str = '', include_code: bool = True,
     ) -> list[Game]:
-        """Published platform games. A [query] keeps the games whose
-        name, alternative names and description contain its words, ignoring case."""
+        """Published platform games. A [query] matches names, search aliases
+        and descriptions, ignoring case."""
         words = query.casefold().split()
         reader = self._store.list_games
         if not include_code:
@@ -2420,7 +2425,8 @@ class GamePlatform:
         games = self._plain_read(lambda: reader())
         return [game for game in games
                 if game.is_declarative and all(
-                    word in ' '.join((game.name, game.description, *game.alternative_names)).casefold()
+                    word in ' '.join((game.name, game.description, *game.alternative_names,
+                                      *game.hidden_alternative_names)).casefold()
                     for word in words)]
 
     def game_catalog(self) -> GameCatalog:
@@ -2577,6 +2583,7 @@ class GamePlatform:
         name: str | None = None,
         description: str | None = None,
         alternative_names: tuple[str, ...] | None = None,
+        hidden_alternative_names: tuple[str, ...] | None = None,
         allowed_player_counts: tuple[int, ...] | None = None,
         allows_leave_mid_match: bool | None = None,
         allows_join_mid_match: bool | None = None,
@@ -2612,6 +2619,8 @@ class GamePlatform:
                 game,
                 name=name if name is not None else game.name,
                 alternative_names=game.alternative_names if alternative_names is None else alternative_names,
+                hidden_alternative_names=game.hidden_alternative_names
+                if hidden_alternative_names is None else hidden_alternative_names,
                 description=description
                 if description is not None
                 else game.description,

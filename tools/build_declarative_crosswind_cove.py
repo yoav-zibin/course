@@ -269,7 +269,7 @@ def main():
         'server_code': server, 'declarative_ui': presentation(rules),
         'tutorial': {'text': RULES[0], 'html': '<meta name="viewport" content="width=device-width,initial-scale=1">'
                      f'<p>{html.escape(RULES[0])}</p>'},
-        'images': images, 'alternative_names': [],
+        'images': images, 'alternative_names': [], 'hidden_alternative_names': ['Catan Junior'],
         'unit_tests': {**{f'{key}_schema': value for key, value in game_schemas.items()}, 'cases': cases},
         'game_addition_request_id_and_secret': 'example-only-crosswind-cove-replace-before-publishing',
         'translations': {locale: {

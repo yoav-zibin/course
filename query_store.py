@@ -986,7 +986,8 @@ class QueryStore:
                         for length in range(2, min(len(word), 24) + 1)
                     }
 
-                name_tokens = prefixes(" ".join((record.name, *record.alternative_names)))
+                names = (record.name, *record.alternative_names, *record.hidden_alternative_names)
+                name_tokens = prefixes(" ".join(names))
                 description_tokens = sorted(prefixes(record.description) - name_tokens)[:1000]
                 data["search_tokens"] = sorted(name_tokens.union(description_tokens))
             self._update_counts(kind, identity, old, data)

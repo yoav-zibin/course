@@ -92,7 +92,7 @@ def inputs_hash(body_dict) -> str:
     # Search aliases are catalog metadata and have no effect on the evidence.
     if isinstance(body_dict, dict):
         body_dict = {k: v for k, v in body_dict.items()
-                     if k not in {"game_id", "alternative_names"}}
+                     if k not in {"game_id", "alternative_names", "hidden_alternative_names"}}
     return hashlib.sha256(canonical_json(body_dict).encode("utf-8")).hexdigest()
 
 

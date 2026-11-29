@@ -60,6 +60,9 @@ class GameImport(BaseModel):
     name: Name
     alternative_names: AlternativeNames = Field(
         max_length=16, description='Other established names or spellings. Supply [] if there are none.')
+    hidden_alternative_names: AlternativeNames = Field(
+        default_factory=list, max_length=16,
+        description='Search aliases that are never displayed by the Portal.')
     description: str = Field(min_length=1, max_length=2000)
     allowed_player_counts: PlayerCounts
     allows_leave_mid_match: bool = False
@@ -154,6 +157,7 @@ class _PartialGame(BaseModel):
 _update_fields = {}
 for _name, _field in GameImport.model_fields.items():
     _info = copy.deepcopy(_field)
+    _info.default_factory = None
     _info.default = None
     _update_fields[_name] = (_field.annotation | None, _info)
 _update_fields['game_addition_request_id_and_secret'] = (
@@ -163,6 +167,7 @@ GameUpdate = create_model('GameUpdate', __base__=_PartialGame, **_update_fields)
 LOGIC_FIELDS = frozenset({'server_code', 'unit_tests', 'allowed_player_counts',
                           'allows_leave_mid_match', 'allows_join_mid_match'})
 PRESENTATION_FIELDS = frozenset({'declarative_ui', 'client_code'})
+SEARCH_FIELDS = frozenset({'alternative_names', 'hidden_alternative_names'})
 
 
 def merge_update(game, patch):
@@ -182,6 +187,7 @@ def merge_update(game, patch):
     values = dict(
         name=game.name, description=game.description,
         alternative_names=list(game.alternative_names),
+        hidden_alternative_names=list(game.hidden_alternative_names),
         allowed_player_counts=list(game.rules.allowed_player_counts),
         allows_leave_mid_match=game.rules.allows_leave_mid_match,
         allows_join_mid_match=game.rules.allows_join_mid_match,
@@ -505,6 +511,7 @@ def make_router(platform_dependency):
         game = await run_in_threadpool(platform.import_agent_game,
             name=body.name, description=body.description, rules=body.game_rules(),
             alternative_names=tuple(body.alternative_names),
+            hidden_alternative_names=tuple(body.hidden_alternative_names),
             all_state_public=body.all_state_public,
             code=body.client_code, server_code=body.server_code,
             game_schemas=body.game_schemas(), import_package=package,
@@ -537,7 +544,7 @@ def make_router(platform_dependency):
             # Search aliases are fully validated by GameUpdate and do not modify
             # any previously verified artifacts.
             verified = None
-            if changed != {'alternative_names'}:
+            if changed - SEARCH_FIELDS:
                 verified = await run_in_threadpool(verify_submission, body, changed_fields=changed)
         except (InvalidRequestError, ValueError) as exc:
             raise HTTPException(422, str(exc)) from exc
@@ -562,7 +569,8 @@ def make_router(platform_dependency):
             stored_content = {'import_package': persisted_package, 'game_schemas': schemas,
                               'code': body.client_code, 'server_code': body.server_code,
                               'name': body.name, 'description': body.description,
-                              'alternative_names': body.alternative_names}
+                              'alternative_names': body.alternative_names,
+                              'hidden_alternative_names': body.hidden_alternative_names}
             if len(json.dumps(stored_content).encode()) > MAX_BODY_BYTES:
                 raise HTTPException(422, 'Stored game package exceeds 900000 bytes; reduce code or schemas')
         # Authored translations stay inside the capability-protected package.
@@ -570,6 +578,7 @@ def make_router(platform_dependency):
         game = await run_in_threadpool(platform.import_agent_game,
             name=body.name, description=body.description,
             alternative_names=tuple(body.alternative_names),
+            hidden_alternative_names=tuple(body.hidden_alternative_names),
             all_state_public=body.all_state_public,
             rules=body.game_rules(), code=body.client_code, server_code=body.server_code,
             game_schemas=schemas, import_package=package, existing_game_id=game_id,

@@ -61,11 +61,14 @@ def test_authenticated_complete_import_is_published_and_translated(api):
     owner, other = api.new_user('Owner'), api.new_user('Other')
     body = payload()
     body['alternative_names'] = ['First to Three', 'Compte à trois']
+    body['hidden_alternative_names'] = ['Former Counter']
     result = api.request('POST', '/games', as_user=owner, json=body)
     assert result.status_code == 201, result.text
     g = result.json()
     assert g['alternative_names'] == body['alternative_names']
     assert api.ok('GET', '/games?q=compte')[0]['id'] == g['id']
+    assert api.ok('GET', '/games', params={'q': 'Former Counter'})[0]['id'] == g['id']
+    assert g['hidden_alternative_names'] == ['Former Counter']
     assert 'owner_user_id' not in g
     assert g['version'] == 1 and g['published'] is True
     assert g['code'] == body['client_code']

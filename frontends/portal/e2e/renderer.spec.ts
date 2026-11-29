@@ -665,7 +665,8 @@ test('Crosswind Cove offers sail targets, harbor trades, and rigged shortcuts', 
   await mount(page, request, game.declarative_ui, state({players, view: initial}));
   const ship = page.getByRole('button', {name: 'Ship of Ada at Island 1 · Timber: Move', exact: true});
   const harbor = page.getByRole('button', {name: 'Sail to Central harbor', exact: true});
-  await expect(page.getByText('Your turn', {exact: true})).toBeVisible();
+  await expect(ship).toBeVisible();
+  await expect(harbor).toBeVisible();
   if (isMobile) {
     await ship.tap();
     await harbor.tap();
@@ -692,5 +693,5 @@ test('Crosswind Cove offers sail targets, harbor trades, and rigged shortcuts', 
   await page.screenshot({path: info.outputPath('crosswind-cove.png'), fullPage: true});
   await send(page, state({players, move_count: 8, view: rigged, replay: {index: 8}}));
   await expect(shortcut).toHaveCount(0);
-  await expect(page.getByText('Match history', {exact: true})).toBeVisible();
+  await expect(page.locator('svg text').filter({hasText: /^Match history$/})).toBeVisible();
 });

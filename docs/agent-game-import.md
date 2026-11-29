@@ -79,6 +79,10 @@ Required fields:
 Runtime `game_schemas` are derived from the three unit-test schemas and persisted
 with the game; agents do not submit a second potentially inconsistent copy.
 
+The optional `hidden_alternative_names` field follows the same limits as `alternative_names`
+and defaults to `[]`. The catalog returns these aliases for search matching.
+The Portal displays the title for a hidden alias match.
+
 Optional: `language` (default `en`), `allows_join_mid_match` and
 `allows_leave_mid_match` (both default false). Do not enable unsupported handlers.
 `all_state_public` is a Boolean, default false. Set it to true only when every
@@ -168,8 +172,9 @@ PATCH accepted owner credentials. Migrate existing update clients to PATCH,
 retain the published game ID, and include the game secret or master password
 in every update.
 
-To edit search names, send `alternative_names` with the complete replacement
-array. Send `[]` to clear it or omit the field to keep the current names.
+To edit search names, send `alternative_names` or `hidden_alternative_names` with
+the complete replacement array for each changed field. Send `[]` to clear a
+field or omit it to keep its current names.
 
 ## What creation validates
 

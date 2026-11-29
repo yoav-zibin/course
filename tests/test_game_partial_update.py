@@ -55,22 +55,24 @@ def fail_test_page(*args, **kwargs):
     raise AssertionError("This change must not require the test game page")
 
 
-def test_alternative_name_patch_rejects_invalid_arrays(api, imported_game):
+@pytest.mark.parametrize("field", ["alternative_names", "hidden_alternative_names"])
+def test_alternative_name_patch_rejects_invalid_arrays(api, imported_game, field):
     _owner, game, _raw, _checks = imported_game
     for value in (None, ["  "], ["???!!!"], ["Ajedrez", "ajedrez"]):
-        response = patch_game(api, game, alternative_names=value)
+        response = patch_game(api, game, **{field: value})
         assert response.status_code == 422, response.text
 
 
 @pytest.mark.parametrize("field", [
-    "name", "description", "rules", "ui_instructions", "tutorial", "images", "translations", "alternative_names",
+    "name", "description", "rules", "ui_instructions", "tutorial", "images", "translations",
+    "alternative_names", "hidden_alternative_names",
 ])
 def test_metadata_changes_skip_test_page_and_logic_checks(api, imported_game, monkeypatch, field):
     _owner, game, raw, checks = imported_game
     monkeypatch.setattr(game_traces, "assert_complete", fail_test_page)
     if field in {"name", "description", "rules", "ui_instructions"}:
         value = "Updated " + raw[field]
-    elif field == "alternative_names":
+    elif field in {"alternative_names", "hidden_alternative_names"}:
         value = ["First to Three"]
     else:
         value = copy.deepcopy(raw[field])
@@ -91,7 +93,13 @@ def test_metadata_changes_skip_test_page_and_logic_checks(api, imported_game, mo
     assert stored.import_package["unit_tests"] == game.import_package["unit_tests"]
     old = api.client.get(f"/games/{game.id}/versions/1").json()
     assert old["name"] == game.name and old["description"] == game.description
-    if field == "rules":
+    if field == "hidden_alternative_names":
+        assert result.json()[field] == value
+        assert result.json()["alternative_names"] == []
+        assert field not in old
+        assert patch_game(api, game, **{field: value}).json()["version"] == 2
+        assert field not in patch_game(api, game, **{field: []}).json()
+    elif field == "rules":
         assert result.json()["game_logic_rules"] == value
     elif field == "ui_instructions":
         assert result.json()["game_ui_rules"] == value

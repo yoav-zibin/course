@@ -34,6 +34,14 @@ export function gameSuggestionMatches(games: Game[], query: string, limit = 6) {
         alternativeName=name;
       }
     }
+    for(const name of game.hidden_alternative_names??[]){
+      if(typeof name!=='string')continue;
+      const hiddenRank=score(name);
+      if(hiddenRank<rank){
+        rank=hiddenRank;
+        alternativeName=undefined;
+      }
+    }
     const existing=unique.get(game.id);
     if(Number.isFinite(rank)&&(!existing||rank<existing.score||(rank===existing.score&&existing.alternativeName&&!alternativeName))){
       unique.set(game.id,{game,score:rank,alternativeName});

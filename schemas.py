@@ -490,6 +490,7 @@ class GameSummaryOut(BaseModel):
     version: int
     name: str
     alternative_names: list[str] = Field(default_factory=list)
+    hidden_alternative_names: list[str] = Field(default_factory=list, exclude_if=lambda names: not names)
     description: str
     allowed_player_counts: list[int]
     allows_leave_mid_match: bool
@@ -513,6 +514,7 @@ class GameSummaryOut(BaseModel):
             version=game.version,
             name=game.name,
             alternative_names=list(game.alternative_names),
+            hidden_alternative_names=list(game.hidden_alternative_names),
             description=game.description,
             allowed_player_counts=list(game.rules.allowed_player_counts),
             allows_leave_mid_match=game.rules.allows_leave_mid_match,

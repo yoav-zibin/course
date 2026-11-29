@@ -118,12 +118,14 @@ def test_catalog_indexes_alternative_name_prefixes(paginated_api):
     api, store, _, _, games, _ = paginated_api
     game = store.get_game(games[0])
     store.add_game_version(replace(game, version=game.version + 1,
-                                   alternative_names=("Ajedrez", "Échecs")))
+                                   alternative_names=("Ajedrez", "Échecs"),
+                                   hidden_alternative_names=("Former Counter",)))
 
-    for query in ("AJED", "e\u0301ch"):
+    for query in ("AJED", "e\u0301ch", "form"):
         results = api.ok("GET", "/v2/games", params={"q": query})["items"]
         assert [result["id"] for result in results] == [game.id]
         assert results[0]["alternative_names"] == ["Ajedrez", "Échecs"]
+        assert results[0]["hidden_alternative_names"] == ["Former Counter"]
 
 
 def test_match_pages_preserve_membership_and_player_state_views(paginated_api):
