@@ -18,6 +18,7 @@ changed source for games whose full packages are maintained in the catalog.
 | Clue Master Detective | 3 | `440d928a-1ea4-4725-b791-3a3fb2f8c0b2` |
 | Uno | 6 | `b167b753-0bde-4ce8-960b-063b658bcce4` |
 | Pig (30 points) | 4 | `e88b208a-a60f-47f2-954e-84fb2e03985a` |
+| Codenames | 3 | `43c459a8-10f6-42ff-a147-32a16eb1d916` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
