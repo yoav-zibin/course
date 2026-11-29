@@ -53,6 +53,9 @@
 @@ -538 +498 @@
 -          position: { x: 30 + i * 62, y: 80 },
 +          position: { x: 55 + (i % 6) * 98, y: 43 + Math.floor(i / 6) * 84 },
+@@ -551 +511 @@
+-        for (q = 0; q < 3; q++) {
++        for (var q = 0; q < 3; q++) {
 @@ -623,0 +584,10 @@
 +    var actor = m.last_move_player_index;
 +    if (!m.replay && Number.isInteger(actor) && eff.lastPos &&
