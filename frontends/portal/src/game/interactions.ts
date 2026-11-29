@@ -146,7 +146,10 @@ export function closestTarget<T extends ReturnType<typeof targetGeometry>>(targe
 }
 
 export function hitTarget(spec: GameSpec, scene: Scene, at: Point, piece?: Piece, margin = 0): Target | undefined {
-  const targets=(scene.targets||[]).filter(target=>!piece||piece.move_targets?.includes(target.id));
+  // Payment cards and other tap selections do not constrain independent tap
+  // targets. Only movable pieces restrict hits to their declared destinations.
+  const moving=piece && pieceActions(piece).includes('move');
+  const targets=(scene.targets||[]).filter(target=>!moving||piece?.move_targets?.includes(target.id));
   const hit=closestTarget(targets.map(target=>targetGeometry(spec,target)),at,margin);
   return targets.find(target=>target.id===hit?.id);
 }

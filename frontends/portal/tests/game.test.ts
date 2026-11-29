@@ -37,6 +37,24 @@ test('hit testing respects transformed artwork, expanded legal destinations and 
   assert.deepEqual(pieceActions({actions:[],rotation:90,scale:2}),[]);
 });
 
+test('tap-only selections preserve standalone destinations without admitting absent targets',()=>{
+  const pkg=spec(),data=scene(),payment=data.pieces![0];
+  payment.actions=['tap'];delete payment.move_targets;
+  assert.equal(hitTarget(pkg,data,{x:150,y:50},payment)?.id,'destination');
+  assert.equal(hitTarget(pkg,data,{x:250,y:50},payment),undefined);
+  assert.equal(validEvent(data,{type:'tap',id:'destination'}),true);
+  assert.equal(validEvent(data,{type:'tap',id:'unoffered'}),false);
+});
+
+test('movable selections remain restricted to their own declared destinations',()=>{
+  const pkg=spec(),data=scene(),moving=data.pieces![0];
+  data.targets!.push({id:'other-piece-destination',board:'board',position:{cell:'2'}});
+  assert.equal(hitTarget(pkg,data,{x:150,y:50},moving)?.id,'destination');
+  assert.equal(hitTarget(pkg,data,{x:250,y:50},moving),undefined);
+  moving.move_targets=[];
+  assert.equal(hitTarget(pkg,data,{x:150,y:50},moving),undefined);
+});
+
 test('hit shape cases validate like the server and line or polygon zones hit by true geometry',()=>{
   const cases=JSON.parse(readFileSync(join(repo,'tests/fixtures/declarative/target-hit-shape-cases.json'),'utf8'));
   for(const item of cases){

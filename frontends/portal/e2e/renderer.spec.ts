@@ -96,6 +96,27 @@ test('shared renderer isolates game code, guards replay, hides private identity 
   await page.screenshot({path:info.outputPath('shared-renderer.png'),fullPage:true});
 });
 
+test('a tap-only payment selection keeps the offered placement target clickable',async({page,request})=>{
+  const pkg=spec(`const gameUI={reduce(m,local){
+    const event=m.type==='ui_event'?m.event:null;
+    const paid=!!local?.paid||event?.type==='tap'&&event.id==='payment';
+    const next={local_state:{paid},scene:{
+      pieces:[{id:'payment',type:'card',board:'board',position:{cell:'0'},aria_label:'Payment card',selected:paid,actions:['tap']}],
+      targets:paid?[{id:'build',board:'board',position:{cell:'2'},label:'Legal building square'}]:[]
+    }};
+    if(paid&&event?.type==='tap'&&event.id==='build')next.make_move={action:'build',x:2,y:0};
+    return next;
+  }};`);
+  await mount(page,request,pkg);
+  const destination=page.getByRole('button',{name:'Legal building square',exact:true});
+  await expect(destination).toHaveCount(0);
+  await page.getByRole('button',{name:/^Payment card:/}).click();
+  await expect(destination).toBeVisible();
+  expect(await moves(page)).toEqual([]);
+  await destination.click();
+  await expect.poll(()=>moves(page)).toEqual([{action:'build',x:2,y:0}]);
+});
+
 test('number controls explain an out-of-range value and accept a corrected value',async({page,request})=>{
   await mount(page,request);
   const amount=page.getByRole('textbox',{name:'Amount',exact:true});
