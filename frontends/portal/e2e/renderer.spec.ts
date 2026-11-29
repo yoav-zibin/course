@@ -523,6 +523,24 @@ for(const outline of ['rect','none'])test(`a draggable tappable piece preserves 
   await expect.poll(()=>moves(page)).toEqual([{action:'tap'},{action:'tap'},{action:'drop'}]);
 });
 
+test('tapping a selected board piece again clears its highlight and selection tools',async({page,request})=>{
+  const pkg=spec(`const gameUI={reduce(m,local){
+    const selected=m.type==='ui_event' && m.event.type==='tap' ? !local?.selected : !!local?.selected;
+    return {local_state:{selected},scene:{
+      pieces:[{id:'piece',type:'card',board:'board',position:{cell:'0'},aria_label:'Movable piece',selected,actions:['tap','move'],move_targets:['destination']}],
+      targets:[{id:'destination',board:'board',position:{cell:'2'},label:'Destination'}]
+    }};
+  }};`);
+  await mount(page,request,pkg);
+  const piece=page.getByRole('button',{name:'Movable piece',exact:true});
+  const cancel=page.getByRole('button',{name:'Cancel selection'});
+  await piece.click();
+  await expect(cancel).toBeVisible();
+  await piece.click();
+  await expect(cancel).toBeHidden();
+  await expect.poll(()=>moves(page)).toEqual([]);
+});
+
 const replaySpec=()=>spec(`const gameUI={reduce(m){const s=m.type==='ui_event'?m.state_changed:m;return {scene:{pieces:s.view.n===0||s.view.n===3?[]:[{id:'counter',type:'token',board:'board',position:{x:50+s.view.n*80,y:150},text:s.view.secret||String(s.view.n),aria_label:'Recorded counter',actions:['tap']}]},...(m.type==='ui_event'?{make_move:{forged:true}}:{})}}};`);
 
 test('adjacent replay animates placements, counter changes, reversals and inert removal ghosts',async({page,request})=>{

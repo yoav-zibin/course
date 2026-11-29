@@ -246,6 +246,12 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     if (changed || animate && (tracks?.size || animations?.length)) {
       const before=sceneRef.current;
       sceneRef.current=next;
+      const selectedId=selectedRef.current;
+      if(input.type==='ui_event' && input.event.type==='tap' && input.event.id===selectedId &&
+        before.pieces?.some(piece=>piece.id===selectedId && piece.selected) &&
+        !next.pieces?.some(piece=>piece.id===selectedId && piece.selected)) {
+        select(null);
+      }
       const replay=animate&&!explicit&&animations===null&&(Boolean(latest.current?.replay)||spec.motion?.scene_transitions===true);
       const moves=explicit||animations===null?undefined:moveTracks(spec,animations);
       const started=Date.now();
