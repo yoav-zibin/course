@@ -532,12 +532,14 @@ test('tapping a selected board piece again clears its highlight and selection to
     }};
   }};`);
   await mount(page,request,pkg);
-  const piece=page.getByRole('button',{name:'Movable piece',exact:true});
+  const piece=page.getByRole('button',{name:/^Movable piece:/});
   const cancel=page.getByRole('button',{name:'Cancel selection'});
   await piece.click();
   await expect(cancel).toBeVisible();
+  await expect(piece.locator('[stroke="#b8ff67"]')).toHaveCount(1);
   await piece.click();
   await expect(cancel).toBeHidden();
+  await expect(piece.locator('[stroke="#b8ff67"]')).toHaveCount(0);
   await expect.poll(()=>moves(page)).toEqual([]);
 });
 
