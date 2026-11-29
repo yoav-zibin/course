@@ -202,9 +202,6 @@
     }
   ],
   "alternative_names": [],
-  "hidden_alternative_names": [
-    "Catan Junior"
-  ],
   "unit_tests": {
     "state_schema": {
       "type": "object",

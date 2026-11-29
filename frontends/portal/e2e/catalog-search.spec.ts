@@ -7,7 +7,7 @@ const packageFixture=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../src/c
 const names=['Cobalt Alpha','Cobalt Bravo','Cobalt Charlie','Cobalt Delta','Cobalt Echo','Cobalt Foxtrot','Cobalt Golf','Cobalt Hotel','Chess'];
 const games=names.map((name,index)=>({...packageFixture,id:`search-fixture-${index}`,name,description:'A disposable search fixture.',cover_url:null,
   alternative_names:name==='Cobalt Foxtrot'?['Arctic Fox']:[],
-  hidden_alternative_names:name==='Cobalt Foxtrot'?['Catan Junior']:[]}));
+  hidden_alternative_names:name==='Cobalt Foxtrot'?['Former Cove']:[]}));
 
 test.beforeEach(async({baseURL})=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Catalog checks require a disposable loopback server.');
@@ -58,9 +58,9 @@ test('catalog keeps recent/popular discovery and offers bounded name suggestions
   await search.fill('x'.repeat(80));await expect.poll(()=>observed.queries.some(query=>query.length===24)).toBe(true);
   await expect(page.getByRole('option')).toHaveCount(0);
   await search.fill('Cobalt fo');await expect(page.getByRole('option',{name:'Cobalt Foxtrot',exact:true})).toBeVisible();
-  await search.fill('Catan Junior');
+  await search.fill('Former Cove');
   await expect(page.getByRole('option',{name:'Cobalt Foxtrot',exact:true})).toHaveText('Cobalt Foxtrot');
-  await expect(page.getByRole('option',{name:/Catan Junior/})).toHaveCount(0);
+  await expect(page.getByRole('option',{name:/Former Cove/})).toHaveCount(0);
   await search.fill('arctic f');
   const alternate=page.getByRole('option',{name:'Cobalt Foxtrot (Arctic Fox)',exact:true});
   await expect(alternate).toHaveText('Cobalt Foxtrot (Arctic Fox)');
