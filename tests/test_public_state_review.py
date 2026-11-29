@@ -18,7 +18,7 @@ HIDDEN_FIXTURES = {"battleship", "catan", "crazy_eights", "go_fish", "guess_who"
                    "whist", "scopa", "cartographers",
                    "lanterntrails", "crownfields", "codenames", "love_letter",
                    "mastermind", "scattergories", "ticket_to_ride_europe",
-                   "aurora_stations"}
+                   "aurora_stations", "lantern_quay", "beacon_blackout", "tidepool_atlas"}
 
 
 def test_every_declarative_fixture_explicitly_classifies_its_gameplay_state():
