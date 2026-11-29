@@ -657,3 +657,40 @@ test('Guess Who portraits expose the public features used by translated question
   await page.screenshot({path:info.outputPath('guess-who-public-traits.png'),fullPage:true});
   await cleo.click();await expect.poll(()=>moves(page)).toEqual([{kind:'guess',idx:2}]);
 });
+
+test('Crosswind Cove offers sail targets, harbor trades, and rigged shortcuts', async ({page, request, isMobile}, info) => {
+  const game = JSON.parse(readFileSync(path.resolve(__dirname, '../../../games/declarative/crosswind_cove.json'), 'utf8'));
+  const players = [{player_index: 0, name: 'Ada'}, {player_index: 1, name: 'Sam'}];
+  const initial = {...game.unit_tests.cases[0].state, positions: [0, 4]};
+  await mount(page, request, game.declarative_ui, state({players, view: initial}));
+  const ship = page.getByRole('button', {name: 'Ship of Ada at Island 1 · Timber: Move', exact: true});
+  const harbor = page.getByRole('button', {name: 'Sail to Central harbor', exact: true});
+  await expect(page.getByText('Your turn', {exact: true})).toBeVisible();
+  if (isMobile) {
+    await ship.tap();
+    await harbor.tap();
+  } else {
+    const from = (await ship.boundingBox())!;
+    const to = (await harbor.boundingBox())!;
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, {steps: 10});
+    await page.mouse.up();
+  }
+  await expect.poll(() => moves(page)).toEqual([{action: 'sail', target: 8}]);
+
+  const market = game.unit_tests.cases[1].state;
+  await send(page, state({players, move_count: 6, view: market}));
+  await expect(page.getByRole('button', {name: 'Sail to Island 2 · Canvas', exact: true})).toHaveCount(0);
+  await page.getByRole('button', {name: 'Trade 2 Timber → 1 Spice', exact: true}).click();
+  await expect.poll(() => moves(page)).toEqual([{action: 'sail', target: 8}, {action: 'trade', give: 0, take: 2}]);
+
+  const rigged = game.unit_tests.cases[3].state;
+  await send(page, state({players, move_count: 8, view: rigged}));
+  const shortcut = page.getByRole('button', {name: 'Sail to Island 2 · Canvas', exact: true});
+  await expect(shortcut).toBeVisible();
+  await page.screenshot({path: info.outputPath('crosswind-cove.png'), fullPage: true});
+  await send(page, state({players, move_count: 8, view: rigged, replay: {index: 8}}));
+  await expect(shortcut).toHaveCount(0);
+  await expect(page.getByText('Match history', {exact: true})).toBeVisible();
+});
