@@ -2,11 +2,14 @@ function ccResult(state, ctx) {
   if (state.winners === null) {
     return {state, turn: [ctx.players[state.ply % ctx.players.length].id]};
   }
-  const share = Math.floor(ctx.pot / state.winners.length);
-  const remainder = ctx.pot % state.winners.length;
+  const humans = ctx.players.filter(player => player.kind === 'human' && player.active !== false);
+  const winningHumans = state.winners.map(seat => ctx.players[seat]).filter(player => humans.includes(player));
+  const recipients = winningHumans.length ? winningHumans : humans;
+  const share = Math.floor(ctx.pot / recipients.length);
+  const remainder = ctx.pot % recipients.length;
   const payouts = {};
-  state.winners.forEach((seat, index) => {
-    payouts[ctx.players[seat].id] = share + (index < remainder ? 1 : 0);
+  recipients.forEach((player, index) => {
+    payouts[player.id] = share + (index < remainder ? 1 : 0);
   });
   return {state, turn: null, payouts};
 }
@@ -59,7 +62,7 @@ function ccValue(state, seat) {
 
 const game = {
   newMatch(ctx) {
-    if (ctx.players.length < 2 || ctx.players.length > 4) throw new Error('server_player_count');
+    if (ctx.players.length < 2 || ctx.players.length > 4) throw new Error('Use two to four players.');
     const start = Math.floor(ctx.random() * CC_HARBOR);
     return ccResult({
       positions: ctx.players.map((_, i) => (start + Math.floor(i * CC_HARBOR / ctx.players.length)) % CC_HARBOR),
@@ -78,7 +81,7 @@ const game = {
     if (ctx.players[seat].id !== playerId || !move || !ccLegal(state).some(option =>
       Object.keys(move).length === Object.keys(option).length &&
       Object.keys(option).every(key => option[key] === move[key]))) {
-      throw new InvalidMove('server_illegal_move');
+      throw new InvalidMove('Choose an available action on your turn.');
     }
     return ccResult(ccAdvance(state, move), ctx);
   },

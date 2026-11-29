@@ -2006,7 +2006,7 @@ class GamePlatform:
         """Retained HTML versions for migration, including a migrated game's history."""
         with self._lock:
             current = self._get_game(game_id)
-            if not current.published:
+            if current.deleted or not current.published:
                 raise NotFoundError("game not found")
             versions = [
                 game for version in range(1, current.version + 1)

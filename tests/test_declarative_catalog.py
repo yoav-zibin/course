@@ -114,6 +114,11 @@ def test_html_games_are_archived_and_only_declarative_games_use_portal_apis(quer
                    json={"move": {"add": 1}, "expected_move_count": 0})
     assert moved["state"] == {"n": 1}
 
+    api.client.app.state.master_password = TEST_GAME_SECRET
+    assert api.client.delete(f"/admin/games/{html.id}", auth=("admin", TEST_GAME_SECRET)).status_code == 204
+    assert api.ok("GET", "/legacy/games")["items"] == []
+    assert api.request("GET", f"/legacy/games/{html.id}").status_code == 404
+
 
 @pytest.mark.parametrize("query_mode", [False, True])
 def test_migration_preserves_old_html_versions_in_legacy_detail(query_mode):
