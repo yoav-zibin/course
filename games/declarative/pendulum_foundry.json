@@ -115,10 +115,11 @@
       "win": "Winner",
       "draw": "Draw",
       "turns": "Full rotations",
+      "server_over": "This game has finished.",
       "server_wait": "Wait for your turn.",
       "server_choose": "Choose a valid action."
     },
-    "ui_code": "const WORDS={\"title\": \"Pendulum Foundry\", \"goal\": \"Line up four metal seals on a rack of rotating shafts.\", \"setup\": \"Prepare the rack\", \"place\": \"Fit a seal\", \"spin\": \"Turn shaft\", \"beginner\": \"Open rack\", \"expert\": \"Split rack\", \"first\": \"First artisan\", \"start\": \"Start shift\", \"normal\": \"Standard seal\", \"heavy\": \"Weighted seal\", \"win\": \"Winner\", \"draw\": \"Draw\", \"turns\": \"Full rotations\", \"server_wait\": \"Wait for your turn.\", \"server_choose\": \"Choose a valid action.\"};\nconst COLORS=[\"#efb288\", \"#a4ded5\", \"#e7b6d4\", \"#e6d48f\"];\n\nconst gameUI = {\n reduce(message, previous) {\n  const m=message.state_changed||message, v=m.view||m.state, t={...WORDS,...m.strings};\n  const active=!m.replay && m.status==='ongoing' && m.turn_of_player_indices?.includes(m.acting_for_player_index);\n  const click=active && message.event?.type==='tap'?message.event.id:'';\n  const local=previous?.turn===m.move_count && previous?.seat===m.acting_for_player_index?{...previous}:{turn:m.move_count,seat:m.acting_for_player_index};\n  const scene={pieces:[],targets:[],paths:[],controls:[],labels:[]};\n  let move;\n  const actor=i=>m.players?.[i]?.display_name||m.players?.[i]?.name||String(i+1);\n  const pen=(id,text,x,y,size=17,color='#f6f1d9')=>scene.labels.push({id,text:String(text),x,y,font_size:size,color});\n  const piece=(id,type,x,y,text='')=>scene.pieces.push({id,type,board:'play',position:{x,y},text:String(text),actions:[]});\n  const line=(id,coords,color,width=3)=>scene.paths.push({id,points:coords.map(([x,y])=>({x,y})),color,width});\n  const keyOf=a=>Object.entries(a).map(([k,v])=>k+'_'+v).join('_');\n  function button(id,label,action){\n   if(!active)return;\n   scene.controls.push({id,kind:'button',label});\n   if(click===id && action)move=action;\n  }\n  function target(id,x,y,size,label,action){\n   if(!active)return;\n   scene.targets.push({id,board:'play',position:{x,y},asset:'ring',aria_label:String(label),hit_area:{x:-size/2,y:-size/2,width:size,height:size}});\n   if(click===id && action)move=action;\n  }\n  function choice(a,label){button(keyOf(a),label,a);}\n    const player=v.active, mode=local.mode||'beginner', first=local.first||0;\n  pen('status',v.phase==='over'?v.draw?t.draw:t.win+' · '+actor(v.winner):actor(player)+' · '+t[v.phase],20,14,23);\n  const gx=c=>149+c*83,gy=r=>117+r*57;\n  for(let col=0;col<5;col++){\n   line('shaft_'+col,[[gx(col),85],[gx(col),552]],col===v.pending_column?'#f8c47a':'#76939a',7);\n   for(let row=0;row<8;row++){\n    const cell=row*5+col,n=v.board[cell],x=gx(col),y=gy(row);\n    piece('socket_'+cell,n?'metal'+((n-1)%2):'socket',x,y,n>=3?'◆':n===1?'●':n===2?'✦':'');\n    if(v.legal_cells.includes(cell)){\n     const heavy=v.can_heavy && (!v.can_normal||!!local.heavy);\n     target('cell_'+cell,x,y,47,t.place+' '+(row+1)+' / '+(col+1),{type:'place',cell,heavy});\n    }\n   }\n  }\n  line('axis',[[102,316],[520,316]],'#e7b77d',3);\n  if(v.phase==='setup'){\n   button('mode',t[mode]);if(click==='mode')local.mode=mode==='beginner'?'expert':'beginner';\n   button('first',t.first+' '+actor(first));if(click==='first')local.first=1-first;\n   choice({type:'start',mode,starter:first},t.start);\n  }\n  if(v.phase==='place'&&v.can_heavy&&v.can_normal){\n   button('weight',local.heavy?t.heavy:t.normal);if(click==='weight')local.heavy=!local.heavy;\n  }\n  if(v.phase==='spin'){\n   const power=local.power??90,dir=local.dir||1;\n   for(const delta of [-10,-1,1,10]){\n    const id='power_'+(delta<0?'m':'p')+Math.abs(delta);button(id,(delta>0?'+':'')+delta);\n    if(click===id)local.power=Math.max(1,Math.min(100,power+delta));\n   }\n   button('direction',dir===1?'↻':'↺');if(click==='direction')local.dir=-dir;\n   choice({type:'spin',strength:power,direction:dir},t.spin+' '+power+'% '+(dir===1?'↻':'↺'));\n  }\n  for(let i=0;i<2;i++)pen('stock_'+i,actor(i).slice(0,14)+'   '+(i?'✦':'●')+' '+v.normal_left[i]+'   ◆ '+(v.heavy_left[i]?1:0),32+i*308,578,18,COLORS[i]);\n  if(v.last_spin.column>=0)pen('spinResult',t.turns+' '+v.last_spin.rotations+'   '+(v.last_spin.qualified?'✓':'↻')+'    '+(v.last_spin.flipped?'⇅':'↔'),32,622,18);\n\n  return {scene,local_state:local,...(move?{make_move:move}:{})};\n }\n};\n"
+    "ui_code": "const WORDS={\"title\": \"Pendulum Foundry\", \"goal\": \"Line up four metal seals on a rack of rotating shafts.\", \"setup\": \"Prepare the rack\", \"place\": \"Fit a seal\", \"spin\": \"Turn shaft\", \"beginner\": \"Open rack\", \"expert\": \"Split rack\", \"first\": \"First artisan\", \"start\": \"Start shift\", \"normal\": \"Standard seal\", \"heavy\": \"Weighted seal\", \"win\": \"Winner\", \"draw\": \"Draw\", \"turns\": \"Full rotations\", \"server_over\": \"This game has finished.\", \"server_wait\": \"Wait for your turn.\", \"server_choose\": \"Choose a valid action.\"};\nconst COLORS=[\"#efb288\", \"#a4ded5\", \"#e7b6d4\", \"#e6d48f\"];\n\nconst gameUI = {\n reduce(message, previous) {\n  const m=message.state_changed||message, v=m.view||m.state, t={...WORDS,...m.strings};\n  const active=!m.replay && m.status==='ongoing' && m.turn_of_player_indices?.includes(m.acting_for_player_index);\n  const click=active && message.event?.type==='tap'?message.event.id:'';\n  const local=previous?.turn===m.move_count && previous?.seat===m.acting_for_player_index?{...previous}:{turn:m.move_count,seat:m.acting_for_player_index};\n  const scene={pieces:[],targets:[],paths:[],controls:[],labels:[]};\n  let move;\n  const actor=i=>m.players?.[i]?.display_name||m.players?.[i]?.name||String(i+1);\n  const pen=(id,text,x,y,size=17,color='#f6f1d9')=>scene.labels.push({id,text:String(text),x,y,font_size:size,color});\n  const piece=(id,type,x,y,text='')=>scene.pieces.push({id,type,board:'play',position:{x,y},text:String(text),actions:[]});\n  const line=(id,coords,color,width=3)=>scene.paths.push({id,points:coords.map(([x,y])=>({x,y})),color,width});\n  const keyOf=a=>Object.entries(a).map(([k,v])=>k+'_'+v).join('_');\n  function button(id,label,action){\n   if(!active)return;\n   scene.controls.push({id,kind:'button',label});\n   if(click===id && action)move=action;\n  }\n  function target(id,x,y,size,label,action){\n   if(!active)return;\n   scene.targets.push({id,board:'play',position:{x,y},asset:'ring',aria_label:String(label),hit_area:{x:-size/2,y:-size/2,width:size,height:size}});\n   if(click===id && action)move=action;\n  }\n  function choice(a,label){button(keyOf(a),label,a);}\n    const player=v.active, mode=local.mode||'beginner', first=local.first||0;\n  pen('status',v.phase==='over'?v.draw?t.draw:t.win+' · '+actor(v.winner):actor(player)+' · '+t[v.phase],20,14,23);\n  const gx=c=>149+c*83,gy=r=>117+r*57;\n  for(let col=0;col<5;col++){\n   line('shaft_'+col,[[gx(col),85],[gx(col),552]],col===v.pending_column?'#f8c47a':'#76939a',7);\n   for(let row=0;row<8;row++){\n    const cell=row*5+col,n=v.board[cell],x=gx(col),y=gy(row);\n    piece('socket_'+cell,n?'metal'+((n-1)%2):'socket',x,y,n>=3?'◆':n===1?'●':n===2?'✦':'');\n    if(v.legal_cells.includes(cell)){\n     const heavy=v.can_heavy && (!v.can_normal||!!local.heavy);\n     target('cell_'+cell,x,y,47,t.place+' '+(row+1)+' / '+(col+1),{type:'place',cell,heavy});\n    }\n   }\n  }\n  line('axis',[[102,316],[520,316]],'#e7b77d',3);\n  if(v.phase==='setup'){\n   button('mode',t[mode]);if(click==='mode')local.mode=mode==='beginner'?'expert':'beginner';\n   button('first',t.first+' '+actor(first));if(click==='first')local.first=1-first;\n   choice({type:'start',mode,starter:first},t.start);\n  }\n  if(v.phase==='place'&&v.can_heavy&&v.can_normal){\n   button('weight',local.heavy?t.heavy:t.normal);if(click==='weight')local.heavy=!local.heavy;\n  }\n  if(v.phase==='spin'){\n   const power=local.power??90,dir=local.dir||1;\n   for(const delta of [-10,-1,1,10]){\n    const id='power_'+(delta<0?'m':'p')+Math.abs(delta);button(id,(delta>0?'+':'')+delta);\n    if(click===id)local.power=Math.max(1,Math.min(100,power+delta));\n   }\n   button('direction',dir===1?'↻':'↺');if(click==='direction')local.dir=-dir;\n   choice({type:'spin',strength:power,direction:dir},t.spin+' '+power+'% '+(dir===1?'↻':'↺'));\n  }\n  for(let i=0;i<2;i++)pen('stock_'+i,actor(i).slice(0,14)+'   '+(i?'✦':'●')+' '+v.normal_left[i]+'   ◆ '+(v.heavy_left[i]?1:0),32+i*308,578,18,COLORS[i]);\n  if(v.last_spin.column>=0)pen('spinResult',t.turns+' '+v.last_spin.rotations+'   '+(v.last_spin.qualified?'✓':'↻')+'    '+(v.last_spin.flipped?'⇅':'↔'),32,622,18);\n\n  return {scene,local_state:local,...(move?{make_move:move}:{})};\n }\n};\n"
   },
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><p>Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.</p>",
@@ -5388,6 +5389,7 @@
         "win": "Ganador",
         "draw": "Empate",
         "turns": "Vueltas completas",
+        "server_over": "La partida ha terminado.",
         "server_wait": "Espera tu turno.",
         "server_choose": "Elige una acción válida."
       },
@@ -5415,6 +5417,7 @@
         "win": "Victoire",
         "draw": "Égalité",
         "turns": "Tours complets",
+        "server_over": "La partie est terminée.",
         "server_wait": "Attendez votre tour.",
         "server_choose": "Choisissez une action valide."
       },
@@ -5442,6 +5445,7 @@
         "win": "Sieger",
         "draw": "Unentschieden",
         "turns": "Volle Umdrehungen",
+        "server_over": "Das Spiel ist beendet.",
         "server_wait": "Warte auf deinen Zug.",
         "server_choose": "Wähle eine gültige Aktion."
       },
@@ -5469,6 +5473,7 @@
         "win": "Vitória",
         "draw": "Empate",
         "turns": "Voltas completas",
+        "server_over": "O jogo terminou.",
         "server_wait": "Aguarde sua vez.",
         "server_choose": "Escolha uma ação válida."
       },
@@ -5496,6 +5501,7 @@
         "win": "胜者",
         "draw": "平局",
         "turns": "完整转数",
+        "server_over": "游戏结束。",
         "server_wait": "请等待回合。",
         "server_choose": "请选择有效行动。"
       },
@@ -5523,6 +5529,7 @@
         "win": "विजेता",
         "draw": "बराबरी",
         "turns": "पूरे चक्कर",
+        "server_over": "खेल समाप्त हो गया।",
         "server_wait": "अपनी बारी की प्रतीक्षा करें।",
         "server_choose": "मान्य चाल चुनें।"
       },
@@ -5550,6 +5557,7 @@
         "win": "الفائز",
         "draw": "تعادل",
         "turns": "الدورات الكاملة",
+        "server_over": "انتهت اللعبة.",
         "server_wait": "انتظر دورك.",
         "server_choose": "اختر حركة صالحة."
       },
