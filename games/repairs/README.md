@@ -35,6 +35,13 @@ changed source for games whose full packages are maintained in the catalog.
 | Chaturaji | 4 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
 | Dara | 4 | `a3d6d097-216d-4c8e-aa8c-16cc3d8c2d10` |
 | Parcheesi | 4 | `cfc7c8bd-ce8f-4399-a6ab-f51237f438d0` |
+| Ouk Chatrang | 4 | `c867fdb8-3f5c-449d-a438-708e82a99613` |
+| Jungle | 6 | `b2fd2252-182a-4946-b61f-e687acb2b825` |
+| Janggi | 4 | `544109aa-ca2e-4ee3-b057-8d6165708992` |
+| Shatar | 4 | `a80478f8-b0be-4a4a-96aa-fbb5a3427c4c` |
+| Chu Shogi | 4 | `90645e1d-9893-4502-a489-f3a448e22eaf` |
+| Chaturanga | 6 | `578a73cd-2ba0-4da5-bc14-6fb233fe6a70` |
+| Makruk | 6 | `06970fa5-bfbe-47d8-8adb-0735ea322f64` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
