@@ -212,7 +212,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     let explicit=authored.animations!==undefined;
     let tracks=reverse ? undefined : incomingTracks;
     let timeline=authored.timeline;
-    const animateOwnPaths=boardPresentation?.animateOwnPaths??spec.motion?.animate_own;
+    const animateOwnPaths=boardPresentation?.animateOwnPaths;
     if (!timeline && authored.animations && (groupScene || historyStep)) {
       timeline={key:'transforms',steps:[historyStep ? authored.animations : authored.animations.filter(a=>tracks?.has(a.piece_id))]};
     } else if (!timeline && !authored.animations && authored.last_move_animations && (groupScene || historyStep)) {

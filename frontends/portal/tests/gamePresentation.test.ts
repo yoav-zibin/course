@@ -11,7 +11,7 @@ import replacement from '../src/game/reviewedBackgammon.json';
 import connectFourReplacement from '../src/game/reviewedConnectFour.json';
 import {backgammonMatchPresentation} from '../src/game/backgammonMatchPresentation';
 import type {Piece,StateMessage} from '../src/game/types';
-import {chessMatchPresentation,connectFourMatchPresentation} from '../src/game/matchBoardLayout';
+import {chessMatchPresentation,connectFourMatchPresentation,matchBoardPresentation,MONOPOLY_CITY_GAME_ID} from '../src/game/matchBoardLayout';
 
 const root=resolve(import.meta.dirname,'../../..');
 const read=(name:string)=>JSON.parse(readFileSync(resolve(root,name),'utf8'));
@@ -21,10 +21,12 @@ const game=()=>({id:'5f5293c3-2a3a-4eec-b631-9debf59be0ca',version:1,
   server_code:readFileSync(resolve(root,'games/declarative/backgammon.server.js'),'utf8'),
   declarative_ui:read('tests/fixtures/declarative/backgammon-v1-ui.json')});
 
-test('Chess and Connect Four opt into own move paths while Backgammon stays immediate',()=>{
+test('Chess, Connect Four and Monopoly City opt into their own move paths',()=>{
   assert.equal(chessMatchPresentation(false).animateOwnPaths,true);
   assert.equal(chessMatchPresentation(true).animateOwnPaths,true);
   assert.equal(connectFourMatchPresentation.animateOwnPaths,true);
+  assert.equal(matchBoardPresentation(MONOPOLY_CITY_GAME_ID,false)?.animateOwnPaths,true);
+  assert.equal(matchBoardPresentation('other-game',false),undefined);
   assert.equal(backgammonMatchPresentation?.animateOwnPaths,undefined);
 });
 

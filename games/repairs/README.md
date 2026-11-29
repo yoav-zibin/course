@@ -15,6 +15,7 @@ changed source for games whose full packages are maintained in the catalog.
 | Battleship | 3 | `c0db7c63-6643-4643-91c6-c22f4f0a0ced` |
 | Chess | 5 | `5ceeb4a4-da2f-4218-884e-d485968d9c78` |
 | Alhambra | 5 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
+| Alhambra | 6 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 | Clue Master Detective | 3 | `440d928a-1ea4-4725-b791-3a3fb2f8c0b2` |
 | Uno | 6 | `b167b753-0bde-4ce8-960b-063b658bcce4` |
 | Pig (30 points) | 4 | `e88b208a-a60f-47f2-954e-84fb2e03985a` |

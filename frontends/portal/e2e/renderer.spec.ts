@@ -44,26 +44,6 @@ test('opt-in live scene transitions respect actor and reduced motion',async({pag
   expect(await moves(page)).toEqual([]);
 });
 
-test('a game can opt in to showing the local player’s authored move path',async({page,request})=>{
-  const pkg={...spec(`const gameUI={
-    reduce(m){return {scene:{
-      pieces:[{id:'token',type:'token',board:'board',position:{cell:String(m.view.n)},aria_label:'Path token'}],
-      labels:[{id:'step',x:8,y:285,text:'Step '+m.view.n}],
-      controls:[{id:'roll',kind:'button',label:'Roll dice'}]
-    }}},
-    getLastMoveAnimations(view){return view.n===1?[{piece_id:'token',duration_ms:1500,path:[
-      {board:'board',position:{cell:'0'}},{board:'board',position:{cell:'1'}}
-    ]}]:[]}
-  };`),motion:{animate_own:true}};
-  await mount(page,request,pkg,state({move_count:0,view:{n:0}}));
-  const roll=page.getByRole('button',{name:'Roll dice'});
-  await expect(roll).toBeEnabled();
-  await send(page,state({move_count:1,view:{n:1},last_move_player_index:0}));
-  await expect(page.getByText('Step 1',{exact:true})).toBeVisible();
-  await expect(roll).toBeDisabled();
-  await expect(roll).toBeEnabled();
-});
-
 test('a coalesced computer batch paints its intermediate accepted boards in order',async({page,request})=>{
   const pkg={...spec(`const gameUI={reduce(message){const m=message.type==='ui_event'?message.state_changed:message;return {scene:{pieces:[{id:'token',type:'token',board:'board',position:{cell:String(m.view.n%12)},aria_label:'Batch token',actions:[]}],labels:[{id:'step',x:8,y:285,text:'Accepted step '+m.view.n}]}}}};`),motion:{move_ms:120}};
   await mount(page,request,pkg,state({move_count:0,view:{n:0},last_move_player_index:null}));
