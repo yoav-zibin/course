@@ -11,6 +11,10 @@ changed source for games whose full packages are maintained in the catalog.
 | Checkers | 3 | `04aad4ba-8cf6-4dd5-8d65-9dead4dab5ee` |
 | Checkers fade | 4 | `04aad4ba-8cf6-4dd5-8d65-9dead4dab5ee` |
 | Tic-Tac-Toe | 4 | `3a3c1981-77a3-4fc4-83c5-a37ff604c240` |
+| Poker | 4 | `52558ab7-e15e-4295-832a-31088ccd2ad1` |
+| Battleship | 3 | `c0db7c63-6643-4643-91c6-c22f4f0a0ced` |
+| Chess | 5 | `5ceeb4a4-da2f-4218-884e-d485968d9c78` |
+| Alhambra | 5 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -19,6 +23,8 @@ two-space indentation and a trailing newline. For Checkers, write the first
 image’s SVG to `cover.svg`. For Tic-Tac-Toe, serialize
 `declarative_ui.piece_types` to `piece_types.json` and the
 `all_state_public` field to `metadata.json`.
+For the other patches, extract the matching fields for the files listed in the diff.
+Serialize JSON with two-space indentation and unescaped Unicode.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and

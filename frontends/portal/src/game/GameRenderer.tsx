@@ -875,10 +875,16 @@ const TargetGraphic=memo(function TargetGraphic({target,spec,enabled,selected,on
 
 function SceneControl({control,enabled,dispatch}:{control:Control;enabled:boolean;dispatch:(event:UIEvent)=>void}) {
   const [draft,setDraft]=useState(String(control.value??'')),last=useRef<unknown>(control.value);
-  useEffect(()=>{setDraft(String(control.value??''));last.current=control.value;},[control.value]);
+  const [invalid,setInvalid]=useState(false);
+  const invalidLabel=control.min!==undefined&&control.max!==undefined
+    ? copyText('Enter a number from {min} to {max}.',{min:control.min,max:control.max})
+    : copyText('Enter a valid number.');
+  useEffect(()=>{if(invalid)recordDiagnosticLog('warn','visible_game_input_error',control.id);},[invalid,control.id]);
+  useEffect(()=>{setDraft(String(control.value??''));last.current=control.value;setInvalid(false);},[control.value,enabled]);
   const submit=()=>{
     const value=control.kind==='number'?Number(draft):draft;
-    if(control.kind==='number'&&(!draft.trim()||!validNumber(control,value))){setDraft(String(last.current??''));return;}
+    if(control.kind==='number'&&(!draft.trim()||!validNumber(control,value))){setInvalid(true);return;}
+    setInvalid(false);
     if(Object.is(last.current,value))return;
     last.current=value;dispatch({type:'change',id:control.id,value});
   };
@@ -887,7 +893,8 @@ function SceneControl({control,enabled,dispatch}:{control:Control;enabled:boolea
     <Text style={styles.fieldLabel}>{playerText(control.label)}</Text>
     {control.kind==='choice'?<ScrollView horizontal contentContainerStyle={styles.row}>{control.options?.map((option,index)=><Pressable key={index} accessibilityRole="radio" accessibilityState={{checked:Object.is(option.value,control.value),disabled:!enabled}} disabled={!enabled}
       onPress={()=>dispatch({type:'change',id:control.id,value:option.value})} style={[styles.tool,Object.is(option.value,control.value)&&styles.chosen,!enabled&&styles.disabled]}><Text style={styles.toolText}>{Object.is(option.value,control.value)?'✓ ':''}{playerText(option.label)}</Text></Pressable>)}</ScrollView>:
-      <TextInput accessibilityLabel={playerText(control.label)} editable={enabled} value={draft} maxLength={control.kind==='number'?undefined:8000} keyboardType={control.kind==='number'?'numeric':'default'} onChangeText={value=>setDraft(control.kind==='text'?Array.from(value).slice(0,4000).join(''):value)} onEndEditing={submit} onSubmitEditing={submit} style={[styles.input,!enabled&&styles.disabled]}/>}
+      <TextInput accessibilityLabel={playerText(control.label)} editable={enabled} value={draft} maxLength={control.kind==='number'?undefined:8000} keyboardType={control.kind==='number'?'numeric':'default'} onChangeText={value=>{setInvalid(false);setDraft(control.kind==='text'?Array.from(value).slice(0,4000).join(''):value);}} onEndEditing={submit} onSubmitEditing={submit} style={[styles.input,!enabled&&styles.disabled]}/>}
+    {invalid&&enabled&&<Text accessibilityRole="alert" style={styles.inputError}>{invalidLabel}</Text>}
   </View>;
 }
 
@@ -898,5 +905,6 @@ const styles=StyleSheet.create({
   tool:{minWidth:44,minHeight:44,maxWidth:'100%',flexShrink:1,paddingHorizontal:12,paddingVertical:11,borderRadius:10,borderWidth:1,borderColor:'#355469',backgroundColor:'#172f40',alignItems:'center',justifyContent:'center'},
   toolText:{color:'#eff8fc',fontSize:14,fontWeight:'600',flexShrink:1,minWidth:0,maxWidth:'100%'},disabled:{opacity:.4},pressed:{backgroundColor:'#2a5365'},chosen:{borderColor:'#a7e6ba',backgroundColor:'#225247'},
   floatingTools:{position:'absolute',bottom:0,left:0,right:0},tools:{gap:7},selectedLabel:{color:'#b9e4ce',fontSize:13},preview:{color:'#d0eab2',fontSize:13,minHeight:20},controls:{flexDirection:'row',flexWrap:'wrap',justifyContent:'center',alignItems:'center',gap:10,minWidth:0,maxWidth:'100%'},
+  inputError:{color:'#ffc8b9',fontSize:13},
   field:{gap:5,minWidth:130,maxWidth:'100%',flexGrow:1},fieldLabel:{color:'#cbdce5',fontSize:13},input:{borderWidth:1,borderColor:'#365165',backgroundColor:'#102635',borderRadius:9,minHeight:44,color:'#ffffff',paddingHorizontal:12},
 });

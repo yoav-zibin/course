@@ -3799,5 +3799,23 @@
     "pt": "O histórico de convites e recrutamento é mantido permanentemente após a exclusão de uma conta ou partida. Ele contém IDs internos de contas, partidas, convites e visitantes, relações de convite, eventos de conversão e datas. Não contém nomes, dados de contato, credenciais de acesso nem dados de solicitações ou rede.",
     "de": "Der Einladungs- und Rekrutierungsverlauf wird nach dem Löschen eines Kontos oder einer Partie dauerhaft aufbewahrt. Er enthält interne Konto-, Partien-, Einladungs- und Besucher-IDs, Einladungsbeziehungen, Konversionsereignisse und Zeitstempel. Er enthält keine Namen, Kontaktdaten, Anmeldedaten oder Anfrage- und Netzwerkdaten.",
     "es": "El historial de invitaciones y reclutamiento se conserva permanentemente tras eliminar una cuenta o partida. Contiene identificadores internos de cuentas, partidas, invitaciones y visitantes, relaciones de invitación, eventos de conversión y fechas. No contiene nombres, datos de contacto, credenciales de acceso ni datos de solicitudes o red."
+  },
+  "Enter a number from {min} to {max}.": {
+    "es": "Introduce un número entre {min} y {max}.",
+    "fr": "Saisissez un nombre entre {min} et {max}.",
+    "de": "Gib eine Zahl zwischen {min} und {max} ein.",
+    "pt": "Insira um número entre {min} e {max}.",
+    "zh": "请输入 {min} 到 {max} 之间的数字。",
+    "hi": "{min} से {max} तक की संख्या दर्ज करें।",
+    "ar": "أدخل رقمًا بين {min} و{max}."
+  },
+  "Enter a valid number.": {
+    "es": "Introduce un número válido.",
+    "fr": "Saisissez un nombre valide.",
+    "de": "Gib eine gültige Zahl ein.",
+    "pt": "Insira um número válido.",
+    "zh": "请输入有效数字。",
+    "hi": "मान्य संख्या दर्ज करें।",
+    "ar": "أدخل رقمًا صالحًا."
   }
 }

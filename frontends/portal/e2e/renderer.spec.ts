@@ -96,6 +96,19 @@ test('shared renderer isolates game code, guards replay, hides private identity 
   await page.screenshot({path:info.outputPath('shared-renderer.png'),fullPage:true});
 });
 
+test('number controls explain an out-of-range value and accept a corrected value',async({page,request})=>{
+  await mount(page,request);
+  const amount=page.getByRole('textbox',{name:'Amount',exact:true});
+  await amount.fill('6');
+  await amount.press('Enter');
+  await expect(page.getByRole('alert')).toHaveText('Enter a number from 1 to 5.');
+  await expect.poll(()=>moves(page)).toEqual([]);
+  await amount.fill('5');
+  await amount.press('Enter');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect.poll(()=>moves(page)).toEqual([{event:{type:'change',id:'amount',value:5}}]);
+});
+
 test('board controls stay above the canvas and hexes and graph targets use board-matched shapes',async({page,request})=>{
   const pkg={
     format:'buildplay-ui',version:1,viewport:{width:400,height:300},
