@@ -14,6 +14,7 @@ changed source for games whose full packages are maintained in the catalog.
 | Poker | 4 | `52558ab7-e15e-4295-832a-31088ccd2ad1` |
 | Battleship | 3 | `c0db7c63-6643-4643-91c6-c22f4f0a0ced` |
 | Chess | 5 | `5ceeb4a4-da2f-4218-884e-d485968d9c78` |
+| Chess | 6 | `5ceeb4a4-da2f-4218-884e-d485968d9c78` |
 | Alhambra | 5 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 | Alhambra | 6 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 | Clue Master Detective | 3 | `440d928a-1ea4-4725-b791-3a3fb2f8c0b2` |
