@@ -1699,6 +1699,12 @@ def portal() -> FileResponse:
     return FileResponse(_STATIC_DIR / "app/index.html")
 
 
+@debug_router.get("/portal-entry.json", include_in_schema=False)
+def current_portal_entry() -> FileResponse:
+    # This URL is outside the service worker's precached app directory.
+    return FileResponse(_STATIC_DIR / "app/entry.json", headers={"Cache-Control": "no-store"})
+
+
 @debug_router.get("/invite/{code}")
 def match_invite_link(code: str) -> FileResponse:
     """Keep the invite path intact for browser routing and native app links."""

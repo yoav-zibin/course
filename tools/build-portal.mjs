@@ -13,6 +13,13 @@ const out=path.join(app,'.expo',`web-build-${process.pid}`);
 const build=spawnSync(process.execPath,[path.join(app,'node_modules/expo/bin/cli'),'export','--platform','web','--output-dir',out],{cwd:app,stdio:'inherit',env:{...process.env,CI:'1'}});
 if(build.status!==0)process.exit(build.status||1);
 let html=readFileSync(path.join(out,'index.html'),'utf8');
+const startup=readFileSync(path.join(root,'tools/portal-startup.js'),'utf8');
+html=html.replace(/<script(?=\s[^>]*\bsrc="\/static\/app\/_expo\/static\/js\/web\/)/g,
+  '<script data-portal-entry');
+if(!html.includes('<head>')||!html.includes('<script data-portal-entry ')){
+  throw new Error('Web export must include a head and a marked startup script');
+}
+html=html.replace('<head>','<head><script>'+startup+'</script>');
 html=html.replace('</head>','<meta name="theme-color" content="#10141f"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/static/app/manifest.webmanifest"><link rel="apple-touch-icon" href="/static/portal-icon-180.png"></head>');
 writeFileSync(path.join(out,'index.html'),html);
 const scripts=[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(match=>match[1]);
