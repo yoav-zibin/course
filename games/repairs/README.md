@@ -23,6 +23,18 @@ changed source for games whose full packages are maintained in the catalog.
 | American Mahjong | 4 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | Monopoly City | 4 | `1a94829a-e417-4c3f-b344-c6581412dcb7` |
 | Quoridor | 2 | `9edbc3e1-03d3-4a05-9861-ad64372bd133` |
+| Yut Nori | 4 | `d6b9ecb6-957f-4d1f-8d50-f999faf91047` |
+| Shatranj | 4 | `69f949b3-80f8-4022-824a-19957dc2cbad` |
+| Tantrix | 2 | `d823dfb0-7629-40f4-8ac2-25e2251a0b89` |
+| Junqi | 3 | `f39c5a1c-99cd-4e45-abf0-2c396dd18972` |
+| Elder Sign | 4 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
+| Samurai | 3 | `6ab87318-7e51-495c-981e-5de9065fc290` |
+| Banqi | 4 | `4d5a12b7-ff99-4b8a-890f-aea9315edd4f` |
+| All Fives | 4 | `c7d6cbeb-e209-4260-a1b5-fcb0cf14ed0e` |
+| Guandan | 3 | `50ebb440-5eda-4cd8-85f2-c171e28f8e88` |
+| Chaturaji | 4 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
+| Dara | 4 | `a3d6d097-216d-4c8e-aa8c-16cc3d8c2d10` |
+| Parcheesi | 4 | `cfc7c8bd-ce8f-4399-a6ab-f51237f438d0` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
