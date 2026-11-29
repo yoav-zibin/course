@@ -21,6 +21,7 @@ changed source for games whose full packages are maintained in the catalog.
 | Codenames | 3 | `43c459a8-10f6-42ff-a147-32a16eb1d916` |
 | American Mahjong | 4 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | Monopoly City | 4 | `1a94829a-e417-4c3f-b344-c6581412dcb7` |
+| Quoridor | 2 | `9edbc3e1-03d3-4a05-9861-ad64372bd133` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
