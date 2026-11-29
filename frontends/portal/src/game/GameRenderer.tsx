@@ -212,6 +212,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     let explicit=authored.animations!==undefined;
     let tracks=reverse ? undefined : incomingTracks;
     let timeline=authored.timeline;
+    const animateOwnPaths=boardPresentation?.animateOwnPaths??spec.motion?.animate_own;
     if (!timeline && authored.animations && (groupScene || historyStep)) {
       timeline={key:'transforms',steps:[historyStep ? authored.animations : authored.animations.filter(a=>tracks?.has(a.piece_id))]};
     } else if (!timeline && !authored.animations && authored.last_move_animations && (groupScene || historyStep)) {
@@ -221,13 +222,13 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     let timelineDuration:number|undefined;
     let animate = explicit
       ? !!tracks?.size && (stateChange?animateSceneUpdate(lastPaint.current,message,publicView):!!lastPaint.current&&canMove(message,sent.current))
-      : stateChange && (animations===null?animateUpdate(lastPaint.current,message):animateLastMove(lastPaint.current,message,boardPresentation?.animateOwnPaths,publicView));
+      : stateChange && (animations===null?animateUpdate(lastPaint.current,message):animateLastMove(lastPaint.current,message,animateOwnPaths,publicView));
     if (timeline) {
       const plan=compileTimeline(spec,reverse?raw:previous?.scene??{},reverse?previous!.scene:raw,timeline,reverse);
       const fresh=authored.timeline ? lastTimelineKey.current!==authored.timeline.key :
         authored.animations ? !!tracks?.size : true;
       const eligible=authored.last_move_animations && !authored.timeline && !authored.animations
-        ? animateLastMove(lastPaint.current,message,boardPresentation?.animateOwnPaths,publicView)
+        ? animateLastMove(lastPaint.current,message,animateOwnPaths,publicView)
         : stateChange ? animateSceneUpdate(lastPaint.current,message,publicView) : !!lastPaint.current && canMove(message,sent.current);
       animate=!!plan.tracks.size && (historyStep || (fresh && eligible));
       tracks=plan.tracks;

@@ -19,6 +19,8 @@ changed source for games whose full packages are maintained in the catalog.
 | Uno | 6 | `b167b753-0bde-4ce8-960b-063b658bcce4` |
 | Pig (30 points) | 4 | `e88b208a-a60f-47f2-954e-84fb2e03985a` |
 | Codenames | 3 | `43c459a8-10f6-42ff-a147-32a16eb1d916` |
+| American Mahjong | 4 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
+| Monopoly City | 4 | `1a94829a-e417-4c3f-b344-c6581412dcb7` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
