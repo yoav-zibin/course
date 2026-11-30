@@ -29,7 +29,7 @@ EXAMPLE_IDS = (
     "tictactoe", "connect4", "reversi", "nim", "mancala", "gomoku", "hex",
     "domineering", "memory", "pig", "backgammon", "battleship", "checkers",
     "chess", "four_player_chess", "quoridor", "crazy_eights", "go_fish",
-    "hearts", "spades", "guess_who",
+    "hearts", "spades", "guess_who", "go_9", "go_13", "go_19",
 )
 EXAMPLE_DIRECTORY = Path(__file__).with_name("games") / "declarative"
 _SPEC_VALIDATOR = Draft202012Validator(SCHEMA, registry=Registry())

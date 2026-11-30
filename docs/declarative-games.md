@@ -1062,6 +1062,7 @@ With the checkout importable as `game_platform` and dependencies installed:
 ```sh
 python -m game_platform.tools.build_declarative_examples
 python -m game_platform.tools.build_declarative_backgammon
+python -m game_platform.tools.build_declarative_go
 python -m game_platform.tools.build_edge_games
 node tools/build_html_declarative_conversions.mjs
 python -m game_platform.tools.declarative_demo --port 8134
@@ -1073,6 +1074,11 @@ support local development and do not substitute for the publication gate.
 The scene playground can load the same examples from
 `GET /games/declarative/examples` and
 `GET /games/declarative/examples/{kind}`.
+
+The Go examples share one rules engine and one native presentation. Select
+`go_9`, `go_13` or `go_19` in the playground or publication tool. Two passes
+open area scoring. Players can mark dead groups, accept the same score or
+resume play. White receives 7.5 komi on each board.
 
 The checked-in examples contain **public example submission secrets**. Replace
 the secret with a new private value before beginning a real publication test
