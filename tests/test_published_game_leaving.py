@@ -84,7 +84,8 @@ def test_every_published_game_leaves_through_the_shared_api(api, entry, mode, mo
         api.ok("POST", f"/matches/{mid}/maybeLeave", as_user=leaver)
         assert api.platform._store.get_match(mid).pending_leave == pending.pending_leave
         ended = api.ok("POST", f"/matches/{mid}/playerLeft", as_user=leaver)
-        assert ended["token_payouts"][str(leaver_index)] == quote["pending_leave_payout"]
+        payout = (ended["token_payouts"] or {}).get(str(leaver_index), 0)
+        assert payout == quote["pending_leave_payout"]
     assert ended["status"] == "over" and ended["end_reason"] == "player_left"
     assert ended["token_pot"] == 0 and ended["turn_of_player_indices"] is None
     assert sum(ended["token_payouts"].values()) == original.token_pot

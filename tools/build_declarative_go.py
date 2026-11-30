@@ -9,7 +9,7 @@ from game_platform.game_logic import GameLogic
 PACKAGES = Path(__file__).resolve().parents[1] / 'games' / 'declarative'
 SIZES = (9, 13, 19)
 LOCALES = ('en', 'es', 'fr', 'de', 'pt', 'zh', 'hi', 'ar')
-TEXT = json.loads((PACKAGES / 'go.locales.json').read_text())
+TEXT = json.loads((PACKAGES / 'locales' / 'go.json').read_text())
 
 
 def object_schema(**properties):

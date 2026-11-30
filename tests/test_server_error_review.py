@@ -25,7 +25,8 @@ def test_failed_queue_preserves_pending_batch_and_continues_from_saved_window(
     old_end = "2026-11-28T16:51:15Z"
     (directory / f"{old_end}.reviewed.json").write_text("{}")
     now = dt.datetime(2026, 11, 30, 12, tzinfo=dt.timezone.utc)
-    event = {"jsonPayload": {"event": "game_function_timeout", "message": "private evidence"}}
+    private_message = "synthetic cloud log payload 2f498ab7"
+    event = {"jsonPayload": {"event": "game_function_timeout", "message": private_message}}
     results = iter([[event], []])
     windows = []
     queue_codes = iter([1, 0])
@@ -36,7 +37,7 @@ def test_failed_queue_preserves_pending_batch_and_continues_from_saved_window(
 
     def queue(args, **kwargs):
         assert args[:2] == ["codex", "queue"]
-        assert "private evidence" not in args[-2]
+        assert private_message not in args[-2]
         return subprocess.CompletedProcess(args, next(queue_codes), stdout="", stderr="")
 
     monkeypatch.setattr(review, "cloud_errors", read)
