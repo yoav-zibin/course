@@ -72,35 +72,39 @@ test('dragged bug control remains above native browser modals and fullscreen con
   await expect(page.getByRole('textbox',{name:'Bug or feature request',exact:true})).toBeVisible();
 });
 
-test('bug, menu and history icons drag as one remote and remain usable after narrow and landscape resizing',async({page,request,isMobile})=>{
+test('match menu stays at the top left while bug and history controls move and the viewport resizes',async({page,request,isMobile})=>{
   const owner=await createUser(request,uniqueName('Grouped control owner'));
   await loginAs(page,owner);await page.goto('/portal#local');
   await page.getByRole('button',{name:'Pass and play',exact:true}).click();
   const group=page.getByTestId('match-floating-controls'),bug=page.getByTestId('bug-report-button'),menu=page.getByTestId('match-menu-button');
   await expect(group).toBeVisible();await expect(menu).toHaveAttribute('aria-expanded','false');
-  async function assertPair(){
-    await expect(group.getByRole('button')).toHaveCount(7);
-    const whole=(await group.boundingBox())!,left=(await bug.boundingBox())!,right=(await menu.boundingBox())!;
-    expect(Math.abs(left.y-right.y)).toBeLessThan(1);
-    expect(Math.abs(left.x+left.width-right.x)).toBeLessThan(1);
+  async function assertControls(){
+    const fixed=(await menu.boundingBox())!;
+    expect(fixed.x).toBeGreaterThanOrEqual(0);expect(fixed.x).toBeLessThan(12);
+    expect(fixed.y).toBeGreaterThanOrEqual(0);expect(fixed.y).toBeLessThan(12);
+    await expect(group.getByRole('button')).toHaveCount(6);
+    const whole=(await group.boundingBox())!,bugBox=(await bug.boundingBox())!;
     for(const id of ['history-start','history-previous','history-play','history-next','history-end']){const button=(await page.getByTestId(id).boundingBox())!;expect(button.x).toBeGreaterThanOrEqual(whole.x);expect(button.x+button.width).toBeLessThanOrEqual(whole.x+whole.width);}
-    expect(left.x).toBeGreaterThanOrEqual(whole.x);expect(right.x+right.width).toBeLessThanOrEqual(whole.x+whole.width);
+    expect(bugBox.x).toBeGreaterThanOrEqual(whole.x);expect(whole.y).toBeGreaterThan(fixed.y+fixed.height);
     expect(whole.x).toBeGreaterThanOrEqual(0);expect(whole.y).toBeGreaterThanOrEqual(0);
     expect(whole.x+whole.width).toBeLessThanOrEqual(page.viewportSize()!.width);
     expect(whole.y+whole.height).toBeLessThanOrEqual(page.viewportSize()!.height);
     return whole;
   }
-  const initial=await assertPair();
+  const initial=await assertControls();
   await drag(page,bug,180,220,isMobile);
   await expect(menu).toHaveAttribute('aria-expanded','false');
   await expect(page.getByRole('textbox',{name:'Bug or feature request',exact:true})).toHaveCount(0);
-  const moved=await assertPair();expect(Math.abs(moved.y-initial.y)).toBeGreaterThan(30);
+  const moved=await assertControls();expect(Math.abs(moved.y-initial.y)).toBeGreaterThan(30);
   await drag(page,menu,page.viewportSize()!.width-1,page.viewportSize()!.height-1,isMobile);
-  await expect(menu).toHaveAttribute('aria-expanded','false');await assertPair();
+  await expect(menu).toHaveAttribute('aria-expanded','false');
+  expect(await assertControls()).toEqual(moved);
+  await drag(page,bug,0,0,isMobile);
+  await assertControls();
   for(const viewport of [{width:844,height:390},{width:320,height:480}]){
     await page.setViewportSize(viewport);
     await expect.poll(async()=>{const box=(await group.boundingBox())!;return box.x>=0&&box.y>=0&&box.x+box.width<=viewport.width&&box.y+box.height<=viewport.height;}).toBe(true);
-    await assertPair();
+    await assertControls();
     if(isMobile)await menu.tap();else await menu.click();
     await expect(menu).toHaveAttribute('aria-expanded','true');await expect(page.getByRole('dialog',{name:'Match menu',exact:true})).toBeVisible();await expect(page.getByTestId('portal-header')).toBeVisible();
     for(const id of ['history-start','history-previous','history-play','history-next','history-end'])await expect(page.getByTestId(id)).toBeDisabled();

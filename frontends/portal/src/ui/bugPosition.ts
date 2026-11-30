@@ -1,6 +1,7 @@
 import {useSyncExternalStore} from 'react';
 
 export const BUG_WIDTH=36, BUG_HEIGHT=32;
+export const MATCH_MENU_SIZE={width:44,height:44};
 export const MATCH_CONTROLS_WIDTH=80, MATCH_CONTROLS_HEIGHT=44;
 export const MATCH_HISTORY_WIDTH=280, MATCH_HISTORY_HEIGHT=64;
 export type BugPoint={x:number;y:number};
@@ -19,6 +20,10 @@ export function bugBounds(width:number,height:number,insets:Insets,origin:BugPoi
   const top=origin.y+Math.min(insets.top+2,Math.max(0,height-size.height));
   return {left,top,right:Math.max(left,origin.x+width-insets.right-5-size.width),
     bottom:Math.max(top,origin.y+height-insets.bottom-2-size.height)};
+}
+export function matchControlsBounds(width:number,height:number,insets:Insets,origin:BugPoint,size:{width:number;height:number}) {
+  // Reserve the top strip for the fixed match menu.
+  return bugBounds(width,height,{...insets,top:insets.top+MATCH_MENU_SIZE.height+4},origin,size);
 }
 export function clampBugPoint(point:BugPoint,bounds:BugBounds):BugPoint {
   return {x:clamp(point.x,bounds.left,bounds.right),y:clamp(point.y,bounds.top,bounds.bottom)};
