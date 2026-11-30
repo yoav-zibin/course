@@ -24,12 +24,19 @@ def load_repair(patch_name):
 def update_fields(game, repair):
     spec = copy.deepcopy(game["declarative_ui"])
     with tempfile.TemporaryDirectory() as working_dir:
-        ui = Path(working_dir) / "ui.js"
+        directory = Path(working_dir)
+        ui = directory / "ui.js"
+        server = directory / "server.js"
         ui.write_text(spec["ui_code"].rstrip("\n") + "\n", encoding="utf-8")
+        server_source = game["server_code"].rstrip("\n") + "\n"
+        server.write_text(server_source, encoding="utf-8")
         subprocess.run(["patch", "--batch", "--fuzz=0", "-p1", "-i", str(REPAIRS / repair["patch"])],
                        cwd=working_dir, check=True, stdout=subprocess.DEVNULL)
         spec["ui_code"] = ui.read_text(encoding="utf-8")
+        patched_server = server.read_text(encoding="utf-8")
     fields = {"declarative_ui": spec}
+    if patched_server != server_source:
+        fields["server_code"] = patched_server
     if strings := repair.get("strings"):
         (dictionary,) = re.findall(r"^const DICT = new Set\((\[[^\n]+\])\);$", game["server_code"], re.MULTILINE)
         marker = "__RULES_DICTIONARY__"

@@ -149,6 +149,42 @@ def _dos_match_event(ui, message, frame, move):
     raise ValueError(f"Dos did not offer the completed move {move!r}")
 
 
+def _boggle_match_event(ui, message, frame, word):
+    letters = message["view"]["letters"]
+
+    def letter_path(path):
+        if len(path) == len(word):
+            return path
+        for cell, letter in enumerate(letters):
+            if letter != word[len(path)] or cell in path:
+                continue
+            if path:
+                row, col = divmod(path[-1], 4)
+                next_row, next_col = divmod(cell, 4)
+                if abs(row - next_row) > 1 or abs(col - next_col) > 1:
+                    continue
+            found = letter_path((*path, cell))
+            if found:
+                return found
+        return None
+
+    path = letter_path(())
+    if path is None:
+        raise ValueError(f"Boggle has no adjacent path for {word!r}")
+    ids = [f"pc_{cell}" for cell in path] + ["claim"]
+    if (frame.get("local_state") or {}).get("path"):
+        ids.insert(0, "clear")
+    for ident in ids:
+        event = {"type": "tap", "id": ident}
+        if event not in offered_events(frame["scene"]):
+            raise ValueError(f"Boggle did not offer {ident!r} while spelling {word!r}")
+        frame = ui.reduce({"type": "ui_event", "event": event,
+                           "state_changed": message}, frame.get("local_state"))
+    if frame.get("make_move") != {"word": word}:
+        raise ValueError(f"Boggle did not emit the claim for {word!r}")
+    return frame
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -157,6 +193,9 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     best-first search over distinct local states. Events whose IDs mention the
     move's values are tried first; the reducer must still emit the exact move.
     """
+    if (isinstance(move, dict) and isinstance(move.get("word"), str)
+            and (message.get("view") or {}).get("mode") == "boggle"):
+        return _boggle_match_event(ui, message, frame, move["word"])
     if (isinstance(move, dict) and move.get("type") == "match" and
             any(event["id"].startswith("dos_hand_") for event in offered_events(frame["scene"]))):
         return _dos_match_event(ui, message, frame, move)
