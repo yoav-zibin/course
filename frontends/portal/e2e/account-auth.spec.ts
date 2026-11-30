@@ -1,3 +1,4 @@
+import {createHash, randomBytes} from 'node:crypto';
 import {test,expect} from '@playwright/test';
 import {createUser} from './helpers';
 import {seedAccounts,verifiedSignInFixtures} from './auth-fixtures';
@@ -95,4 +96,42 @@ test('switching saved accounts requires logout and explicit signed-out state sur
   await expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(bob.display_name);
   await page.getByRole('button',{name:'Account menu',exact:true}).click();await expect(page.getByRole('heading',{name:bob.display_name,exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:`Sign in as ${alice.display_name}`,exact:true})).toHaveCount(0);
+});
+
+test('app login confirms the selected account and leaves a direct return link', async ({page, request}) => {
+  const verifier = randomBytes(32).toString('hex');
+  const challenge = createHash('sha256').update(verifier).digest('hex');
+  const started = await request.post('/auth/app-sessions', {data: {challenge}});
+  expect(started.status()).toBe(201);
+  const {session_id: session, login_url: loginUrl} = await started.json();
+  const user = await createUser(request, 'App login fixture');
+  await verifiedSignInFixtures(page, [user]);
+  let confirmations = 0;
+  page.on('request', req => {
+    if (new URL(req.url()).pathname === `/auth/app-sessions/${session}/complete`) confirmations++;
+  });
+
+  const login = new URL(loginUrl);
+  await page.goto(login.pathname + login.hash);
+  await page.getByRole('button', {name: 'Log in to continue', exact: true}).click();
+  await page.evaluate(id => { (window as any).__testGoogle.token = id; }, user.id);
+  await page.getByRole('button', {name: 'Test Google sign-in', exact: true}).click();
+  const confirm = page.getByRole('button', {name: `Continue as ${user.display_name}`, exact: true});
+  await expect(confirm).toBeVisible();
+  expect(confirmations).toBe(0);
+
+  await confirm.click();
+  const link = page.getByRole('link', {name: 'Open BuildPlay', exact: true});
+  await expect(link).toBeVisible();
+  await expect(link).not.toHaveAttribute('target', '_blank');
+  expect(confirmations).toBe(1);
+  const callback = new URL((await link.getAttribute('href'))!);
+  expect(callback.protocol).toBe('buildplay:');
+  expect(callback.hostname).toBe('auth');
+  expect(callback.searchParams.get('session')).toBe(session);
+  const exchanged = await request.post(`/auth/app-sessions/${session}/exchange`, {
+    data: {verifier, code: callback.searchParams.get('code')},
+  });
+  expect(exchanged.ok()).toBe(true);
+  expect((await exchanged.json()).user_id).toBe(user.id);
 });

@@ -25,11 +25,44 @@ import {ErrorBoundary} from './ui/ErrorBoundary';
 import {readLocalUiTest} from './platform/legacy';
 import {notificationTarget} from './core/notifications';
 import {playerLink} from './core/links';
+import {callbackCode} from './platform/browser-login-protocol';
 import type {InAppNotification} from './core/types';
 import {useNotificationDelivery} from './ui/useNotificationDelivery';
 import {NotificationInbox, NotificationItem, NotificationPrompt} from './ui/Notifications';
 import {PortalHeader} from './ui/PortalHeader';
 import {useMatchHistory,type MatchHistoryController} from './ui/matchHistory';
+
+function AppLoginHandoff({session, accountName, onLogin, complete}: {
+  session: string;
+  accountName?: string;
+  onLogin: () => void;
+  complete: () => Promise<{callback_url: string}>;
+}) {
+  const [callback, setCallback] = useState('');
+  const [error, setError] = useState('');
+  return <Card>
+    <Title small>{copyText('Continue to the BuildPlay app')}</Title>
+    {error && <Notice error>{error}</Notice>}
+    {callback ? React.createElement('a', {
+      href: callback,
+      style: {alignSelf: 'flex-start', color: colors.ink, backgroundColor: colors.accent,
+        padding: '12px 16px', borderRadius: 8, fontWeight: 700},
+    }, copyText('Open BuildPlay')) : <>
+      <Copy muted>{copyText('Confirm the account you want to use in the app. Your password stays out of the browser callback link.')}</Copy>
+      <Button onPress={async () => {
+        if (!accountName) { onLogin(); return; }
+        setError('');
+        try {
+          const {callback_url: url} = await complete();
+          callbackCode(session, url);
+          setCallback(url);
+        } catch (error) {
+          setError(visibleErrorMessage(error) ?? '');
+        }
+      }}>{accountName ? copyText('Continue as {v0}', {v0: accountName}) : copyText('Log in to continue')}</Button>
+    </>}
+  </Card>;
+}
 
 function PortalApp({p,boardVisible,matchMenuOpen,onCloseMatchMenu,history}: {p:ReturnType<typeof usePortal>;boardVisible:boolean;matchMenuOpen:boolean;onCloseMatchMenu:()=>void;history:MatchHistoryController}) {
   const {width,height} = useWindowDimensions();
@@ -81,9 +114,10 @@ function PortalApp({p,boardVisible,matchMenuOpen,onCloseMatchMenu,history}: {p:R
   };
   const receiveLink = async (raw: string | null, attributed=false) => {
     if(!raw)return;
+    const target=playerLink(raw,routeBase);
+    if (Platform.OS === 'web' && target?.kind === 'app-login') { setAppSession(target.id); return; }
     if(!attributed)await p.actions.rememberAttribution(raw);
-    const target=playerLink(raw,routeBase);if(!target)return;
-    if(target.kind==='app-login'){setAppSession(target.id);return;}
+    if(!target)return;
     if(target.kind==='invite')await openInvite(target.id);
     else if(target.kind==='match')await openMatch(target.id);
     else if(target.kind==='game')await openGame(target.id);
@@ -239,12 +273,18 @@ function PortalApp({p,boardVisible,matchMenuOpen,onCloseMatchMenu,history}: {p:R
     <AccountDeletionBanner/>
     {(!p.network || p.pending>0) && <Notice>{p.network ? t('ui.offline.online','Online') : t('ui.offline.offline','Offline')} · {p.pending} {copyText('pending saves')}. {p.localMatches.some(match=>match.saving_on_device)?copyText('Saving on this device…'):p.pending ? copyText('Your progress is saved locally and will sync to the cloud when connected.') : copyText('Downloaded single-player games keep working offline; progress syncs when you reconnect.')}</Notice>}
           {notificationBanner&&!inbox&&<View style={{gap:10}}><NotificationItem item={notificationBanner} onOpen={openNotification}/>{!gameVisible&&<Button compact secondary onPress={()=>setNotificationBanner(null)}>{copyText('Dismiss')}</Button>}</View>}
-          {appSession&&<Card><Title small>{copyText("Continue to the BuildPlay app")}</Title><Copy muted>{copyText("Confirm the account you want to use in the app. Your password stays out of the browser callback link.")}</Copy><Button onPress={()=>run(async()=>{if(!p.account){setAccount(true);return;}const result=await p.actions.request('POST',`/auth/app-sessions/${encodeURIComponent(appSession)}/complete`);await Linking.openURL(result.callback_url);setAppSession('');})}>{p.account?copyText("Continue as {v0}",{v0:p.account.display_name}):copyText("Log in to continue")}</Button></Card>}
     <NotificationPrompt inline={boardVisible}/>
   </>;
   const contentBody=<>
     {(notice || p.error) && <Notice error onDismiss={()=>{setNotice('');p.actions.clearError();}}>{notice || p.error}</Notice>}
     {p.storageError && <Notice error>{p.storageError}</Notice>}
+    {appSession && p.ready && <AppLoginHandoff
+      key={JSON.stringify([appSession, p.account?.id])}
+      session={appSession}
+      accountName={p.account?.display_name}
+      onLogin={() => setAccount(true)}
+      complete={() => p.actions.request('POST', `/auth/app-sessions/${encodeURIComponent(appSession)}/complete`)}
+    />}
     {showDetails&&extras}
     {pendingInvite&&!p.account&&invitePreview?.usable&&<Card><Title small>{copyText('You’re invited to play')}</Title><Copy muted>{copyText('Log in or continue as a guest to join this match.')}</Copy><Row><Button onPress={()=>setAccount(true)}>{copyText('Log in to join')}</Button><Button secondary onPress={()=>{p.actions.watchInvite();clearInvite();writeRoute(`match=${encodeURIComponent(invitePreview.match.id)}`);}}>{copyText('Watch match')}</Button></Row></Card>}
     {!p.ready || (openingLink && !p.selectedMatch && !p.error && screen==='matches') ? <View style={s.loading}><ActivityIndicator size="large" color={colors.accent}/><Copy muted>{copyText("Loading BuildPlay…")}</Copy></View>
