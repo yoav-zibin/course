@@ -647,8 +647,8 @@ export class PortalStore {
       await this.reloadData();guard();
       if(this.data.creations?.[selected.id])return;
     }
-    if (selected.localMode && !this.data.local[selected.id] && !await this.recoverOpenLocalMatch(selected.id)) return;
-    if (this.data.local[selected.id]) {
+    if (selected.localMode || this.data.local[selected.id]) {
+      if (!this.data.local[selected.id] && !await this.recoverOpenLocalMatch(selected.id)) return;
       if (!this.localOnly && this.state.account && isOnline()) {
         await this.sync(undefined,selected.id).catch(() => {}); guard();
         if (this.data.local[selected.id] && !needsCloudSave(this.data.local[selected.id]) && !this.data.conflicts[selected.id]) {
@@ -1133,8 +1133,9 @@ export class PortalStore {
   }
   async practiceMove(move:any,options:{waitForSave?:boolean}={}) {
     if(!this.state.account&&!this.localOnly)throw new Error(copyText('Log in to save your matches in the cloud.'));
-    const selected=this.state.selectedMatch as LocalMatch;
-    if(!selected||!this.data.local[selected.id])throw new Error('Choose a local match first');
+    const selected=this.state.selectedMatch as LocalMatch | null;
+    if(!selected)throw new Error('Choose a local match first');
+    if(!this.data.local[selected.id]&&(!selected.localMode||!await this.recoverOpenLocalMatch(selected.id)))return;
     if(this.state.replayIndex!==null||this.awaitingLocalHandoff(this.data.local[selected.id]))throw new Error('Return to the live board and confirm the next player is ready');
     const guard=this.capture(),owner=this.identity(),repository=this.repository;
     const started=performance.now(),packagePath=`/games/${selected.game_id}/versions/${selected.game_version}`;
