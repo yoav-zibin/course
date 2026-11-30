@@ -1,12 +1,12 @@
 # Game server errors and replay evidence
 
 Production game failures are reported in the protected Cloud Logging
-`game_platform` log. The game-server bug queue and its dedicated daily job
-are retired. Historical queue records remain available to data maintenance
-and account deletion. The existing error-log review job can use the same
-`game_function_timeout`, `game_function_memory`, `game_function_error` and
-`computer_illegal_move` events as before. An ordinary rejected human move
-is not a game failure.
+`game_platform` log. The former game-server bug queue is retired. Its
+historical records remain available to data maintenance and account deletion.
+The daily Cloud Logging review checks `game_function_timeout`,
+`game_function_memory`, `game_function_error`, `computer_illegal_move`,
+`unexpected_exception`, and `http_5xx`. Ordinary rejected human moves are
+logged at INFO.
 
 The summary contains the game and version, match, function, request ID when
 available, and error. A summary with a `replay_id` also identifies
@@ -44,3 +44,22 @@ Publish verified repairs to the same game through
 [`PATCH /games/{game_id}`](agent-game-import.md#updating-a-game), sending only
 changed fields and the update credential. Existing matches stay pinned to their
 original game version. Report affected live matches to the owner.
+
+## Daily repair
+
+The user timer runs at **07:00 UTC**. From a durable checkout, install it as
+the user with access to the Cloud project and the existing Codex thread.
+
+```bash
+python3 ops/monitoring/install_server_error_review.py \
+  --project <cloud-project-id> --thread-id <existing-codex-thread-id>
+systemctl --user list-timers buildplay-server-error-review.timer
+journalctl --user -u buildplay-server-error-review.service
+```
+
+The scanner resumes from the last private batch checkpoint. A fresh
+installation looks back seven days. The run queues Codex when new errors or
+pending batches need investigation. For a timeout, the review runs the original
+operation ten times sequentially before editing. Any attempt that exceeds the
+threshold or times out triggers an optimization attempt and another ten-run
+check of the candidate before publication.
