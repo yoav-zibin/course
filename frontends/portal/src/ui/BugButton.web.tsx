@@ -7,7 +7,7 @@ import {HistoryGlyph,historyButtons} from './HistoryGlyph';
 import type {MatchHistoryControls} from './matchHistory';
 import {copyText} from '../platform/i18n';
 import {bugButtonLabel,openBugReport} from './bugControl';
-import {BUG_HEIGHT,BUG_WIDTH,MATCH_MENU_SIZE,bugBounds,clampBugPoint,isBugDrag,matchControlsBounds,matchControlsSize,normalizedBugPoint,resolveBugPoint,setBugPosition,useBugPosition,type BugPoint} from './bugPosition';
+import {BUG_HEIGHT,BUG_WIDTH,bugBounds,clampBugPoint,isBugDrag,matchControlsSize,normalizedBugPoint,resolveBugPoint,setBugPosition,useBugPosition,type BugPoint} from './bugPosition';
 import {recordDiagnosticEvent} from '../core/diagnostics';
 import {createDragFrames} from '../core/dragFrames';
 /** A manual popover participates in the browser top layer. A z-index alone
@@ -20,9 +20,7 @@ export function BugButton({onMenuPress,menuExpanded=false,history}:{onMenuPress?
     x:window.visualViewport?.offsetLeft??0,y:window.visualViewport?.offsetTop??0});
   const [screen,setScreen]=useState(viewport);
   const grouped=Boolean(onMenuPress),size=grouped?matchControlsSize(screen.width,insets,Boolean(history)):{width:BUG_WIDTH,height:BUG_HEIGHT},controlWidth=size.width,controlHeight=size.height;
-  const bounds=(grouped?matchControlsBounds:bugBounds)(screen.width,screen.height,insets,screen,size);
-  const point=resolveBugPoint(saved??(grouped?{x:1,y:1}:null),bounds);
-  const menuBounds=bugBounds(screen.width,screen.height,insets,screen,MATCH_MENU_SIZE);
+  const bounds=bugBounds(screen.width,screen.height,insets,screen,{width:controlWidth,height:controlHeight}),point=resolveBugPoint(saved??(grouped?{x:1,y:1}:null),bounds);
   const current=useRef({bounds,point});current.current={bounds,point};
   const drag=useRef<{id:number;start:BugPoint;origin:BugPoint;next?:BugPoint}|null>(null),suppressClick=useRef(false);
   const control=useRef<HTMLDivElement>(null);
@@ -66,7 +64,7 @@ export function BugButton({onMenuPress,menuExpanded=false,history}:{onMenuPress?
     observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open','role','aria-modal']});
     return()=>{observer.disconnect();document.removeEventListener('fullscreenchange',changed);document.removeEventListener('toggle',changed,true);node.remove();};
   },[]);
-  const pointerHandlers=(activate:()=>void,disabled=false,movable=true)=>({
+  const pointerHandlers=(activate:()=>void,disabled=false)=>({
     onPointerDown:(event:React.PointerEvent<HTMLButtonElement>)=>{
       if(disabled||!event.isPrimary||event.button!==0)return;
       suppressClick.current=false;
@@ -80,7 +78,7 @@ export function BugButton({onMenuPress,menuExpanded=false,history}:{onMenuPress?
       if(!value.next&&!isBugDrag(dx,dy))return;
       value.next=clampBugPoint({x:value.origin.x+dx,y:value.origin.y+dy},current.current.bounds);
       suppressClick.current=true;event.preventDefault();
-      if(movable)dragFrames.move(value.next,moveControl);
+      dragFrames.move(value.next,moveControl);
     },
     onPointerUp:(event:React.PointerEvent<HTMLButtonElement>)=>{
       event.currentTarget.style.removeProperty('--press-background');
@@ -89,10 +87,8 @@ export function BugButton({onMenuPress,menuExpanded=false,history}:{onMenuPress?
       drag.current=null;suppressClick.current=true;event.preventDefault();
       dragFrames.finish('released');
       if(value.next||isBugDrag(dx,dy)){
-        if(movable){
-          const final=placeControl({x:value.origin.x+dx,y:value.origin.y+dy});
-          recordDiagnosticEvent('bug_control_moved',{x:Math.round(final.x),y:Math.round(final.y)});
-        }
+        const final=placeControl({x:value.origin.x+dx,y:value.origin.y+dy});
+        recordDiagnosticEvent('bug_control_moved',{x:Math.round(final.x),y:Math.round(final.y)});
       }else{
         // Touch gestures inside another modal do not always produce a browser
         // compatibility click. Complete the tap on the real pointer release.
@@ -106,22 +102,17 @@ export function BugButton({onMenuPress,menuExpanded=false,history}:{onMenuPress?
       const value=drag.current;if(value?.id!==event.pointerId)return;
       drag.current=null;suppressClick.current=true;
       dragFrames.finish('cancelled');
-      if(movable&&value.next)placeControl(value.next);
+      if(value.next)placeControl(value.next);
     },
     onClick:(event:React.MouseEvent<HTMLButtonElement>)=>{if(disabled||suppressClick.current&&event.detail!==0){suppressClick.current=false;event.preventDefault();event.stopPropagation();return;}activate();},
   });
   const buttonStyle:React.CSSProperties={flex:1,minWidth:0,height:grouped&&history?42:'100%',padding:0,display:'flex',alignItems:'center',justifyContent:'center',background:'var(--press-background, transparent)',border:0,borderRadius:7,cursor:'grab',touchAction:'none',userSelect:'none'};
-  const overlayStyle:React.CSSProperties={position:'absolute',boxSizing:'border-box',background:'#171c2a',border:'1px solid #3b4760',borderRadius:8,pointerEvents:'auto'};
-  return host?createPortal(<>
-    {onMenuPress&&<button type="button" data-testid="match-menu-button" aria-label={copyText('Match menu')} title={copyText('Match menu')}
-      aria-expanded={menuExpanded} {...pointerHandlers(onMenuPress,false,false)}
-      style={{...buttonStyle,...overlayStyle,background:'var(--press-background, #171c2a)',cursor:'pointer',
-        left:menuBounds.left,top:menuBounds.top,...MATCH_MENU_SIZE}}><MenuGlyph/></button>}
-    <div ref={control} data-testid={grouped?'match-floating-controls':undefined} dir="ltr"
-    style={{...overlayStyle,top:0,left:0,width:controlWidth,height:controlHeight,display:'flex'}}>
+  return host?createPortal(<div ref={control} data-testid={grouped?'match-floating-controls':undefined} dir="ltr"
+    style={{position:'absolute',top:0,left:0,width:controlWidth,height:controlHeight,boxSizing:'border-box',display:'flex',background:'#171c2a',border:'1px solid #3b4760',borderRadius:8,pointerEvents:'auto',zIndex:2147483647}}>
     <button type="button" data-testid="bug-report-button" aria-label={bugButtonLabel()} title={bugButtonLabel()} {...pointerHandlers(openBugReport)} style={buttonStyle}><BugGlyph/></button>
+    {onMenuPress&&<button type="button" data-testid="match-menu-button" aria-label={copyText('Match menu')} title={copyText('Match menu')} aria-expanded={menuExpanded} {...pointerHandlers(onMenuPress)} style={buttonStyle}><MenuGlyph/></button>}
     {grouped&&history&&historyButtons({...history,disabled:history.disabled||modalOpen}).map(control=><button key={control.id} type="button" data-testid={control.id} aria-label={control.label} title={control.label} disabled={control.disabled}
       {...pointerHandlers(()=>{recordDiagnosticEvent('press',{label:control.label});control.onPress();},control.disabled)} style={{...buttonStyle,opacity:control.disabled?.35:1,cursor:control.disabled?'default':'grab'}}><HistoryGlyph kind={control.kind}/></button>)}
     {grouped&&history&&<span data-testid="history-status" aria-live="polite" style={{position:'absolute',left:4,right:4,bottom:2,height:17,fontSize:11,lineHeight:'16px',textAlign:'center',color:'#b8c2d5',pointerEvents:'none',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{history.atEnd?copyText('Live board'):copyText('Replay · move {v0} of {v1}',{v0:history.position,v1:history.total})}</span>}
-  </div></>,host):null;
+  </div>,host):null;
 }
