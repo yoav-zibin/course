@@ -1,5 +1,9 @@
 {
   "platforms": ["apple", "android"],
-  "apple": { "modules": ["LegacyPortalModule"], "podspecPath": "LegacyPortal.podspec" },
+  "apple": {
+    "modules": ["LegacyPortalModule", "PortalGoogleSignInModule"],
+    "appDelegateSubscribers": ["PortalGoogleSignInSubscriber"],
+    "podspecPath": "LegacyPortal.podspec"
+  },
   "android": { "modules": ["com.buildplay.legacyportal.LegacyPortalModule"] }
 }

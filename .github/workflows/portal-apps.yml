@@ -199,6 +199,7 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" = edu.columbia.gameportal.starter
           test "$(/usr/libexec/PlistBuddy -c 'Print :FIREBASE_ANALYTICS_COLLECTION_ENABLED' "$app/Info.plist")" = false
           grep -aFq 'FIRAnalytics' "$app/BuildPlay"
+          grep -aFq 'PortalGoogleSignInSubscriber' "$app/BuildPlay"
           test -f "$app/main.jsbundle"
           python3 scripts/sign-ios-simulator.py "$app"
           ditto -c -k --sequesterRsrc --keepParent "$app" "$GITHUB_WORKSPACE/BuildPlay-simulator.zip"
@@ -298,6 +299,7 @@ jobs:
     timeout-minutes: 50
     env:
       IOS_PORTAL_BUNDLE_ID: ${{ vars.IOS_PORTAL_BUNDLE_ID }}
+      IOS_GOOGLE_CLIENT_ID: ${{ vars.IOS_GOOGLE_CLIENT_ID }}
       EXPO_PUBLIC_API_URL: https://buildplay.fun
       EXPO_PUBLIC_EAS_PROJECT_ID: ${{ vars.EXPO_PROJECT_ID }}
       BUILDPLAY_IOS_PUSH_ENABLED: ${{ vars.IOS_PUSH_ENABLED == 'true' && '1' || '0' }}
@@ -321,7 +323,9 @@ jobs:
       - name: Configure the production Firebase iOS client
         env:
           BUILDPLAY_IOS_GOOGLE_SERVICES_PLIST: ${{ secrets.IOS_GOOGLE_SERVICES_PLIST }}
-        run: python3 scripts/configure-ios-analytics.py
+        run: |
+          test -n "$IOS_GOOGLE_CLIENT_ID"
+          python3 scripts/configure-ios-analytics.py
       - run: npm ci
       - run: npx expo prebuild --platform ios --no-install --no-clean
       - working-directory: frontends/portal/ios
@@ -348,6 +352,17 @@ jobs:
           test ! -e "$archive_app/GoogleService-Info.plist"
           test "$(/usr/libexec/PlistBuddy -c 'Print :FIREBASE_ANALYTICS_COLLECTION_ENABLED' "$archive_app/Info.plist")" = false
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$archive_app/Info.plist")" = "${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}"
+          python3 - "$archive_app/Info.plist" <<'PYTHON'
+          import os, plistlib, sys
+
+          with open(sys.argv[1], "rb") as plist:
+              info = plistlib.load(plist)
+          client_id = os.environ["IOS_GOOGLE_CLIENT_ID"]
+          schemes = {scheme for entry in info["CFBundleURLTypes"] for scheme in entry["CFBundleURLSchemes"]}
+          assert info.get("GIDClientID") == client_id, "The archive is missing the iOS OAuth client."
+          assert ".".join(reversed(client_id.split("."))) in schemes, "The archive is missing the Google callback scheme."
+          assert "buildplay" in schemes, "The archive is missing the BuildPlay URL scheme."
+          PYTHON
           python3 "$GITHUB_WORKSPACE/scripts/verify-ios-distribution-sdk.py" "$archive_app"
       - name: Export IPA with existing cloud signing access
         env:

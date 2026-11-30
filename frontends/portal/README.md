@@ -79,8 +79,13 @@ builds and CI artifacts. Generated `android/`, `ios/` and web bundles are ignore
 - Existing bookmarks, invite links, installed PWA identity and old generated game
   documents retain narrow compatibility bridges. Those documents render through
   the shared React Native web renderer; there is no second board implementation.
-- Google sign-in on native uses the system browser and a short-lived proof-bound
-  handoff. Credentials and verifier values never enter callback URLs or games.
+- TestFlight uses the Google Sign-In iOS SDK and submits the Google ID token
+  to BuildPlay's existing account endpoint. Set `IOS_GOOGLE_CLIENT_ID` to the
+  iOS OAuth client for the build's bundle ID, in the same Google Cloud project
+  as the web OAuth client returned by `/auth/config`.
+  Android and iOS builds without that configuration use a system browser and a
+  short-lived proof-bound handoff. BuildPlay credentials and verifier values
+  never enter callback URLs or games.
 - Web push uses the backend Web Push subscription API. Android and iOS use
   `expo-notifications` and the Expo Push Service when the build has the platform
   credentials described below. The notification inbox and active-app updates

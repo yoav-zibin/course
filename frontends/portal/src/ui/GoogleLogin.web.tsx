@@ -1,9 +1,10 @@
 import {copyText} from '../platform/i18n';
 import React, {useEffect, useRef, useState} from 'react';
 import {Copy, Notice} from './components';
+import type {GoogleLoginProps} from './GoogleLogin';
 
 let loading: Promise<void> | null = null;
-export default function GoogleLogin({clientId,onToken}: {clientId:string;onToken:(token:string)=>Promise<unknown>;onBrowserLogin:()=>Promise<unknown>}) {
+export default function GoogleLogin({clientId,onToken}: GoogleLoginProps) {
   const holder=useRef<HTMLDivElement>(null),callback=useRef(onToken);callback.current=onToken;
   const [error,setError]=useState('');
   useEffect(()=>{let active=true;

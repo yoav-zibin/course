@@ -29,7 +29,7 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
   const allowed=!p.account||approvedLink===epoch;
   const act=async(task:()=>Promise<unknown>)=>{const own=current.current,rev=revision.current;setError('');try{await task();}catch(e){if(current.current===own&&current.current.visible&&revision.current===rev)setError(visibleErrorMessage(e)??'');}};
   const authGuard=()=>{const own=current.current,rev=revision.current;return()=>{if(current.current!==own||!own.visible||revision.current!==rev||p.account&&approvedLink!==own.epoch)throw new InactiveSignInError(copyText('This sign-in request is no longer active. Try again.'));};};
-  const authenticate=(task:(guard:()=>void)=>Promise<unknown>)=>{const dialog=current.current.dialog,guard=authGuard();return act(async()=>{guard();await task(guard);if(current.current.visible&&current.current.dialog===dialog)onClose();});};
+  const authenticate=(task:(guard:()=>void)=>Promise<unknown>)=>{const dialog=current.current.dialog,guard=authGuard();return act(async()=>{guard();const result=await task(guard);if(result!==false&&current.current.visible&&current.current.dialog===dialog)onClose();});};
   return <Dialog visible={visible} title={p.account?t('ui.auth.account','Your account'):t('ui.auth.log_in','Welcome to BuildPlay')} onClose={close}>
     {error&&<Notice error>{error}</Notice>}
     <Choices label={t('ui.language.label','Language')} value={p.locale} options={getLocales().map(item=>({value:item.code,label:item.native_name||item.name||item.code}))} onChange={value=>act(()=>p.actions.setLocale(value))}/>
@@ -55,7 +55,17 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
     {(!p.account||!p.account.linked?.length)&&<Copy small muted testID="verified-login-bonus">{t('ui.auth.verified_bonus','Get 10 tokens with your first verified login, then 10 on each later day you visit, up to 100 free tokens total. Days do not need to be consecutive. Guests receive no free tokens.')}</Copy>}
     {allowed&&methods.length>0&&<>
       <Choices label={t('ui.auth.login_method','Continue with')} value={selected} options={methods} onChange={value=>{++revision.current;setMethod(value);setIdentifier('');setVerification('');setCode('');setError('');}}/>
-      {selected==='google'?<GoogleLogin clientId={p.authConfig.google_client_id} onToken={token=>authenticate(guard=>p.actions.google(token,Boolean(p.account),guard))} onBrowserLogin={()=>authenticate(guard=>p.actions.browserLogin(Boolean(p.account),guard,true))}/>
+      {selected==='google'?<GoogleLogin
+        clientId={p.authConfig.google_client_id}
+        onToken={token=>authenticate(guard=>p.actions.google(token,Boolean(p.account),guard))}
+        onBrowserLogin={()=>authenticate(guard=>p.actions.browserLogin(Boolean(p.account),guard,true))}
+        onNativeLogin={getToken=>authenticate(async guard=>{
+          const token=await getToken();
+          if(token===null)return false;
+          guard();
+          await p.actions.google(token,Boolean(p.account),guard);
+        })}
+      />
       :selected==='guest'?<><Field label={t('ui.auth.display_name','Your name')} value={name} onChangeText={setName} maxLength={200} autoComplete="name"/><Button disabled={!name.trim()||!p.network} onPress={()=>authenticate(guard=>p.actions.guest(name.trim(),guard))}>{t('ui.auth.continue_guest','Continue as guest')}</Button></>
       :<><Field label={selected==='phone'?t('ui.auth.phone','Phone number'):t('ui.auth.email','Email')} value={identifier} onChangeText={setIdentifier} keyboardType={selected==='phone'?'phone-pad':'email-address'} autoComplete={selected==='phone'?'tel':'email'} autoCapitalize="none" editable={!verification}/>
         {!verification?<Row><Button disabled={!identifier.trim()||!p.network} onPress={()=>{const guard=authGuard();return act(async()=>{guard();const result=await p.actions.requestCode(selected as 'email'|'phone',identifier.trim());guard();setVerification(result.verification_id||result.id||identifier.trim());});}}>{t('ui.auth.send_code','Send verification code')}</Button>{selected==='phone'&&p.authConfig.phone_call_enabled&&<Button secondary disabled={!identifier.trim()} onPress={()=>{const guard=authGuard();return act(async()=>{guard();const result=await p.actions.requestCode('phone',identifier.trim(),'call');guard();setVerification(result.verification_id||result.id||identifier.trim());});}}>{copyText('Call me')}</Button>}</Row>

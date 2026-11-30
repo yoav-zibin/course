@@ -1,6 +1,10 @@
 import type { ExpoConfig } from 'expo/config';
 const projectId = process.env.EXPO_PUBLIC_EAS_PROJECT_ID || process.env.EAS_PROJECT_ID;
 const googleServicesFile = process.env.BUILDPLAY_GOOGLE_SERVICES_FILE;
+const iosGoogleClientId = process.env.IOS_GOOGLE_CLIENT_ID?.trim();
+if (iosGoogleClientId && !/^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(iosGoogleClientId)) {
+  throw new Error('IOS_GOOGLE_CLIENT_ID must be an iOS OAuth client ID.');
+}
 const iosPushEnabled = Boolean(projectId && process.env.BUILDPLAY_IOS_PUSH_ENABLED === '1');
 const androidVersionCodeValue = process.env.BUILDPLAY_ANDROID_VERSION_CODE ?? '2';
 const androidVersionCode = Number(androidVersionCodeValue);
@@ -12,8 +16,9 @@ const config: ExpoConfig = {
   orientation: 'default', userInterfaceStyle: 'dark', icon: './assets/icon.png',
   ios: { bundleIdentifier: process.env.IOS_PORTAL_BUNDLE_ID || 'edu.columbia.gameportal.starter', supportsTablet: true,
     associatedDomains: ['applinks:buildplay.fun'],
+    ...(iosGoogleClientId ? {scheme: iosGoogleClientId.split('.').reverse().join('.')} : {}),
     buildNumber: process.env.GITHUB_RUN_NUMBER ? `${process.env.GITHUB_RUN_NUMBER}.${process.env.GITHUB_RUN_ATTEMPT || '1'}` : '1',
-    infoPlist: { ITSAppUsesNonExemptEncryption: false, FIREBASE_ANALYTICS_COLLECTION_ENABLED: false,
+    infoPlist: { ...(iosGoogleClientId ? {GIDClientID: iosGoogleClientId} : {}), ITSAppUsesNonExemptEncryption: false, FIREBASE_ANALYTICS_COLLECTION_ENABLED: false,
       FirebaseAutomaticScreenReportingEnabled: false, GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED: false,
       GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS: false } },
   android: { package: process.env.BUILDPLAY_VARIANT === 'debug' ? 'fun.buildplay.debug' : 'fun.buildplay',
