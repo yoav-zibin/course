@@ -68,7 +68,7 @@ def index_config(namespace):
         },
         "feedback_targets": {"problem": "desc"},
         "game_server_bugs": {"examined": "order", "match_id": "order"},
-        "game_test_traces": {"submission_id": "order"},
+        "game_test_traces": {"kind": "order", "submission_id": "order"},
         "bug_reports": {"status": "order", "reporter_user_id": "order"},
         "jobs": {"due_at": "order", "match_id": "order"},
         "failed_jobs": {"match_id": "order"},

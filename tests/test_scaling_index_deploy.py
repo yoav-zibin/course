@@ -45,7 +45,10 @@ def test_game_test_queries_have_indexes_with_payload_indexing_disabled(operation
             ]
             for index in config['indexes']
         ), f'Missing production index for {operation}: {fields}'
-    assert set(overrides) == {'*', 'submission_id'}
+    assert overrides['kind']['indexes'] == [
+        {'queryScope': 'COLLECTION', 'order': 'ASCENDING'},
+    ]
+    assert set(overrides) == {'*', 'kind', 'submission_id'}
 
 
 def test_native_receipt_worker_due_time_remains_indexed_when_defaults_are_disabled():
