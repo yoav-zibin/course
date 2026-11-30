@@ -2877,6 +2877,10 @@ class GamePlatform:
                         raise ConflictError("a saved match's roster and recorded history cannot be replaced")
             elif expected_revision != 0:
                 raise ConflictError("single-player cloud save no longer exists")
+            elif game.deleted or not game.published:
+                # Only previously saved matches can carry a retired game
+                # version. An uploaded snapshot is not proof of prior access.
+                raise NotFoundError("game version not found")
             created = (previous.created_at if previous is not None else
                        dt.datetime.fromisoformat(snapshot["created_at"].replace("Z", "+00:00")))
             match = Match(

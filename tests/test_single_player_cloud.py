@@ -127,6 +127,23 @@ def test_snapshot_cannot_convert_multiplayer_or_claim_another_owner_id(api: Api)
     assert sync(api, other, foreign).status_code == 404
 
 
+@pytest.mark.parametrize("retire_method, retire_suffix", [("POST", "/unpublish"), ("DELETE", "")])
+def test_retired_game_can_resume_existing_save_but_cannot_back_new_save(api: Api, retire_method, retire_suffix):
+    owner, other = api.new_user("Owner"), api.new_user("Other")
+    game = api.new_game(owner=owner)
+    assert sync(api, owner, snapshot(owner, game)).status_code == 200
+    api.ok(retire_method, f"/games/{game}{retire_suffix}", as_user=owner)
+
+    new = snapshot(other, game, identity="new-cloud-save")
+    assert sync(api, other, new).status_code == 404
+    assert api.platform._store.get_match(new["id"]) is None
+    assert api.request("GET", "/matches/new-cloud-save/game", as_user=other).status_code == 404
+
+    updated = snapshot(owner, game, turns=1)
+    assert sync(api, owner, updated, 1).json()["cloud_revision"] == 2
+    assert api.ok("GET", f"/matches/{updated['id']}/game", as_user=owner)["version"] == 1
+
+
 def test_multiplayer_creation_intent_idempotent_across_lost_ack(api: Api):
     owner = api.new_user("Owner", tokens=20)
     game = api.new_game(owner=owner)
