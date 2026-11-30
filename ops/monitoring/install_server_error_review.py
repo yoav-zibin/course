@@ -28,7 +28,7 @@ def main():
     state = args.state_dir.resolve()
     state.mkdir(mode=0o700, parents=True, exist_ok=True)
     state.chmod(0o700)
-    repository = REVIEW.parents[2]
+    working_directory = str(REVIEW.parents[2]).replace("%", "%%")
     directory = Path.home() / ".config/systemd/user"
     directory.mkdir(parents=True, exist_ok=True)
     service = directory / f"{UNIT}.service"
@@ -40,7 +40,7 @@ def main():
         "[Unit]\nDescription=Review production BuildPlay server errors\n"
         "Wants=network-online.target codex-remote-control.service\n"
         "After=network-online.target codex-remote-control.service\n\n"
-        f"[Service]\nType=oneshot\nWorkingDirectory={unit_arg(repository)}\n"
+        f"[Service]\nType=oneshot\nWorkingDirectory={working_directory}\n"
         f"ExecStart=/usr/bin/python3 {command}\nTimeoutStartSec=180\nUMask=0077\n"
     )
     timer.write_text(
