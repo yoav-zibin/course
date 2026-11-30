@@ -82,7 +82,9 @@ for(const game of games)test(`${game.name} [${game.id}@${game.version}]`,async({
     }
   }
   page.on('pageerror',error=>{
-    if(!/Failed to read the 'localStorage' property from 'Window'.*sandboxed.*allow-same-origin/.test(error.message)){
+    // The existing Lantern Trails test records this Chromium sandbox warning
+    // even when the board starts and plays successfully.
+    if(!/^Failed to read the '[^']+' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag\.$/.test(error.message)){
       issue('pageerror',error.stack||error.message);
     }
   });
