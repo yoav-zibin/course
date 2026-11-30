@@ -236,6 +236,14 @@ test('browser Back from a local match restores its game detail screen and play c
 
 test('full localized instructions remain available between public turns, at game end and read-only replay',async({page,request})=>{
   const created=await game(request,uniqueName('Instruction game'));await page.goto(`/portal#game=${created.id}`);
+  const detailRules=page.getByTestId('game-detail-rules');
+  await expect(detailRules).toHaveAttribute('aria-expanded','false');
+  await expect(page.getByTestId('game-instructions')).toHaveCount(0);
+  await detailRules.click();
+  await expect(detailRules).toHaveAttribute('aria-expanded','true');
+  await detailRules.click();
+  await expect(page.getByTestId('game-instructions')).toHaveCount(0);
+  await detailRules.click();
   await page.getByTestId('header-account').click();await page.getByRole('button').filter({hasText:'العربية'}).last().click();
   await expect(page.locator('html')).toHaveAttribute('lang','ar');await page.getByRole('button',{name:sharedCopy['Close dialog'].ar,exact:true}).click();
   await expect(page.getByTestId('game-instructions')).toContainText(created.translations.ar.game_logic_rules);

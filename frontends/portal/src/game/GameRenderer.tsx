@@ -37,6 +37,7 @@ export type GameRendererProps = {
     visibleBoard?: (board: Board) => boolean;
     presentScene: (scene: Scene, message: StateMessage) => Scene;
     showSelectionFooter?: boolean;
+    controlsBelowBoard?: boolean;
     animateOwnPaths?: boolean;
     motion?: Partial<Motion>;
   };
@@ -731,6 +732,9 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
         {templates.upper.length>0&&<Defs>{templates.upper}</Defs>}{upperArt}</Svg>}
       {boardInput.feedback}
     </View>;
+  const controls=display.scene.controls?.length ? <View style={styles.controls}>
+    {display.scene.controls.map(control=><SceneControl key={control.id} control={control} enabled={active&&!control.disabled} dispatch={dispatch}/>)}
+  </View> : null;
   return <View ref={surface} style={[styles.container,framed&&{height:frameHeight,minHeight:0}]}>
     {showToolbar&&<View style={styles.toolbar}>
       <Text style={styles.status} accessibilityLiveRegion="polite">{message.replay?copyText("Reviewing match"):busy?copyText("Sending move…"):message.status!=='ongoing'?copyText("Game finished"):active?copyText("Your turn"):copyText("Waiting for a move")}</Text>
@@ -742,8 +746,9 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     </View>}
     {!ready&&<ActivityIndicator accessibilityLabel={copyText("Loading game board")} color="#91d7c4" style={styles.loading}/>}
     {!!error&&<Text accessibilityRole="alert" style={styles.error}>{playerText(error)}</Text>}
-    {!!display.scene.controls?.length&&<View style={styles.controls}>{display.scene.controls.map(control=><SceneControl key={control.id} control={control} enabled={active&&!control.disabled} dispatch={dispatch}/>)}</View>}
+    {!boardPresentation?.controlsBelowBoard&&controls}
     {boardInput.wrapCanvas?boardInput.wrapCanvas(boardCanvas):boardCanvas}
+    {boardPresentation?.controlsBelowBoard&&controls}
     {showSelectionFooter&&Boolean(toolsPiece||toolsPreview?.preview?.length)&&<View style={[styles.tools,floatSelection&&styles.floatingTools]}
       onLayout={Platform.OS!=='web'&&showDestinationsAfterSelection?event=>setSelectionHeight(event.nativeEvent.layout.height):undefined}>
       {toolsPiece&&<Text style={styles.selectedLabel} accessibilityLiveRegion="polite">{playerText(pieceName(toolsPiece))}{toolsPiece.move_targets?.length?copyText(" · choose a highlighted destination"):''}</Text>}

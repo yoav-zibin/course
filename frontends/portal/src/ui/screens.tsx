@@ -85,6 +85,8 @@ export function GameDetail() {
   const game=p.selectedGame||summary||null;
   const creating=useRef(false);
   const [computerPlayers,setComputerPlayers]=useState(2),[passPlayers,setPassPlayers]=useState(2),[stake,setStake]=useState(0),[speed,setSpeed]=useState(0);
+  const [rulesExpanded,setRulesExpanded]=useState(false);
+  useEffect(()=>setRulesExpanded(false),[game?.id]);
   useEffect(()=>{if(game){const min=Math.min(...game.allowed_player_counts),counts=game.allowed_player_counts.filter(count=>count>1);setComputerPlayers(counts.length?Math.min(...counts):min);setPassPlayers(min);}},[game?.id,game?.version]);
   useEffect(()=>{
     if(Platform.OS==='web')return;
@@ -126,7 +128,10 @@ export function GameDetail() {
         {!p.network&&!game.server_code&&<Copy small muted>{copyText("Connect once to download this game before playing offline.")}</Copy>}
       </Card>
     </View>
-    {(game.tutorial_text || game.game_logic_rules || game.game_ui_rules) && <Card><Title small>{t('ui.game.rules','How to play')}</Title><GameInstructions game={game}/></Card>}
+    {(game.tutorial_text || game.game_logic_rules || game.game_ui_rules) && <Card>
+      <Button secondary testID="game-detail-rules" expanded={rulesExpanded} onPress={()=>setRulesExpanded(value=>!value)}>{t('ui.game.rules','How to play')}</Button>
+      {rulesExpanded&&<GameInstructions game={game}/>}
+    </Card>}
   </>;
 }
 

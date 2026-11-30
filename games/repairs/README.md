@@ -43,6 +43,9 @@ changed source for games whose full packages are maintained in the catalog.
 | Chu Shogi | 4 | `90645e1d-9893-4502-a489-f3a448e22eaf` |
 | Chaturanga | 6 | `578a73cd-2ba0-4da5-bc14-6fb233fe6a70` |
 | Makruk | 6 | `06970fa5-bfbe-47d8-8adb-0735ea322f64` |
+| Poker | 5 | `52558ab7-e15e-4295-832a-31088ccd2ad1` |
+| Kismet | 4 | `75023fd2-244e-4386-bab7-ed69a743e660` |
+| Call Bridge | 5 | `9bfbf1d3-1138-44e6-a937-7bf7dc281bbf` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
