@@ -47,6 +47,11 @@ changed source for games whose full packages are maintained in the catalog.
 | Kismet | 4 | `75023fd2-244e-4386-bab7-ed69a743e660` |
 | Call Bridge | 5 | `9bfbf1d3-1138-44e6-a937-7bf7dc281bbf` |
 | Riichi Mahjong | 5 | `e370e114-3822-4aa3-b760-f84b89f651f5` |
+| Azul | 1 | `881012c7-c713-4dba-a617-0f7d9b82a48f` |
+| Boggle | 2 | `7ef83fe8-54d9-4e5b-aedc-3a22ea3a7bae` |
+| Catan | 5 | `eef4cdd2-ab5a-4e00-a3c9-9e801e7239c9` |
+| Kings in the Corner | 2 | `dc5b8251-0b49-466f-b503-babaea9cfa78` |
+| Splendor | 2 | `56db43a3-4ec6-4707-aa76-cdc53c46cf5f` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -61,3 +66,9 @@ Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
 follow the [game update workflow](../../GAME_DEVELOPMENT_GUIDE.md).
+
+The [browser audit manifest](chaos-audit.json) pins the five browser repairs to
+their catalog versions. [The repair workflow](../../.github/workflows/game-repairs.yml)
+builds those candidates, runs the randomized desktop and touch checks, and
+generates publication playthroughs. Its [candidate script](../../audit/game-repair.py)
+also inserts Boggle's current rules dictionary and translations.
