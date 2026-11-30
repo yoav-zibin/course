@@ -27,11 +27,14 @@ def audit_ref(store, submission_id):
     return store.ref(game_traces.TRACE_KIND, "browser-audit:" + submission_id)
 
 
-def enqueue(store, row, *, game_id, version):
-    store.raw_put(audit_ref(store, row["submission_id"]), {
+def enqueue(store, row, *, body, version, runtime_schemas):
+    job = {
         "kind": PENDING, "submission_id": row["submission_id"], "inputs_hash": row["inputs_hash"],
-        "game_id": game_id, "version": version,
-    })
+        "game_id": body.get("game_id"), "version": version, "counts": body["allowed_player_counts"],
+    }
+    if runtime_schemas is not None:
+        job["runtime_schemas"] = runtime_schemas
+    store.raw_put(audit_ref(store, row["submission_id"]), job)
 
 
 def evidence(store, row, *, game_id, version=None):
@@ -78,7 +81,9 @@ def candidate(store, job):
             "all_state_public": body["all_state_public"], "allowed_player_counts": body["allowed_player_counts"],
             "allows_join_mid_match": body["allows_join_mid_match"],
             "allows_leave_mid_match": body["allows_leave_mid_match"],
-            "game_schemas": {kind: body["unit_tests"][kind + "_schema"] for kind in ("state", "view", "move")},
+            "game_schemas": job["runtime_schemas"] if "runtime_schemas" in job else {
+                kind: body["unit_tests"][kind + "_schema"] for kind in ("state", "view", "move")
+            },
             "game_logic_rules": body["rules"], "game_ui_rules": body["ui_instructions"],
             "tutorial_html": body["tutorial"]["html"], "tutorial_text": body["tutorial"]["text"],
             "translations": body["translations"], "created_at": row["created_at"].isoformat(),
@@ -153,9 +158,7 @@ def record_result(store, submission_id, report, run_id):
             raise HTTPException(409, "Audit inputs changed")
         if job["kind"] == RESULT:
             return
-        game = candidate(store, job)["game"]
-        expected = {(project, count) for project in ("chromium", "mobile")
-                    for count in game["allowed_player_counts"]}
+        expected = {(project, count) for project in ("chromium", "mobile") for count in job["counts"]}
         actual = {(run.project, run.players) for run in report.runs}
         if report.seed != SEED or actual != expected or len(report.runs) != len(expected):
             raise HTTPException(422, "Incomplete browser audit")

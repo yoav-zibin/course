@@ -552,3 +552,34 @@ def test_publication_browser_audit_binds_worker_evidence_to_exact_candidate(api,
     unverified = api.client.post("/games/declarative", json=BODY)
     assert unverified.status_code == 422
     assert "step 2" in unverified.json()["detail"]
+
+
+def test_logic_edit_queues_merged_candidate_but_metadata_does_not(api):
+    from game_platform.agent_import import GameImport, prepare
+
+    platform = api.client.app.state.platform
+    original = GameImport.model_validate(BODY)
+    game = platform.import_agent_game(
+        name=original.name, description=original.description, rules=original.game_rules(),
+        code=original.client_code, server_code=original.server_code, game_schemas=original.game_schemas(),
+        import_package=prepare(original, changed_fields=set()), request_id=SECRET,
+    )
+    api.client.app.state.browser_audit_enabled = True
+    base = "/game-test/browser-audit"
+    patch_path = f"/games/{game.id}"
+    credential = {"game_addition_request_id_and_secret": SECRET}
+    metadata = {**credential, "alternative_names": ["Another counter"]}
+    assert api.client.patch(patch_path, json=metadata).status_code == 200
+    assert api.client.post(base + "/status", json={"secret": SECRET}).json() == {"state": "missing"}
+
+    change = {**credential, "server_code": original.server_code + "\n// audited edit\n"}
+    assert api.client.patch(patch_path, json=change).status_code == 422
+    response = api.client.post(base + "/edits/" + game.id, json=change)
+    assert response.status_code == 202, response.text
+    assert response.json()["browser_audit"]["state"] == "pending"
+    from game_platform.game_browser_audit import worker_identity
+    api.client.app.dependency_overrides[worker_identity] = lambda: "43"
+    candidate = api.client.get(base + "/jobs/" + response.json()["submission_id"]).json()["game"]
+    assert (candidate["id"], candidate["version"]) == (game.id, 3)
+    assert candidate["declarative_ui"] == original.declarative_ui
+    assert candidate["server_code"] == change["server_code"]

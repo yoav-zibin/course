@@ -129,7 +129,7 @@ def _query_all(store, filters):
         after = docs[-1].id
 
 
-def record_submission(store, *, secret, game_name, body_dict, browser_version=None):
+def record_submission(store, *, secret, game_name, body_dict, browser_version=None, runtime_schemas=None):
     """Step 1: store the exact import payload under test, chunked like a
     game body, and return the submission row."""
     submission_id = secrets_module.token_hex(16)
@@ -161,7 +161,7 @@ def record_submission(store, *, secret, game_name, body_dict, browser_version=No
         store.raw_put(ref, row)
         if browser_version is not None:
             from game_platform.game_browser_audit import enqueue
-            enqueue(store, row, game_id=body_dict.get("game_id"), version=browser_version)
+            enqueue(store, row, body=stored_body, version=browser_version, runtime_schemas=runtime_schemas)
     return {"id": submission_id, **row}
 
 
@@ -1084,11 +1084,15 @@ def make_router(platform_dependency):
         from game_platform.agent_import import game_edit_target, verify_submission
 
         browser_version = None
+        runtime_schemas = None
         if request.app.state.browser_audit_enabled:
             browser_version = 1
             if body.game_id:
                 target = game_edit_target(request, platform, body.game_id, payload.secret)
                 browser_version = target.version + 1
+                if (body.server_code == target.server_code and body.game_rules() == target.rules
+                        and body.unit_tests == (target.import_package or {}).get("unit_tests")):
+                    runtime_schemas = target.game_schemas
         verify_submission(body)
         row = record_submission(
             store,
@@ -1096,6 +1100,7 @@ def make_router(platform_dependency):
             game_name=payload.game_name,
             body_dict=body.model_dump(),
             browser_version=browser_version,
+            runtime_schemas=runtime_schemas,
         )
         return {
             "submission_id": row["id"],

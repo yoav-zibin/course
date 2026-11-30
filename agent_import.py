@@ -554,7 +554,8 @@ def make_router(platform_dependency):
         await run_in_threadpool(verify_submission, body, changed_fields=changed)
         row = await run_in_threadpool(game_traces.record_submission, platform._store,
                                       secret=body.game_addition_request_id_and_secret, game_name=body.name,
-                                      body_dict=body.model_dump(), browser_version=target.version + 1)
+                                      body_dict=body.model_dump(), browser_version=target.version + 1,
+                                      runtime_schemas=None if changed & LOGIC_FIELDS else target.game_schemas)
         return {'submission_id': row['id'], 'browser_audit': {'state': 'pending'}}
 
     async def edit_candidate(request, platform, game_id):
