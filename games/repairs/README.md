@@ -58,6 +58,7 @@ changed source for games whose full packages are maintained in the catalog.
 | Aurora Stations | 3 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Zendo | 3 | `a389a6e9-c04e-4ec3-a41a-4a7876108bb7` |
 | Generala | 5 | `00d3e5dd-95b6-4972-abf3-f9da0f7d6982` |
+| Uckers | 5 | `356fb234-ea98-4051-a8b4-cac28b91f8af` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
