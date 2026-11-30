@@ -367,8 +367,10 @@ def publish(base, state_path, kinds):
         entry = state["games"].setdefault(kind, {"secret": secrets.token_urlsafe(32)})
         package = json.loads((PACKAGES / f"{kind}.json").read_text())
         package["game_addition_request_id_and_secret"] = entry["secret"]
+        if entry.get("id"):
+            package["game_id"] = entry["id"]
         body = GameImport.model_validate(package)
-        source_hash = hashlib.sha256(canonical_json(body.model_dump()).encode()).hexdigest()
+        source_hash = hashlib.sha256(canonical_json(body.model_dump(exclude={"game_id"})).encode()).hexdigest()
         if entry.get("source_hash") != source_hash:
             entry.update(source_hash=source_hash, steps={}, sessions=[])
         save_private(state_path, state)
@@ -380,9 +382,12 @@ def publish(base, state_path, kinds):
                 print(f"Already current {kind}: {current['id']} v{current['version']}", flush=True)
                 continue
         common = {"secret": entry["secret"]}
+        if entry.get("submission_game_id") != body.game_id:
+            entry.update(steps={}, sessions=[])
         if not entry.get("submission_id") or not entry["steps"].get("submitted"):
             submitted = request(base, "/game-test/submissions", {**common, "game_name": body.name, "body": package})
             entry["submission_id"] = submitted["submission_id"]
+            entry["submission_game_id"] = body.game_id
             entry["steps"]["submitted"] = True
             save_private(state_path, state)
         common["submission_id"] = entry["submission_id"]
@@ -412,7 +417,13 @@ def publish(base, state_path, kinds):
             entry["steps"][step_key] = True
             entry["sessions"].append({"mode": mode, "config": config, "moves_verified": len(trace["moves"])})
             save_private(state_path, state)
-        status = request(base, "/game-test/status?" + urllib.parse.urlencode({"secret": entry["secret"]}))
+        status_path = "/game-test/status?" + urllib.parse.urlencode({"secret": entry["secret"]})
+        status = request(base, status_path)
+        deadline = time.monotonic() + 20 * 60
+        while status.get("steps", {}).get("browser_audit", {}).get("state") == "pending" and time.monotonic() < deadline:
+            print(f"{kind}: waiting for the browser audit", flush=True)
+            time.sleep(30)
+            status = request(base, status_path)
         if not status.get("steps", {}).get("complete"):
             raise RuntimeError(f"{kind}: authoring gate incomplete: {status.get('gaps')}")
         # Freeze the exact tested host, even if a deployment changed the default
@@ -437,6 +448,10 @@ def publish(base, state_path, kinds):
                 # was saved. Recover the secret-bound ID, then use PATCH.
                 entry["id"] = existing.existing_game_id
                 save_private(state_path, state)
+                if "browser_audit" in status["steps"]:
+                    evidence.extend(publish(base, state_path, [kind]))
+                    state = json.loads(state_path.read_text())
+                    continue
                 game = request(base, f"/games/{urllib.parse.quote(entry['id'], safe='')}",
                                recorded.model_dump(exclude_none=True), method="PATCH")
         entry["id"] = game["id"]

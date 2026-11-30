@@ -1,0 +1,210 @@
+"""Private queue and evidence for GitHub-hosted submission browser checks."""
+import json
+import time
+from functools import lru_cache
+
+import httpx
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicNumbers
+from fastapi import APIRouter, Depends, Header, HTTPException, Request
+from google.auth import jwt
+from google.auth.exceptions import GoogleAuthError
+from pydantic import BaseModel, Field
+from starlette.responses import Response
+
+from game_platform import game_traces
+from game_platform.service import InvalidRequestError
+
+ISSUER = "https://token.actions.githubusercontent.com"
+AUDIENCE = "https://buildplay.fun/game-test/browser-audit"
+WORKFLOW = "yoav-zibin/course/.github/workflows/game-submission-browser.yml@refs/heads/main"
+PENDING = "browser_audit_pending"
+RESULT = "browser_audit_result"
+SEED = 271828
+
+
+def audit_ref(store, submission_id):
+    return store.ref(game_traces.TRACE_KIND, "browser-audit:" + submission_id)
+
+
+def enqueue(store, row, *, game_id, version):
+    store.raw_put(audit_ref(store, row["submission_id"]), {
+        "kind": PENDING, "submission_id": row["submission_id"], "inputs_hash": row["inputs_hash"],
+        "game_id": game_id, "version": version,
+    })
+
+
+def evidence(store, row, *, game_id, version=None):
+    job = store.raw_get(audit_ref(store, row["id"])) if row else None
+    if (not job or job["game_id"] != game_id
+            or (version is not None and job["version"] != version)):
+        return {"state": "missing"}
+    if job["kind"] == PENDING:
+        return {"state": "pending"}
+    return {"state": job["state"], "run_id": job["run_id"], **json.loads(job["report"])}
+
+
+def status_for(store, body, *, game_id, version=None):
+    row = game_traces.latest_submission(store, game_traces.secret_hash(body.game_addition_request_id_and_secret))
+    if row and row["inputs_hash"] == game_traces.inputs_hash(body.model_dump()):
+        return evidence(store, row, game_id=game_id, version=version)
+    return {"state": "missing"}
+
+
+def assert_passed(platform, body, *, game_id, version):
+    status = status_for(platform._store, body, game_id=game_id, version=version)["state"]
+    if status == "passed":
+        return
+    messages = {
+        "missing": "Record the exact candidate for the browser audit in /game-test/submissions, or prepare an edit at /game-test/browser-audit/edits/{game_id}.",
+        "pending": "The browser audit is queued. Check /game-test/status before publishing.",
+        "failed": "The browser audit found an issue. Retrieve its private replay at /game-test/status, fix it, and record the updated candidate.",
+    }
+    raise InvalidRequestError(messages[status])
+
+
+def candidate(store, job):
+    row = store.raw_get(store.ref(game_traces.TRACE_KIND, job["submission_id"]))
+    body = game_traces.load_submission_body(
+        store, {**row, "id": job["submission_id"]}, include_credential=False,
+    )
+    return {
+        "submission_id": job["submission_id"], "inputs_hash": job["inputs_hash"],
+        "game": {
+            "id": job["game_id"] or "submission-" + job["submission_id"],
+            "version": job["version"], "name": body["name"], "description": body["description"],
+            "renderer_type": "declarative", "code": body["client_code"],
+            "server_code": body["server_code"], "declarative_ui": body["declarative_ui"],
+            "all_state_public": body["all_state_public"], "allowed_player_counts": body["allowed_player_counts"],
+            "allows_join_mid_match": body["allows_join_mid_match"],
+            "allows_leave_mid_match": body["allows_leave_mid_match"],
+            "game_schemas": {kind: body["unit_tests"][kind + "_schema"] for kind in ("state", "view", "move")},
+            "game_logic_rules": body["rules"], "game_ui_rules": body["ui_instructions"],
+            "tutorial_html": body["tutorial"]["html"], "tutorial_text": body["tutorial"]["text"],
+            "translations": body["translations"], "created_at": row["created_at"].isoformat(),
+            "updated_at": row["created_at"].isoformat(),
+        },
+    }
+
+
+def _public_key(jwk):
+    import base64
+
+    def number(value):
+        return int.from_bytes(base64.urlsafe_b64decode(value + "=" * (-len(value) % 4)), "big")
+
+    return RSAPublicNumbers(number(jwk["e"]), number(jwk["n"])).public_key().public_bytes(
+        encoding=serialization.Encoding.PEM, format=serialization.PublicFormat.SubjectPublicKeyInfo,
+    )
+
+
+@lru_cache(maxsize=1)
+def _keys(time_bucket):
+    response = httpx.get(ISSUER + "/.well-known/jwks", timeout=5)
+    response.raise_for_status()
+    return {item["kid"]: _public_key(item) for item in response.json()["keys"] if item["kty"] == "RSA"}
+
+
+def worker_identity(authorization: str = Header(default="")):
+    scheme, _, token = authorization.partition(" ")
+    if scheme.lower() != "bearer" or not token or len(token) > 8192:
+        raise HTTPException(401, "GitHub Actions identity is required")
+    try:
+        keys = _keys(int(time.time()) // 300)
+    except (httpx.HTTPError, ValueError, KeyError) as exc:
+        raise HTTPException(503, "GitHub Actions identity could not be verified") from exc
+    try:
+        claims = jwt.decode(token, certs=keys, audience=AUDIENCE, clock_skew_in_seconds=15)
+    except (ValueError, GoogleAuthError):
+        raise HTTPException(403, "GitHub Actions identity was rejected") from None
+    if (claims.get("iss") != ISSUER or claims.get("repository_id") != "1403659887"
+            or claims.get("workflow_ref") != WORKFLOW or claims.get("ref") != "refs/heads/main"
+            or claims.get("runner_environment") != "github-hosted"
+            or claims.get("event_name") not in {"schedule", "workflow_dispatch"}
+            or not str(claims.get("run_id", "")).isdigit()):
+        raise HTTPException(403, "GitHub Actions workflow is not authorized")
+    return str(claims["run_id"])
+
+
+class BrowserStatusRequest(BaseModel):
+    secret: str = Field(min_length=1, max_length=200)
+
+
+class BrowserRun(BaseModel):
+    project: str
+    players: int
+    actions: int = Field(ge=0)
+    moves: int = Field(ge=0)
+    failed: bool
+
+
+class BrowserReport(BaseModel):
+    inputs_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    seed: int
+    runs: list[BrowserRun] = Field(min_length=2, max_length=20)
+    replays: list[dict] = Field(max_length=4)
+
+
+def record_result(store, submission_id, report, run_id):
+    ref = audit_ref(store, submission_id)
+    with store.atomic():
+        job = store.raw_get(ref)
+        if not job or job["inputs_hash"] != report.inputs_hash:
+            raise HTTPException(409, "Audit inputs changed")
+        if job["kind"] == RESULT:
+            return
+        game = candidate(store, job)["game"]
+        expected = {(project, count) for project in ("chromium", "mobile")
+                    for count in game["allowed_player_counts"]}
+        actual = {(run.project, run.players) for run in report.runs}
+        if report.seed != SEED or actual != expected or len(report.runs) != len(expected):
+            raise HTTPException(422, "Incomplete browser audit")
+        payload = json.dumps(report.model_dump(exclude={"inputs_hash"}), ensure_ascii=False)
+        if len(payload.encode("utf-8")) > 200_000:
+            raise HTTPException(413, "Browser audit report is too large")
+        failed = any(run.failed for run in report.runs)
+        if failed != bool(report.replays):
+            raise HTTPException(422, "Failed browser audit must include a replay")
+        store.raw_put(ref, {**job, "kind": RESULT, "state": "failed" if failed else "passed",
+                            "run_id": run_id, "report": payload})
+
+
+def make_router(platform_dependency):
+    router = APIRouter(prefix="/game-test/browser-audit", include_in_schema=False)
+
+    def store_of(request, platform):
+        if not request.app.state.browser_audit_enabled or not game_traces.traces_supported(platform._store):
+            raise HTTPException(404, "Browser audit is disabled")
+        return platform._store
+
+    @router.post("/status")
+    def status(payload: BrowserStatusRequest, request: Request, platform=Depends(platform_dependency)):
+        store = store_of(request, platform)
+        row = game_traces.latest_submission(store, game_traces.secret_hash(payload.secret))
+        job = store.raw_get(audit_ref(store, row["id"])) if row else None
+        if job is None:
+            return {"state": "missing"}
+        return {"submission_id": row["id"], **evidence(store, row, game_id=job["game_id"])}
+
+    @router.get("/queue")
+    def queue(request: Request, platform=Depends(platform_dependency), run_id=Depends(worker_identity)):
+        store = store_of(request, platform)
+        jobs = store._query(game_traces.TRACE_KIND, (("kind", "==", PENDING),), limit=4)
+        return {"submissions": [doc.to_dict()["submission_id"] for doc in jobs]}
+
+    @router.get("/jobs/{submission_id}")
+    def job(submission_id: str, request: Request, platform=Depends(platform_dependency),
+            run_id=Depends(worker_identity)):
+        store = store_of(request, platform)
+        row = store.raw_get(audit_ref(store, submission_id))
+        if not row or row["kind"] != PENDING:
+            raise HTTPException(404, "No pending browser audit")
+        return candidate(store, row)
+
+    @router.put("/jobs/{submission_id}", status_code=204)
+    def complete(submission_id: str, report: BrowserReport, request: Request,
+                 platform=Depends(platform_dependency), run_id=Depends(worker_identity)):
+        record_result(store_of(request, platform), submission_id, report, run_id)
+        return Response(status_code=204)
+
+    return router

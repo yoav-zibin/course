@@ -94,6 +94,8 @@ jobs:
       - run: tar -xzf portal-web.tar.gz -C static
       - run: node --test tests/web/*.test.cjs
       - run: npx playwright install --with-deps chromium
+      - name: Exercise the submission browser audit worker with a disposable candidate
+        run: PYTHONPATH=.. python audit/submission-browser.py smoke
       - name: Check web cold time to first draw
         env:
           BUILDPLAY_PERF_PLATFORM: web

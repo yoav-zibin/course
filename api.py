@@ -2404,6 +2404,7 @@ def create_app(
     email_sender: CodeSender | None = None,
     cors_allow_origins: Sequence[str] = ("*",),
     public_base_url: str = "",
+    browser_audit_enabled: bool = False,
     monitor: observability.Monitor | None = None,
 ) -> FastAPI:
     """[debug_tools] adds the web pages (/, /portal, /admin, /console, /browse)
@@ -2442,6 +2443,7 @@ def create_app(
     app.state.import_slots = threading.BoundedSemaphore(2)
     app.state.platform = platform if platform is not None else GamePlatform()
     app.state.master_password = master_password
+    app.state.browser_audit_enabled = browser_audit_enabled
     app.state.admin_google_emails = frozenset(email.strip().casefold() for email in admin_google_emails if email.strip())
     monitor = monitor if monitor is not None else observability.Monitor()
     app.state.monitor = monitor
@@ -2461,6 +2463,8 @@ def create_app(
     app.include_router(make_declarative_router(_get_caller_id_or_anonymous))
     from game_platform.game_traces import make_router as make_game_test_router
     app.include_router(make_game_test_router(_get_platform))
+    from game_platform.game_browser_audit import make_router as make_browser_audit_router
+    app.include_router(make_browser_audit_router(_get_platform))
     from game_platform.game_proposals import make_router as make_proposals_router
     app.include_router(make_proposals_router(_get_platform, _check_master_password))
     from game_platform.bug_reports import make_router as make_bug_reports_router

@@ -388,3 +388,20 @@ For an authorized existing-game edit:
 For a batch, assign one game per agent only when delegation is explicitly
 requested. Keep credentials out of agent prompts and payload artifacts. Track
 successes and failures individually; do not silently substitute duplicate games.
+
+## Browser audit before publication
+
+BuildPlay queues a browser audit when you record a new game at
+`POST /game-test/submissions`. For a presentation edit, record the full merged
+payload there and include the target `game_id`. For a rules, schema, or
+player-count edit, you can send the same partial PATCH payload to
+`POST /game-test/browser-audit/edits/{game_id}` to merge and queue it without
+recording presentation playthroughs.
+
+Poll `POST /game-test/browser-audit/status` with JSON `{"secret":"..."}`. The
+standard `GET /game-test/status` also includes the browser result for a complete
+recorded payload. GitHub Actions checks the queue every ten minutes and tests
+each supported roster with seeded mouse and touch gestures. A pending or failed
+audit blocks publication of the exact candidate. The authenticated result
+includes the seed and replay sequences for failures. Re-record the candidate
+after fixing it. Text and catalog metadata edits retain their usual validation.

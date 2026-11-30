@@ -66,7 +66,10 @@ async function drag(page:Page,touch:CDPSession|null,from:Point,to:Point){
   await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
 }
 
-for(const game of games)test(`${game.name} [${game.id}@${game.version}]`,async({page,request,baseURL,isMobile},info)=>{
+const cases=games.flatMap(game=>(process.env.CHAOS_ALL_ROSTERS?game.allowed_player_counts:[Math.min(...game.allowed_player_counts)])
+  .map(players=>({game,players})));
+
+for(const {game,players} of cases)test(`${game.name} [${game.id}@${game.version}] · ${players} players`,async({page,request,baseURL,isMobile},info)=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)){
     throw new Error('Game chaos requires a disposable loopback server');
   }
@@ -128,7 +131,13 @@ for(const game of games)test(`${game.name} [${game.id}@${game.version}]`,async({
     const owner=await createUser(request,uniqueName('Chaos player'));
     await loginAs(page,owner);
     await page.goto(`/portal#game=${encodeURIComponent(game.id)}`);
-    const start=page.getByTestId('play-pass').getByRole('button',{name:/^(Pass and play|Start game)$/});
+    const pass=page.getByTestId('play-pass');
+    if(game.allowed_player_counts.length>1&&process.env.CHAOS_ALL_ROSTERS){
+      const count=pass.getByRole('button',{name:`Players: ${players}`,exact:true});
+      await count.click({timeout:15_000});
+      await expect(count).toHaveAttribute('aria-pressed','true');
+    }
+    const start=pass.getByRole('button',{name:/^(Pass and play|Start game)$/});
     await start.click({timeout:15_000});
     const stage=page.getByTestId('game-stage');
     await expect(stage).toBeVisible({timeout:12_000});
@@ -191,7 +200,7 @@ for(const game of games)test(`${game.name} [${game.id}@${game.version}]`,async({
       if(detail.trim())issue('alert',detail.trim());
     }
     await Promise.all(pending);
-    const result={game,project:info.project.name,seed,practiceSeed,viewport:page.viewportSize(),
+    const result={game,project:info.project.name,players,seed,practiceSeed,viewport:page.viewportSize(),
       initialBoard,actions,offeredMoveCount,savedMoveCount,matchStatus,issues};
     await info.attach('chaos-replay.json',{body:JSON.stringify(result,null,2),contentType:'application/json'});
     console.log(`CHAOS ${JSON.stringify({...result,actions:actions.length})}`);

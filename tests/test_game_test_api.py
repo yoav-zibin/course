@@ -514,3 +514,41 @@ def test_short_non_master_credentials_cannot_record_or_read_traces(api, configur
     for path in ("/game-test/submission", "/game-test/status", "/game-test/open-session"):
         response = api.client.get(path, params={"secret": secret})
         assert response.status_code == 422, response.text
+
+
+def test_publication_browser_audit_binds_worker_evidence_to_exact_candidate(api, monkeypatch):
+    from game_platform import agent_import, game_browser_audit as browser
+
+    # The production verifier is exercised by the browser worker smoke in CI.
+    # Keep this test focused on queue access and the actual API gate.
+    monkeypatch.setattr(agent_import, "verify_submission", lambda *args, **kwargs: {})
+    api.client.app.state.browser_audit_enabled = True
+    submission = submit(api)
+    base = "/game-test/browser-audit"
+    assert api.client.get(base + "/queue").status_code == 401
+    assert api.client.post(base + "/status", json={"secret": "different-secret"}).json() == {"state": "missing"}
+    assert api.client.post(base + "/status", json={"secret": SECRET}).json()["state"] == "pending"
+    assert "queued" in api.client.post("/games/declarative", json=BODY).json()["detail"]
+
+    api.client.app.dependency_overrides[browser.worker_identity] = lambda: "42"
+    assert api.client.get(base + "/queue").json() == {"submissions": [submission]}
+    route = base + "/jobs/" + submission
+    job = api.client.get(route).json()
+    assert SECRET not in json.dumps(job)
+    assert job["game"]["id"] == "submission-" + submission
+    runs = [{"project": name, "players": 1, "actions": 8, "moves": 2, "failed": False}
+            for name in ("chromium", "mobile")]
+    report = {"inputs_hash": job["inputs_hash"], "seed": browser.SEED, "runs": runs, "replays": []}
+    assert api.client.put(route, json={**report, "inputs_hash": "a" * 64}).status_code == 409
+    assert api.client.put(route, json={**report, "runs": [runs[0], runs[0]]}).status_code == 422
+    assert api.client.put(route, json=report).status_code == 204
+    assert api.client.get(base + "/queue").json() == {"submissions": []}
+    assert api.client.post(base + "/status", json={"secret": SECRET}).json()["state"] == "passed"
+
+    stale = api.client.post("/games/declarative", json={**BODY, "description": "Different candidate"})
+    assert stale.status_code == 422
+    assert "exact candidate" in stale.json()["detail"]
+    # The browser check supplements the existing protocol traces.
+    unverified = api.client.post("/games/declarative", json=BODY)
+    assert unverified.status_code == 422
+    assert "step 2" in unverified.json()["detail"]

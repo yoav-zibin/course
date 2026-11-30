@@ -1,0 +1,48 @@
+name: Game submission browser audit
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: game-submission-browser
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: game_platform
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: game_platform
+          persist-credentials: false
+      - id: queue
+        run: python3 audit/submission-browser.py queue
+      - uses: actions/setup-python@v5
+        if: steps.queue.outputs.pending == 'true'
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: game_platform/requirements.txt
+      - uses: actions/setup-node@v4
+        if: steps.queue.outputs.pending == 'true'
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: game_platform/frontends/portal/package-lock.json
+      - if: steps.queue.outputs.pending == 'true'
+        run: |
+          pip install -r requirements.txt
+          npm ci
+          npm --prefix frontends/portal ci
+          npm run build:portal
+          npx playwright install --with-deps chromium
+      - if: steps.queue.outputs.pending == 'true'
+        run: python audit/submission-browser.py run

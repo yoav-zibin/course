@@ -167,6 +167,7 @@ GameUpdate = create_model('GameUpdate', __base__=_PartialGame, **_update_fields)
 LOGIC_FIELDS = frozenset({'server_code', 'unit_tests', 'allowed_player_counts',
                           'allows_leave_mid_match', 'allows_join_mid_match'})
 PRESENTATION_FIELDS = frozenset({'declarative_ui', 'client_code'})
+BROWSER_AUDIT_FIELDS = LOGIC_FIELDS | PRESENTATION_FIELDS
 SEARCH_FIELDS = frozenset({'alternative_names', 'hidden_alternative_names'})
 
 
@@ -436,6 +437,23 @@ def _request_schema(model):
     return inline(schema)
 
 
+def is_master(request, presented):
+    password = request.app.state.master_password
+    return bool(password) and secrets.compare_digest(presented.encode(), password.encode())
+
+
+def game_edit_target(request, platform, game_id, presented):
+    from game_platform.game_traces import secret_hash
+
+    target = platform.find_game_by_id(game_id)
+    if target is None:
+        raise HTTPException(404, 'game not found')
+    if not is_master(request, presented) and not secrets.compare_digest(
+            package_secret_hash(target.import_package) or '', secret_hash(presented)):
+        raise HTTPException(403, 'a game secret or master password is required')
+    return target
+
+
 def make_router(platform_dependency):
     router = APIRouter()
 
@@ -478,10 +496,6 @@ def make_router(platform_dependency):
             raise HTTPException(422, [{'loc': ['body', *e['loc']], 'msg': e['msg'], 'type': e['type']}
                                       for e in exc.errors(include_input=False, include_context=False)]) from exc
 
-    def is_master(request, presented):
-        password = request.app.state.master_password
-        return bool(password) and secrets.compare_digest(presented.encode(), password.encode())
-
     @router.post('/games/declarative', status_code=201, response_model=GameOut,
                  summary='Create a portable declarative game',
                  openapi_extra={'requestBody': {'required': True, 'content': {
@@ -502,8 +516,10 @@ def make_router(platform_dependency):
                                            body.game_addition_request_id_and_secret)
         if existing is not None:
             raise HTTPException(409, f'This secret already belongs to a game; use PATCH /games/{existing.id}')
-        from game_platform import game_traces
+        from game_platform import game_browser_audit, game_traces
         try:
+            if request.app.state.browser_audit_enabled:
+                await run_in_threadpool(game_browser_audit.assert_passed, platform, body, game_id=None, version=1)
             await run_in_threadpool(game_traces.assert_complete, platform, body)
         except InvalidRequestError as exc:
             raise HTTPException(422, str(exc)) from exc
@@ -518,27 +534,56 @@ def make_router(platform_dependency):
             request_id=body.game_addition_request_id_and_secret, _create_only=True)
         return GameOut.of(game)
 
+    @router.post('/game-test/browser-audit/edits/{game_id}', status_code=202,
+                 summary='Validate and queue the merged candidate for a gameplay edit',
+                 openapi_extra={'requestBody': {'required': True, 'content': {
+                     'application/json': {'schema': _request_schema(GameUpdate)}}}})
+    async def prepare_edit(request: Request, game_id: str, platform=Depends(platform_dependency),
+                           slot=Depends(validation_slot)):
+        from game_platform import game_browser_audit, game_traces
+
+        if not request.app.state.browser_audit_enabled or not game_traces.traces_supported(platform._store):
+            raise HTTPException(404, 'Browser audit is disabled')
+        body, changed, target = await edit_candidate(request, platform, game_id)
+        if not changed & BROWSER_AUDIT_FIELDS:
+            return {'browser_audit': {'state': 'not_required'}}
+        current = await run_in_threadpool(game_browser_audit.status_for, platform._store, body,
+                                          game_id=game_id, version=target.version + 1)
+        if current['state'] in {'pending', 'passed'}:
+            return {'browser_audit': current}
+        await run_in_threadpool(verify_submission, body, changed_fields=changed)
+        row = await run_in_threadpool(game_traces.record_submission, platform._store,
+                                      secret=body.game_addition_request_id_and_secret, game_name=body.name,
+                                      body_dict=body.model_dump(), browser_version=target.version + 1)
+        return {'submission_id': row['id'], 'browser_audit': {'state': 'pending'}}
+
+    async def edit_candidate(request, platform, game_id):
+        patch = await read_upload(request, GameUpdate)
+        if patch.game_id is not None and patch.game_id != game_id:
+            raise HTTPException(422, 'game_id must match the PATCH path')
+        target = await run_in_threadpool(game_edit_target, request, platform, game_id,
+                                         patch.game_addition_request_id_and_secret)
+        try:
+            body, changed = await run_in_threadpool(merge_update, target, patch)
+        except (InvalidRequestError, ValueError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+        return body, changed, target
+
     @router.patch('/games/{game_id}', response_model=GameOut,
                   summary='Update only supplied game fields using its secret or the master password',
                   openapi_extra={'requestBody': {'required': True, 'content': {
                       'application/json': {'schema': _request_schema(GameUpdate)}}}})
     async def update_game(request: Request, game_id: str, platform=Depends(platform_dependency),
                           slot=Depends(validation_slot)):
-        patch = await read_upload(request, GameUpdate)
-        target = await run_in_threadpool(platform.find_game_by_id, game_id)
-        if target is None:
-            raise HTTPException(404, 'game not found')
-        if patch.game_id is not None and patch.game_id != game_id:
-            raise HTTPException(422, 'game_id must match the PATCH path')
-        from game_platform import game_traces
-        presented = patch.game_addition_request_id_and_secret
-        if not is_master(request, presented) and not secrets.compare_digest(
-                package_secret_hash(target.import_package) or '', game_traces.secret_hash(presented)):
-            raise HTTPException(403, 'a game secret or master password is required')
+        from game_platform import game_browser_audit, game_traces
+
+        body, changed, target = await edit_candidate(request, platform, game_id)
         try:
-            body, changed = await run_in_threadpool(merge_update, target, patch)
             if not changed:
                 return GameOut.of(target)
+            if request.app.state.browser_audit_enabled and changed & BROWSER_AUDIT_FIELDS:
+                await run_in_threadpool(game_browser_audit.assert_passed, platform, body,
+                                        game_id=game_id, version=target.version + 1)
             if changed & PRESENTATION_FIELDS:
                 await run_in_threadpool(game_traces.assert_complete, platform, body)
             # Search aliases are fully validated by GameUpdate and do not modify

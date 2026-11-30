@@ -1,0 +1,128 @@
+"""Run a private candidate in a disposable CI server and return its browser report."""
+import argparse
+import base64
+import json
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+
+BASE = "https://buildplay.fun/game-test/browser-audit"
+SEED = 271828
+REPO = Path(__file__).resolve().parents[1]
+
+
+def call(path, *, payload=None):
+    provider = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=" + quote(BASE, safe="")
+    with urlopen(Request(provider, headers={
+        "Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"],
+    }), timeout=15) as response:
+        token = json.load(response)["value"]
+    query = Request(BASE + path, method="PUT" if payload is not None else "GET",
+                    data=json.dumps(payload).encode() if payload is not None else None,
+                    headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
+    with urlopen(query, timeout=45) as response:
+        return json.load(response) if response.status != 204 else None
+
+
+def test_runs(suite):
+    for spec in suite.get("specs", []):
+        for test in spec["tests"]:
+            yield from test["results"]
+    for child in suite.get("suites", []):
+        yield from test_runs(child)
+
+
+def browser_report(candidate):
+    game = candidate["game"]
+    with tempfile.TemporaryDirectory() as work:
+        directory = Path(work)
+        catalog = directory / "candidate.json"
+        catalog.write_text(json.dumps([game]), encoding="utf-8")
+        report = directory / "report.json"
+        # No OIDC or repository credential is inherited by the disposable server.
+        env = {key: value for key, value in os.environ.items() if key in {
+            "PATH", "HOME", "LANG", "TMPDIR", "CI", "PLAYWRIGHT_BROWSERS_PATH",
+        }}
+        env.update(E2E_GAME_CATALOG=str(catalog), CHAOS_ALL_ROSTERS="1", CHAOS_SEED=str(SEED),
+                   CHAOS_REPORT=str(report), CHAOS_OUTPUT_DIR=str(directory / "results"))
+        subprocess.run(["npx", "--no-install", "playwright", "test", "-c", "playwright.chaos.config.ts"],
+                       cwd=REPO, env=env, timeout=480, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        runs = []
+        replays = []
+        raw = json.loads(report.read_text())
+        for suite in raw["suites"]:
+            for result in test_runs(suite):
+                attachment = next(a for a in result["attachments"] if a["name"] == "chaos-replay.json")
+                replay = json.loads(base64.b64decode(attachment["body"]) if "body" in attachment
+                                    else Path(attachment["path"]).read_bytes())
+                failed = bool(replay["issues"])
+                if replay["seed"] != SEED or result["status"] != ("failed" if failed else "passed"):
+                    raise ValueError("Browser infrastructure did not complete the candidate")
+                runs.append({"project": replay["project"], "players": replay["players"],
+                             "actions": len(replay["actions"]), "moves": replay["savedMoveCount"], "failed": failed})
+                if failed and len(replays) < 4:
+                    replays.append(replay)
+        expected = {(project, count) for project in ("chromium", "mobile") for count in game["allowed_player_counts"]}
+        if len(runs) != len(expected) or {(r["project"], r["players"]) for r in runs} != expected:
+            raise ValueError("Browser report does not include every roster on both devices")
+        return {"inputs_hash": candidate["inputs_hash"], "seed": SEED, "runs": runs, "replays": replays}
+
+
+def smoke_candidate():
+    from game_platform.agent_import import GameImport
+
+    body = GameImport.model_validate_json((REPO / "examples/agent-game.json").read_text())
+    return {"inputs_hash": "0" * 64, "game": {
+        "id": "submission-smoke", "version": 1, "name": body.name, "description": body.description,
+        "renderer_type": "declarative", "code": body.client_code, "declarative_ui": body.declarative_ui,
+        "server_code": body.server_code, "game_schemas": body.game_schemas(),
+        "game_logic_rules": body.rules, "game_ui_rules": body.ui_instructions,
+        "tutorial_html": body.tutorial["html"], "tutorial_text": body.tutorial["text"],
+        "translations": {lang: translation.model_dump() for lang, translation in body.translations.items()},
+        **body.model_dump(include={"allowed_player_counts", "allows_leave_mid_match", "allows_join_mid_match", "all_state_public"}),
+        "created_at": "2026-01-01T00:00:00+00:00", "updated_at": "2026-01-01T00:00:00+00:00",
+    }}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=["queue", "run", "smoke"])
+    args = parser.parse_args()
+    if args.mode == "queue":
+        try:
+            queued = call("/queue")["submissions"]
+        except HTTPError as error:
+            if error.code != 404:
+                raise
+            print("Browser audit endpoint is not deployed yet")
+            queued = []
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            output.write(f"pending={'true' if queued else 'false'}\n")
+        return
+    if args.mode == "smoke":
+        candidate = smoke_candidate()
+        report = browser_report(candidate)
+        if report["replays"]:
+            raise SystemExit("The checked-in browser audit smoke candidate failed")
+        print(f'Processed {len(report["runs"])} smoke browser runs')
+        return
+    failures = 0
+    for submission_id in call("/queue")["submissions"]:
+        path = "/jobs/" + quote(submission_id, safe="")
+        try:
+            report = browser_report(call(path))
+            call(path, payload=report)
+            print(f'Recorded {len(report["runs"])} private browser runs', flush=True)
+        except (OSError, ValueError, StopIteration, KeyError, subprocess.SubprocessError):
+            # Public workflow logs must never include a draft, report or test output.
+            failures += 1
+    if failures:
+        raise SystemExit(f"{failures} browser audit jobs could not be completed and remain queued")
+
+
+if __name__ == "__main__":
+    main()

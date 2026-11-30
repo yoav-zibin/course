@@ -129,7 +129,7 @@ def _query_all(store, filters):
         after = docs[-1].id
 
 
-def record_submission(store, *, secret, game_name, body_dict):
+def record_submission(store, *, secret, game_name, body_dict, browser_version=None):
     """Step 1: store the exact import payload under test, chunked like a
     game body, and return the submission row."""
     submission_id = secrets_module.token_hex(16)
@@ -159,10 +159,13 @@ def record_submission(store, *, secret, game_name, body_dict):
                 ref.collection("chunks").document(f"{i:06}"), {"text": part}
             )
         store.raw_put(ref, row)
+        if browser_version is not None:
+            from game_platform.game_browser_audit import enqueue
+            enqueue(store, row, game_id=body_dict.get("game_id"), version=browser_version)
     return {"id": submission_id, **row}
 
 
-def load_submission_body(store, row, *, secret=None):
+def load_submission_body(store, row, *, secret=None, include_credential=True):
     ref = store.ref(TRACE_KIND, row["id"])
     parts = []
     for i in range(row["chunks"]):
@@ -171,6 +174,9 @@ def load_submission_body(store, row, *, secret=None):
             raise ValueError("submission body chunk is missing")
         parts.append(chunk["text"])
     body = json.loads("".join(parts))
+    if not include_credential:
+        body.pop("game_addition_request_id_and_secret", None)
+        return body
     if row.get("credential_redacted"):
         if secret is None or not secrets_module.compare_digest(secret_hash(secret), row["secret_hash"]):
             raise ValueError("the matching submission credential is required")
@@ -1075,14 +1081,21 @@ def make_router(platform_dependency):
         # The inputs are stored server-side from here on, so they must pass
         # the same verification as a final submission (translations,
         # artifacts and all the code checks) before anything is recorded.
-        from game_platform.agent_import import verify_submission
+        from game_platform.agent_import import game_edit_target, verify_submission
 
+        browser_version = None
+        if request.app.state.browser_audit_enabled:
+            browser_version = 1
+            if body.game_id:
+                target = game_edit_target(request, platform, body.game_id, payload.secret)
+                browser_version = target.version + 1
         verify_submission(body)
         row = record_submission(
             store,
             secret=payload.secret,
             game_name=payload.game_name,
             body_dict=body.model_dump(),
+            browser_version=browser_version,
         )
         return {
             "submission_id": row["id"],
@@ -1382,6 +1395,13 @@ def make_router(platform_dependency):
                     "complete": False}
         body = stored_body(store, row, secret)
         steps, gaps = evaluate(store, secret, body)
+        if request.app.state.browser_audit_enabled:
+            from game_platform.game_browser_audit import evidence
+            browser = evidence(store, row, game_id=body.game_id)
+            steps["browser_audit"] = browser
+            if browser["state"] != "passed":
+                gaps.append(f'The browser audit is {browser["state"]}')
+            steps["complete"] = not gaps
         return {
             "submission": {
                 "id": row["id"],

@@ -8,7 +8,8 @@ export default defineConfig({
   timeout:90_000,
   retries:0,
   workers:2,
-  reporter:[['list'],['json',{outputFile:'test-results/chaos-report.json'}]],
+  reporter:[['list'],['json',{outputFile:process.env.CHAOS_REPORT||'test-results/chaos-report.json'}]],
+  outputDir:process.env.CHAOS_OUTPUT_DIR||'test-results',
   use:{...base.use,serviceWorkers:'block',screenshot:'only-on-failure'},
   webServer:base.webServer&&{...base.webServer,timeout:120_000},
 });

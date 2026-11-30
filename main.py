@@ -229,6 +229,8 @@ def main() -> None:
             email_sender=make_email_sender(config.auth.email),
             cors_allow_origins=config.server.cors_allow_origins,
             public_base_url=config.server.public_base_url,
+            browser_audit_enabled=(config.firestore.enabled
+                                   and config.server.public_base_url.rstrip("/") == "https://buildplay.fun"),
             monitor=monitor,
         )
         if config.monitoring.cloud_metrics_enabled:
