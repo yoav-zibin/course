@@ -46,6 +46,7 @@ changed source for games whose full packages are maintained in the catalog.
 | Poker | 5 | `52558ab7-e15e-4295-832a-31088ccd2ad1` |
 | Kismet | 4 | `75023fd2-244e-4386-bab7-ed69a743e660` |
 | Call Bridge | 5 | `9bfbf1d3-1138-44e6-a937-7bf7dc281bbf` |
+| Riichi Mahjong | 5 | `e370e114-3822-4aa3-b760-f84b89f651f5` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
