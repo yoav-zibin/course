@@ -1252,16 +1252,16 @@ def _iso_time(epoch: float) -> str:
 
 
 def _omit_request_bodies(scope: Scope) -> bool:
-    """Keep private bug evidence and native login proofs out of request logs."""
+    """Keep private evidence, match state and login proofs out of request logs."""
     path = scope["path"]
     root = scope.get("root_path", "").rstrip("/")
     if root and path.startswith(root + "/"):
         path = path[len(root):]
-    return (path == "/game-test" or path.startswith("/game-test/")
-            or path == "/game-server-bugs" or path.startswith("/game-server-bugs/")
-            or path == "/bug-reports" or path.startswith("/bug-reports/")
-            or path == "/admin/bug-reports" or path.startswith("/admin/bug-reports/")
-            or path == "/auth/app-sessions" or path.startswith("/auth/app-sessions/"))
+    protected = (
+        "/game-test", "/game-server-bugs", "/bug-reports", "/admin/bug-reports",
+        "/auth/app-sessions", "/matches", "/v2/matches", "/batch",
+    )
+    return any(path == prefix or path.startswith(prefix + "/") for prefix in protected)
 
 
 class RequestLogMiddleware:

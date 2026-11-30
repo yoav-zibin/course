@@ -415,7 +415,7 @@ def game_fixture(outcome: Any, delay: float = 0.0) -> tuple[GamePlatform, Simple
     return platform, game, match
 
 
-def test_a_game_function_timeout_is_logged_with_its_inputs_so_it_can_be_repeated(
+def test_game_function_timeout_summary_omits_private_inputs(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
     platform, game, match = game_fixture(GameLogicTimeout("interrupted"))
@@ -425,9 +425,8 @@ def test_a_game_function_timeout_is_logged_with_its_inputs_so_it_can_be_repeated
     (event,) = events(caplog, "game_function_timeout")
     assert (event["level"], event["alert"]) == ("ERROR", "minor")
     assert (event["game_id"], event["game_version"], event["function"]) == ("g1", 3, "applyMove")
-    assert (event["match_id"], event["move_count"], event["seed"]) == ("m1", 2, 42)
-    assert event["inputs"] == [state, "u1", {"cell": 1}]
-    assert event["ctx"] == {"players": [{"id": "u1"}], "pot": 0}
+    assert (event["match_id"], event["move_count"]) == ("m1", 2)
+    assert not {"seed", "inputs", "ctx", "error"} & event.keys()
 
 
 def test_a_game_that_runs_out_of_memory_or_crashes_is_told_apart(caplog: pytest.LogCaptureFixture) -> None:
@@ -451,14 +450,15 @@ def test_a_game_error_is_also_recorded_on_the_game_version() -> None:
     assert [(e.game_id, e.game_version, e.function) for e in recorded] == [("g1", 3, "applyMove")]
 
 
-def test_an_illegal_move_is_logged_with_the_move_and_rethrown(caplog: pytest.LogCaptureFixture) -> None:
+def test_an_illegal_move_is_logged_without_its_payload_and_rethrown(caplog: pytest.LogCaptureFixture) -> None:
     platform, game, match = game_fixture(InvalidMoveError("cell 4 is taken"))
     with pytest.raises(InvalidMoveError):
         platform._call_logic(game, match, "applyMove", {"board": []}, "u1", {"cell": 4})
     (event,) = events(caplog, "illegal_move")
     assert (event["level"], event["alert"]) == ("INFO", None)
-    assert (event["player_id"], event["move"], event["reason"]) == ("u1", {"cell": 4}, "cell 4 is taken")
-    assert (event["game_id"], event["match_id"], event["seed"]) == ("g1", "m1", 42)
+    assert (event["game_id"], event["match_id"], event["player_id"]) == ("g1", "m1", "u1")
+    assert not {"seed", "inputs", "move", "reason"} & event.keys()
+    assert "cell 4 is taken" not in json.dumps(event)
 
 
 def test_a_computers_rejected_move_is_a_game_bug_not_a_player_mistake(caplog: pytest.LogCaptureFixture) -> None:
@@ -482,7 +482,8 @@ def test_a_slow_game_function_is_logged_scaled_to_its_time_limit(caplog: pytest.
         platform._call_logic(game, match, "applyMove", {"s": 1}, "u1", {"cell": 0})
         (slow,) = events(caplog, "game_function_slow")
         assert (slow["level"], slow["alert"], slow["limit_ms"]) == ("WARNING", None, 100)
-        assert slow["elapsed_ms"] >= 50 and slow["inputs"] == [{"s": 1}, "u1", {"cell": 0}]
+        assert slow["elapsed_ms"] >= 50
+        assert not {"seed", "inputs"} & slow.keys()
         caplog.clear()
         # playerLeft may take 2 s, so 50 ms is nothing there.
         platform._call_logic(game, match, "playerLeft", {}, "u1", time_limit_seconds=2.0)
