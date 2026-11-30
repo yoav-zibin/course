@@ -51,6 +51,8 @@ changed source for games whose full packages are maintained in the catalog.
 | Azul | 1 | `881012c7-c713-4dba-a617-0f7d9b82a48f` |
 | Boggle | 2 | `7ef83fe8-54d9-4e5b-aedc-3a22ea3a7bae` |
 | Catan | 5 | `eef4cdd2-ab5a-4e00-a3c9-9e801e7239c9` |
+| Catan | 6 | `eef4cdd2-ab5a-4e00-a3c9-9e801e7239c9` |
+| Blackjack | 3 | `a51c6c5b-30f4-46b4-b061-0621ff598588` |
 | Kings in the Corner | 2 | `dc5b8251-0b49-466f-b503-babaea9cfa78` |
 | Splendor | 2 | `56db43a3-4ec6-4707-aa76-cdc53c46cf5f` |
 
