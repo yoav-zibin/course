@@ -11,7 +11,8 @@ type Issue = {kind:string; step:number; detail:string};
 const catalogPath=process.env.E2E_GAME_CATALOG;
 if(!catalogPath)throw new Error('E2E_GAME_CATALOG must point to a versioned catalog snapshot');
 const games=(JSON.parse(fs.readFileSync(catalogPath,'utf8')) as Game[])
-  .filter(game=>!process.env.CHAOS_GAME||game.id===process.env.CHAOS_GAME);
+  .filter(game=>!process.env.CHAOS_GAME||game.id===process.env.CHAOS_GAME)
+  .map(({id,name,version,renderer_type,allowed_player_counts})=>({id,name,version,renderer_type,allowed_player_counts}));
 if(!games.length)throw new Error('No games matched the requested catalog selection');
 const seed=Number(process.env.CHAOS_SEED??271828);
 if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new Error('CHAOS_SEED must be an unsigned 32-bit integer');
@@ -25,7 +26,9 @@ function randomStream(value:number){
 }
 
 async function boardPoints(page:Page){
-  return page.getByTestId('game-stage').evaluate(stage=>{
+  return page.evaluate(()=>{
+    const stage=document.querySelector('[data-testid="game-stage"]');
+    if(!stage)return null;
     const board=stage.querySelector('[aria-label="Game board. Use pieces and highlighted destinations."]')??stage;
     const rect=board.getBoundingClientRect();
     const bounds={left:Math.max(0,rect.left),top:Math.max(0,rect.top),
@@ -44,7 +47,7 @@ async function boardPoints(page:Page){
       return [];
     });
     return {bounds,controls,width:innerWidth,height:innerHeight};
-  },undefined,{timeout:6000});
+  });
 }
 
 async function drag(page:Page,touch:CDPSession|null,from:Point,to:Point){
@@ -145,11 +148,15 @@ for(const game of games)test(`${game.name} [${game.id}@${game.version}]`,async({
       }
       for(const detail of await alerts.allTextContents())if(detail.trim())issue('alert',detail.trim());
       if(issues.some(entry=>entry.kind!=='cloud-save'))break;
-      if(!await stage.isVisible()){
-        await expect(stage.or(ready).or(finished).first()).toBeVisible({timeout:6000});
+      // A completed move can swap out the stage between browser calls.
+      // Read its existence and geometry together, then wait for the next UI.
+      const board=await boardPoints(page);
+      if(!board){
+        await expect.poll(async()=>await ready.isVisible()||await finished.isVisible()||await stage.isVisible(),
+          {timeout:6000,message:'Expected the board, a seat handoff, or a finished match'}).toBe(true);
         continue;
       }
-      const {bounds,controls,width,height}=await boardPoints(page);
+      const {bounds,controls,width,height}=board;
       const anywhere=():Point=>({
         x:Math.max(0,Math.min(width-1,Math.floor(bounds.left+random()*(bounds.right-bounds.left)))),
         y:Math.max(0,Math.min(height-1,Math.floor(bounds.top+random()*(bounds.bottom-bounds.top)))),
