@@ -10,8 +10,8 @@ from urllib.request import urlopen
 
 from game_platform.agent_import import GameImport
 from game_platform.declarative_ui import client_document
-from game_platform.game_traces import RESOLUTIONS
-from game_platform.tools.publish_declarative_games import publication_configurations, play_trace
+from game_platform.game_traces import RESOLUTIONS, canonical_json
+from game_platform.tools.publish_declarative_games import offered_events, publication_configurations, play_trace, scene_event
 
 REPAIRS = Path(__file__).resolve().parents[1] / "games" / "repairs"
 
@@ -63,6 +63,53 @@ def prepare(repair, out):
     (out / "game-catalog.json").write_text(json.dumps([game], ensure_ascii=False), encoding="utf-8")
 
 
+def tap_sequence(ui, message, frame, move, ids):
+    for ident in ids:
+        event = {"type": "tap", "id": ident}
+        if event not in offered_events(frame["scene"]):
+            raise ValueError(f"The game did not offer {ident!r} for {move!r}")
+        frame = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                          frame.get("local_state"))
+    if canonical_json(frame.get("make_move")) != canonical_json(move):
+        raise ValueError(f"The game did not emit {move!r} after {ids!r}")
+    return frame
+
+
+def azul_event(ui, message, frame, move):
+    view = message["view"]
+    color = move["color"]
+    if move["from"] == "center":
+        source = f'ct_{view["center"].index(color)}'
+    else:
+        index = move["index"]
+        source = f't_{index}_{view["factories"][index].index(color)}'
+    target = "fl_pad" if move["line"] == 5 else f'pl_{move["line"]}_0'
+    return tap_sequence(ui, message, frame, move, [source, target])
+
+
+def splendor_event(ui, message, frame, move):
+    def card(selection):
+        return f'c_{selection["tier"]}_{selection["slot"]}'
+
+    if "take3" in move:
+        ids = [f"gem_{color}" for color in move["take3"]] + ["take"]
+    elif "take2" in move:
+        ids = [f'gem_{move["take2"]}'] * 2 + ["take"]
+    elif "reserve" in move:
+        selection = move["reserve"]
+        ids = ["mode_reserve", f'deck_{selection["tier"]}' if selection["slot"] == 4 else card(selection)]
+    elif "buy" in move:
+        selection = move["buy"]
+        ids = [f'r_{selection["index"]}' if selection["from"] == "reserved" else card(selection)]
+    elif "discard" in move:
+        ids = [f'mytok_{move["discard"]}']
+    elif "noble" in move:
+        ids = [f'n_{move["noble"]}']
+    else:
+        ids = ["pass"]
+    return tap_sequence(ui, message, frame, move, ids)
+
+
 def record_traces(out):
     (game,) = json.loads((out / "game-catalog.json").read_text())
     body = GameImport.model_construct(
@@ -70,10 +117,11 @@ def record_traces(out):
         allowed_player_counts=game["allowed_player_counts"],
         unit_tests={name + "_schema": schema for name, schema in game["game_schemas"].items()},
     )
+    find_event = {"Azul": azul_event, "Splendor": splendor_event}.get(game["name"], scene_event)
     sessions = []
     for i, (mode, count, seat) in enumerate(publication_configurations(body)):
         trace, observations = play_trace(body, seed=903 + i, mode=mode,
-                                         human_seat=seat, num_players=count)
+                                         human_seat=seat, num_players=count, find_event=find_event)
         config = {"num_players": count, "resolution": RESOLUTIONS[i % len(RESOLUTIONS)]["label"],
                   "orientation": "vertical" if i % 2 == 0 else "horizontal", "human_player_index": seat}
         observation = (next(row for row in observations if row["player_index"] == seat)

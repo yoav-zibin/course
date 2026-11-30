@@ -242,7 +242,7 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     raise ValueError(f"no offered UI action emits {move!r}")
 
 
-def play_trace(body, *, seed, mode, human_seat=None, num_players=None):
+def play_trace(body, *, seed, mode, human_seat=None, num_players=None, find_event=scene_event):
     """Finish a match through offered JSON UI events and authoritative rules."""
     count = num_players if num_players is not None else min(body.allowed_player_counts)
     players = [{"id": f"authoring-seat-{i}", "kind": "human" if mode != "against_computers" or i == human_seat else "computer",
@@ -263,7 +263,7 @@ def play_trace(body, *, seed, mode, human_seat=None, num_players=None):
         message = ui_message(logic, result, ctx, seat, seed + index)
         frame = ui.reduce(message, local[seat])
         move = logic.call("computerMove", result["state"], players[seat]["id"], ctx=ctx, seed=seed + index)
-        emitted = scene_event(ui, message, frame, move)
+        emitted = find_event(ui, message, frame, move)
         local[seat] = emitted.get("local_state")
         observations.append({"state": result["state"], "view": message["view"], "move": move,
                              "move_number": index, "player_index": seat})
