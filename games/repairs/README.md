@@ -56,6 +56,7 @@ changed source for games whose full packages are maintained in the catalog.
 | Kings in the Corner | 2 | `dc5b8251-0b49-466f-b503-babaea9cfa78` |
 | Splendor | 2 | `56db43a3-4ec6-4707-aa76-cdc53c46cf5f` |
 | Aurora Stations | 3 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
+| Zendo | 3 | `a389a6e9-c04e-4ec3-a41a-4a7876108bb7` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
