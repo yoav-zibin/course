@@ -5,5 +5,10 @@
     "appDelegateSubscribers": ["PortalGoogleSignInSubscriber"],
     "podspecPath": "LegacyPortal.podspec"
   },
-  "android": { "modules": ["com.buildplay.legacyportal.LegacyPortalModule"] }
+  "android": {
+    "modules": [
+      "com.buildplay.legacyportal.LegacyPortalModule",
+      "com.buildplay.legacyportal.PortalGoogleSignInModule"
+    ]
+  }
 }

@@ -83,9 +83,13 @@ builds and CI artifacts. Generated `android/`, `ios/` and web bundles are ignore
   to BuildPlay's existing account endpoint. Set `IOS_GOOGLE_CLIENT_ID` to the
   iOS OAuth client for the build's bundle ID, in the same Google Cloud project
   as the web OAuth client returned by `/auth/config`.
-  Android and iOS builds without that configuration use a system browser and a
-  short-lived proof-bound handoff. BuildPlay credentials and verifier values
-  never enter callback URLs or games.
+  Android uses Credential Manager with the same backend. Register an Android
+  OAuth client in the web OAuth client's Google Cloud project for each
+  distributed package and signing certificate SHA-1. Use the Play App Signing
+  certificate for `fun.buildplay` and the rolling APK's certificate for
+  `fun.buildplay.debug`. The Android client IDs are registered in Google Cloud.
+  Android offers the system browser if Credential Manager fails. Unconfigured
+  iOS builds also use the browser and a short-lived proof-bound handoff.
 - Web push uses the backend Web Push subscription API. Android and iOS use
   `expo-notifications` and the Expo Push Service when the build has the platform
   credentials described below. The notification inbox and active-app updates
