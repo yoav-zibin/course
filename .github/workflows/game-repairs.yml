@@ -29,7 +29,6 @@ jobs:
         working-directory: game_platform
     env:
       PATCH_NAME: ${{ matrix.patch }}
-      E2E_GAME_CATALOG: ${{ runner.temp }}/game-repair/game-catalog.json
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,6 +52,8 @@ jobs:
       - run: npm run build:portal
       - run: npx playwright install --with-deps chromium
       - name: Replay the browser audit against the candidate board
+        env:
+          E2E_GAME_CATALOG: ${{ runner.temp }}/game-repair/game-catalog.json
         run: npx playwright test -c playwright.chaos.config.ts
       - name: Generate the publication playthroughs
         if: ${{ !cancelled() && steps.prepare.outcome != 'failure' }}
