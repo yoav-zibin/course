@@ -55,6 +55,7 @@ changed source for games whose full packages are maintained in the catalog.
 | Blackjack | 3 | `a51c6c5b-30f4-46b4-b061-0621ff598588` |
 | Kings in the Corner | 2 | `dc5b8251-0b49-466f-b503-babaea9cfa78` |
 | Splendor | 2 | `56db43a3-4ec6-4707-aa76-cdc53c46cf5f` |
+| Aurora Stations | 3 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
