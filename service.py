@@ -1251,6 +1251,10 @@ class GamePlatform:
         """
         if user.invited_by_user_id is not None:
             return user
+        # Match reads already have the match and the resolved caller. Private
+        # matches and a caller's own match cannot add recruitment attribution.
+        if match is not None and (match.effective_match_kind != "multiplayer" or match.owner_user_id == user.id):
+            return user
         historical = self._store.get_analytics("recruitment_nodes", user.id)
         if historical and historical.get("inviter_user_id"):
             return user

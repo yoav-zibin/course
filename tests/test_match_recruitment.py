@@ -1,6 +1,7 @@
 """Shared links recruit once and retain conversion evidence after deletion."""
 
 from dataclasses import replace
+from unittest.mock import patch
 
 import pytest
 
@@ -80,6 +81,28 @@ def test_self_cycles_private_and_unknown_targets_do_not_recruit(linked_api):
     game = api.platform._store.get_match(match)
     api.platform._store.put_match(replace(game, match_kind="pass_and_play"))
     assert api.platform._store.get_user(signup(api, invite_match_id=match)).invited_by_user_id is None
+
+
+@pytest.mark.parametrize("match_kind", ["multiplayer", "pass_and_play"])
+def test_owner_poll_skips_recruitment_history_and_preserves_link_tracking(linked_api, match_kind):
+    api = linked_api
+    store = api.platform._store
+    owner = api.new_user("Owner")
+    player_counts = (2,) if match_kind == "multiplayer" else (1,)
+    match = api.new_match(owner=owner, game_id=api.new_game(owner=owner, allowed_player_counts=player_counts))
+    url = f"/matches/{match}"
+    with patch.object(store, "get_analytics", wraps=store.get_analytics) as read:
+        assert api.ok("GET", url, as_user=owner)["match_kind"] == match_kind
+        assert all(call.args[0] != "recruitment_nodes" for call in read.call_args_list)
+
+    response = api.client.get(url, headers={
+        "X-User-Id": owner, "X-User-Password": api.passwords_by_user_id[owner],
+        "X-Visitor-Id": "owner-visitor", "X-Link-Open": "1",
+    })
+    assert response.status_code == 200
+    events = summary(store, match_id=match)["events"]
+    assert events.get("link_opened", 0) == (1 if match_kind == "multiplayer" else 0)
+    assert store.get_user(owner).invited_by_user_id is None
 
 
 def test_personal_referral_routes_fields_and_codes_are_removed(linked_api):
