@@ -204,7 +204,8 @@ def package(size):
         'server_code': server_code, 'declarative_ui': presentation(size, source['client_strings']),
         'rules': rules, 'ui_instructions': instructions,
         'tutorial': {'text': rules + '\n\n' + instructions,
-                     'html': f'<p>{html.escape(rules)}</p><p>{html.escape(instructions)}</p>'},
+                     'html': '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">'
+                             f'<p>{html.escape(rules)}</p><p>{html.escape(instructions)}</p>'},
         'images': [illustration(size, cover, 'Cover', cover=True),
                    cases[0]['images'][0],
                    {**cases[1]['images'][2], 'caption': 'Corner capture'},
