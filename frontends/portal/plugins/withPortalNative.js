@@ -20,13 +20,15 @@ module.exports = function withPortalNative(config) {
     }
     return config;
   });
-  // FirebaseCoreInternal imports this Objective-C module from Swift when Expo
-  // links pods statically. Keep other pods on the Expo template's defaults.
+  // FirebaseCoreInternal and Google Sign-In's AppCheckCore import these
+  // pods from Swift. Give them module maps when Expo links pods statically.
   config = withPodfile(config, config => {
-    const pod = "pod 'GoogleUtilities', :modular_headers => true";
-    if (!config.modResults.contents.includes(pod)) {
-      config.modResults.contents = config.modResults.contents.replace(/^(\s*)use_expo_modules!/m, (_, indent) =>
-        indent + pod + '\n' + indent + 'use_expo_modules!');
+    for (const name of ['GoogleUtilities', 'RecaptchaInterop']) {
+      const pod = `pod '${name}', :modular_headers => true`;
+      if (!config.modResults.contents.includes(pod)) {
+        config.modResults.contents = config.modResults.contents.replace(/^(\s*)use_expo_modules!/m, (_, indent) =>
+          indent + pod + '\n' + indent + 'use_expo_modules!');
+      }
     }
     return config;
   });
