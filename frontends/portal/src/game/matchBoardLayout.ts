@@ -45,6 +45,7 @@ const pokerMatchPresentation:NonNullable<GameRendererProps['boardPresentation']>
 };
 
 const mehenMatchPresentation:NonNullable<GameRendererProps['boardPresentation']>={
+  presentScene:scene=>scene,
   showSelectionFooter:false,
 };
 
