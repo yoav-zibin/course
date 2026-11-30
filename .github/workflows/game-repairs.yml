@@ -1,0 +1,67 @@
+name: Browser game repair validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'audit/game-repair.py'
+      - '.github/workflows/game-repairs.yml'
+      - 'games/repairs/chaos-audit.json'
+      - 'games/repairs/azul-v1.patch'
+      - 'games/repairs/boggle-v2.patch'
+      - 'games/repairs/catan-v5.patch'
+      - 'games/repairs/kings-in-the-corner-v2.patch'
+      - 'games/repairs/splendor-v2.patch'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        patch: [azul-v1.patch, boggle-v2.patch, catan-v5.patch, kings-in-the-corner-v2.patch, splendor-v2.patch]
+    defaults:
+      run:
+        working-directory: game_platform
+    env:
+      PATCH_NAME: ${{ matrix.patch }}
+      E2E_GAME_CATALOG: ${{ runner.temp }}/game-repair/game-catalog.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: game_platform
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: game_platform/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Prepare exact versioned repair candidate
+        id: prepare
+        run: PYTHONPATH=.. python audit/game-repair.py "$PATCH_NAME" "$RUNNER_TEMP/game-repair"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: game_platform/frontends/portal/package-lock.json
+      - run: npm ci
+      - run: npm --prefix frontends/portal ci
+      - run: npm run build:portal
+      - run: npx playwright install --with-deps chromium
+      - name: Replay the browser audit against the candidate board
+        run: npx playwright test -c playwright.chaos.config.ts
+      - name: Generate the publication playthroughs
+        if: ${{ !cancelled() && steps.prepare.outcome != 'failure' }}
+        run: PYTHONPATH=.. python audit/game-repair.py "$PATCH_NAME" "$RUNNER_TEMP/game-repair" --traces
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: game-repair-${{ matrix.patch }}
+          path: |
+            ${{ runner.temp }}/game-repair/
+            game_platform/test-results/
+          retention-days: 14

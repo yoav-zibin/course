@@ -1,0 +1,25 @@
+--- a/ui.js
++++ b/ui.js
+@@ -57,0 +58,7 @@
++    var seatOptions = [];
++    for (var seat = 0; seat < (s.vp || []).length; seat++) {
++      if (seat !== mySeat) seatOptions.push({ value: String(seat), label: SEAT_DISCS[seat] + " P" + (seat + 1) });
++    }
++    function tradeRecipient() {
++      return seatOptions.find(function (option) { return option.value === local.tradeTo; }) || seatOptions[0];
++    }
+@@ -98 +105,2 @@
+-      var to = parseInt(local.tradeTo || "0", 10);
++      var recipient = tradeRecipient();
++      if (!recipient) return null;
+@@ -103 +111 @@
+-      return { type: "offerTrade", give: giveB, want: wantB, to: to };
++      return { type: "offerTrade", give: giveB, want: wantB, to: Number(recipient.value) };
+@@ -278,4 +286,3 @@
+-      var playerOpts = [];
+-      for (i = 0; i < (s.vp ? s.vp.length : 0); i++) if (i !== mySeat) playerOpts.push({ value: String(i), label: SEAT_DISCS[i] + " P" + (i + 1) });
+-      if (playerOpts.length) {
+-        choice("tradeTo", t("offer_trade"), playerOpts, local.tradeTo === undefined ? playerOpts[0].value : local.tradeTo);
++      var recipient = tradeRecipient();
++      if (recipient) {
++        choice("tradeTo", t("offer_trade"), seatOptions, recipient.value);
