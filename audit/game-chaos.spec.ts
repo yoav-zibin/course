@@ -1,0 +1,191 @@
+import fs from 'node:fs';
+import {test,expect,type Page,type CDPSession} from '@playwright/test';
+import {createUser,loginAs,uniqueName} from '../frontends/portal/e2e/helpers';
+
+type Game = {id:string; name:string; version:number; renderer_type:string; allowed_player_counts:number[]};
+type Point = {x:number; y:number};
+type Control = Point & {label:string; selected:boolean};
+type Action = {kind:string; from?:Point; to?:Point; label?:string};
+type Issue = {kind:string; step:number; detail:string};
+
+const catalogPath=process.env.E2E_GAME_CATALOG;
+if(!catalogPath)throw new Error('E2E_GAME_CATALOG must point to a versioned catalog snapshot');
+const games=(JSON.parse(fs.readFileSync(catalogPath,'utf8')) as Game[])
+  .filter(game=>!process.env.CHAOS_GAME||game.id===process.env.CHAOS_GAME);
+if(!games.length)throw new Error('No games matched the requested catalog selection');
+const seed=Number(process.env.CHAOS_SEED??271828);
+if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new Error('CHAOS_SEED must be an unsigned 32-bit integer');
+
+// Independent streams keep game startup randomness out of the action generator.
+function randomStream(value:number){
+  return ()=>{
+    value=(Math.imul(value,1664525)+1013904223)>>>0;
+    return value/0x100000000;
+  };
+}
+
+async function boardPoints(page:Page){
+  return page.getByTestId('game-stage').evaluate(stage=>{
+    const board=stage.querySelector('[aria-label="Game board. Use pieces and highlighted destinations."]')??stage;
+    const rect=board.getBoundingClientRect();
+    const bounds={left:Math.max(0,rect.left),top:Math.max(0,rect.top),
+      right:Math.min(innerWidth,rect.right),bottom:Math.min(innerHeight,rect.bottom)};
+    const controls=[...stage.querySelectorAll('button,[role="button"]')].flatMap(node=>{
+      if(node.closest('[aria-hidden="true"],[aria-disabled="true"],:disabled'))return [];
+      const box=node.getBoundingClientRect();
+      const left=Math.max(0,box.left),right=Math.min(innerWidth,box.right);
+      const top=Math.max(0,box.top),bottom=Math.min(innerHeight,box.bottom);
+      if(right<=left||bottom<=top)return [];
+      const label=(node.getAttribute('aria-label')||node.textContent||'').trim();
+      for(const [dx,dy] of [[.5,.5],[.25,.5],[.75,.5],[.5,.25],[.5,.75]]){
+        const x=Math.round(left+(right-left)*dx),y=Math.round(top+(bottom-top)*dy);
+        if(node.contains(document.elementFromPoint(x,y)))return [{x,y,label,selected:node.getAttribute('aria-selected')==='true'}];
+      }
+      return [];
+    });
+    return {bounds,controls,width:innerWidth,height:innerHeight};
+  },undefined,{timeout:6000});
+}
+
+async function drag(page:Page,touch:CDPSession|null,from:Point,to:Point){
+  if(!touch){
+    await page.mouse.move(from.x,from.y);
+    await page.mouse.down();
+    await page.mouse.move(to.x,to.y,{steps:5});
+    await page.mouse.up();
+    return;
+  }
+  await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:from.x,y:from.y,id:1}]});
+  for(let step=1;step<=5;step++){
+    const x=from.x+(to.x-from.x)*step/5,y=from.y+(to.y-from.y)*step/5;
+    await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y,id:1}]});
+  }
+  await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+}
+
+for(const game of games)test(`${game.name} [${game.id}@${game.version}]`,async({page,request,baseURL,isMobile},info)=>{
+  if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname)){
+    throw new Error('Game chaos requires a disposable loopback server');
+  }
+  const origin=new URL(baseURL).origin;
+  await page.route(url=>url.protocol.startsWith('http')&&url.origin!==origin,route=>route.abort());
+  const random=randomStream(seed);
+  const pick=<T,>(items:T[])=>items[Math.floor(random()*items.length)];
+  const actions:Action[]=[];
+  const issues:Issue[]=[];
+  const pending:Promise<void>[]=[];
+  let offeredMoveCount=0,savedMoveCount=0,practiceSeed:number|undefined,matchStatus:string|undefined;
+  let initialBoard=false;
+  function issue(kind:string,detail:string){
+    if(!issues.some(entry=>entry.kind===kind&&entry.detail===detail)){
+      issues.push({kind,detail,step:actions.length});
+    }
+  }
+  page.on('pageerror',error=>{
+    if(!/Failed to read the 'localStorage' property from 'Window'.*sandboxed.*allow-same-origin/.test(error.message)){
+      issue('pageerror',error.stack||error.message);
+    }
+  });
+  page.on('crash',()=>issue('crash','Chromium page crashed'));
+  page.on('request',req=>{
+    const path=new URL(req.url()).pathname;
+    if(req.method()!=='POST')return;
+    if(path==='/client-errors'){
+      const {kind,message}=req.postDataJSON();
+      if(['game_error','render_error','script_error','unhandled_rejection','unexpected_error'].includes(kind))issue(kind,message);
+    }
+    if(path==='/matches/single-player-sync'){
+      const {match}=req.postDataJSON();
+      offeredMoveCount=Math.max(offeredMoveCount,match.move_count);
+      practiceSeed=match.practiceSeed;
+    }
+  });
+  page.on('response',response=>{
+    const path=new URL(response.url()).pathname;
+    if(response.request().method()!=='POST'||path!=='/matches/single-player-sync')return;
+    if(response.ok()){
+      const {match}=response.request().postDataJSON();
+      savedMoveCount=Math.max(savedMoveCount,match.move_count);
+      matchStatus=match.status;
+    }else{
+      pending.push(response.text().then(body=>issue('cloud-save',`HTTP ${response.status()} ${body.slice(0,600)}`),
+        ()=>issue('cloud-save',`HTTP ${response.status()}`)));
+    }
+  });
+  try{
+    expect(game.renderer_type,'Published board must use a supported renderer').toBe('declarative');
+    // The portal draws its practice seed from the host RNG. Keep this isolated
+    // from the game frames, and retain the actual seed from the sync request.
+    await page.addInitScript(value=>{
+      if(window!==window.top)return;
+      Math.random=()=>value/0x100000000;
+    },seed);
+    const owner=await createUser(request,uniqueName('Chaos player'));
+    await loginAs(page,owner);
+    await page.goto(`/portal#game=${encodeURIComponent(game.id)}`);
+    const start=page.getByTestId('play-pass').getByRole('button',{name:/^(Pass and play|Start game)$/});
+    await start.click({timeout:15_000});
+    const stage=page.getByTestId('game-stage');
+    await expect(stage).toBeVisible({timeout:12_000});
+    await expect(stage.getByLabel('Loading game board')).toBeHidden({timeout:12_000});
+    initialBoard=true;
+    const touch=isMobile?await page.context().newCDPSession(page):null;
+    const ready=page.getByRole('button',{name:'I’m ready',exact:true});
+    const finished=page.getByTestId('finished-match-actions');
+    const alerts=page.getByRole('alert');
+    for(let i=0;i<72;i++){
+      if(await finished.isVisible())break;
+      if(await ready.isVisible()){
+        actions.push({kind:'handoff',label:'I’m ready'});
+        await ready.click();
+        await expect(stage).toBeVisible({timeout:6000});
+        continue;
+      }
+      for(const detail of await alerts.allTextContents())if(detail.trim())issue('alert',detail.trim());
+      if(issues.some(entry=>entry.kind!=='cloud-save'))break;
+      if(!await stage.isVisible()){
+        await expect(stage.or(ready).or(finished).first()).toBeVisible({timeout:6000});
+        continue;
+      }
+      const {bounds,controls,width,height}=await boardPoints(page);
+      const anywhere=():Point=>({
+        x:Math.max(0,Math.min(width-1,Math.floor(bounds.left+random()*(bounds.right-bounds.left)))),
+        y:Math.max(0,Math.min(height-1,Math.floor(bounds.top+random()*(bounds.bottom-bounds.top)))),
+      });
+      const roll=random();
+      if(roll<.30){
+        const movable=controls.filter(control=>/:.*\bMove\b/i.test(control.label));
+        const from=(movable.length&&random()<.8?pick(movable):pick(controls))??anywhere();
+        const to=random()<.55&&controls.length?pick(controls):anywhere();
+        actions.push({kind:isMobile?'touch-drag':'mouse-drag',from,to});
+        await drag(page,touch,from,to);
+      }else{
+        const selected=controls.some(control=>control.selected);
+        const candidates=selected?controls.filter(control=>!control.selected):controls;
+        const to=roll<.88&&candidates.length?pick(candidates):anywhere();
+        actions.push({kind:isMobile?'tap':'click',to,label:'label' in to?to.label:undefined});
+        const press=()=>isMobile?page.touchscreen.tap(to.x,to.y):page.mouse.click(to.x,to.y);
+        await press();
+        if(roll>.94){
+          actions.push({kind:isMobile?'tap':'click',to});
+          await press();
+        }
+      }
+      // Mix rapid input with gaps for asynchronous rules and animations.
+      if(i%4===3)await page.waitForTimeout(180);
+    }
+    if(!issues.length)await page.waitForTimeout(400);
+  }catch(error){
+    issue(initialBoard?'interaction':'startup',String(error));
+  }finally{
+    for(const detail of await page.getByRole('alert').allTextContents().catch(()=>[])){
+      if(detail.trim())issue('alert',detail.trim());
+    }
+    await Promise.all(pending);
+    const result={game,project:info.project.name,seed,practiceSeed,viewport:page.viewportSize(),
+      initialBoard,actions,offeredMoveCount,savedMoveCount,matchStatus,issues};
+    await info.attach('chaos-replay.json',{body:JSON.stringify(result,null,2),contentType:'application/json'});
+    console.log(`CHAOS ${JSON.stringify({...result,actions:actions.length})}`);
+  }
+  expect(issues,`Seed ${seed}. See chaos-replay.json for the input sequence.`).toEqual([]);
+});

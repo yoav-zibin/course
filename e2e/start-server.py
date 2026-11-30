@@ -33,7 +33,7 @@ with tempfile.TemporaryDirectory() as tmp:
     if Path(game_platform.__file__).resolve().parent != package_alias.resolve():
         raise RuntimeError("Browser tests imported a different game_platform checkout")
     from game_platform.json_file_store import JsonFileStore
-    from game_platform.models import LinkedAccount, User
+    from game_platform.models import Game, GameRules, LinkedAccount, User
 
     store = JsonFileStore(Path(tmp) / "data.json")
     now = dt.datetime.now(dt.timezone.utc)
@@ -60,6 +60,38 @@ with tempfile.TemporaryDirectory() as tmp:
                     created_at=now, updated_at=now,
                 ))
     store.close()
+    if catalog_path := os.environ.get("E2E_GAME_CATALOG"):
+        import json
+        from dataclasses import replace
+        from game_platform.json_file_store import read_snapshot, write_snapshot
+
+        versions = tuple(
+            Game(
+                id=game["id"], version=game["version"], name=game["name"],
+                description=game["description"], code=game["code"],
+                server_code=game.get("server_code"), game_schemas=game.get("game_schemas"),
+                all_state_public=game["all_state_public"],
+                alternative_names=tuple(game.get("alternative_names", ())),
+                hidden_alternative_names=tuple(game.get("hidden_alternative_names", ())),
+                rules=GameRules(
+                    allowed_player_counts=tuple(game["allowed_player_counts"]),
+                    allows_leave_mid_match=game["allows_leave_mid_match"],
+                    allows_join_mid_match=game["allows_join_mid_match"],
+                ),
+                import_package={
+                    "declarative_ui": game.get("declarative_ui"),
+                    "rules_text": game["game_logic_rules"], "ui_text": game["game_ui_rules"],
+                    "tutorial": {"html": game["tutorial_html"], "text": game["tutorial_text"]},
+                    "translations": game["translations"],
+                },
+                created_at=dt.datetime.fromisoformat(game["created_at"]),
+                updated_at=dt.datetime.fromisoformat(game["updated_at"]),
+            )
+            for game in json.loads(Path(catalog_path).read_text(encoding="utf-8"))
+        )
+        data_path = Path(tmp) / "data.json"
+        snapshot = read_snapshot(data_path)
+        write_snapshot(data_path, replace(snapshot, game_versions=versions))
     config = Path(tmp) / "config.json"
     config.write_text(
         '{"server": {"host": "127.0.0.1", "port": %s},'
