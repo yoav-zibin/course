@@ -92,6 +92,34 @@ test('an explicit local-only native test launch plays and resumes without an acc
   } finally {restore();}
 });
 
+test('a local board recovers its saved match before a move and stops polling if that save disappears',async()=>{
+  browserStorage(true);
+  const repo=new AccountRepository('https://local.test');
+  let id='',matchReads=0;
+  const restore=mockedFetch(url=>{
+    if(id&&url.pathname===`/matches/${id}`){matchReads++;throw new ApiError(404,'Match not found');}
+    if(url.pathname==='/matches/single-player-sync')throw new ApiError(404,'Not Found');
+  });
+  try {
+    const store=new PortalStore(testRuntime());await store.bootstrap('https://local.test');
+    const started=await store.actions.startPractice('bundled-tictactoe',{humans:2,computers:0});
+    id=started.id;
+    // A stale in-memory account view can still have an open board.
+    (store as any).data.local={};
+    await store.actions.submitMove({cell:0});
+    assert.equal(store.getSnapshot().selectedMatch!.move_count,1);
+    assert.equal((await repo.read('visitor')).local[id].state.board[0],0);
+    assert.equal(matchReads,0);
+    // Simulate reloading the account after the device save was removed.
+    await repo.mutate('visitor',data=>{delete data.local[id];});
+    (store as any).data.local={};
+    await store.actions.refreshMatch();
+    await store.actions.refreshMatch();
+    assert.equal(store.getSnapshot().selectedMatch,null);
+    assert.equal(matchReads,0);
+  } finally {restore();}
+});
+
 test('multiplayer creation is durable before POST and retries a lost acknowledgement using the same match id',async()=>{
   browserStorage(true);const repository=new AccountRepository('https://local.test');let remote:any,first=true;const ids:string[]=[];
   const restore=mockedFetch(async(url,init)=>{

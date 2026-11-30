@@ -627,6 +627,15 @@ export class PortalStore {
     const guard = this.capture(); const ids = [...new Set([...this.state.myMatches, ...(this.state.selectedMatch ? [this.state.selectedMatch] : [])].flatMap(m => m.players || []).map(p => p.user_id).filter(Boolean))].filter(id => !this.state.profiles[id!]).slice(0, 200);
     if (!ids.length) return; const profiles = await this.read(`/users?ids=${encodeURIComponent(ids.join(','))}`); guard(); this.patch({ profiles: { ...this.state.profiles, ...Object.fromEntries(profiles.map((p: any) => [p.id, p])) } });
   }
+  private async recoverOpenLocalMatch(id:string):Promise<boolean> {
+    const token=this.selection,guard=this.capture();
+    await this.reloadData();guard();
+    if(token!==this.selection||this.state.selectedMatch?.id!==id)return false;
+    if(this.data.local[id])return true;
+    // An old rendered snapshot cannot supply a save or a multiplayer match ID.
+    this.clearMatch();
+    return false;
+  }
   async refreshMatch() {
     await this.flushDeviceTurns();
     const selected = this.state.selectedMatch; if (!selected) return;
@@ -638,6 +647,7 @@ export class PortalStore {
       await this.reloadData();guard();
       if(this.data.creations?.[selected.id])return;
     }
+    if (selected.localMode && !this.data.local[selected.id] && !await this.recoverOpenLocalMatch(selected.id)) return;
     if (this.data.local[selected.id]) {
       if (!this.localOnly && this.state.account && isOnline()) {
         await this.sync(undefined,selected.id).catch(() => {}); guard();
@@ -1004,7 +1014,7 @@ export class PortalStore {
   }
   async submitMove(move: any) {
     const match = this.state.selectedMatch; if (!match) return;
-    if (this.data.local[match.id]) return this.practiceMove(move);
+    if (match.localMode || this.data.local[match.id]) return this.practiceMove(move);
     const account = this.state.account; if (!account) throw new Error('Log in first');
     if (this.state.replayIndex !== null) throw new Error('Return to the live match before moving');
     const seat = match.players.find(p => p.user_id === account.id && p.active !== false);
