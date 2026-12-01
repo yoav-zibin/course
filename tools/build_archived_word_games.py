@@ -6,8 +6,12 @@ from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 
 GAMES = {
     "anagrams": "anagrams", "categories_elimination": "elimination",
-    "geography": "elimination", "shiritori": "elimination", "word_ladder": "ladder",
+    "categories_two_player": "categories", "geography": "elimination", "shiritori": "elimination", "word_ladder": "ladder",
 }
+CATEGORY_VOCABULARY = (
+    "aardvark", "abalone", "adder", "albatross", "alligator", "alpaca", "anaconda",
+    "anchovy", "angelfish", "ant", "anteater", "antelope", "ape", "aphid", "armadillo", "auk", "axolotl",
+)
 TEXT = {
     **{key: STRINGS[key] for key in ("board_turn", "board_wait", "board_wins", "board_draw")},
     "word_topic": ("Category · {topic}", "Categoría · {topic}", "Catégorie · {topic}", "Kategorie · {topic}", "Categoria · {topic}", "类别 · {topic}", "श्रेणी · {topic}", "الفئة · {topic}"),
@@ -24,24 +28,28 @@ TEXT = {
 
 def rebuild(kind, package, source):
     mode = GAMES[kind]
+    height = 590 if mode == "categories" else 436
+    config = {"mode": mode}
+    if mode == "categories":
+        config["vocabulary"] = CATEGORY_VOCABULARY
     english = package["declarative_ui"]["strings"]
     for i, locale in enumerate(LOCALES):
         strings = english if locale == "en" else package["translations"][locale]["client_strings"]
         strings.update({key: localized[i] for key, localized in TEXT.items()})
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
-        "viewport": {"width": 620, "height": 436},
+        "viewport": {"width": 620, "height": height},
         "boards": [
-            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 620, "height": 436,
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 620, "height": height,
              "color": "#1a3039", "line_color": "#1a3039"},
             {"id": "prompt", "kind": "zone", "x": 15, "y": 91, "width": 590,
              "height": 171, "color": "#304952", "line_color": "#587680"},
             {"id": "recent", "kind": "zone", "x": 15, "y": 267, "width": 590,
-             "height": 156, "color": "#284049", "line_color": "#284049"},
+             "height": height - 280, "color": "#284049", "line_color": "#284049"},
         ],
         "piece_types": {"letter": piece("rect", 50, "#f0cf92", "#202937")},
         "strings": english,
-        "ui_code": f'const BOARD = {json.dumps({"mode": mode})};\n'
+        "ui_code": f'const BOARD = {json.dumps(config)};\n'
                    f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
     }
 

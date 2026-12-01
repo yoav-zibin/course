@@ -2,7 +2,9 @@ const gameUI = {
   reduce(message, previous) {
     const event = message.type === 'ui_event' ? message.event : null;
     const state = event ? message.state_changed : message;
-    const view = state.view;
+    const categories = BOARD.mode === 'categories';
+    const original = state.view;
+    const view = categories ? {...original, used: original.data.used, over: original.done} : original;
     const s = {...WORDS, ...state.strings};
     const t = (key, args = {}) => s[key].replace(/\{(\w+)\}/g, (_, name) => String(args[name] ?? ''));
     const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));
@@ -31,6 +33,7 @@ const gameUI = {
     label('status', over ? winner != null && winner >= 0 ? t('board_wins', {name: names[winner]}) :
       t('board_draw') : active ? t('board_turn') : t('board_wait', {name: names[view.seat]}),
       24, 55, 19, '#b2e2d0');
+    if (categories) label('category_prompt', t('category', {letter: view.data.letter.toUpperCase()}), 26, 108, 23, '#efd19a');
     if (view.topic) label('subject', t('word_topic', {topic: view.topic}), 26, 103, 19, '#efd19a');
     if (view.letter) label('initial', t('word_starts', {letter: view.letter}), 26, 130, 19);
     const glyphs = Array.from(view.letters || view.word || '');
@@ -49,6 +52,13 @@ const gameUI = {
         t('claim_line', {name: names[item.seat], word: item.word, points: item.points}),
         29, 310 + 23 * i, 17));
     }
+    if (categories) {
+      label('vocabulary_heading', t('vocabulary'), 25, 428, 17, '#efd19a');
+      const used = view.data.used;
+      BOARD.vocabulary.forEach((word, i) =>
+        label('vocabulary_' + i, word, 26 + (i % 4) * 146, 460 + Math.floor(i / 4) * 25, 16,
+          used.includes(word) ? '#92a3a7' : '#fbefdc'));
+    }
     if (active) {
       const normalize = value => value.normalize('NFC').toLowerCase();
       const options = view.options || [];
@@ -58,7 +68,8 @@ const gameUI = {
       if (event?.type === 'tap' && event.id === 'word_prev') group = Math.max(0, group - 1);
       if (event?.type === 'tap' && event.id === 'word_next') group = Math.min(count - 1, group + 1);
       scene.controls.push({id: 'word', kind: 'text', label: t('word_input'), value: draft});
-      if (entered || (BOARD.mode === 'anagrams' && draft)) {
+      if (categories && draft) button('word_submit', t('submit'), {a: 'word', text: draft});
+      else if (entered || (BOARD.mode === 'anagrams' && draft)) {
         button('word_submit', t('word_submit'), {word: entered ?? draft.toUpperCase()});
       }
       for (const [i, word] of shown.slice(group * 8, (group + 1) * 8).entries()) {
@@ -66,7 +77,8 @@ const gameUI = {
       }
       if (group > 0) button('word_prev', t('word_prev'));
       if (group + 1 < count) button('word_next', t('word_next'));
-      if (BOARD.mode !== 'ladder') button('word_pass', t('word_pass'), {pass: true});
+      if (categories) button('word_concede', t('concede'), {a: 'concede'});
+      else if (BOARD.mode !== 'ladder') button('word_pass', t('word_pass'), {pass: true});
     }
     const move = active && event?.type === 'tap' ? commands.get(event.id) : null;
     return {scene, local_state: {key, draft, group}, ...(move ? {make_move: move} : {})};
