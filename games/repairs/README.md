@@ -92,6 +92,7 @@ match winner.
 | Go 13×13 | 1 | `ffa5bba8-5996-48ca-87af-27d26919ef04` |
 | Snakes and Ladders | 5 | `d01a55a5-c2d9-4f97-b727-efebdbe518f9` |
 | Cee-lo | 6 | `d5abb712-1eff-464a-9d1c-2dc4e9d1c15a` |
+| Aurora Stations | 5 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -105,6 +106,7 @@ Serialize JSON with two-space indentation and unescaped Unicode.
 For the Go, Snakes and Ladders, and Cee-lo patches, sort JSON object keys.
 When present, `rules.json` and `tutorial.json` are the authoring package's
 `rules` and `tutorial` fields.
+For the Aurora Stations v5 patch, sort object keys in the extracted board JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
