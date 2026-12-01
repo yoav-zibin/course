@@ -1128,7 +1128,12 @@ export class PortalStore {
     const computer=performance.now();
     next.awaitingHandoff=game.all_state_public!==true&&next.localMode==='pass'&&next.status==='ongoing'&&next.turn_of_player_indices?.[0]!==actor;
     next.local_revision=localRevision(original)+1;next.cloud_pending=true;
-    return {next,human,computer};
+    const turnTrace={
+      move_number:original.move_count+1,actor,
+      computer_moves:next.move_count-original.move_count-1,
+      next_actors:next.turn_of_player_indices,
+    };
+    return {next,human,computer,turnTrace};
   }
   private observePracticeTurn(next:LocalMatch) {
     if(next.localMode==='computer')this.observations.set(next.id,(next.moves||[]).slice(-(LOCAL_COMPUTER_MOVE_LIMIT+1)).map(move=>({
@@ -1190,7 +1195,7 @@ export class PortalStore {
     const journal=repository.deviceTurns(owner);
     if(journal){
       const selection=this.selection;
-      const {next,original,human,computer}=await apply(journal.display(this.data));
+      const {next,original,human,computer,turnTrace}=await apply(journal.display(this.data));
       const current=journal.display(this.data).local[next.id];
       if(selection!==this.selection||this.state.replayIndex!==null||!current||current.status!=='ongoing'||this.awaitingLocalHandoff(current)||
         current.move_count!==original.move_count||
@@ -1199,7 +1204,7 @@ export class PortalStore {
       journal.stage(deviceTurn(requestId(),original,next));
       this.observePracticeTurn(next);
       this.publishData(this.data);
-      recordDiagnosticEvent('local_move_timing',{in_memory:true,wait_for_store_ms:0,read_ms:0,
+      recordDiagnosticEvent('local_move_timing',{...turnTrace,in_memory:true,wait_for_store_ms:0,read_ms:0,
         human_rules_and_view_ms:Math.round(human-started),computer_ms:Math.round(computer-human),
         save_ms:0,publish_ms:Math.round(performance.now()-computer)});
       const saved=this.saveDeviceTurns(repository,owner);
@@ -1209,12 +1214,12 @@ export class PortalStore {
     }
     await repository.lock(owner,async()=>{
       const acquired=performance.now(),data=await repository.read(owner),read=performance.now();
-      const {next,packageToSave,human,computer}=await apply(data);
+      const {next,packageToSave,human,computer,turnTrace}=await apply(data);
       if(packageToSave)data.responses[packagePath]=packageToSave;
       data.local[next.id]=next;await repository.write(owner,data);guard();
       const saved=performance.now();
       this.observePracticeTurn(next);this.publishData(data);
-      recordDiagnosticEvent('local_move_timing',{wait_for_store_ms:Math.round(acquired-started),read_ms:Math.round(read-acquired),
+      recordDiagnosticEvent('local_move_timing',{...turnTrace,wait_for_store_ms:Math.round(acquired-started),read_ms:Math.round(read-acquired),
         human_rules_and_view_ms:Math.round(human-read),computer_ms:Math.round(computer-human),save_ms:Math.round(saved-computer),
         publish_ms:Math.round(performance.now()-saved)});
     });

@@ -79,6 +79,13 @@ changed source for games whose full packages are maintained in the catalog.
 | Domineering | 4 | `a5275b2a-5fab-4d10-ad98-722537e06f94` |
 | Shut the Box | 6 | `6f5251ee-c77b-4273-9c96-3768895698ee` |
 | Ship, Captain, and Crew | 5 | `4e0269b3-aab1-431d-b0da-cfd04c94a0f6` |
+| Connect Four | 7 | `e299b14e-480d-44f3-8132-74282a46cebc` |
+| Perudo | 5 | `bab54337-6139-4f65-9c98-19574479e187` |
+| Can't Stop | 7 | `429b0515-1cbe-4cd0-9519-e6a0242bec43` |
+| Go 9×9 | 1 | `2eae798e-0107-4bfb-b215-5e4568dd1162` |
+| Go 13×13 | 1 | `ffa5bba8-5996-48ca-87af-27d26919ef04` |
+| Snakes and Ladders | 5 | `d01a55a5-c2d9-4f97-b727-efebdbe518f9` |
+| Cee-lo | 6 | `d5abb712-1eff-464a-9d1c-2dc4e9d1c15a` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -89,6 +96,9 @@ image’s SVG to `cover.svg`. For Tic-Tac-Toe, serialize
 `all_state_public` field to `metadata.json`.
 For the other patches, extract the matching fields for the files listed in the diff.
 Serialize JSON with two-space indentation and unescaped Unicode.
+For the Go, Snakes and Ladders, and Cee-lo patches, sort JSON object keys.
+When present, `rules.json` and `tutorial.json` are the authoring package's
+`rules` and `tutorial` fields.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
