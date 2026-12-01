@@ -35,7 +35,10 @@ ARCHIVED_HTML_KINDS = ('mau_mau','dos','kisolo','thirty_one','gobblet','chutes_l
                        'jass', 'klaberjass', 'knockout_whist', 'polignac', 'schafkopf',
                        'sueca', 'tarneeb', 'fidchell', 'brandubh', 'tablut', 'tawlbwrdd',
                        'alea_evangelii', 'bester_bube', 'brusquembille', 'funfzehnern',
-                       'cucumber', 'sedma')
+                       'cucumber', 'sedma', 'barbut', 'bau_cua', 'beetle', 'cho_han',
+                       'choboichi', 'chuck_a_luck', 'cosmic_wimpout', 'crown_and_anchor',
+                       'dreidel', 'hazard', 'keno', 'kitsune_bakuchi', 'macao', 'mexico',
+                       'pass_the_pigs', 'poker_dice', 'sic_bo')
 
 
 def load(kind):
@@ -160,6 +163,19 @@ def test_trick_actions_do_not_reveal_another_players_cards(kind):
             assert view['your_hand'] == []
         if kind == 'doppelkopf':
             assert view['re'] == []
+
+
+@pytest.mark.parametrize('kind', ['poker_dice', 'kitsune_bakuchi'])
+def test_dice_seed_depends_on_match_randomness_and_stays_private(kind):
+    body = load(kind)
+    logic = GameLogic(body.server_code, game_schemas=body.game_schemas())
+    ctx = body.unit_tests['cases'][0]['ctx']
+    first = logic.call('newMatch', ctx=ctx, seed=19)
+    second = logic.call('newMatch', ctx=ctx, seed=45)
+    assert first['state']['seed'] != second['state']['seed']
+    for player_id in [None, *(p['id'] for p in ctx['players'])]:
+        view = logic.call('viewFor', first['state'], player_id, ctx=ctx, seed=19)
+        assert 'seed' not in view
 
 
 def test_morris_capture_choices_are_selected_on_the_board():
