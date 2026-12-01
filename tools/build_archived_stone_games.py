@@ -4,20 +4,25 @@ import json
 
 from build_archived_abstract_games import PACKAGES, piece
 
-GAMES = ("gonnect", "boku")
+GAMES = ("gonnect", "boku", "twixt", "y")
 
 
 def rebuild(kind, package, source):
     boku = kind == "boku"
-    unit, columns = (48, 10) if boku else (42, 13)
-    surface = "#745359" if boku else "#b79063"
+    gonnect = kind == "gonnect"
+    unit, columns = {"boku": (48, 10), "gonnect": (42, 13), "twixt": (46, 12), "y": (84, 6)}[kind]
+    surface = {"boku": "#745359", "gonnect": "#b79063", "twixt": "#4b564f", "y": "#69565c"}[kind]
     left, top = 22, 126
     if boku:
         # Canonical hole order is row-major over the archived axial coordinates.
         cells = [{"x": 270 + unit * (q + r / 2), "y": 260 + unit * .86 * r}
                  for r in range(-5, 6) for q in range(-5, 5) if -4 <= -q-r <= 5]
+    elif kind == "y":
+        cells = [{"x": 278.5 + unit * (i - row / 2), "y": 79 + unit * .84 * row}
+                 for row in range(6) for i in range(row + 1)]
     else:
-        cells = [{"x": 4.5 + (i % columns + .5) * unit, "y": 4.5 + (i // columns + .5) * unit}
+        padding = (557 - columns * unit) / 2
+        cells = [{"x": padding + (i % columns + .5) * unit, "y": padding + (i // columns + .5) * unit}
                  for i in range(columns ** 2)]
     board = {"kind": kind, "unit": unit, "columns": columns, "cells": cells, "left": left, "top": top}
     strings = package["declarative_ui"]["strings"]
@@ -33,8 +38,9 @@ def rebuild(kind, package, source):
         "piece_types": {
             "tile": piece("hex", unit, "#836c79", "#b18c8c"),
             "blocked": piece("hex", unit, "#493b50", "#e6aa9b"),
-            "first": piece("circle", unit * .82, "#f6d796" if boku else "#35333e", "#50404a"),
-            "second": piece("circle", unit * .82, "#c66c66" if boku else "#faf0d7", "#704952"),
+            "first": piece("circle", unit * .82, "#35333e" if gonnect else "#f6d796", "#50404a"),
+            "second": piece("circle", unit * .82, "#faf0d7" if gonnect else "#c66c66", "#704952"),
+            "hole": piece("circle", unit * .26, "#65736c", "#a0a691"),
             "last": piece("circle", unit * .25, "#bd8d4e" if boku else "#cb934b"),
             "remove": piece("circle", unit * .90, "#00000000", "#ffe5a3"),
         },

@@ -1,0 +1,7108 @@
+{
+  "name": "Twixt",
+  "description": "Twixt: plant pegs on a 12 by 12 grid and link them with knight's-move bridges that may never cross, to join your two sides.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": true,
+  "alternative_names": [],
+  "rules": "The board is a 12 by 12 grid of holes. The first player connects the left and right edges; the second connects the top and bottom edges. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges. Whenever two of your pegs stand a knight's move apart, they are linked automatically — unless the new link would cross a link already on the board, of either colour. The first player to join their two edges with a chain of linked pegs wins. If 80 plies pass with no connection, the game is drawn.",
+  "ui_instructions": "The board is a grid of holes; filled dots are the first player's pegs, rings the second player's, and a line joins two pegs linked a knight's move apart. On your turn, tap an empty highlighted hole to place a peg there; any links it forms are drawn for you. The status line names whose turn it is or who won. Keep it readable on phones, tablets and laptops, in both orientations.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Plant pegs a knight's move apart, and mind the crossings.</p>",
+    "text": "Plant pegs a knight's move apart, and mind the crossings."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#fdf6ec\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#2b2118\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#d9a441\" opacity=\"0.55\"/><rect x=\"350\" y=\"620\" width=\"900\" height=\"70\"/><rect x=\"500\" y=\"480\" width=\"650\" height=\"70\" opacity=\"0.75\"/><rect x=\"640\" y=\"340\" width=\"420\" height=\"70\" opacity=\"0.55\"/><rect x=\"740\" y=\"210\" width=\"240\" height=\"70\" opacity=\"0.4\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#d9a441\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#d9a441\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The first peg goes down near the middle of the grid.",
+        "expected_state": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "order": [
+            65
+          ],
+          "over": false,
+          "plies": 1,
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "links": [],
+          "options": [
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 8
+            },
+            {
+              "cell": 9
+            },
+            {
+              "cell": 10
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 18
+            },
+            {
+              "cell": 19
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 25
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            },
+            {
+              "cell": 32
+            },
+            {
+              "cell": 33
+            },
+            {
+              "cell": 34
+            },
+            {
+              "cell": 37
+            },
+            {
+              "cell": 38
+            },
+            {
+              "cell": 39
+            },
+            {
+              "cell": 40
+            },
+            {
+              "cell": 41
+            },
+            {
+              "cell": 42
+            },
+            {
+              "cell": 43
+            },
+            {
+              "cell": 44
+            },
+            {
+              "cell": 45
+            },
+            {
+              "cell": 46
+            },
+            {
+              "cell": 49
+            },
+            {
+              "cell": 50
+            },
+            {
+              "cell": 51
+            },
+            {
+              "cell": 52
+            },
+            {
+              "cell": 53
+            },
+            {
+              "cell": 54
+            },
+            {
+              "cell": 55
+            },
+            {
+              "cell": 56
+            },
+            {
+              "cell": 57
+            },
+            {
+              "cell": 58
+            },
+            {
+              "cell": 61
+            },
+            {
+              "cell": 62
+            },
+            {
+              "cell": 63
+            },
+            {
+              "cell": 64
+            },
+            {
+              "cell": 66
+            },
+            {
+              "cell": 67
+            },
+            {
+              "cell": 68
+            },
+            {
+              "cell": 69
+            },
+            {
+              "cell": 70
+            },
+            {
+              "cell": 73
+            },
+            {
+              "cell": 74
+            },
+            {
+              "cell": 75
+            },
+            {
+              "cell": 76
+            },
+            {
+              "cell": 77
+            },
+            {
+              "cell": 78
+            },
+            {
+              "cell": 79
+            },
+            {
+              "cell": 80
+            },
+            {
+              "cell": 81
+            },
+            {
+              "cell": 82
+            },
+            {
+              "cell": 85
+            },
+            {
+              "cell": 86
+            },
+            {
+              "cell": 87
+            },
+            {
+              "cell": 88
+            },
+            {
+              "cell": 89
+            },
+            {
+              "cell": 90
+            },
+            {
+              "cell": 91
+            },
+            {
+              "cell": 92
+            },
+            {
+              "cell": 93
+            },
+            {
+              "cell": 94
+            },
+            {
+              "cell": 97
+            },
+            {
+              "cell": 98
+            },
+            {
+              "cell": 99
+            },
+            {
+              "cell": 100
+            },
+            {
+              "cell": 101
+            },
+            {
+              "cell": 102
+            },
+            {
+              "cell": 103
+            },
+            {
+              "cell": 104
+            },
+            {
+              "cell": 105
+            },
+            {
+              "cell": 106
+            },
+            {
+              "cell": 109
+            },
+            {
+              "cell": 110
+            },
+            {
+              "cell": 111
+            },
+            {
+              "cell": 112
+            },
+            {
+              "cell": 113
+            },
+            {
+              "cell": 114
+            },
+            {
+              "cell": 115
+            },
+            {
+              "cell": 116
+            },
+            {
+              "cell": 117
+            },
+            {
+              "cell": 118
+            },
+            {
+              "cell": 121
+            },
+            {
+              "cell": 122
+            },
+            {
+              "cell": 123
+            },
+            {
+              "cell": 124
+            },
+            {
+              "cell": 125
+            },
+            {
+              "cell": 126
+            },
+            {
+              "cell": 127
+            },
+            {
+              "cell": 128
+            },
+            {
+              "cell": 129
+            },
+            {
+              "cell": 130
+            },
+            {
+              "cell": 133
+            },
+            {
+              "cell": 134
+            },
+            {
+              "cell": 135
+            },
+            {
+              "cell": 136
+            },
+            {
+              "cell": 137
+            },
+            {
+              "cell": 138
+            },
+            {
+              "cell": 139
+            },
+            {
+              "cell": 140
+            },
+            {
+              "cell": 141
+            },
+            {
+              "cell": 142
+            }
+          ],
+          "over": false,
+          "plies_left": 79,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "links": [],
+          "options": [
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 8
+            },
+            {
+              "cell": 9
+            },
+            {
+              "cell": 10
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 18
+            },
+            {
+              "cell": 19
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 25
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            },
+            {
+              "cell": 32
+            },
+            {
+              "cell": 33
+            },
+            {
+              "cell": 34
+            },
+            {
+              "cell": 37
+            },
+            {
+              "cell": 38
+            },
+            {
+              "cell": 39
+            },
+            {
+              "cell": 40
+            },
+            {
+              "cell": 41
+            },
+            {
+              "cell": 42
+            },
+            {
+              "cell": 43
+            },
+            {
+              "cell": 44
+            },
+            {
+              "cell": 45
+            },
+            {
+              "cell": 46
+            },
+            {
+              "cell": 49
+            },
+            {
+              "cell": 50
+            },
+            {
+              "cell": 51
+            },
+            {
+              "cell": 52
+            },
+            {
+              "cell": 53
+            },
+            {
+              "cell": 54
+            },
+            {
+              "cell": 55
+            },
+            {
+              "cell": 56
+            },
+            {
+              "cell": 57
+            },
+            {
+              "cell": 58
+            },
+            {
+              "cell": 61
+            },
+            {
+              "cell": 62
+            },
+            {
+              "cell": 63
+            },
+            {
+              "cell": 64
+            },
+            {
+              "cell": 66
+            },
+            {
+              "cell": 67
+            },
+            {
+              "cell": 68
+            },
+            {
+              "cell": 69
+            },
+            {
+              "cell": 70
+            },
+            {
+              "cell": 73
+            },
+            {
+              "cell": 74
+            },
+            {
+              "cell": 75
+            },
+            {
+              "cell": 76
+            },
+            {
+              "cell": 77
+            },
+            {
+              "cell": 78
+            },
+            {
+              "cell": 79
+            },
+            {
+              "cell": 80
+            },
+            {
+              "cell": 81
+            },
+            {
+              "cell": 82
+            },
+            {
+              "cell": 85
+            },
+            {
+              "cell": 86
+            },
+            {
+              "cell": 87
+            },
+            {
+              "cell": 88
+            },
+            {
+              "cell": 89
+            },
+            {
+              "cell": 90
+            },
+            {
+              "cell": 91
+            },
+            {
+              "cell": 92
+            },
+            {
+              "cell": 93
+            },
+            {
+              "cell": 94
+            },
+            {
+              "cell": 97
+            },
+            {
+              "cell": 98
+            },
+            {
+              "cell": 99
+            },
+            {
+              "cell": 100
+            },
+            {
+              "cell": 101
+            },
+            {
+              "cell": 102
+            },
+            {
+              "cell": 103
+            },
+            {
+              "cell": 104
+            },
+            {
+              "cell": 105
+            },
+            {
+              "cell": 106
+            },
+            {
+              "cell": 109
+            },
+            {
+              "cell": 110
+            },
+            {
+              "cell": 111
+            },
+            {
+              "cell": 112
+            },
+            {
+              "cell": 113
+            },
+            {
+              "cell": 114
+            },
+            {
+              "cell": 115
+            },
+            {
+              "cell": 116
+            },
+            {
+              "cell": 117
+            },
+            {
+              "cell": 118
+            },
+            {
+              "cell": 121
+            },
+            {
+              "cell": 122
+            },
+            {
+              "cell": 123
+            },
+            {
+              "cell": 124
+            },
+            {
+              "cell": 125
+            },
+            {
+              "cell": 126
+            },
+            {
+              "cell": 127
+            },
+            {
+              "cell": 128
+            },
+            {
+              "cell": 129
+            },
+            {
+              "cell": 130
+            },
+            {
+              "cell": 133
+            },
+            {
+              "cell": 134
+            },
+            {
+              "cell": 135
+            },
+            {
+              "cell": 136
+            },
+            {
+              "cell": 137
+            },
+            {
+              "cell": 138
+            },
+            {
+              "cell": 139
+            },
+            {
+              "cell": 140
+            },
+            {
+              "cell": 141
+            },
+            {
+              "cell": 142
+            }
+          ],
+          "over": false,
+          "plies_left": 79,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "cell": 65
+        },
+        "name": "First peg",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "order": [],
+          "over": false,
+          "plies": 0,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "links": [],
+          "options": [
+            {
+              "cell": 12
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 18
+            },
+            {
+              "cell": 19
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 23
+            },
+            {
+              "cell": 24
+            },
+            {
+              "cell": 25
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            },
+            {
+              "cell": 32
+            },
+            {
+              "cell": 33
+            },
+            {
+              "cell": 34
+            },
+            {
+              "cell": 35
+            },
+            {
+              "cell": 36
+            },
+            {
+              "cell": 37
+            },
+            {
+              "cell": 38
+            },
+            {
+              "cell": 39
+            },
+            {
+              "cell": 40
+            },
+            {
+              "cell": 41
+            },
+            {
+              "cell": 42
+            },
+            {
+              "cell": 43
+            },
+            {
+              "cell": 44
+            },
+            {
+              "cell": 45
+            },
+            {
+              "cell": 46
+            },
+            {
+              "cell": 47
+            },
+            {
+              "cell": 48
+            },
+            {
+              "cell": 49
+            },
+            {
+              "cell": 50
+            },
+            {
+              "cell": 51
+            },
+            {
+              "cell": 52
+            },
+            {
+              "cell": 53
+            },
+            {
+              "cell": 54
+            },
+            {
+              "cell": 55
+            },
+            {
+              "cell": 56
+            },
+            {
+              "cell": 57
+            },
+            {
+              "cell": 58
+            },
+            {
+              "cell": 59
+            },
+            {
+              "cell": 60
+            },
+            {
+              "cell": 61
+            },
+            {
+              "cell": 62
+            },
+            {
+              "cell": 63
+            },
+            {
+              "cell": 64
+            },
+            {
+              "cell": 65
+            },
+            {
+              "cell": 66
+            },
+            {
+              "cell": 67
+            },
+            {
+              "cell": 68
+            },
+            {
+              "cell": 69
+            },
+            {
+              "cell": 70
+            },
+            {
+              "cell": 71
+            },
+            {
+              "cell": 72
+            },
+            {
+              "cell": 73
+            },
+            {
+              "cell": 74
+            },
+            {
+              "cell": 75
+            },
+            {
+              "cell": 76
+            },
+            {
+              "cell": 77
+            },
+            {
+              "cell": 78
+            },
+            {
+              "cell": 79
+            },
+            {
+              "cell": 80
+            },
+            {
+              "cell": 81
+            },
+            {
+              "cell": 82
+            },
+            {
+              "cell": 83
+            },
+            {
+              "cell": 84
+            },
+            {
+              "cell": 85
+            },
+            {
+              "cell": 86
+            },
+            {
+              "cell": 87
+            },
+            {
+              "cell": 88
+            },
+            {
+              "cell": 89
+            },
+            {
+              "cell": 90
+            },
+            {
+              "cell": 91
+            },
+            {
+              "cell": 92
+            },
+            {
+              "cell": 93
+            },
+            {
+              "cell": 94
+            },
+            {
+              "cell": 95
+            },
+            {
+              "cell": 96
+            },
+            {
+              "cell": 97
+            },
+            {
+              "cell": 98
+            },
+            {
+              "cell": 99
+            },
+            {
+              "cell": 100
+            },
+            {
+              "cell": 101
+            },
+            {
+              "cell": 102
+            },
+            {
+              "cell": 103
+            },
+            {
+              "cell": 104
+            },
+            {
+              "cell": 105
+            },
+            {
+              "cell": 106
+            },
+            {
+              "cell": 107
+            },
+            {
+              "cell": 108
+            },
+            {
+              "cell": 109
+            },
+            {
+              "cell": 110
+            },
+            {
+              "cell": 111
+            },
+            {
+              "cell": 112
+            },
+            {
+              "cell": 113
+            },
+            {
+              "cell": 114
+            },
+            {
+              "cell": 115
+            },
+            {
+              "cell": 116
+            },
+            {
+              "cell": 117
+            },
+            {
+              "cell": 118
+            },
+            {
+              "cell": 119
+            },
+            {
+              "cell": 120
+            },
+            {
+              "cell": 121
+            },
+            {
+              "cell": 122
+            },
+            {
+              "cell": 123
+            },
+            {
+              "cell": 124
+            },
+            {
+              "cell": 125
+            },
+            {
+              "cell": 126
+            },
+            {
+              "cell": 127
+            },
+            {
+              "cell": 128
+            },
+            {
+              "cell": 129
+            },
+            {
+              "cell": 130
+            },
+            {
+              "cell": 131
+            }
+          ],
+          "over": false,
+          "plies_left": 80,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "links": [],
+          "options": [
+            {
+              "cell": 12
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 18
+            },
+            {
+              "cell": 19
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 23
+            },
+            {
+              "cell": 24
+            },
+            {
+              "cell": 25
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            },
+            {
+              "cell": 32
+            },
+            {
+              "cell": 33
+            },
+            {
+              "cell": 34
+            },
+            {
+              "cell": 35
+            },
+            {
+              "cell": 36
+            },
+            {
+              "cell": 37
+            },
+            {
+              "cell": 38
+            },
+            {
+              "cell": 39
+            },
+            {
+              "cell": 40
+            },
+            {
+              "cell": 41
+            },
+            {
+              "cell": 42
+            },
+            {
+              "cell": 43
+            },
+            {
+              "cell": 44
+            },
+            {
+              "cell": 45
+            },
+            {
+              "cell": 46
+            },
+            {
+              "cell": 47
+            },
+            {
+              "cell": 48
+            },
+            {
+              "cell": 49
+            },
+            {
+              "cell": 50
+            },
+            {
+              "cell": 51
+            },
+            {
+              "cell": 52
+            },
+            {
+              "cell": 53
+            },
+            {
+              "cell": 54
+            },
+            {
+              "cell": 55
+            },
+            {
+              "cell": 56
+            },
+            {
+              "cell": 57
+            },
+            {
+              "cell": 58
+            },
+            {
+              "cell": 59
+            },
+            {
+              "cell": 60
+            },
+            {
+              "cell": 61
+            },
+            {
+              "cell": 62
+            },
+            {
+              "cell": 63
+            },
+            {
+              "cell": 64
+            },
+            {
+              "cell": 65
+            },
+            {
+              "cell": 66
+            },
+            {
+              "cell": 67
+            },
+            {
+              "cell": 68
+            },
+            {
+              "cell": 69
+            },
+            {
+              "cell": 70
+            },
+            {
+              "cell": 71
+            },
+            {
+              "cell": 72
+            },
+            {
+              "cell": 73
+            },
+            {
+              "cell": 74
+            },
+            {
+              "cell": 75
+            },
+            {
+              "cell": 76
+            },
+            {
+              "cell": 77
+            },
+            {
+              "cell": 78
+            },
+            {
+              "cell": 79
+            },
+            {
+              "cell": 80
+            },
+            {
+              "cell": 81
+            },
+            {
+              "cell": 82
+            },
+            {
+              "cell": 83
+            },
+            {
+              "cell": 84
+            },
+            {
+              "cell": 85
+            },
+            {
+              "cell": 86
+            },
+            {
+              "cell": 87
+            },
+            {
+              "cell": 88
+            },
+            {
+              "cell": 89
+            },
+            {
+              "cell": 90
+            },
+            {
+              "cell": 91
+            },
+            {
+              "cell": 92
+            },
+            {
+              "cell": 93
+            },
+            {
+              "cell": 94
+            },
+            {
+              "cell": 95
+            },
+            {
+              "cell": 96
+            },
+            {
+              "cell": 97
+            },
+            {
+              "cell": 98
+            },
+            {
+              "cell": 99
+            },
+            {
+              "cell": 100
+            },
+            {
+              "cell": 101
+            },
+            {
+              "cell": 102
+            },
+            {
+              "cell": 103
+            },
+            {
+              "cell": 104
+            },
+            {
+              "cell": 105
+            },
+            {
+              "cell": 106
+            },
+            {
+              "cell": 107
+            },
+            {
+              "cell": 108
+            },
+            {
+              "cell": 109
+            },
+            {
+              "cell": 110
+            },
+            {
+              "cell": 111
+            },
+            {
+              "cell": 112
+            },
+            {
+              "cell": 113
+            },
+            {
+              "cell": 114
+            },
+            {
+              "cell": 115
+            },
+            {
+              "cell": 116
+            },
+            {
+              "cell": 117
+            },
+            {
+              "cell": 118
+            },
+            {
+              "cell": 119
+            },
+            {
+              "cell": 120
+            },
+            {
+              "cell": 121
+            },
+            {
+              "cell": 122
+            },
+            {
+              "cell": 123
+            },
+            {
+              "cell": 124
+            },
+            {
+              "cell": 125
+            },
+            {
+              "cell": 126
+            },
+            {
+              "cell": 127
+            },
+            {
+              "cell": 128
+            },
+            {
+              "cell": 129
+            },
+            {
+              "cell": 130
+            },
+            {
+              "cell": 131
+            }
+          ],
+          "over": false,
+          "plies_left": 80,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 1,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "A knight's move away, the new peg links itself to the first.",
+        "expected_state": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "order": [
+            65,
+            55
+          ],
+          "over": false,
+          "plies": 2,
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "links": [
+            [
+              55,
+              65
+            ]
+          ],
+          "options": [
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 8
+            },
+            {
+              "cell": 9
+            },
+            {
+              "cell": 10
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 18
+            },
+            {
+              "cell": 19
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 25
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            },
+            {
+              "cell": 32
+            },
+            {
+              "cell": 33
+            },
+            {
+              "cell": 34
+            },
+            {
+              "cell": 37
+            },
+            {
+              "cell": 38
+            },
+            {
+              "cell": 39
+            },
+            {
+              "cell": 40
+            },
+            {
+              "cell": 41
+            },
+            {
+              "cell": 42
+            },
+            {
+              "cell": 43
+            },
+            {
+              "cell": 44
+            },
+            {
+              "cell": 45
+            },
+            {
+              "cell": 46
+            },
+            {
+              "cell": 49
+            },
+            {
+              "cell": 50
+            },
+            {
+              "cell": 51
+            },
+            {
+              "cell": 52
+            },
+            {
+              "cell": 53
+            },
+            {
+              "cell": 54
+            },
+            {
+              "cell": 56
+            },
+            {
+              "cell": 57
+            },
+            {
+              "cell": 58
+            },
+            {
+              "cell": 61
+            },
+            {
+              "cell": 62
+            },
+            {
+              "cell": 63
+            },
+            {
+              "cell": 64
+            },
+            {
+              "cell": 66
+            },
+            {
+              "cell": 67
+            },
+            {
+              "cell": 68
+            },
+            {
+              "cell": 69
+            },
+            {
+              "cell": 70
+            },
+            {
+              "cell": 73
+            },
+            {
+              "cell": 74
+            },
+            {
+              "cell": 75
+            },
+            {
+              "cell": 76
+            },
+            {
+              "cell": 77
+            },
+            {
+              "cell": 78
+            },
+            {
+              "cell": 79
+            },
+            {
+              "cell": 80
+            },
+            {
+              "cell": 81
+            },
+            {
+              "cell": 82
+            },
+            {
+              "cell": 85
+            },
+            {
+              "cell": 86
+            },
+            {
+              "cell": 87
+            },
+            {
+              "cell": 88
+            },
+            {
+              "cell": 89
+            },
+            {
+              "cell": 90
+            },
+            {
+              "cell": 91
+            },
+            {
+              "cell": 92
+            },
+            {
+              "cell": 93
+            },
+            {
+              "cell": 94
+            },
+            {
+              "cell": 97
+            },
+            {
+              "cell": 98
+            },
+            {
+              "cell": 99
+            },
+            {
+              "cell": 100
+            },
+            {
+              "cell": 101
+            },
+            {
+              "cell": 102
+            },
+            {
+              "cell": 103
+            },
+            {
+              "cell": 104
+            },
+            {
+              "cell": 105
+            },
+            {
+              "cell": 106
+            },
+            {
+              "cell": 109
+            },
+            {
+              "cell": 110
+            },
+            {
+              "cell": 111
+            },
+            {
+              "cell": 112
+            },
+            {
+              "cell": 113
+            },
+            {
+              "cell": 114
+            },
+            {
+              "cell": 115
+            },
+            {
+              "cell": 116
+            },
+            {
+              "cell": 117
+            },
+            {
+              "cell": 118
+            },
+            {
+              "cell": 121
+            },
+            {
+              "cell": 122
+            },
+            {
+              "cell": 123
+            },
+            {
+              "cell": 124
+            },
+            {
+              "cell": 125
+            },
+            {
+              "cell": 126
+            },
+            {
+              "cell": 127
+            },
+            {
+              "cell": 128
+            },
+            {
+              "cell": 129
+            },
+            {
+              "cell": 130
+            },
+            {
+              "cell": 133
+            },
+            {
+              "cell": 134
+            },
+            {
+              "cell": 135
+            },
+            {
+              "cell": 136
+            },
+            {
+              "cell": 137
+            },
+            {
+              "cell": 138
+            },
+            {
+              "cell": 139
+            },
+            {
+              "cell": 140
+            },
+            {
+              "cell": 141
+            },
+            {
+              "cell": 142
+            }
+          ],
+          "over": false,
+          "plies_left": 78,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "links": [
+            [
+              55,
+              65
+            ]
+          ],
+          "options": [
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 8
+            },
+            {
+              "cell": 9
+            },
+            {
+              "cell": 10
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 18
+            },
+            {
+              "cell": 19
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 25
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            },
+            {
+              "cell": 32
+            },
+            {
+              "cell": 33
+            },
+            {
+              "cell": 34
+            },
+            {
+              "cell": 37
+            },
+            {
+              "cell": 38
+            },
+            {
+              "cell": 39
+            },
+            {
+              "cell": 40
+            },
+            {
+              "cell": 41
+            },
+            {
+              "cell": 42
+            },
+            {
+              "cell": 43
+            },
+            {
+              "cell": 44
+            },
+            {
+              "cell": 45
+            },
+            {
+              "cell": 46
+            },
+            {
+              "cell": 49
+            },
+            {
+              "cell": 50
+            },
+            {
+              "cell": 51
+            },
+            {
+              "cell": 52
+            },
+            {
+              "cell": 53
+            },
+            {
+              "cell": 54
+            },
+            {
+              "cell": 56
+            },
+            {
+              "cell": 57
+            },
+            {
+              "cell": 58
+            },
+            {
+              "cell": 61
+            },
+            {
+              "cell": 62
+            },
+            {
+              "cell": 63
+            },
+            {
+              "cell": 64
+            },
+            {
+              "cell": 66
+            },
+            {
+              "cell": 67
+            },
+            {
+              "cell": 68
+            },
+            {
+              "cell": 69
+            },
+            {
+              "cell": 70
+            },
+            {
+              "cell": 73
+            },
+            {
+              "cell": 74
+            },
+            {
+              "cell": 75
+            },
+            {
+              "cell": 76
+            },
+            {
+              "cell": 77
+            },
+            {
+              "cell": 78
+            },
+            {
+              "cell": 79
+            },
+            {
+              "cell": 80
+            },
+            {
+              "cell": 81
+            },
+            {
+              "cell": 82
+            },
+            {
+              "cell": 85
+            },
+            {
+              "cell": 86
+            },
+            {
+              "cell": 87
+            },
+            {
+              "cell": 88
+            },
+            {
+              "cell": 89
+            },
+            {
+              "cell": 90
+            },
+            {
+              "cell": 91
+            },
+            {
+              "cell": 92
+            },
+            {
+              "cell": 93
+            },
+            {
+              "cell": 94
+            },
+            {
+              "cell": 97
+            },
+            {
+              "cell": 98
+            },
+            {
+              "cell": 99
+            },
+            {
+              "cell": 100
+            },
+            {
+              "cell": 101
+            },
+            {
+              "cell": 102
+            },
+            {
+              "cell": 103
+            },
+            {
+              "cell": 104
+            },
+            {
+              "cell": 105
+            },
+            {
+              "cell": 106
+            },
+            {
+              "cell": 109
+            },
+            {
+              "cell": 110
+            },
+            {
+              "cell": 111
+            },
+            {
+              "cell": 112
+            },
+            {
+              "cell": 113
+            },
+            {
+              "cell": 114
+            },
+            {
+              "cell": 115
+            },
+            {
+              "cell": 116
+            },
+            {
+              "cell": 117
+            },
+            {
+              "cell": 118
+            },
+            {
+              "cell": 121
+            },
+            {
+              "cell": 122
+            },
+            {
+              "cell": 123
+            },
+            {
+              "cell": 124
+            },
+            {
+              "cell": 125
+            },
+            {
+              "cell": 126
+            },
+            {
+              "cell": 127
+            },
+            {
+              "cell": 128
+            },
+            {
+              "cell": 129
+            },
+            {
+              "cell": 130
+            },
+            {
+              "cell": 133
+            },
+            {
+              "cell": 134
+            },
+            {
+              "cell": 135
+            },
+            {
+              "cell": 136
+            },
+            {
+              "cell": 137
+            },
+            {
+              "cell": 138
+            },
+            {
+              "cell": 139
+            },
+            {
+              "cell": 140
+            },
+            {
+              "cell": 141
+            },
+            {
+              "cell": 142
+            }
+          ],
+          "over": false,
+          "plies_left": 78,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "cell": 55
+        },
+        "name": "The first link",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "order": [
+            65
+          ],
+          "over": false,
+          "plies": 1,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "links": [],
+          "options": [
+            {
+              "cell": 12
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 18
+            },
+            {
+              "cell": 19
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 23
+            },
+            {
+              "cell": 24
+            },
+            {
+              "cell": 25
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            },
+            {
+              "cell": 32
+            },
+            {
+              "cell": 33
+            },
+            {
+              "cell": 34
+            },
+            {
+              "cell": 35
+            },
+            {
+              "cell": 36
+            },
+            {
+              "cell": 37
+            },
+            {
+              "cell": 38
+            },
+            {
+              "cell": 39
+            },
+            {
+              "cell": 40
+            },
+            {
+              "cell": 41
+            },
+            {
+              "cell": 42
+            },
+            {
+              "cell": 43
+            },
+            {
+              "cell": 44
+            },
+            {
+              "cell": 45
+            },
+            {
+              "cell": 46
+            },
+            {
+              "cell": 47
+            },
+            {
+              "cell": 48
+            },
+            {
+              "cell": 49
+            },
+            {
+              "cell": 50
+            },
+            {
+              "cell": 51
+            },
+            {
+              "cell": 52
+            },
+            {
+              "cell": 53
+            },
+            {
+              "cell": 54
+            },
+            {
+              "cell": 55
+            },
+            {
+              "cell": 56
+            },
+            {
+              "cell": 57
+            },
+            {
+              "cell": 58
+            },
+            {
+              "cell": 59
+            },
+            {
+              "cell": 60
+            },
+            {
+              "cell": 61
+            },
+            {
+              "cell": 62
+            },
+            {
+              "cell": 63
+            },
+            {
+              "cell": 64
+            },
+            {
+              "cell": 66
+            },
+            {
+              "cell": 67
+            },
+            {
+              "cell": 68
+            },
+            {
+              "cell": 69
+            },
+            {
+              "cell": 70
+            },
+            {
+              "cell": 71
+            },
+            {
+              "cell": 72
+            },
+            {
+              "cell": 73
+            },
+            {
+              "cell": 74
+            },
+            {
+              "cell": 75
+            },
+            {
+              "cell": 76
+            },
+            {
+              "cell": 77
+            },
+            {
+              "cell": 78
+            },
+            {
+              "cell": 79
+            },
+            {
+              "cell": 80
+            },
+            {
+              "cell": 81
+            },
+            {
+              "cell": 82
+            },
+            {
+              "cell": 83
+            },
+            {
+              "cell": 84
+            },
+            {
+              "cell": 85
+            },
+            {
+              "cell": 86
+            },
+            {
+              "cell": 87
+            },
+            {
+              "cell": 88
+            },
+            {
+              "cell": 89
+            },
+            {
+              "cell": 90
+            },
+            {
+              "cell": 91
+            },
+            {
+              "cell": 92
+            },
+            {
+              "cell": 93
+            },
+            {
+              "cell": 94
+            },
+            {
+              "cell": 95
+            },
+            {
+              "cell": 96
+            },
+            {
+              "cell": 97
+            },
+            {
+              "cell": 98
+            },
+            {
+              "cell": 99
+            },
+            {
+              "cell": 100
+            },
+            {
+              "cell": 101
+            },
+            {
+              "cell": 102
+            },
+            {
+              "cell": 103
+            },
+            {
+              "cell": 104
+            },
+            {
+              "cell": 105
+            },
+            {
+              "cell": 106
+            },
+            {
+              "cell": 107
+            },
+            {
+              "cell": 108
+            },
+            {
+              "cell": 109
+            },
+            {
+              "cell": 110
+            },
+            {
+              "cell": 111
+            },
+            {
+              "cell": 112
+            },
+            {
+              "cell": 113
+            },
+            {
+              "cell": 114
+            },
+            {
+              "cell": 115
+            },
+            {
+              "cell": 116
+            },
+            {
+              "cell": 117
+            },
+            {
+              "cell": 118
+            },
+            {
+              "cell": 119
+            },
+            {
+              "cell": 120
+            },
+            {
+              "cell": 121
+            },
+            {
+              "cell": 122
+            },
+            {
+              "cell": 123
+            },
+            {
+              "cell": 124
+            },
+            {
+              "cell": 125
+            },
+            {
+              "cell": 126
+            },
+            {
+              "cell": 127
+            },
+            {
+              "cell": 128
+            },
+            {
+              "cell": 129
+            },
+            {
+              "cell": 130
+            },
+            {
+              "cell": 131
+            }
+          ],
+          "over": false,
+          "plies_left": 79,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "links": [],
+          "options": [
+            {
+              "cell": 12
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 18
+            },
+            {
+              "cell": 19
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 23
+            },
+            {
+              "cell": 24
+            },
+            {
+              "cell": 25
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            },
+            {
+              "cell": 32
+            },
+            {
+              "cell": 33
+            },
+            {
+              "cell": 34
+            },
+            {
+              "cell": 35
+            },
+            {
+              "cell": 36
+            },
+            {
+              "cell": 37
+            },
+            {
+              "cell": 38
+            },
+            {
+              "cell": 39
+            },
+            {
+              "cell": 40
+            },
+            {
+              "cell": 41
+            },
+            {
+              "cell": 42
+            },
+            {
+              "cell": 43
+            },
+            {
+              "cell": 44
+            },
+            {
+              "cell": 45
+            },
+            {
+              "cell": 46
+            },
+            {
+              "cell": 47
+            },
+            {
+              "cell": 48
+            },
+            {
+              "cell": 49
+            },
+            {
+              "cell": 50
+            },
+            {
+              "cell": 51
+            },
+            {
+              "cell": 52
+            },
+            {
+              "cell": 53
+            },
+            {
+              "cell": 54
+            },
+            {
+              "cell": 55
+            },
+            {
+              "cell": 56
+            },
+            {
+              "cell": 57
+            },
+            {
+              "cell": 58
+            },
+            {
+              "cell": 59
+            },
+            {
+              "cell": 60
+            },
+            {
+              "cell": 61
+            },
+            {
+              "cell": 62
+            },
+            {
+              "cell": 63
+            },
+            {
+              "cell": 64
+            },
+            {
+              "cell": 66
+            },
+            {
+              "cell": 67
+            },
+            {
+              "cell": 68
+            },
+            {
+              "cell": 69
+            },
+            {
+              "cell": 70
+            },
+            {
+              "cell": 71
+            },
+            {
+              "cell": 72
+            },
+            {
+              "cell": 73
+            },
+            {
+              "cell": 74
+            },
+            {
+              "cell": 75
+            },
+            {
+              "cell": 76
+            },
+            {
+              "cell": 77
+            },
+            {
+              "cell": 78
+            },
+            {
+              "cell": 79
+            },
+            {
+              "cell": 80
+            },
+            {
+              "cell": 81
+            },
+            {
+              "cell": 82
+            },
+            {
+              "cell": 83
+            },
+            {
+              "cell": 84
+            },
+            {
+              "cell": 85
+            },
+            {
+              "cell": 86
+            },
+            {
+              "cell": 87
+            },
+            {
+              "cell": 88
+            },
+            {
+              "cell": 89
+            },
+            {
+              "cell": 90
+            },
+            {
+              "cell": 91
+            },
+            {
+              "cell": 92
+            },
+            {
+              "cell": 93
+            },
+            {
+              "cell": 94
+            },
+            {
+              "cell": 95
+            },
+            {
+              "cell": 96
+            },
+            {
+              "cell": 97
+            },
+            {
+              "cell": 98
+            },
+            {
+              "cell": 99
+            },
+            {
+              "cell": 100
+            },
+            {
+              "cell": 101
+            },
+            {
+              "cell": 102
+            },
+            {
+              "cell": 103
+            },
+            {
+              "cell": 104
+            },
+            {
+              "cell": 105
+            },
+            {
+              "cell": 106
+            },
+            {
+              "cell": 107
+            },
+            {
+              "cell": 108
+            },
+            {
+              "cell": 109
+            },
+            {
+              "cell": 110
+            },
+            {
+              "cell": 111
+            },
+            {
+              "cell": 112
+            },
+            {
+              "cell": 113
+            },
+            {
+              "cell": 114
+            },
+            {
+              "cell": 115
+            },
+            {
+              "cell": 116
+            },
+            {
+              "cell": 117
+            },
+            {
+              "cell": 118
+            },
+            {
+              "cell": 119
+            },
+            {
+              "cell": 120
+            },
+            {
+              "cell": 121
+            },
+            {
+              "cell": 122
+            },
+            {
+              "cell": 123
+            },
+            {
+              "cell": 124
+            },
+            {
+              "cell": 125
+            },
+            {
+              "cell": 126
+            },
+            {
+              "cell": 127
+            },
+            {
+              "cell": 128
+            },
+            {
+              "cell": 129
+            },
+            {
+              "cell": 130
+            },
+            {
+              "cell": 131
+            }
+          ],
+          "over": false,
+          "plies_left": 79,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 20,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The last peg links the chain into the right edge and wins.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "order": [
+            60,
+            50,
+            64,
+            54,
+            68,
+            58,
+            83
+          ],
+          "over": true,
+          "plies": 21,
+          "seat": 1,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "links": [
+            [
+              50,
+              60
+            ],
+            [
+              50,
+              64
+            ],
+            [
+              54,
+              64
+            ],
+            [
+              54,
+              68
+            ],
+            [
+              58,
+              68
+            ],
+            [
+              58,
+              83
+            ]
+          ],
+          "options": [],
+          "over": true,
+          "plies_left": 59,
+          "seat": 1,
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "links": [
+            [
+              50,
+              60
+            ],
+            [
+              50,
+              64
+            ],
+            [
+              54,
+              64
+            ],
+            [
+              54,
+              68
+            ],
+            [
+              58,
+              68
+            ],
+            [
+              58,
+              83
+            ]
+          ],
+          "options": [],
+          "over": true,
+          "plies_left": 59,
+          "seat": 1,
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#d9a441\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "cell": 83
+        },
+        "name": "Joining the edges",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "order": [
+            60,
+            50,
+            64,
+            54,
+            68,
+            58
+          ],
+          "over": false,
+          "plies": 20,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "links": [
+            [
+              50,
+              60
+            ],
+            [
+              50,
+              64
+            ],
+            [
+              54,
+              64
+            ],
+            [
+              54,
+              68
+            ],
+            [
+              58,
+              68
+            ]
+          ],
+          "options": [
+            {
+              "cell": 12
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 18
+            },
+            {
+              "cell": 19
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 23
+            },
+            {
+              "cell": 24
+            },
+            {
+              "cell": 25
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            },
+            {
+              "cell": 32
+            },
+            {
+              "cell": 33
+            },
+            {
+              "cell": 34
+            },
+            {
+              "cell": 35
+            },
+            {
+              "cell": 36
+            },
+            {
+              "cell": 37
+            },
+            {
+              "cell": 38
+            },
+            {
+              "cell": 39
+            },
+            {
+              "cell": 40
+            },
+            {
+              "cell": 41
+            },
+            {
+              "cell": 42
+            },
+            {
+              "cell": 43
+            },
+            {
+              "cell": 44
+            },
+            {
+              "cell": 45
+            },
+            {
+              "cell": 46
+            },
+            {
+              "cell": 47
+            },
+            {
+              "cell": 48
+            },
+            {
+              "cell": 49
+            },
+            {
+              "cell": 51
+            },
+            {
+              "cell": 52
+            },
+            {
+              "cell": 53
+            },
+            {
+              "cell": 55
+            },
+            {
+              "cell": 56
+            },
+            {
+              "cell": 57
+            },
+            {
+              "cell": 59
+            },
+            {
+              "cell": 61
+            },
+            {
+              "cell": 62
+            },
+            {
+              "cell": 63
+            },
+            {
+              "cell": 65
+            },
+            {
+              "cell": 66
+            },
+            {
+              "cell": 67
+            },
+            {
+              "cell": 69
+            },
+            {
+              "cell": 70
+            },
+            {
+              "cell": 71
+            },
+            {
+              "cell": 72
+            },
+            {
+              "cell": 73
+            },
+            {
+              "cell": 74
+            },
+            {
+              "cell": 75
+            },
+            {
+              "cell": 76
+            },
+            {
+              "cell": 77
+            },
+            {
+              "cell": 78
+            },
+            {
+              "cell": 79
+            },
+            {
+              "cell": 80
+            },
+            {
+              "cell": 81
+            },
+            {
+              "cell": 82
+            },
+            {
+              "cell": 83
+            },
+            {
+              "cell": 84
+            },
+            {
+              "cell": 85
+            },
+            {
+              "cell": 86
+            },
+            {
+              "cell": 87
+            },
+            {
+              "cell": 88
+            },
+            {
+              "cell": 89
+            },
+            {
+              "cell": 90
+            },
+            {
+              "cell": 91
+            },
+            {
+              "cell": 92
+            },
+            {
+              "cell": 93
+            },
+            {
+              "cell": 94
+            },
+            {
+              "cell": 95
+            },
+            {
+              "cell": 96
+            },
+            {
+              "cell": 97
+            },
+            {
+              "cell": 98
+            },
+            {
+              "cell": 99
+            },
+            {
+              "cell": 100
+            },
+            {
+              "cell": 101
+            },
+            {
+              "cell": 102
+            },
+            {
+              "cell": 103
+            },
+            {
+              "cell": 104
+            },
+            {
+              "cell": 105
+            },
+            {
+              "cell": 106
+            },
+            {
+              "cell": 107
+            },
+            {
+              "cell": 108
+            },
+            {
+              "cell": 109
+            },
+            {
+              "cell": 110
+            },
+            {
+              "cell": 111
+            },
+            {
+              "cell": 112
+            },
+            {
+              "cell": 113
+            },
+            {
+              "cell": 114
+            },
+            {
+              "cell": 115
+            },
+            {
+              "cell": 116
+            },
+            {
+              "cell": 117
+            },
+            {
+              "cell": 118
+            },
+            {
+              "cell": 119
+            },
+            {
+              "cell": 120
+            },
+            {
+              "cell": 121
+            },
+            {
+              "cell": 122
+            },
+            {
+              "cell": 123
+            },
+            {
+              "cell": 124
+            },
+            {
+              "cell": 125
+            },
+            {
+              "cell": 126
+            },
+            {
+              "cell": 127
+            },
+            {
+              "cell": 128
+            },
+            {
+              "cell": 129
+            },
+            {
+              "cell": 130
+            },
+            {
+              "cell": 131
+            }
+          ],
+          "over": false,
+          "plies_left": 60,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "cells": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "links": [
+            [
+              50,
+              60
+            ],
+            [
+              50,
+              64
+            ],
+            [
+              54,
+              64
+            ],
+            [
+              54,
+              68
+            ],
+            [
+              58,
+              68
+            ]
+          ],
+          "options": [
+            {
+              "cell": 12
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 18
+            },
+            {
+              "cell": 19
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 23
+            },
+            {
+              "cell": 24
+            },
+            {
+              "cell": 25
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            },
+            {
+              "cell": 32
+            },
+            {
+              "cell": 33
+            },
+            {
+              "cell": 34
+            },
+            {
+              "cell": 35
+            },
+            {
+              "cell": 36
+            },
+            {
+              "cell": 37
+            },
+            {
+              "cell": 38
+            },
+            {
+              "cell": 39
+            },
+            {
+              "cell": 40
+            },
+            {
+              "cell": 41
+            },
+            {
+              "cell": 42
+            },
+            {
+              "cell": 43
+            },
+            {
+              "cell": 44
+            },
+            {
+              "cell": 45
+            },
+            {
+              "cell": 46
+            },
+            {
+              "cell": 47
+            },
+            {
+              "cell": 48
+            },
+            {
+              "cell": 49
+            },
+            {
+              "cell": 51
+            },
+            {
+              "cell": 52
+            },
+            {
+              "cell": 53
+            },
+            {
+              "cell": 55
+            },
+            {
+              "cell": 56
+            },
+            {
+              "cell": 57
+            },
+            {
+              "cell": 59
+            },
+            {
+              "cell": 61
+            },
+            {
+              "cell": 62
+            },
+            {
+              "cell": 63
+            },
+            {
+              "cell": 65
+            },
+            {
+              "cell": 66
+            },
+            {
+              "cell": 67
+            },
+            {
+              "cell": 69
+            },
+            {
+              "cell": 70
+            },
+            {
+              "cell": 71
+            },
+            {
+              "cell": 72
+            },
+            {
+              "cell": 73
+            },
+            {
+              "cell": 74
+            },
+            {
+              "cell": 75
+            },
+            {
+              "cell": 76
+            },
+            {
+              "cell": 77
+            },
+            {
+              "cell": 78
+            },
+            {
+              "cell": 79
+            },
+            {
+              "cell": 80
+            },
+            {
+              "cell": 81
+            },
+            {
+              "cell": 82
+            },
+            {
+              "cell": 83
+            },
+            {
+              "cell": 84
+            },
+            {
+              "cell": 85
+            },
+            {
+              "cell": 86
+            },
+            {
+              "cell": 87
+            },
+            {
+              "cell": 88
+            },
+            {
+              "cell": 89
+            },
+            {
+              "cell": 90
+            },
+            {
+              "cell": 91
+            },
+            {
+              "cell": 92
+            },
+            {
+              "cell": 93
+            },
+            {
+              "cell": 94
+            },
+            {
+              "cell": 95
+            },
+            {
+              "cell": 96
+            },
+            {
+              "cell": 97
+            },
+            {
+              "cell": 98
+            },
+            {
+              "cell": 99
+            },
+            {
+              "cell": 100
+            },
+            {
+              "cell": 101
+            },
+            {
+              "cell": 102
+            },
+            {
+              "cell": 103
+            },
+            {
+              "cell": 104
+            },
+            {
+              "cell": 105
+            },
+            {
+              "cell": 106
+            },
+            {
+              "cell": 107
+            },
+            {
+              "cell": 108
+            },
+            {
+              "cell": 109
+            },
+            {
+              "cell": 110
+            },
+            {
+              "cell": 111
+            },
+            {
+              "cell": 112
+            },
+            {
+              "cell": 113
+            },
+            {
+              "cell": 114
+            },
+            {
+              "cell": 115
+            },
+            {
+              "cell": 116
+            },
+            {
+              "cell": 117
+            },
+            {
+              "cell": 118
+            },
+            {
+              "cell": 119
+            },
+            {
+              "cell": 120
+            },
+            {
+              "cell": 121
+            },
+            {
+              "cell": 122
+            },
+            {
+              "cell": 123
+            },
+            {
+              "cell": 124
+            },
+            {
+              "cell": 125
+            },
+            {
+              "cell": 126
+            },
+            {
+              "cell": 127
+            },
+            {
+              "cell": 128
+            },
+            {
+              "cell": 129
+            },
+            {
+              "cell": 130
+            },
+            {
+              "cell": 131
+            }
+          ],
+          "over": false,
+          "plies_left": 60,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cell": {
+          "maximum": 143,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cell"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cells": {
+          "items": {
+            "maximum": 2,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 144,
+          "minItems": 144,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "order": {
+          "items": {
+            "maximum": 143,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 144,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies": {
+          "maximum": 80,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "cells",
+        "order",
+        "seat",
+        "winner",
+        "over",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cells": {
+          "items": {
+            "maximum": 2,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 144,
+          "minItems": 144,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "links": {
+          "items": {
+            "items": {
+              "maximum": 143,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 300,
+          "type": "array"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "cell": {
+                "maximum": 143,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "cell"
+            ],
+            "type": "object"
+          },
+          "maxItems": 144,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies_left": {
+          "maximum": 80,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cells",
+        "links",
+        "seat",
+        "your_seat",
+        "winner",
+        "winner_name",
+        "over",
+        "draw",
+        "plies_left",
+        "options"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "\nconst N = 12, COUNT = N * N, BUDGET = 80;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction cross(a, b, c, d) {\n  const orient = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);\n  const o1 = orient(a, b, c), o2 = orient(a, b, d), o3 = orient(c, d, a), o4 = orient(c, d, b);\n  return (o1 > 0) !== (o2 > 0) && (o3 > 0) !== (o4 > 0) && o1 !== 0 && o2 !== 0 && o3 !== 0 && o4 !== 0;\n}\nfunction computeLinks(cells, order) {\n  const links = [];\n  const placed = [];\n  for (const idx of order) {\n    const owner = cells[idx];\n    const r = Math.floor(idx / N), c = idx % N;\n    for (const other of placed) {\n      if (cells[other] !== owner) continue;\n      const r2 = Math.floor(other / N), c2 = other % N;\n      const dr = Math.abs(r - r2), dc = Math.abs(c - c2);\n      if (!((dr === 2 && dc === 1) || (dr === 1 && dc === 2))) continue;\n      let crosses = false;\n      for (const [a, b] of links) {\n        if (new Set([idx, other, a, b]).size < 4) continue;\n        const ra = Math.floor(a / N), ca = a % N, rb = Math.floor(b / N), cb = b % N;\n        if (cross([r, c], [r2, c2], [ra, ca], [rb, cb])) { crosses = true; break; }\n      }\n      if (!crosses) links.push([Math.min(idx, other), Math.max(idx, other)]);\n    }\n    placed.push(idx);\n  }\n  return links;\n}\nfunction connected(cells, links, seat) {\n  const mine = seat + 1;\n  const adj = {};\n  for (const [a, b] of links) {\n    (adj[a] = adj[a] || []).push(b);\n    (adj[b] = adj[b] || []).push(a);\n  }\n  const starts = [], goal = seat === 0 ? (i) => i % N === N - 1 : (i) => Math.floor(i / N) === N - 1;\n  for (let i = 0; i < COUNT; i++) {\n    if (cells[i] !== mine) continue;\n    if (seat === 0 ? i % N === 0 : Math.floor(i / N) === 0) starts.push(i);\n  }\n  const seen = new Set(starts);\n  const stack = starts.slice();\n  while (stack.length) {\n    const cur = stack.pop();\n    if (goal(cur)) return true;\n    for (const nb of adj[cur] || []) if (!seen.has(nb)) { seen.add(nb); stack.push(nb); }\n  }\n  return false;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const seat = state.seat, moves = [];\n  state.cells.forEach((v, i) => {\n    if (v !== 0) return;\n    const r = Math.floor(i / N), c = i % N;\n    if (seat === 0 && (r === 0 || r === N - 1)) return;\n    if (seat === 1 && (c === 0 || c === N - 1)) return;\n    moves.push({ cell: i });\n  });\n  return moves;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { cells: Array(COUNT).fill(0), order: [], seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      cells: state.cells, links: computeLinks(state.cells, state.order), seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies, options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => m.cell === move.cell)) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    st.cells[move.cell] = seat + 1;\n    st.order = state.order.concat([move.cell]);\n    st.seat = 1 - seat;\n    if (connected(st.cells, computeLinks(st.cells, st.order), seat)) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    if (legalMoves(st).length === 0) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    const seat = state.seat;\n    const links0 = computeLinks(state.cells, state.order);\n    const deltas = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];\n    for (const o of opts) {\n      const r = Math.floor(o.cell / N), c = o.cell % N;\n      const cells = state.cells.slice();\n      cells[o.cell] = seat + 1;\n      const fresh = [];\n      for (const [dr, dc] of deltas) {\n        const rr = r + dr, cc = c + dc;\n        if (rr < 0 || rr >= N || cc < 0 || cc >= N) continue;\n        const j = rr * N + cc;\n        if (cells[j] !== seat + 1 || j === o.cell) continue;\n        let crosses = false;\n        for (const [a, b] of links0.concat(fresh)) {\n          if (new Set([o.cell, j, a, b]).size < 4) continue;\n          const ra = Math.floor(a / N), ca = a % N, rb = Math.floor(b / N), cb = b % N;\n          if (cross([r, c], [rr, cc], [ra, ca], [rb, cb])) { crosses = true; break; }\n        }\n        if (!crosses) fresh.push([Math.min(o.cell, j), Math.max(o.cell, j)]);\n      }\n      if (!fresh.length) continue;\n      if (connected(cells, links0.concat(fresh), seat)) return o;\n    }\n    return opts[Math.floor(opts.length / 2)];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "تويكست",
+      "short_description": "تويكست: ازرع أوتاداً على شبكة 12 في 12 وصِلها بجسور بحركة حصان لا تتقاطع أبداً، لتجمع جانبيك.",
+      "game_logic_rules": "اللوحة شبكة 12 في 12 من الثقوب. يصل اللاعب الأول الحافتين اليسرى واليمنى؛ والثاني الحافتين العليا والسفلى. في دورك، ضع وتداً من لونك في أي ثقب فارغ عدا صفي أو عمودي الحدود الخاصين بحافتي خصمك. وكلما وقف وتدان لك على بُعد حركة حصان، ارتبطا تلقائياً — ما لم يعبر الرابط الجديد رابطاً قائماً على اللوحة من أي لون. وأول لاعب يجمع حافتيه بسلسلة من الأوتاد المرتبطة يفوز. وإن مرّت 80 نصف حركة دون اتصال، تعادلت المباراة.",
+      "game_ui_rules": "اللوحة شبكة من الثقوب؛ النقاط المملوءة أوتاد اللاعب الأول، والحلقات أوتاد الثاني، وخط يصل بين وتدين مرتبطين بقفزة حصان. في دورك، المس ثقبًا فارغًا مميزًا لتضع وتدًا فيه؛ وتُرسم أي روابط يكوّنها نيابة عنك. يذكر سطر الحالة صاحب الدور أو الفائز. اجعله مقروءًا على الهواتف والأجهزة اللوحية والمحمولة في كلا الاتجاهين.",
+      "tutorial_strings": {
+        "How to play": "كيفية اللعب",
+        "Plant pegs a knight's move apart, and mind the crossings.": "ازرع الأوتاد على بُعد حركة حصان، وانتبه للتقاطعات."
+      },
+      "client_strings": {
+        "cell_label": "الخلية {n}",
+        "draw": "إنه تعادل.",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "title": "تويكست",
+        "waiting_for": "في انتظار {name}.",
+        "wins": "{name} يفوز!",
+        "your_move": "دورك."
+      }
+    },
+    "de": {
+      "display_name": "Twixt",
+      "short_description": "Twixt: Setze Stifte auf ein 12-mal-12-Gitter und verbinde sie mit Rösselsprung-Brücken, die sich nie kreuzen dürfen, um deine zwei Seiten zu verbinden.",
+      "game_logic_rules": "Das Brett ist ein Gitter von 12 mal 12 Löchern. Der erste Spieler verbindet den linken und rechten Rand; der zweite den oberen und unteren Rand. Setze in deinem Zug einen Stift deiner Farbe in ein beliebiges leeres Loch, außer den zwei Randreihen oder -linien, die zu den Rändern deines Gegners gehören. Immer wenn zwei deiner Stifte einen Rösselsprung voneinander stehen, werden sie automatisch verbunden — es sei denn, die neue Verbindung würde eine bereits auf dem Brett liegende Verbindung kreuzen, gleich welcher Farbe. Der erste Spieler, der seine zwei Ränder mit einer Kette verbundener Stifte verbindet, gewinnt. Vergehen 80 Halbzüge ohne Verbindung, ist die Partie unentschieden.",
+      "game_ui_rules": "Das Brett ist ein Raster von Löchern; gefüllte Punkte sind die Stifte des ersten Spielers, Ringe die des zweiten, und eine Linie verbindet zwei im Rösselsprung verknüpfte Stifte. Tippe in deinem Zug auf ein leeres markiertes Loch, um dort einen Stift zu setzen; entstehende Verbindungen werden für dich gezeichnet. Die Statuszeile nennt, wer dran ist oder gewonnen hat. Auf Telefonen, Tablets und Laptops in beiden Ausrichtungen gut lesbar.",
+      "tutorial_strings": {
+        "How to play": "So wird gespielt",
+        "Plant pegs a knight's move apart, and mind the crossings.": "Setze Stifte im Rösselsprung-Abstand und achte auf die Kreuzungen."
+      },
+      "client_strings": {
+        "cell_label": "Feld {n}",
+        "draw": "Unentschieden.",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "title": "Twixt",
+        "waiting_for": "Warten auf {name}.",
+        "wins": "{name} gewinnt!",
+        "your_move": "Du bist dran."
+      }
+    },
+    "es": {
+      "display_name": "Twixt",
+      "short_description": "Twixt: planta clavijas en una cuadrícula de 12 por 12 y únelas con puentes de salto de caballo que nunca pueden cruzarse, para unir tus dos lados.",
+      "game_logic_rules": "El tablero es una cuadrícula de 12 por 12 agujeros. El primer jugador conecta los bordes izquierdo y derecho; el segundo, los bordes superior e inferior. En tu turno, coloca una clavija de tu color en cualquier agujero vacío excepto las dos filas o columnas de borde que pertenecen a los bordes de tu rival. Siempre que dos de tus clavijas queden a un salto de caballo, se unen automáticamente — a menos que el nuevo enlace cruce un enlace ya en el tablero, de cualquier color. El primer jugador que una sus dos bordes con una cadena de clavijas enlazadas gana. Si pasan 80 medias jugadas sin conexión, la partida es tablas.",
+      "game_ui_rules": "El tablero es una cuadrícula de agujeros; los puntos llenos son las clavijas del primer jugador, los anillos las del segundo, y una línea une dos clavijas enlazadas a un salto de caballo. En tu turno, toca un agujero vacío resaltado para colocar una clavija allí; los enlaces que forme se dibujan por ti. La línea de estado indica de quién es el turno o quién ganó. Debe leerse bien en teléfonos, tabletas y portátiles, en ambas orientaciones.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "Plant pegs a knight's move apart, and mind the crossings.": "Planta clavijas a un salto de caballo, y cuida los cruces."
+      },
+      "client_strings": {
+        "cell_label": "Celda {n}",
+        "draw": "Es un empate.",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "title": "Twixt",
+        "waiting_for": "Esperando a {name}.",
+        "wins": "¡{name} gana!",
+        "your_move": "Tu turno."
+      }
+    },
+    "fr": {
+      "display_name": "Twixt",
+      "short_description": "Twixt : plantez des chevilles sur une grille de 12 sur 12 et reliez-les par des ponts en coup de cavalier qui ne peuvent jamais se croiser, pour joindre vos deux côtés.",
+      "game_logic_rules": "Le plateau est une grille de 12 sur 12 trous. Le premier joueur relie les bords gauche et droit ; le second, les bords haut et bas. À votre tour, placez une cheville de votre couleur dans n'importe quel trou vide, sauf les deux rangées ou colonnes de bord qui appartiennent aux bords adverses. Chaque fois que deux de vos chevilles se trouvent à un coup de cavalier l'une de l'autre, elles sont reliées automatiquement — sauf si le nouveau lien croiserait un lien déjà sur le plateau, de l'une ou l'autre couleur. Le premier joueur à joindre ses deux bords par une chaîne de chevilles reliées gagne. Si 80 demi-coups passent sans connexion, la partie est nulle.",
+      "game_ui_rules": "Le plateau est une grille de trous ; les points pleins sont les chevilles du premier joueur, les anneaux celles du second, et une ligne relie deux chevilles liées à un saut de cavalier. À votre tour, touchez un trou vide en surbrillance pour y placer une cheville ; les liens qu'elle forme sont dessinés pour vous. La ligne de statut indique à qui le tour ou qui a gagné. Restez lisible sur téléphones, tablettes et portables, dans les deux orientations.",
+      "tutorial_strings": {
+        "How to play": "Comment jouer",
+        "Plant pegs a knight's move apart, and mind the crossings.": "Plantez des chevilles à un coup de cavalier, et gare aux croisements."
+      },
+      "client_strings": {
+        "cell_label": "Case {n}",
+        "draw": "Match nul.",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "title": "Twixt",
+        "waiting_for": "En attente de {name}.",
+        "wins": "{name} gagne !",
+        "your_move": "À vous de jouer."
+      }
+    },
+    "hi": {
+      "display_name": "ट्विक्स्ट",
+      "short_description": "ट्विक्स्ट: 12 गुणा 12 ग्रिड पर खूँटे गाड़ें और उन्हें कभी न काटने वाले घोड़े-चाल पुलों से जोड़कर अपनी दो भुजाएँ मिलाएँ।",
+      "game_logic_rules": "बोर्ड 12 गुणा 12 छेदों की ग्रिड है। पहला खिलाड़ी बाएँ और दाएँ किनारों को जोड़ता है; दूसरा ऊपर और नीचे के किनारों को। अपनी बारी पर, अपने रंग का एक खूँटा किसी खाली छेद में लगाएँ, सिवाय उन दो किनारा पंक्तियों या स्तंभों के जो आपके प्रतिद्वंद्वी के किनारों से संबंधित हैं। जब भी आपके दो खूँटे घोड़े की चाल की दूरी पर हों, वे स्वतः जुड़ जाते हैं — बशर्ते नया जोड़ बोर्ड पर मौजूद किसी जोड़ को न काटे, किसी भी रंग का। जो खिलाड़ी सबसे पहले जुड़े खूँटों की शृंखला से अपने दो किनारे मिला दे, वह जीतता है। यदि 80 अर्ध-चालें बिना जोड़ के बीत जाएँ, तो खेल ड्रॉ होता है।",
+      "game_ui_rules": "बोर्ड छेदों का जाल है; भरे हुए बिंदु पहले खिलाड़ी की खूँटियाँ हैं, छल्ले दूसरे खिलाड़ी की, और एक रेखा घोड़े की चाल की दूरी पर जुड़ी दो खूँटियों को जोड़ती है। अपनी बारी में, किसी खाली हाइलाइट किए गए छेद को छूकर वहाँ खूँटी लगाएँ; बनने वाले जोड़ आपके लिए बना दिए जाते हैं। स्थिति पंक्ति बताती है कि किसकी बारी है या कौन जीता। फ़ोन, टैबलेट और लैपटॉप पर, दोनों दिशाओं में, पढ़ने योग्य रखें।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "Plant pegs a knight's move apart, and mind the crossings.": "खूँटे घोड़े-चाल की दूरी पर गाड़ें, और कटानों का ध्यान रखें।"
+      },
+      "client_strings": {
+        "cell_label": "खाना {n}",
+        "draw": "यह बराबरी है।",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "title": "ट्विक्स्ट",
+        "waiting_for": "{name} की प्रतीक्षा है।",
+        "wins": "{name} जीता!",
+        "your_move": "आपकी बारी।"
+      }
+    },
+    "pt": {
+      "display_name": "Twixt",
+      "short_description": "Twixt: plante pinos numa grelha de 12 por 12 e ligue-os com pontes de salto de cavalo que nunca se podem cruzar, para unir os seus dois lados.",
+      "game_logic_rules": "O tabuleiro é uma grelha de 12 por 12 buracos. O primeiro jogador liga as bordas esquerda e direita; o segundo liga as bordas superior e inferior. Na sua vez, coloque um pino da sua cor em qualquer buraco vazio, exceto as duas filas ou colunas de borda que pertencem às bordas do adversário. Sempre que dois dos seus pinos fiquem a um salto de cavalo um do outro, são ligados automaticamente — a menos que a nova ligação cruzasse uma ligação já no tabuleiro, de qualquer cor. O primeiro jogador a unir as suas duas bordas com uma cadeia de pinos ligados vence. Se passarem 80 meios-lances sem ligação, o jogo é empate.",
+      "game_ui_rules": "O tabuleiro é uma grelha de buracos; os pontos cheios são os pinos do primeiro jogador, os anéis os do segundo, e uma linha une dois pinos ligados por um salto de cavalo. Na sua vez, toque num buraco vazio destacado para colocar um pino ali; as ligações que ele formar são desenhadas por si. A linha de status indica de quem é a vez ou quem venceu. Legível em telefones, tablets e laptops, nas duas orientações.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "Plant pegs a knight's move apart, and mind the crossings.": "Plante pinos a um salto de cavalo, e atenção aos cruzamentos."
+      },
+      "client_strings": {
+        "cell_label": "Casa {n}",
+        "draw": "É um empate.",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "title": "Twixt",
+        "waiting_for": "Aguardando {name}.",
+        "wins": "{name} vence!",
+        "your_move": "Sua vez."
+      }
+    },
+    "zh": {
+      "display_name": "扭连棋",
+      "short_description": "扭连棋：在 12×12 网格上放置钉子，用永不交叉的马步桥连接它们，接通你的两边。",
+      "game_logic_rules": "棋盘是 12×12 的孔格。第一位玩家连接左、右两边；第二位玩家连接上、下两边。轮到你时，在任意空孔（除对方两条边所在的两行或两列外）放一枚己方钉子。每当你的两枚钉子相距一个马步，它们会自动相连——除非这条新连线会与棋盘上已有的任何连线（无论哪方）交叉。谁先用一串相连的钉子接通自己的两条边，谁获胜。若 80 个半回合过后仍无连接，则平局。",
+      "game_ui_rules": "棋盘是一个孔洞网格;实心点是第一位玩家的钉,圆环是第二位玩家的,相连的线表示以马步相连的两枚钉。轮到你时,点击一个高亮的空孔即可在那里放一枚钉;它形成的连接会自动画出。状态行显示轮到谁或谁获胜。在手机、平板和笔记本上、两种方向都要清晰可读。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "Plant pegs a knight's move apart, and mind the crossings.": "按马步距离布钉，并留意交叉。"
+      },
+      "client_strings": {
+        "cell_label": "第 {n} 格",
+        "draw": "平局。",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "title": "扭连棋",
+        "waiting_for": "等待{name}。",
+        "wins": "{name}获胜！",
+        "your_move": "轮到你了。"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 601,
+      "height": 704,
+      "camera_controls": true
+    },
+    "boards": [
+      {
+        "id": "backdrop",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 601,
+        "height": 704,
+        "color": "#282d33",
+        "line_color": "#333042"
+      },
+      {
+        "id": "play",
+        "kind": "free",
+        "x": 22,
+        "y": 126,
+        "width": 557,
+        "height": 557,
+        "color": "#4b564f",
+        "line_color": "#d7bd8f"
+      }
+    ],
+    "piece_types": {
+      "tile": {
+        "shape": "hex",
+        "width": 46,
+        "height": 46,
+        "color": "#836c79",
+        "font_size": 27,
+        "text_color": "#b18c8c"
+      },
+      "blocked": {
+        "shape": "hex",
+        "width": 46,
+        "height": 46,
+        "color": "#493b50",
+        "font_size": 27,
+        "text_color": "#e6aa9b"
+      },
+      "first": {
+        "shape": "circle",
+        "width": 37.72,
+        "height": 37.72,
+        "color": "#f6d796",
+        "font_size": 22,
+        "text_color": "#50404a"
+      },
+      "second": {
+        "shape": "circle",
+        "width": 37.72,
+        "height": 37.72,
+        "color": "#c66c66",
+        "font_size": 22,
+        "text_color": "#704952"
+      },
+      "hole": {
+        "shape": "circle",
+        "width": 11.96,
+        "height": 11.96,
+        "color": "#65736c",
+        "font_size": 7,
+        "text_color": "#a0a691"
+      },
+      "last": {
+        "shape": "circle",
+        "width": 11.5,
+        "height": 11.5,
+        "color": "#cb934b",
+        "font_size": 7,
+        "text_color": "#231f27"
+      },
+      "remove": {
+        "shape": "circle",
+        "width": 41.4,
+        "height": 41.4,
+        "color": "#00000000",
+        "font_size": 24,
+        "text_color": "#ffe5a3"
+      }
+    },
+    "strings": {
+      "title": "Twixt",
+      "your_move": "Your move.",
+      "waiting_for": "Waiting for {name}.",
+      "wins": "{name} wins!",
+      "cell_label": "Cell {n}",
+      "draw": "It's a draw.",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"twixt\", \"unit\": 46, \"columns\": 12, \"cells\": [{\"x\": 25.5, \"y\": 25.5}, {\"x\": 71.5, \"y\": 25.5}, {\"x\": 117.5, \"y\": 25.5}, {\"x\": 163.5, \"y\": 25.5}, {\"x\": 209.5, \"y\": 25.5}, {\"x\": 255.5, \"y\": 25.5}, {\"x\": 301.5, \"y\": 25.5}, {\"x\": 347.5, \"y\": 25.5}, {\"x\": 393.5, \"y\": 25.5}, {\"x\": 439.5, \"y\": 25.5}, {\"x\": 485.5, \"y\": 25.5}, {\"x\": 531.5, \"y\": 25.5}, {\"x\": 25.5, \"y\": 71.5}, {\"x\": 71.5, \"y\": 71.5}, {\"x\": 117.5, \"y\": 71.5}, {\"x\": 163.5, \"y\": 71.5}, {\"x\": 209.5, \"y\": 71.5}, {\"x\": 255.5, \"y\": 71.5}, {\"x\": 301.5, \"y\": 71.5}, {\"x\": 347.5, \"y\": 71.5}, {\"x\": 393.5, \"y\": 71.5}, {\"x\": 439.5, \"y\": 71.5}, {\"x\": 485.5, \"y\": 71.5}, {\"x\": 531.5, \"y\": 71.5}, {\"x\": 25.5, \"y\": 117.5}, {\"x\": 71.5, \"y\": 117.5}, {\"x\": 117.5, \"y\": 117.5}, {\"x\": 163.5, \"y\": 117.5}, {\"x\": 209.5, \"y\": 117.5}, {\"x\": 255.5, \"y\": 117.5}, {\"x\": 301.5, \"y\": 117.5}, {\"x\": 347.5, \"y\": 117.5}, {\"x\": 393.5, \"y\": 117.5}, {\"x\": 439.5, \"y\": 117.5}, {\"x\": 485.5, \"y\": 117.5}, {\"x\": 531.5, \"y\": 117.5}, {\"x\": 25.5, \"y\": 163.5}, {\"x\": 71.5, \"y\": 163.5}, {\"x\": 117.5, \"y\": 163.5}, {\"x\": 163.5, \"y\": 163.5}, {\"x\": 209.5, \"y\": 163.5}, {\"x\": 255.5, \"y\": 163.5}, {\"x\": 301.5, \"y\": 163.5}, {\"x\": 347.5, \"y\": 163.5}, {\"x\": 393.5, \"y\": 163.5}, {\"x\": 439.5, \"y\": 163.5}, {\"x\": 485.5, \"y\": 163.5}, {\"x\": 531.5, \"y\": 163.5}, {\"x\": 25.5, \"y\": 209.5}, {\"x\": 71.5, \"y\": 209.5}, {\"x\": 117.5, \"y\": 209.5}, {\"x\": 163.5, \"y\": 209.5}, {\"x\": 209.5, \"y\": 209.5}, {\"x\": 255.5, \"y\": 209.5}, {\"x\": 301.5, \"y\": 209.5}, {\"x\": 347.5, \"y\": 209.5}, {\"x\": 393.5, \"y\": 209.5}, {\"x\": 439.5, \"y\": 209.5}, {\"x\": 485.5, \"y\": 209.5}, {\"x\": 531.5, \"y\": 209.5}, {\"x\": 25.5, \"y\": 255.5}, {\"x\": 71.5, \"y\": 255.5}, {\"x\": 117.5, \"y\": 255.5}, {\"x\": 163.5, \"y\": 255.5}, {\"x\": 209.5, \"y\": 255.5}, {\"x\": 255.5, \"y\": 255.5}, {\"x\": 301.5, \"y\": 255.5}, {\"x\": 347.5, \"y\": 255.5}, {\"x\": 393.5, \"y\": 255.5}, {\"x\": 439.5, \"y\": 255.5}, {\"x\": 485.5, \"y\": 255.5}, {\"x\": 531.5, \"y\": 255.5}, {\"x\": 25.5, \"y\": 301.5}, {\"x\": 71.5, \"y\": 301.5}, {\"x\": 117.5, \"y\": 301.5}, {\"x\": 163.5, \"y\": 301.5}, {\"x\": 209.5, \"y\": 301.5}, {\"x\": 255.5, \"y\": 301.5}, {\"x\": 301.5, \"y\": 301.5}, {\"x\": 347.5, \"y\": 301.5}, {\"x\": 393.5, \"y\": 301.5}, {\"x\": 439.5, \"y\": 301.5}, {\"x\": 485.5, \"y\": 301.5}, {\"x\": 531.5, \"y\": 301.5}, {\"x\": 25.5, \"y\": 347.5}, {\"x\": 71.5, \"y\": 347.5}, {\"x\": 117.5, \"y\": 347.5}, {\"x\": 163.5, \"y\": 347.5}, {\"x\": 209.5, \"y\": 347.5}, {\"x\": 255.5, \"y\": 347.5}, {\"x\": 301.5, \"y\": 347.5}, {\"x\": 347.5, \"y\": 347.5}, {\"x\": 393.5, \"y\": 347.5}, {\"x\": 439.5, \"y\": 347.5}, {\"x\": 485.5, \"y\": 347.5}, {\"x\": 531.5, \"y\": 347.5}, {\"x\": 25.5, \"y\": 393.5}, {\"x\": 71.5, \"y\": 393.5}, {\"x\": 117.5, \"y\": 393.5}, {\"x\": 163.5, \"y\": 393.5}, {\"x\": 209.5, \"y\": 393.5}, {\"x\": 255.5, \"y\": 393.5}, {\"x\": 301.5, \"y\": 393.5}, {\"x\": 347.5, \"y\": 393.5}, {\"x\": 393.5, \"y\": 393.5}, {\"x\": 439.5, \"y\": 393.5}, {\"x\": 485.5, \"y\": 393.5}, {\"x\": 531.5, \"y\": 393.5}, {\"x\": 25.5, \"y\": 439.5}, {\"x\": 71.5, \"y\": 439.5}, {\"x\": 117.5, \"y\": 439.5}, {\"x\": 163.5, \"y\": 439.5}, {\"x\": 209.5, \"y\": 439.5}, {\"x\": 255.5, \"y\": 439.5}, {\"x\": 301.5, \"y\": 439.5}, {\"x\": 347.5, \"y\": 439.5}, {\"x\": 393.5, \"y\": 439.5}, {\"x\": 439.5, \"y\": 439.5}, {\"x\": 485.5, \"y\": 439.5}, {\"x\": 531.5, \"y\": 439.5}, {\"x\": 25.5, \"y\": 485.5}, {\"x\": 71.5, \"y\": 485.5}, {\"x\": 117.5, \"y\": 485.5}, {\"x\": 163.5, \"y\": 485.5}, {\"x\": 209.5, \"y\": 485.5}, {\"x\": 255.5, \"y\": 485.5}, {\"x\": 301.5, \"y\": 485.5}, {\"x\": 347.5, \"y\": 485.5}, {\"x\": 393.5, \"y\": 485.5}, {\"x\": 439.5, \"y\": 485.5}, {\"x\": 485.5, \"y\": 485.5}, {\"x\": 531.5, \"y\": 485.5}, {\"x\": 25.5, \"y\": 531.5}, {\"x\": 71.5, \"y\": 531.5}, {\"x\": 117.5, \"y\": 531.5}, {\"x\": 163.5, \"y\": 531.5}, {\"x\": 209.5, \"y\": 531.5}, {\"x\": 255.5, \"y\": 531.5}, {\"x\": 301.5, \"y\": 531.5}, {\"x\": 347.5, \"y\": 531.5}, {\"x\": 393.5, \"y\": 531.5}, {\"x\": 439.5, \"y\": 531.5}, {\"x\": 485.5, \"y\": 531.5}, {\"x\": 531.5, \"y\": 531.5}], \"left\": 22, \"top\": 126};\nconst WORDS = {\"title\": \"Twixt\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"cell_label\": \"Cell {n}\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const label = (id, value, x, y, font_size, color = '#fbebd0') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, position) => scene.pieces.push({id, type, board: 'play', position});\n    const options = new Map((active ? view.options || [] : []).map(move => [move.at ?? move.remove ?? move.cell, move]));\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    const winner = state.players?.[view.winner]?.name;\n    const boku = BOARD.kind === 'boku';\n    const board = view.board || view.cells || [];\n    const gonnect = BOARD.kind === 'gonnect';\n    const twixt = BOARD.kind === 'twixt';\n    const triangular = BOARD.kind === 'y';\n    const point = index => ({x: BOARD.cells[index].x + BOARD.left, y: BOARD.cells[index].y + BOARD.top});\n    const path = (id, from, to, color, width) =>\n      scene.paths.push({id, points: [point(from), point(to)], color, width});\n    label('title', text('title'), 24, 16, 31);\n    const status = state.status === 'over' ? winner ? text('wins', {name: winner}) : text('draw')\n      : active && boku ? text(view.phase === 'remove' ? 'phase_remove' : 'phase_place')\n      : active ? text('your_move', {name}) : name ? text('waiting_for', {names: name, name}) : '';\n    if (status) label('status', status, 25, 58, 22);\n\n    if (boku) {\n      const supply = [1, 2].map(color => 36 - board.filter(value => color === value).length);\n      for (const [i, player] of (state.players || []).entries()) {\n        label('supply_' + i, text('player_marbles', {name: player.name, count: supply[i]}),\n          25 + 282 * i, 93, 16, i ? '#eaa68b' : '#f9dea2');\n      }\n    } else if (gonnect) {\n      label('captures', text('captures_count', {black: view.cap_b || 0, white: view.cap_w || 0}),\n        25, 93, 17, '#f2ce89');\n      const n = BOARD.columns;\n      for (let i = 0; i < n; i++) {\n        const color = i === 0 || i === n - 1 ? '#fbe39d' : '#60493d';\n        const width = i === 0 || i === n - 1 ? 3 : 1;\n        path('rank_' + i, i * n, i * n + n - 1, color, width);\n        path('file_' + i, i, (n - 1) * n + i, color, width);\n      }\n    }\n    if (twixt) {\n      const n = BOARD.columns;\n      path('north', 1, n - 2, '#e7ae99', 4);\n      path('south', n * (n - 1) + 1, n * n - 2, '#e7ae99', 4);\n      path('west', n, n * (n - 2), '#e9d291', 4);\n      path('east', 2 * n - 1, n * (n - 1) - 1, '#e9d291', 4);\n      for (const [from, to] of view.links || []) path(`link_${from}_${to}`, from, to,\n        board[from] === 1 ? '#e9d291' : '#e7ae99', 5);\n    }\n    if (triangular) {\n      path('left', 0, 15, '#e9d291', 5);\n      path('right', 0, 20, '#e9d291', 5);\n      path('base', 15, 20, '#e9d291', 5);\n    }\n    let makeMove;\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    for (const [index, position] of BOARD.cells.entries()) {\n      const value = Number(board[index] || 0);\n      const move = options.get(index);\n      if (triangular || boku) piece('tile_' + index, index === view.blocked ? 'blocked' : 'tile', position);\n      if (twixt && !value) {\n        const n = BOARD.columns;\n        const row = Math.floor(index / n), col = index % n;\n        const corner = (row === 0 || row === n - 1) && (col === 0 || col === n - 1);\n        if (!corner) piece('peg_hole_' + index, 'hole', position);\n      }\n      if (value) piece('stone_' + index, value === 1 ? 'first' : 'second', position);\n      if (index === view.last && value) piece('last_' + index, 'last', position);\n      if (move) {\n        if (move.remove !== undefined) piece('take_hint_' + index, 'remove', position);\n        const id = `at_${index}`;\n        const aria = boku ? text(move.remove === undefined ? 'place_on_hole' : 'remove_marble', {hole: index + 1})\n          : gonnect ? text('place_on_point', {point: String.fromCharCode(65 + index % BOARD.columns) +\n            (BOARD.columns - Math.floor(index / BOARD.columns))}) : text('cell_label', {n: index + 1});\n        scene.targets.push({id, board: 'play', position, color: '#00000000', aria_label: aria,\n          hit_area: {x: 0, y: 0, width: BOARD.unit - 2, height: BOARD.unit - 2}});\n        if (event === id) makeMove = move;\n      }\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "motion": {
+      "move_ms": 180
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-twixt"
+}
