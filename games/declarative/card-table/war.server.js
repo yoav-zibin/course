@@ -74,17 +74,12 @@ function warFinishPending(state, ctx) {
     state.turnIdx = next;
     return {state, turn: [ctx.players[next].id]};
   }
-  const human = ctx.players.findIndex(player => player.kind === "human" && player.active !== false);
-  if (human < 0) return warResolve(state, ctx);
-  state.showdownStage = state.stage;
-  state.stage = "showdown";
-  // In a solo game, give the computer the harmless continue action. The
-  // platform's normal computer-turn delay leaves the revealed cards and
-  // winner visible before the next battle starts. Pass-and-play stays manual.
-  const computer = ctx.players.findIndex(player => player.kind === "computer" && player.active !== false);
-  const next = computer >= 0 ? computer : human;
-  state.turnIdx = next;
-  return {state, turn: [ctx.players[next].id]};
+  const cards=state.participants.map(seat=>({seat,card:state.faceUp[seat]}));
+  const high=Math.max(...cards.map(item=>warRank(item.card))),leaders=cards.filter(item=>warRank(item.card)===high);
+  const flipped=state.last_move?.seat;
+  const result=warResolve(state,ctx);
+  result.state.last_move={kind:'resolve',cards,flipped,winner:leaders.length===1?leaders[0].seat:null};
+  return result;
 }
 const game = {
   newMatch(ctx) {
@@ -96,7 +91,7 @@ const game = {
     }
     const decks = (ctx.players || []).map(() => []);
     deck.forEach((card, i) => decks[i % decks.length].push(card));
-    const state = {decks, pile: [], faceUp: decks.map(() => null), participants: decks.map((_, i) => i), acted: [], stage: "battle", round: 1, warDepth: 0, turnIdx: 0, winner: null, showdownStage: null};
+    const state = {last_move: null, decks, pile: [], faceUp: decks.map(() => null), participants: decks.map((_, i) => i), acted: [], stage: "battle", round: 1, warDepth: 0, turnIdx: 0, winner: null, showdownStage: null};
     return {state, turn: [ctx.players[0].id]};
   },
   applyMove(state, playerId, move, ctx) {
@@ -107,7 +102,12 @@ const game = {
     if (state.stage === "showdown") {
       if (!move || typeof move !== "object" || move.continue !== true || Object.keys(move).length !== 1) throw new InvalidMove("bad move");
       const resolved = {decks: state.decks.map(d => d.slice()), pile: state.pile.slice(), faceUp: state.faceUp.slice(), participants: state.participants.slice(), acted: state.acted.slice(), stage: state.showdownStage, round: state.round, warDepth: state.warDepth, turnIdx: state.turnIdx, winner: state.winner, showdownStage: null};
-      return warResolve(resolved, ctx);
+      const collected = state.participants.map(i => ({seat:i,card:state.faceUp[i]}));
+      const result=warResolve(resolved,ctx);
+      const maximum=Math.max(...collected.map(c=>warRank(c.card)));
+      const leaders=collected.filter(c=>warRank(c.card)===maximum);
+      result.state.last_move={kind:'collect',cards:collected,winner:leaders.length===1?leaders[0].seat:null};
+      return result;
     }
     if (!move || typeof move !== "object" || move.flip !== true || Object.keys(move).length !== 1) throw new InvalidMove("bad move");
     if (!state.participants.includes(seat) || state.acted.includes(seat)) throw new InvalidMove("not your turn");
@@ -121,6 +121,7 @@ const game = {
       next.pile.push(deck.shift());
       const card = deck.shift(); next.pile.push(card); next.faceUp[seat] = card;
     }
+    next.last_move={kind:'flip',seat,card:next.faceUp[seat]};
     next.acted.push(seat);
     if ((ctx.move_count || 0) >= 1000) {
       const maximum = Math.max(...next.decks.map(d => d.length));
@@ -132,10 +133,10 @@ const game = {
   computerMove(state) { return state.stage === "showdown" ? {continue: true} : {flip: true}; },
   randomMove(state) { return state.stage === "showdown" ? {continue: true} : {flip: true}; },
   viewFor(state, playerId, ctx) {
-    const seat = ctx.players.findIndex(p => p.id === playerId);
+    const seat = state.turnIdx;
     const legalMoves = state.winner !== null || seat !== state.turnIdx ? [] :
       state.stage === "showdown" ? [{continue: true}] :
       state.participants.includes(seat) && !state.acted.includes(seat) ? [{flip: true}] : [];
-    return {counts: state.decks.map(d => d.length), faceUp: state.faceUp.map(card => card === null ? null : {rank: warRank(card), suit: warSuit(card)}), pileCount: state.pile.length, participants: state.participants.slice(), acted: state.acted.slice(), stage: state.stage, showdownStage: state.showdownStage || null, round: state.round, warDepth: state.warDepth, turnIdx: state.turnIdx, winner: state.winner, legalMoves};
+    return {last_move:state.last_move||null, counts: state.decks.map(d => d.length), faceUp: state.faceUp.map(card => card === null ? null : {rank: warRank(card), suit: warSuit(card)}), pileCount: state.pile.length, participants: state.participants.slice(), acted: state.acted.slice(), stage: state.stage, showdownStage: state.showdownStage || null, round: state.round, warDepth: state.warDepth, turnIdx: state.turnIdx, winner: state.winner, legalMoves};
   }
 };

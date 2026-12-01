@@ -14,8 +14,8 @@ const SOURCE_STRINGS = {
   player_n: "Player {n}",
   move_pawn: "Move pawn",
   place_wall: "Place wall",
-  wall_horizontal: "Horizontal wall",
-  wall_vertical: "Vertical wall",
+  wall_horizontal: "Rotate wall · horizontal",
+  wall_vertical: "Rotate wall · vertical",
   walls_left: "Walls — P1: {walls0} · P2: {walls1}",
   wins: "{name} wins!",
   saving: "Saving move…",
@@ -106,7 +106,7 @@ var gameUI={
   if(active&&(e.type==='tap'||e.type==='drop')){
    const id=e.type==='drop'?e.target_id:e.id;
    const pawn=/^pawn-(\d+)-(\d+)$/.exec(id||''),wall=/^wall-([HV])-(\d+)-(\d+)$/.exec(id||'');
-   if(pawn&&mode==='move'){
+   if(pawn){
     const r=Number(pawn[1]),c=Number(pawn[2]);
     if((v.legalMoves||[]).some(p=>p[0]===r&&p[1]===c))make_move={type:'pawn',r,c};
    }
@@ -116,40 +116,39 @@ var gameUI={
    }
   }
   const text=(key,args)=>gameUIText(m,key,args);
-  const name=i=>(m.players&&m.players[i]&&m.players[i].name)||text('player_n',{n:i+1});
+  const name=i=>{const full=(m.players&&m.players[i]&&m.players[i].name)||text('player_n',{n:i+1});const chars=Array.from(full);return chars.length>22?chars.slice(0,21).join('')+'…':full;};
   const pieces=[],targets=[],labels=[],controls=[];
-  const centered=(id,value,y,size,color)=>labels.push({id,text:value,x:Math.max(8,240-value.length*size*.27),y,font_size:size,color});
-  centered('title',text('title'),17,26,'#fff2dc');
+  const centered=(id,value,y,size,color)=>pieces.push({id:'label-'+id,type:'label-'+size+'-'+color.slice(1),board:'table',position:{x:240,y},text:value,actions:[],z:10});
+  centered('title',text('title'),24,26,'#fff2dc');
   let status=v.winner!=null?text('wins',{name:name(v.winner)}):active?text(mode==='wall'?'your_turn_wall':'your_turn_move'):text('waiting_for',{name:name(seat)});
   centered('status',status,54,14,active?'#a0e8c8':'#d3dbea');
   for(let i=0;i<2;i++){
    const top=i===1,color=i===0?'#92e0ca':'#efb098';
-   centered('name-'+i,name(i)+(active&&i===seat?' · '+text('your_turn') :''),top?81:650,18,color);
+   centered('name-'+i,name(i)+(active&&i===seat?' · '+text('your_turn') :''),top?83:650,18,color);
    for(let slot=0;slot<10;slot++){
     const available=slot<counts[i],selected=available&&active&&seat===i&&mode==='wall'&&slot===selectedSlot;
     pieces.push({id:`rack-${i}-${slot}`,type:i===0?'reserve0':'reserve1',board:'table',position:quoridorRack(i,slot),asset:'reserve-wall',opacity:available?(selected?.32:1):.12,actions:[],aria_label:text('reserve_wall',{n:slot+1,count:counts[i]}),z:2});
     if(available&&active&&i===seat)targets.push({id:`reserve-${i}-${slot}`,board:'table',position:quoridorRack(i,slot),asset:'rack-tap',hit_area:{x:-22,y:-22,width:44,height:44},aria_label:text('reserve_wall',{n:slot+1,count:counts[i]})});
    }
-   centered('remaining-'+i,text('remaining',{count:counts[i]}),top?139:713,12,'#bdc9d8');
+   centered('remaining-'+i,text('remaining',{count:counts[i]}),top?141:718,12,'#bdc9d8');
   }
-  centered('goal-top',text('goal_player_0',{name:name(0)}),156,13,'#92e0ca');
+  centered('goal-top',text('goal_player_0',{name:name(0)}),160,13,'#92e0ca');
   centered('goal-bottom',text('goal_player_1',{name:name(1)}),622,13,'#efb098');
-  const pawns=v.pawns||[{r:8,c:4},{r:0,c:4}],legal=active&&mode==='move'?(v.legalMoves||[]):[],ids=legal.map(p=>`pawn-${p[0]}-${p[1]}`);
+  const pawns=v.pawns||[{r:8,c:4},{r:0,c:4}],legal=active?(v.legalMoves||[]):[],ids=legal.map(p=>`pawn-${p[0]}-${p[1]}`);
   for(let i=0;i<2;i++){
    const p={id:'pawn-'+i,type:'pawn'+i,board:'table',position:quoridorCell(pawns[i].r,pawns[i].c),text:String(i+1),z:6,actions:[],aria_label:name(i)};
    // Pawn destinations are direct tap targets; selecting decorative artwork never intercepts them.
    pieces.push(p);
   }
   for(const wall of v.walls||[])pieces.push({id:`wall-${wall.o}-${wall.r}-${wall.c}`,type:wall.o==='H'?'wallH':'wallV',board:'table',position:quoridorWall(wall.r,wall.c),asset:wall.o==='H'?'placed-wall-h':'placed-wall-v',opacity:active&&mode==='wall'?.55:1,z:4,actions:[],aria_label:text(wall.o==='H'?'wall_horizontal':'wall_vertical')});
-  if(active&&mode==='move')for(const [r,c] of legal)targets.push({id:`pawn-${r}-${c}`,board:'table',position:quoridorCell(r,c),color:'#53c9a7',hit_area:{x:-22,y:-22,width:44,height:44},aria_label:text('move_destination',{r:r+1,c:c+1})});
+  if(active)for(const [r,c] of legal)targets.push({id:`pawn-${r}-${c}`,board:'table',position:quoridorCell(r,c),color:'#53c9a7',hit_area:{x:-22,y:-22,width:44,height:44},aria_label:text('move_destination',{r:r+1,c:c+1})});
   if(active&&mode==='wall'&&counts[seat]>0)for(let r=0;r<8;r++)for(let c=0;c<8;c++){
    if(!quoridorWallFits(v,r,c,orientation))continue;
    targets.push({id:`wall-${orientation}-${r}-${c}`,board:'table',position:quoridorWall(r,c),asset:orientation==='H'?'wall-target-h':'wall-target-v',hit_area:{x:-22,y:-22,width:44,height:44},aria_label:text('wall_destination',{r:r+1,c:c+1})});
   }
   if(active){
-   controls.push({id:'mode-move',kind:'button',label:(mode==='move'?'✓ ':'')+text('move_pawn')});
-   if(counts[seat]>0)controls.push({id:'mode-wall',kind:'button',label:(mode==='wall'?'✓ ':'')+text('place_wall')});
-   if(mode==='wall')controls.push({id:'wall-orientation',kind:'button',label:text(orientation==='H'?'wall_horizontal':'wall_vertical')});
+   if(mode==='wall')controls.push({id:'mode-move',kind:'button',label:text('move_pawn')});
+   if(mode==='wall'&&counts[seat]>0)controls.push({id:'wall-orientation',kind:'button',label:text(orientation==='H'?'wall_horizontal':'wall_vertical')});
   }
   return {scene:{pieces,targets,labels,controls},local_state:{moveCount:m.move_count,mode:make_move?'move':mode,orientation,selectedSlot},...(make_move?{make_move}:{})};
  },

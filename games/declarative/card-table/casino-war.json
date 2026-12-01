@@ -1,24 +1,23 @@
 {
   "name": "Casino War",
   "alternative_names": [],
-  "description": "Ten high-card hands against the dealer. Aces are high, ties count as ties, and most hand wins takes the match.",
+  "description": "A solo card comparison game: flip your card, watch the automatic dealer reveal, and win the most of ten hands.",
   "game_addition_request_id_and_secret": "example-only-casino-war-replace-before-publishing",
   "allowed_player_counts": [
-    2
+    1
   ],
-  "server_code": "\"use strict\";\nfunction cwShuffle(d,ctx){for(let i=d.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[d[i],d[j]]=[d[j],d[i]];}return d;}\nfunction cwStart(s,ctx){s.deck=cwShuffle(Array.from({length:52},(_,i)=>i),ctx);s.playerCard=null;s.dealerCard=null;s.phase='deal';s.turn=0;return {state:s,turn:[ctx.players[0].id]};}\nfunction cwFinish(s,ctx){s.phase='over';s.turn=0;const humans=ctx.players.filter(p=>p.kind==='human'&&p.active!==false),out={},pot=ctx.pot||0;const win=s.playerWins>s.dealerWins?ctx.players[0]:s.dealerWins>s.playerWins?ctx.players[1]:null;if(humans.length){if(win&&win.kind==='human'&&win.active!==false)out[win.id]=pot;else humans.forEach((p,i)=>out[p.id]=Math.floor(pot/humans.length)+(i<pot%humans.length?1:0));}return {state:s,turn:null,payouts:out};}\nconst game={newMatch(ctx){return cwStart({round:1,playerWins:0,dealerWins:0,ties:0,phase:'deal',turn:0,deck:[],playerCard:null,dealerCard:null},ctx);},\n applyMove(s,pid,move,ctx){const seat=ctx.players.findIndex(p=>p.id===pid);if(seat!==s.turn)throw new InvalidMove('not your turn');if(s.phase==='over')throw new InvalidMove('game over');s={...s,deck:s.deck.slice()};if(s.phase==='deal'){if(seat!==0||!move||move.kind!=='deal')throw new InvalidMove('deal first');s.playerCard=s.deck.pop();s.phase='dealer';s.turn=1;return {state:s,turn:[ctx.players[1].id]};}if(s.phase==='dealer'){if(seat!==1||!move||move.kind!=='flip')throw new InvalidMove('dealer flip');s.dealerCard=s.deck.pop();const a=s.playerCard%13===0?14:s.playerCard%13+1,b=s.dealerCard%13===0?14:s.dealerCard%13+1;if(a>b)s.playerWins++;else if(b>a)s.dealerWins++;else s.ties++;s.phase='result';s.turn=0;return {state:s,turn:[ctx.players[0].id]};}if(s.phase==='result'){if(seat!==0||!move||move.kind!=='next')throw new InvalidMove('next hand');if(s.round>=10)return cwFinish(s,ctx);s.round++;return cwStart(s,ctx);}throw new InvalidMove('game over');},\n computerMove(s,pid){return s.phase==='deal'?{kind:'deal'}:s.phase==='dealer'?{kind:'flip'}:{kind:'next'};},randomMove(s,pid){return s.phase==='deal'?{kind:'deal'}:s.phase==='dealer'?{kind:'flip'}:{kind:'next'};},\n viewFor(s,pid,ctx){return {phase:s.phase,round:s.round,playerWins:s.playerWins,dealerWins:s.dealerWins,ties:s.ties,playerCard:s.playerCard===null?null:{rank:s.playerCard%13+1,suit:Math.floor(s.playerCard/13)},dealerCard:s.phase==='result'||s.phase==='over'?s.dealerCard===null?null:{rank:s.dealerCard%13+1,suit:Math.floor(s.dealerCard/13)}:null,turn:s.turn,winner:s.playerWins>s.dealerWins?0:s.dealerWins>s.playerWins?1:null};}\n};\n",
+  "server_code": "\"use strict\";\nfunction cwShuffle(d,ctx){for(let i=d.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[d[i],d[j]]=[d[j],d[i]];}return d;}\nfunction cwHigh(c){return c%13===0?14:c%13+1;}\nconst game={\n newMatch(ctx){const state={round:0,playerWins:0,dealerWins:0,ties:0,phase:'deal',turn:0,deck:[],playerCard:null,dealerCard:null,last_move:null};return {state,turn:[ctx.players[0].id]};},\n applyMove(s,pid,move,ctx){\n  if(s.phase==='over')throw new InvalidMove('game over');\n  if(pid!==ctx.players[0].id)throw new InvalidMove('not your turn');\n  if(!move||move.kind!==(s.phase==='deal'?'deal':'next'))throw new InvalidMove('deal next hand');\n  s={...s,round:s.round+1,deck:cwShuffle(Array.from({length:52},(_,i)=>i),ctx)};\n  s.playerCard=s.deck.pop();s.dealerCard=s.deck.pop();\n  const a=cwHigh(s.playerCard),b=cwHigh(s.dealerCard);\n  if(a>b)s.playerWins++;else if(b>a)s.dealerWins++;else s.ties++;\n  s.last_move={round:s.round,playerCard:s.playerCard,dealerCard:s.dealerCard};s.phase=s.round===10?'over':'result';\n  return s.phase==='over'?{state:s,turn:null,payouts:{[ctx.players[0].id]:ctx.pot||0}}:{state:s,turn:[ctx.players[0].id]};\n },\n computerMove(s){return {kind:s.phase==='deal'?'deal':'next'};},randomMove(s){return {kind:s.phase==='deal'?'deal':'next'};},\n viewFor(s){return {phase:s.phase,round:s.round,playerWins:s.playerWins,dealerWins:s.dealerWins,ties:s.ties,playerCard:s.playerCard===null?null:{rank:s.playerCard%13+1,suit:Math.floor(s.playerCard/13)},dealerCard:s.dealerCard===null?null:{rank:s.dealerCard%13+1,suit:Math.floor(s.dealerCard/13)},deckCount:s.deck.length,turn:0,winner:s.phase==='over'&&s.playerWins>s.dealerWins?0:null,last_move:s.last_move};}\n};\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
       "width": 600,
-      "height": 740,
-      "camera_enabled": true
+      "height": 740
     },
     "motion": {
-      "move_ms": 440,
+      "move_ms": 650,
       "turn_pause_ms": 650,
-      "animate_own": false
+      "easing": "ease-in-out-quad"
     },
     "boards": [
       {
@@ -34,36 +33,540 @@
     ],
     "piece_types": {
       "card": {
-        "shape": "card",
-        "width": 78,
-        "height": 104,
-        "color": "#fff6df",
-        "text_color": "#202c42",
-        "border_color": "#d3ad62"
+        "shape": "image",
+        "width": 80,
+        "height": 110,
+        "back_asset": "card_back"
       },
       "red-card": {
-        "shape": "card",
-        "width": 78,
-        "height": 104,
-        "color": "#fff6df",
-        "text_color": "#b72f4c",
-        "border_color": "#d3ad62"
+        "shape": "image",
+        "width": 80,
+        "height": 110,
+        "back_asset": "card_back"
       },
       "black-card": {
-        "shape": "card",
-        "width": 78,
-        "height": 104,
-        "color": "#fff6df",
-        "text_color": "#202c42",
-        "border_color": "#d3ad62"
+        "shape": "image",
+        "width": 80,
+        "height": 110,
+        "back_asset": "card_back"
       },
       "back": {
-        "shape": "card",
-        "width": 78,
-        "height": 104
+        "shape": "image",
+        "width": 80,
+        "height": 110,
+        "back_asset": "card_back"
+      },
+      "stock": {
+        "shape": "card_pile",
+        "width": 80,
+        "height": 110
+      },
+      "text-centered": {
+        "shape": "text",
+        "width": 570,
+        "height": 36,
+        "font_size": 18,
+        "text_color": "#dce9df",
+        "action_outline": "none"
+      },
+      "text-narrow": {
+        "shape": "text",
+        "width": 230,
+        "height": 36,
+        "font_size": 18,
+        "text_color": "#dce9df",
+        "action_outline": "none"
+      },
+      "txt-28-fff0d0-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 28,
+        "text_color": "#fff0d0",
+        "action_outline": "none"
+      },
+      "txt-18-dbe8df-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 18,
+        "text_color": "#dbe8df",
+        "action_outline": "none"
+      },
+      "txt-16-ffdc84-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 16,
+        "text_color": "#ffdc84",
+        "action_outline": "none"
+      },
+      "txt-18-ffdc84-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 18,
+        "text_color": "#ffdc84",
+        "action_outline": "none"
+      },
+      "txt-19-ffdc84-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 19,
+        "text_color": "#ffdc84",
+        "action_outline": "none"
+      },
+      "txt-16-dbe8df-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 16,
+        "text_color": "#dbe8df",
+        "action_outline": "none"
+      },
+      "txt-20-a4e6ce-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 20,
+        "text_color": "#a4e6ce",
+        "action_outline": "none"
+      },
+      "txt-20-dbe8df-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 20,
+        "text_color": "#dbe8df",
+        "action_outline": "none"
+      },
+      "txt-23-ffdc84-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 23,
+        "text_color": "#ffdc84",
+        "action_outline": "none"
+      },
+      "txt-15-dbe8df-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 15,
+        "text_color": "#dbe8df",
+        "action_outline": "none"
+      },
+      "txt-18-a2e7ca-210": {
+        "shape": "text",
+        "width": 210,
+        "height": 40,
+        "font_size": 18,
+        "text_color": "#a2e7ca",
+        "action_outline": "none"
+      },
+      "txt-18-dbe8df-210": {
+        "shape": "text",
+        "width": 210,
+        "height": 40,
+        "font_size": 18,
+        "text_color": "#dbe8df",
+        "action_outline": "none"
+      },
+      "txt-15-dbe8df-210": {
+        "shape": "text",
+        "width": 210,
+        "height": 40,
+        "font_size": 15,
+        "text_color": "#dbe8df",
+        "action_outline": "none"
+      },
+      "deck-art": {
+        "shape": "image",
+        "width": 92,
+        "height": 124
       }
     },
-    "assets": {},
+    "assets": {
+      "card_back": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjMzE1NjZhIiBzdHJva2U9IiNlNmJkNzQiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjciIHk9IjciIHdpZHRoPSI2NiIgaGVpZ2h0PSI5NiIgcng9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U5ZTJkMiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTE0IDU1TDQwIDE4TDY2IDU1TDQwIDkyWiIgZmlsbD0iI2MxNmE1OCIgc3Ryb2tlPSIjZmZmMWQ2IiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjU1IiByPSI2IiBmaWxsPSIjZmZmMWQ2Ii8+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "Card back"
+      },
+      "face-A-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5BPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPkE8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "A of Clubs"
+      },
+      "face-A-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5BPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPkE8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "A of Diamonds"
+      },
+      "face-A-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5BPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPkE8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "A of Hearts"
+      },
+      "face-A-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5BPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5BPC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "A of Spades"
+      },
+      "face-2-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4yPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjI8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "2 of Clubs"
+      },
+      "face-2-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj4yPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjI8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "2 of Diamonds"
+      },
+      "face-2-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj4yPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjI8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "2 of Hearts"
+      },
+      "face-2-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4yPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4yPC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "2 of Spades"
+      },
+      "face-3-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4zPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjM8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "3 of Clubs"
+      },
+      "face-3-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj4zPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjM8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "3 of Diamonds"
+      },
+      "face-3-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj4zPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjM8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "3 of Hearts"
+      },
+      "face-3-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4zPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4zPC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "3 of Spades"
+      },
+      "face-4-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj40PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjQ8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "4 of Clubs"
+      },
+      "face-4-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj40PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjQ8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "4 of Diamonds"
+      },
+      "face-4-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj40PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjQ8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "4 of Hearts"
+      },
+      "face-4-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj40PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj40PC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "4 of Spades"
+      },
+      "face-5-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj41PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjU8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "5 of Clubs"
+      },
+      "face-5-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj41PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjU8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "5 of Diamonds"
+      },
+      "face-5-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj41PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjU8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "5 of Hearts"
+      },
+      "face-5-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj41PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj41PC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "5 of Spades"
+      },
+      "face-6-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj42PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjY8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "6 of Clubs"
+      },
+      "face-6-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj42PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjY8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "6 of Diamonds"
+      },
+      "face-6-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj42PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjY8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "6 of Hearts"
+      },
+      "face-6-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj42PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj42PC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "6 of Spades"
+      },
+      "face-7-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj43PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjc8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "7 of Clubs"
+      },
+      "face-7-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj43PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjc8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "7 of Diamonds"
+      },
+      "face-7-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj43PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjc8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "7 of Hearts"
+      },
+      "face-7-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj43PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj43PC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "7 of Spades"
+      },
+      "face-8-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj44PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjg8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "8 of Clubs"
+      },
+      "face-8-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj44PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjg8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "8 of Diamonds"
+      },
+      "face-8-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj44PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjg8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "8 of Hearts"
+      },
+      "face-8-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj44PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj44PC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "8 of Spades"
+      },
+      "face-9-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj45PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjk8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "9 of Clubs"
+      },
+      "face-9-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj45PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjk8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "9 of Diamonds"
+      },
+      "face-9-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj45PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjk8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "9 of Hearts"
+      },
+      "face-9-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj45PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj45PC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "9 of Spades"
+      },
+      "face-10-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4xMDwvdGV4dD48ZyBmaWxsPSIjMjQzOTRhIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQ2IiByPSI3Ii8+PGNpcmNsZSBjeD0iMzEiIGN5PSI1NiIgcj0iNyIvPjxjaXJjbGUgY3g9IjQ5IiBjeT0iNTYiIHI9IjciLz48cGF0aCBkPSJNMzcgNTlMMzQgNzFINDZMNDMgNTlaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4xMDwvdGV4dD48L3N2Zz4=",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "10 of Clubs"
+      },
+      "face-10-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj4xMDwvdGV4dD48ZyBmaWxsPSIjYjkzZjUyIj48cGF0aCBkPSJNNDAgMzhMNTYgNTVMNDAgNzJMMjQgNTVaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYmY0YzU5Ij4xMDwvdGV4dD48L3N2Zz4=",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "10 of Diamonds"
+      },
+      "face-10-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj4xMDwvdGV4dD48ZyBmaWxsPSIjYjkzZjUyIj48cGF0aCBkPSJNNDAgNzFDMzYgNjYgMjQgNTcgMjQgNDhDMjQgMzcgMzYgMzYgNDAgNDVDNDQgMzYgNTYgMzcgNTYgNDhDNTYgNTcgNDQgNjYgNDAgNzFaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYmY0YzU5Ij4xMDwvdGV4dD48L3N2Zz4=",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "10 of Hearts"
+      },
+      "face-10-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4xMDwvdGV4dD48ZyBmaWxsPSIjMjQzOTRhIj48cGF0aCBkPSJNNDAgMzhDMzUgNDUgMjQgNTEgMjQgNTlDMjQgNjggMzQgNjkgNDAgNjFDNDYgNjkgNTYgNjggNTYgNTlDNTYgNTEgNDUgNDUgNDAgMzhaIi8+PHBhdGggZD0iTTM3IDYwTDM0IDcySDQ2TDQzIDYwWiIvPjwvZz48dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzI0Mzk0YSI+MTA8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "10 of Spades"
+      },
+      "face-J-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5KPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPko8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "J of Clubs"
+      },
+      "face-J-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5KPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPko8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "J of Diamonds"
+      },
+      "face-J-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5KPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPko8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "J of Hearts"
+      },
+      "face-J-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5KPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5KPC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "J of Spades"
+      },
+      "face-Q-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5RPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPlE8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "Q of Clubs"
+      },
+      "face-Q-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5RPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPlE8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "Q of Diamonds"
+      },
+      "face-Q-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5RPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPlE8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "Q of Hearts"
+      },
+      "face-Q-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5RPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5RPC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "Q of Spades"
+      },
+      "face-K-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5LPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPks8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "K of Clubs"
+      },
+      "face-K-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5LPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPks8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "K of Diamonds"
+      },
+      "face-K-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5LPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPks8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "K of Hearts"
+      },
+      "face-K-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5LPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5LPC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "K of Spades"
+      },
+      "deck-stack": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MiAxMjQiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwIDEwKSI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjEwOCIgcng9IjkiIGZpbGw9IiMzMTU2NmEiIHN0cm9rZT0iI2U2YmQ3NCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjY2IiBoZWlnaHQ9Ijk2IiByeD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTllMmQyIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTQgNTVMNDAgMThMNjYgNTVMNDAgOTJaIiBmaWxsPSIjYzE2YTU4IiBzdHJva2U9IiNmZmYxZDYiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iNTUiIHI9IjYiIGZpbGw9IiNmZmYxZDYiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOCA4KSI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjEwOCIgcng9IjkiIGZpbGw9IiMzMTU2NmEiIHN0cm9rZT0iI2U2YmQ3NCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjY2IiBoZWlnaHQ9Ijk2IiByeD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTllMmQyIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTQgNTVMNDAgMThMNjYgNTVMNDAgOTJaIiBmaWxsPSIjYzE2YTU4IiBzdHJva2U9IiNmZmYxZDYiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iNTUiIHI9IjYiIGZpbGw9IiNmZmYxZDYiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNiA2KSI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjEwOCIgcng9IjkiIGZpbGw9IiMzMTU2NmEiIHN0cm9rZT0iI2U2YmQ3NCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjY2IiBoZWlnaHQ9Ijk2IiByeD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTllMmQyIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTQgNTVMNDAgMThMNjYgNTVMNDAgOTJaIiBmaWxsPSIjYzE2YTU4IiBzdHJva2U9IiNmZmYxZDYiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iNTUiIHI9IjYiIGZpbGw9IiNmZmYxZDYiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0KSI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjEwOCIgcng9IjkiIGZpbGw9IiMzMTU2NmEiIHN0cm9rZT0iI2U2YmQ3NCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjY2IiBoZWlnaHQ9Ijk2IiByeD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTllMmQyIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTQgNTVMNDAgMThMNjYgNTVMNDAgOTJaIiBmaWxsPSIjYzE2YTU4IiBzdHJva2U9IiNmZmYxZDYiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iNTUiIHI9IjYiIGZpbGw9IiNmZmYxZDYiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMiAyKSI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjEwOCIgcng9IjkiIGZpbGw9IiMzMTU2NmEiIHN0cm9rZT0iI2U2YmQ3NCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjY2IiBoZWlnaHQ9Ijk2IiByeD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTllMmQyIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTQgNTVMNDAgMThMNjYgNTVMNDAgOTJaIiBmaWxsPSIjYzE2YTU4IiBzdHJva2U9IiNmZmYxZDYiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iNTUiIHI9IjYiIGZpbGw9IiNmZmYxZDYiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjEwOCIgcng9IjkiIGZpbGw9IiMzMTU2NmEiIHN0cm9rZT0iI2U2YmQ3NCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjY2IiBoZWlnaHQ9Ijk2IiByeD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTllMmQyIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTQgNTVMNDAgMThMNjYgNTVMNDAgOTJaIiBmaWxsPSIjYzE2YTU4IiBzdHJva2U9IiNmZmYxZDYiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iNTUiIHI9IjYiIGZpbGw9IiNmZmYxZDYiLz48L2c+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 92,
+        "height": 124,
+        "alt": "Stack of face-down cards"
+      }
+    },
     "strings": {
       "title": "Casino War",
       "server_message_1": "not your turn",
@@ -71,15 +574,16 @@
       "server_message_3": "deal first",
       "server_message_4": "dealer flip",
       "server_message_5": "next hand",
-      "server_message_6": "game over"
+      "server_message_6": "game over",
+      "server_deal_next_hand": "deal next hand"
     },
-    "ui_code": "const GAME=\"casino-war\";\nconst TITLE=\"Casino War\";\nfunction cardName(c){if(typeof c==='string'){const m=/^(10|[2-9]|A|J|Q|K)([CDSH])$/i.exec(c);if(!m)return c;return m[1].toUpperCase()+({C:'♣',D:'♦',S:'♠',H:'♥'}[m[2].toUpperCase()]||'');}if(c&&typeof c==='object'){const suit={C:'♣',D:'♦',S:'♠',H:'♥'}[c.s]||'♣';return ['?','A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.r]+suit;}const r=c%13+1;return ['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1]+['♣','♦','♠','♥'][Math.floor(c/13)];}\nfunction cardType(c){let suit;if(typeof c==='string'){const m=/([CDSH])$/i.exec(c);suit=m?m[1].toUpperCase():'C';}else if(c&&typeof c==='object')suit=String(c.s||'C').toUpperCase();else suit=['C','D','S','H'][Math.floor(Number(c)/13)]||'C';return suit==='D'||suit==='H'?'red-card':'black-card';}\nfunction centeredX(text,font,center=300){return Math.max(16,center-String(text).length*font*.27);}\nfunction shortName(name){return String(name||'Player').length>16?String(name).slice(0,15)+'…':String(name||'Player');}\nvar gameUI={reduce(message,localState){\nconst m=message.type==='ui_event'?(message.state_changed||{}):message,v=m.view||m.state||{},e=message.type==='ui_event'?(message.event||{}):{};\nconst active=m.status==='ongoing'&&!m.replay&&Number.isInteger(m.acting_for_player_index),seat=Number.isInteger(m.acting_for_player_index)?m.acting_for_player_index:(m.my_player_index||0);\nconst pieces=[],labels=[],controls=[],suits=['♣','♦','♠','♥'],names=(m.players||[]).map(p=>shortName(p.name||p.display_name));\nlet make_move, next={};\nconst label=(id,text,y,size=20,x=300,color='#dfede5')=>labels.push({id,text:String(text),x:centeredX(text,size,x),y,font_size:size,color});\nconst button=(id,text)=>controls.push({id,kind:'button',label:text});\nconst card=(id,c,x,y,ok=false,extra={})=>pieces.push({id,type:cardType(c),board:'table',position:{x,y},text:cardName(c),face:'front',actions:ok?['tap']:[],aria_label:(ok?'Play ':'')+cardName(c),animation:{kind:'move',key:id+'-'+String(c&&typeof c==='object'?JSON.stringify(c):c).replace(/[^A-Za-z0-9_.:-]/g,'_'),duration_ms:380},...extra});\nconst hand=(cards,legal,y=490)=>{\n cards.forEach((c,index)=>card('hand-'+c,c,300,y,active&&legal.includes(c),\n   {hand:{index,count:cards.length,columns:6,spacing:88,row_spacing:112}}));\n return Math.ceil(cards.length/6);\n};\nlabel('title',TITLE,24,30,300,'#fff1d6');\nlabel('turn',m.status==='over'?(GAME==='old-maid'?(names[v.loser]==='You'?'You hold the Old Maid':`${names[v.loser]||'Player'} holds the Old Maid`):Number.isInteger(v.winner)?(names[v.winner]==='You'?'You win':`${names[v.winner]||'Player'} wins`):'Round complete'):active?'Your turn':`Waiting for ${names[v.turnIdx??v.turn??v.cur??(m.turn_of_player_indices||[])[0]]||'player'}`,70);\nif(GAME==='crazy-eights'){\n const cards=v.hand||[],legal=v.playable||[];let pending=localState&&localState.moveCount===m.move_count?localState.pendingEight:null;\n if(!legal.includes(pending))pending=null;\n if(active&&e.type==='tap'){\n  if(e.id&&e.id.startsWith('hand-')){const c=Number(e.id.slice(5));if(legal.includes(c)){if(c%13+1===8)pending=c;else{make_move={card:c};pending=null;}}}\n  if(e.id==='cancel-suit')pending=null;\n  if(/^suit-[0-3]$/.test(e.id||'')&&pending!=null){make_move={card:pending,chosenSuit:Number(e.id.slice(5))};pending=null;}\n  if((e.id==='draw'||e.id==='stock')&&!legal.length)make_move='draw';\n }\n names.forEach((name,i)=>label('score-'+i,`${name} · ${(v.counts||[])[i]||0}`,110+Math.floor(i/3)*26,17,300+(i%3-(Math.min(3,names.length-Math.floor(i/3)*3)-1)/2)*190));\n pieces.push({id:'stock',type:'stock',count:v.deckCount||0,board:'table',position:{x:205,y:270},face:'back',actions:active&&!legal.length&&v.deckCount>0?['tap']:[],aria_label:'Draw a card'});\n card('hand-'+v.top,v.top,395,270,false,{animation:{kind:'move',key:'discard-'+v.top,duration_ms:440}});\n label('stock-label',`Draw · ${v.deckCount||0}`,343,18,205);label('discard-label','Discard',343,18,395);\n label('suit',`Match ${suits[v.suit??v.currentSuit??Math.floor(v.top/13)]||''} or rank · 8 is wild`,385,19,300,'#ffe28a');\n label('hand-label',`Your hand · ${cards.length} cards`,415,20);\n hand(cards,legal,505);label('hint',m.status==='over'?'Round complete · the winning hand is empty.':pending!=null?'Choose a suit below to play your 8.':'Tap a highlighted card to play.',690,19,300,'#ffe28a');\n if(active&&!legal.length)button('draw','Draw a card');\n if(pending!=null){for(let s=0;s<4;s++)button('suit-'+s,suits[s]+' '+['Clubs','Diamonds','Spades','Hearts'][s]);button('cancel-suit','Cancel suit choice');}\n next={moveCount:m.move_count,pendingEight:pending};\n}else if(GAME==='hearts'){\n const cards=v.hand||[],legal=v.legal||[],trick=(v.trick||[]).length?v.trick:(v.lastTrick||[]),low=Math.min(...(v.taken||[0])),leaders=(v.taken||[]).map((score,i)=>score===low?i:-1).filter(i=>i>=0);\n if(m.status==='over'&&leaders.length>1){const turn=labels.find(l=>l.id==='turn');turn.text=`Tie · ${low} points`;turn.x=centeredX(turn.text,turn.font_size);}\n names.forEach((name,i)=>label('score-'+i,`${name} · ${(v.taken||[])[i]||0} pts`,112+Math.floor(i/2)*28,18,155+(i%2)*290,m.status==='over'&&leaders.includes(i)?'#ffe28a':'#dfede5'));\n label('trick-label',`Trick ${Math.min(13,(v.trickNum||0)+1)} of 13`,185,20,300,'#ffe28a');\n const places=[[190,265],[410,265],[190,380],[410,380]];\n trick.forEach(t=>{const [x,y]=places[t.player%4];card('hand-'+t.card,t.card,x,y,false,{scale:.8});label('played-'+t.player,names[t.player]||'Player',y+48,16,x);});\n label('hand-label','Your hand · follow the suit led',460,20);hand(cards,legal,560);\n if(active&&e.type==='tap'&&legal.includes(e.id?.slice(5))&&e.id.startsWith('hand-'))make_move={card:e.id.slice(5)};\n label('hint',m.status==='over'?(leaders.length>1?`Shared lowest score · ${low} points`:`Winner · ${names[v.winner]||'—'}`):'One round · ♥ = 1 · Q♠ = 13 · lowest score wins',860,18,300,'#ffe28a');\n}else if(GAME==='michigan'){\n const cards=v.hand||[],legal=v.legal||[],rows=v.rows||[],symbols=['♣','♦','♥','♠'];\n label('objective','Build each suit outward from 7',110,20,300,'#ffe28a');for(let r=1;r<=13;r++)label('rank-'+r,['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1],137,14,82+(r-1)*38,'#9abcae');\n rows.forEach((row,s)=>{label('suit-'+s,symbols[s],163+s*72,24,35);for(let r=1;r<=13;r++){const x=82+(r-1)*38,y=180+s*72;if(row.low!==null&&r>=row.low&&r<=row.high)card('hand-'+(s*13+r-1),s*13+r-1,x,y,false,{scale:.43,text:['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1]+symbols[s],type:s===1||s===2?'red-card':'black-card'});}});\n label('hand-label',`Your hand · ${cards.length} cards`,430,20);hand(cards,legal,520);for(const piece of pieces.filter(p=>p.id.startsWith('hand-'))){const c=Number(piece.id.slice(5)),s=Math.floor(c/13);piece.text=['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c%13]+symbols[s];piece.type=s===1||s===2?'red-card':'black-card';piece.aria_label=(piece.actions.length?'Play ':'')+piece.text;}\n label('hint',m.status==='over'?'Round complete · the sequences remain on the table.':'Tap a highlighted card to extend a sequence.',1065,18,300,'#ffe28a');\n if(active&&!legal.length)button('pass','Pass · no playable cards');\n if(active&&e.type==='tap'){const c=Number((e.id||'').slice(5));if(e.id?.startsWith('hand-')&&legal.includes(c))make_move={card:c};if(e.id==='pass'&&!legal.length)make_move={pass:true};}\n}else if(GAME==='casino-war'){\n label('round',`Hand ${v.round||1} of 10`,110,21);label('score',`You ${v.playerWins||0} · Dealer ${v.dealerWins||0} · Ties ${v.ties||0}`,150,20,300,'#ffe28a');\n label('you','You',220,22,170);label('dealer','Dealer',220,22,430);\n for(const [who,c,x] of [['player',v.playerCard,170],['dealer',v.dealerCard,430]]){\n if(c)card(who+'-card',c,x,330,false,{type:c.suit===1||c.suit===3?'red-card':'black-card',text:['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank-1]+suits[c.suit],aria_label:who+' '+['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank-1]+suits[c.suit],animation:{kind:'move',key:`${v.round}-${c.rank}-${c.suit}`,duration_ms:560}});\n else pieces.push({id:who+'-card',type:'back',board:'table',position:{x,y:330},face:'back',actions:[]});\n }\n const high=c=>c.rank===1?14:c.rank;\n const result=v.phase==='result'?(high(v.playerCard)>high(v.dealerCard)?'You win the hand':high(v.playerCard)<high(v.dealerCard)?'Dealer wins the hand':'Tie · no winner this hand'):v.phase==='over'?(v.winner==null?'Match tied':v.winner===0?'You win!':'Dealer wins!'):v.phase==='dealer'?'Your card is revealed. Flip the dealer.':'Higher card wins the hand.';\n label('result',result,455,23,300,'#ffe28a');\n if(active){if(v.phase==='deal')button('deal','Deal your card');if(v.phase==='dealer')button('dealer-flip','Reveal dealer');if(v.phase==='result')button('next','Next hand');\n if(e.type==='tap'){if(e.id==='deal'&&v.phase==='deal')make_move={kind:'deal'};if(e.id==='dealer-flip'&&v.phase==='dealer')make_move={kind:'flip'};if(e.id==='next'&&v.phase==='result')make_move={kind:'next'};}}\n}else if(GAME==='old-maid'){\n const cards=v.hand||[],opponents=v.opponents||[],cols=opponents.length===1?1:2,rows=Math.ceil(opponents.length/cols);\n opponents.forEach((opp,k)=>{const ok=active&&(v.legalTargets||[]).includes(opp.seat),cx=300,cy=310,gap=Math.min(50,460/Math.max(1,opp.count-1));\n label('opp-name-'+opp.seat,`${names[opp.seat]||'Player'} · ${opp.count}`,110+Math.floor(k/2)*28,18,cols===1?300:155+(k%2)*290,ok?'#ffe28a':'#dfede5');\n if(ok||(!active&&k===0))for(let j=0;j<opp.count;j++)pieces.push({id:`opp-${opp.seat}-${j}`,type:'back',board:'table',position:{x:cx+(j-(opp.count-1)/2)*gap,y:cy},scale:.8,face:'back',actions:ok?['tap']:[],aria_label:`Draw card ${j+1} from ${names[opp.seat]||'opponent'}`});\n if(ok&&e.type==='tap'&&e.id?.startsWith(`opp-${opp.seat}-`)){const i=Number(e.id.split('-')[2]);if(Number.isInteger(i)&&i>=0&&i<opp.count)make_move={target:opp.seat,cardIndex:i};}\n });\n const y=450;label('hand-label',`Your hand · ${cards.length} cards`,y-30,20);hand(cards,[],y+50);\n label('hint',m.status==='over'?'Round complete · pairs have been cleared.':'Draw one hidden card · matching pairs clear automatically.',y+Math.max(1,Math.ceil(cards.length/6))*112+38,18,300,'#ffe28a');\n}else if(GAME==='blackjack'){\n const hs=(v.hands||[])[seat]||[],hi=v.curP===seat&&Number.isInteger(v.curH)?Math.max(0,Math.min(v.curH,hs.length-1)):0,h=hs[hi]||hs[0]||{},cards=h.cards||[],dealer=v.dealer||[];\n const value=cs=>{let t=0,a=0;cs.forEach(c=>{t+=c.r===1?11:Math.min(c.r,10);if(c.r===1)a++;});while(t>21&&a-->0)t-=10;return t;};\n const leaders=(v.chips||[]).map((chips,i)=>chips===Math.max(...(v.chips||[0]))?i:-1).filter(i=>i>=0);\n const phase={setup:'Ready to play',betting:'Place your bet',play:active?'Hit or stand':'Waiting for the other hand',roundOver:'Round complete',gameOver:leaders.length>1?'Game over · tied chip totals':v.winners===seat?'Game over · You win':`Game over · ${names[v.winners]||'Winner'} wins`}[v.phase]||'';\n labels.splice(1,1);label('phase',phase,70,22);label('bank',`Round ${v.round||1} · Chips ${(v.chips||[])[seat]||0} · Bet ${h.bet||(v.pendingBets||{})[seat]||0}`,115,19,300,'#ffe28a');\n label('dealer-label',v.holeHidden?'Dealer · one card hidden':`Dealer · ${dealer.length?value(dealer):'—'}`,170,21);\n const dc=dealer.length+(v.holeHidden?1:0),step=Math.min(90,480/Math.max(1,dc-1));\n dealer.forEach((c,i)=>card('dealer-'+i,c,300+(i-(dc-1)/2)*step,265,false,{animation:{kind:'move',key:`${v.round}-${i}-${c.r}-${c.s}`,duration_ms:560}}));\n if(v.holeHidden)pieces.push({id:'dealer-1',type:'back',board:'table',position:{x:300+(dc-1)/2*step,y:265},face:'back',actions:[]});\n label('hand-label',`${names[seat]||'You'} · Hand ${hi+1} of ${Math.max(1,hs.length)}`,370,21);label('hand-value',cards.length?`Value ${value(cards)}${value(cards)>21?' · Bust':''}`:'Get as close to 21 as you can.',406,20,300,'#ffe28a');\n const ps=Math.min(90,480/Math.max(1,cards.length-1));cards.forEach((c,i)=>card(`player-${seat}-${hi}-${i}`,c,300+(i-(cards.length-1)/2)*ps,510));\n ((v.results||[])[seat]||'Dealer draws to 17').split(' | ').forEach((text,i)=>label('result-'+i,hs.length>1?`Hand ${i+1} · ${value((hs[i]||{}).cards||[])} · ${text}`:text,610+i*26,18,300,'#ffe28a'));\n if(v.phase==='play'&&hs.length>1)hs.forEach((other,i)=>label('split-hand-'+i,`Hand ${i+1} · ${value(other.cards||[])} · Bet ${other.bet} · ${i===hi?'Playing':other.done?'Done':'Waiting'}`,640+i*24,16));\n const available=[];if(active){if(v.phase==='setup')available.push(['start','Start game']);if(v.phase==='betting'){const chips=(v.chips||[])[seat]||0;if(chips>0)available.push(['bet',`Bet ${Math.min(10,chips)}`]);for(const amount of [25,50,100])if(chips>=amount)available.push(['bet-'+amount,`Bet ${amount}`]);}if(v.phase==='roundOver')available.push(['next','Next round']);if(v.phase==='play'){\n available.push(['hit','Hit'],['stand','Stand']);const afford=(v.chips||[])[seat]>=h.bet;\n if(cards.length===2&&afford)available.push(['double','Double']);if(cards.length===2&&afford&&cards[0].r===cards[1].r&&hs.length<4)available.push(['split','Split']);\n }}available.forEach(([id,text])=>button(id,text));if(e.type==='tap'&&available.some(([id])=>id===e.id))make_move=e.id==='bet'?{kind:'bet',amount:Math.min(10,(v.chips||[])[seat]||10)}:e.id.startsWith('bet-')?{kind:'bet',amount:Number(e.id.slice(4))}:{kind:e.id};\n}\nconst out={scene:{pieces,labels,controls,targets:[]},local_state:next};if(make_move!==undefined)out.make_move=make_move;return out;\n}};\n"
+    "ui_code": "function casinoAsset(c){return 'face-'+['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank-1]+'-'+[0,1,3,2][c.suit];}\nvar gameUI={reduce(message){\n const m=message.type==='ui_event'?message.state_changed:message,v=m.view||m.state||{},e=message.event||{},active=m.status==='ongoing'&&!m.replay&&Number.isInteger(m.acting_for_player_index),pieces=[],targets=[],controls=[];\n const label=(id,text,y,size=18,color='#dbe8df',x=300)=>pieces.push({id,type:'txt-'+size+'-'+color.slice(1)+'-570',board:'table',position:{x,y},text,actions:[]});\n label('title','Casino War',34,28,'#fff0d0');label('round','Hand '+Math.max(1,v.round||0)+' of 10',77,18);label('score','You '+(v.playerWins||0)+' · Dealer '+(v.dealerWins||0)+' · Ties '+(v.ties||0),116,19,'#ffdc84');\n pieces.push({id:'stock',type:'deck-art',asset:'deck-stack',board:'table',position:{x:300,y:235},actions:active?['tap']:[],aria_label:active?'Flip your card and reveal dealer':'Deck'});\n label('stock-label',active?(v.round?'Tap deck · next hand':'Tap deck · flip your card'):'Ten hands complete',315,16);\n label('you','You',355,20,'#a4e6ce',170);label('dealer','Automatic dealer',355,20,'#dbe8df',430);\n for(const [who,c,x] of [['player',v.playerCard,170],['dealer',v.dealerCard,430]])if(c)pieces.push({id:who+'-'+v.round,type:'card',asset:casinoAsset(c),board:'table',position:{x,y:660},opacity:0,actions:[],aria_label:who+' '+['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank-1]+' '+['Clubs','Diamonds','Spades','Hearts'][c.suit]});\n else pieces.push({id:who+'-empty',type:'back',asset:'card_back',board:'table',position:{x,y:440},opacity:.25,actions:[]});\n const high=c=>c.rank===1?14:c.rank;\n let result='Higher card wins · aces high';\n if(v.playerCard&&v.dealerCard)result=high(v.playerCard)>high(v.dealerCard)?'You win this hand':high(v.playerCard)<high(v.dealerCard)?'Dealer wins this hand':'Tie · no hand win';\n if(m.status==='over')result=v.playerWins>v.dealerWins?'You win the match!':v.playerWins<v.dealerWins?'Dealer wins the match':'Match tied';\n label('result',result,560,23,'#ffdc84');label('hint','One tap per hand · dealer reveals automatically',615,15);\n const out={scene:{pieces,targets,controls,labels:[]},local_state:{}};\n if(active&&e.type==='tap'&&e.id==='stock')out.make_move={kind:v.phase==='deal'?'deal':'next'};\n if(message.type==='state_changed'&&v.last_move){\n  const steps=[];\n  steps.push([{piece_id:'player-'+v.round,from:{position:{x:300,y:235},opacity:0,scale:.92},to:{position:{x:170,y:440},opacity:1},duration_ms:550}]);\n  steps.push([{piece_id:'dealer-'+v.round,from:{position:{x:300,y:235},opacity:0,scale:.92},to:{position:{x:430,y:440},opacity:1},duration_ms:550}]);\n  steps.push([{piece_id:'result',from:{opacity:0},duration_ms:220},{piece_id:'score',from:{opacity:0},duration_ms:220}]);\n  steps.push(['player','dealer'].map(w=>({piece_id:w+'-'+v.round,to:{position:{x:w==='player'?170:430,y:440},opacity:1},duration_ms:1000})));\n  steps.push(['player','dealer'].map(w=>({piece_id:w+'-'+v.round,duration_ms:400})));\n  out.timeline={key:'casino-hand-'+v.round,steps};\n }\n return out;\n},getLastMoveAnimations(){return [];}};\n"
   },
-  "rules": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.",
-  "ui_instructions": "Deal your card, reveal the dealer, then review the result before Next hand. Aces beat kings. Equal ranks and equal match totals are ties.",
+  "rules": "Solo Casino War: play ten hands against an automatic dealer. Each hand uses a freshly shuffled standard 52-card deck. Compare one card each, ace high; the higher rank earns one hand win and equal ranks count as a tie. Most hand wins after ten hands wins; equal totals are a draw. There are no bets or wagering decisions. Tap once to flip your card; the dealer reveal and result follow automatically.",
+  "ui_instructions": "One player against an automatic dealer. Tap the highlighted stock once per hand. Animate your card from the deck, then reveal the dealer card, then display the result and updated score. No separate dealer or result-confirmation click. Use equal card and rank sizes.",
   "tutorial": {
-    "text": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.",
-    "html": "<!doctype html><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><h1>Casino War</h1><p>Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.</p>"
+    "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><p>Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.</p>",
+    "text": "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game."
   },
   "images": [
     {
@@ -121,722 +625,742 @@
     },
     "cases": [
       {
-        "name": "Casino War initial",
-        "description": "You and the dealer each reveal a card. Higher rank wins the hand; a tie goes to war. Play ten hands and compare wins.",
+        "name": "Opening hand",
+        "description": "One human plays a complete hand against the automatic dealer.",
         "kind": "initial",
         "ctx": {
           "players": [
             {
-              "id": "p0",
+              "id": "player-0",
               "kind": "human",
-              "display_name": "Player 1",
+              "display_name": "You",
               "picture_url": "",
-              "max_loss": 0,
-              "active": true
-            },
-            {
-              "id": "p1",
-              "kind": "human",
-              "display_name": "Player 2",
-              "picture_url": "",
-              "max_loss": 0,
-              "active": true
+              "max_loss": 0
             }
           ],
           "pot": 0,
           "move_count": 0,
-          "seed": 20
+          "seed": 81
         },
         "state": {
-          "round": 1,
+          "round": 0,
           "playerWins": 0,
           "dealerWins": 0,
           "ties": 0,
           "phase": "deal",
           "turn": 0,
-          "deck": [
-            26,
-            48,
-            40,
-            10,
-            11,
-            8,
-            38,
-            39,
-            29,
-            1,
-            32,
-            18,
-            12,
-            13,
-            25,
-            0,
-            31,
-            50,
-            5,
-            42,
-            9,
-            20,
-            33,
-            45,
-            49,
-            28,
-            7,
-            34,
-            41,
-            2,
-            6,
-            14,
-            27,
-            24,
-            17,
-            36,
-            51,
-            21,
-            46,
-            43,
-            19,
-            4,
-            35,
-            44,
-            23,
-            30,
-            15,
-            47,
-            37,
-            22,
-            16,
-            3
-          ],
-          "playerCard": null,
-          "dealerCard": null
-        },
-        "view_of_mover": {
-          "phase": "deal",
-          "round": 1,
-          "playerWins": 0,
-          "dealerWins": 0,
-          "ties": 0,
+          "deck": [],
           "playerCard": null,
           "dealerCard": null,
-          "turn": 0,
-          "winner": null
+          "last_move": null
         },
-        "view_of_other": {
-          "phase": "deal",
-          "round": 1,
-          "playerWins": 0,
-          "dealerWins": 0,
-          "ties": 0,
-          "playerCard": null,
-          "dealerCard": null,
-          "turn": 0,
-          "winner": null
-        },
-        "player_id": "p0",
+        "player_id": "player-0",
         "other_player_id": null,
         "move": {
           "kind": "deal"
         },
-        "expected_state": {
-          "round": 1,
-          "playerWins": 0,
-          "dealerWins": 0,
-          "ties": 0,
-          "phase": "dealer",
-          "turn": 1,
-          "deck": [
-            26,
-            48,
-            40,
-            10,
-            11,
-            8,
-            38,
-            39,
-            29,
-            1,
-            32,
-            18,
-            12,
-            13,
-            25,
-            0,
-            31,
-            50,
-            5,
-            42,
-            9,
-            20,
-            33,
-            45,
-            49,
-            28,
-            7,
-            34,
-            41,
-            2,
-            6,
-            14,
-            27,
-            24,
-            17,
-            36,
-            51,
-            21,
-            46,
-            43,
-            19,
-            4,
-            35,
-            44,
-            23,
-            30,
-            15,
-            47,
-            37,
-            22,
-            16
-          ],
-          "playerCard": 3,
-          "dealerCard": null
-        },
-        "expected_turn": [
-          "p1"
-        ],
-        "expected_view_of_mover": {
-          "phase": "dealer",
-          "round": 1,
-          "playerWins": 0,
-          "dealerWins": 0,
-          "ties": 0,
-          "playerCard": {
-            "rank": 4,
-            "suit": 0
-          },
-          "dealerCard": null,
-          "turn": 1,
-          "winner": null
-        },
-        "expected_view_of_other": {
-          "phase": "dealer",
-          "round": 1,
-          "playerWins": 0,
-          "dealerWins": 0,
-          "ties": 0,
-          "playerCard": {
-            "rank": 4,
-            "suit": 0
-          },
-          "dealerCard": null,
-          "turn": 1,
-          "winner": null
-        },
         "images": [
           {
             "caption": "before",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"220\" rx=\"20\" fill=\"#15523d\"/><rect x=\"155\" y=\"38\" width=\"90\" height=\"135\" rx=\"12\" fill=\"#fff6df\" stroke=\"#d3ad62\" stroke-width=\"5\"/><text x=\"180\" y=\"112\" font-size=\"40\" fill=\"#b72f4c\">A</text></svg>"
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"225\" fill=\"#184c3a\"/><text x=\"200\" y=\"30\" fill=\"white\" text-anchor=\"middle\">Casino War · hand 0</text><rect x=\"70\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"110\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">?</text><rect x=\"250\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"290\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">?</text></svg>"
           },
           {
             "caption": "mover",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"220\" rx=\"20\" fill=\"#15523d\"/><rect x=\"155\" y=\"38\" width=\"90\" height=\"135\" rx=\"12\" fill=\"#fff6df\" stroke=\"#d3ad62\" stroke-width=\"5\"/><text x=\"180\" y=\"112\" font-size=\"40\" fill=\"#b72f4c\">A</text></svg>"
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"225\" fill=\"#184c3a\"/><text x=\"200\" y=\"30\" fill=\"white\" text-anchor=\"middle\">Casino War · hand 1</text><rect x=\"70\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"110\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">5♥</text><rect x=\"250\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"290\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">3♦</text></svg>"
           },
           {
             "caption": "spectator",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"220\" rx=\"20\" fill=\"#15523d\"/><rect x=\"155\" y=\"38\" width=\"90\" height=\"135\" rx=\"12\" fill=\"#fff6df\" stroke=\"#d3ad62\" stroke-width=\"5\"/><text x=\"180\" y=\"112\" font-size=\"40\" fill=\"#b72f4c\">A</text></svg>"
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"225\" fill=\"#184c3a\"/><text x=\"200\" y=\"30\" fill=\"white\" text-anchor=\"middle\">Casino War · hand 1</text><rect x=\"70\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"110\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">5♥</text><rect x=\"250\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"290\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">3♦</text></svg>"
           },
           {
             "caption": "after",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"220\" rx=\"20\" fill=\"#15523d\"/><rect x=\"155\" y=\"38\" width=\"90\" height=\"135\" rx=\"12\" fill=\"#fff6df\" stroke=\"#d3ad62\" stroke-width=\"5\"/><text x=\"180\" y=\"112\" font-size=\"40\" fill=\"#b72f4c\">A</text></svg>"
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"225\" fill=\"#184c3a\"/><text x=\"200\" y=\"30\" fill=\"white\" text-anchor=\"middle\">Casino War · hand 1</text><rect x=\"70\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"110\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">5♥</text><rect x=\"250\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"290\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">3♦</text></svg>"
           }
-        ]
+        ],
+        "view_of_mover": {
+          "phase": "deal",
+          "round": 0,
+          "playerWins": 0,
+          "dealerWins": 0,
+          "ties": 0,
+          "playerCard": null,
+          "dealerCard": null,
+          "deckCount": 0,
+          "turn": 0,
+          "winner": null,
+          "last_move": null
+        },
+        "view_of_other": {
+          "phase": "deal",
+          "round": 0,
+          "playerWins": 0,
+          "dealerWins": 0,
+          "ties": 0,
+          "playerCard": null,
+          "dealerCard": null,
+          "deckCount": 0,
+          "turn": 0,
+          "winner": null,
+          "last_move": null
+        },
+        "expected_state": {
+          "round": 1,
+          "playerWins": 1,
+          "dealerWins": 0,
+          "ties": 0,
+          "phase": "result",
+          "turn": 0,
+          "deck": [
+            50,
+            14,
+            29,
+            13,
+            3,
+            24,
+            19,
+            47,
+            48,
+            26,
+            17,
+            21,
+            16,
+            28,
+            46,
+            8,
+            40,
+            32,
+            30,
+            23,
+            12,
+            33,
+            20,
+            6,
+            31,
+            11,
+            49,
+            45,
+            37,
+            4,
+            35,
+            2,
+            34,
+            41,
+            42,
+            5,
+            39,
+            25,
+            36,
+            22,
+            7,
+            1,
+            51,
+            10,
+            38,
+            44,
+            9,
+            0,
+            27,
+            18
+          ],
+          "playerCard": 43,
+          "dealerCard": 15,
+          "last_move": {
+            "round": 1,
+            "playerCard": 43,
+            "dealerCard": 15
+          }
+        },
+        "expected_turn": [
+          "player-0"
+        ],
+        "expected_view_of_mover": {
+          "phase": "result",
+          "round": 1,
+          "playerWins": 1,
+          "dealerWins": 0,
+          "ties": 0,
+          "playerCard": {
+            "rank": 5,
+            "suit": 3
+          },
+          "dealerCard": {
+            "rank": 3,
+            "suit": 1
+          },
+          "deckCount": 50,
+          "turn": 0,
+          "winner": null,
+          "last_move": {
+            "round": 1,
+            "playerCard": 43,
+            "dealerCard": 15
+          }
+        },
+        "expected_view_of_other": {
+          "phase": "result",
+          "round": 1,
+          "playerWins": 1,
+          "dealerWins": 0,
+          "ties": 0,
+          "playerCard": {
+            "rank": 5,
+            "suit": 3
+          },
+          "dealerCard": {
+            "rank": 3,
+            "suit": 1
+          },
+          "deckCount": 50,
+          "turn": 0,
+          "winner": null,
+          "last_move": {
+            "round": 1,
+            "playerCard": 43,
+            "dealerCard": 15
+          }
+        }
       },
       {
-        "name": "Casino War intermediate",
-        "description": "You and the dealer each reveal a card. Higher rank wins the hand; a tie goes to war. Play ten hands and compare wins.",
+        "name": "Continuing hand",
+        "description": "One human plays a complete hand against the automatic dealer.",
         "kind": "intermediate",
         "ctx": {
           "players": [
             {
-              "id": "p0",
+              "id": "player-0",
               "kind": "human",
-              "display_name": "Player 1",
+              "display_name": "You",
               "picture_url": "",
-              "max_loss": 0,
-              "active": true
-            },
-            {
-              "id": "p1",
-              "kind": "human",
-              "display_name": "Player 2",
-              "picture_url": "",
-              "max_loss": 0,
-              "active": true
+              "max_loss": 0
             }
           ],
           "pot": 0,
           "move_count": 1,
-          "seed": 21
+          "seed": 82
         },
         "state": {
           "round": 1,
-          "playerWins": 0,
+          "playerWins": 1,
           "dealerWins": 0,
           "ties": 0,
-          "phase": "dealer",
-          "turn": 1,
+          "phase": "result",
+          "turn": 0,
           "deck": [
-            26,
-            48,
-            40,
-            10,
-            11,
-            8,
-            38,
-            39,
-            29,
-            1,
-            32,
-            18,
-            12,
-            13,
-            25,
-            0,
-            31,
             50,
-            5,
-            42,
-            9,
-            20,
-            33,
-            45,
-            49,
-            28,
-            7,
-            34,
-            41,
-            2,
-            6,
             14,
-            27,
+            29,
+            13,
+            3,
             24,
-            17,
-            36,
-            51,
-            21,
-            46,
-            43,
             19,
-            4,
-            35,
-            44,
-            23,
-            30,
-            15,
             47,
-            37,
-            22,
-            16
-          ],
-          "playerCard": 3,
-          "dealerCard": null
-        },
-        "view_of_mover": {
-          "phase": "dealer",
-          "round": 1,
-          "playerWins": 0,
-          "dealerWins": 0,
-          "ties": 0,
-          "playerCard": {
-            "rank": 4,
-            "suit": 0
-          },
-          "dealerCard": null,
-          "turn": 1,
-          "winner": null
-        },
-        "view_of_other": {
-          "phase": "dealer",
-          "round": 1,
-          "playerWins": 0,
-          "dealerWins": 0,
-          "ties": 0,
-          "playerCard": {
-            "rank": 4,
-            "suit": 0
-          },
-          "dealerCard": null,
-          "turn": 1,
-          "winner": null
-        },
-        "player_id": "p1",
-        "other_player_id": null,
-        "move": {
-          "kind": "flip"
-        },
-        "expected_state": {
-          "round": 1,
-          "playerWins": 0,
-          "dealerWins": 0,
-          "ties": 1,
-          "phase": "result",
-          "turn": 0,
-          "deck": [
+            48,
             26,
-            48,
-            40,
-            10,
-            11,
-            8,
-            38,
-            39,
-            29,
-            1,
-            32,
-            18,
-            12,
-            13,
-            25,
-            0,
-            31,
-            50,
-            5,
-            42,
-            9,
-            20,
-            33,
-            45,
-            49,
-            28,
-            7,
-            34,
-            41,
-            2,
-            6,
-            14,
-            27,
-            24,
             17,
-            36,
-            51,
             21,
-            46,
-            43,
-            19,
-            4,
-            35,
-            44,
-            23,
-            30,
-            15,
-            47,
-            37,
-            22
-          ],
-          "playerCard": 3,
-          "dealerCard": 16
-        },
-        "expected_turn": [
-          "p0"
-        ],
-        "expected_view_of_mover": {
-          "phase": "result",
-          "round": 1,
-          "playerWins": 0,
-          "dealerWins": 0,
-          "ties": 1,
-          "playerCard": {
-            "rank": 4,
-            "suit": 0
-          },
-          "dealerCard": {
-            "rank": 4,
-            "suit": 1
-          },
-          "turn": 0,
-          "winner": null
-        },
-        "expected_view_of_other": {
-          "phase": "result",
-          "round": 1,
-          "playerWins": 0,
-          "dealerWins": 0,
-          "ties": 1,
-          "playerCard": {
-            "rank": 4,
-            "suit": 0
-          },
-          "dealerCard": {
-            "rank": 4,
-            "suit": 1
-          },
-          "turn": 0,
-          "winner": null
-        },
-        "images": [
-          {
-            "caption": "before",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"220\" rx=\"20\" fill=\"#15523d\"/><rect x=\"155\" y=\"38\" width=\"90\" height=\"135\" rx=\"12\" fill=\"#fff6df\" stroke=\"#d3ad62\" stroke-width=\"5\"/><text x=\"180\" y=\"112\" font-size=\"40\" fill=\"#b72f4c\">A</text></svg>"
-          },
-          {
-            "caption": "mover",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"220\" rx=\"20\" fill=\"#15523d\"/><rect x=\"155\" y=\"38\" width=\"90\" height=\"135\" rx=\"12\" fill=\"#fff6df\" stroke=\"#d3ad62\" stroke-width=\"5\"/><text x=\"180\" y=\"112\" font-size=\"40\" fill=\"#b72f4c\">A</text></svg>"
-          },
-          {
-            "caption": "spectator",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"220\" rx=\"20\" fill=\"#15523d\"/><rect x=\"155\" y=\"38\" width=\"90\" height=\"135\" rx=\"12\" fill=\"#fff6df\" stroke=\"#d3ad62\" stroke-width=\"5\"/><text x=\"180\" y=\"112\" font-size=\"40\" fill=\"#b72f4c\">A</text></svg>"
-          },
-          {
-            "caption": "after",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"220\" rx=\"20\" fill=\"#15523d\"/><rect x=\"155\" y=\"38\" width=\"90\" height=\"135\" rx=\"12\" fill=\"#fff6df\" stroke=\"#d3ad62\" stroke-width=\"5\"/><text x=\"180\" y=\"112\" font-size=\"40\" fill=\"#b72f4c\">A</text></svg>"
-          }
-        ]
-      },
-      {
-        "name": "Casino War terminal",
-        "description": "You and the dealer each reveal a card. Higher rank wins the hand; a tie goes to war. Play ten hands and compare wins.",
-        "kind": "terminal",
-        "ctx": {
-          "players": [
-            {
-              "id": "p0",
-              "kind": "human",
-              "display_name": "Player 1",
-              "picture_url": "",
-              "max_loss": 0,
-              "active": true
-            },
-            {
-              "id": "p1",
-              "kind": "human",
-              "display_name": "Player 2",
-              "picture_url": "",
-              "max_loss": 0,
-              "active": true
-            }
-          ],
-          "pot": 0,
-          "move_count": 29,
-          "seed": 49
-        },
-        "state": {
-          "round": 10,
-          "playerWins": 6,
-          "dealerWins": 3,
-          "ties": 1,
-          "phase": "result",
-          "turn": 0,
-          "deck": [
-            49,
-            23,
-            43,
-            44,
-            39,
-            13,
-            5,
-            14,
-            29,
-            41,
-            6,
-            40,
-            48,
-            2,
-            19,
-            21,
-            24,
-            27,
             16,
-            50,
-            4,
-            15,
-            11,
-            36,
-            51,
-            42,
-            17,
-            45,
-            35,
-            18,
-            30,
-            47,
-            34,
-            1,
-            9,
-            32,
-            25,
-            7,
-            37,
-            26,
-            8,
-            20,
-            31,
-            33,
-            0,
             28,
+            46,
+            8,
+            40,
+            32,
+            30,
+            23,
             12,
+            33,
+            20,
+            6,
+            31,
+            11,
+            49,
+            45,
+            37,
+            4,
+            35,
+            2,
+            34,
+            41,
+            42,
+            5,
+            39,
+            25,
+            36,
+            22,
+            7,
+            1,
+            51,
             10,
             38,
-            22
+            44,
+            9,
+            0,
+            27,
+            18
           ],
-          "playerCard": 3,
-          "dealerCard": 46
+          "playerCard": 43,
+          "dealerCard": 15,
+          "last_move": {
+            "round": 1,
+            "playerCard": 43,
+            "dealerCard": 15
+          }
         },
-        "view_of_mover": {
-          "phase": "result",
-          "round": 10,
-          "playerWins": 6,
-          "dealerWins": 3,
-          "ties": 1,
-          "playerCard": {
-            "rank": 4,
-            "suit": 0
-          },
-          "dealerCard": {
-            "rank": 8,
-            "suit": 3
-          },
-          "turn": 0,
-          "winner": 0
-        },
-        "view_of_other": {
-          "phase": "result",
-          "round": 10,
-          "playerWins": 6,
-          "dealerWins": 3,
-          "ties": 1,
-          "playerCard": {
-            "rank": 4,
-            "suit": 0
-          },
-          "dealerCard": {
-            "rank": 8,
-            "suit": 3
-          },
-          "turn": 0,
-          "winner": 0
-        },
-        "player_id": "p0",
+        "player_id": "player-0",
         "other_player_id": null,
         "move": {
           "kind": "next"
         },
+        "images": [
+          {
+            "caption": "before",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"225\" fill=\"#184c3a\"/><text x=\"200\" y=\"30\" fill=\"white\" text-anchor=\"middle\">Casino War · hand 1</text><rect x=\"70\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"110\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">5♥</text><rect x=\"250\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"290\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">3♦</text></svg>"
+          },
+          {
+            "caption": "mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"225\" fill=\"#184c3a\"/><text x=\"200\" y=\"30\" fill=\"white\" text-anchor=\"middle\">Casino War · hand 2</text><rect x=\"70\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"110\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">A♥</text><rect x=\"250\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"290\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">4♥</text></svg>"
+          },
+          {
+            "caption": "spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"225\" fill=\"#184c3a\"/><text x=\"200\" y=\"30\" fill=\"white\" text-anchor=\"middle\">Casino War · hand 2</text><rect x=\"70\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"110\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">A♥</text><rect x=\"250\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"290\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">4♥</text></svg>"
+          },
+          {
+            "caption": "after",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"225\" fill=\"#184c3a\"/><text x=\"200\" y=\"30\" fill=\"white\" text-anchor=\"middle\">Casino War · hand 2</text><rect x=\"70\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"110\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">A♥</text><rect x=\"250\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"290\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">4♥</text></svg>"
+          }
+        ],
+        "view_of_mover": {
+          "phase": "result",
+          "round": 1,
+          "playerWins": 1,
+          "dealerWins": 0,
+          "ties": 0,
+          "playerCard": {
+            "rank": 5,
+            "suit": 3
+          },
+          "dealerCard": {
+            "rank": 3,
+            "suit": 1
+          },
+          "deckCount": 50,
+          "turn": 0,
+          "winner": null,
+          "last_move": {
+            "round": 1,
+            "playerCard": 43,
+            "dealerCard": 15
+          }
+        },
+        "view_of_other": {
+          "phase": "result",
+          "round": 1,
+          "playerWins": 1,
+          "dealerWins": 0,
+          "ties": 0,
+          "playerCard": {
+            "rank": 5,
+            "suit": 3
+          },
+          "dealerCard": {
+            "rank": 3,
+            "suit": 1
+          },
+          "deckCount": 50,
+          "turn": 0,
+          "winner": null,
+          "last_move": {
+            "round": 1,
+            "playerCard": 43,
+            "dealerCard": 15
+          }
+        },
+        "expected_state": {
+          "round": 2,
+          "playerWins": 2,
+          "dealerWins": 0,
+          "ties": 0,
+          "phase": "result",
+          "turn": 0,
+          "deck": [
+            20,
+            28,
+            43,
+            36,
+            8,
+            44,
+            1,
+            33,
+            22,
+            23,
+            41,
+            12,
+            6,
+            37,
+            2,
+            35,
+            49,
+            51,
+            11,
+            4,
+            25,
+            34,
+            0,
+            14,
+            10,
+            40,
+            19,
+            32,
+            9,
+            45,
+            16,
+            30,
+            5,
+            3,
+            29,
+            13,
+            47,
+            7,
+            48,
+            21,
+            38,
+            18,
+            27,
+            15,
+            46,
+            50,
+            17,
+            24,
+            31,
+            26
+          ],
+          "playerCard": 39,
+          "dealerCard": 42,
+          "last_move": {
+            "round": 2,
+            "playerCard": 39,
+            "dealerCard": 42
+          }
+        },
+        "expected_turn": [
+          "player-0"
+        ],
+        "expected_view_of_mover": {
+          "phase": "result",
+          "round": 2,
+          "playerWins": 2,
+          "dealerWins": 0,
+          "ties": 0,
+          "playerCard": {
+            "rank": 1,
+            "suit": 3
+          },
+          "dealerCard": {
+            "rank": 4,
+            "suit": 3
+          },
+          "deckCount": 50,
+          "turn": 0,
+          "winner": null,
+          "last_move": {
+            "round": 2,
+            "playerCard": 39,
+            "dealerCard": 42
+          }
+        },
+        "expected_view_of_other": {
+          "phase": "result",
+          "round": 2,
+          "playerWins": 2,
+          "dealerWins": 0,
+          "ties": 0,
+          "playerCard": {
+            "rank": 1,
+            "suit": 3
+          },
+          "dealerCard": {
+            "rank": 4,
+            "suit": 3
+          },
+          "deckCount": 50,
+          "turn": 0,
+          "winner": null,
+          "last_move": {
+            "round": 2,
+            "playerCard": 39,
+            "dealerCard": 42
+          }
+        }
+      },
+      {
+        "name": "Final hand",
+        "description": "One human plays a complete hand against the automatic dealer.",
+        "kind": "terminal",
+        "ctx": {
+          "players": [
+            {
+              "id": "player-0",
+              "kind": "human",
+              "display_name": "You",
+              "picture_url": "",
+              "max_loss": 0
+            }
+          ],
+          "pot": 0,
+          "move_count": 9,
+          "seed": 90
+        },
+        "state": {
+          "round": 9,
+          "playerWins": 4,
+          "dealerWins": 4,
+          "ties": 1,
+          "phase": "result",
+          "turn": 0,
+          "deck": [
+            13,
+            32,
+            10,
+            25,
+            37,
+            42,
+            18,
+            28,
+            20,
+            14,
+            23,
+            15,
+            24,
+            49,
+            1,
+            22,
+            12,
+            51,
+            34,
+            5,
+            11,
+            0,
+            21,
+            40,
+            44,
+            16,
+            45,
+            30,
+            7,
+            26,
+            27,
+            2,
+            38,
+            3,
+            33,
+            46,
+            8,
+            17,
+            29,
+            6,
+            19,
+            31,
+            47,
+            39,
+            35,
+            41,
+            4,
+            50,
+            36,
+            43
+          ],
+          "playerCard": 48,
+          "dealerCard": 9,
+          "last_move": {
+            "round": 9,
+            "playerCard": 48,
+            "dealerCard": 9
+          }
+        },
+        "player_id": "player-0",
+        "other_player_id": null,
+        "move": {
+          "kind": "next"
+        },
+        "images": [
+          {
+            "caption": "before",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"225\" fill=\"#184c3a\"/><text x=\"200\" y=\"30\" fill=\"white\" text-anchor=\"middle\">Casino War · hand 9</text><rect x=\"70\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"110\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">10♥</text><rect x=\"250\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"290\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">10♣</text></svg>"
+          },
+          {
+            "caption": "mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"225\" fill=\"#184c3a\"/><text x=\"200\" y=\"30\" fill=\"white\" text-anchor=\"middle\">Casino War · hand 10</text><rect x=\"70\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"110\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">3♣</text><rect x=\"250\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"290\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">J♣</text></svg>"
+          },
+          {
+            "caption": "spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"225\" fill=\"#184c3a\"/><text x=\"200\" y=\"30\" fill=\"white\" text-anchor=\"middle\">Casino War · hand 10</text><rect x=\"70\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"110\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">3♣</text><rect x=\"250\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"290\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">J♣</text></svg>"
+          },
+          {
+            "caption": "after",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"225\" fill=\"#184c3a\"/><text x=\"200\" y=\"30\" fill=\"white\" text-anchor=\"middle\">Casino War · hand 10</text><rect x=\"70\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"110\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">3♣</text><rect x=\"250\" y=\"60\" width=\"80\" height=\"110\" rx=\"9\" fill=\"#fff9ed\" stroke=\"#c29b5d\"/><text x=\"290\" y=\"120\" text-anchor=\"middle\" font-size=\"24\">J♣</text></svg>"
+          }
+        ],
+        "view_of_mover": {
+          "phase": "result",
+          "round": 9,
+          "playerWins": 4,
+          "dealerWins": 4,
+          "ties": 1,
+          "playerCard": {
+            "rank": 10,
+            "suit": 3
+          },
+          "dealerCard": {
+            "rank": 10,
+            "suit": 0
+          },
+          "deckCount": 50,
+          "turn": 0,
+          "winner": null,
+          "last_move": {
+            "round": 9,
+            "playerCard": 48,
+            "dealerCard": 9
+          }
+        },
+        "view_of_other": {
+          "phase": "result",
+          "round": 9,
+          "playerWins": 4,
+          "dealerWins": 4,
+          "ties": 1,
+          "playerCard": {
+            "rank": 10,
+            "suit": 3
+          },
+          "dealerCard": {
+            "rank": 10,
+            "suit": 0
+          },
+          "deckCount": 50,
+          "turn": 0,
+          "winner": null,
+          "last_move": {
+            "round": 9,
+            "playerCard": 48,
+            "dealerCard": 9
+          }
+        },
         "expected_state": {
           "round": 10,
-          "playerWins": 6,
-          "dealerWins": 3,
+          "playerWins": 4,
+          "dealerWins": 5,
           "ties": 1,
           "phase": "over",
           "turn": 0,
           "deck": [
-            49,
-            23,
+            46,
             43,
-            44,
-            39,
-            13,
-            5,
-            14,
-            29,
-            41,
-            6,
-            40,
-            48,
-            2,
-            19,
             21,
-            24,
-            27,
-            16,
-            50,
-            4,
-            15,
-            11,
-            36,
-            51,
-            42,
-            17,
-            45,
-            35,
-            18,
-            30,
-            47,
-            34,
+            6,
+            29,
             1,
-            9,
-            32,
-            25,
+            15,
+            50,
             7,
-            37,
-            26,
-            8,
-            20,
-            31,
+            3,
             33,
-            0,
+            22,
+            30,
+            26,
+            49,
+            20,
+            45,
+            25,
+            24,
+            11,
+            27,
+            40,
+            9,
+            48,
+            4,
+            31,
+            19,
+            42,
+            14,
+            18,
+            41,
+            51,
+            5,
             28,
-            12,
-            10,
+            34,
+            44,
             38,
-            22
+            47,
+            35,
+            12,
+            39,
+            16,
+            8,
+            37,
+            0,
+            23,
+            32,
+            36,
+            17,
+            13
           ],
-          "playerCard": 3,
-          "dealerCard": 46
+          "playerCard": 2,
+          "dealerCard": 10,
+          "last_move": {
+            "round": 10,
+            "playerCard": 2,
+            "dealerCard": 10
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
           "phase": "over",
           "round": 10,
-          "playerWins": 6,
-          "dealerWins": 3,
+          "playerWins": 4,
+          "dealerWins": 5,
           "ties": 1,
           "playerCard": {
-            "rank": 4,
+            "rank": 3,
             "suit": 0
           },
           "dealerCard": {
-            "rank": 8,
-            "suit": 3
+            "rank": 11,
+            "suit": 0
           },
+          "deckCount": 50,
           "turn": 0,
-          "winner": 0
+          "winner": null,
+          "last_move": {
+            "round": 10,
+            "playerCard": 2,
+            "dealerCard": 10
+          }
         },
         "expected_view_of_other": {
           "phase": "over",
           "round": 10,
-          "playerWins": 6,
-          "dealerWins": 3,
+          "playerWins": 4,
+          "dealerWins": 5,
           "ties": 1,
           "playerCard": {
-            "rank": 4,
+            "rank": 3,
             "suit": 0
           },
           "dealerCard": {
-            "rank": 8,
-            "suit": 3
+            "rank": 11,
+            "suit": 0
           },
+          "deckCount": 50,
           "turn": 0,
-          "winner": 0
-        },
-        "images": [
-          {
-            "caption": "before",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"220\" rx=\"20\" fill=\"#15523d\"/><rect x=\"155\" y=\"38\" width=\"90\" height=\"135\" rx=\"12\" fill=\"#fff6df\" stroke=\"#d3ad62\" stroke-width=\"5\"/><text x=\"180\" y=\"112\" font-size=\"40\" fill=\"#b72f4c\">A</text></svg>"
-          },
-          {
-            "caption": "mover",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"220\" rx=\"20\" fill=\"#15523d\"/><rect x=\"155\" y=\"38\" width=\"90\" height=\"135\" rx=\"12\" fill=\"#fff6df\" stroke=\"#d3ad62\" stroke-width=\"5\"/><text x=\"180\" y=\"112\" font-size=\"40\" fill=\"#b72f4c\">A</text></svg>"
-          },
-          {
-            "caption": "spectator",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"220\" rx=\"20\" fill=\"#15523d\"/><rect x=\"155\" y=\"38\" width=\"90\" height=\"135\" rx=\"12\" fill=\"#fff6df\" stroke=\"#d3ad62\" stroke-width=\"5\"/><text x=\"180\" y=\"112\" font-size=\"40\" fill=\"#b72f4c\">A</text></svg>"
-          },
-          {
-            "caption": "after",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 225\"><rect width=\"400\" height=\"220\" rx=\"20\" fill=\"#15523d\"/><rect x=\"155\" y=\"38\" width=\"90\" height=\"135\" rx=\"12\" fill=\"#fff6df\" stroke=\"#d3ad62\" stroke-width=\"5\"/><text x=\"180\" y=\"112\" font-size=\"40\" fill=\"#b72f4c\">A</text></svg>"
+          "winner": null,
+          "last_move": {
+            "round": 10,
+            "playerCard": 2,
+            "dealerCard": 10
           }
-        ],
+        },
         "expected_payouts": {
-          "p0": 0
+          "player-0": 0
         }
       }
     ]
@@ -844,12 +1368,11 @@
   "translations": {
     "es": {
       "display_name": "Guerra de casino",
-      "short_description": "Ten high-card hands against the dealer. Aces are high, ties count as ties, and most hand wins takes the match.",
-      "game_logic_rules": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.",
-      "game_ui_rules": "Deal your card, reveal the dealer, then review the result before Next hand. Aces beat kings. Equal ranks and equal match totals are ties.",
+      "short_description": "Juega en solitario diez manos contra un crupier automático. Cada mano usa una baraja estándar de 52 cartas recién mezclada. La carta más alta gana; el as es la más alta y los valores iguales empatan. Gana quien tenga más manos ganadas tras diez manos. No hay apuestas. Toca el mazo una vez por mano: tu carta aparece primero y la del crupier se revela automáticamente después.",
+      "game_logic_rules": "Juega en solitario diez manos contra un crupier automático. Cada mano usa una baraja estándar de 52 cartas recién mezclada. La carta más alta gana; el as es la más alta y los valores iguales empatan. Gana quien tenga más manos ganadas tras diez manos. No hay apuestas. Toca el mazo una vez por mano: tu carta aparece primero y la del crupier se revela automáticamente después.",
+      "game_ui_rules": "Juega en solitario diez manos contra un crupier automático. Cada mano usa una baraja estándar de 52 cartas recién mezclada. La carta más alta gana; el as es la más alta y los valores iguales empatan. Gana quien tenga más manos ganadas tras diez manos. No hay apuestas. Toca el mazo una vez por mano: tu carta aparece primero y la del crupier se revela automáticamente después.",
       "tutorial_strings": {
-        "Casino War": "Casino War",
-        "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw."
+        "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.": "Juega en solitario diez manos contra un crupier automático. Cada mano usa una baraja estándar de 52 cartas recién mezclada. La carta más alta gana; el as es la más alta y los valores iguales empatan. Gana quien tenga más manos ganadas tras diez manos. No hay apuestas. Toca el mazo una vez por mano: tu carta aparece primero y la del crupier se revela automáticamente después."
       },
       "client_strings": {
         "title": "Guerra de casino",
@@ -858,17 +1381,17 @@
         "server_message_3": "deal first",
         "server_message_4": "dealer flip",
         "server_message_5": "next hand",
-        "server_message_6": "game over"
+        "server_message_6": "game over",
+        "server_deal_next_hand": "reparte la siguiente mano"
       }
     },
     "fr": {
       "display_name": "Guerre de casino",
-      "short_description": "Ten high-card hands against the dealer. Aces are high, ties count as ties, and most hand wins takes the match.",
-      "game_logic_rules": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.",
-      "game_ui_rules": "Deal your card, reveal the dealer, then review the result before Next hand. Aces beat kings. Equal ranks and equal match totals are ties.",
+      "short_description": "Jouez seul dix manches contre un croupier automatique. Chaque manche utilise un jeu standard de 52 cartes fraîchement mélangé. La carte la plus haute gagne, avec les as en tête ; les rangs identiques font égalité. Le plus de manches gagnées après dix manches remporte la partie. Il n’y a pas de mises. Touchez la pioche une fois par manche : votre carte apparaît, puis celle du croupier se révèle automatiquement.",
+      "game_logic_rules": "Jouez seul dix manches contre un croupier automatique. Chaque manche utilise un jeu standard de 52 cartes fraîchement mélangé. La carte la plus haute gagne, avec les as en tête ; les rangs identiques font égalité. Le plus de manches gagnées après dix manches remporte la partie. Il n’y a pas de mises. Touchez la pioche une fois par manche : votre carte apparaît, puis celle du croupier se révèle automatiquement.",
+      "game_ui_rules": "Jouez seul dix manches contre un croupier automatique. Chaque manche utilise un jeu standard de 52 cartes fraîchement mélangé. La carte la plus haute gagne, avec les as en tête ; les rangs identiques font égalité. Le plus de manches gagnées après dix manches remporte la partie. Il n’y a pas de mises. Touchez la pioche une fois par manche : votre carte apparaît, puis celle du croupier se révèle automatiquement.",
       "tutorial_strings": {
-        "Casino War": "Casino War",
-        "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw."
+        "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.": "Jouez seul dix manches contre un croupier automatique. Chaque manche utilise un jeu standard de 52 cartes fraîchement mélangé. La carte la plus haute gagne, avec les as en tête ; les rangs identiques font égalité. Le plus de manches gagnées après dix manches remporte la partie. Il n’y a pas de mises. Touchez la pioche une fois par manche : votre carte apparaît, puis celle du croupier se révèle automatiquement."
       },
       "client_strings": {
         "title": "Guerre de casino",
@@ -877,17 +1400,17 @@
         "server_message_3": "deal first",
         "server_message_4": "dealer flip",
         "server_message_5": "next hand",
-        "server_message_6": "game over"
+        "server_message_6": "game over",
+        "server_deal_next_hand": "distribuez la prochaine manche"
       }
     },
     "de": {
       "display_name": "Casino War",
-      "short_description": "Ten high-card hands against the dealer. Aces are high, ties count as ties, and most hand wins takes the match.",
-      "game_logic_rules": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.",
-      "game_ui_rules": "Deal your card, reveal the dealer, then review the result before Next hand. Aces beat kings. Equal ranks and equal match totals are ties.",
+      "short_description": "Spiele allein zehn Runden gegen einen automatischen Dealer. Jede Runde verwendet ein frisch gemischtes Standarddeck mit 52 Karten. Die höhere Karte gewinnt; Asse sind am höchsten, gleiche Werte ergeben ein Unentschieden. Wer nach zehn Runden mehr Rundensiege hat, gewinnt. Es gibt keine Einsätze. Tippe einmal pro Runde auf den Stapel: Deine Karte erscheint zuerst, dann wird die Dealerkarte automatisch aufgedeckt.",
+      "game_logic_rules": "Spiele allein zehn Runden gegen einen automatischen Dealer. Jede Runde verwendet ein frisch gemischtes Standarddeck mit 52 Karten. Die höhere Karte gewinnt; Asse sind am höchsten, gleiche Werte ergeben ein Unentschieden. Wer nach zehn Runden mehr Rundensiege hat, gewinnt. Es gibt keine Einsätze. Tippe einmal pro Runde auf den Stapel: Deine Karte erscheint zuerst, dann wird die Dealerkarte automatisch aufgedeckt.",
+      "game_ui_rules": "Spiele allein zehn Runden gegen einen automatischen Dealer. Jede Runde verwendet ein frisch gemischtes Standarddeck mit 52 Karten. Die höhere Karte gewinnt; Asse sind am höchsten, gleiche Werte ergeben ein Unentschieden. Wer nach zehn Runden mehr Rundensiege hat, gewinnt. Es gibt keine Einsätze. Tippe einmal pro Runde auf den Stapel: Deine Karte erscheint zuerst, dann wird die Dealerkarte automatisch aufgedeckt.",
       "tutorial_strings": {
-        "Casino War": "Casino War",
-        "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw."
+        "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.": "Spiele allein zehn Runden gegen einen automatischen Dealer. Jede Runde verwendet ein frisch gemischtes Standarddeck mit 52 Karten. Die höhere Karte gewinnt; Asse sind am höchsten, gleiche Werte ergeben ein Unentschieden. Wer nach zehn Runden mehr Rundensiege hat, gewinnt. Es gibt keine Einsätze. Tippe einmal pro Runde auf den Stapel: Deine Karte erscheint zuerst, dann wird die Dealerkarte automatisch aufgedeckt."
       },
       "client_strings": {
         "title": "Casino War",
@@ -896,17 +1419,17 @@
         "server_message_3": "deal first",
         "server_message_4": "dealer flip",
         "server_message_5": "next hand",
-        "server_message_6": "game over"
+        "server_message_6": "game over",
+        "server_deal_next_hand": "nächste Runde austeilen"
       }
     },
     "pt": {
       "display_name": "Guerra de cassino",
-      "short_description": "Ten high-card hands against the dealer. Aces are high, ties count as ties, and most hand wins takes the match.",
-      "game_logic_rules": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.",
-      "game_ui_rules": "Deal your card, reveal the dealer, then review the result before Next hand. Aces beat kings. Equal ranks and equal match totals are ties.",
+      "short_description": "Jogue sozinho dez rodadas contra um dealer automático. Cada rodada usa um baralho padrão de 52 cartas recém-embaralhado. A carta mais alta vence; o ás é a mais alta e valores iguais empatam. Quem ganhar mais rodadas após dez rodadas vence a partida. Não há apostas. Toque no monte uma vez por rodada: sua carta aparece primeiro e a do dealer é revelada automaticamente depois.",
+      "game_logic_rules": "Jogue sozinho dez rodadas contra um dealer automático. Cada rodada usa um baralho padrão de 52 cartas recém-embaralhado. A carta mais alta vence; o ás é a mais alta e valores iguais empatam. Quem ganhar mais rodadas após dez rodadas vence a partida. Não há apostas. Toque no monte uma vez por rodada: sua carta aparece primeiro e a do dealer é revelada automaticamente depois.",
+      "game_ui_rules": "Jogue sozinho dez rodadas contra um dealer automático. Cada rodada usa um baralho padrão de 52 cartas recém-embaralhado. A carta mais alta vence; o ás é a mais alta e valores iguais empatam. Quem ganhar mais rodadas após dez rodadas vence a partida. Não há apostas. Toque no monte uma vez por rodada: sua carta aparece primeiro e a do dealer é revelada automaticamente depois.",
       "tutorial_strings": {
-        "Casino War": "Casino War",
-        "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw."
+        "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.": "Jogue sozinho dez rodadas contra um dealer automático. Cada rodada usa um baralho padrão de 52 cartas recém-embaralhado. A carta mais alta vence; o ás é a mais alta e valores iguais empatam. Quem ganhar mais rodadas após dez rodadas vence a partida. Não há apostas. Toque no monte uma vez por rodada: sua carta aparece primeiro e a do dealer é revelada automaticamente depois."
       },
       "client_strings": {
         "title": "Guerra de cassino",
@@ -915,17 +1438,17 @@
         "server_message_3": "deal first",
         "server_message_4": "dealer flip",
         "server_message_5": "next hand",
-        "server_message_6": "game over"
+        "server_message_6": "game over",
+        "server_deal_next_hand": "distribua a próxima rodada"
       }
     },
     "zh": {
       "display_name": "赌场战争",
-      "short_description": "Ten high-card hands against the dealer. Aces are high, ties count as ties, and most hand wins takes the match.",
-      "game_logic_rules": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.",
-      "game_ui_rules": "Deal your card, reveal the dealer, then review the result before Next hand. Aces beat kings. Equal ranks and equal match totals are ties.",
+      "short_description": "单人进行十局，与自动庄家比牌。每局使用一副重新洗好的标准52张牌。点数较大的牌获胜，A最大，相同点数为平局。十局后赢得局数较多的一方获胜，局数相同则整场平局。本游戏没有下注。每局点击牌堆一次：先翻开你的牌，再自动翻开庄家的牌。",
+      "game_logic_rules": "单人进行十局，与自动庄家比牌。每局使用一副重新洗好的标准52张牌。点数较大的牌获胜，A最大，相同点数为平局。十局后赢得局数较多的一方获胜，局数相同则整场平局。本游戏没有下注。每局点击牌堆一次：先翻开你的牌，再自动翻开庄家的牌。",
+      "game_ui_rules": "单人进行十局，与自动庄家比牌。每局使用一副重新洗好的标准52张牌。点数较大的牌获胜，A最大，相同点数为平局。十局后赢得局数较多的一方获胜，局数相同则整场平局。本游戏没有下注。每局点击牌堆一次：先翻开你的牌，再自动翻开庄家的牌。",
       "tutorial_strings": {
-        "Casino War": "Casino War",
-        "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw."
+        "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.": "单人进行十局，与自动庄家比牌。每局使用一副重新洗好的标准52张牌。点数较大的牌获胜，A最大，相同点数为平局。十局后赢得局数较多的一方获胜，局数相同则整场平局。本游戏没有下注。每局点击牌堆一次：先翻开你的牌，再自动翻开庄家的牌。"
       },
       "client_strings": {
         "title": "赌场战争",
@@ -934,17 +1457,17 @@
         "server_message_3": "deal first",
         "server_message_4": "dealer flip",
         "server_message_5": "next hand",
-        "server_message_6": "game over"
+        "server_message_6": "game over",
+        "server_deal_next_hand": "发下一局的牌"
       }
     },
     "hi": {
       "display_name": "कैसीनो वॉर",
-      "short_description": "Ten high-card hands against the dealer. Aces are high, ties count as ties, and most hand wins takes the match.",
-      "game_logic_rules": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.",
-      "game_ui_rules": "Deal your card, reveal the dealer, then review the result before Next hand. Aces beat kings. Equal ranks and equal match totals are ties.",
+      "short_description": "स्वचालित डीलर के विरुद्ध अकेले दस हाथ खेलें। हर हाथ में 52 पत्तों की नई फेंटी हुई मानक गड्डी होती है। ऊँचे दर्जे का पत्ता जीतता है; इक्का सबसे ऊँचा है और बराबर दर्जे पर टाई होती है। दस हाथों के बाद अधिक हाथ जीतने वाला मैच जीतता है। कोई दाँव नहीं है। हर हाथ में गड्डी पर एक बार टैप करें: पहले आपका पत्ता खुलता है, फिर डीलर का पत्ता अपने आप खुलता है।",
+      "game_logic_rules": "स्वचालित डीलर के विरुद्ध अकेले दस हाथ खेलें। हर हाथ में 52 पत्तों की नई फेंटी हुई मानक गड्डी होती है। ऊँचे दर्जे का पत्ता जीतता है; इक्का सबसे ऊँचा है और बराबर दर्जे पर टाई होती है। दस हाथों के बाद अधिक हाथ जीतने वाला मैच जीतता है। कोई दाँव नहीं है। हर हाथ में गड्डी पर एक बार टैप करें: पहले आपका पत्ता खुलता है, फिर डीलर का पत्ता अपने आप खुलता है।",
+      "game_ui_rules": "स्वचालित डीलर के विरुद्ध अकेले दस हाथ खेलें। हर हाथ में 52 पत्तों की नई फेंटी हुई मानक गड्डी होती है। ऊँचे दर्जे का पत्ता जीतता है; इक्का सबसे ऊँचा है और बराबर दर्जे पर टाई होती है। दस हाथों के बाद अधिक हाथ जीतने वाला मैच जीतता है। कोई दाँव नहीं है। हर हाथ में गड्डी पर एक बार टैप करें: पहले आपका पत्ता खुलता है, फिर डीलर का पत्ता अपने आप खुलता है।",
       "tutorial_strings": {
-        "Casino War": "Casino War",
-        "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw."
+        "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.": "स्वचालित डीलर के विरुद्ध अकेले दस हाथ खेलें। हर हाथ में 52 पत्तों की नई फेंटी हुई मानक गड्डी होती है। ऊँचे दर्जे का पत्ता जीतता है; इक्का सबसे ऊँचा है और बराबर दर्जे पर टाई होती है। दस हाथों के बाद अधिक हाथ जीतने वाला मैच जीतता है। कोई दाँव नहीं है। हर हाथ में गड्डी पर एक बार टैप करें: पहले आपका पत्ता खुलता है, फिर डीलर का पत्ता अपने आप खुलता है।"
       },
       "client_strings": {
         "title": "कैसीनो वॉर",
@@ -953,17 +1476,17 @@
         "server_message_3": "deal first",
         "server_message_4": "dealer flip",
         "server_message_5": "next hand",
-        "server_message_6": "game over"
+        "server_message_6": "game over",
+        "server_deal_next_hand": "अगला हाथ बाँटें"
       }
     },
     "ar": {
       "display_name": "حرب الكازينو",
-      "short_description": "Ten high-card hands against the dealer. Aces are high, ties count as ties, and most hand wins takes the match.",
-      "game_logic_rules": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.",
-      "game_ui_rules": "Deal your card, reveal the dealer, then review the result before Next hand. Aces beat kings. Equal ranks and equal match totals are ties.",
+      "short_description": "العب بمفردك عشر جولات ضد موزّع آلي. تستخدم كل جولة مجموعة قياسية من 52 ورقة مخلوطة من جديد. تفوز الورقة الأعلى، والآس هو الأعلى، والرتب المتساوية تعادل. يفوز بالمباراة من يربح جولات أكثر بعد عشر جولات. لا توجد رهانات. اضغط على الرزمة مرة واحدة لكل جولة: تظهر ورقتك أولاً ثم تنكشف ورقة الموزّع تلقائياً.",
+      "game_logic_rules": "العب بمفردك عشر جولات ضد موزّع آلي. تستخدم كل جولة مجموعة قياسية من 52 ورقة مخلوطة من جديد. تفوز الورقة الأعلى، والآس هو الأعلى، والرتب المتساوية تعادل. يفوز بالمباراة من يربح جولات أكثر بعد عشر جولات. لا توجد رهانات. اضغط على الرزمة مرة واحدة لكل جولة: تظهر ورقتك أولاً ثم تنكشف ورقة الموزّع تلقائياً.",
+      "game_ui_rules": "العب بمفردك عشر جولات ضد موزّع آلي. تستخدم كل جولة مجموعة قياسية من 52 ورقة مخلوطة من جديد. تفوز الورقة الأعلى، والآس هو الأعلى، والرتب المتساوية تعادل. يفوز بالمباراة من يربح جولات أكثر بعد عشر جولات. لا توجد رهانات. اضغط على الرزمة مرة واحدة لكل جولة: تظهر ورقتك أولاً ثم تنكشف ورقة الموزّع تلقائياً.",
       "tutorial_strings": {
-        "Casino War": "Casino War",
-        "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw.": "Compare one card each, ace high. The higher card earns one hand win; equal ranks count as a tie. After ten hands, most hand wins takes the match; equal totals are a draw."
+        "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.": "العب بمفردك عشر جولات ضد موزّع آلي. تستخدم كل جولة مجموعة قياسية من 52 ورقة مخلوطة من جديد. تفوز الورقة الأعلى، والآس هو الأعلى، والرتب المتساوية تعادل. يفوز بالمباراة من يربح جولات أكثر بعد عشر جولات. لا توجد رهانات. اضغط على الرزمة مرة واحدة لكل جولة: تظهر ورقتك أولاً ثم تنكشف ورقة الموزّع تلقائياً."
       },
       "client_strings": {
         "title": "حرب الكازينو",
@@ -972,8 +1495,10 @@
         "server_message_3": "deal first",
         "server_message_4": "dealer flip",
         "server_message_5": "next hand",
-        "server_message_6": "game over"
+        "server_message_6": "game over",
+        "server_deal_next_hand": "وزّع الجولة التالية"
       }
     }
-  }
+  },
+  "all_state_public": true
 }

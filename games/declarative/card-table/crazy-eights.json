@@ -15,7 +15,7 @@
   ],
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
-  "server_code": "const game = {\n  rank(c){return c%13+1;},\n  suit(c){return Math.floor(c/13);},\n  playable(state,seat){\n    const top=state.discard[state.discard.length-1];\n    const tr=top%13+1, tsuit=Math.floor(top/13);\n    return state.hands[seat].filter(c=>{const r=c%13+1,s=Math.floor(c/13);return r===8||s===state.suit||r===tr;});\n  },\n  points(hand){return hand.reduce((n,c)=>{const r=c%13+1;return n+(r===8?50:Math.min(r,10));},0);},\n  payoutsFor(state,ctx){\n    const humans=ctx.players.filter(p=>p.kind==='human');\n    const out={};\n    if(humans.length===0||ctx.pot<=0)return out;\n    const ids=humans.map(p=>p.id);\n    if(state.winner!==null){\n      const wId=ctx.players[state.winner]?ctx.players[state.winner].id:null;\n      const wIsHuman=wId&&ids.includes(wId);\n      if(wIsHuman){ids.forEach(id=>out[id]=0);out[wId]=ctx.pot;return out;}\n    }\n    const base=Math.floor(ctx.pot/ids.length);let rem=ctx.pot-base*ids.length;\n    ids.forEach(id=>{out[id]=base+(rem>0?1:0);if(rem>0)rem--;});\n    return out;\n  },\n  newMatch(ctx){\n    const n=ctx.players.length;\n    const deck=Array.from({length:52},(_,i)=>i);\n    for(let i=51;i>0;i--){const j=Math.floor(ctx.random()*(i+1));const t=deck[i];deck[i]=deck[j];deck[j]=t;}\n    const hands=Array.from({length:n},()=>deck.splice(0,5));\n    let k=deck.findIndex(c=>(c%13+1)!==8);\n    if(k<0)k=0;\n    const top=deck.splice(k,1)[0];\n    const state={hands,deck,discard:[top],suit:Math.floor(top/13),turnIdx:0,done:false,winner:null,passes:0};\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(state,playerId,move,ctx){\n    if(state.done)throw new InvalidMove('Match is over');\n    const seat=state.turnIdx;\n    if(!ctx.players[seat]||ctx.players[seat].id!==playerId)throw new InvalidMove('Not your turn');\n    state=JSON.parse(JSON.stringify(state));\n    const n=state.hands.length;\n    if(move==='draw'){\n      if(state.deck.length===0&&state.discard.length>1){const top=state.discard.pop();state.deck=state.discard.reverse();state.discard=[top];}\n      if(state.deck.length){state.hands[seat].push(state.deck.pop());state.passes=0;}\n      else{\n        state.passes++;\n        if(state.passes>=n){\n          state.done=true;\n          const pts=state.hands.map(h=>game.points(h));\n          const mn=Math.min(...pts);\n          state.winner=pts.filter(x=>x===mn).length===1?pts.indexOf(mn):null;\n        }\n      }\n    } else if(move&&typeof move==='object'&&typeof move.card==='number'){\n      const card=move.card;\n      const legal=game.playable(state,seat);\n      if(!legal.includes(card))throw new InvalidMove('Illegal card');\n      const r=card%13+1;\n      if(r===8){\n        if(![0,1,2,3].includes(move.chosenSuit))throw new InvalidMove('Choose a suit');\n      }\n      const idx=state.hands[seat].indexOf(card);\n      if(idx<0)throw new InvalidMove('Card not in hand');\n      state.hands[seat].splice(idx,1);\n      state.discard.push(card);\n      state.suit=r===8?move.chosenSuit:Math.floor(card/13);\n      state.passes=0;\n      if(state.hands[seat].length===0){state.done=true;state.winner=seat;}\n    } else throw new InvalidMove('Unknown move');\n    if(state.done)return {state,turn:null,payouts:game.payoutsFor(state,ctx)};\n    state.turnIdx=(seat+1)%n;\n    return {state,turn:[ctx.players[state.turnIdx].id]};\n  },\n  computerMove(state,playerId,ctx){\n    const seat=ctx.players.findIndex(p=>p.id===playerId);\n    const cards=game.playable(state,seat);\n    if(!cards.length)return 'draw';\n    const card=cards.find(c=>(c%13+1)!==8)??cards[0];\n    if((card%13+1)!==8)return {card};\n    const counts=[0,1,2,3].map(s=>state.hands[seat].filter(c=>Math.floor(c/13)===s&&(c%13+1)!==8).length);\n    return {card,chosenSuit:counts.indexOf(Math.max(...counts))};\n  },\n  randomMove(state,playerId,ctx){\n    const seat=ctx.players.findIndex(p=>p.id===playerId);\n    const cards=game.playable(state,seat);\n    if(!cards.length)return 'draw';\n    const card=cards[Math.floor(ctx.random()*cards.length)];\n    if((card%13+1)!==8)return {card};\n    return {card,chosenSuit:Math.floor(ctx.random()*4)};\n  },\n  viewFor(state,playerId,ctx){\n    const idx=playerId?ctx.players.findIndex(p=>p.id===playerId):-1;\n    const counts=state.hands.map(h=>h.length);\n    return {\n      hand:idx>=0?state.hands[idx].slice():null,\n      counts,deckCount:state.deck.length,\n      top:state.discard[state.discard.length-1],\n      suit:state.suit,turnIdx:state.turnIdx,\n      done:state.done,winner:state.winner,\n      playable:idx>=0?game.playable(state,idx):[]\n    };\n  }\n};",
+  "server_code": "const game = {\n  rank(c){return c%13+1;},\n  suit(c){return Math.floor(c/13);},\n  playable(state,seat){\n    const top=state.discard[state.discard.length-1];\n    const tr=top%13+1, tsuit=Math.floor(top/13);\n    return state.hands[seat].filter(c=>{const r=c%13+1,s=Math.floor(c/13);return r===8||s===state.suit||r===tr;});\n  },\n  points(hand){return hand.reduce((n,c)=>{const r=c%13+1;return n+(r===8?50:Math.min(r,10));},0);},\n  payoutsFor(state,ctx){\n    const humans=ctx.players.filter(p=>p.kind==='human');\n    const out={};\n    if(humans.length===0||ctx.pot<=0)return out;\n    const ids=humans.map(p=>p.id);\n    if(state.winner!==null){\n      const wId=ctx.players[state.winner]?ctx.players[state.winner].id:null;\n      const wIsHuman=wId&&ids.includes(wId);\n      if(wIsHuman){ids.forEach(id=>out[id]=0);out[wId]=ctx.pot;return out;}\n    }\n    const base=Math.floor(ctx.pot/ids.length);let rem=ctx.pot-base*ids.length;\n    ids.forEach(id=>{out[id]=base+(rem>0?1:0);if(rem>0)rem--;});\n    return out;\n  },\n  newMatch(ctx){\n    const n=ctx.players.length;\n    const deck=Array.from({length:52},(_,i)=>i);\n    for(let i=51;i>0;i--){const j=Math.floor(ctx.random()*(i+1));const t=deck[i];deck[i]=deck[j];deck[j]=t;}\n    const hands=Array.from({length:n},()=>deck.splice(0,5));\n    let k=deck.findIndex(c=>(c%13+1)!==8);\n    if(k<0)k=0;\n    const top=deck.splice(k,1)[0];\n    const state={pending_turn:null,last_move:null,hands,deck,discard:[top],suit:Math.floor(top/13),turnIdx:0,done:false,winner:null,passes:0};\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(state,playerId,move,ctx){\n    if(state.done)throw new InvalidMove('Match is over');\n    const seat=state.turnIdx;\n    if(!ctx.players[seat]||ctx.players[seat].id!==playerId)throw new InvalidMove('Not your turn');\n    state=JSON.parse(JSON.stringify(state));\n    if(Number.isInteger(state.pending_turn)){\n      if(!move||move.continue!==true)throw new InvalidMove('Unknown move');\n      state.turnIdx=state.pending_turn;state.pending_turn=null;state.last_move=null;\n      return {state,turn:[ctx.players[state.turnIdx].id]};\n    }\n    state.last_move=null;\n    const n=state.hands.length;\n    if(move==='draw'||move&&move.draw===true){\n      if(state.deck.length===0&&state.discard.length>1){const top=state.discard.pop();state.deck=state.discard.reverse();state.discard=[top];}\n      if(state.deck.length){const card=state.deck.pop();state.hands[seat].push(card);state.last_move={kind:'draw',seat,card};state.passes=0;}\n      else{\n        state.passes++;\n        if(state.passes>=n){\n          state.done=true;\n          const pts=state.hands.map(h=>game.points(h));\n          const mn=Math.min(...pts);\n          state.winner=pts.filter(x=>x===mn).length===1?pts.indexOf(mn):null;\n        }\n      }\n    } else if(move&&typeof move==='object'&&typeof move.card==='number'){\n      const card=move.card;\n      const legal=game.playable(state,seat);\n      if(!legal.includes(card))throw new InvalidMove('Illegal card');\n      const r=card%13+1;\n      if(r===8){\n        if(![0,1,2,3].includes(move.chosenSuit))throw new InvalidMove('Choose a suit');\n      }\n      const idx=state.hands[seat].indexOf(card);\n      if(idx<0)throw new InvalidMove('Card not in hand');\n      state.hands[seat].splice(idx,1);\n      state.discard.push(card);\n      state.last_move={kind:'play',seat,card,index:idx,count:state.hands[seat].length+1};\n      state.suit=r===8?move.chosenSuit:Math.floor(card/13);\n      state.passes=0;\n      if(state.hands[seat].length===0){state.done=true;state.winner=seat;}\n    } else throw new InvalidMove('Unknown move');\n    if(state.done)return {state,turn:null,payouts:game.payoutsFor(state,ctx)};\n    if(move&&move.review===true){state.pending_turn=(seat+1)%n;return {state,turn:[ctx.players[seat].id]};}\n    state.turnIdx=(seat+1)%n;\n    return {state,turn:[ctx.players[state.turnIdx].id]};\n  },\n  computerMove(state,playerId,ctx){\n    const seat=ctx.players.findIndex(p=>p.id===playerId);\n    if(Number.isInteger(state.pending_turn))return {continue:true};\n    const cards=game.playable(state,seat);\n    if(!cards.length)return 'draw';\n    const card=cards.find(c=>(c%13+1)!==8)??cards[0];\n    if((card%13+1)!==8)return {card};\n    const counts=[0,1,2,3].map(s=>state.hands[seat].filter(c=>Math.floor(c/13)===s&&(c%13+1)!==8).length);\n    return {card,chosenSuit:counts.indexOf(Math.max(...counts))};\n  },\n  randomMove(state,playerId,ctx){\n    const seat=ctx.players.findIndex(p=>p.id===playerId);\n    if(Number.isInteger(state.pending_turn))return {continue:true};\n    const cards=game.playable(state,seat);\n    if(!cards.length)return 'draw';\n    const card=cards[Math.floor(ctx.random()*cards.length)];\n    if((card%13+1)!==8)return {card};\n    return {card,chosenSuit:Math.floor(ctx.random()*4)};\n  },\n  viewFor(state,playerId,ctx){\n    const idx=playerId?ctx.players.findIndex(p=>p.id===playerId):-1;\n    const counts=state.hands.map(h=>h.length);\n    return {\n      reviewing:Number.isInteger(state.pending_turn),\n      last_move:state.last_move?{...state.last_move,card:state.last_move.kind==='draw'&&idx!==state.last_move.seat?null:state.last_move.card}:null,\n      hand:idx>=0?state.hands[idx].slice():null,\n      counts,deckCount:state.deck.length,\n      top:state.discard[state.discard.length-1],\n      suit:state.suit,turnIdx:state.turnIdx,\n      done:state.done,winner:state.winner,\n      playable:idx>=0?game.playable(state,idx):[]\n    };\n  }\n};\n",
   "rules": "Play a card matching the discard pile by rank or suit, or play an eight and choose a new suit. If no card is played, draw. Empty your hand to win.",
   "ui_instructions": "Tap a playable card or choose its action button. Eights offer four suit choices; Draw remains available when you need another card.",
   "tutorial": {
@@ -95,32 +95,80 @@
             "null",
             "number"
           ]
+        },
+        "last_move": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        },
+        "pending_turn": {
+          "type": [
+            "integer",
+            "null"
+          ]
         }
       },
       "additionalProperties": true
     },
     "move_schema": {
-      "$schema": "https://json-schema.org/draft/2020-12/schema",
-      "type": [
-        "object",
-        "string",
-        "null"
-      ],
-      "properties": {
-        "card": {
+      "anyOf": [
+        {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
           "type": [
-            "null",
-            "number"
-          ]
+            "object",
+            "string",
+            "null"
+          ],
+          "properties": {
+            "card": {
+              "type": [
+                "null",
+                "number"
+              ]
+            },
+            "chosenSuit": {
+              "type": [
+                "null",
+                "number"
+              ]
+            },
+            "review": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true
         },
-        "chosenSuit": {
-          "type": [
-            "null",
-            "number"
-          ]
+        {
+          "type": "object",
+          "required": [
+            "draw",
+            "review"
+          ],
+          "properties": {
+            "draw": {
+              "const": true
+            },
+            "review": {
+              "const": true
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "continue"
+          ],
+          "properties": {
+            "continue": {
+              "const": true
+            }
+          },
+          "additionalProperties": false
         }
-      },
-      "additionalProperties": true
+      ]
     },
     "view_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -182,6 +230,16 @@
             "null",
             "number"
           ]
+        },
+        "last_move": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        },
+        "reviewing": {
+          "type": "boolean"
         }
       },
       "additionalProperties": true
@@ -215,6 +273,8 @@
           "seed": 11
         },
         "state": {
+          "pending_turn": null,
+          "last_move": null,
           "hands": [
             [
               48,
@@ -284,6 +344,8 @@
           "passes": 0
         },
         "view_of_mover": {
+          "reviewing": false,
+          "last_move": null,
           "hand": [
             48,
             24,
@@ -306,6 +368,8 @@
           ]
         },
         "view_of_other": {
+          "reviewing": false,
+          "last_move": null,
           "hand": null,
           "counts": [
             5,
@@ -325,6 +389,14 @@
           "card": 24
         },
         "expected_state": {
+          "pending_turn": null,
+          "last_move": {
+            "kind": "play",
+            "seat": 0,
+            "card": 24,
+            "index": 1,
+            "count": 5
+          },
           "hands": [
             [
               48,
@@ -397,6 +469,14 @@
           "u2"
         ],
         "expected_view_of_mover": {
+          "reviewing": false,
+          "last_move": {
+            "kind": "play",
+            "seat": 0,
+            "card": 24,
+            "index": 1,
+            "count": 5
+          },
           "hand": [
             48,
             47,
@@ -418,6 +498,14 @@
           ]
         },
         "expected_view_of_other": {
+          "reviewing": false,
+          "last_move": {
+            "kind": "play",
+            "seat": 0,
+            "card": 24,
+            "index": 1,
+            "count": 5
+          },
           "hand": null,
           "counts": [
             4,
@@ -547,6 +635,8 @@
           "passes": 0
         },
         "view_of_mover": {
+          "reviewing": false,
+          "last_move": null,
           "hand": [
             35,
             0,
@@ -567,6 +657,8 @@
           "playable": []
         },
         "view_of_other": {
+          "reviewing": false,
+          "last_move": null,
           "hand": null,
           "counts": [
             4,
@@ -650,12 +742,23 @@
           "turnIdx": 0,
           "done": false,
           "winner": null,
-          "passes": 0
+          "passes": 0,
+          "last_move": {
+            "kind": "draw",
+            "seat": 1,
+            "card": 26
+          }
         },
         "expected_turn": [
           "u1"
         ],
         "expected_view_of_mover": {
+          "reviewing": false,
+          "last_move": {
+            "kind": "draw",
+            "seat": 1,
+            "card": 26
+          },
           "hand": [
             35,
             0,
@@ -677,6 +780,12 @@
           "playable": []
         },
         "expected_view_of_other": {
+          "reviewing": false,
+          "last_move": {
+            "kind": "draw",
+            "seat": 1,
+            "card": null
+          },
           "hand": null,
           "counts": [
             4,
@@ -806,6 +915,8 @@
           "passes": 0
         },
         "view_of_mover": {
+          "reviewing": false,
+          "last_move": null,
           "hand": [
             27
           ],
@@ -824,6 +935,8 @@
           ]
         },
         "view_of_other": {
+          "reviewing": false,
+          "last_move": null,
           "hand": null,
           "counts": [
             4,
@@ -908,10 +1021,25 @@
           "turnIdx": 1,
           "done": true,
           "winner": 1,
-          "passes": 0
+          "passes": 0,
+          "last_move": {
+            "kind": "play",
+            "seat": 1,
+            "card": 27,
+            "index": 0,
+            "count": 1
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
+          "reviewing": false,
+          "last_move": {
+            "kind": "play",
+            "seat": 1,
+            "card": 27,
+            "index": 0,
+            "count": 1
+          },
           "hand": [],
           "counts": [
             4,
@@ -926,6 +1054,14 @@
           "playable": []
         },
         "expected_view_of_other": {
+          "reviewing": false,
+          "last_move": {
+            "kind": "play",
+            "seat": 1,
+            "card": 27,
+            "index": 0,
+            "count": 1
+          },
           "hand": null,
           "counts": [
             4,
@@ -1508,13 +1644,12 @@
     "version": 1,
     "viewport": {
       "width": 600,
-      "height": 740,
-      "camera_enabled": true
+      "height": 740
     },
     "motion": {
-      "move_ms": 440,
+      "move_ms": 650,
       "turn_pause_ms": 650,
-      "animate_own": false
+      "easing": "ease-in-out-quad"
     },
     "boards": [
       {
@@ -1530,41 +1665,528 @@
     ],
     "piece_types": {
       "card": {
-        "shape": "card",
-        "width": 78,
-        "height": 104,
-        "color": "#fff6df",
-        "text_color": "#202c42",
-        "border_color": "#d3ad62"
+        "shape": "image",
+        "width": 80,
+        "height": 110,
+        "back_asset": "card_back"
       },
       "red-card": {
-        "shape": "card",
-        "width": 78,
-        "height": 104,
-        "color": "#fff6df",
-        "text_color": "#b72f4c",
-        "border_color": "#d3ad62"
+        "shape": "image",
+        "width": 80,
+        "height": 110,
+        "back_asset": "card_back"
       },
       "black-card": {
-        "shape": "card",
-        "width": 78,
-        "height": 104,
-        "color": "#fff6df",
-        "text_color": "#202c42",
-        "border_color": "#d3ad62"
+        "shape": "image",
+        "width": 80,
+        "height": 110,
+        "back_asset": "card_back"
       },
       "back": {
-        "shape": "card",
-        "width": 78,
-        "height": 104
+        "shape": "image",
+        "width": 80,
+        "height": 110,
+        "back_asset": "card_back"
       },
       "stock": {
         "shape": "card_pile",
-        "width": 78,
-        "height": 104
+        "width": 80,
+        "height": 110
+      },
+      "text-centered": {
+        "shape": "text",
+        "width": 570,
+        "height": 36,
+        "font_size": 18,
+        "text_color": "#dce9df",
+        "action_outline": "none"
+      },
+      "text-narrow": {
+        "shape": "text",
+        "width": 230,
+        "height": 36,
+        "font_size": 18,
+        "text_color": "#dce9df",
+        "action_outline": "none"
+      },
+      "txt-28-fff0d0-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 28,
+        "text_color": "#fff0d0",
+        "action_outline": "none"
+      },
+      "txt-18-dbe8df-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 18,
+        "text_color": "#dbe8df",
+        "action_outline": "none"
+      },
+      "txt-16-ffdc84-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 16,
+        "text_color": "#ffdc84",
+        "action_outline": "none"
+      },
+      "txt-18-ffdc84-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 18,
+        "text_color": "#ffdc84",
+        "action_outline": "none"
+      },
+      "txt-19-ffdc84-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 19,
+        "text_color": "#ffdc84",
+        "action_outline": "none"
+      },
+      "txt-16-dbe8df-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 16,
+        "text_color": "#dbe8df",
+        "action_outline": "none"
+      },
+      "txt-20-a4e6ce-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 20,
+        "text_color": "#a4e6ce",
+        "action_outline": "none"
+      },
+      "txt-20-dbe8df-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 20,
+        "text_color": "#dbe8df",
+        "action_outline": "none"
+      },
+      "txt-23-ffdc84-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 23,
+        "text_color": "#ffdc84",
+        "action_outline": "none"
+      },
+      "txt-15-dbe8df-570": {
+        "shape": "text",
+        "width": 570,
+        "height": 40,
+        "font_size": 15,
+        "text_color": "#dbe8df",
+        "action_outline": "none"
+      },
+      "txt-18-a2e7ca-210": {
+        "shape": "text",
+        "width": 210,
+        "height": 40,
+        "font_size": 18,
+        "text_color": "#a2e7ca",
+        "action_outline": "none"
+      },
+      "txt-18-dbe8df-210": {
+        "shape": "text",
+        "width": 210,
+        "height": 40,
+        "font_size": 18,
+        "text_color": "#dbe8df",
+        "action_outline": "none"
+      },
+      "txt-15-dbe8df-210": {
+        "shape": "text",
+        "width": 210,
+        "height": 40,
+        "font_size": 15,
+        "text_color": "#dbe8df",
+        "action_outline": "none"
       }
     },
-    "assets": {},
+    "assets": {
+      "card_back": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjMzE1NjZhIiBzdHJva2U9IiNlNmJkNzQiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjciIHk9IjciIHdpZHRoPSI2NiIgaGVpZ2h0PSI5NiIgcng9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U5ZTJkMiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTE0IDU1TDQwIDE4TDY2IDU1TDQwIDkyWiIgZmlsbD0iI2MxNmE1OCIgc3Ryb2tlPSIjZmZmMWQ2IiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjU1IiByPSI2IiBmaWxsPSIjZmZmMWQ2Ii8+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "Card back"
+      },
+      "face-A-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5BPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPkE8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "A of Clubs"
+      },
+      "face-A-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5BPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPkE8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "A of Diamonds"
+      },
+      "face-A-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5BPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPkE8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "A of Hearts"
+      },
+      "face-A-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5BPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5BPC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "A of Spades"
+      },
+      "face-2-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4yPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjI8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "2 of Clubs"
+      },
+      "face-2-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj4yPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjI8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "2 of Diamonds"
+      },
+      "face-2-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj4yPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjI8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "2 of Hearts"
+      },
+      "face-2-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4yPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4yPC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "2 of Spades"
+      },
+      "face-3-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4zPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjM8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "3 of Clubs"
+      },
+      "face-3-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj4zPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjM8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "3 of Diamonds"
+      },
+      "face-3-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj4zPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjM8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "3 of Hearts"
+      },
+      "face-3-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4zPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4zPC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "3 of Spades"
+      },
+      "face-4-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj40PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjQ8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "4 of Clubs"
+      },
+      "face-4-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj40PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjQ8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "4 of Diamonds"
+      },
+      "face-4-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj40PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjQ8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "4 of Hearts"
+      },
+      "face-4-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj40PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj40PC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "4 of Spades"
+      },
+      "face-5-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj41PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjU8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "5 of Clubs"
+      },
+      "face-5-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj41PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjU8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "5 of Diamonds"
+      },
+      "face-5-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj41PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjU8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "5 of Hearts"
+      },
+      "face-5-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj41PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj41PC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "5 of Spades"
+      },
+      "face-6-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj42PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjY8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "6 of Clubs"
+      },
+      "face-6-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj42PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjY8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "6 of Diamonds"
+      },
+      "face-6-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj42PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjY8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "6 of Hearts"
+      },
+      "face-6-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj42PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj42PC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "6 of Spades"
+      },
+      "face-7-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj43PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjc8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "7 of Clubs"
+      },
+      "face-7-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj43PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjc8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "7 of Diamonds"
+      },
+      "face-7-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj43PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjc8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "7 of Hearts"
+      },
+      "face-7-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj43PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj43PC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "7 of Spades"
+      },
+      "face-8-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj44PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjg8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "8 of Clubs"
+      },
+      "face-8-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj44PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjg8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "8 of Diamonds"
+      },
+      "face-8-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj44PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjg8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "8 of Hearts"
+      },
+      "face-8-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj44PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj44PC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "8 of Spades"
+      },
+      "face-9-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj45PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPjk8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "9 of Clubs"
+      },
+      "face-9-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj45PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjk8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "9 of Diamonds"
+      },
+      "face-9-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj45PC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPjk8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "9 of Hearts"
+      },
+      "face-9-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj45PC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj45PC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "9 of Spades"
+      },
+      "face-10-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4xMDwvdGV4dD48ZyBmaWxsPSIjMjQzOTRhIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQ2IiByPSI3Ii8+PGNpcmNsZSBjeD0iMzEiIGN5PSI1NiIgcj0iNyIvPjxjaXJjbGUgY3g9IjQ5IiBjeT0iNTYiIHI9IjciLz48cGF0aCBkPSJNMzcgNTlMMzQgNzFINDZMNDMgNTlaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4xMDwvdGV4dD48L3N2Zz4=",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "10 of Clubs"
+      },
+      "face-10-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj4xMDwvdGV4dD48ZyBmaWxsPSIjYjkzZjUyIj48cGF0aCBkPSJNNDAgMzhMNTYgNTVMNDAgNzJMMjQgNTVaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYmY0YzU5Ij4xMDwvdGV4dD48L3N2Zz4=",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "10 of Diamonds"
+      },
+      "face-10-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj4xMDwvdGV4dD48ZyBmaWxsPSIjYjkzZjUyIj48cGF0aCBkPSJNNDAgNzFDMzYgNjYgMjQgNTcgMjQgNDhDMjQgMzcgMzYgMzYgNDAgNDVDNDQgMzYgNTYgMzcgNTYgNDhDNTYgNTcgNDQgNjYgNDAgNzFaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYmY0YzU5Ij4xMDwvdGV4dD48L3N2Zz4=",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "10 of Hearts"
+      },
+      "face-10-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj4xMDwvdGV4dD48ZyBmaWxsPSIjMjQzOTRhIj48cGF0aCBkPSJNNDAgMzhDMzUgNDUgMjQgNTEgMjQgNTlDMjQgNjggMzQgNjkgNDAgNjFDNDYgNjkgNTYgNjggNTYgNTlDNTYgNTEgNDUgNDUgNDAgMzhaIi8+PHBhdGggZD0iTTM3IDYwTDM0IDcySDQ2TDQzIDYwWiIvPjwvZz48dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzI0Mzk0YSI+MTA8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "10 of Spades"
+      },
+      "face-J-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5KPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPko8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "J of Clubs"
+      },
+      "face-J-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5KPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPko8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "J of Diamonds"
+      },
+      "face-J-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5KPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPko8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "J of Hearts"
+      },
+      "face-J-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5KPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5KPC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "J of Spades"
+      },
+      "face-Q-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5RPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPlE8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "Q of Clubs"
+      },
+      "face-Q-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5RPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPlE8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "Q of Diamonds"
+      },
+      "face-Q-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5RPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPlE8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "Q of Hearts"
+      },
+      "face-Q-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5RPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5RPC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "Q of Spades"
+      },
+      "face-K-0": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5LPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDYiIHI9IjciLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjU2IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDkiIGN5PSI1NiIgcj0iNyIvPjxwYXRoIGQ9Ik0zNyA1OUwzNCA3MUg0Nkw0MyA1OVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNDM5NGEiPks8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "K of Clubs"
+      },
+      "face-K-1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5LPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCAzOEw1NiA1NUw0MCA3MkwyNCA1NVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPks8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "K of Diamonds"
+      },
+      "face-K-2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjYjkzZjUyIj5LPC90ZXh0PjxnIGZpbGw9IiNiOTNmNTIiPjxwYXRoIGQ9Ik00MCA3MUMzNiA2NiAyNCA1NyAyNCA0OEMyNCAzNyAzNiAzNiA0MCA0NUM0NCAzNiA1NiAzNyA1NiA0OEM1NiA1NyA0NCA2NiA0MCA3MVoiLz48L2c+PHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNiZjRjNTkiPks8L3RleHQ+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "K of Hearts"
+      },
+      "face-K-3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjZmZmOWVkIiBzdHJva2U9IiNjMjliNWQiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIwIiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGFsaWdubWVudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5LPC90ZXh0PjxnIGZpbGw9IiMyNDM5NGEiPjxwYXRoIGQ9Ik00MCAzOEMzNSA0NSAyNCA1MSAyNCA1OUMyNCA2OCAzNCA2OSA0MCA2MUM0NiA2OSA1NiA2OCA1NiA1OUM1NiA1MSA0NSA0NSA0MCAzOFoiLz48cGF0aCBkPSJNMzcgNjBMMzQgNzJINDZMNDMgNjBaIi8+PC9nPjx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjQzOTRhIj5LPC90ZXh0Pjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "K of Spades"
+      }
+    },
     "strings": {
       "text_0": "Declarative",
       "text_1": "Player {n}",
@@ -1631,6 +2253,6 @@
       "server_card_not_in_hand": "Card not in hand",
       "server_unknown_move": "Unknown move"
     },
-    "ui_code": "const GAME=\"crazy-eights\";\nconst TITLE=\"Crazy Eights\";\nfunction cardName(c){if(typeof c==='string'){const m=/^(10|[2-9]|A|J|Q|K)([CDSH])$/i.exec(c);if(!m)return c;return m[1].toUpperCase()+({C:'♣',D:'♦',S:'♠',H:'♥'}[m[2].toUpperCase()]||'');}if(c&&typeof c==='object'){const suit={C:'♣',D:'♦',S:'♠',H:'♥'}[c.s]||'♣';return ['?','A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.r]+suit;}const r=c%13+1;return ['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1]+['♣','♦','♠','♥'][Math.floor(c/13)];}\nfunction cardType(c){let suit;if(typeof c==='string'){const m=/([CDSH])$/i.exec(c);suit=m?m[1].toUpperCase():'C';}else if(c&&typeof c==='object')suit=String(c.s||'C').toUpperCase();else suit=['C','D','S','H'][Math.floor(Number(c)/13)]||'C';return suit==='D'||suit==='H'?'red-card':'black-card';}\nfunction centeredX(text,font,center=300){return Math.max(16,center-String(text).length*font*.27);}\nfunction shortName(name){return String(name||'Player').length>16?String(name).slice(0,15)+'…':String(name||'Player');}\nvar gameUI={reduce(message,localState){\nconst m=message.type==='ui_event'?(message.state_changed||{}):message,v=m.view||m.state||{},e=message.type==='ui_event'?(message.event||{}):{};\nconst active=m.status==='ongoing'&&!m.replay&&Number.isInteger(m.acting_for_player_index),seat=Number.isInteger(m.acting_for_player_index)?m.acting_for_player_index:(m.my_player_index||0);\nconst pieces=[],labels=[],controls=[],suits=['♣','♦','♠','♥'],names=(m.players||[]).map(p=>shortName(p.name||p.display_name));\nlet make_move, next={};\nconst label=(id,text,y,size=20,x=300,color='#dfede5')=>labels.push({id,text:String(text),x:centeredX(text,size,x),y,font_size:size,color});\nconst button=(id,text)=>controls.push({id,kind:'button',label:text});\nconst card=(id,c,x,y,ok=false,extra={})=>pieces.push({id,type:cardType(c),board:'table',position:{x,y},text:cardName(c),face:'front',actions:ok?['tap']:[],aria_label:(ok?'Play ':'')+cardName(c),animation:{kind:'move',key:id+'-'+String(c&&typeof c==='object'?JSON.stringify(c):c).replace(/[^A-Za-z0-9_.:-]/g,'_'),duration_ms:380},...extra});\nconst hand=(cards,legal,y=490)=>{\n cards.forEach((c,index)=>card('hand-'+c,c,300,y,active&&legal.includes(c),\n   {hand:{index,count:cards.length,columns:6,spacing:88,row_spacing:112}}));\n return Math.ceil(cards.length/6);\n};\nlabel('title',TITLE,24,30,300,'#fff1d6');\nlabel('turn',m.status==='over'?(GAME==='old-maid'?(names[v.loser]==='You'?'You hold the Old Maid':`${names[v.loser]||'Player'} holds the Old Maid`):Number.isInteger(v.winner)?(names[v.winner]==='You'?'You win':`${names[v.winner]||'Player'} wins`):'Round complete'):active?'Your turn':`Waiting for ${names[v.turnIdx??v.turn??v.cur??(m.turn_of_player_indices||[])[0]]||'player'}`,70);\nif(GAME==='crazy-eights'){\n const cards=v.hand||[],legal=v.playable||[];let pending=localState&&localState.moveCount===m.move_count?localState.pendingEight:null;\n if(!legal.includes(pending))pending=null;\n if(active&&e.type==='tap'){\n  if(e.id&&e.id.startsWith('hand-')){const c=Number(e.id.slice(5));if(legal.includes(c)){if(c%13+1===8)pending=c;else{make_move={card:c};pending=null;}}}\n  if(e.id==='cancel-suit')pending=null;\n  if(/^suit-[0-3]$/.test(e.id||'')&&pending!=null){make_move={card:pending,chosenSuit:Number(e.id.slice(5))};pending=null;}\n  if((e.id==='draw'||e.id==='stock')&&!legal.length)make_move='draw';\n }\n names.forEach((name,i)=>label('score-'+i,`${name} · ${(v.counts||[])[i]||0}`,110+Math.floor(i/3)*26,17,300+(i%3-(Math.min(3,names.length-Math.floor(i/3)*3)-1)/2)*190));\n pieces.push({id:'stock',type:'stock',count:v.deckCount||0,board:'table',position:{x:205,y:270},face:'back',actions:active&&!legal.length&&v.deckCount>0?['tap']:[],aria_label:'Draw a card'});\n card('hand-'+v.top,v.top,395,270,false,{animation:{kind:'move',key:'discard-'+v.top,duration_ms:440}});\n label('stock-label',`Draw · ${v.deckCount||0}`,343,18,205);label('discard-label','Discard',343,18,395);\n label('suit',`Match ${suits[v.suit??v.currentSuit??Math.floor(v.top/13)]||''} or rank · 8 is wild`,385,19,300,'#ffe28a');\n label('hand-label',`Your hand · ${cards.length} cards`,415,20);\n hand(cards,legal,505);label('hint',m.status==='over'?'Round complete · the winning hand is empty.':pending!=null?'Choose a suit below to play your 8.':'Tap a highlighted card to play.',690,19,300,'#ffe28a');\n if(active&&!legal.length)button('draw','Draw a card');\n if(pending!=null){for(let s=0;s<4;s++)button('suit-'+s,suits[s]+' '+['Clubs','Diamonds','Spades','Hearts'][s]);button('cancel-suit','Cancel suit choice');}\n next={moveCount:m.move_count,pendingEight:pending};\n}else if(GAME==='hearts'){\n const cards=v.hand||[],legal=v.legal||[],trick=(v.trick||[]).length?v.trick:(v.lastTrick||[]),low=Math.min(...(v.taken||[0])),leaders=(v.taken||[]).map((score,i)=>score===low?i:-1).filter(i=>i>=0);\n if(m.status==='over'&&leaders.length>1){const turn=labels.find(l=>l.id==='turn');turn.text=`Tie · ${low} points`;turn.x=centeredX(turn.text,turn.font_size);}\n names.forEach((name,i)=>label('score-'+i,`${name} · ${(v.taken||[])[i]||0} pts`,112+Math.floor(i/2)*28,18,155+(i%2)*290,m.status==='over'&&leaders.includes(i)?'#ffe28a':'#dfede5'));\n label('trick-label',`Trick ${Math.min(13,(v.trickNum||0)+1)} of 13`,185,20,300,'#ffe28a');\n const places=[[190,265],[410,265],[190,380],[410,380]];\n trick.forEach(t=>{const [x,y]=places[t.player%4];card('hand-'+t.card,t.card,x,y,false,{scale:.8});label('played-'+t.player,names[t.player]||'Player',y+48,16,x);});\n label('hand-label','Your hand · follow the suit led',460,20);hand(cards,legal,560);\n if(active&&e.type==='tap'&&legal.includes(e.id?.slice(5))&&e.id.startsWith('hand-'))make_move={card:e.id.slice(5)};\n label('hint',m.status==='over'?(leaders.length>1?`Shared lowest score · ${low} points`:`Winner · ${names[v.winner]||'—'}`):'One round · ♥ = 1 · Q♠ = 13 · lowest score wins',860,18,300,'#ffe28a');\n}else if(GAME==='michigan'){\n const cards=v.hand||[],legal=v.legal||[],rows=v.rows||[],symbols=['♣','♦','♥','♠'];\n label('objective','Build each suit outward from 7',110,20,300,'#ffe28a');for(let r=1;r<=13;r++)label('rank-'+r,['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1],137,14,82+(r-1)*38,'#9abcae');\n rows.forEach((row,s)=>{label('suit-'+s,symbols[s],163+s*72,24,35);for(let r=1;r<=13;r++){const x=82+(r-1)*38,y=180+s*72;if(row.low!==null&&r>=row.low&&r<=row.high)card('hand-'+(s*13+r-1),s*13+r-1,x,y,false,{scale:.43,text:['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1]+symbols[s],type:s===1||s===2?'red-card':'black-card'});}});\n label('hand-label',`Your hand · ${cards.length} cards`,430,20);hand(cards,legal,520);for(const piece of pieces.filter(p=>p.id.startsWith('hand-'))){const c=Number(piece.id.slice(5)),s=Math.floor(c/13);piece.text=['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c%13]+symbols[s];piece.type=s===1||s===2?'red-card':'black-card';piece.aria_label=(piece.actions.length?'Play ':'')+piece.text;}\n label('hint',m.status==='over'?'Round complete · the sequences remain on the table.':'Tap a highlighted card to extend a sequence.',1065,18,300,'#ffe28a');\n if(active&&!legal.length)button('pass','Pass · no playable cards');\n if(active&&e.type==='tap'){const c=Number((e.id||'').slice(5));if(e.id?.startsWith('hand-')&&legal.includes(c))make_move={card:c};if(e.id==='pass'&&!legal.length)make_move={pass:true};}\n}else if(GAME==='casino-war'){\n label('round',`Hand ${v.round||1} of 10`,110,21);label('score',`You ${v.playerWins||0} · Dealer ${v.dealerWins||0} · Ties ${v.ties||0}`,150,20,300,'#ffe28a');\n label('you','You',220,22,170);label('dealer','Dealer',220,22,430);\n for(const [who,c,x] of [['player',v.playerCard,170],['dealer',v.dealerCard,430]]){\n if(c)card(who+'-card',c,x,330,false,{type:c.suit===1||c.suit===3?'red-card':'black-card',text:['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank-1]+suits[c.suit],aria_label:who+' '+['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank-1]+suits[c.suit],animation:{kind:'move',key:`${v.round}-${c.rank}-${c.suit}`,duration_ms:560}});\n else pieces.push({id:who+'-card',type:'back',board:'table',position:{x,y:330},face:'back',actions:[]});\n }\n const high=c=>c.rank===1?14:c.rank;\n const result=v.phase==='result'?(high(v.playerCard)>high(v.dealerCard)?'You win the hand':high(v.playerCard)<high(v.dealerCard)?'Dealer wins the hand':'Tie · no winner this hand'):v.phase==='over'?(v.winner==null?'Match tied':v.winner===0?'You win!':'Dealer wins!'):v.phase==='dealer'?'Your card is revealed. Flip the dealer.':'Higher card wins the hand.';\n label('result',result,455,23,300,'#ffe28a');\n if(active){if(v.phase==='deal')button('deal','Deal your card');if(v.phase==='dealer')button('dealer-flip','Reveal dealer');if(v.phase==='result')button('next','Next hand');\n if(e.type==='tap'){if(e.id==='deal'&&v.phase==='deal')make_move={kind:'deal'};if(e.id==='dealer-flip'&&v.phase==='dealer')make_move={kind:'flip'};if(e.id==='next'&&v.phase==='result')make_move={kind:'next'};}}\n}else if(GAME==='old-maid'){\n const cards=v.hand||[],opponents=v.opponents||[],cols=opponents.length===1?1:2,rows=Math.ceil(opponents.length/cols);\n opponents.forEach((opp,k)=>{const ok=active&&(v.legalTargets||[]).includes(opp.seat),cx=300,cy=310,gap=Math.min(50,460/Math.max(1,opp.count-1));\n label('opp-name-'+opp.seat,`${names[opp.seat]||'Player'} · ${opp.count}`,110+Math.floor(k/2)*28,18,cols===1?300:155+(k%2)*290,ok?'#ffe28a':'#dfede5');\n if(ok||(!active&&k===0))for(let j=0;j<opp.count;j++)pieces.push({id:`opp-${opp.seat}-${j}`,type:'back',board:'table',position:{x:cx+(j-(opp.count-1)/2)*gap,y:cy},scale:.8,face:'back',actions:ok?['tap']:[],aria_label:`Draw card ${j+1} from ${names[opp.seat]||'opponent'}`});\n if(ok&&e.type==='tap'&&e.id?.startsWith(`opp-${opp.seat}-`)){const i=Number(e.id.split('-')[2]);if(Number.isInteger(i)&&i>=0&&i<opp.count)make_move={target:opp.seat,cardIndex:i};}\n });\n const y=450;label('hand-label',`Your hand · ${cards.length} cards`,y-30,20);hand(cards,[],y+50);\n label('hint',m.status==='over'?'Round complete · pairs have been cleared.':'Draw one hidden card · matching pairs clear automatically.',y+Math.max(1,Math.ceil(cards.length/6))*112+38,18,300,'#ffe28a');\n}else if(GAME==='blackjack'){\n const hs=(v.hands||[])[seat]||[],hi=v.curP===seat&&Number.isInteger(v.curH)?Math.max(0,Math.min(v.curH,hs.length-1)):0,h=hs[hi]||hs[0]||{},cards=h.cards||[],dealer=v.dealer||[];\n const value=cs=>{let t=0,a=0;cs.forEach(c=>{t+=c.r===1?11:Math.min(c.r,10);if(c.r===1)a++;});while(t>21&&a-->0)t-=10;return t;};\n const leaders=(v.chips||[]).map((chips,i)=>chips===Math.max(...(v.chips||[0]))?i:-1).filter(i=>i>=0);\n const phase={setup:'Ready to play',betting:'Place your bet',play:active?'Hit or stand':'Waiting for the other hand',roundOver:'Round complete',gameOver:leaders.length>1?'Game over · tied chip totals':v.winners===seat?'Game over · You win':`Game over · ${names[v.winners]||'Winner'} wins`}[v.phase]||'';\n labels.splice(1,1);label('phase',phase,70,22);label('bank',`Round ${v.round||1} · Chips ${(v.chips||[])[seat]||0} · Bet ${h.bet||(v.pendingBets||{})[seat]||0}`,115,19,300,'#ffe28a');\n label('dealer-label',v.holeHidden?'Dealer · one card hidden':`Dealer · ${dealer.length?value(dealer):'—'}`,170,21);\n const dc=dealer.length+(v.holeHidden?1:0),step=Math.min(90,480/Math.max(1,dc-1));\n dealer.forEach((c,i)=>card('dealer-'+i,c,300+(i-(dc-1)/2)*step,265,false,{animation:{kind:'move',key:`${v.round}-${i}-${c.r}-${c.s}`,duration_ms:560}}));\n if(v.holeHidden)pieces.push({id:'dealer-1',type:'back',board:'table',position:{x:300+(dc-1)/2*step,y:265},face:'back',actions:[]});\n label('hand-label',`${names[seat]||'You'} · Hand ${hi+1} of ${Math.max(1,hs.length)}`,370,21);label('hand-value',cards.length?`Value ${value(cards)}${value(cards)>21?' · Bust':''}`:'Get as close to 21 as you can.',406,20,300,'#ffe28a');\n const ps=Math.min(90,480/Math.max(1,cards.length-1));cards.forEach((c,i)=>card(`player-${seat}-${hi}-${i}`,c,300+(i-(cards.length-1)/2)*ps,510));\n ((v.results||[])[seat]||'Dealer draws to 17').split(' | ').forEach((text,i)=>label('result-'+i,hs.length>1?`Hand ${i+1} · ${value((hs[i]||{}).cards||[])} · ${text}`:text,610+i*26,18,300,'#ffe28a'));\n if(v.phase==='play'&&hs.length>1)hs.forEach((other,i)=>label('split-hand-'+i,`Hand ${i+1} · ${value(other.cards||[])} · Bet ${other.bet} · ${i===hi?'Playing':other.done?'Done':'Waiting'}`,640+i*24,16));\n const available=[];if(active){if(v.phase==='setup')available.push(['start','Start game']);if(v.phase==='betting'){const chips=(v.chips||[])[seat]||0;if(chips>0)available.push(['bet',`Bet ${Math.min(10,chips)}`]);for(const amount of [25,50,100])if(chips>=amount)available.push(['bet-'+amount,`Bet ${amount}`]);}if(v.phase==='roundOver')available.push(['next','Next round']);if(v.phase==='play'){\n available.push(['hit','Hit'],['stand','Stand']);const afford=(v.chips||[])[seat]>=h.bet;\n if(cards.length===2&&afford)available.push(['double','Double']);if(cards.length===2&&afford&&cards[0].r===cards[1].r&&hs.length<4)available.push(['split','Split']);\n }}available.forEach(([id,text])=>button(id,text));if(e.type==='tap'&&available.some(([id])=>id===e.id))make_move=e.id==='bet'?{kind:'bet',amount:Math.min(10,(v.chips||[])[seat]||10)}:e.id.startsWith('bet-')?{kind:'bet',amount:Number(e.id.slice(4))}:{kind:e.id};\n}\nconst out={scene:{pieces,labels,controls,targets:[]},local_state:next};if(make_move!==undefined)out.make_move=make_move;return out;\n}};\n"
+    "ui_code": "function eightRank(c){return ['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c%13];}\nfunction eightAsset(c){return 'face-'+eightRank(c)+'-'+[0,1,3,2][Math.floor(c/13)];}\nfunction eightHand(index,count){const columns=Math.min(6,count),row=Math.floor(index/6),items=Math.min(6,count-row*6);return {x:300+(index%6-(items-1)/2)*88,y:505+row*125};}\nfunction eightOpponent(seat){return {x:155+(seat%2)*290,y:175+Math.floor(seat/2)*25};}\nvar gameUI={reduce(message,localState){\n const m=message.type==='ui_event'?message.state_changed:message,v=m.view||m.state||{},e=message.event||{},active=m.status==='ongoing'&&!m.replay&&Number.isInteger(m.acting_for_player_index),seat=Number.isInteger(m.acting_for_player_index)?m.acting_for_player_index:(m.my_player_index||0),cards=v.hand||[],legal=v.playable||[],pieces=[],targets=[],controls=[];\n const label=(id,text,y,size=18,color='#dbe8df',x=300)=>pieces.push({id,type:'txt-'+size+'-'+color.slice(1)+'-570',board:'table',position:{x,y},text,actions:[]});\n let pending=localState&&localState.moveCount===m.move_count?localState.pendingEight:null,make_move;\n if(!legal.includes(pending))pending=null;\n if(active&&!v.reviewing&&e.type==='tap'){\n  const match=/^card-(\\d+)$/.exec(e.id||'');if(match&&legal.includes(Number(match[1]))){const c=Number(match[1]);if(c%13===7)pending=c;else make_move={card:c};}\n  if(e.id==='cancel-suit')pending=null;\n  if(/^suit-[0-3]$/.test(e.id||'')&&pending!==null){make_move={card:pending,chosenSuit:Number(e.id.slice(-1))};pending=null;}\n  if(e.id==='stock'&&!legal.length)make_move='draw';\n }\n label('title','Crazy Eights',30,28,'#fff0d0');label('turn',m.status==='over'?'Round complete':active?'Your turn':'Waiting for the next player',72,20);\n (m.players||[]).forEach((p,i)=>{const x=155+(i%2)*290;pieces.push({id:'player-count-'+i,type:'text-narrow',board:'table',position:{x,y:112+Math.floor(i/2)*28},text:(p.name||'Player '+(i+1))+' · '+(v.counts?.[i]||0),actions:[]});});\n pieces.push({id:'stock',type:'stock',count:v.deckCount||0,board:'table',position:{x:205,y:270},actions:active&&!v.reviewing&&!legal.length?['tap']:[],aria_label:'Draw one card'});\n if(Number.isInteger(v.top))pieces.push({id:'card-'+v.top,type:'card',asset:eightAsset(v.top),board:'table',position:{x:395,y:270},actions:[],aria_label:'Discard '+eightRank(v.top)+' '+['Clubs','Diamonds','Spades','Hearts'][Math.floor(v.top/13)]});\n label('stock-label','Draw · '+(v.deckCount||0),350,16,'#dbe8df',205);label('discard-label','Discard',350,16,'#dbe8df',395);\n label('suit','Match '+['♣','♦','♠','♥'][v.suit??0]+' or rank · 8 is wild',390,18,'#ffdc84');label('hand-label','Your hand · '+cards.length+' cards',430,18);\n cards.forEach((c,i)=>pieces.push({id:'card-'+c,type:'card',asset:eightAsset(c),board:'table',position:eightHand(i,cards.length),actions:active&&!v.reviewing&&legal.includes(c)?['tap']:[],aria_label:'Play '+eightRank(c)+' '+['Clubs','Diamonds','Spades','Hearts'][Math.floor(c/13)]}));\n const hintY=505+Math.max(1,Math.ceil(cards.length/6))*125;\n label('hint',v.reviewing?'Move complete · review the table, then pass the device.':pending!==null?'Choose a suit using the buttons above.':active?(legal.length?'Tap a highlighted card to play.':'Tap the deck to draw one card.'):'Cards stay private between players.',hintY,16,'#ffdc84');\n if(pending!==null){for(let s=0;s<4;s++)controls.push({id:'suit-'+s,kind:'button',label:['♣ Clubs','♦ Diamonds','♠ Spades','♥ Hearts'][s]});controls.push({id:'cancel-suit',kind:'button',label:'Cancel suit choice'});}\n const last=v.last_move;\n if(last?.kind==='draw'&&last.seat!==seat)pieces.push({id:'draw-back',type:'back',asset:'card_back',board:'table',position:eightOpponent(last.seat),actions:[],aria_label:'Opponent drew one hidden card'});\n if(v.reviewing){controls.push({id:'pass-device',kind:'button',label:'Pass device'});if(active&&e.type==='tap'&&e.id==='pass-device')make_move={continue:true};}\n if(make_move!==undefined&&m.local_play_mode==='pass'&&!v.reviewing){make_move=make_move==='draw'?{draw:true,review:true}:{...make_move,review:true};}\n const out={scene:{pieces,targets,controls,labels:[]},local_state:{pendingEight:pending,moveCount:m.move_count}};if(make_move!==undefined)out.make_move=make_move;\n if(message.type==='state_changed'&&last){const key='eights-'+m.move_count;\n  if(last.kind==='draw'){\n   const id=last.seat===seat?'card-'+last.card:'draw-back';if(pieces.some(p=>p.id===id))out.timeline={key,steps:[[{piece_id:id,from:{position:{x:205,y:270},scale:.92},duration_ms:650}]]};\n  }else if(last.kind==='play')out.timeline={key,steps:[[{piece_id:'card-'+last.card,from:{position:last.seat===seat?eightHand(last.index,last.count):eightOpponent(last.seat)},duration_ms:600}]]};\n }\n return out;\n},getLastMoveAnimations(view,scene){const last=view.last_move;if(!Object.prototype.hasOwnProperty.call(view,'last_move'))return null;if(!last)return [];const id=last.kind==='draw'?(last.card===null?'draw-back':'card-'+last.card):'card-'+last.card,piece=scene.pieces.find(p=>p.id===id);if(!piece)return [];return [{piece_id:id,path:[{board:'table',position:last.kind==='draw'?{x:205,y:270}:eightOpponent(last.seat)},{board:'table',position:piece.position}],duration_ms:650}];}};\n"
   }
 }

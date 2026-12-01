@@ -29,7 +29,7 @@ const game = {
     let k=deck.findIndex(c=>(c%13+1)!==8);
     if(k<0)k=0;
     const top=deck.splice(k,1)[0];
-    const state={hands,deck,discard:[top],suit:Math.floor(top/13),turnIdx:0,done:false,winner:null,passes:0};
+    const state={pending_turn:null,last_move:null,hands,deck,discard:[top],suit:Math.floor(top/13),turnIdx:0,done:false,winner:null,passes:0};
     return {state,turn:[ctx.players[0].id]};
   },
   applyMove(state,playerId,move,ctx){
@@ -37,10 +37,16 @@ const game = {
     const seat=state.turnIdx;
     if(!ctx.players[seat]||ctx.players[seat].id!==playerId)throw new InvalidMove('Not your turn');
     state=JSON.parse(JSON.stringify(state));
+    if(Number.isInteger(state.pending_turn)){
+      if(!move||move.continue!==true)throw new InvalidMove('Unknown move');
+      state.turnIdx=state.pending_turn;state.pending_turn=null;state.last_move=null;
+      return {state,turn:[ctx.players[state.turnIdx].id]};
+    }
+    state.last_move=null;
     const n=state.hands.length;
-    if(move==='draw'){
+    if(move==='draw'||move&&move.draw===true){
       if(state.deck.length===0&&state.discard.length>1){const top=state.discard.pop();state.deck=state.discard.reverse();state.discard=[top];}
-      if(state.deck.length){state.hands[seat].push(state.deck.pop());state.passes=0;}
+      if(state.deck.length){const card=state.deck.pop();state.hands[seat].push(card);state.last_move={kind:'draw',seat,card};state.passes=0;}
       else{
         state.passes++;
         if(state.passes>=n){
@@ -62,16 +68,19 @@ const game = {
       if(idx<0)throw new InvalidMove('Card not in hand');
       state.hands[seat].splice(idx,1);
       state.discard.push(card);
+      state.last_move={kind:'play',seat,card,index:idx,count:state.hands[seat].length+1};
       state.suit=r===8?move.chosenSuit:Math.floor(card/13);
       state.passes=0;
       if(state.hands[seat].length===0){state.done=true;state.winner=seat;}
     } else throw new InvalidMove('Unknown move');
     if(state.done)return {state,turn:null,payouts:game.payoutsFor(state,ctx)};
+    if(move&&move.review===true){state.pending_turn=(seat+1)%n;return {state,turn:[ctx.players[seat].id]};}
     state.turnIdx=(seat+1)%n;
     return {state,turn:[ctx.players[state.turnIdx].id]};
   },
   computerMove(state,playerId,ctx){
     const seat=ctx.players.findIndex(p=>p.id===playerId);
+    if(Number.isInteger(state.pending_turn))return {continue:true};
     const cards=game.playable(state,seat);
     if(!cards.length)return 'draw';
     const card=cards.find(c=>(c%13+1)!==8)??cards[0];
@@ -81,6 +90,7 @@ const game = {
   },
   randomMove(state,playerId,ctx){
     const seat=ctx.players.findIndex(p=>p.id===playerId);
+    if(Number.isInteger(state.pending_turn))return {continue:true};
     const cards=game.playable(state,seat);
     if(!cards.length)return 'draw';
     const card=cards[Math.floor(ctx.random()*cards.length)];
@@ -91,6 +101,8 @@ const game = {
     const idx=playerId?ctx.players.findIndex(p=>p.id===playerId):-1;
     const counts=state.hands.map(h=>h.length);
     return {
+      reviewing:Number.isInteger(state.pending_turn),
+      last_move:state.last_move?{...state.last_move,card:state.last_move.kind==='draw'&&idx!==state.last_move.seat?null:state.last_move.card}:null,
       hand:idx>=0?state.hands[idx].slice():null,
       counts,deckCount:state.deck.length,
       top:state.discard[state.discard.length-1],
