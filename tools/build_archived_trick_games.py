@@ -1,0 +1,96 @@
+"""Rebuild the shared card table for archived trick-taking games."""
+import argparse
+import json
+import re
+
+from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_STRINGS
+
+INDEXED_GAMES = {"doppelkopf", "jass", "klaberjass", "schafkopf", "tarneeb"}
+STANDARD_INDEX = {"bete", "black_maria", "polignac"}
+GAMES = INDEXED_GAMES | STANDARD_INDEX | {"agram", "brisca", "german_whist", "knockout_whist", "sueca"}
+TEAM_GAMES = {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
+TEXT = {
+    **{key: BOARD_STRINGS[key] for key in ("board_turn", "board_wait", "board_wins", "board_draw", "board_finished")},
+    "table_player": ("Player {n}", "Jugador {n}", "Joueur {n}", "Spieler {n}", "Jogador {n}", "玩家 {n}", "खिलाड़ी {n}", "اللاعب {n}"),
+    "table_play": ("Play {card}", "Jugar {card}", "Jouer {card}", "{card} spielen", "Jogar {card}", "打出 {card}", "{card} खेलें", "العب {card}"),
+    "table_hand": ("Your hand", "Tu mano", "Votre main", "Deine Hand", "Sua mão", "你的手牌", "आपके पत्ते", "أوراقك"),
+    "table_trump": ("Trump {suit}", "Triunfo {suit}", "Atout {suit}", "Trumpf {suit}", "Trunfo {suit}", "主牌 {suit}", "तुरुप {suit}", "الحكم {suit}"),
+    "table_trick": ("Trick {n}", "Baza {n}", "Pli {n}", "Stich {n}", "Vaza {n}", "第 {n} 墩", "चाल {n}", "الأكلة {n}"),
+    "table_bid": ("Bid {n}", "Pujar {n}", "Enchère {n}", "{n} bieten", "Licitar {n}", "叫牌 {n}", "{n} की बोली", "زايد بـ {n}"),
+    "table_accept": ("Accept trump", "Aceptar triunfo", "Accepter l’atout", "Trumpf annehmen", "Aceitar trunfo", "接受主牌", "तुरुप स्वीकारें", "اقبل الحكم"),
+    "table_pass": ("Pass", "Pasar", "Passer", "Passen", "Passar", "跳过", "पास", "مرّر"),
+}
+INSTRUCTIONS = (
+    "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+    "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+    "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+    "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+    "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+    "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+    "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+    "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+)
+
+
+def rebuild(kind, package, source):
+    suits = ("CSHD" if kind in {"doppelkopf", "schafkopf"} else
+             "CDHS" if kind in STANDARD_INDEX else "SHDC")
+    deck = []
+    if kind in INDEXED_GAMES:
+        match = re.search(r"^const DECK = (.*);$", package["server_code"], re.MULTILINE)
+        deck = json.loads(match[1])
+    elif kind in STANDARD_INDEX:
+        deck = [(suit, rank) for suit in range(4) for rank in range(2, 15)]
+    height = 690 if kind == "black_maria" else 590
+    settings = {"suits": suits, "deck": deck, "team": kind in TEAM_GAMES}
+    selector = package["declarative_ui"]["strings"]
+    retained = sorted(key for key in selector if key.startswith("server_") or key == "title")
+    for index, locale in enumerate(LOCALES):
+        previous = selector if locale == "en" else package["translations"][locale]["client_strings"]
+        strings = {key: previous[key] for key in retained}
+        strings.update({key: words[index] for key, words in TEXT.items()})
+        if locale == "en":
+            source_strings = strings
+        else:
+            package["translations"][locale]["client_strings"] = strings
+            package["translations"][locale]["game_ui_rules"] = INSTRUCTIONS[index]
+    package["ui_instructions"] = INSTRUCTIONS[0]
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": 620, "height": height},
+        "boards": [
+            {"id": "table", "kind": "free", "x": 0, "y": 0, "width": 620, "height": height,
+             "color": "#162f2e", "line_color": "#162f2e"},
+            {"id": "felt", "kind": "zone", "x": 18, "y": 208, "width": 584, "height": 124,
+             "color": "#29473d", "line_color": "#8d7650"},
+        ],
+        "piece_types": {
+            "red_card": {"shape": "card", "width": 68, "height": 83, "font_size": 25,
+                         "color": "#fff5df", "text_color": "#902934"},
+            "black_card": {"shape": "card", "width": 68, "height": 83, "font_size": 25,
+                           "color": "#fff5df", "text_color": "#233137"},
+            "halo": {"shape": "rect", "width": 76, "height": 91, "color": "#c9a962"},
+        },
+        "strings": source_strings,
+        "ui_code": f"const TABLE = {json.dumps(settings)};\n"
+                   f"const WORDS = {json.dumps(source_strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 260, "turn_pause_ms": 0},
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games", nargs="*", default=sorted(GAMES))
+    args = parser.parse_args()
+    source = (PACKAGES / "archived_trick_ui.js").read_text(encoding="utf-8")
+    for kind in args.games:
+        if kind not in GAMES:
+            parser.error(f"Unknown game: {kind}")
+        path = PACKAGES / f"{kind}.json"
+        package = json.loads(path.read_text(encoding="utf-8"))
+        rebuild(kind, package, source)
+        path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

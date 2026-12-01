@@ -30,7 +30,10 @@ ARCHIVED_HTML_KINDS = ('mau_mau','dos','kisolo','thirty_one','gobblet','chutes_l
                        'grand_chess', 'grid_chess', 'horde_chess', 'king_of_the_hill',
                        'losing_chess', 'marseillais_chess', 'monochromatic_chess', 'progressive_chess',
                        'racing_kings', 'chancellor_chess', 'circe_chess', 'dunsanys_chess',
-                       'gothic_chess', 'madrasi_chess', 'minichess', 'patrol_chess')
+                       'gothic_chess', 'madrasi_chess', 'minichess', 'patrol_chess',
+                       'agram', 'bete', 'black_maria', 'brisca', 'doppelkopf', 'german_whist',
+                       'jass', 'klaberjass', 'knockout_whist', 'polignac', 'schafkopf',
+                       'sueca', 'tarneeb')
 
 
 def load(kind):
@@ -138,6 +141,23 @@ def test_relay_limit_does_not_discard_seeds(kind):
                         ctx=case['ctx'], seed=11)
     after = result['state']
     assert sum(after['pits']) + sum(after['stores']) == sum(before['pits']) + sum(before['stores'])
+
+
+@pytest.mark.parametrize('kind', ['doppelkopf', 'jass', 'klaberjass', 'schafkopf', 'tarneeb'])
+def test_trick_actions_do_not_reveal_another_players_cards(kind):
+    body = load(kind)
+    logic = GameLogic(body.server_code, game_schemas=body.game_schemas())
+    ctx = body.unit_tests['cases'][0]['ctx']
+    first = logic.call('newMatch', ctx=ctx, seed=19)
+    assert first['state']['hands'] != logic.call('newMatch', ctx=ctx, seed=45)['state']['hands']
+    acting, = first['turn']
+    for player_id in [None, *(p['id'] for p in ctx['players'])]:
+        view = logic.call('viewFor', first['state'], player_id, ctx=ctx, seed=19)
+        assert bool(view['options']) == (player_id == acting)
+        if player_id is None:
+            assert view['your_hand'] == []
+        if kind == 'doppelkopf':
+            assert view['re'] == []
 
 
 def test_morris_capture_choices_are_selected_on_the_board():

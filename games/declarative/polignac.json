@@ -1,0 +1,1237 @@
+{
+  "name": "Polignac",
+  "description": "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.",
+  "language": "en",
+  "allowed_player_counts": [
+    4
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.",
+  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.</p>",
+    "text": "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Drew",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "hands": [
+            [
+              34,
+              10,
+              20,
+              50,
+              36,
+              45,
+              8
+            ],
+            [
+              11,
+              12,
+              21,
+              32,
+              7,
+              24,
+              46,
+              22
+            ],
+            [
+              48,
+              23,
+              37,
+              25,
+              35,
+              6,
+              47,
+              49
+            ],
+            [
+              31,
+              33,
+              9,
+              38,
+              44,
+              51,
+              18,
+              5
+            ]
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "seat": 1,
+          "trick": [
+            {
+              "card": 19,
+              "seat": 0
+            }
+          ],
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "hand": [
+            34,
+            10,
+            20,
+            50,
+            36,
+            45,
+            8
+          ],
+          "legal": [],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "seat": 1,
+          "trick": [
+            {
+              "card": 19,
+              "seat": 0
+            }
+          ],
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "hand": [
+            11,
+            12,
+            21,
+            32,
+            7,
+            24,
+            46,
+            22
+          ],
+          "legal": [
+            21,
+            24,
+            22
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "seat": 1,
+          "trick": [
+            {
+              "card": 19,
+              "seat": 0
+            }
+          ],
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "card": 19
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "hands": [
+            [
+              34,
+              10,
+              20,
+              19,
+              50,
+              36,
+              45,
+              8
+            ],
+            [
+              11,
+              12,
+              21,
+              32,
+              7,
+              24,
+              46,
+              22
+            ],
+            [
+              48,
+              23,
+              37,
+              25,
+              35,
+              6,
+              47,
+              49
+            ],
+            [
+              31,
+              33,
+              9,
+              38,
+              44,
+              51,
+              18,
+              5
+            ]
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "seat": 0,
+          "trick": [],
+          "winners": []
+        },
+        "view_of_mover": {
+          "hand": [
+            34,
+            10,
+            20,
+            19,
+            50,
+            36,
+            45,
+            8
+          ],
+          "legal": [
+            34,
+            10,
+            20,
+            19,
+            50,
+            36,
+            45,
+            8
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "seat": 0,
+          "trick": [],
+          "winners": []
+        },
+        "view_of_other": {
+          "hand": [
+            11,
+            12,
+            21,
+            32,
+            7,
+            24,
+            46,
+            22
+          ],
+          "legal": [],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "seat": 0,
+          "trick": [],
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 16,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Drew",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "hands": [
+            [
+              34,
+              10,
+              20,
+              36
+            ],
+            [
+              11,
+              12,
+              32,
+              24
+            ],
+            [
+              37,
+              25,
+              35,
+              49
+            ],
+            [
+              33,
+              9,
+              38
+            ]
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "seat": 0,
+          "trick": [
+            {
+              "card": 31,
+              "seat": 3
+            }
+          ],
+          "winners": []
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "hand": [
+            33,
+            9,
+            38
+          ],
+          "legal": [],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "seat": 0,
+          "trick": [
+            {
+              "card": 31,
+              "seat": 3
+            }
+          ],
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "hand": [
+            34,
+            10,
+            20,
+            36
+          ],
+          "legal": [
+            34,
+            36
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "seat": 0,
+          "trick": [
+            {
+              "card": 31,
+              "seat": 3
+            }
+          ],
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "card": 31
+        },
+        "name": "intermediate move",
+        "other_player_id": "u1",
+        "player_id": "u4",
+        "state": {
+          "hands": [
+            [
+              34,
+              10,
+              20,
+              36
+            ],
+            [
+              11,
+              12,
+              32,
+              24
+            ],
+            [
+              37,
+              25,
+              35,
+              49
+            ],
+            [
+              31,
+              33,
+              9,
+              38
+            ]
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "seat": 3,
+          "trick": [],
+          "winners": []
+        },
+        "view_of_mover": {
+          "hand": [
+            31,
+            33,
+            9,
+            38
+          ],
+          "legal": [
+            31,
+            33,
+            9,
+            38
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "seat": 3,
+          "trick": [],
+          "winners": []
+        },
+        "view_of_other": {
+          "hand": [
+            34,
+            10,
+            20,
+            36
+          ],
+          "legal": [],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "seat": 3,
+          "trick": [],
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 31,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Drew",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "hands": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "seat": 2,
+          "trick": [],
+          "winners": [
+            0,
+            1
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "hand": [],
+          "legal": [],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "seat": 2,
+          "trick": [],
+          "winners": [
+            0,
+            1
+          ]
+        },
+        "expected_view_of_other": {
+          "hand": [],
+          "legal": [],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "seat": 2,
+          "trick": [],
+          "winners": [
+            0,
+            1
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "card": 24
+        },
+        "name": "terminal move",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "hands": [
+            [],
+            [
+              24
+            ],
+            [],
+            []
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "seat": 1,
+          "trick": [
+            {
+              "card": 25,
+              "seat": 2
+            },
+            {
+              "card": 38,
+              "seat": 3
+            },
+            {
+              "card": 20,
+              "seat": 0
+            }
+          ],
+          "winners": []
+        },
+        "view_of_mover": {
+          "hand": [
+            24
+          ],
+          "legal": [
+            24
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "seat": 1,
+          "trick": [
+            {
+              "card": 25,
+              "seat": 2
+            },
+            {
+              "card": 38,
+              "seat": 3
+            },
+            {
+              "card": 20,
+              "seat": 0
+            }
+          ],
+          "winners": []
+        },
+        "view_of_other": {
+          "hand": [],
+          "legal": [],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            2,
+            3
+          ],
+          "seat": 1,
+          "trick": [
+            {
+              "card": 25,
+              "seat": 2
+            },
+            {
+              "card": 38,
+              "seat": 3
+            },
+            {
+              "card": 20,
+              "seat": 0
+            }
+          ],
+          "winners": []
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "card": {
+          "maximum": 51,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "card"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "hands": {
+          "items": {
+            "items": {
+              "maximum": 51,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 52,
+            "type": "array"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "round": {
+          "maximum": 12,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scores": {
+          "items": {
+            "maximum": 139,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "trick": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "card": {
+                "maximum": 51,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "seat": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat",
+              "card"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "trick",
+        "scores",
+        "round",
+        "winners",
+        "hands"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "hand": {
+          "items": {
+            "maximum": 51,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 17,
+          "type": "array"
+        },
+        "legal": {
+          "items": {
+            "maximum": 51,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 17,
+          "type": "array"
+        },
+        "round": {
+          "maximum": 12,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scores": {
+          "items": {
+            "maximum": 139,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "trick": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "card": {
+                "maximum": 51,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "seat": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat",
+              "card"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "trick",
+        "scores",
+        "round",
+        "winners",
+        "hand",
+        "legal"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "const mode = \"polignac\";\nconst suit = card => Math.floor(card / 13);\nconst rank = card => card % 13;\nfunction penalty(card) {\n  if (mode === \"polignac\") return rank(card) === 9 ? (suit(card) === 3 ? 2 : 1) : 0;\n  if (suit(card) === 2) return 1;\n  if (suit(card) === 3) return ({10:13,11:10,12:7})[rank(card)] || 0;\n  return 0;\n}\nfunction legal(state) {\n  const hand = state.hands[state.seat];\n  if (!state.trick.length) return hand;\n  const following = hand.filter(card => suit(card) === suit(state.trick[0].card));\n  return following.length ? following : hand;\n}\nfunction deal(players,round) {\n  const deck = Array.from({length:52},(_,card)=>card).filter(card =>\n    mode === \"polignac\" ? rank(card) >= 5 : card !== 0);\n  let seed = 2166136261 ^ round;\n  for (const player of players) for (const char of player.id) seed = Math.imul(seed ^ char.charCodeAt(0),16777619);\n  for (let i=deck.length-1;i>0;i--) {\n    seed=(Math.imul(seed,1664525)+1013904223)>>>0;\n    const j=seed%(i+1);\n    [deck[i],deck[j]]=[deck[j],deck[i]];\n  }\n  return players.map((_,seat)=>deck.filter((_,i)=>i%players.length===seat));\n}\nconst game = {\n  newMatch(ctx) {\n    return {state:{hands:deal(ctx.players,0),trick:[],seat:0,scores:ctx.players.map(()=>0),round:0,winners:[]},turn:[ctx.players[0].id]};\n  },\n  applyMove(state,id,move,ctx) {\n    if (!move || Object.keys(move).length!==1 || state.winners.length ||\n        id!==ctx.players[state.seat].id || !legal(state).includes(move.card)) {\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    }\n    const n=ctx.players.length;\n    let hands=state.hands.map((hand,i)=>i===state.seat?hand.filter(card=>card!==move.card):hand);\n    let trick=[...state.trick,{seat:state.seat,card:move.card}];\n    let seat=(state.seat+1)%n, scores=[...state.scores], round=state.round, winners=[];\n    if (trick.length===n) {\n      const lead=suit(trick[0].card);\n      const winner=trick.filter(play=>suit(play.card)===lead).sort((a,b)=>rank(b.card)-rank(a.card))[0].seat;\n      scores[winner]+=trick.reduce((sum,play)=>sum+penalty(play.card),0);\n      seat=winner;\n      trick=[];\n      if (hands.every(hand=>!hand.length)) {\n        if (mode===\"polignac\" || Math.max(...scores)>=100) {\n          winners=scores.flatMap((score,i)=>score===Math.min(...scores)?[i]:[]);\n        } else {\n          round++;\n          hands=deal(ctx.players,round);\n          seat=round%n;\n        }\n      }\n    }\n    const next={hands,trick,seat,scores,round,winners};\n    if (!winners.length) return {state:next,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(player=>player.kind===\"human\"&&player.active!==false);\n    const winning=humans.filter(player=>winners.includes(ctx.players.indexOf(player)));\n    const paid=winning.length?winning:humans;\n    return {state:next,turn:null,payouts:Object.fromEntries(paid.map((player,i)=>[player.id,\n      Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(state,id,ctx) {\n    const {hands,...publicState}=state;\n    const viewer=ctx.players.findIndex(player=>player.id===id);\n    return {...publicState,hand:hands[viewer]??[],legal:viewer===state.seat&&!state.winners.length?legal(state):[]};\n  },\n  computerMove(state) {\n    const choices=[...legal(state)];\n    const lead=state.trick[0]?.card;\n    const discard=lead!==undefined && suit(choices[0])!==suit(lead);\n    choices.sort((a,b)=>discard?penalty(b)-penalty(a)||rank(b)-rank(a):rank(a)-rank(b));\n    return {card:choices[0]};\n  },\n  randomMove(state,id,ctx) {\n    const choices=legal(state);\n    return {card:choices[Math.floor(ctx.random()*choices.length)]};\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 590
+    },
+    "boards": [
+      {
+        "id": "table",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 590,
+        "color": "#162f2e",
+        "line_color": "#162f2e"
+      },
+      {
+        "id": "felt",
+        "kind": "zone",
+        "x": 18,
+        "y": 208,
+        "width": 584,
+        "height": 124,
+        "color": "#29473d",
+        "line_color": "#8d7650"
+      }
+    ],
+    "piece_types": {
+      "red_card": {
+        "shape": "card",
+        "width": 68,
+        "height": 83,
+        "font_size": 25,
+        "color": "#fff5df",
+        "text_color": "#902934"
+      },
+      "black_card": {
+        "shape": "card",
+        "width": 68,
+        "height": 83,
+        "font_size": 25,
+        "color": "#fff5df",
+        "text_color": "#233137"
+      },
+      "halo": {
+        "shape": "rect",
+        "width": 76,
+        "height": 91,
+        "color": "#c9a962"
+      }
+    },
+    "strings": {
+      "server_illegal": "Choose a legal move on your turn.",
+      "title": "Polignac",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "table_player": "Player {n}",
+      "table_play": "Play {card}",
+      "table_hand": "Your hand",
+      "table_trump": "Trump {suit}",
+      "table_trick": "Trick {n}",
+      "table_bid": "Bid {n}",
+      "table_accept": "Accept trump",
+      "table_pass": "Pass"
+    },
+    "ui_code": "const TABLE = {\"suits\": \"CDHS\", \"deck\": [[0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [0, 13], [0, 14], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 12], [1, 13], [1, 14], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [2, 13], [2, 14], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14]], \"team\": false};\nconst WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Polignac\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"table_trump\": \"Trump {suit}\", \"table_trick\": \"Trick {n}\", \"table_bid\": \"Bid {n}\", \"table_accept\": \"Accept trump\", \"table_pass\": \"Pass\"};\n\n// The reducer only sees the viewer's hand and server-authorized actions.\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const options = active ? (view.options || view.playable?.map(card => ({card})) ||\n      view.legal?.map(card => ({card})) || []) : [];\n    const cards = view.hand || view.your_hand || [];\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣'};\n    const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];\n    const cardFace = card => {\n      if (typeof card === 'string') {\n        return [card.slice(0, -1).toUpperCase(), suit(card.slice(-1))];\n      }\n      const [symbol, rank] = TABLE.deck[card] || [];\n      return [({11: 'J', 12: 'Q', 13: 'K', 14: 'A'})[rank] || rank, suit(symbol)];\n    };\n    const shortName = seat => {\n      const value = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      return Array.from(value).length > 16 ? Array.from(value).slice(0, 15).join('') + '…' : value;\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const permitted = new Map(options.filter(move => move.card !== undefined).map(move => [move.card, move]));\n    const playable = new Map();\n    const card = (id, value, position, selectable = false) => {\n      const [rank, symbol] = cardFace(value);\n      if (!symbol || rank === undefined) return;\n      const face = `${rank}${symbol}`;\n      const type = symbol === '♥' || symbol === '♦' ? 'red_card' : 'black_card';\n      scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face});\n      if (selectable) {\n        const target = 'play_' + id;\n        scene.targets.push({id: target, board: 'table', position,\n          hit_area: {x: 0, y: 0, width: 76, height: 91}, color: '#00000000',\n          aria_label: text('table_play', {card: face})});\n        playable.set(target, permitted.get(value));\n      }\n    };\n    const control = (id, content, move) => {\n      scene.controls.push({id, label: content, kind: 'button'});\n      playable.set(id, move);\n    };\n\n    label('title', text('title'), 23, 16, 31);\n    const acting = state.turn_of_player_indices?.[0];\n    const winners = view.winners || (view.winner >= 0 && view.winner !== null ? [view.winner] : []);\n    if (state.status === 'over') {\n      const winning = TABLE.team ? [] : winners;\n      const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})\n        : view.draw || view.winner === -1 || (Array.isArray(view.winners) && winners.length > 1) ? text('board_draw') : text('board_finished');\n      label('status', outcome, 24, 55);\n    } else if (active || Number.isInteger(acting)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: shortName(acting)}), 24, 55);\n    }\n\n    const score = view.scores || view.points || view.tricks || view.deal_points || [];\n    (state.players || []).forEach((_, i) => {\n      if (typeof score[i] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[i]}`,\n        24 + (i % 3) * 202, 92 + Math.floor(i / 3) * 25, 16);\n    });\n    const currentTrump = suit(view.trump ?? view.trump_suit ??\n      (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));\n    const trumpCard = view.trump_card ?? view.upcard;\n    if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');\n    if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});\n    if (view.bid > 0) label('bid', text('table_bid', {n: view.bid}), 244, 146, 18, '#f3d183');\n    if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),\n      24, 190, 18);\n\n    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || [];\n    const previous = view.last_trick || view.lastTrick || [];\n    const trick = current.length ? current : (previous.cards || previous);\n    if (Array.isArray(trick)) trick.forEach((entry, i) => {\n      const position = {x: 310 + (i - (trick.length - 1) / 2) * 90, y: 263};\n      card('trick_' + i, entry.card ?? entry.c, position);\n      const player = entry.player ?? entry.seat ?? entry.p;\n      if (Number.isInteger(player)) label(`played_${i}`, shortName(player), position.x - 34, 314, 14);\n    });\n    if (cards.length) label('hand', text('table_hand'), 24, 351, 20, '#c7e3d6');\n    cards.forEach((value, i) => {\n      const row = Math.floor(i / 7);\n      const count = Math.min(7, cards.length - row * 7);\n      const position = {x: 310 + ((i % 7) - (count - 1) / 2) * 84, y: 422 + row * 100};\n      if (permitted.has(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});\n      card('hand_' + i, value, position, permitted.has(value));\n    });\n    for (const [index, move] of options.entries()) {\n      if (move.card !== undefined) continue;\n      const label = move.trump !== undefined ? text('table_trump', {suit: suit(move.trump)}) :\n        move.accept === true ? text('table_accept') :\n        move.bid > 0 ? text('table_bid', {n: move.bid}) : text('table_pass');\n      control('option_' + index, label, move);\n    }\n    const move = active && message.event?.type === 'tap' ? playable.get(message.event.id) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "motion": {
+      "move_ms": 260,
+      "turn_pause_ms": 0
+    }
+  },
+  "translations": {
+    "ar": {
+      "display_name": "Polignac",
+      "short_description": "اتبع النوع إن أمكن. تأخذ أعلى بطاقة من النوع نفسه اللفة. يكلف الولد نقطة وولد البستوني نقطتين. يفوز أقل مجموع بعد توزيع واحد.",
+      "game_logic_rules": "اتبع النوع إن أمكن. تأخذ أعلى بطاقة من النوع نفسه اللفة. يكلف الولد نقطة وولد البستوني نقطتين. يفوز أقل مجموع بعد توزيع واحد.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "tutorial_strings": {
+        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "اتبع النوع إن أمكن. تأخذ أعلى بطاقة من النوع نفسه اللفة. يكلف الولد نقطة وولد البستوني نقطتين. يفوز أقل مجموع بعد توزيع واحد."
+      },
+      "client_strings": {
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "title": "Polignac",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
+        "table_player": "اللاعب {n}",
+        "table_play": "العب {card}",
+        "table_hand": "أوراقك",
+        "table_trump": "الحكم {suit}",
+        "table_trick": "الأكلة {n}",
+        "table_bid": "زايد بـ {n}",
+        "table_accept": "اقبل الحكم",
+        "table_pass": "مرّر"
+      }
+    },
+    "de": {
+      "display_name": "Polignac",
+      "short_description": "Bediene die Farbe wenn möglich. Die höchste Karte der Farbe gewinnt den Stich. Buben kosten einen Punkt, der Pikbube zwei. Nach einer Hand gewinnt die niedrigste Punktzahl.",
+      "game_logic_rules": "Bediene die Farbe wenn möglich. Die höchste Karte der Farbe gewinnt den Stich. Buben kosten einen Punkt, der Pikbube zwei. Nach einer Hand gewinnt die niedrigste Punktzahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "tutorial_strings": {
+        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Bediene die Farbe wenn möglich. Die höchste Karte der Farbe gewinnt den Stich. Buben kosten einen Punkt, der Pikbube zwei. Nach einer Hand gewinnt die niedrigste Punktzahl."
+      },
+      "client_strings": {
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "title": "Polignac",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
+        "table_player": "Spieler {n}",
+        "table_play": "{card} spielen",
+        "table_hand": "Deine Hand",
+        "table_trump": "Trumpf {suit}",
+        "table_trick": "Stich {n}",
+        "table_bid": "{n} bieten",
+        "table_accept": "Trumpf annehmen",
+        "table_pass": "Passen"
+      }
+    },
+    "es": {
+      "display_name": "Polignac",
+      "short_description": "Sigue el palo si puedes. La carta más alta de ese palo gana. Las jotas valen un punto de penalización y la jota de picas vale dos. Gana el menor total tras una mano.",
+      "game_logic_rules": "Sigue el palo si puedes. La carta más alta de ese palo gana. Las jotas valen un punto de penalización y la jota de picas vale dos. Gana el menor total tras una mano.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "tutorial_strings": {
+        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Sigue el palo si puedes. La carta más alta de ese palo gana. Las jotas valen un punto de penalización y la jota de picas vale dos. Gana el menor total tras una mano."
+      },
+      "client_strings": {
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "title": "Polignac",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
+        "table_player": "Jugador {n}",
+        "table_play": "Jugar {card}",
+        "table_hand": "Tu mano",
+        "table_trump": "Triunfo {suit}",
+        "table_trick": "Baza {n}",
+        "table_bid": "Pujar {n}",
+        "table_accept": "Aceptar triunfo",
+        "table_pass": "Pasar"
+      }
+    },
+    "fr": {
+      "display_name": "Polignac",
+      "short_description": "Suivez la couleur si possible. La plus haute carte de cette couleur gagne le pli. Les valets coûtent un point, le valet de pique deux. Le plus petit score après une donne gagne.",
+      "game_logic_rules": "Suivez la couleur si possible. La plus haute carte de cette couleur gagne le pli. Les valets coûtent un point, le valet de pique deux. Le plus petit score après une donne gagne.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "tutorial_strings": {
+        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Suivez la couleur si possible. La plus haute carte de cette couleur gagne le pli. Les valets coûtent un point, le valet de pique deux. Le plus petit score après une donne gagne."
+      },
+      "client_strings": {
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "title": "Polignac",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
+        "table_player": "Joueur {n}",
+        "table_play": "Jouer {card}",
+        "table_hand": "Votre main",
+        "table_trump": "Atout {suit}",
+        "table_trick": "Pli {n}",
+        "table_bid": "Enchère {n}",
+        "table_accept": "Accepter l’atout",
+        "table_pass": "Passer"
+      }
+    },
+    "hi": {
+      "display_name": "Polignac",
+      "short_description": "यदि संभव हो तो वही सूट खेलें। उस सूट का सबसे बड़ा पत्ता बाज़ी लेता है। गुलाम का एक और हुकुम के गुलाम का दो दंड अंक है। एक हाथ बाद सबसे कम अंक जीतते हैं।",
+      "game_logic_rules": "यदि संभव हो तो वही सूट खेलें। उस सूट का सबसे बड़ा पत्ता बाज़ी लेता है। गुलाम का एक और हुकुम के गुलाम का दो दंड अंक है। एक हाथ बाद सबसे कम अंक जीतते हैं।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "tutorial_strings": {
+        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "यदि संभव हो तो वही सूट खेलें। उस सूट का सबसे बड़ा पत्ता बाज़ी लेता है। गुलाम का एक और हुकुम के गुलाम का दो दंड अंक है। एक हाथ बाद सबसे कम अंक जीतते हैं।"
+      },
+      "client_strings": {
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "title": "Polignac",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
+        "table_player": "खिलाड़ी {n}",
+        "table_play": "{card} खेलें",
+        "table_hand": "आपके पत्ते",
+        "table_trump": "तुरुप {suit}",
+        "table_trick": "चाल {n}",
+        "table_bid": "{n} की बोली",
+        "table_accept": "तुरुप स्वीकारें",
+        "table_pass": "पास"
+      }
+    },
+    "pt": {
+      "display_name": "Polignac",
+      "short_description": "Segue o naipe se possível. A carta mais alta desse naipe ganha a vaza. Valetes custam um ponto, o de espadas dois. Vence o menor total após uma mão.",
+      "game_logic_rules": "Segue o naipe se possível. A carta mais alta desse naipe ganha a vaza. Valetes custam um ponto, o de espadas dois. Vence o menor total após uma mão.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "tutorial_strings": {
+        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Segue o naipe se possível. A carta mais alta desse naipe ganha a vaza. Valetes custam um ponto, o de espadas dois. Vence o menor total após uma mão."
+      },
+      "client_strings": {
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "title": "Polignac",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
+        "table_player": "Jogador {n}",
+        "table_play": "Jogar {card}",
+        "table_hand": "Sua mão",
+        "table_trump": "Trunfo {suit}",
+        "table_trick": "Vaza {n}",
+        "table_bid": "Licitar {n}",
+        "table_accept": "Aceitar trunfo",
+        "table_pass": "Passar"
+      }
+    },
+    "zh": {
+      "display_name": "Polignac",
+      "short_description": "能跟花色时必须跟。同花色中最大牌赢墩。J 罚一分，黑桃 J 罚两分。一局后最低分获胜。",
+      "game_logic_rules": "能跟花色时必须跟。同花色中最大牌赢墩。J 罚一分，黑桃 J 罚两分。一局后最低分获胜。",
+      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "tutorial_strings": {
+        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "能跟花色时必须跟。同花色中最大牌赢墩。J 罚一分，黑桃 J 罚两分。一局后最低分获胜。"
+      },
+      "client_strings": {
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "title": "Polignac",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
+        "table_player": "玩家 {n}",
+        "table_play": "打出 {card}",
+        "table_hand": "你的手牌",
+        "table_trump": "主牌 {suit}",
+        "table_trick": "第 {n} 墩",
+        "table_bid": "叫牌 {n}",
+        "table_accept": "接受主牌",
+        "table_pass": "跳过"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-polignac"
+}
