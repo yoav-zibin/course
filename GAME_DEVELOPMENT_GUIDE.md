@@ -16,7 +16,14 @@ Use the numbered steps to create a new game. For an authorized edit to an existi
 game, follow the partial-update instructions below.
 
 1. Write deterministic rules implementing the [server game API](docs/server-side-game-api.md).
+   When a move ends the match, return `turn: null` and report the
+   [outcome](docs/server-side-game-api.md#match-outcomes) from your rules,
+   including in free and offline matches. Use `win` with the winning
+   player IDs, `draw` for a tie, `loss` for a solo or cooperative defeat, or
+   `finished` for a game that ends without a competitive result.
 2. Define state, move and view schemas and complete initial, intermediate and terminal examples.
+   Include `expected_outcome` in the terminal examples. Cover a zero-token
+   ending and any ties or other distinct endings supported by the game.
 3. Build a `declarative_ui` package conforming to [the schema](schemas/declarative-ui.schema.json).
    Keep the last accepted move in authoritative state and its filtered view,
    including the source, intermediate stops and destination needed for replay.

@@ -219,6 +219,10 @@ is inserted. The checks, in order:
    artifact contract: schemas are real Draft 2020-12 JSON Schemas, unit tests
    have 3–10 cases with initial/intermediate/terminal coverage, images meet
    the size/format rules.
+   For new games, report the [match outcome](server-side-game-api.md#match-outcomes)
+   on terminal moves and record the same value as `expected_outcome` in
+   terminal examples. Include a free match example so the result is checked
+   with a zero-token pot.
 5. **Test-case rosters.** Every unit test's `ctx.players` length must be one
    of `allowed_player_counts` (a human plus a computer is two seats).
 6. **Declarative localization.** The package declares its finite `strings` map
@@ -233,7 +237,8 @@ is inserted. The checks, in order:
    - **Approved examples.** Every unit test case runs `newMatch`, `viewFor`
      (mover and other/spectator, before and after), `applyMove` (or
      `playerLeft`) and checks the exact expected state, turn, payouts and
-     views; every call runs twice for determinism.
+     views. It also checks `expected_outcome` when the example supplies it.
+     Every call runs twice for determinism.
    - **Settlement probes.** Non-seat leave rejected; forfeit with 2 humans /
      solo / human-vs-computer (pot to the departing human only, never a
      computer); post-end leaves return recorded state/payouts unchanged;

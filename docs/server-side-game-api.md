@@ -111,7 +111,8 @@ specialize that local device experience while preserving online presentation.
 
 ### Match outcomes
 
-Include an optional `outcome` on a result with `turn: null`.
+New games should report `outcome` on every move that ends the match.
+The API accepts this optional field only on a result with `turn: null`.
 
 - `{kind: "win", winner_ids: [playerId]}` names the winner using their
   `ctx.players` ID. Include each winner once for a team or shared win.
@@ -125,7 +126,8 @@ and list APIs expose it as `outcome`, with seat numbers in `winner_indices`
 for wins. It works with a zero-token pot and in offline single-player
 matches. Payouts are separate and still follow the token rules below.
 Older game versions may omit the field.
-Game authors can add `expected_outcome` to a terminal unit-test example.
+Use the same object in a terminal example's `expected_outcome` field so
+the game checks verify the result alongside the state, turn and payouts.
 
 ### Tokens
 

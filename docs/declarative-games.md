@@ -36,6 +36,12 @@ optional join/leave handlers. It validates moves, produces state, filters each
 viewer's information, decides whose turn it is, and settles the game. Its
 schemas, tests and deterministic execution requirements still apply.
 
+Return an [outcome](server-side-game-api.md#match-outcomes) from the rules
+when a move ends a match. Portal uses it to display the result beside the board
+and in the match list, including in offline play and when the pot is empty.
+Report team wins with all winning player IDs and use `finished` for games
+that end without a winner or tie.
+
 Declarative games are the portal's playable `Game` records. They appear in the
 `/games` catalog, paginated lists, search, invitations and version-pinned matches.
 `renderer_type: "declarative"` identifies their presentation package. The portal
