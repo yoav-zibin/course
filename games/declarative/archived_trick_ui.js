@@ -93,8 +93,8 @@ const gameUI = {
     });
 
     const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || view.table || [];
-    const previous = view.last_trick || view.lastTrick || [];
-    const trick = current.length ? current : (previous.cards || previous);
+    const lastTrick = view.last_trick || view.lastTrick || [];
+    const trick = current.length ? current : (lastTrick.cards || lastTrick);
     if (Array.isArray(trick)) trick.forEach((entry, i) => {
       const position = {x: 310 + (i - (trick.length - 1) / 2) * 90, y: 263};
       card('trick_' + i, entry.card ?? entry.c, position);
