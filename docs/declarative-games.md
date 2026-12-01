@@ -51,8 +51,7 @@ Ten existing HTML games also have declarative editions: Battleship, Checkers,
 Chess, Four-player Chess, Quoridor, Crazy Eights, Go Fish, Hearts, Spades and
 Guess Who. These packages retain their existing server rules and present only
 the legal actions and viewer-filtered state through the shared scene renderer.
-After publication, each is searchable in the portal by its name with the
-“(Declarative)” suffix.
+Published games are searchable in the Portal by their public names.
 
 Connect6 is a separate 19-by-19 declarative game. Its publication selection is
 `--kinds connect6`; the publisher creates a unique game submission secret and
