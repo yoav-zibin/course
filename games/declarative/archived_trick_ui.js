@@ -11,7 +11,7 @@ const gameUI = {
     const cards = view.hand || view.your_hand || [];
     const strings = {...WORDS, ...state.strings};
     const text = (key, args = {}) => strings[key].replace(/\{(\w+)\}/g, (token, name) => args[name] ?? token);
-    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣'};
+    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★'};
     const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];
     const cardFace = card => {
       if (typeof card === 'string') {
@@ -27,7 +27,8 @@ const gameUI = {
     const scene = {pieces: [], targets: [], controls: [], labels: []};
     const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>
       scene.labels.push({id, text: content, x, y, font_size, color});
-    const permitted = new Map(options.filter(move => move.card !== undefined).map(move => [move.card, move]));
+    const permitted = new Map(options.filter(move => move.card !== undefined || move.discard !== undefined)
+      .map(move => [move.card ?? move.discard, move]));
     const playable = new Map();
     const card = (id, value, position, selectable = false) => {
       const [rank, symbol] = cardFace(value);
@@ -39,7 +40,7 @@ const gameUI = {
         const target = 'play_' + id;
         scene.targets.push({id: target, board: 'table', position,
           hit_area: {x: 0, y: 0, width: 76, height: 91}, color: '#00000000',
-          aria_label: text('table_play', {card: face})});
+          aria_label: text(permitted.get(value).discard === undefined ? 'table_play' : 'table_discard', {card: face})});
         playable.set(target, permitted.get(value));
       }
     };
@@ -53,28 +54,30 @@ const gameUI = {
     const winners = view.winners || (view.winner >= 0 && view.winner !== null ? [view.winner] : []);
     if (state.status === 'over') {
       const winning = TABLE.team ? [] : winners;
+      const tied = TABLE.auction ? winners.length === state.players.length : winners.length > 1;
       const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})
-        : view.draw || view.winner === -1 || (Array.isArray(view.winners) && winners.length > 1) ? text('board_draw') : text('board_finished');
+        : view.draw || view.winner === -1 || tied ? text('board_draw') : text('board_finished');
       label('status', outcome, 24, 55);
     } else if (active || Number.isInteger(acting)) {
       label('status', active ? text('board_turn') : text('board_wait', {name: shortName(acting)}), 24, 55);
     }
 
-    const score = view.scores || view.points || view.tricks || view.deal_points || [];
+    const score = TABLE.auction && !TABLE.uses_points ? view.tricks :
+      view.scores || view.points || view.tricks || view.deal_points || [];
     (state.players || []).forEach((_, i) => {
       if (typeof score[i] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[i]}`,
         24 + (i % 3) * 202, 92 + Math.floor(i / 3) * 25, 16);
     });
     const currentTrump = suit(view.trump ?? view.trump_suit ??
       (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));
-    const trumpCard = view.trump_card ?? view.upcard;
+    const trumpCard = view.trump_card ?? view.upcard ?? view.up;
     if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');
     if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});
     if (view.bid > 0) label('bid', text('table_bid', {n: view.bid}), 244, 146, 18, '#f3d183');
     if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),
       24, 190, 18);
 
-    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || [];
+    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || view.table || [];
     const previous = view.last_trick || view.lastTrick || [];
     const trick = current.length ? current : (previous.cards || previous);
     if (Array.isArray(trick)) trick.forEach((entry, i) => {
@@ -92,8 +95,9 @@ const gameUI = {
       card('hand_' + i, value, position, permitted.has(value));
     });
     for (const [index, move] of options.entries()) {
-      if (move.card !== undefined) continue;
-      const label = move.trump !== undefined ? text('table_trump', {suit: suit(move.trump)}) :
+      if (move.card !== undefined || move.discard !== undefined) continue;
+      const label = move.trump !== undefined ? move.trump === 4 && TABLE.auction ? text('table_no_trump') :
+        text('table_trump', {suit: suit(move.trump)}) :
         move.accept === true ? text('table_accept') :
         move.bid > 0 ? text('table_bid', {n: move.bid}) : text('table_pass');
       control('option_' + index, label, move);
