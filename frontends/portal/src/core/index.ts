@@ -309,7 +309,9 @@ export class PortalStore {
     }
     guard();
     if (!Array.isArray(items)) throw new Error('Invalid game carousel response');
-    const keepTail = !more && paged && this.expandedCarouselGeneration[kind] === this.generation;
+    // The rolling New Games window can expire cards from any previously loaded page.
+    const keepTail = !more && paged && kind !== categoryKey('new') &&
+      this.expandedCarouselGeneration[kind] === this.generation;
     const refreshedIds = new Set(items.map(game => game.id));
     const games = (more ? unique([...previous, ...items]) :
       keepTail ? [...items, ...previous.filter(game => !refreshedIds.has(game.id))] : items).map(localizeGame);

@@ -3,9 +3,11 @@
 [game_carousels.json](../game_carousels.json) is the display order for the public
 Portal carousels. The order of the rows and of the entries within each row
 matters. Use IDs as the keys and current catalog names as the labels for
-reviewers. A game belongs in one row. The last row is always Miscellaneous.
-Published playable games missing from the file appear alphabetically at the
-end of Miscellaneous until the next review.
+reviewers. A game belongs in one curated row. Published playable games missing
+from the file appear alphabetically at the end of Miscellaneous, the last row.
+The first category, New Games, also shows published playable games created in
+the past seven days, newest first. It uses the original creation date and has
+no curated entries. The Portal hides the row when the window is empty.
 
 Rank new titles against their neighbors using online play where available.
 Prefer comparable plays, active players, or tournaments on the same platform
@@ -20,7 +22,7 @@ estimates for smaller titles. The sources below informed the initial order.
 - [Dominos Online Jogatina game modes and install range](https://play.google.com/store/apps/details/?id=air.com.jogatina.domino.android)
 - [Codenames Online audience](https://www.codenamesgame.com/play-online)
 
-Keep Chess, Backgammon, and Connect Four in the first three Board & Strategy
+Keep Chess, Backgammon, and Connect Four in the first three Classical Board
 Games positions. When several games serve a recognizable audience and would
 be hard to discover in the existing rows, consider adding a category before
 Miscellaneous. Compare the full published catalog with the manifest before

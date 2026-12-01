@@ -1,3 +1,4 @@
+import datetime as dt
 from types import SimpleNamespace
 from dataclasses import replace
 from unittest.mock import Mock, patch
@@ -250,7 +251,8 @@ def test_carousel_pages_share_catalog_reads_and_invalidate_on_visibility_change(
         owner = api.new_user('carousel owner')
         template = store.get_game(api.new_game(owner=owner))
         categories = game_categories()
-        featured = categories[0].game_ids[:3]
+        board_category = next(row for row in categories if row.id == 'board')
+        featured = board_category.game_ids[:3]
         # The fixture has more than one page of playable titles, with an HTML
         # game and a retired game between them in storage order.
         extra = tuple(f'carousel-{i:02}' for i in range(22))
@@ -266,10 +268,11 @@ def test_carousel_pages_share_catalog_reads_and_invalidate_on_visibility_change(
         store.clear_cache()
         root = '/v2/games/carousels'
         sections = api.ok('GET', root)
-        assert sections[0]['id'] == categories[0].id
+        assert sections[0] == {'id': 'new', 'title': 'New Games'}
+        assert sections[1] == {'id': 'board', 'title': 'Classical Board Games'}
         assert sections[-1]['title'] == 'Miscellaneous'
         with patch.object(store, '_run_query', wraps=store._run_query) as query:
-            board = api.ok('GET', f"{root}/{categories[0].id}")
+            board = api.ok('GET', f'{root}/board')
             assert [game['id'] for game in board['items']] == list(featured)
             first = api.ok('GET', f'{root}/miscellaneous')
             assert len(first['items']) == 20 and first['next_cursor']
@@ -277,7 +280,7 @@ def test_carousel_pages_share_catalog_reads_and_invalidate_on_visibility_change(
             assert len(tail['items']) == 3 and tail['next_cursor'] is None
             listed = {g['id'] for g in first['items'] + tail['items']}
             assert set(extra) <= listed and listed.isdisjoint({'retired', 'html', *featured})
-            assert api.request('GET', f"{root}/{categories[0].id}",
+            assert api.request('GET', f'{root}/board',
                                params={'cursor': first['next_cursor']}).status_code == 400
             assert api.request('GET', f'{root}/unknown').status_code == 404
 
@@ -290,9 +293,48 @@ def test_carousel_pages_share_catalog_reads_and_invalidate_on_visibility_change(
             assert sum(call.args[0] == 'games' for call in query.call_args_list) == 1
 
             store.set_game_published(featured[0], False)
-            board = api.ok('GET', f"{root}/{categories[0].id}")
+            board = api.ok('GET', f'{root}/board')
             assert [game['id'] for game in board['items']] == list(featured[1:])
             assert sum(call.args[0] == 'games' for call in query.call_args_list) == 2
+    finally:
+        api.client.close()
+        store.close()
+
+
+def test_new_games_pages_by_creation_date_and_expires_on_a_warm_catalog():
+    store = query_store()
+    api = Api(store=store)
+    try:
+        owner = api.new_user('new games owner')
+        template = store.get_game(api.new_game(owner=owner))
+        now = template.created_at + dt.timedelta(days=7)
+        for game_id, age in (
+            ('newest', dt.timedelta(hours=1)),
+            ('expiring', dt.timedelta(days=7, seconds=-1)),
+            ('edited-today', dt.timedelta(days=7)),
+            ('future', dt.timedelta(seconds=-1)),
+            ('unpublished', dt.timedelta(hours=2)),
+            ('deleted', dt.timedelta(hours=2)),
+            ('html', dt.timedelta(hours=2)),
+        ):
+            store.add_game_version(replace(
+                template, id=game_id, name=game_id, created_at=now - age, updated_at=now,
+                import_package=None if game_id == 'html' else template.import_package,
+            ))
+        store.set_game_published('unpublished', False)
+        store.delete_game('deleted')
+        api.platform._clock = lambda: now
+        path = '/v2/games/carousels/new'
+        with patch.object(store, '_run_query', wraps=store._run_query) as query:
+            first = api.ok('GET', path, params={'limit': 1})
+            assert [game['id'] for game in first['items']] == ['newest']
+            second = api.ok('GET', path, params={'cursor': first['next_cursor']})
+            assert [game['id'] for game in second['items']] == ['expiring']
+            assert second['next_cursor'] is None
+
+            now += dt.timedelta(days=7, seconds=2)
+            assert api.ok('GET', path) == {'items': [], 'next_cursor': None}
+            assert sum(call.args[0] == 'games' for call in query.call_args_list) == 1
     finally:
         api.client.close()
         store.close()

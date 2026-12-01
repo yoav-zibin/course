@@ -2,10 +2,14 @@
 
 import json
 from dataclasses import dataclass, replace
+from datetime import datetime, timedelta
 from functools import lru_cache
 from pathlib import Path
 
 from game_platform.models import Game
+
+NEW_GAMES_CATEGORY = "new"
+NEW_GAMES_WINDOW = timedelta(days=7)
 
 
 @dataclass(frozen=True)
@@ -28,6 +32,17 @@ def game_categories() -> tuple[GameCategory, ...]:
 class GameCatalog:
     games: dict[str, Game]
     rows: dict[str, tuple[str, ...]]
+
+    def category_ids(self, category: str, *, now: datetime) -> tuple[str, ...]:
+        if category != NEW_GAMES_CATEGORY:
+            return self.rows[category]
+        cutoff = now - NEW_GAMES_WINDOW
+        newest = sorted(
+            (game for game in self.games.values() if cutoff < game.created_at <= now),
+            key=lambda game: (game.created_at, game.id),
+            reverse=True,
+        )
+        return tuple(game.id for game in newest)
 
     @classmethod
     def build(cls, games):

@@ -45,7 +45,7 @@ def review(rows):
         "play counts or comparable popularity signals, add each game ID to the best-fit "
         "row in popularity order, and cite the strongest sources in the change. Consider a "
         "new category if several titles share a clear theme. Keep Miscellaneous last and "
-        "leave Chess, Backgammon, and Connect Four at the start of Board & Strategy Games.",
+        "leave Chess, Backgammon, and Connect Four at the start of Classical Board Games.",
         "",
         f"Update [the carousel manifest]({repo_main}/game_carousels.json) and follow "
         f"[the ranking guide]({repo_main}/docs/game-carousels.md).",

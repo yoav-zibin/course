@@ -2449,7 +2449,7 @@ class GamePlatform:
         catalog = self.game_catalog()
         if category not in catalog.rows:
             raise NotFoundError("game category not found")
-        ids = catalog.rows[category]
+        ids = catalog.category_ids(category, now=self._clock())
         end = start + limit
         return Page(
             [catalog.games[game_id] for game_id in ids[start:end]],
