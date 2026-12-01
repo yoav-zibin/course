@@ -43,6 +43,7 @@ HIDDEN_FIXTURES.update({
     "careers", "clue_jr", "mall_madness", "mystery_date", "pay_day",
     "diamant", "set_game",
     "comet", "keltis", "pit", "qin",
+    "acquire", "biblios", "modern_art_painting_auction", "ra",
     "anagrams", "categories_elimination", "categories_two_player", "geography", "shiritori",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",

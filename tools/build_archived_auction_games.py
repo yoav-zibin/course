@@ -5,7 +5,7 @@ import json
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 
 GAMES = {"no_thanks": "thanks", "coloretto": "colors", "for_sale": "property",
-         "high_society": "society", "medici": "cargo", "modern_art_open_auction": "art"}
+         "high_society": "society", "medici": "cargo", "modern_art_open_auction": "art", "biblios": "biblios"}
 TEXT = {
     "board_draw": STRINGS["board_draw"],
     "activity_turn": ("{name} to act", "Turno de {name}", "À {name} de jouer",
@@ -38,6 +38,8 @@ TEXT = {
     "discard_card": ("Discard card {n}", "Descartar carta {n}", "Défausser la carte {n}", "Karte {n} ablegen",
                      "Descartar carta {n}", "弃掉第 {n} 张牌", "पत्ता {n} त्यागें", "تخلص من البطاقة {n}"),
     "day": ("Round {n}", "Ronda {n}", "Manche {n}", "Runde {n}", "Rodada {n}", "第 {n} 轮", "दौर {n}", "الجولة {n}"),
+    "pick_book": ("Choose card {card}", "Elegir carta {card}", "Choisir la carte {card}", "Karte {card} wählen",
+                  "Escolher carta {card}", "选择牌 {card}", "{card} पत्ता चुनें", "اختر البطاقة {card}"),
     "offer_art": ("Offer painting {card}", "Ofrecer cuadro {card}", "Mettre en vente le tableau {card}",
                   "Gemälde {card} anbieten", "Oferecer quadro {card}", "拍卖画作 {card}", "चित्र {card} पेश करें", "اعرض اللوحة {card}"),
 }
@@ -46,7 +48,7 @@ SYMBOLS = ("◆", "●", "▲", "■", "✦", "⬟", "✚", "+2", "★")
 
 
 def rebuild(package, mode, reducer):
-    height = {"thanks": 658, "colors": 640, "property": 574, "society": 542, "cargo": 694, "art": 530}[mode]
+    height = {"thanks": 658, "colors": 640, "property": 574, "society": 542, "cargo": 694, "art": 530, "biblios": 530}[mode]
     english = package["declarative_ui"]["strings"]
     for i, locale in enumerate(LOCALES):
         strings = english if i == 0 else package["translations"][locale]["client_strings"]

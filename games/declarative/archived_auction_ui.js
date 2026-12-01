@@ -11,6 +11,7 @@ const gameUI = {
     const society = mode === 'society';
     const cargo = mode === 'cargo';
     const art = mode === 'art';
+    const books = mode === 'biblios';
     const over = state.status === 'over' || view.winners.length > 0;
     const active = !over && !state.replay && state.status === 'ongoing' && state.acting_for_player_index === view.seat;
     const key = state.move_count + ':' + view.seat;
@@ -146,16 +147,18 @@ const gameUI = {
         if (view.ships[view.seat].length+view.lot.length<=5) numericBid(view.bid+1,view.cash[view.seat]);
         control('pass',t('pass'),{pass:true});
       }
-    } else if (art) {
+    } else if (art || books) {
       const format = card => ({type:'color_'+card%5,text:BOARD.symbols[card%5]+(1+Math.floor(card/5)%3)});
       label('round',t('day',{n:view.round+1}),25,239,18,'#ffe0a3');
       if (view.lot >= 0 && view.phase === 2) cards([view.lot],'lot',315,format);
       view.pop.forEach((n,i) => label('artist_'+i,BOARD.symbols[i]+' '+n+' · '+view.market[i],28+i*120,366,17));
-      if (view.hand.length) cards(view.hand,'hand',461,format);
+      const visible = books ? view.display : view.hand;
+      if (visible.length) cards(visible,books ? 'draft' : 'hand',461,format);
       if (active) for (const option of view.choices) {
         if (option.card !== undefined) {
-          const i = view.hand.indexOf(option.card);
-          if (i >= 0) cardTarget('card_'+option.card,64+i*60,461,t('offer_art',{card:format(option.card).text}),option);
+          const i = visible.indexOf(option.card);
+          if (i >= 0) cardTarget('card_'+option.card,64+i*60,461,
+            t(books ? 'pick_book' : 'offer_art',{card:format(option.card).text}),option);
         } else if (option.bid !== undefined) control('bid_'+option.bid,t('bid',{number:option.bid}),option);
         else if (option.pass) control('pass',t('pass'),option);
       }
