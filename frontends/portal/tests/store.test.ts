@@ -681,6 +681,32 @@ test('actual Backgammon package runs through shared practice and persists a lega
     assert.deepEqual(restarted.getSnapshot().selectedMatch!.state, after.state); assert.equal(restarted.getSnapshot().game!.version, 4);
   } finally { restore(); }
 });
+test('an open local match can move with its exact in-memory rules after a cache miss', async () => {
+  browserStorage(true);
+  const game = {...JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json',import.meta.url),'utf8')),id:'local-package-miss',version:7};
+  const path = `/games/${game.id}/versions/${game.version}`;
+  let downloads = 0;
+  const restore = mockedFetch(url => {
+    if (url.pathname === `/games/${game.id}` || url.pathname === path) {
+      downloads++;
+      return game;
+    }
+  });
+  try {
+    const store = new PortalStore(testRuntime());
+    await store.bootstrap('https://local.test');
+    const match = await store.actions.startPractice(game.id,{humans:2,computers:0});
+    const repo = new AccountRepository('https://local.test');
+    await repo.mutate('visitor', data => {delete data.responses[path];});
+    assert.equal((await repo.read('visitor')).responses[path],undefined);
+    await store.actions.submitMove({cell:0});
+    assert.equal(store.getSnapshot().selectedMatch?.move_count,1);
+    const saved = await repo.read('visitor');
+    assert.equal(saved.local[match.id].move_count,1);
+    assert.equal(saved.responses[path].version,game.version);
+    assert.equal(downloads,1);
+  } finally {restore();}
+});
 test('poll refresh preserves already loaded pages and their next cursor', async () => {
   browserStorage();
   const game = (id: number) => ({ id: String(id), name: `Game ${id}`, description: '', version: 1, allowed_player_counts: [2] });

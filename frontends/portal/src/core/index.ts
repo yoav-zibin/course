@@ -1170,13 +1170,22 @@ export class PortalStore {
     if(this.state.replayIndex!==null||this.awaitingLocalHandoff(this.data.local[selected.id]))throw new Error('Return to the live board and confirm the next player is ready');
     const guard=this.capture(),owner=this.identity(),repository=this.repository;
     const started=performance.now(),packagePath=`/games/${selected.game_id}/versions/${selected.game_version}`;
+    const {game_id:gameId,game_version:version}=selected;
+    const retained=this.exactPackage(gameId,version),displayed=this.state.game;
     const apply=async(data:AccountData)=>{
       const original=data.local[selected.id];
-      if(!original||original.move_count!==selected.move_count||original.status!=='ongoing'||this.awaitingLocalHandoff(original,data))throw new Error('Local match changed. Refresh before moving.');
-      const game:Game=data.responses[packagePath]||(original.game_id===bundled.id&&original.game_version===bundled.version?bundled:undefined);
+      if(!original||original.game_id!==gameId||original.game_version!==version||
+        original.move_count!==selected.move_count||original.status!=='ongoing'||
+        this.awaitingLocalHandoff(original,data))throw new Error('Local match changed. Refresh before moving.');
+      const stored=data.responses[packagePath];
+      const packageToSave=isValidDownloadedGame(stored,gameId,version) ? stored
+        : isValidDownloadedGame(retained,gameId,version) ? retained : undefined;
+      // Cache writes can fail while the verified, pinned board remains open.
+      // Its rules are safe to run, but its localized presentation stays in memory.
+      const game=packageToSave ?? (isValidDownloadedGame(displayed,gameId,version) ? displayed : undefined);
       if(!game?.server_code)throw new Error('Download this game once before playing offline');
       const result=await this.applyPracticeTurn(original,game,move);guard();
-      return {...result,original,game};
+      return {...result,original,packageToSave};
     };
     const journal=repository.deviceTurns(owner);
     if(journal){
@@ -1200,8 +1209,8 @@ export class PortalStore {
     }
     await repository.lock(owner,async()=>{
       const acquired=performance.now(),data=await repository.read(owner),read=performance.now();
-      const {next,game,human,computer}=await apply(data);
-      data.responses[packagePath]??=game;
+      const {next,packageToSave,human,computer}=await apply(data);
+      if(packageToSave)data.responses[packagePath]=packageToSave;
       data.local[next.id]=next;await repository.write(owner,data);guard();
       const saved=performance.now();
       this.observePracticeTurn(next);this.publishData(data);

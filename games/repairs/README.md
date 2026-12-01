@@ -78,6 +78,7 @@ changed source for games whose full packages are maintained in the catalog.
 | Take-away Nim | 4 | `ff4a4668-8ec4-4274-b2d3-508cc64b282c` |
 | Domineering | 4 | `a5275b2a-5fab-4d10-ad98-722537e06f94` |
 | Shut the Box | 6 | `6f5251ee-c77b-4273-9c96-3768895698ee` |
+| Ship, Captain, and Crew | 5 | `4e0269b3-aab1-431d-b0da-cfd04c94a0f6` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
