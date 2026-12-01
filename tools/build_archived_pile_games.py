@@ -4,7 +4,9 @@ import json
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS
 
-GAMES = {"bastra": ("capture", None), "last_card": ("shed", 12), "macau": ("shed", 12),
+CHOICE_GAMES = {"escoba", "cuarenta"}
+GAMES = {"escoba": ("escoba", None), "cuarenta": ("cuarenta", None),
+         "bastra": ("capture", None), "last_card": ("shed", 12), "macau": ("shed", 12),
          "one_card": ("shed", 5), "tablanette": ("capture", None), "whot": ("whot", None),
          "zwickern": ("capture", None)}
 TEXT = {
@@ -29,18 +31,26 @@ def rebuild(kind, package, source):
     for i, locale in enumerate(LOCALES):
         strings = english if locale == "en" else package["translations"][locale]["client_strings"]
         strings.update({key: entries[i] for key, entries in TEXT.items()})
-    height = 563 if mode == "capture" else 491
+    height = 563 if mode == "capture" else 552 if kind in CHOICE_GAMES else 491
     settings = {"kind": mode, "wild": wild}
+    if kind in CHOICE_GAMES:
+        rank_values = dict(zip("1234567JHK" if kind == "escoba" else "A234567",
+                               range(1, 11 if kind == "escoba" else 8), strict=True))
+        settings.update(values=rank_values)
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
         "viewport": {"width": 620, "height": height},
         "boards": [
-            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 620, "height": height,
+            {"id": "table" if kind in CHOICE_GAMES else "main", "kind": "free", "x": 0, "y": 0, "width": 620, "height": height,
              "color": "#243b41", "line_color": "#243b41"},
             {"id": "felt", "kind": "zone", "x": 17, "y": 138, "width": 586,
-             "height": 204 if mode == "capture" else 128, "color": "#36565a", "line_color": "#867758"},
+             "height": 204 if mode == "capture" or kind in CHOICE_GAMES else 128, "color": "#36565a", "line_color": "#867758"},
         ],
         "piece_types": {
+            **({
+                "hint": {"shape": "rect", "width": 71, "height": 76, "color": "#98c3aa"},
+                "selected": {"shape": "rect", "width": 73, "height": 78, "color": "#f1cd80"},
+            } if kind in CHOICE_GAMES else {}),
             "red": {"shape": "card", "width": 65, "height": 70, "font_size": 24,
                     "color": "#fff1d6", "text_color": "#963941"},
             "dark": {"shape": "card", "width": 65, "height": 70, "font_size": 24,
@@ -57,13 +67,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=list(GAMES))
     args = parser.parse_args()
-    source = (PACKAGES / "archived_pile_ui.js").read_text(encoding="utf-8")
     for kind in args.games:
         if kind not in GAMES:
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        rebuild(kind, package, source)
+        renderer = "archived_capture_ui.js" if kind in CHOICE_GAMES else "archived_pile_ui.js"
+        rebuild(kind, package, (PACKAGES / renderer).read_text(encoding="utf-8"))
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

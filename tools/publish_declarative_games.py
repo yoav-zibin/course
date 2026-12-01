@@ -277,6 +277,43 @@ def _rummy_event(ui, message, frame, move):
     return None
 
 
+def _capture_cards_event(ui, message, frame, move):
+    """Select the hand card and table cards shown for the authoritative move."""
+    def tap(current, identifier):
+        event = {"type": "tap", "id": identifier}
+        if event not in offered_events(current["scene"]):
+            return None
+        return ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                         current.get("local_state"))
+
+    card = move.get("card")
+    if not isinstance(card, str):
+        return None
+    local = frame.get("local_state") or {}
+    if local.get("card"):
+        frame = tap(frame, "clear_selection")
+        if frame is None:
+            return None
+    frame = tap(frame, "capture_hand_" + card)
+    if frame is None:
+        return None
+    table = message["view"]["table"]
+    for target in move.get("take", []):
+        if target not in table:
+            return None
+        current_page = frame["local_state"]["page"]
+        target_page = table.index(target) // 14
+        for _ in range(abs(target_page - current_page)):
+            frame = tap(frame, "table_next" if current_page < target_page else "table_prev")
+            if frame is None:
+                return None
+        frame = tap(frame, "capture_take_" + target)
+        if frame is None:
+            return None
+    frame = tap(frame, "capture_confirm" if move.get("take") else "capture_trail")
+    return frame if frame and frame.get("make_move") == move else None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -304,6 +341,11 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     if any(target["id"].startswith("from_0_") or target["id"].startswith("from_1_")
            for target in frame["scene"].get("targets", ())):
         match = _board_route_event(ui, message, frame, move)
+        if match is not None:
+            return match
+    if isinstance(move, dict) and any(target["id"].startswith("capture_hand_")
+                                     for target in frame["scene"].get("targets", ())):
+        match = _capture_cards_event(ui, message, frame, move)
         if match is not None:
             return match
     likely_ids = set()
