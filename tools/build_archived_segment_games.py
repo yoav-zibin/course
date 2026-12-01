@@ -21,9 +21,9 @@ def bridg_it_edges():
 
 def rebuild(kind, package, source):
     join = kind == "join_five"
-    width, height, side = 602, 709 if join else 677, 538
-    settings = {"kind": kind, "left": 32, "top": 122, "unit": 22 if join else 95,
-                "margin": 16 if join else 31}
+    width, height, side = 602, 709 if join else 677, 528 if join else 538
+    settings = {"kind": kind, "left": 37 if join else 32, "top": 127 if join else 122, "unit": 22 if join else 95,
+                "margin": 11 if join else 31}
     if not join:
         settings["edges"] = bridg_it_edges()
     english = package["declarative_ui"]["strings"]
@@ -36,7 +36,8 @@ def rebuild(kind, package, source):
         "boards": [
             {"id": "backdrop", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
              "color": "#293743", "line_color": "#293743"},
-            {"id": "field", "kind": "free", "x": settings["left"], "y": settings["top"], "width": side,
+            {"id": "field", "kind": "grid" if join else "free",
+             **({"rows": 24, "columns": 24, "alternate_color": "#66565c"} if join else {}), "x": settings["left"], "y": settings["top"], "width": side,
              "height": side, "color": "#5a4b53" if join else "#344954", "line_color": "#997e70"},
         ],
         "piece_types": {

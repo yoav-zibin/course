@@ -137,7 +137,7 @@ const gameUI = {
       }
       for (const [point, original] of boardState.entries()) {
         const aiming = mode === 'amazons' && local.path.length === 2;
-        const value = aiming && point === local.path[0] ? 0 :
+        const value = mode === 'phalanx' ? original + 1 : aiming && point === local.path[0] ? 0 :
           aiming && point === local.path[1] ? boardState[local.path[0]] : original;
         if (geometry && value === '#') continue;
         const pos = position(point);
@@ -163,7 +163,7 @@ const gameUI = {
           if (mode === 'tower') {
             piece(`man_${point}`, value[0].toLowerCase() === 'a' ? 'light_man' : 'dark_man', board, pos,
               {text: (value[0] === value[0].toUpperCase() ? '◆' : '') + (value.length > 1 ? value.length : '')});
-          } else if (mode === 'runners') {
+          } else if (mode === 'runners' || mode === 'phalanx') {
             piece(`man_${point}`, value === 1 ? 'light_man' : 'dark_man', board, pos);
           } else if (mode === 'amazons') {
             if (value === 3) piece(`block_${point}`, 'arrow_block', board, pos, {text: '×'});
@@ -204,7 +204,8 @@ const gameUI = {
         const code = move.promo || (typeof move.promote === 'string' ? move.promote :
           move.promote ? '.PNBRQKCA'[move.promote] : '');
         const choice = move.gate ? text('chess_gate', {piece: reserveName(move.gate)}) :
-          code ? text('chess_promote', {piece: code}) : text('chess_play');
+          code ? text('chess_promote', {piece: code}) :
+            mode === 'phalanx' ? text('phalanx_size', {count: move.count}) : text('chess_play');
         control(`choose_${i}`, choice);
       }
       if (destinationCells.size) label('continue', text(mode === 'amazons' ? 'arrow_prompt' : 'chess_continue'), 22, height - 29, 18);

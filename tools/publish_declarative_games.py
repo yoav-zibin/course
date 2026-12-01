@@ -372,6 +372,15 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
         match = _segment_event(ui, message, frame, move)
         if match is not None:
             return match
+    if isinstance(move, dict) and "jump" in move and {"type": "tap", "id": "football"} in offered_events(frame["scene"]):
+        aiming = ui.reduce({"type": "ui_event", "state_changed": message, "event": {"type": "tap", "id": "football"}},
+                           frame.get("local_state"))
+        jump = {"type": "tap", "id": f"jump_{move['jump']}"}
+        if jump in offered_events(aiming["scene"]):
+            match = ui.reduce({"type": "ui_event", "state_changed": message, "event": jump},
+                              aiming.get("local_state"))
+            if match.get("make_move") == move:
+                return match
     likely_ids = set()
     if isinstance(move, dict):
         likely_ids.add("_".join(f"{key}_{value}" for key, value in move.items()))

@@ -28,7 +28,7 @@ NUMERIC_CHESS = {
 }
 OTHER_BOARDS = {
     "bashni": (8, 8), "halma": (10, 10), "game_of_the_amazons": (10, 10),
-    "kharbaga": (5, 5), "terrace": (8, 8),
+    "kharbaga": (5, 5), "terrace": (8, 8), "epaminondas": (14, 12),
 }
 DRAW_CONTROLS = {"embassy_chess": "embassy", "los_alamos_chess": "los", "three_check_chess": "three"}
 GEOMETRY = {"circular_chess": "ring", "hexagonal_chess": "hex"}
@@ -65,6 +65,8 @@ SEIRAWAN_TEXT = {
     "chess_reserves": ("Reserves · {pieces}", "Reserva · {pieces}", "Réserve · {pieces}", "Reserve · {pieces}",
                        "Reserva · {pieces}", "后备 · {pieces}", "आरक्षित मोहरे · {pieces}", "الاحتياط · {pieces}"),
 }
+PHALANX_SIZE = ("Move {count} stones", "Mover {count} fichas", "Déplacer {count} pions", "{count} Steine ziehen",
+                "Mover {count} peças", "移动 {count} 枚棋子", "{count} गोटियाँ चलाएँ", "حرّك {count} قطع")
 TERRACE_PALETTE = ("#606b65", "#75857c", "#8a9a85", "#a4a889", "#bbba94", "#c6bd9a", "#d6c9a4", "#e2d4ae")
 RESIGN = ("Confirm resignation", "Confirmar abandono", "Confirmer l’abandon", "Aufgabe bestätigen", "Confirmar desistência", "确认认输", "हार मानने की पुष्टि करें", "أكّد الاستسلام")
 CHESS_INSTRUCTIONS = (
@@ -93,7 +95,9 @@ def rebuild(kind, package, source, assets):
     columns, rows = GAMES[kind]
     mode = ("draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else
             "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
-    if kind == "kharbaga":
+    if kind == "epaminondas":
+        mode = "phalanx"
+    elif kind == "kharbaga":
         mode = "lattice"
     elif kind == "terrace":
         mode = "terrace"
@@ -150,6 +154,8 @@ def rebuild(kind, package, source, assets):
             strings["chess_resign_confirm"] = RESIGN[i]
         if mode == "amazons":
             strings.update(arrow_target=ARROW_LABEL[i], arrow_prompt=ARROW_PROMPT[i])
+        if mode == "phalanx":
+            strings["phalanx_size"] = PHALANX_SIZE[i]
         if kind == "seirawan_chess":
             strings.update({key: words[i] for key, words in SEIRAWAN_TEXT.items()})
         if loc == "en":

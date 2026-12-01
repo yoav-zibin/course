@@ -44,10 +44,6 @@ const gameUI = {
         const move = legal.find(([, a, b]) => (a === end && b === local.from) || (b === end && a === local.from));
         if (move) makeMove = {segment: move[0]};
       }
-      for (let row = 0; row < size; row++) {
-        path('rank_' + row, point(0, row), point(size-1, row), '#775f5c', 1);
-        path('file_' + row, point(row, 0), point(row, size-1), '#775f5c', 1);
-      }
       for (const [i, [a, b, by]] of (view.drawn || []).entries()) path('line_' + i, at(a), at(b), colors[by], 3);
       for (const [index, value] of (view.dots || '').split('').entries()) {
         if (value === '1') dot('dot_' + index, index === view.last?.add ? 'new_dot' : 'dot', at(index));
