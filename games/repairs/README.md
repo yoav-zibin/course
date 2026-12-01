@@ -99,6 +99,7 @@ match winner.
 | Senet | 6 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
 | Crownfields | 3 | `3aa17272-bb44-48a2-8396-f59b3fe66304` |
 | Crazy Eights | 4 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
+| Dots and Boxes | 6 | `ee37f000-e93c-4454-ae5b-32bc0d215ab0` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -107,6 +108,10 @@ two-space indentation and a trailing newline. For Checkers, write the first
 image’s SVG to `cover.svg`. For Tic-Tac-Toe, serialize
 `declarative_ui.piece_types` to `piece_types.json` and the
 `all_state_public` field to `metadata.json`.
+For the Dots and Boxes and Blackjack results patches, extract
+`declarative_ui.strings` to `strings.json` and the authored translations
+to `translations.json`. Sort object keys for these two files and omit the
+synthesized English translation.
 For the other patches, extract the matching fields for the files listed in the diff.
 Serialize JSON with two-space indentation and unescaped Unicode.
 For the Go, Snakes and Ladders, and Cee-lo patches, sort JSON object keys.
