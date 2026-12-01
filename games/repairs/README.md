@@ -93,6 +93,7 @@ match winner.
 | Snakes and Ladders | 5 | `d01a55a5-c2d9-4f97-b727-efebdbe518f9` |
 | Cee-lo | 6 | `d5abb712-1eff-464a-9d1c-2dc4e9d1c15a` |
 | Aurora Stations | 5 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
+| Aurora Stations | 6 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
