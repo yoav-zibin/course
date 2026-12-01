@@ -52,6 +52,7 @@ HIDDEN_FIXTURES.update({
     "binokel", "bura", "julepe", "mouche", "ninety_nine_trick", "ruff_and_honours", "tarocchi",
     "elfer_raus", "speed", "spit",
     "cabo", "golf_face_up_columns", "schwimmen",
+    "goita", "nain_jaune", "spellbinder", "the_little_orchard", "yahtzee",
     "anagrams", "categories_elimination", "categories_two_player", "geography", "shiritori",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",

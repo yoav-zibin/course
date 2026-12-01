@@ -1,0 +1,1651 @@
+{
+  "name": "Spellbinder",
+  "description": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+  "ui_instructions": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "history": [
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ]
+          ],
+          "hp": [
+            6,
+            6
+          ],
+          "pending": 7,
+          "round": 0,
+          "seat": 1,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "choices": [],
+          "history": [
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ]
+          ],
+          "hp": [
+            6,
+            6
+          ],
+          "round": 0,
+          "seat": 1,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "choices": [
+            {
+              "gesture": 0
+            },
+            {
+              "gesture": 1
+            },
+            {
+              "gesture": 2
+            },
+            {
+              "gesture": 3
+            },
+            {
+              "gesture": 4
+            },
+            {
+              "gesture": 5
+            },
+            {
+              "gesture": 6
+            },
+            {
+              "gesture": 7
+            },
+            {
+              "gesture": 8
+            },
+            {
+              "gesture": 9
+            },
+            {
+              "gesture": 10
+            },
+            {
+              "gesture": 11
+            },
+            {
+              "gesture": 12
+            },
+            {
+              "gesture": 13
+            },
+            {
+              "gesture": 14
+            },
+            {
+              "gesture": 15
+            },
+            {
+              "gesture": 16
+            },
+            {
+              "gesture": 17
+            },
+            {
+              "gesture": 18
+            },
+            {
+              "gesture": 19
+            },
+            {
+              "gesture": 20
+            },
+            {
+              "gesture": 21
+            },
+            {
+              "gesture": 22
+            },
+            {
+              "gesture": 23
+            },
+            {
+              "gesture": 24
+            },
+            {
+              "gesture": 25
+            },
+            {
+              "gesture": 26
+            },
+            {
+              "gesture": 27
+            },
+            {
+              "gesture": 28
+            },
+            {
+              "gesture": 29
+            },
+            {
+              "gesture": 30
+            },
+            {
+              "gesture": 31
+            },
+            {
+              "gesture": 32
+            },
+            {
+              "gesture": 33
+            },
+            {
+              "gesture": 34
+            },
+            {
+              "gesture": 35
+            }
+          ],
+          "history": [
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ]
+          ],
+          "hp": [
+            6,
+            6
+          ],
+          "round": 0,
+          "seat": 1,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "gesture": 7
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "history": [
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ]
+          ],
+          "hp": [
+            6,
+            6
+          ],
+          "pending": -1,
+          "round": 0,
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "choices": [
+            {
+              "gesture": 0
+            },
+            {
+              "gesture": 1
+            },
+            {
+              "gesture": 2
+            },
+            {
+              "gesture": 3
+            },
+            {
+              "gesture": 4
+            },
+            {
+              "gesture": 5
+            },
+            {
+              "gesture": 6
+            },
+            {
+              "gesture": 7
+            },
+            {
+              "gesture": 8
+            },
+            {
+              "gesture": 9
+            },
+            {
+              "gesture": 10
+            },
+            {
+              "gesture": 11
+            },
+            {
+              "gesture": 12
+            },
+            {
+              "gesture": 13
+            },
+            {
+              "gesture": 14
+            },
+            {
+              "gesture": 15
+            },
+            {
+              "gesture": 16
+            },
+            {
+              "gesture": 17
+            },
+            {
+              "gesture": 18
+            },
+            {
+              "gesture": 19
+            },
+            {
+              "gesture": 20
+            },
+            {
+              "gesture": 21
+            },
+            {
+              "gesture": 22
+            },
+            {
+              "gesture": 23
+            },
+            {
+              "gesture": 24
+            },
+            {
+              "gesture": 25
+            },
+            {
+              "gesture": 26
+            },
+            {
+              "gesture": 27
+            },
+            {
+              "gesture": 28
+            },
+            {
+              "gesture": 29
+            },
+            {
+              "gesture": 30
+            },
+            {
+              "gesture": 31
+            },
+            {
+              "gesture": 32
+            },
+            {
+              "gesture": 33
+            },
+            {
+              "gesture": 34
+            },
+            {
+              "gesture": 35
+            }
+          ],
+          "history": [
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ]
+          ],
+          "hp": [
+            6,
+            6
+          ],
+          "round": 0,
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "choices": [],
+          "history": [
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ]
+          ],
+          "hp": [
+            6,
+            6
+          ],
+          "round": 0,
+          "seat": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 5,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "history": [
+            [
+              "SDW",
+              "SDW"
+            ],
+            [
+              "FPS",
+              "FPS"
+            ]
+          ],
+          "hp": [
+            6,
+            4
+          ],
+          "pending": -1,
+          "round": 3,
+          "seat": 0,
+          "winners": []
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "choices": [],
+          "history": [
+            [
+              "SDW",
+              "SDW"
+            ],
+            [
+              "FPS",
+              "FPS"
+            ]
+          ],
+          "hp": [
+            6,
+            4
+          ],
+          "round": 3,
+          "seat": 0,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "choices": [
+            {
+              "gesture": 0
+            },
+            {
+              "gesture": 1
+            },
+            {
+              "gesture": 2
+            },
+            {
+              "gesture": 3
+            },
+            {
+              "gesture": 4
+            },
+            {
+              "gesture": 5
+            },
+            {
+              "gesture": 6
+            },
+            {
+              "gesture": 7
+            },
+            {
+              "gesture": 8
+            },
+            {
+              "gesture": 9
+            },
+            {
+              "gesture": 10
+            },
+            {
+              "gesture": 11
+            },
+            {
+              "gesture": 12
+            },
+            {
+              "gesture": 13
+            },
+            {
+              "gesture": 14
+            },
+            {
+              "gesture": 15
+            },
+            {
+              "gesture": 16
+            },
+            {
+              "gesture": 17
+            },
+            {
+              "gesture": 18
+            },
+            {
+              "gesture": 19
+            },
+            {
+              "gesture": 20
+            },
+            {
+              "gesture": 21
+            },
+            {
+              "gesture": 22
+            },
+            {
+              "gesture": 23
+            },
+            {
+              "gesture": 24
+            },
+            {
+              "gesture": 25
+            },
+            {
+              "gesture": 26
+            },
+            {
+              "gesture": 27
+            },
+            {
+              "gesture": 28
+            },
+            {
+              "gesture": 29
+            },
+            {
+              "gesture": 30
+            },
+            {
+              "gesture": 31
+            },
+            {
+              "gesture": 32
+            },
+            {
+              "gesture": 33
+            },
+            {
+              "gesture": 34
+            },
+            {
+              "gesture": 35
+            }
+          ],
+          "history": [
+            [
+              "SDW",
+              "SDW"
+            ],
+            [
+              "FPS",
+              "FPS"
+            ]
+          ],
+          "hp": [
+            6,
+            4
+          ],
+          "round": 3,
+          "seat": 0,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "gesture": 7
+        },
+        "name": "intermediate move",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "history": [
+            [
+              "SD",
+              "SD"
+            ],
+            [
+              "FP",
+              "FP"
+            ]
+          ],
+          "hp": [
+            6,
+            4
+          ],
+          "pending": 21,
+          "round": 2,
+          "seat": 1,
+          "winners": []
+        },
+        "view_of_mover": {
+          "choices": [
+            {
+              "gesture": 0
+            },
+            {
+              "gesture": 1
+            },
+            {
+              "gesture": 2
+            },
+            {
+              "gesture": 3
+            },
+            {
+              "gesture": 4
+            },
+            {
+              "gesture": 5
+            },
+            {
+              "gesture": 6
+            },
+            {
+              "gesture": 7
+            },
+            {
+              "gesture": 8
+            },
+            {
+              "gesture": 9
+            },
+            {
+              "gesture": 10
+            },
+            {
+              "gesture": 11
+            },
+            {
+              "gesture": 12
+            },
+            {
+              "gesture": 13
+            },
+            {
+              "gesture": 14
+            },
+            {
+              "gesture": 15
+            },
+            {
+              "gesture": 16
+            },
+            {
+              "gesture": 17
+            },
+            {
+              "gesture": 18
+            },
+            {
+              "gesture": 19
+            },
+            {
+              "gesture": 20
+            },
+            {
+              "gesture": 21
+            },
+            {
+              "gesture": 22
+            },
+            {
+              "gesture": 23
+            },
+            {
+              "gesture": 24
+            },
+            {
+              "gesture": 25
+            },
+            {
+              "gesture": 26
+            },
+            {
+              "gesture": 27
+            },
+            {
+              "gesture": 28
+            },
+            {
+              "gesture": 29
+            },
+            {
+              "gesture": 30
+            },
+            {
+              "gesture": 31
+            },
+            {
+              "gesture": 32
+            },
+            {
+              "gesture": 33
+            },
+            {
+              "gesture": 34
+            },
+            {
+              "gesture": 35
+            }
+          ],
+          "history": [
+            [
+              "SD",
+              "SD"
+            ],
+            [
+              "FP",
+              "FP"
+            ]
+          ],
+          "hp": [
+            6,
+            4
+          ],
+          "round": 2,
+          "seat": 1,
+          "winners": []
+        },
+        "view_of_other": {
+          "choices": [],
+          "history": [
+            [
+              "SD",
+              "SD"
+            ],
+            [
+              "FP",
+              "FP"
+            ]
+          ],
+          "hp": [
+            6,
+            4
+          ],
+          "round": 2,
+          "seat": 1,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 9,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u1": 0
+        },
+        "expected_state": {
+          "history": [
+            [
+              "WFP",
+              "WFP"
+            ],
+            [
+              "SDP",
+              "SDP"
+            ]
+          ],
+          "hp": [
+            4,
+            0
+          ],
+          "pending": -1,
+          "round": 5,
+          "seat": 0,
+          "winners": [
+            0
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "choices": [],
+          "history": [
+            [
+              "WFP",
+              "WFP"
+            ],
+            [
+              "SDP",
+              "SDP"
+            ]
+          ],
+          "hp": [
+            4,
+            0
+          ],
+          "round": 5,
+          "seat": 0,
+          "winners": [
+            0
+          ]
+        },
+        "expected_view_of_other": {
+          "choices": [],
+          "history": [
+            [
+              "WFP",
+              "WFP"
+            ],
+            [
+              "SDP",
+              "SDP"
+            ]
+          ],
+          "hp": [
+            4,
+            0
+          ],
+          "round": 5,
+          "seat": 0,
+          "winners": [
+            0
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "gesture": 0
+        },
+        "name": "terminal move",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "history": [
+            [
+              "DWF",
+              "DWF"
+            ],
+            [
+              "PSD",
+              "PSD"
+            ]
+          ],
+          "hp": [
+            4,
+            4
+          ],
+          "pending": 0,
+          "round": 4,
+          "seat": 1,
+          "winners": []
+        },
+        "view_of_mover": {
+          "choices": [
+            {
+              "gesture": 0
+            },
+            {
+              "gesture": 1
+            },
+            {
+              "gesture": 2
+            },
+            {
+              "gesture": 3
+            },
+            {
+              "gesture": 4
+            },
+            {
+              "gesture": 5
+            },
+            {
+              "gesture": 6
+            },
+            {
+              "gesture": 7
+            },
+            {
+              "gesture": 8
+            },
+            {
+              "gesture": 9
+            },
+            {
+              "gesture": 10
+            },
+            {
+              "gesture": 11
+            },
+            {
+              "gesture": 12
+            },
+            {
+              "gesture": 13
+            },
+            {
+              "gesture": 14
+            },
+            {
+              "gesture": 15
+            },
+            {
+              "gesture": 16
+            },
+            {
+              "gesture": 17
+            },
+            {
+              "gesture": 18
+            },
+            {
+              "gesture": 19
+            },
+            {
+              "gesture": 20
+            },
+            {
+              "gesture": 21
+            },
+            {
+              "gesture": 22
+            },
+            {
+              "gesture": 23
+            },
+            {
+              "gesture": 24
+            },
+            {
+              "gesture": 25
+            },
+            {
+              "gesture": 26
+            },
+            {
+              "gesture": 27
+            },
+            {
+              "gesture": 28
+            },
+            {
+              "gesture": 29
+            },
+            {
+              "gesture": 30
+            },
+            {
+              "gesture": 31
+            },
+            {
+              "gesture": 32
+            },
+            {
+              "gesture": 33
+            },
+            {
+              "gesture": 34
+            },
+            {
+              "gesture": 35
+            }
+          ],
+          "history": [
+            [
+              "DWF",
+              "DWF"
+            ],
+            [
+              "PSD",
+              "PSD"
+            ]
+          ],
+          "hp": [
+            4,
+            4
+          ],
+          "round": 4,
+          "seat": 1,
+          "winners": []
+        },
+        "view_of_other": {
+          "choices": [],
+          "history": [
+            [
+              "DWF",
+              "DWF"
+            ],
+            [
+              "PSD",
+              "PSD"
+            ]
+          ],
+          "hp": [
+            4,
+            4
+          ],
+          "round": 4,
+          "seat": 1,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "gesture": {
+          "maximum": 35,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "gesture"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "history": {
+          "items": {
+            "items": {
+              "maxLength": 3,
+              "type": "string"
+            },
+            "maxItems": 2,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "hp": {
+          "items": {
+            "maximum": 6,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "pending": {
+          "maximum": 35,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "round": {
+          "maximum": 16,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "winners",
+        "hp",
+        "round",
+        "history",
+        "pending"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choices": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "gesture": {
+                "maximum": 35,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "gesture"
+            ],
+            "type": "object"
+          },
+          "maxItems": 216,
+          "type": "array"
+        },
+        "history": {
+          "items": {
+            "items": {
+              "maxLength": 3,
+              "type": "string"
+            },
+            "maxItems": 2,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "hp": {
+          "items": {
+            "maximum": 6,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "round": {
+          "maximum": 16,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "winners",
+        "hp",
+        "round",
+        "history",
+        "choices"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.</p>",
+    "text": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "server_code": "\nfunction result(s,ctx,scores){\n const top=Math.max(...scores);\n s.winners=scores.flatMap((v,i)=>v===top?[i]:[]);\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n const paid=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n const payees=paid.length?paid:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(payees.map((p,i)=>[p.id,Math.floor(ctx.pot/payees.length)+Number(i<ctx.pot%payees.length)]))};\n}\nconst turn=(s,ctx)=>({state:s,turn:[ctx.players[s.seat].id]});\nfunction assertMove(s,id,m,ctx,options){\n if(!m||s.winners.length||ctx.players[s.seat].id!==id||Object.keys(m).length!==1||!options.some(x=>Object.keys(x).every(k=>x[k]===m[k])))throw new InvalidMove(\"Choose a legal move on your turn.\");\n}\n\nconst gestures=[\"P\",\"S\",\"D\",\"W\",\"F\",\"C\"];\nfunction choices(){return Array.from({length:36},(_,gesture)=>({gesture}));}\nfunction resolve(hands){\n const spells=hands;\n return [Number(spells.some(sequence=>sequence.endsWith(\"PP\"))),spells.reduce((v,x)=>v+(x.endsWith(\"SD\")?1:x===\"WFP\"?2:0),0)];\n}\nconst game={\n newMatch(ctx){return turn({seat:0,round:0,hp:[6,6],history:[[\"\",\"\"],[\"\",\"\"]],pending:-1,winners:[]},ctx);},\n applyMove(s,id,m,ctx){\n assertMove(s,id,m,ctx,choices());\n if(!s.seat)return turn({...s,seat:1,pending:m.gesture},ctx);\n const history=[s.pending,m.gesture].map((g,i)=>[Math.floor(g/6),g%6].map((v,h)=>(s.history[i][h]+gestures[v]).slice(-3)));\n const spells=history.map(resolve),hp=s.hp.map((v,i)=>Math.max(0,v-(spells[i][0]?0:spells[1-i][1])));\n const state={seat:0,round:s.round+1,hp,history,pending:-1,winners:[]};\n return hp.includes(0)||state.round===16?result(state,ctx,hp):turn(state,ctx);\n },\n viewFor(s,id,ctx){const {pending,...pub}=s;return {...pub,choices:ctx.players[s.seat].id===id&&!s.winners.length?choices():[]};},\n computerMove(s,id,ctx){const sequence=[7,14,21,28,0,7,14,0];return {gesture:sequence[(s.round+(s.seat?3:0))%sequence.length]};},\n randomMove(s,id,ctx){return {gesture:Math.floor(ctx.random()*36)};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Spellbinder",
+      "short_description": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "game_logic_rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "game_ui_rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "tutorial_strings": {
+        "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health."
+      },
+      "client_strings": {
+        "cards": "البطاقات: {cards}",
+        "pile": "الكومة: {cards}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "title": "Spellbinder",
+        "turn": "دور {name}",
+        "winners": "الفائز: {names}",
+        "table_wins": "فاز {name}",
+        "table_draw": "تعادل",
+        "table_turn": "دورك",
+        "table_wait": "بانتظار {name}",
+        "table_hand": "يدك",
+        "table_previous": "الأوراق السابقة",
+        "table_more": "أوراق أخرى",
+        "table_lead": "ابدأ بأي رتبة",
+        "table_need": "الرتبة التالية · {rank}",
+        "hand_left": "اليد اليسرى",
+        "hand_right": "اليد اليمنى",
+        "cast": "أكّد الإشارتين",
+        "shield": "درع",
+        "missile": "مقذوف",
+        "wounds": "جروح خفيفة"
+      }
+    },
+    "de": {
+      "display_name": "Spellbinder",
+      "short_description": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "game_logic_rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "game_ui_rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "tutorial_strings": {
+        "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health."
+      },
+      "client_strings": {
+        "cards": "Karten: {cards}",
+        "pile": "Stapel: {cards}",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "title": "Spellbinder",
+        "turn": "{name} ist am Zug",
+        "winners": "Gewonnen: {names}",
+        "table_wins": "{name} gewinnt",
+        "table_draw": "Unentschieden",
+        "table_turn": "Du bist dran",
+        "table_wait": "Warte auf {name}",
+        "table_hand": "Deine Hand",
+        "table_previous": "Vorherige Karten",
+        "table_more": "Weitere Karten",
+        "table_lead": "Beliebigen Rang ausspielen",
+        "table_need": "Nächster Rang · {rank}",
+        "hand_left": "Linke Hand",
+        "hand_right": "Rechte Hand",
+        "cast": "Gesten bestätigen",
+        "shield": "Schild",
+        "missile": "Geschoss",
+        "wounds": "Leichte Wunden"
+      }
+    },
+    "es": {
+      "display_name": "Spellbinder",
+      "short_description": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "game_logic_rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "game_ui_rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "tutorial_strings": {
+        "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "pile": "Pila: {cards}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "title": "Spellbinder",
+        "turn": "Turno de {name}",
+        "winners": "Gana: {names}",
+        "table_wins": "Gana {name}",
+        "table_draw": "Empate",
+        "table_turn": "Tu turno",
+        "table_wait": "Esperando a {name}",
+        "table_hand": "Tu mano",
+        "table_previous": "Cartas anteriores",
+        "table_more": "Más cartas",
+        "table_lead": "Abre con cualquier valor",
+        "table_need": "Siguiente valor · {rank}",
+        "hand_left": "Mano izquierda",
+        "hand_right": "Mano derecha",
+        "cast": "Confirmar gestos",
+        "shield": "Escudo",
+        "missile": "Proyectil",
+        "wounds": "Heridas leves"
+      }
+    },
+    "fr": {
+      "display_name": "Spellbinder",
+      "short_description": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "game_logic_rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "game_ui_rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "tutorial_strings": {
+        "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health."
+      },
+      "client_strings": {
+        "cards": "Cartes : {cards}",
+        "pile": "Pile : {cards}",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "title": "Spellbinder",
+        "turn": "Tour de {name}",
+        "winners": "Victoire : {names}",
+        "table_wins": "{name} gagne",
+        "table_draw": "Match nul",
+        "table_turn": "À vous",
+        "table_wait": "En attente de {name}",
+        "table_hand": "Votre main",
+        "table_previous": "Cartes précédentes",
+        "table_more": "Autres cartes",
+        "table_lead": "Ouvrez avec toute valeur",
+        "table_need": "Valeur suivante · {rank}",
+        "hand_left": "Main gauche",
+        "hand_right": "Main droite",
+        "cast": "Valider les gestes",
+        "shield": "Bouclier",
+        "missile": "Projectile",
+        "wounds": "Blessures légères"
+      }
+    },
+    "hi": {
+      "display_name": "Spellbinder",
+      "short_description": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "game_logic_rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "game_ui_rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "tutorial_strings": {
+        "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health."
+      },
+      "client_strings": {
+        "cards": "पत्ते: {cards}",
+        "pile": "ढेर: {cards}",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "title": "Spellbinder",
+        "turn": "{name} की बारी",
+        "winners": "विजेता: {names}",
+        "table_wins": "{name} जीते",
+        "table_draw": "ड्रॉ",
+        "table_turn": "आपकी बारी",
+        "table_wait": "{name} की प्रतीक्षा",
+        "table_hand": "आपके पत्ते",
+        "table_previous": "पिछले पत्ते",
+        "table_more": "और पत्ते",
+        "table_lead": "किसी भी रैंक से शुरू करें",
+        "table_need": "अगला रैंक · {rank}",
+        "hand_left": "बायाँ हाथ",
+        "hand_right": "दायाँ हाथ",
+        "cast": "इशारे पक्के करें",
+        "shield": "ढाल",
+        "missile": "प्रक्षेप्य",
+        "wounds": "हल्के घाव"
+      }
+    },
+    "pt": {
+      "display_name": "Spellbinder",
+      "short_description": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "game_logic_rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "game_ui_rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "tutorial_strings": {
+        "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "pile": "Pilha: {cards}",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "title": "Spellbinder",
+        "turn": "Vez de {name}",
+        "winners": "Vitória: {names}",
+        "table_wins": "{name} vence",
+        "table_draw": "Empate",
+        "table_turn": "Sua vez",
+        "table_wait": "Esperando {name}",
+        "table_hand": "Sua mão",
+        "table_previous": "Cartas anteriores",
+        "table_more": "Mais cartas",
+        "table_lead": "Saia com qualquer valor",
+        "table_need": "Próximo valor · {rank}",
+        "hand_left": "Mão esquerda",
+        "hand_right": "Mão direita",
+        "cast": "Confirmar gestos",
+        "shield": "Escudo",
+        "missile": "Projétil",
+        "wounds": "Ferimentos leves"
+      }
+    },
+    "zh": {
+      "display_name": "Spellbinder",
+      "short_description": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "game_logic_rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "game_ui_rules": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.",
+      "tutorial_strings": {
+        "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health.": "Short Waving Hands duel. Each wizard secretly chooses a gesture for each hand. PP casts Shield, SD casts Missile, and WFP casts Cause Light Wounds. Resolve both choices together. Reduce your rival to zero health."
+      },
+      "client_strings": {
+        "cards": "手牌：{cards}",
+        "pile": "牌堆：{cards}",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "title": "Spellbinder",
+        "turn": "轮到 {name}",
+        "winners": "获胜：{names}",
+        "table_wins": "{name} 获胜",
+        "table_draw": "平局",
+        "table_turn": "轮到你",
+        "table_wait": "等待 {name}",
+        "table_hand": "你的手牌",
+        "table_previous": "上一页牌",
+        "table_more": "更多牌",
+        "table_lead": "任意点数开局",
+        "table_need": "下一点数 · {rank}",
+        "hand_left": "左手",
+        "hand_right": "右手",
+        "cast": "确认手势",
+        "shield": "护盾",
+        "missile": "飞弹",
+        "wounds": "轻伤"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-spellbinder",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 565
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 565,
+        "color": "#293e43",
+        "line_color": "#506760"
+      },
+      {
+        "id": "felt",
+        "kind": "zone",
+        "x": 12,
+        "y": 138,
+        "width": 596,
+        "height": 400,
+        "color": "#3e5554",
+        "line_color": "#627972"
+      }
+    ],
+    "piece_types": {
+      "edge": {
+        "shape": "rect",
+        "width": 76,
+        "height": 84,
+        "color": "#89d0c2"
+      },
+      "selected": {
+        "shape": "rect",
+        "width": 72,
+        "height": 78,
+        "color": "#f5cd86",
+        "font_size": 32,
+        "text_color": "#333848"
+      },
+      "cool": {
+        "shape": "rect",
+        "width": 65,
+        "height": 74,
+        "color": "#ece8d7",
+        "font_size": 28,
+        "text_color": "#263b46"
+      },
+      "red": {
+        "shape": "rect",
+        "width": 65,
+        "height": 74,
+        "color": "#ece8d7",
+        "font_size": 28,
+        "text_color": "#a23947"
+      },
+      "die": {
+        "shape": "rect",
+        "width": 83,
+        "height": 83,
+        "color": "#f1e5cf",
+        "font_size": 55,
+        "text_color": "#38494f"
+      },
+      "die_hold": {
+        "shape": "rect",
+        "width": 83,
+        "height": 83,
+        "color": "#eacc86",
+        "font_size": 55,
+        "text_color": "#38494f"
+      },
+      "unrolled": {
+        "shape": "circle",
+        "width": 60,
+        "height": 60,
+        "color": "#536b63",
+        "font_size": 26,
+        "text_color": "#dddcbf"
+      },
+      "progress": {
+        "shape": "circle",
+        "width": 60,
+        "height": 60,
+        "color": "#d5bb83",
+        "font_size": 26,
+        "text_color": "#30474b"
+      },
+      "flower_0": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#da8c96",
+        "font_size": 35,
+        "text_color": "#31414b"
+      },
+      "flower_1": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#edcd7e",
+        "font_size": 35,
+        "text_color": "#31414b"
+      },
+      "flower_2": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#92bed7",
+        "font_size": 35,
+        "text_color": "#31414b"
+      },
+      "flower_3": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#b19bc7",
+        "font_size": 35,
+        "text_color": "#31414b"
+      },
+      "flower_4": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#e3e6d6",
+        "font_size": 35,
+        "text_color": "#31414b"
+      }
+    },
+    "strings": {
+      "title": "Spellbinder",
+      "cards": "Cards: {cards}",
+      "pile": "Pile: {cards}",
+      "turn": "Player {name}'s turn",
+      "winners": "{names} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "table_wins": "{name} wins",
+      "table_draw": "Draw",
+      "table_turn": "Your turn",
+      "table_wait": "Waiting for {name}",
+      "table_hand": "Your hand",
+      "table_previous": "Previous cards",
+      "table_more": "More cards",
+      "table_lead": "Lead any rank",
+      "table_need": "Next rank · {rank}",
+      "hand_left": "Left hand",
+      "hand_right": "Right hand",
+      "cast": "Lock in gestures",
+      "shield": "Shield",
+      "missile": "Missile",
+      "wounds": "Light wounds"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"spellbinder\"};\nconst WORDS = {\"title\": \"Spellbinder\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"table_wins\": \"{name} wins\", \"table_draw\": \"Draw\", \"table_turn\": \"Your turn\", \"table_wait\": \"Waiting for {name}\", \"table_hand\": \"Your hand\", \"table_previous\": \"Previous cards\", \"table_more\": \"More cards\", \"table_lead\": \"Lead any rank\", \"table_need\": \"Next rank · {rank}\", \"hand_left\": \"Left hand\", \"hand_right\": \"Right hand\", \"cast\": \"Lock in gestures\", \"shield\": \"Shield\", \"missile\": \"Missile\", \"wounds\": \"Light wounds\"};\n\nconst GESTURES=['P','S','D','W','F','C'];\nconst GOITA_KIND=[0,0,1,1,2,2,3,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6,7,7,7,7,7,7,7,7,7,7];\nconst GOITA_GLYPH=['王','飛','角','金','銀','桂','香','歩'];\nconst BONUSES=[[21,1],[9,2],[49,3],[37,4],[18,5]];\nconst RANK='A23456789'.split('').concat(['10','J','Q','K']);\nconst SUIT='♣♦♥♠';\n\nfunction cardFace(card) {\n  return RANK[(card%13+1)%13] + SUIT[Math.floor(card/13)];\n}\n\nconst gameUI={\n  reduce(message,previous) {\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view;\n    const mode=BOARD.kind;\n    const spell=mode==='spellbinder';\n    const goita=mode==='goita';\n    const s={...WORDS,...state.strings};\n    const t=(key,args={})=>(s[key]??key).replace(/\\{(\\w+)\\}/g,(_,id)=>args[id]??'');\n    const names=state.players.map(p=>Array.from(p.name).slice(0,14).join(''));\n    const turn=state.turn_of_player_indices?.[0];\n    const seat=state.acting_for_player_index;\n    const active=state.status==='ongoing'&&!state.replay&&seat!=null&&turn===seat;\n    const over=state.status==='over';\n    const key=state.move_count+':'+seat;\n    let [left,right]=previous?.key===key?previous.picked:[null,null];\n    let page=previous?.key===key?previous.page:0;\n    const tap=event?.type==='tap'?event.id:'';\n    const commands=new Map();\n    const scene={pieces:[],targets:[],labels:[],controls:[]};\n    const label=(id,text,x,y,font_size=20,color='#f7e8d9')=>scene.labels.push({id,text,x,y,font_size,color});\n    const tile=(id,type,text,x,y,hit)=>{\n      scene.pieces.push({id:'tile_'+id,type,text,board:'main',position:{x,y},actions:[]});\n      if(hit) {\n        scene.targets.push({id,board:'main',position:{x,y},aria_label:hit.label,color:'#00000000',\n          hit_area:{x:-36,y:-39,width:72,height:78}});\n        if(hit.move)commands.set(id,hit.move);\n      }\n    };\n    const button=(id,label,move)=>{\n      scene.controls.push({id,label,kind:'button'}); if(move)commands.set(id,move);\n    };\n    const winner=goita&&v.winner>=0&&v.winner!=null?[v.winner,v.winner+2]:v.winners??[];\n    const status=over?winner.length&&(!spell||winner.length===1)?\n      t('table_wins',{name:winner.map(i=>names[i]).join(' · ')}):t('table_draw'):\n      active?t('table_turn'):t('table_wait',{name:names[turn]});\n    label('title',t('title'),24,15,33);\n    label('status',status,24,57,21,'#c0dcd6');\n\n    if(spell) {\n      v.hp.forEach((hp,i)=>{\n        const x=25+i*300;\n        label('wizard_'+i,names[i],x,97,18);\n        label('hp_'+i,'♥'.repeat(hp)+'♡'.repeat(6-hp),x,128,27,i?'#8ac5d2':'#eb9298');\n        const [first,second]=v.history[i];\n        label('history_'+i,[first,second].filter(Boolean).join('  ·  '),x,168,22,'#edd693');\n      });\n      label('rules_1','PP · '+t('shield')+'    SD · '+t('missile'),24,226,20);\n      label('rules_2','WFP · '+t('wounds'),24,259,20);\n      const selection=/^(left|right)_(\\d)$/.exec(tap);\n      if(active&&selection) {\n        if(selection[1]==='left')left=Number(selection[2]);\n        else right=Number(selection[2]);\n      }\n      if(active) {\n        for(const [side,current,y] of [['left',left,358],['right',right,489]]) {\n          label('hand_'+side,t('hand_'+side),24,y-65,20,'#c0dcd6');\n          GESTURES.forEach((gesture,i)=>tile(side+'_'+i,i===current?'selected':'cool',gesture,\n            65+i*98,y,{label:t('hand_'+side)+' · '+gesture}));\n        }\n        if(left!=null&&right!=null)button('cast',t('cast'),{gesture:left*6+right});\n      }\n    } else {\n      const options=active?(goita?v.options:v.choices):[];\n      const hand=goita?v.your_hand:v.hand;\n      const counts=v.counts;\n      const pieceNames=goita?t('types').split('|'):[];\n      const glyph=card=>goita?GOITA_GLYPH[GOITA_KIND[card]]:cardFace(card);\n      const color=card=>goita?'cool':/[♦♥]$/.test(cardFace(card))?'red':'cool';\n      counts.forEach((count,i)=>{\n        const score=goita?v.scores[i%2]:v.bonuses[i];\n        label('seat_'+i,names[i]+' · '+count+(score?' · +'+score:''),24+i%3*198,96+Math.floor(i/3)*23,15,\n          i===turn?'#efd693':'#f7e8d9');\n      });\n      const top=goita?v.attack:v.last;\n      if(top>=0)tile('top',color(top),glyph(top),304,234);\n      if(goita) {\n        if(top>=0)label('attack',t('attack_line',{name:names[v.attack_by],piece:pieceNames[GOITA_KIND[top]],\n          passes:v.passes}),24,187,16,'#efd693');\n      } else {\n        label('required',v.need<0?t('table_lead'):t('table_need',{rank:RANK[v.need]}),24,178,18,'#efd693');\n        BONUSES.forEach(([card,value],i)=>{\n          const x=41+i*120;\n          label('bonus_'+i,cardFace(card)+'  +'+value,x,298,19,'#efd693');\n        });\n      }\n      if(tap==='earlier')page=Math.max(0,page-1);\n      const lastPage=Math.max(0,Math.ceil(hand.length/14)-1);\n      if(tap==='later')page=Math.min(lastPage,page+1);\n      label('hand',t('table_hand'),24,347,20,'#c0dcd6');\n      hand.slice(page*14,(page+1)*14).forEach((card,i)=>{\n        const action=options.find(o=>(o.attack??o.defend??o.card)===card);\n        const id='hand_'+(page*14+i), x=58+i%7*85, y=420+Math.floor(i/7)*88;\n        if(action)tile('highlight_'+id,'edge','',x,y);\n        tile(id,color(card),glyph(card),x,y,action?\n          {label:goita?pieceNames[GOITA_KIND[card]]:glyph(card),move:action}:null);\n      });\n      if(page>0)button('earlier',t('table_previous'));\n      if(page<lastPage)button('later',t('table_more'));\n      if(options.some(m=>m.pass))button('pass',t(goita?'pass_word':'pass'),{pass:true});\n    }\n    const move=active?commands.get(tap):null;\n    return {scene,local_state:{key,picked:[left,right],page},...(move?{make_move:move}:{})};\n  },\n};\n"
+  }
+}

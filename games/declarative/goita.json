@@ -1,0 +1,2012 @@
+{
+  "name": "Goita",
+  "description": "Goita: the Noto partnership tile game — attack with a shogi piece, defend in kind, and go out on an undefended blow.",
+  "language": "en",
+  "allowed_player_counts": [
+    4
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Four players in partnerships (seats 0 and 2 against 1 and 3) each hold eight of the 32 shogi pieces: two kings, two rooks, two bishops, four each of golds, silvers, knights and lances, and ten pawns. On your turn you attack by playing one piece face up. The others, in turn, may defend by playing a piece of the same kind — the attack and the defence are both discarded and the defender attacks next — or pass. If all three pass, the attack stands and the same player attacks again. Defending with your last piece simply puts you out; your partner attacks next if they can. A player who attacks with their last piece and is not defended goes out: their team wins the round and scores the value of that final piece — king 50, rook and bishop 40, gold and silver 30, knight and lance 20, pawn 10. If every hand empties without a final attack standing, the last successful attacker, or failing that the last defender, wins with the value of the piece involved.",
+  "ui_instructions": "Partners sit opposite: seats 0 and 2 against 1 and 3. Your pieces are shown below the table line; click one to attack, or to defend when it matches the attack shown. The counts show how many pieces each player still holds.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dan",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The first player opens the attack with a piece.",
+        "expected_state": {
+          "attack": 1,
+          "attack_by": 0,
+          "draw": false,
+          "hands": [
+            [
+              9,
+              10,
+              11,
+              15,
+              20,
+              22,
+              28
+            ],
+            [
+              0,
+              2,
+              5,
+              6,
+              12,
+              21,
+              26,
+              30
+            ],
+            [
+              3,
+              8,
+              13,
+              16,
+              17,
+              19,
+              25,
+              29
+            ],
+            [
+              4,
+              7,
+              14,
+              18,
+              23,
+              24,
+              27,
+              31
+            ]
+          ],
+          "last_defense_piece": -1,
+          "last_defense_seat": -1,
+          "last_piece": -1,
+          "last_success": -1,
+          "over": false,
+          "passes": 0,
+          "plies": 1,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 1,
+          "winner": null,
+          "winner_seat": -1
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "your_hand": [
+            9,
+            10,
+            11,
+            15,
+            20,
+            22,
+            28
+          ],
+          "counts": [
+            7,
+            8,
+            8,
+            8
+          ],
+          "attack": 1,
+          "attack_by": 0,
+          "passes": 0,
+          "seat": 1,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": []
+        },
+        "expected_view_of_other": {
+          "your_hand": [
+            0,
+            2,
+            5,
+            6,
+            12,
+            21,
+            26,
+            30
+          ],
+          "counts": [
+            7,
+            8,
+            8,
+            8
+          ],
+          "attack": 1,
+          "attack_by": 0,
+          "passes": 0,
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": [
+            {
+              "defend": 0
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "attack": 1
+        },
+        "name": "Opening attack",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "attack": -1,
+          "attack_by": -1,
+          "draw": false,
+          "hands": [
+            [
+              1,
+              9,
+              10,
+              11,
+              15,
+              20,
+              22,
+              28
+            ],
+            [
+              0,
+              2,
+              5,
+              6,
+              12,
+              21,
+              26,
+              30
+            ],
+            [
+              3,
+              8,
+              13,
+              16,
+              17,
+              19,
+              25,
+              29
+            ],
+            [
+              4,
+              7,
+              14,
+              18,
+              23,
+              24,
+              27,
+              31
+            ]
+          ],
+          "last_defense_piece": -1,
+          "last_defense_seat": -1,
+          "last_piece": -1,
+          "last_success": -1,
+          "over": false,
+          "passes": 0,
+          "plies": 0,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "winner": null,
+          "winner_seat": -1
+        },
+        "view_of_mover": {
+          "your_hand": [
+            1,
+            9,
+            10,
+            11,
+            15,
+            20,
+            22,
+            28
+          ],
+          "counts": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "attack": -1,
+          "attack_by": -1,
+          "passes": 0,
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": [
+            {
+              "attack": 1
+            },
+            {
+              "attack": 9
+            },
+            {
+              "attack": 10
+            },
+            {
+              "attack": 11
+            },
+            {
+              "attack": 15
+            },
+            {
+              "attack": 20
+            },
+            {
+              "attack": 22
+            },
+            {
+              "attack": 28
+            }
+          ]
+        },
+        "view_of_other": {
+          "your_hand": [
+            0,
+            2,
+            5,
+            6,
+            12,
+            21,
+            26,
+            30
+          ],
+          "counts": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "attack": -1,
+          "attack_by": -1,
+          "passes": 0,
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 8,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dan",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "A pawn answers the pawn attack; both are discarded and the defender attacks next.",
+        "expected_state": {
+          "attack": -1,
+          "attack_by": -1,
+          "draw": false,
+          "hands": [
+            [
+              0,
+              24
+            ],
+            [
+              6
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              14,
+              18
+            ]
+          ],
+          "last_defense_piece": 23,
+          "last_defense_seat": 1,
+          "last_piece": -1,
+          "last_success": -1,
+          "over": false,
+          "passes": 0,
+          "plies": 9,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 1,
+          "winner": null,
+          "winner_seat": -1
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "your_hand": [
+            6
+          ],
+          "counts": [
+            2,
+            1,
+            2,
+            2
+          ],
+          "attack": -1,
+          "attack_by": -1,
+          "passes": 0,
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": [
+            {
+              "attack": 6
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "your_hand": [
+            2,
+            10
+          ],
+          "counts": [
+            2,
+            1,
+            2,
+            2
+          ],
+          "attack": -1,
+          "attack_by": -1,
+          "passes": 0,
+          "seat": 1,
+          "your_seat": 2,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "defend": 23
+        },
+        "name": "Defending in kind",
+        "other_player_id": "u3",
+        "player_id": "u2",
+        "state": {
+          "attack": 22,
+          "attack_by": 0,
+          "draw": false,
+          "hands": [
+            [
+              0,
+              24
+            ],
+            [
+              6,
+              23
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              14,
+              18
+            ]
+          ],
+          "last_defense_piece": -1,
+          "last_defense_seat": -1,
+          "last_piece": -1,
+          "last_success": -1,
+          "over": false,
+          "passes": 0,
+          "plies": 8,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 1,
+          "winner": null,
+          "winner_seat": -1
+        },
+        "view_of_mover": {
+          "your_hand": [
+            6,
+            23
+          ],
+          "counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "attack": 22,
+          "attack_by": 0,
+          "passes": 0,
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": [
+            {
+              "defend": 23
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "your_hand": [
+            2,
+            10
+          ],
+          "counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "attack": 22,
+          "attack_by": 0,
+          "passes": 0,
+          "seat": 1,
+          "your_seat": 2,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 9,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dan",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "With no pawn in hand the player passes the attack along.",
+        "expected_state": {
+          "attack": 22,
+          "attack_by": 0,
+          "draw": false,
+          "hands": [
+            [
+              0,
+              24
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              14,
+              18
+            ]
+          ],
+          "last_defense_piece": -1,
+          "last_defense_seat": -1,
+          "last_piece": -1,
+          "last_success": -1,
+          "over": false,
+          "passes": 1,
+          "plies": 10,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 2,
+          "winner": null,
+          "winner_seat": -1
+        },
+        "expected_turn": [
+          "u3"
+        ],
+        "expected_view_of_mover": {
+          "your_hand": [
+            6,
+            10
+          ],
+          "counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "attack": 22,
+          "attack_by": 0,
+          "passes": 1,
+          "seat": 2,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": []
+        },
+        "expected_view_of_other": {
+          "your_hand": [
+            2,
+            11
+          ],
+          "counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "attack": 22,
+          "attack_by": 0,
+          "passes": 1,
+          "seat": 2,
+          "your_seat": 2,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": [
+            {
+              "pass": true
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "pass": true
+        },
+        "name": "No match passes",
+        "other_player_id": "u3",
+        "player_id": "u2",
+        "state": {
+          "attack": 22,
+          "attack_by": 0,
+          "draw": false,
+          "hands": [
+            [
+              0,
+              24
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              14,
+              18
+            ]
+          ],
+          "last_defense_piece": -1,
+          "last_defense_seat": -1,
+          "last_piece": -1,
+          "last_success": -1,
+          "over": false,
+          "passes": 0,
+          "plies": 9,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 1,
+          "winner": null,
+          "winner_seat": -1
+        },
+        "view_of_mover": {
+          "your_hand": [
+            6,
+            10
+          ],
+          "counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "attack": 22,
+          "attack_by": 0,
+          "passes": 0,
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": [
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "your_hand": [
+            2,
+            11
+          ],
+          "counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "attack": 22,
+          "attack_by": 0,
+          "passes": 0,
+          "seat": 1,
+          "your_seat": 2,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 20,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dan",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The third pass lets the attack stand, and the attacker goes again.",
+        "expected_state": {
+          "attack": -1,
+          "attack_by": -1,
+          "draw": false,
+          "hands": [
+            [
+              5,
+              26
+            ],
+            [
+              7
+            ],
+            [
+              11
+            ],
+            [
+              15
+            ]
+          ],
+          "last_defense_piece": -1,
+          "last_defense_seat": -1,
+          "last_piece": 28,
+          "last_success": 0,
+          "over": false,
+          "passes": 0,
+          "plies": 21,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "winner": null,
+          "winner_seat": -1
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "your_hand": [
+            15
+          ],
+          "counts": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "attack": -1,
+          "attack_by": -1,
+          "passes": 0,
+          "seat": 0,
+          "your_seat": 3,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": []
+        },
+        "expected_view_of_other": {
+          "your_hand": [
+            5,
+            26
+          ],
+          "counts": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "attack": -1,
+          "attack_by": -1,
+          "passes": 0,
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": [
+            {
+              "attack": 5
+            },
+            {
+              "attack": 26
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "pass": true
+        },
+        "name": "The attack stands",
+        "other_player_id": "u1",
+        "player_id": "u4",
+        "state": {
+          "attack": 28,
+          "attack_by": 0,
+          "draw": false,
+          "hands": [
+            [
+              5,
+              26
+            ],
+            [
+              7
+            ],
+            [
+              11
+            ],
+            [
+              15
+            ]
+          ],
+          "last_defense_piece": -1,
+          "last_defense_seat": -1,
+          "last_piece": -1,
+          "last_success": -1,
+          "over": false,
+          "passes": 2,
+          "plies": 20,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 3,
+          "winner": null,
+          "winner_seat": -1
+        },
+        "view_of_mover": {
+          "your_hand": [
+            15
+          ],
+          "counts": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "attack": 28,
+          "attack_by": 0,
+          "passes": 2,
+          "seat": 3,
+          "your_seat": 3,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": [
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "your_hand": [
+            5,
+            26
+          ],
+          "counts": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "attack": 28,
+          "attack_by": 0,
+          "passes": 2,
+          "seat": 3,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 30,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dan",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Nobody can match the king, and its owner has no pieces left: the team scores 50.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0,
+          "u3": 0,
+          "u4": 0
+        },
+        "expected_state": {
+          "attack": -1,
+          "attack_by": -1,
+          "draw": false,
+          "hands": [
+            [
+              5
+            ],
+            [
+              7
+            ],
+            [],
+            [
+              15
+            ]
+          ],
+          "last_defense_piece": -1,
+          "last_defense_seat": -1,
+          "last_piece": 0,
+          "last_success": 2,
+          "over": true,
+          "passes": 0,
+          "plies": 31,
+          "scores": [
+            50,
+            0
+          ],
+          "seat": 1,
+          "winner": 0,
+          "winner_seat": 2
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "your_hand": [
+            7
+          ],
+          "counts": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "attack": -1,
+          "attack_by": -1,
+          "passes": 0,
+          "seat": 1,
+          "your_seat": 1,
+          "winner": 0,
+          "winner_name": "Carol",
+          "over": true,
+          "draw": false,
+          "scores": [
+            50,
+            0
+          ],
+          "options": []
+        },
+        "expected_view_of_other": {
+          "your_hand": [],
+          "counts": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "attack": -1,
+          "attack_by": -1,
+          "passes": 0,
+          "seat": 1,
+          "your_seat": 2,
+          "winner": 0,
+          "winner_name": "Carol",
+          "over": true,
+          "draw": false,
+          "scores": [
+            50,
+            0
+          ],
+          "options": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "pass": true
+        },
+        "name": "Going out with the king",
+        "other_player_id": "u3",
+        "player_id": "u2",
+        "state": {
+          "attack": 0,
+          "attack_by": 2,
+          "draw": false,
+          "hands": [
+            [
+              5
+            ],
+            [
+              7
+            ],
+            [],
+            [
+              15
+            ]
+          ],
+          "last_defense_piece": -1,
+          "last_defense_seat": -1,
+          "last_piece": -1,
+          "last_success": -1,
+          "over": false,
+          "passes": 2,
+          "plies": 30,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 1,
+          "winner": null,
+          "winner_seat": -1
+        },
+        "view_of_mover": {
+          "your_hand": [
+            7
+          ],
+          "counts": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "attack": 0,
+          "attack_by": 2,
+          "passes": 2,
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": [
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "your_hand": [],
+          "counts": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "attack": 0,
+          "attack_by": 2,
+          "passes": 2,
+          "seat": 1,
+          "your_seat": 2,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "scores": [
+            0,
+            0
+          ],
+          "options": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1",
+            "u3"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "attack": {
+          "maximum": 31,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "defend": {
+          "maximum": 31,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pass": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "attack": {
+          "maximum": 31,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "attack_by": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "hands": {
+          "items": {
+            "items": {
+              "maximum": 31,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 8,
+            "minItems": 0,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "last_defense_piece": {
+          "maximum": 31,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "last_defense_seat": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "last_piece": {
+          "maximum": 31,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "last_success": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "passes": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "plies": {
+          "maximum": 400,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scores": {
+          "items": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_seat": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "hands",
+        "attack",
+        "attack_by",
+        "passes",
+        "seat",
+        "winner",
+        "winner_seat",
+        "over",
+        "draw",
+        "scores",
+        "last_success",
+        "last_piece",
+        "last_defense_seat",
+        "last_defense_piece",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "attack": {
+          "maximum": 31,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "attack_by": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "counts": {
+          "items": {
+            "maximum": 8,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "attack": {
+                "maximum": 31,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "defend": {
+                "maximum": 31,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "pass": {
+                "type": "boolean"
+              }
+            },
+            "type": "object"
+          },
+          "maxItems": 10,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "passes": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scores": {
+          "items": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_hand": {
+          "items": {
+            "maximum": 31,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "minItems": 0,
+          "type": "array"
+        },
+        "your_seat": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "your_hand",
+        "counts",
+        "attack",
+        "attack_by",
+        "passes",
+        "seat",
+        "your_seat",
+        "winner",
+        "winner_name",
+        "over",
+        "draw",
+        "scores",
+        "options"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Attack with a piece, defend in kind, and go out on a blow nobody can match.</p>",
+    "text": "Attack with a piece, defend in kind, and go out on a blow nobody can match."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#f7efe0\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#2e2118\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#46648c\" opacity=\"0.55\"/><rect x=\"350\" y=\"620\" width=\"900\" height=\"70\"/><rect x=\"500\" y=\"480\" width=\"650\" height=\"70\" opacity=\"0.75\"/><rect x=\"640\" y=\"340\" width=\"420\" height=\"70\" opacity=\"0.55\"/><rect x=\"740\" y=\"210\" width=\"240\" height=\"70\" opacity=\"0.4\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe0\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#46648c\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#46648c\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#46648c\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#46648c\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#46648c\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#46648c\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#46648c\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#46648c\"/></svg>"
+    }
+  ],
+  "server_code": "\nconst TYPE = [0, 0, 1, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7];\nconst VALUE = [50, 40, 40, 30, 30, 20, 20, 10];\nfunction shuffled(n, random) {\n  const ids=Array.from({length:n},(_,i)=>i);\n  for (let i = n - 1; i > 0; i--) {\n    const j = Math.floor(random() * (i + 1));\n    const t = ids[i]; ids[i] = ids[j]; ids[j] = t;\n  }\n  return ids;\n}\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction teamSettle(winnerSeats, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (!winnerSeats) return settle(null, ctx);\n  const winners = hs.filter((p) => winnerSeats.includes(ctx.players.indexOf(p)));\n  if (winners.length === 0) return settle(null, ctx);\n  const base = Math.floor(pot / winners.length);\n  let rem = pot - base * winners.length;\n  for (const p of hs) {\n    if (winnerSeats.includes(ctx.players.indexOf(p))) {\n      out[p.id] = base + (rem > 0 ? 1 : 0);\n      if (rem > 0) rem--;\n    } else out[p.id] = 0;\n  }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const hand = state.hands[state.seat];\n  if (state.attack < 0) return hand.map((c) => ({ attack: c }));\n  const defs = hand.filter((c) => TYPE[c] === TYPE[state.attack]).map((c) => ({ defend: c }));\n  defs.push({ pass: true });\n  return defs;\n}\nfunction sameMove(a, b) {\n  const ka = Object.keys(a).sort();\n  const kb = Object.keys(b).sort();\n  if (ka.length !== kb.length) return false;\n  return ka.every((k) => a[k] === b[k]);\n}\nfunction startState(ctx) {\n  const order = shuffled(32, ctx.random);\n  const hands = [[], [], [], []];\n  order.forEach((c, i) => hands[i % 4].push(c));\n  hands.forEach((h) => h.sort((a, b) => a - b));\n  return {\n    hands, attack: -1, attack_by: -1, passes: 0,\n    seat: 0, winner: null, winner_seat: -1, over: false, draw: false,\n    scores: [0, 0], last_success: -1, last_piece: -1,\n    last_defense_seat: -1, last_defense_piece: -1, plies: 0\n  };\n}\nfunction finish(st, winnerSeat, piece) {\n  const team = winnerSeat % 2;\n  st.winner = team;\n  st.winner_seat = winnerSeat;\n  st.scores = [0, 0];\n  st.scores[team] = VALUE[TYPE[piece]];\n  st.over = true;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: startState(ctx), turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      your_hand: yourSeat >= 0 ? state.hands[yourSeat] : [],\n      counts: state.hands.map((h) => h.length),\n      attack: state.attack,\n      attack_by: state.attack_by,\n      passes: state.passes,\n      seat: state.seat,\n      your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner_seat < 0 ? null : ctx.players[state.winner_seat].display_name,\n      over: state.over,\n      draw: state.draw,\n      scores: state.scores,\n      options: yourSeat === state.seat ? legalMoves(state) : []\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const legal = legalMoves(state);\n    if (!legal.some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    if (\"attack\" in move) {\n      const piece = move.attack;\n      st.hands[seat] = st.hands[seat].filter((c) => c !== piece);\n      st.attack = piece;\n      st.attack_by = seat;\n      st.passes = 0;\n      st.seat = (seat + 1) % 4;\n      return { state: st, turn: [ctx.players[st.seat].id] };\n    }\n    if (\"defend\" in move) {\n      const piece = move.defend;\n      st.hands[seat] = st.hands[seat].filter((c) => c !== piece);\n      st.attack = -1;\n      st.attack_by = -1;\n      st.passes = 0;\n      st.last_defense_seat = seat;\n      st.last_defense_piece = piece;\n      let nxt = -1;\n      for (let k = 0; k < 4; k++) {\n        const cand = (seat + k) % 4;\n        if (st.hands[cand].length) { nxt = cand; break; }\n      }\n      const partner = (seat + 2) % 4;\n      if (!st.hands[seat].length && st.hands[partner].length) nxt = partner;\n      if (nxt < 0) {\n        if (st.last_success >= 0) finish(st, st.last_success, st.last_piece);\n        else finish(st, seat, piece);\n        return { state: st, turn: null, payouts: teamSettle([st.winner, st.winner + 2], ctx) };\n      }\n      st.seat = nxt;\n      return { state: st, turn: [ctx.players[nxt].id] };\n    }\n    st.passes += 1;\n    if (st.passes >= 3) {\n      const by = st.attack_by;\n      const piece = st.attack;\n      st.last_success = by;\n      st.last_piece = piece;\n      st.attack = -1;\n      st.attack_by = -1;\n      st.passes = 0;\n      if (!st.hands[by].length) {\n        finish(st, by, piece);\n        return { state: st, turn: null, payouts: teamSettle([st.winner, st.winner + 2], ctx) };\n      }\n      st.seat = by;\n      return { state: st, turn: [ctx.players[by].id] };\n    }\n    st.seat = (seat + 1) % 4;\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    if (state.attack < 0) {\n      let best = opts[0];\n      for (const o of opts) if (VALUE[TYPE[o.attack]] < VALUE[TYPE[best.attack]]) best = o;\n      return best;\n    }\n    const def = opts.find((o) => \"defend\" in o);\n    if (def) return def;\n    return opts[opts.length - 1];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const team = winner => winner == null ? {kind: 'draw'}\n      : win(roster.flatMap((_, i) => i % 2 === winner ? [i] : []));\n    return team(state.winner == null ? null : state.winner % 2);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "غويتا",
+      "short_description": "غويتا: لعبة البلاطات بالشراكة من نوتو — هاجم بقطعة شوغي، ودافع بمثلها، واخرج بضربة لا تُصدّ.",
+      "game_logic_rules": "يحمل أربعة لاعبين في شراكتين (المقعدان 0 و2 ضد 1 و3) ثمانية من قطع الشوغي الاثنتين والثلاثين: ملكان ورخّان وفيلان وأربع قطع لكلٍّ من الذهب والفضة والحصان والرمح، وعشرة جنود. في دورك تهاجم بلعب قطعة مكشوفة. ويمكن للآخرين بدورهم الدفاع بلعب قطعة من النوع نفسه — فتُستبعد قطع الهجوم والدفاع معاً ويهاجم المدافع تالياً — أو التمرير. فإذا مرّر الثلاثة ثبت الهجوم وهاجم اللاعب نفسه مجدداً. والدفاع بآخر قطعة لديك يخرجك فقط من اللعب؛ فيهاجم شريكك بعدك إن استطاع. ومن يهاجم بآخر قطعته ولا يُصدّ يخرج فائزاً: يفوز فريقه بالجولة ويسجّل قيمة تلك القطعة الأخيرة — الملك 50، والرخ والفيل 40، والذهب والفضة 30، والحصان والرمح 20، والجندي 10. وإذا فرغت كل الأيدي دون هجوم أخير ثابت، فاز آخر مهاجم ناجح، أو عند عدمه آخر مدافع، بقيمة القطعة المعنية.",
+      "game_ui_rules": "يجلس الشريكان متقابلَين: المقعدان 0 و2 ضد 1 و3. تظهر قطعك أسفل سطر الطاولة؛ انقر إحداها للهجوم، أو للدفاع عندما تطابق الهجوم المعروض. وتُظهر الأعداد كم قطعة تبقّت لدى كل لاعب.",
+      "tutorial_strings": {
+        "Attack with a piece, defend in kind, and go out on a blow nobody can match.": "هاجم بقطعة، ودافع بمثلها، واخرج بضربة لا يستطيع أحد مضاهاتها.",
+        "How to play": "كيفية اللعب"
+      },
+      "client_strings": {
+        "attack_line": "{name} يهاجم بـ{piece}",
+        "count_part": "{name}: {n}",
+        "pass_word": "تمرير",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "title": "غويتا",
+        "types": "ملك|رخ|فيل|ذهب|فضة|حصان|رمح|جندي",
+        "waiting_for": "في انتظار {name}.",
+        "wins": "{name} يفوز!",
+        "your_move": "دورك.",
+        "table_wins": "فاز {name}",
+        "table_draw": "تعادل",
+        "table_turn": "دورك",
+        "table_wait": "بانتظار {name}",
+        "table_hand": "يدك",
+        "table_previous": "الأوراق السابقة",
+        "table_more": "أوراق أخرى",
+        "table_lead": "ابدأ بأي رتبة",
+        "table_need": "الرتبة التالية · {rank}"
+      }
+    },
+    "de": {
+      "display_name": "Goita",
+      "short_description": "Goita: das Partnerspiel mit Spielsteinen aus Noto — greife mit einer Shogi-Figur an, verteidige gleichartig und gehe mit einem unverteidigten Schlag aus.",
+      "game_logic_rules": "Vier Spieler in Partnerschaften (Sitze 0 und 2 gegen 1 und 3) halten je acht der 32 Shogi-Steine: zwei Könige, zwei Türme, zwei Läufer, je vier Gold-, Silber-, Springer- und Lanzensteine und zehn Bauern. In deinem Zug greifst du an, indem du einen Stein offen spielst. Die anderen können der Reihe nach verteidigen, indem sie einen Stein gleicher Art spielen — Angriff und Verteidigung werden abgelegt und der Verteidiger greift als Nächster an — oder passen. Passen alle drei, steht der Angriff und derselbe Spieler greift erneut an. Mit deinem letzten Stein zu verteidigen setzt dich nur aus; dein Partner greift danach an, wenn er kann. Wer mit seinem letzten Stein angreift und nicht verteidigt wird, geht aus: Sein Team gewinnt die Runde und erhält den Wert dieses letzten Steins — König 50, Turm und Läufer 40, Gold und Silber 30, Springer und Lanze 20, Bauer 10. Leeren sich alle Hände ohne einen stehenden letzten Angriff, gewinnt der letzte erfolgreiche Angreifer oder sonst der letzte Verteidiger mit dem Wert des beteiligten Steins.",
+      "game_ui_rules": "Partner sitzen sich gegenüber: Sitze 0 und 2 gegen 1 und 3. Deine Steine stehen unter der Tischzeile; klicke einen an, um anzugreifen oder zu verteidigen, wenn er zum gezeigten Angriff passt. Die Zahlen zeigen, wie viele Steine jeder noch hat.",
+      "tutorial_strings": {
+        "Attack with a piece, defend in kind, and go out on a blow nobody can match.": "Greife mit einem Stein an, verteidige gleichartig und gehe mit einem Schlag aus, den niemand erwidern kann.",
+        "How to play": "So wird gespielt"
+      },
+      "client_strings": {
+        "attack_line": "{name} greift mit {piece} an",
+        "count_part": "{name}: {n}",
+        "pass_word": "passen",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "title": "Goita",
+        "types": "König|Turm|Läufer|Gold|Silber|Springer|Lanze|Bauer",
+        "waiting_for": "Warten auf {name}.",
+        "wins": "{name} gewinnt!",
+        "your_move": "Du bist dran.",
+        "table_wins": "{name} gewinnt",
+        "table_draw": "Unentschieden",
+        "table_turn": "Du bist dran",
+        "table_wait": "Warte auf {name}",
+        "table_hand": "Deine Hand",
+        "table_previous": "Vorherige Karten",
+        "table_more": "Weitere Karten",
+        "table_lead": "Beliebigen Rang ausspielen",
+        "table_need": "Nächster Rang · {rank}"
+      }
+    },
+    "es": {
+      "display_name": "Goita",
+      "short_description": "Goita: el juego de fichas en pareja de Noto — ataca con una pieza de shogi, defiende con una igual y sal con un golpe sin defensa.",
+      "game_logic_rules": "Cuatro jugadores en parejas (asientos 0 y 2 contra 1 y 3) tienen ocho de las 32 piezas de shogi: dos reyes, dos torres, dos alfiles, cuatro oros, platas, caballos y lanzas, y diez peones. En tu turno atacas jugando una pieza boca arriba. Los demás, por turno, pueden defender jugando una pieza del mismo tipo — el ataque y la defensa se descartan y el defensor ataca después — o pasar. Si los tres pasan, el ataque vale y el mismo jugador ataca otra vez. Defender con tu última pieza solo te deja fuera; tu compañero ataca después si puede. Quien ataca con su última pieza y no es defendido sale: su equipo gana la ronda y puntúa el valor de esa pieza final — rey 50, torre y alfil 40, oro y plata 30, caballo y lanza 20, peón 10. Si todas las manos se vacían sin un ataque final en pie, gana el último atacante exitoso o, en su defecto, el último defensor, con el valor de la pieza implicada.",
+      "game_ui_rules": "Los compañeros se sientan enfrente: asientos 0 y 2 contra 1 y 3. Tus piezas se muestran bajo la línea de la mesa; haz clic en una para atacar, o para defender cuando coincida con el ataque mostrado. Los conteos indican cuántas piezas le quedan a cada jugador.",
+      "tutorial_strings": {
+        "Attack with a piece, defend in kind, and go out on a blow nobody can match.": "Ataca con una pieza, defiende con una igual y sal con un golpe que nadie pueda igualar.",
+        "How to play": "Cómo jugar"
+      },
+      "client_strings": {
+        "attack_line": "{name} ataca con {piece}",
+        "count_part": "{name}: {n}",
+        "pass_word": "pasar",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "title": "Goita",
+        "types": "Rey|Torre|Alfil|Oro|Plata|Caballo|Lanza|Peón",
+        "waiting_for": "Esperando a {name}.",
+        "wins": "¡{name} gana!",
+        "your_move": "Tu turno.",
+        "table_wins": "Gana {name}",
+        "table_draw": "Empate",
+        "table_turn": "Tu turno",
+        "table_wait": "Esperando a {name}",
+        "table_hand": "Tu mano",
+        "table_previous": "Cartas anteriores",
+        "table_more": "Más cartas",
+        "table_lead": "Abre con cualquier valor",
+        "table_need": "Siguiente valor · {rank}"
+      }
+    },
+    "fr": {
+      "display_name": "Goita",
+      "short_description": "Goita : le jeu de tuiles en partenariat de Noto — attaquez avec une pièce de shogi, défendez à l'identique et sortez sur un coup sans défense.",
+      "game_logic_rules": "Quatre joueurs en partenariat (sièges 0 et 2 contre 1 et 3) tiennent chacun huit des 32 pièces de shogi : deux rois, deux tours, deux fous, quatre ors, argents, cavaliers et lances, et dix pions. À votre tour, vous attaquez en jouant une pièce face visible. Les autres, à tour de rôle, peuvent défendre en jouant une pièce du même type — attaque et défense sont défaussées et le défenseur attaque ensuite — ou passer. Si les trois passent, l'attaque tient et le même joueur attaque à nouveau. Défendre avec sa dernière pièce vous met simplement hors jeu ; votre partenaire attaque ensuite s'il le peut. Un joueur qui attaque avec sa dernière pièce sans être défendu sort : son équipe gagne la manche et marque la valeur de cette pièce finale — roi 50, tour et fou 40, or et argent 30, cavalier et lance 20, pion 10. Si toutes les mains se vident sans attaque finale debout, le dernier attaquant ayant réussi, ou à défaut le dernier défenseur, gagne avec la valeur de la pièce concernée.",
+      "game_ui_rules": "Les partenaires se font face : sièges 0 et 2 contre 1 et 3. Vos pièces sont affichées sous la ligne de la table ; cliquez-en une pour attaquer, ou pour défendre quand elle correspond à l'attaque affichée. Les comptes montrent combien de pièces il reste à chacun.",
+      "tutorial_strings": {
+        "Attack with a piece, defend in kind, and go out on a blow nobody can match.": "Attaquez avec une pièce, défendez à l'identique et sortez sur un coup que personne ne peut égaler.",
+        "How to play": "Comment jouer"
+      },
+      "client_strings": {
+        "attack_line": "{name} attaque avec {piece}",
+        "count_part": "{name} : {n}",
+        "pass_word": "passer",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "title": "Goita",
+        "types": "Roi|Tour|Fou|Or|Argent|Cavalier|Lance|Pion",
+        "waiting_for": "En attente de {name}.",
+        "wins": "{name} gagne !",
+        "your_move": "À vous de jouer.",
+        "table_wins": "{name} gagne",
+        "table_draw": "Match nul",
+        "table_turn": "À vous",
+        "table_wait": "En attente de {name}",
+        "table_hand": "Votre main",
+        "table_previous": "Cartes précédentes",
+        "table_more": "Autres cartes",
+        "table_lead": "Ouvrez avec toute valeur",
+        "table_need": "Valeur suivante · {rank}"
+      }
+    },
+    "hi": {
+      "display_name": "गोइता",
+      "short_description": "गोइता: नोटो का साझेदारी टाइल खेल — शोगी मोहरे से आक्रमण करें, उसी तरह के मोहरे से बचाव करें, और बिना रुके वार से बाहर निकलें।",
+      "game_logic_rules": "चार खिलाड़ी साझेदारी में (सीट 0 और 2 बनाम 1 और 3) 32 शोगी मोहरों में से आठ-आठ रखते हैं: दो राजा, दो रूख, दो बिशप, चार-चार सोना, चाँदी, घोड़े और भाले, और दस प्यादे। अपनी बारी पर आप एक मोहरा खुला खेलकर आक्रमण करते हैं। बाकी खिलाड़ी बारी-बारी से उसी तरह का मोहरा खेलकर बचाव कर सकते हैं — आक्रमण और बचाव दोनों हट जाते हैं और बचाव करने वाला अगला आक्रमण करता है — या पास कर सकते हैं। यदि तीनों पास करें, तो आक्रमण सफल रहता है और वही खिलाड़ी फिर आक्रमण करता है। अपने अंतिम मोहरे से बचाव करना आपको बस बाहर कर देता है; आपका साथी उसके बाद आक्रमण करता है, यदि कर सके। जो खिलाड़ी अपने अंतिम मोहरे से आक्रमण करता है और उसका बचाव नहीं होता, वह बाहर निकलता है: उसकी टीम राउंड जीतती है और उस अंतिम मोहरे का मूल्य पाती है — राजा 50, रूख और बिशप 40, सोना और चाँदी 30, घोड़ा और भाला 20, प्यादा 10। यदि सभी हाथ खाली हो जाएँ और कोई अंतिम आक्रमण सफल न रहे, तो अंतिम सफल आक्रमणकारी, या उसके अभाव में अंतिम बचावकर्ता, संबंधित मोहरे के मूल्य से जीतता है।",
+      "game_ui_rules": "साथी आमने-सामने बैठते हैं: सीट 0 और 2 बनाम 1 और 3। आपके मोहरे मेज़ की पंक्ति के नीचे दिखते हैं; आक्रमण करने के लिए किसी एक पर क्लिक करें, या दिखाए गए आक्रमण से मेल खाने पर बचाव के लिए। संख्याएँ बताती हैं कि हर खिलाड़ी के पास कितने मोहरे बचे हैं।",
+      "tutorial_strings": {
+        "Attack with a piece, defend in kind, and go out on a blow nobody can match.": "एक मोहरे से आक्रमण करें, उसी तरह के मोहरे से बचाव करें, और ऐसे वार से बाहर निकलें जिसका कोई जवाब न दे सके।",
+        "How to play": "कैसे खेलें"
+      },
+      "client_strings": {
+        "attack_line": "{name} {piece} से आक्रमण करता है",
+        "count_part": "{name}: {n}",
+        "pass_word": "पास",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "title": "गोइता",
+        "types": "राजा|रूख|बिशप|सोना|चाँदी|घोड़ा|भाला|प्यादा",
+        "waiting_for": "{name} की प्रतीक्षा है।",
+        "wins": "{name} जीता!",
+        "your_move": "आपकी बारी।",
+        "table_wins": "{name} जीते",
+        "table_draw": "ड्रॉ",
+        "table_turn": "आपकी बारी",
+        "table_wait": "{name} की प्रतीक्षा",
+        "table_hand": "आपके पत्ते",
+        "table_previous": "पिछले पत्ते",
+        "table_more": "और पत्ते",
+        "table_lead": "किसी भी रैंक से शुरू करें",
+        "table_need": "अगला रैंक · {rank}"
+      }
+    },
+    "pt": {
+      "display_name": "Goita",
+      "short_description": "Goita: o jogo de peças em parceria de Noto — ataque com uma peça de shogi, defenda com outra igual e saia com um golpe sem defesa.",
+      "game_logic_rules": "Quatro jogadores em parcerias (assentos 0 e 2 contra 1 e 3) têm oito das 32 peças de shogi: dois reis, duas torres, dois bispos, quatro ouros, pratas, cavalos e lanças, e dez peões. Na sua vez, você ataca jogando uma peça virada para cima. Os outros, na vez deles, podem defender jogando uma peça do mesmo tipo — o ataque e a defesa são descartados e o defensor ataca em seguida — ou passar. Se os três passarem, o ataque vale e o mesmo jogador ataca de novo. Defender com sua última peça apenas o tira do jogo; seu parceiro ataca depois, se puder. Quem ataca com sua última peça e não é defendido sai: sua equipe vence a rodada e marca o valor dessa peça final — rei 50, torre e bispo 40, ouro e prata 30, cavalo e lança 20, peão 10. Se todas as mãos esvaziarem sem um ataque final de pé, vence o último atacante bem-sucedido ou, na falta dele, o último defensor, com o valor da peça envolvida.",
+      "game_ui_rules": "Os parceiros sentam-se frente a frente: assentos 0 e 2 contra 1 e 3. Suas peças aparecem abaixo da linha da mesa; clique em uma para atacar, ou para defender quando corresponder ao ataque mostrado. As contagens mostram quantas peças restam a cada jogador.",
+      "tutorial_strings": {
+        "Attack with a piece, defend in kind, and go out on a blow nobody can match.": "Ataque com uma peça, defenda com outra igual e saia com um golpe que ninguém consiga igualar.",
+        "How to play": "Como jogar"
+      },
+      "client_strings": {
+        "attack_line": "{name} ataca com {piece}",
+        "count_part": "{name}: {n}",
+        "pass_word": "passar",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "title": "Goita",
+        "types": "Rei|Torre|Bispo|Ouro|Prata|Cavalo|Lança|Peão",
+        "waiting_for": "Aguardando {name}.",
+        "wins": "{name} vence!",
+        "your_move": "Sua vez.",
+        "table_wins": "{name} vence",
+        "table_draw": "Empate",
+        "table_turn": "Sua vez",
+        "table_wait": "Esperando {name}",
+        "table_hand": "Sua mão",
+        "table_previous": "Cartas anteriores",
+        "table_more": "Mais cartas",
+        "table_lead": "Saia com qualquer valor",
+        "table_need": "Próximo valor · {rank}"
+      }
+    },
+    "zh": {
+      "display_name": "围棋牌",
+      "short_description": "围棋牌（Goita）：能登的搭档牌戏——用将棋棋子进攻，以同类棋子防守，以无人能挡的一击出完手牌。",
+      "game_logic_rules": "四名玩家结成搭档（0 号与 2 号座对 1 号与 3 号座），每人持有 32 枚将棋棋子中的八枚：两枚王、两枚飞车、两枚角行、金将、银将、桂马、香车各四枚，步兵十枚。轮到你时，明置一枚棋子进攻。其他玩家依次可以用一枚同类棋子防守——攻防双方的棋子都弃掉，由防守者接着进攻——或者跳过。若三人都跳过，进攻成立，由同一玩家再次进攻。用最后一枚棋子防守只是让你出局；若搭档能进攻则由搭档继续。用最后一枚棋子进攻且无人防守的玩家获胜出局：其队伍赢得本局，并按该棋子的分值计分——王 50，飞车与角行 40，金将与银将 30，桂马与香车 20，步兵 10。若所有手牌都打完仍无最终进攻成立，则由最后一位成功的进攻者（若无则为最后一位防守者）按相关棋子的分值获胜。",
+      "game_ui_rules": "搭档对面而坐：0 号与 2 号座对 1 号与 3 号座。你的棋子显示在桌面线下方；点击一枚棋子进攻，或在与所示进攻同类时点击它防守。数字显示每位玩家还剩多少棋子。",
+      "tutorial_strings": {
+        "Attack with a piece, defend in kind, and go out on a blow nobody can match.": "用一枚棋子进攻，以同类棋子防守，以无人能挡的一击出完手牌。",
+        "How to play": "玩法"
+      },
+      "client_strings": {
+        "attack_line": "{name} 用{piece}进攻",
+        "count_part": "{name}：{n}",
+        "pass_word": "过牌",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "title": "围棋牌",
+        "types": "王|飞车|角行|金将|银将|桂马|香车|步兵",
+        "waiting_for": "等待{name}。",
+        "wins": "{name}获胜！",
+        "your_move": "轮到你了。",
+        "table_wins": "{name} 获胜",
+        "table_draw": "平局",
+        "table_turn": "轮到你",
+        "table_wait": "等待 {name}",
+        "table_hand": "你的手牌",
+        "table_previous": "上一页牌",
+        "table_more": "更多牌",
+        "table_lead": "任意点数开局",
+        "table_need": "下一点数 · {rank}"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-goita",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 565
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 565,
+        "color": "#293e43",
+        "line_color": "#506760"
+      },
+      {
+        "id": "felt",
+        "kind": "zone",
+        "x": 12,
+        "y": 138,
+        "width": 596,
+        "height": 400,
+        "color": "#3e5554",
+        "line_color": "#627972"
+      }
+    ],
+    "piece_types": {
+      "edge": {
+        "shape": "rect",
+        "width": 76,
+        "height": 84,
+        "color": "#89d0c2"
+      },
+      "selected": {
+        "shape": "rect",
+        "width": 72,
+        "height": 78,
+        "color": "#f5cd86",
+        "font_size": 32,
+        "text_color": "#333848"
+      },
+      "cool": {
+        "shape": "rect",
+        "width": 65,
+        "height": 74,
+        "color": "#ece8d7",
+        "font_size": 28,
+        "text_color": "#263b46"
+      },
+      "red": {
+        "shape": "rect",
+        "width": 65,
+        "height": 74,
+        "color": "#ece8d7",
+        "font_size": 28,
+        "text_color": "#a23947"
+      },
+      "die": {
+        "shape": "rect",
+        "width": 83,
+        "height": 83,
+        "color": "#f1e5cf",
+        "font_size": 55,
+        "text_color": "#38494f"
+      },
+      "die_hold": {
+        "shape": "rect",
+        "width": 83,
+        "height": 83,
+        "color": "#eacc86",
+        "font_size": 55,
+        "text_color": "#38494f"
+      },
+      "unrolled": {
+        "shape": "circle",
+        "width": 60,
+        "height": 60,
+        "color": "#536b63",
+        "font_size": 26,
+        "text_color": "#dddcbf"
+      },
+      "progress": {
+        "shape": "circle",
+        "width": 60,
+        "height": 60,
+        "color": "#d5bb83",
+        "font_size": 26,
+        "text_color": "#30474b"
+      },
+      "flower_0": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#da8c96",
+        "font_size": 35,
+        "text_color": "#31414b"
+      },
+      "flower_1": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#edcd7e",
+        "font_size": 35,
+        "text_color": "#31414b"
+      },
+      "flower_2": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#92bed7",
+        "font_size": 35,
+        "text_color": "#31414b"
+      },
+      "flower_3": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#b19bc7",
+        "font_size": 35,
+        "text_color": "#31414b"
+      },
+      "flower_4": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#e3e6d6",
+        "font_size": 35,
+        "text_color": "#31414b"
+      }
+    },
+    "strings": {
+      "title": "Goita",
+      "types": "King|Rook|Bishop|Gold|Silver|Knight|Lance|Pawn",
+      "attack_line": "{name} attacks with {piece}",
+      "count_part": "{name}: {n}",
+      "pass_word": "pass",
+      "your_move": "Your move.",
+      "waiting_for": "Waiting for {name}.",
+      "wins": "{name} wins!",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "table_wins": "{name} wins",
+      "table_draw": "Draw",
+      "table_turn": "Your turn",
+      "table_wait": "Waiting for {name}",
+      "table_hand": "Your hand",
+      "table_previous": "Previous cards",
+      "table_more": "More cards",
+      "table_lead": "Lead any rank",
+      "table_need": "Next rank · {rank}"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"goita\"};\nconst WORDS = {\"title\": \"Goita\", \"types\": \"King|Rook|Bishop|Gold|Silver|Knight|Lance|Pawn\", \"attack_line\": \"{name} attacks with {piece}\", \"count_part\": \"{name}: {n}\", \"pass_word\": \"pass\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"table_wins\": \"{name} wins\", \"table_draw\": \"Draw\", \"table_turn\": \"Your turn\", \"table_wait\": \"Waiting for {name}\", \"table_hand\": \"Your hand\", \"table_previous\": \"Previous cards\", \"table_more\": \"More cards\", \"table_lead\": \"Lead any rank\", \"table_need\": \"Next rank · {rank}\"};\n\nconst GESTURES=['P','S','D','W','F','C'];\nconst GOITA_KIND=[0,0,1,1,2,2,3,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6,7,7,7,7,7,7,7,7,7,7];\nconst GOITA_GLYPH=['王','飛','角','金','銀','桂','香','歩'];\nconst BONUSES=[[21,1],[9,2],[49,3],[37,4],[18,5]];\nconst RANK='A23456789'.split('').concat(['10','J','Q','K']);\nconst SUIT='♣♦♥♠';\n\nfunction cardFace(card) {\n  return RANK[(card%13+1)%13] + SUIT[Math.floor(card/13)];\n}\n\nconst gameUI={\n  reduce(message,previous) {\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view;\n    const mode=BOARD.kind;\n    const spell=mode==='spellbinder';\n    const goita=mode==='goita';\n    const s={...WORDS,...state.strings};\n    const t=(key,args={})=>(s[key]??key).replace(/\\{(\\w+)\\}/g,(_,id)=>args[id]??'');\n    const names=state.players.map(p=>Array.from(p.name).slice(0,14).join(''));\n    const turn=state.turn_of_player_indices?.[0];\n    const seat=state.acting_for_player_index;\n    const active=state.status==='ongoing'&&!state.replay&&seat!=null&&turn===seat;\n    const over=state.status==='over';\n    const key=state.move_count+':'+seat;\n    let [left,right]=previous?.key===key?previous.picked:[null,null];\n    let page=previous?.key===key?previous.page:0;\n    const tap=event?.type==='tap'?event.id:'';\n    const commands=new Map();\n    const scene={pieces:[],targets:[],labels:[],controls:[]};\n    const label=(id,text,x,y,font_size=20,color='#f7e8d9')=>scene.labels.push({id,text,x,y,font_size,color});\n    const tile=(id,type,text,x,y,hit)=>{\n      scene.pieces.push({id:'tile_'+id,type,text,board:'main',position:{x,y},actions:[]});\n      if(hit) {\n        scene.targets.push({id,board:'main',position:{x,y},aria_label:hit.label,color:'#00000000',\n          hit_area:{x:-36,y:-39,width:72,height:78}});\n        if(hit.move)commands.set(id,hit.move);\n      }\n    };\n    const button=(id,label,move)=>{\n      scene.controls.push({id,label,kind:'button'}); if(move)commands.set(id,move);\n    };\n    const winner=goita&&v.winner>=0&&v.winner!=null?[v.winner,v.winner+2]:v.winners??[];\n    const status=over?winner.length&&(!spell||winner.length===1)?\n      t('table_wins',{name:winner.map(i=>names[i]).join(' · ')}):t('table_draw'):\n      active?t('table_turn'):t('table_wait',{name:names[turn]});\n    label('title',t('title'),24,15,33);\n    label('status',status,24,57,21,'#c0dcd6');\n\n    if(spell) {\n      v.hp.forEach((hp,i)=>{\n        const x=25+i*300;\n        label('wizard_'+i,names[i],x,97,18);\n        label('hp_'+i,'♥'.repeat(hp)+'♡'.repeat(6-hp),x,128,27,i?'#8ac5d2':'#eb9298');\n        const [first,second]=v.history[i];\n        label('history_'+i,[first,second].filter(Boolean).join('  ·  '),x,168,22,'#edd693');\n      });\n      label('rules_1','PP · '+t('shield')+'    SD · '+t('missile'),24,226,20);\n      label('rules_2','WFP · '+t('wounds'),24,259,20);\n      const selection=/^(left|right)_(\\d)$/.exec(tap);\n      if(active&&selection) {\n        if(selection[1]==='left')left=Number(selection[2]);\n        else right=Number(selection[2]);\n      }\n      if(active) {\n        for(const [side,current,y] of [['left',left,358],['right',right,489]]) {\n          label('hand_'+side,t('hand_'+side),24,y-65,20,'#c0dcd6');\n          GESTURES.forEach((gesture,i)=>tile(side+'_'+i,i===current?'selected':'cool',gesture,\n            65+i*98,y,{label:t('hand_'+side)+' · '+gesture}));\n        }\n        if(left!=null&&right!=null)button('cast',t('cast'),{gesture:left*6+right});\n      }\n    } else {\n      const options=active?(goita?v.options:v.choices):[];\n      const hand=goita?v.your_hand:v.hand;\n      const counts=v.counts;\n      const pieceNames=goita?t('types').split('|'):[];\n      const glyph=card=>goita?GOITA_GLYPH[GOITA_KIND[card]]:cardFace(card);\n      const color=card=>goita?'cool':/[♦♥]$/.test(cardFace(card))?'red':'cool';\n      counts.forEach((count,i)=>{\n        const score=goita?v.scores[i%2]:v.bonuses[i];\n        label('seat_'+i,names[i]+' · '+count+(score?' · +'+score:''),24+i%3*198,96+Math.floor(i/3)*23,15,\n          i===turn?'#efd693':'#f7e8d9');\n      });\n      const top=goita?v.attack:v.last;\n      if(top>=0)tile('top',color(top),glyph(top),304,234);\n      if(goita) {\n        if(top>=0)label('attack',t('attack_line',{name:names[v.attack_by],piece:pieceNames[GOITA_KIND[top]],\n          passes:v.passes}),24,187,16,'#efd693');\n      } else {\n        label('required',v.need<0?t('table_lead'):t('table_need',{rank:RANK[v.need]}),24,178,18,'#efd693');\n        BONUSES.forEach(([card,value],i)=>{\n          const x=41+i*120;\n          label('bonus_'+i,cardFace(card)+'  +'+value,x,298,19,'#efd693');\n        });\n      }\n      if(tap==='earlier')page=Math.max(0,page-1);\n      const lastPage=Math.max(0,Math.ceil(hand.length/14)-1);\n      if(tap==='later')page=Math.min(lastPage,page+1);\n      label('hand',t('table_hand'),24,347,20,'#c0dcd6');\n      hand.slice(page*14,(page+1)*14).forEach((card,i)=>{\n        const action=options.find(o=>(o.attack??o.defend??o.card)===card);\n        const id='hand_'+(page*14+i), x=58+i%7*85, y=420+Math.floor(i/7)*88;\n        if(action)tile('highlight_'+id,'edge','',x,y);\n        tile(id,color(card),glyph(card),x,y,action?\n          {label:goita?pieceNames[GOITA_KIND[card]]:glyph(card),move:action}:null);\n      });\n      if(page>0)button('earlier',t('table_previous'));\n      if(page<lastPage)button('later',t('table_more'));\n      if(options.some(m=>m.pass))button('pass',t(goita?'pass_word':'pass'),{pass:true});\n    }\n    const move=active?commands.get(tap):null;\n    return {scene,local_state:{key,picked:[left,right],page},...(move?{make_move:move}:{})};\n  },\n};\n"
+  }
+}

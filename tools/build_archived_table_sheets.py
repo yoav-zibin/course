@@ -1,0 +1,62 @@
+"""Rebuild archived dice sheets and small hidden-hand table games."""
+import argparse
+import json
+
+from build_archived_abstract_games import PACKAGES
+
+GAMES = {"the_little_orchard": "orchard", "yahtzee": "yahtzee",
+         "spellbinder": "spellbinder", "nain_jaune": "nain_jaune", "goita": "goita"}
+
+
+def piece(shape, width, height, color, **text):
+    return {"shape": shape, "width": width, "height": height, "color": color, **text}
+
+
+def rebuild(package, kind, source):
+    dice = kind in {"orchard", "yahtzee"}
+    height = 619 if dice else 565
+    strings = package["declarative_ui"]["strings"]
+    types = {
+        "edge": piece("rect", 76, 84, "#89d0c2"),
+        "selected": piece("rect", 72, 78, "#f5cd86", font_size=32, text_color="#333848"),
+        "cool": piece("rect", 65, 74, "#ece8d7", font_size=28, text_color="#263b46"),
+        "red": piece("rect", 65, 74, "#ece8d7", font_size=28, text_color="#a23947"),
+        "die": piece("rect", 83, 83, "#f1e5cf", font_size=55, text_color="#38494f"),
+        "die_hold": piece("rect", 83, 83, "#eacc86", font_size=55, text_color="#38494f"),
+        "unrolled": piece("circle", 60, 60, "#536b63", font_size=26, text_color="#dddcbf"),
+        "progress": piece("circle", 60, 60, "#d5bb83", font_size=26, text_color="#30474b"),
+    }
+    flowers = ("#da8c96", "#edcd7e", "#92bed7", "#b19bc7", "#e3e6d6")
+    for i, color in enumerate(flowers):
+        types[f"flower_{i}"] = piece("rect", 72, 76, color, font_size=35, text_color="#31414b")
+    return {
+        "format": "buildplay-ui",
+        "version": 1,
+        "viewport": {"width": 620, "height": height},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 620, "height": height,
+             "color": "#293e43", "line_color": "#506760"},
+            {"id": "felt", "kind": "zone", "x": 12, "y": 138, "width": 596, "height": (449 if dice else 400),
+             "color": "#3e5554", "line_color": "#627972"},
+        ],
+        "piece_types": types,
+        "strings": strings,
+        "ui_code": f"const BOARD = {json.dumps({'kind': kind})};\n"
+                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games", nargs="*", default=list(GAMES))
+    args = parser.parse_args()
+    for game in args.games:
+        if game not in GAMES:
+            parser.error(f"Unknown game: {game}")
+        kind = GAMES[game]
+        filename = "archived_dice_sheets_ui.js" if kind in {"orchard", "yahtzee"} else "archived_hand_tables_ui.js"
+        source = (PACKAGES / filename).read_text(encoding="utf-8")
+        path = PACKAGES / f"{game}.json"
+        package = json.loads(path.read_text(encoding="utf-8"))
+        package["declarative_ui"] = rebuild(package, kind, source)
+        path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

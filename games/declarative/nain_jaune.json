@@ -1,0 +1,1446 @@
+{
+  "name": "Nain Jaune",
+  "description": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+  "language": "en",
+  "allowed_player_counts": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+  "ui_instructions": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "bonuses": [
+            0,
+            0,
+            0
+          ],
+          "hands": [
+            [
+              10,
+              2,
+              48,
+              28,
+              44,
+              25,
+              8,
+              45,
+              36,
+              4,
+              20,
+              16,
+              49,
+              42
+            ],
+            [
+              37,
+              6,
+              47,
+              26,
+              22,
+              32,
+              24,
+              30,
+              31,
+              29,
+              3,
+              40,
+              15,
+              38,
+              41
+            ],
+            [
+              11,
+              35,
+              43,
+              50,
+              18,
+              39,
+              34,
+              17,
+              9,
+              23,
+              13,
+              46,
+              12,
+              27,
+              5
+            ]
+          ],
+          "last": 0,
+          "leader": 0,
+          "need": 2,
+          "seat": 0,
+          "winners": []
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "bonuses": [
+            0,
+            0,
+            0
+          ],
+          "last": 0,
+          "leader": 0,
+          "need": 2,
+          "seat": 0,
+          "winners": [],
+          "hand": [
+            10,
+            2,
+            48,
+            28,
+            44,
+            25,
+            8,
+            45,
+            36,
+            4,
+            20,
+            16,
+            49,
+            42
+          ],
+          "counts": [
+            14,
+            15,
+            15
+          ],
+          "choices": [
+            {
+              "pass": true
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "bonuses": [
+            0,
+            0,
+            0
+          ],
+          "last": 0,
+          "leader": 0,
+          "need": 2,
+          "seat": 0,
+          "winners": [],
+          "hand": [
+            37,
+            6,
+            47,
+            26,
+            22,
+            32,
+            24,
+            30,
+            31,
+            29,
+            3,
+            40,
+            15,
+            38,
+            41
+          ],
+          "counts": [
+            14,
+            15,
+            15
+          ],
+          "choices": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "card": 0
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "bonuses": [
+            0,
+            0,
+            0
+          ],
+          "hands": [
+            [
+              0,
+              10,
+              2,
+              48,
+              28,
+              44,
+              25,
+              8,
+              45,
+              36,
+              4,
+              20,
+              16,
+              49,
+              42
+            ],
+            [
+              37,
+              6,
+              47,
+              26,
+              22,
+              32,
+              24,
+              30,
+              31,
+              29,
+              3,
+              40,
+              15,
+              38,
+              41
+            ],
+            [
+              11,
+              35,
+              43,
+              50,
+              18,
+              39,
+              34,
+              17,
+              9,
+              23,
+              13,
+              46,
+              12,
+              27,
+              5
+            ]
+          ],
+          "last": -1,
+          "leader": 0,
+          "need": -1,
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "bonuses": [
+            0,
+            0,
+            0
+          ],
+          "last": -1,
+          "leader": 0,
+          "need": -1,
+          "seat": 0,
+          "winners": [],
+          "hand": [
+            0,
+            10,
+            2,
+            48,
+            28,
+            44,
+            25,
+            8,
+            45,
+            36,
+            4,
+            20,
+            16,
+            49,
+            42
+          ],
+          "counts": [
+            15,
+            15,
+            15
+          ],
+          "choices": [
+            {
+              "card": 0
+            },
+            {
+              "card": 10
+            },
+            {
+              "card": 2
+            },
+            {
+              "card": 48
+            },
+            {
+              "card": 28
+            },
+            {
+              "card": 44
+            },
+            {
+              "card": 25
+            },
+            {
+              "card": 8
+            },
+            {
+              "card": 45
+            },
+            {
+              "card": 36
+            },
+            {
+              "card": 4
+            },
+            {
+              "card": 20
+            },
+            {
+              "card": 16
+            },
+            {
+              "card": 49
+            },
+            {
+              "card": 42
+            }
+          ]
+        },
+        "view_of_other": {
+          "bonuses": [
+            0,
+            0,
+            0
+          ],
+          "last": -1,
+          "leader": 0,
+          "need": -1,
+          "seat": 0,
+          "winners": [],
+          "hand": [
+            37,
+            6,
+            47,
+            26,
+            22,
+            32,
+            24,
+            30,
+            31,
+            29,
+            3,
+            40,
+            15,
+            38,
+            41
+          ],
+          "counts": [
+            15,
+            15,
+            15
+          ],
+          "choices": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 34,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "bonuses": [
+            0,
+            12,
+            15
+          ],
+          "hands": [
+            [
+              2,
+              28,
+              44,
+              25,
+              4,
+              16,
+              49,
+              42
+            ],
+            [
+              32,
+              3,
+              38,
+              41
+            ],
+            [
+              50,
+              39,
+              17,
+              9,
+              13,
+              12,
+              5
+            ]
+          ],
+          "last": 27,
+          "leader": 2,
+          "need": 3,
+          "seat": 0,
+          "winners": []
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "bonuses": [
+            0,
+            12,
+            15
+          ],
+          "last": 27,
+          "leader": 2,
+          "need": 3,
+          "seat": 0,
+          "winners": [],
+          "hand": [
+            50,
+            39,
+            17,
+            9,
+            13,
+            12,
+            5
+          ],
+          "counts": [
+            8,
+            4,
+            7
+          ],
+          "choices": []
+        },
+        "expected_view_of_other": {
+          "bonuses": [
+            0,
+            12,
+            15
+          ],
+          "last": 27,
+          "leader": 2,
+          "need": 3,
+          "seat": 0,
+          "winners": [],
+          "hand": [
+            2,
+            28,
+            44,
+            25,
+            4,
+            16,
+            49,
+            42
+          ],
+          "counts": [
+            8,
+            4,
+            7
+          ],
+          "choices": [
+            {
+              "card": 2
+            },
+            {
+              "card": 28
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "pass": true
+        },
+        "name": "intermediate move",
+        "other_player_id": "u1",
+        "player_id": "u3",
+        "state": {
+          "bonuses": [
+            0,
+            12,
+            15
+          ],
+          "hands": [
+            [
+              2,
+              28,
+              44,
+              25,
+              4,
+              16,
+              49,
+              42
+            ],
+            [
+              32,
+              3,
+              38,
+              41
+            ],
+            [
+              50,
+              39,
+              17,
+              9,
+              13,
+              12,
+              5
+            ]
+          ],
+          "last": 27,
+          "leader": 2,
+          "need": 3,
+          "seat": 2,
+          "winners": []
+        },
+        "view_of_mover": {
+          "bonuses": [
+            0,
+            12,
+            15
+          ],
+          "last": 27,
+          "leader": 2,
+          "need": 3,
+          "seat": 2,
+          "winners": [],
+          "hand": [
+            50,
+            39,
+            17,
+            9,
+            13,
+            12,
+            5
+          ],
+          "counts": [
+            8,
+            4,
+            7
+          ],
+          "choices": [
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "bonuses": [
+            0,
+            12,
+            15
+          ],
+          "last": 27,
+          "leader": 2,
+          "need": 3,
+          "seat": 2,
+          "winners": [],
+          "hand": [
+            2,
+            28,
+            44,
+            25,
+            4,
+            16,
+            49,
+            42
+          ],
+          "counts": [
+            8,
+            4,
+            7
+          ],
+          "choices": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 67,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u1": 0
+        },
+        "expected_state": {
+          "bonuses": [
+            9,
+            12,
+            21
+          ],
+          "hands": [
+            [],
+            [
+              38,
+              41
+            ],
+            [
+              13,
+              12
+            ]
+          ],
+          "last": 25,
+          "leader": 0,
+          "need": 1,
+          "seat": 0,
+          "winners": [
+            0
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "bonuses": [
+            9,
+            12,
+            21
+          ],
+          "last": 25,
+          "leader": 0,
+          "need": 1,
+          "seat": 0,
+          "winners": [
+            0
+          ],
+          "hand": [],
+          "counts": [
+            0,
+            2,
+            2
+          ],
+          "choices": []
+        },
+        "expected_view_of_other": {
+          "bonuses": [
+            9,
+            12,
+            21
+          ],
+          "last": 25,
+          "leader": 0,
+          "need": 1,
+          "seat": 0,
+          "winners": [
+            0
+          ],
+          "hand": [
+            38,
+            41
+          ],
+          "counts": [
+            0,
+            2,
+            2
+          ],
+          "choices": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "card": 25
+        },
+        "name": "terminal move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "bonuses": [
+            9,
+            12,
+            21
+          ],
+          "hands": [
+            [
+              25
+            ],
+            [
+              38,
+              41
+            ],
+            [
+              13,
+              12
+            ]
+          ],
+          "last": 42,
+          "leader": 0,
+          "need": -1,
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "bonuses": [
+            9,
+            12,
+            21
+          ],
+          "last": 42,
+          "leader": 0,
+          "need": -1,
+          "seat": 0,
+          "winners": [],
+          "hand": [
+            25
+          ],
+          "counts": [
+            1,
+            2,
+            2
+          ],
+          "choices": [
+            {
+              "card": 25
+            }
+          ]
+        },
+        "view_of_other": {
+          "bonuses": [
+            9,
+            12,
+            21
+          ],
+          "last": 42,
+          "leader": 0,
+          "need": -1,
+          "seat": 0,
+          "winners": [],
+          "hand": [
+            38,
+            41
+          ],
+          "counts": [
+            1,
+            2,
+            2
+          ],
+          "choices": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "card": {
+              "maximum": 51,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "card"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "pass": {
+              "const": true
+            }
+          },
+          "required": [
+            "pass"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bonuses": {
+          "items": {
+            "maximum": 120,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "hands": {
+          "items": {
+            "items": {
+              "maximum": 51,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 15,
+            "type": "array"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "last": {
+          "maximum": 51,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "leader": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "need": {
+          "maximum": 12,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 7,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "leader",
+        "need",
+        "last",
+        "bonuses",
+        "winners",
+        "hands"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bonuses": {
+          "items": {
+            "maximum": 120,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "choices": {
+          "items": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 51,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "card"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "pass": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "pass"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 15,
+          "type": "array"
+        },
+        "counts": {
+          "items": {
+            "maximum": 15,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "hand": {
+          "items": {
+            "maximum": 51,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 15,
+          "type": "array"
+        },
+        "last": {
+          "maximum": 51,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "leader": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "need": {
+          "maximum": 12,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 7,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "leader",
+        "need",
+        "last",
+        "bonuses",
+        "winners",
+        "hand",
+        "counts",
+        "choices"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.</p>",
+    "text": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "server_code": "const bonus={21:1,9:2,49:3,37:4,18:5};\nconst rank=c=>(c%13+1)%13;\nfunction legal(s){\n const options=s.hands[s.seat].filter(c=>s.need<0||rank(c)===s.need).map(card=>({card}));\n return options.length?options:[{pass:true}];\n}\nconst game={\n newMatch(ctx){\n  const deck=Array.from({length:52},(_,i)=>i);\n  for(let i=51;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n  const n=ctx.players.length,size=[15,12,9,8,7,6][n-3];\n  const hands=ctx.players.map((_,i)=>deck.slice(i*size,(i+1)*size));\n  return {state:{hands,seat:0,leader:0,need:-1,last:-1,bonuses:Array(n).fill(0),winners:[]},turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[s.seat].id!==id||\n     !legal(s).some(o=>Object.keys(o).every(k=>o[k]===m[k])))throw new InvalidMove(\"Choose a legal move on your turn.\");\n  const i=s.seat,n=s.hands.length,state={...s};\n  if(m.pass){\n   state.seat=(i+1)%n;if(state.seat===state.leader)state.need=-1;\n  }else{\n   state.hands=s.hands.map((h,j)=>j===i?h.filter(c=>c!==m.card):h);\n   state.last=m.card;state.leader=i;state.need=rank(m.card)===12?-1:rank(m.card)+1;\n   state.bonuses=s.bonuses.map((v,j)=>j===i?v+(bonus[m.card]??0)*n:v);\n   if(!state.hands[i].length){\n    state.winners=[i];\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const paid=humans.includes(ctx.players[i])?[ctx.players[i]]:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,j)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(j<ctx.pot%paid.length)]))};\n   }\n  }\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n  const {hands,...visible}=s,i=ctx.players.findIndex(p=>p.id===id);\n  return {...visible,hand:hands[i]??[],counts:hands.map(h=>h.length),choices:i===s.seat&&!s.winners.length?legal(s):[]};\n },\n computerMove(s){return legal(s)[0];},\n randomMove(s,id,ctx){const options=legal(s);return options[Math.floor(ctx.random()*options.length)];}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Nain Jaune",
+      "short_description": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_ui_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "tutorial_strings": {
+        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
+      },
+      "client_strings": {
+        "cards": "البطاقات: {cards}",
+        "pass": "مرر",
+        "pile": "الكومة: {cards}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "title": "Nain Jaune",
+        "turn": "دور {name}",
+        "winners": "الفائز: {names}",
+        "table_wins": "فاز {name}",
+        "table_draw": "تعادل",
+        "table_turn": "دورك",
+        "table_wait": "بانتظار {name}",
+        "table_hand": "يدك",
+        "table_previous": "الأوراق السابقة",
+        "table_more": "أوراق أخرى",
+        "table_lead": "ابدأ بأي رتبة",
+        "table_need": "الرتبة التالية · {rank}"
+      }
+    },
+    "de": {
+      "display_name": "Nain Jaune",
+      "short_description": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_ui_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "tutorial_strings": {
+        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
+      },
+      "client_strings": {
+        "cards": "Karten: {cards}",
+        "pass": "Passen",
+        "pile": "Stapel: {cards}",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "title": "Nain Jaune",
+        "turn": "{name} ist am Zug",
+        "winners": "Gewonnen: {names}",
+        "table_wins": "{name} gewinnt",
+        "table_draw": "Unentschieden",
+        "table_turn": "Du bist dran",
+        "table_wait": "Warte auf {name}",
+        "table_hand": "Deine Hand",
+        "table_previous": "Vorherige Karten",
+        "table_more": "Weitere Karten",
+        "table_lead": "Beliebigen Rang ausspielen",
+        "table_need": "Nächster Rang · {rank}"
+      }
+    },
+    "es": {
+      "display_name": "Nain Jaune",
+      "short_description": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_ui_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "tutorial_strings": {
+        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "pass": "Pasar",
+        "pile": "Pila: {cards}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "title": "Nain Jaune",
+        "turn": "Turno de {name}",
+        "winners": "Gana: {names}",
+        "table_wins": "Gana {name}",
+        "table_draw": "Empate",
+        "table_turn": "Tu turno",
+        "table_wait": "Esperando a {name}",
+        "table_hand": "Tu mano",
+        "table_previous": "Cartas anteriores",
+        "table_more": "Más cartas",
+        "table_lead": "Abre con cualquier valor",
+        "table_need": "Siguiente valor · {rank}"
+      }
+    },
+    "fr": {
+      "display_name": "Nain Jaune",
+      "short_description": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_ui_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "tutorial_strings": {
+        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
+      },
+      "client_strings": {
+        "cards": "Cartes : {cards}",
+        "pass": "Passer",
+        "pile": "Pile : {cards}",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "title": "Nain Jaune",
+        "turn": "Tour de {name}",
+        "winners": "Victoire : {names}",
+        "table_wins": "{name} gagne",
+        "table_draw": "Match nul",
+        "table_turn": "À vous",
+        "table_wait": "En attente de {name}",
+        "table_hand": "Votre main",
+        "table_previous": "Cartes précédentes",
+        "table_more": "Autres cartes",
+        "table_lead": "Ouvrez avec toute valeur",
+        "table_need": "Valeur suivante · {rank}"
+      }
+    },
+    "hi": {
+      "display_name": "Nain Jaune",
+      "short_description": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_ui_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "tutorial_strings": {
+        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
+      },
+      "client_strings": {
+        "cards": "पत्ते: {cards}",
+        "pass": "पास",
+        "pile": "ढेर: {cards}",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "title": "Nain Jaune",
+        "turn": "{name} की बारी",
+        "winners": "विजेता: {names}",
+        "table_wins": "{name} जीते",
+        "table_draw": "ड्रॉ",
+        "table_turn": "आपकी बारी",
+        "table_wait": "{name} की प्रतीक्षा",
+        "table_hand": "आपके पत्ते",
+        "table_previous": "पिछले पत्ते",
+        "table_more": "और पत्ते",
+        "table_lead": "किसी भी रैंक से शुरू करें",
+        "table_need": "अगला रैंक · {rank}"
+      }
+    },
+    "pt": {
+      "display_name": "Nain Jaune",
+      "short_description": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_ui_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "tutorial_strings": {
+        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "pass": "Passar",
+        "pile": "Pilha: {cards}",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "title": "Nain Jaune",
+        "turn": "Vez de {name}",
+        "winners": "Vitória: {names}",
+        "table_wins": "{name} vence",
+        "table_draw": "Empate",
+        "table_turn": "Sua vez",
+        "table_wait": "Esperando {name}",
+        "table_hand": "Sua mão",
+        "table_previous": "Cartas anteriores",
+        "table_more": "Mais cartas",
+        "table_lead": "Saia com qualquer valor",
+        "table_need": "Próximo valor · {rank}"
+      }
+    },
+    "zh": {
+      "display_name": "Nain Jaune",
+      "short_description": "不分花色递增出牌。K 结束序列。无法接牌就跳过。其他人都跳过后，最后出牌者开新序列。五张盘面牌可拿奖励。先出完牌获胜。",
+      "game_logic_rules": "不分花色递增出牌。K 结束序列。无法接牌就跳过。其他人都跳过后，最后出牌者开新序列。五张盘面牌可拿奖励。先出完牌获胜。",
+      "game_ui_rules": "不分花色递增出牌。K 结束序列。无法接牌就跳过。其他人都跳过后，最后出牌者开新序列。五张盘面牌可拿奖励。先出完牌获胜。",
+      "tutorial_strings": {
+        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "不分花色递增出牌。K 结束序列。无法接牌就跳过。其他人都跳过后，最后出牌者开新序列。五张盘面牌可拿奖励。先出完牌获胜。"
+      },
+      "client_strings": {
+        "cards": "手牌：{cards}",
+        "pass": "退出竞拍",
+        "pile": "牌堆：{cards}",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "title": "Nain Jaune",
+        "turn": "轮到 {name}",
+        "winners": "获胜：{names}",
+        "table_wins": "{name} 获胜",
+        "table_draw": "平局",
+        "table_turn": "轮到你",
+        "table_wait": "等待 {name}",
+        "table_hand": "你的手牌",
+        "table_previous": "上一页牌",
+        "table_more": "更多牌",
+        "table_lead": "任意点数开局",
+        "table_need": "下一点数 · {rank}"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-nain_jaune",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 565
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 565,
+        "color": "#293e43",
+        "line_color": "#506760"
+      },
+      {
+        "id": "felt",
+        "kind": "zone",
+        "x": 12,
+        "y": 138,
+        "width": 596,
+        "height": 400,
+        "color": "#3e5554",
+        "line_color": "#627972"
+      }
+    ],
+    "piece_types": {
+      "edge": {
+        "shape": "rect",
+        "width": 76,
+        "height": 84,
+        "color": "#89d0c2"
+      },
+      "selected": {
+        "shape": "rect",
+        "width": 72,
+        "height": 78,
+        "color": "#f5cd86",
+        "font_size": 32,
+        "text_color": "#333848"
+      },
+      "cool": {
+        "shape": "rect",
+        "width": 65,
+        "height": 74,
+        "color": "#ece8d7",
+        "font_size": 28,
+        "text_color": "#263b46"
+      },
+      "red": {
+        "shape": "rect",
+        "width": 65,
+        "height": 74,
+        "color": "#ece8d7",
+        "font_size": 28,
+        "text_color": "#a23947"
+      },
+      "die": {
+        "shape": "rect",
+        "width": 83,
+        "height": 83,
+        "color": "#f1e5cf",
+        "font_size": 55,
+        "text_color": "#38494f"
+      },
+      "die_hold": {
+        "shape": "rect",
+        "width": 83,
+        "height": 83,
+        "color": "#eacc86",
+        "font_size": 55,
+        "text_color": "#38494f"
+      },
+      "unrolled": {
+        "shape": "circle",
+        "width": 60,
+        "height": 60,
+        "color": "#536b63",
+        "font_size": 26,
+        "text_color": "#dddcbf"
+      },
+      "progress": {
+        "shape": "circle",
+        "width": 60,
+        "height": 60,
+        "color": "#d5bb83",
+        "font_size": 26,
+        "text_color": "#30474b"
+      },
+      "flower_0": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#da8c96",
+        "font_size": 35,
+        "text_color": "#31414b"
+      },
+      "flower_1": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#edcd7e",
+        "font_size": 35,
+        "text_color": "#31414b"
+      },
+      "flower_2": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#92bed7",
+        "font_size": 35,
+        "text_color": "#31414b"
+      },
+      "flower_3": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#b19bc7",
+        "font_size": 35,
+        "text_color": "#31414b"
+      },
+      "flower_4": {
+        "shape": "rect",
+        "width": 72,
+        "height": 76,
+        "color": "#e3e6d6",
+        "font_size": 35,
+        "text_color": "#31414b"
+      }
+    },
+    "strings": {
+      "title": "Nain Jaune",
+      "pass": "Pass",
+      "cards": "Cards: {cards}",
+      "pile": "Pile: {cards}",
+      "turn": "Player {name}'s turn",
+      "winners": "{names} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "table_wins": "{name} wins",
+      "table_draw": "Draw",
+      "table_turn": "Your turn",
+      "table_wait": "Waiting for {name}",
+      "table_hand": "Your hand",
+      "table_previous": "Previous cards",
+      "table_more": "More cards",
+      "table_lead": "Lead any rank",
+      "table_need": "Next rank · {rank}"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"nain_jaune\"};\nconst WORDS = {\"title\": \"Nain Jaune\", \"pass\": \"Pass\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"table_wins\": \"{name} wins\", \"table_draw\": \"Draw\", \"table_turn\": \"Your turn\", \"table_wait\": \"Waiting for {name}\", \"table_hand\": \"Your hand\", \"table_previous\": \"Previous cards\", \"table_more\": \"More cards\", \"table_lead\": \"Lead any rank\", \"table_need\": \"Next rank · {rank}\"};\n\nconst GESTURES=['P','S','D','W','F','C'];\nconst GOITA_KIND=[0,0,1,1,2,2,3,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6,7,7,7,7,7,7,7,7,7,7];\nconst GOITA_GLYPH=['王','飛','角','金','銀','桂','香','歩'];\nconst BONUSES=[[21,1],[9,2],[49,3],[37,4],[18,5]];\nconst RANK='A23456789'.split('').concat(['10','J','Q','K']);\nconst SUIT='♣♦♥♠';\n\nfunction cardFace(card) {\n  return RANK[(card%13+1)%13] + SUIT[Math.floor(card/13)];\n}\n\nconst gameUI={\n  reduce(message,previous) {\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view;\n    const mode=BOARD.kind;\n    const spell=mode==='spellbinder';\n    const goita=mode==='goita';\n    const s={...WORDS,...state.strings};\n    const t=(key,args={})=>(s[key]??key).replace(/\\{(\\w+)\\}/g,(_,id)=>args[id]??'');\n    const names=state.players.map(p=>Array.from(p.name).slice(0,14).join(''));\n    const turn=state.turn_of_player_indices?.[0];\n    const seat=state.acting_for_player_index;\n    const active=state.status==='ongoing'&&!state.replay&&seat!=null&&turn===seat;\n    const over=state.status==='over';\n    const key=state.move_count+':'+seat;\n    let [left,right]=previous?.key===key?previous.picked:[null,null];\n    let page=previous?.key===key?previous.page:0;\n    const tap=event?.type==='tap'?event.id:'';\n    const commands=new Map();\n    const scene={pieces:[],targets:[],labels:[],controls:[]};\n    const label=(id,text,x,y,font_size=20,color='#f7e8d9')=>scene.labels.push({id,text,x,y,font_size,color});\n    const tile=(id,type,text,x,y,hit)=>{\n      scene.pieces.push({id:'tile_'+id,type,text,board:'main',position:{x,y},actions:[]});\n      if(hit) {\n        scene.targets.push({id,board:'main',position:{x,y},aria_label:hit.label,color:'#00000000',\n          hit_area:{x:-36,y:-39,width:72,height:78}});\n        if(hit.move)commands.set(id,hit.move);\n      }\n    };\n    const button=(id,label,move)=>{\n      scene.controls.push({id,label,kind:'button'}); if(move)commands.set(id,move);\n    };\n    const winner=goita&&v.winner>=0&&v.winner!=null?[v.winner,v.winner+2]:v.winners??[];\n    const status=over?winner.length&&(!spell||winner.length===1)?\n      t('table_wins',{name:winner.map(i=>names[i]).join(' · ')}):t('table_draw'):\n      active?t('table_turn'):t('table_wait',{name:names[turn]});\n    label('title',t('title'),24,15,33);\n    label('status',status,24,57,21,'#c0dcd6');\n\n    if(spell) {\n      v.hp.forEach((hp,i)=>{\n        const x=25+i*300;\n        label('wizard_'+i,names[i],x,97,18);\n        label('hp_'+i,'♥'.repeat(hp)+'♡'.repeat(6-hp),x,128,27,i?'#8ac5d2':'#eb9298');\n        const [first,second]=v.history[i];\n        label('history_'+i,[first,second].filter(Boolean).join('  ·  '),x,168,22,'#edd693');\n      });\n      label('rules_1','PP · '+t('shield')+'    SD · '+t('missile'),24,226,20);\n      label('rules_2','WFP · '+t('wounds'),24,259,20);\n      const selection=/^(left|right)_(\\d)$/.exec(tap);\n      if(active&&selection) {\n        if(selection[1]==='left')left=Number(selection[2]);\n        else right=Number(selection[2]);\n      }\n      if(active) {\n        for(const [side,current,y] of [['left',left,358],['right',right,489]]) {\n          label('hand_'+side,t('hand_'+side),24,y-65,20,'#c0dcd6');\n          GESTURES.forEach((gesture,i)=>tile(side+'_'+i,i===current?'selected':'cool',gesture,\n            65+i*98,y,{label:t('hand_'+side)+' · '+gesture}));\n        }\n        if(left!=null&&right!=null)button('cast',t('cast'),{gesture:left*6+right});\n      }\n    } else {\n      const options=active?(goita?v.options:v.choices):[];\n      const hand=goita?v.your_hand:v.hand;\n      const counts=v.counts;\n      const pieceNames=goita?t('types').split('|'):[];\n      const glyph=card=>goita?GOITA_GLYPH[GOITA_KIND[card]]:cardFace(card);\n      const color=card=>goita?'cool':/[♦♥]$/.test(cardFace(card))?'red':'cool';\n      counts.forEach((count,i)=>{\n        const score=goita?v.scores[i%2]:v.bonuses[i];\n        label('seat_'+i,names[i]+' · '+count+(score?' · +'+score:''),24+i%3*198,96+Math.floor(i/3)*23,15,\n          i===turn?'#efd693':'#f7e8d9');\n      });\n      const top=goita?v.attack:v.last;\n      if(top>=0)tile('top',color(top),glyph(top),304,234);\n      if(goita) {\n        if(top>=0)label('attack',t('attack_line',{name:names[v.attack_by],piece:pieceNames[GOITA_KIND[top]],\n          passes:v.passes}),24,187,16,'#efd693');\n      } else {\n        label('required',v.need<0?t('table_lead'):t('table_need',{rank:RANK[v.need]}),24,178,18,'#efd693');\n        BONUSES.forEach(([card,value],i)=>{\n          const x=41+i*120;\n          label('bonus_'+i,cardFace(card)+'  +'+value,x,298,19,'#efd693');\n        });\n      }\n      if(tap==='earlier')page=Math.max(0,page-1);\n      const lastPage=Math.max(0,Math.ceil(hand.length/14)-1);\n      if(tap==='later')page=Math.min(lastPage,page+1);\n      label('hand',t('table_hand'),24,347,20,'#c0dcd6');\n      hand.slice(page*14,(page+1)*14).forEach((card,i)=>{\n        const action=options.find(o=>(o.attack??o.defend??o.card)===card);\n        const id='hand_'+(page*14+i), x=58+i%7*85, y=420+Math.floor(i/7)*88;\n        if(action)tile('highlight_'+id,'edge','',x,y);\n        tile(id,color(card),glyph(card),x,y,action?\n          {label:goita?pieceNames[GOITA_KIND[card]]:glyph(card),move:action}:null);\n      });\n      if(page>0)button('earlier',t('table_previous'));\n      if(page<lastPage)button('later',t('table_more'));\n      if(options.some(m=>m.pass))button('pass',t(goita?'pass_word':'pass'),{pass:true});\n    }\n    const move=active?commands.get(tap):null;\n    return {scene,local_state:{key,picked:[left,right],page},...(move?{make_move:move}:{})};\n  },\n};\n"
+  }
+}
