@@ -21,6 +21,7 @@ import {BACKGAMMON_GAME_ID} from './game/backgammonMatchPresentation';
 import {fillsMatchLandscape} from './game/matchBoardLayout';
 import {getDirection} from './platform/i18n';
 import {configureReporter,createReporter,reportClientIssue} from './core/reporting';
+import {portalBugReports} from './core/bug-report-outbox';
 import {ErrorBoundary} from './ui/ErrorBoundary';
 import {readLocalUiTest} from './platform/legacy';
 import {notificationTarget} from './core/notifications';
@@ -238,8 +239,10 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
       if(Platform.OS==='web')(window as any).SiteBugReporter?.claimPortal?.();
       return;
     }
-    configureReporter(createReporter(p.baseUrl,()=>knownPasswords.current,fetch,{
-      account:()=>reportingAccount.current,context:()=>reportingContext.current,
+    const base=p.baseUrl||routeBase;
+    configureReporter(createReporter(base,()=>knownPasswords.current,fetch,{
+      submit:body=>portalBugReports(base,reportingAccount.current,p.locale).submit(body),
+      context:()=>reportingContext.current,
     }));
     if(Platform.OS==='web'){
       (window as any).SiteBugReporter?.claimPortal?.();
@@ -311,6 +314,17 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
 }
 export default function App() {
   const p=usePortal();
+  const [localOnly]=useState(readLocalUiTest);
+  useEffect(()=>{
+    if(localOnly||!p.ready||!p.network||!p.baseUrl)return;
+    let active=true;
+    const reports=portalBugReports(p.baseUrl,p.account,p.locale);
+    const flush=(immediate=false)=>{void reports.flush(immediate,()=>active).catch(()=>{});};
+    flush(true);
+    const resume=AppState.addEventListener('change',state=>{if(state==='active')flush(true);});
+    const timer=setInterval(()=>{if(AppState.currentState==='active')flush();},30_000);
+    return()=>{active=false;resume.remove();clearInterval(timer);};
+  },[localOnly,p.ready,p.network,p.baseUrl,p.account?.id,p.account?.password,p.locale]);
   const history=useMatchHistory(p);
   const [menuMatch,setMenuMatch]=useState<string|null>(null);
   const [focusedMatch,setFocusedMatch]=useState<string|null>(null);

@@ -80,8 +80,9 @@ class Store(Protocol):
 
     def list_token_movements(self, *, limit: int = 100) -> list[TokenMovement]: ...
 
-    def create_bug_report(self, row: dict[str, Any], *, rate_keys: list[str]) -> bool:
-        """Atomically save a report and quota slots; False suppresses an auto duplicate."""
+    def create_bug_report(self, row: dict[str, Any], *, rate_keys: list[str],
+                          idempotent: bool = False) -> bool | dict[str, Any]:
+        """Save atomically, return an existing receipt on retry, or False for automatic deduplication."""
         ...
 
     def get_bug_report(self, report_id: str) -> dict[str, Any] | None: ...
@@ -786,9 +787,11 @@ class InMemoryStore:
         with self._game_server_bug_lock:
             self._game_server_bugs[row["id"]] = copy.deepcopy(row)
 
-    def create_bug_report(self, row, *, rate_keys):
+    def create_bug_report(self, row, *, rate_keys, idempotent=False):
         from game_platform.bug_reports import prepare_report_limits
         with self._bug_report_lock:
+            if idempotent and (existing := self._bug_reports.get(row["id"])) is not None:
+                return {name: existing[name] for name in ("id", "status", "created_at")}
             updates = prepare_report_limits({key: self._bug_report_limits.get(key) for key in rate_keys}, row)
             if updates is None:
                 return False

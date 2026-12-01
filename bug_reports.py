@@ -296,6 +296,14 @@ def make_router(platform_dependency, master_dependency, caller_dependency, autom
 
     @router.post("/bug-reports", status_code=201)
     async def submit_report(request: Request, platform=Depends(platform_dependency), caller_id=Depends(caller_dependency)):
+        expected_admin = request.headers.get("x-bug-report-admin-user")
+        if expected_admin is not None and expected_admin != caller_id:
+            raise HTTPException(403, "sign in with the original account to send this report")
+        key = request.headers.get("idempotency-key")
+        if key is not None and not re.fullmatch(r"[A-Za-z0-9_-]{16,128}", key):
+            raise HTTPException(400, "invalid bug report idempotency key")
+        report_id = (hashlib.sha256(json.dumps([caller_id, key]).encode()).hexdigest()[:32]
+                     if key else uuid.uuid4().hex)
         declared = request.headers.get("content-length", "")
         if declared.isdigit() and int(declared) > MAX_REPORT_BYTES:
             raise HTTPException(413, "bug report too large")
@@ -342,15 +350,19 @@ def make_router(platform_dependency, master_dependency, caller_dependency, autom
                     "created_at": user.created_at.isoformat(), "updated_at": user.updated_at.isoformat(),
                     "token_balance": user.token_balance,
                 }
-                row = {"id": uuid.uuid4().hex, "text": clean_diagnostics(report.text) if report.automatic else report.text,
+                row = {"id": report_id, "text": clean_diagnostics(report.text) if report.automatic else report.text,
                        "screenshot": None if report.automatic else report.screenshot, "automatic": report.automatic,
                        "diagnostics": _recent_diagnostics(clean_diagnostics(report.diagnostics)), "user": user_info,
                        "reporter_user_id": caller_id, "status": "open", "created_at": now,
                        "updated_at": now, "resolution": "", "commit": None, "changed_by": None,
                        "score": None, "score_rationale": "", "changes_summary": ""}
-                created = platform._store.create_bug_report(row, rate_keys=rate_keys)
+                created = platform._store.create_bug_report(row, rate_keys=rate_keys, idempotent=key is not None)
                 if created is False:
                     return JSONResponse(status_code=200, content={"status": "duplicate"})
+                if isinstance(created, dict):
+                    return JSONResponse(status_code=200, content={
+                        name: created[name] for name in ("id", "status", "created_at")
+                    })
                 return {"id": row["id"], "status": row["status"], "created_at": now}
 
         return await run_in_threadpool(save)

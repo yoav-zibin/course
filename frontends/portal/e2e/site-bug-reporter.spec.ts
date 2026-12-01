@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 
 const label='Report a bug or request a feature';
-const fixture=(admin=true,extra='')=>`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/static/shared/device-storage.js?v=1"></script><link rel="stylesheet" href="/static/site-bug-report.css"><script src="/static/site-bug-report.js" data-admin="${admin}"></script>${extra}</head><body style="margin:0;background:#10141f;color:white;font:16px sans-serif"><main style="padding:28px"><h1>Standalone page</h1><p>Page diagnostics and reporting fixture</p><div style="height:160px;background:rgb(255,0,255)"></div><input type="password" value="private-input-secret" aria-label="Fixture password"></main></body></html>`;
+const fixture=(admin=true,extra='')=>`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><script src="/static/shared/device-storage.js?v=1"></script><script src="/static/shared/bug-report-outbox.js?v=1"></script><link rel="stylesheet" href="/static/site-bug-report.css"><script src="/static/site-bug-report.js" data-admin="${admin}"></script>${extra}</head><body style="margin:0;background:#10141f;color:white;font:16px sans-serif"><main style="padding:28px"><h1>Standalone page</h1><p>Page diagnostics and reporting fixture</p><div style="height:160px;background:rgb(255,0,255)"></div><input type="password" value="private-input-secret" aria-label="Fixture password"></main></body></html>`;
 
 test.beforeEach(async({page,baseURL})=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Requires a disposable loopback server.');
@@ -161,3 +161,29 @@ for(const unavailable of ['invalid cached locales','unavailable locale script'])
     await expect(page.getByRole('status')).toHaveText('Sign in with Google to continue.');
   });
 }
+
+test('offline manual and automatic reports survive closing the page and send on the next visit',async({page,context})=>{
+  const sent:any[]=[];
+  await context.route('**/bug-reports',route=>{
+    sent.push(route.request().postDataJSON());
+    return route.fulfill({status:201,json:{id:'recovered-report',status:'open'}});
+  });
+  // Keep the fixture available to both pages in the same browser context.
+  await context.route('**/site-bug-fixture',route=>route.fulfill({contentType:'text/html',body:fixture()}));
+  await page.goto('/site-bug-fixture');
+  await page.getByRole('button',{name:label,exact:true}).click();
+  const text='This report was submitted without an internet connection.';
+  const automatic='Automatic error while offline before closing';
+  await page.getByRole('textbox',{name:'Bug or feature request',exact:true}).fill(text);
+  await context.setOffline(true);
+  await page.evaluate(message=>(window as any).SiteBugReporter.reportIssue('script_error',new Error(message)),automatic);
+  await page.getByRole('button',{name:'Send report',exact:true}).click();
+  await expect(page.getByText('Report saved on this device. It will send when you reconnect.')).toBeVisible();
+  expect(sent).toHaveLength(0);
+  await page.close();
+  await context.setOffline(false);
+  const next=await context.newPage();
+  await next.goto('/site-bug-fixture');
+  await expect.poll(()=>sent.some(report=>report.text===text && report.screenshot?.startsWith('data:image/jpeg;base64,'))).toBe(true);
+  await expect.poll(()=>sent.some(report=>report.automatic && report.screenshot===null && report.text.includes(automatic))).toBe(true);
+});

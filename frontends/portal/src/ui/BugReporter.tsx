@@ -8,9 +8,9 @@ import {BugReportDialog} from './BugReportDialog';
 import {configureBugControl} from './bugControl';
 import {captureBugScreenshot} from '../platform/screenshot';
 import {diagnosticPath,diagnosticSnapshot,recordDiagnosticEvent,recordDiagnosticLog} from '../core/diagnostics';
+import {portalBugReports} from '../core/bug-report-outbox';
 import type {PortalState} from '../core/types';
 
-type Portal=PortalState&{actions:{request:(method:string,path:string,body?:unknown)=>Promise<any>}};
 // Unsent text remains recoverable when returning to an account in this app
 // session. Images and diagnostics are always captured again for that account.
 const accountDrafts=new Map<string,{current:string}>();
@@ -25,12 +25,14 @@ type CaptureContext = {
 // state in that rendered tree: relaying each controlled value through the
 // parent/modal effect can overwrite newer native keystrokes with an older value.
 function BugReportForm({p,screenshot,captureError,captured,draft,onClose,onSent}: {
-  p:Portal;screenshot:string|null;captureError:string;captured:CaptureContext;
+  p:PortalState;screenshot:string|null;captureError:string;captured:CaptureContext;
   draft:{current:string};onClose:()=>void;onSent:(submittedText:string)=>void;
 }) {
-  const [text,setText]=useState(draft.current),[error,setError]=useState(''),[sent,setSent]=useState('');
+  const [text,setText]=useState(draft.current),[error,setError]=useState(''),[sent,setSent]=useState<{id?:string}|null>(null);
+  const [submitting,setSubmitting]=useState(false);
+  const sending=useRef(false);
   const layoutRecorded=useRef(false);
-  return sent?<><Notice>{copyText("Thanks! Your report was sent.")}</Notice><Copy small muted>{copyText("Report {v0}",{v0:sent})}</Copy><Button onPress={onClose}>{copyText("Close")}</Button></>:<>
+  return sent?<><Notice>{sent.id?copyText("Thanks! Your report was sent."):copyText("Report saved on this device. It will send when you reconnect.")}</Notice>{sent.id&&<Copy small muted>{copyText("Report {v0}",{v0:sent.id})}</Copy>}<Button onPress={onClose}>{copyText("Close")}</Button></>:<>
     <View collapsable={false} onLayout={()=>{
       if(layoutRecorded.current)return;
       layoutRecorded.current=true;
@@ -42,14 +44,25 @@ function BugReportForm({p,screenshot,captureError,captured,draft,onClose,onSent}
     {captureError&&<Notice error>{copyText("Screenshot unavailable: {v0}",{v0:captureError})}</Notice>}
     <Field label={copyText("Bug or feature request")} multiline value={text} onChangeText={value=>{draft.current=value;setText(value);}} maxLength={10000}/>
     {error&&<Notice error>{error}</Notice>}
-    <Button disabled={text.trim().length<5||!p.network} onPress={async()=>{
-      try{const result=await p.actions.request('POST','/bug-reports',{text:text.trim(),screenshot,diagnostics:diagnosticSnapshot({...captured.context,screenshotCapturedAt:captured.capturedAt})});recordDiagnosticEvent('bug_report_sent',{id:result.id});onSent(text);setSent(result.id);}
-      catch(e){setError(visibleErrorMessage(e)??'');}
-    }}>{copyText("Send report")}</Button>
+    <Button disabled={text.trim().length<5||submitting||!p.ready||!p.baseUrl} onPress={async()=>{
+      if(sending.current)return;
+      sending.current=true;setSubmitting(true);setError('');
+      try {
+        let safeText=text.trim();
+        for(const account of p.accounts)if(account.password)safeText=safeText.split(account.password).join('[redacted]');
+        const result=await portalBugReports(p.baseUrl,p.account,p.locale).submit({
+          text:safeText,screenshot,diagnostics:diagnosticSnapshot({...captured.context,screenshotCapturedAt:captured.capturedAt}),
+        });
+        recordDiagnosticEvent(result?.id?'bug_report_sent':'bug_report_queued',result?.id?{id:result.id}:undefined);
+        onSent(text);
+        setSent(result??{});
+      } catch(e){setError(visibleErrorMessage(e)??'');}
+      finally{sending.current=false;setSubmitting(false);}
+    }}>{submitting?copyText("Sending…"):copyText("Send report")}</Button>
   </>;
 }
 
-export function BugReporter({p,screen}: {p:Portal;screen:string}) {
+export function BugReporter({p,screen}: {p:PortalState;screen:string}) {
   const [report,setReport]=useState<{screenshot:string|null;error:string;captured:CaptureContext}|null>(null);
   const scope=JSON.stringify([p.baseUrl,p.account?.id??'visitor']);
   if(!accountDrafts.has(scope))accountDrafts.set(scope,{current:''});

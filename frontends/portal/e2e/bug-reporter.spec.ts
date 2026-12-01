@@ -228,12 +228,25 @@ test('bug icon works above a browser modal and fullscreen without Array.at',asyn
   }
 });
 
-test('capture failure still opens a report and preserves its text across a failed submission',async({page})=>{
+test('capture failure still allows a report, and reconnect retries a lost upload with the same evidence',async({page,context})=>{
   await page.goto('/portal');await page.evaluate(()=>{HTMLCanvasElement.prototype.toDataURL=()=>{throw new Error('Screenshot test failure');};});
   await page.getByRole('button',{name:label,exact:true}).click();await expect(page.getByText(/Screenshot unavailable:/)).toBeVisible();
-  let attempts=0;await page.route('**/bug-reports',route=>attempts++===0?route.fulfill({status:503,json:{detail:'Please retry later'}}):route.continue());
-  const input=page.getByRole('textbox',{name:'Bug or feature request'});await input.fill('Keep this request when the network fails.');await page.getByRole('button',{name:'Send report',exact:true}).click();
-  await expect(page.getByText('Please retry later',{exact:true}).last()).toBeVisible();await expect(input).toHaveValue('Keep this request when the network fails.');
-  const retry=page.waitForRequest(request=>request.method()==='POST'&&new URL(request.url()).pathname==='/bug-reports');
-  await page.getByRole('button',{name:'Send report',exact:true}).click();const body=(await retry).postDataJSON();expect(body.diagnostics.apiCalls.some((call:any)=>call.status===503)).toBe(true);expect(JSON.stringify(body.diagnostics.logs)).toContain('Please retry later');await expect(page.getByText('Thanks! Your report was sent.')).toBeVisible();
+  const text='Keep this report when the connection fails.';
+  const attempts:{id:string;body:any}[]=[];
+  await page.route('**/bug-reports',route=>{
+    const body=route.request().postDataJSON();
+    if(body.text!==text)return route.continue();
+    attempts.push({id:route.request().headers()['idempotency-key'],body});
+    return attempts.length===1?route.abort('internetdisconnected'):route.fulfill({status:201,json:{id:'retried-report',status:'open'}});
+  });
+  await page.getByRole('textbox',{name:'Bug or feature request'}).fill(text);
+  await page.getByRole('button',{name:'Send report',exact:true}).click();
+  await expect(page.getByText('Report saved on this device. It will send when you reconnect.')).toBeVisible();
+  expect(attempts).toHaveLength(1);
+  await context.setOffline(true);
+  await expect(page.getByText(/^Offline ·/)).toBeVisible();
+  await context.setOffline(false);
+  await expect.poll(()=>attempts.length).toBe(2);
+  expect(attempts[0].id).toBeTruthy();
+  expect(attempts[1]).toEqual(attempts[0]);
 });

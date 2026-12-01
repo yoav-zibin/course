@@ -1602,15 +1602,17 @@ class QueryStore:
         return {name: value for name, value in row.items()
                 if name != "evidence" and not name.startswith("__bug_payload_")}
 
-    def create_bug_report(self, row, *, rate_keys):
+    def create_bug_report(self, row, *, rate_keys, idempotent=False):
         from game_platform.bug_reports import report_summary, prepare_report_limits
         with self.atomic():
+            ref = self.ref("bug_reports", row["id"])
+            if idempotent and (existing := self.raw_get(ref)) is not None:
+                return existing
             self.assert_account_write_allowed([row.get("reporter_user_id")])
             limit_refs = {key: self.ref("bug_report_limits", key) for key in rate_keys}
             updates = prepare_report_limits({key: self.raw_get(ref) for key, ref in limit_refs.items()}, row)
             if updates is None:
                 return False
-            ref = self.ref("bug_reports", row["id"])
             # One unindexed payload document keeps list/claim operations small.
             # JSON preserves diagnostic integers outside Firestore's int64 range.
             payload = json.dumps({key: row[key] for key in ("screenshot", "diagnostics")},

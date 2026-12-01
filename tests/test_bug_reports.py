@@ -64,6 +64,25 @@ def payload(**changes):
             "diagnostics": {"pages": ["/portal"], "logs": [{"level": "error", "message": "Illegal move"}]}, **changes}
 
 
+def test_retry_returns_original_receipt_without_spending_quota(api):
+    headers = {"Idempotency-Key": uuid.uuid4().hex}
+    first = api.client.post("/bug-reports", json=payload(), headers=headers)
+    assert first.status_code == 201
+    for _ in range(REPORTS_PER_DAY):
+        retry = api.client.post("/bug-reports", json=payload(), headers=headers)
+        assert retry.status_code == 200
+        assert retry.json() == first.json()
+
+    user = api.new_user("Separate account")
+    other = api.client.post("/bug-reports", json=payload(), headers={
+        **headers, "X-User-Id": user, "X-User-Password": api.passwords_by_user_id[user],
+    })
+    assert other.status_code == 201
+    assert other.json()["id"] != first.json()["id"]
+    listed = api.client.get("/admin/bug-reports", auth=AUTH).json()["items"]
+    assert len(listed) == 2
+
+
 def test_anonymous_capture_and_authenticated_user_context_are_private(api):
     anonymous = api.client.post("/bug-reports", json=payload())
     assert anonymous.status_code == 201, anonymous.text

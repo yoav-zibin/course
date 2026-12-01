@@ -4,6 +4,7 @@
   "use strict";
   if (window.SiteBugReporter?.active) return;
   const adminPage = document.currentScript?.dataset.admin === "true";
+  const adminUser = document.currentScript?.dataset.adminUser;
   const nativeFetch = window.fetch?.bind(window);
   const stamp = () => new Date().toISOString();
   const logs = [], apiCalls = [], events = [], pages = [];
@@ -122,9 +123,39 @@
     }
     return result;
   }
-  function headers() {
-    const user = syncScope();
-    return {"Content-Type": "application/json", ...(!adminPage && user?.id && user?.password ? {"X-User-Id": user.id, "X-User-Password": user.password} : {})};
+  let storageTask = Promise.resolve();
+  const outbox = window.BuildPlayBugReportOutbox?.createOutbox(BuildPlayStorage, run => {
+    if (navigator.locks) return navigator.locks.request("playroom-portal", run);
+    const next = storageTask.then(run);
+    storageTask = next.catch(() => {});
+    return next;
+  },
+    () => globalThis.crypto?.randomUUID?.() || `site-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`,
+    () => navigator.onLine !== false);
+  function delivery(user) {
+    const reportScope = JSON.stringify(adminUser ? [location.origin, "admin", adminUser] : [location.origin, user?.id ?? null]);
+    const send = async (body, id) => {
+      const headers = {"Content-Type": "application/json", ...(id ? {"Idempotency-Key": id} : {}),
+        ...(adminUser ? {"X-Bug-Report-Admin-User": adminUser} : {}),
+        ...(user?.id && user?.password ? {"X-User-Id": user.id, "X-User-Password": user.password} : {})};
+      const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 20_000);
+      try {
+        const response = await nativeFetch("/bug-reports", {method: "POST", credentials: adminUser ? "same-origin" : "omit",
+          headers, body: JSON.stringify(body), signal: controller.signal});
+        if (!response.ok) throw Object.assign(new Error(`report upload failed (${response.status})`), {status: response.status});
+        return await response.json();
+      } finally {clearTimeout(timeout);}
+    };
+    return {reportScope, send};
+  }
+  function submitReport(body) {
+    const {reportScope, send} = delivery(syncScope());
+    return outbox ? outbox.submit(reportScope, body, send) : send(body);
+  }
+  function flushReports(immediate = false) {
+    if (!topLevel || claimed || !outbox || !nativeFetch) return;
+    const {reportScope, send} = delivery(syncScope()), activeScope = scope;
+    void outbox.flush(reportScope, send, immediate, () => !claimed && scope === activeScope).catch(() => {});
   }
   function ownEndpoint(url) {return ["/bug-reports", "/client-errors"].includes(path(url));}
   function telemetry(kind, message, source) {
@@ -152,8 +183,7 @@
       telemetry(kind, detail.message, detail.url);
       if (!nativeFetch) return;
       const text = `Automatic client error (${kind}): ${detail.message}`;
-      void nativeFetch("/bug-reports", {method: "POST", credentials: "same-origin", headers: headers(),
-        body: JSON.stringify({text, automatic: true, screenshot: null, diagnostics})}).catch(() => {});
+      void submitReport({text, automatic: true, screenshot: null, diagnostics}).catch(() => {});
     } catch { /* Never display reporting UI for an unexpected exception. */ }
   }
 
@@ -206,7 +236,13 @@
     if (data?.type !== "buildplay-site-client-error-v1" || typeof data.error?.message !== "string") return;
     reportIssue(data.error.kind, data.error, {frame: clean(data.diagnostics)});
   });
-  document.addEventListener("auth-changed", syncScope);
+  document.addEventListener("auth-changed", () => {syncScope(); flushReports(true);});
+  if (topLevel && outbox) {
+    window.addEventListener("online", () => flushReports(true));
+    document.addEventListener("visibilitychange", () => {if (!document.hidden) flushReports(true);});
+    setInterval(() => {if (!document.hidden) flushReports();}, 30_000);
+    flushReports(true);
+  }
   window.addEventListener("storage", syncScope);
   window.addEventListener("hashchange", () => {syncScope(); append(pages, {at: stamp(), path: path(location.href)}, 30);});
   document.addEventListener("click", event => {
@@ -312,7 +348,8 @@
     const text = element("textarea", {id: "site-bug-text", maxLength: 10000, rows: 5, value: drafts.get(scope) || ""});
     const send = element("button", {type: "button", class: "site-bug-send", textContent: t("ui.site_bug.send", "Send report")});
     const failure = element("p", {role: "alert", class: "site-bug-error", hidden: true});
-    const ready = () => {send.disabled = text.value.trim().length < 5;};
+    let submitting = false;
+    const ready = () => {send.disabled = submitting || text.value.trim().length < 5;};
     text.addEventListener("input", () => {drafts.set(capturedScope, text.value); ready();}); ready();
     content.append(element("p", {textContent: t("ui.site_bug.help", "Describe what happened, what you expected, or the feature you would like.")}));
     if (screenshot) content.append(element("img", {class: "site-bug-screenshot", src: screenshot, alt: t("ui.site_bug.screenshot_alt", "Screenshot captured before opening this report")}));
@@ -321,22 +358,25 @@
     send.addEventListener("click", async () => {
       if (send.disabled || !nativeFetch) return;
       syncScope(); if (scope !== capturedScope) return;
-      const submittedText = text.value.trim(); send.disabled = true; send.textContent = t("ui.site_bug.sending", "Sending…"); failure.hidden = true;
+      const submittedText = text.value.trim();
+      submitting = true; ready(); send.textContent = t("ui.site_bug.sending", "Sending…"); failure.hidden = true;
       try {
-        const response = await nativeFetch("/bug-reports", {method: "POST", credentials: "same-origin", headers: headers(),
-          body: JSON.stringify({text: submittedText, screenshot, automatic: false, diagnostics: snapshot({screenshotCapturedAt: capturedAt})})});
-        if (!response.ok) throw new Error(`report upload failed (${response.status})`);
-        const report = await response.json();
+        let safeText = submittedText;
+        for (const secret of secrets) safeText = safeText.split(secret).join("[redacted]");
+        const report = await submitReport({text: safeText, screenshot, automatic: false, diagnostics: snapshot({screenshotCapturedAt: capturedAt})});
         if ((drafts.get(capturedScope) || "").trim() === submittedText) drafts.delete(capturedScope);
         if (current !== opened || scope !== capturedScope || !dialog) return;
         const done = element("button", {type: "button", textContent: t("ui.action.close", "Close")}); done.addEventListener("click", closeDialog);
-        content.replaceChildren(element("p", {role: "status", textContent: t("ui.site_bug.sent", "Thanks! Your report was sent.")}),
-          element("p", {class: "site-bug-muted", textContent: t("ui.site_bug.report_id", "Report {id}", {id: report.id})}), done);
+        const message = report?.id ? t("ui.site_bug.sent", "Thanks! Your report was sent.")
+          : t("ui.site_bug.queued", "Report saved on this device. It will send when you reconnect.");
+        content.replaceChildren(element("p", {role: "status", textContent: message}));
+        if (report?.id) content.append(element("p", {class: "site-bug-muted", textContent: t("ui.site_bug.report_id", "Report {id}", {id: report.id})}));
+        content.append(done);
       } catch (error) {
         recordLog("warn", "bug_report_upload", error);
         if (current !== opened || scope !== capturedScope) return;
         failure.textContent = t("ui.site_bug.send_failed", "The report could not be sent. Your text is saved here; try again."); failure.hidden = false;
-        send.textContent = t("ui.site_bug.send", "Send report"); ready();
+        submitting = false; send.textContent = t("ui.site_bug.send", "Send report"); ready();
       }
     });
     dialog.append(element("div", {class: "site-bug-heading"}, title, close), content);

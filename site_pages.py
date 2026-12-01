@@ -6,6 +6,7 @@ session whose email appears in the course allowlist.
 """
 
 import hashlib
+from html import escape
 import posixpath
 import re
 
@@ -25,7 +26,8 @@ ADMIN_FILES = frozenset({
     "feedback.html", "bug-reports.html", "console.html",
 })
 PUBLIC_PAGES = frozenset({"/", "/portal", "/admin/login"})
-REPORTING_VERSION = "4"
+REPORTING_VERSION = "5"
+OUTBOX_SCRIPT = b'<script src="/static/shared/bug-report-outbox.js?v=1"></script>'
 STORAGE_SCRIPT = b'<script src="/static/shared/device-storage.js?v=1"></script>'
 _HEAD = re.compile(br"<head(?:\s[^>]*)?>", re.I)
 _DOCTYPE = re.compile(br"<!doctype[^>]*>", re.I)
@@ -44,11 +46,12 @@ def _html_candidate(scope, headers):
             or "text/html" in headers.get("accept", ""))
 
 
-def reporting_markup(admin=False):
-    return STORAGE_SCRIPT + (
+def reporting_markup(admin=False, admin_id=None):
+    expected_admin = f' data-admin-user="{escape(admin_id)}"' if admin_id else ''
+    return STORAGE_SCRIPT + OUTBOX_SCRIPT + (
         f'<link rel="stylesheet" href="/static/site-bug-report.css?v={REPORTING_VERSION}">'
         f'<script src="/static/site-bug-report.js?v={REPORTING_VERSION}"'
-        f' data-admin="{"true" if admin else "false"}"></script>'
+        f' data-admin="{"true" if admin else "false"}"{expected_admin}></script>'
     ).encode()
 
 
@@ -64,6 +67,7 @@ class SitePagesMiddleware:
         original_headers = Headers(scope=scope)
         path = scope["path"]
         admin = admin_document(path)
+        admin_id = None
         if self.debug_tools and admin and scope["method"] in ("GET", "HEAD"):
             from game_platform.admin_auth import admin_page_access
 
@@ -87,6 +91,7 @@ class SitePagesMiddleware:
             if denied is not None:
                 await denied(scope, receive, send)
                 return
+            admin_id = getattr(request.state, "bug_report_admin_id", None)
 
         # The old file ETag cannot validate HTML that now has a new shared
         # script. Revalidation happens below against the transformed ETag.
@@ -98,7 +103,7 @@ class SitePagesMiddleware:
                                    if key not in ("http.response.pathsend", "http.response.zerocopysend")}
 
         admin_mode = admin or path in ("/admin/login", "/static/admin-login.html")
-        snippet = reporting_markup(admin_mode)
+        snippet = reporting_markup(admin_mode, admin_id)
         pending_start = None
         prefix = bytearray()
         inject = False
@@ -123,7 +128,7 @@ class SitePagesMiddleware:
                     del headers["accept-ranges"]
                 previous_etag = headers.get("etag")
                 if previous_etag:
-                    digest = hashlib.sha256((previous_etag + REPORTING_VERSION + str(admin_mode)).encode()).hexdigest()[:24]
+                    digest = hashlib.sha256((previous_etag.encode() + snippet)).hexdigest()[:24]
                     etag = f'"site-reporting-{digest}"'
                     headers["etag"] = etag
                     not_modified = status == 200 and original_headers.get("if-none-match") == etag

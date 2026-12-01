@@ -131,7 +131,9 @@ def admin_page_access(request: Request) -> Response | None:
     Routing middleware calls this for admin HTML. Names and account passwords
     cannot substitute for fresh Google proof of an explicitly listed email.
     """
-    if _valid_session(request):
+    valid = _valid_session(request)
+    if valid:
+        request.state.bug_report_admin_id = valid[1].id
         return None
     target = safe_admin_next(request.url.path + ("?" + request.url.query if request.url.query else ""))
     response = RedirectResponse("/admin/login?next=" + quote(target, safe=""), status_code=303)

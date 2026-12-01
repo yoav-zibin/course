@@ -166,10 +166,10 @@ class SavingStore:
         with self._lock:
             return self._inner.list_token_movements(limit=limit)
 
-    def create_bug_report(self, row, *, rate_keys):
+    def create_bug_report(self, row, *, rate_keys, idempotent=False):
         with self._lock:
-            created = self._inner.create_bug_report(row, rate_keys=rate_keys)
-            if created is not False:
+            created = self._inner.create_bug_report(row, rate_keys=rate_keys, idempotent=idempotent)
+            if created is True:
                 self._set_dirty()
             return created
 
