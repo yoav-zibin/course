@@ -2,7 +2,6 @@ import {test,expect,type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {createUser,uniqueName} from './helpers';
-import {MATCH_DOCK_CLEARANCE} from '../src/ui/bugPosition';
 
 const load=(name:string)=>JSON.parse(readFileSync(path.resolve(__dirname,'../../..',name),'utf8'));
 const packageBody=load('games/declarative/backgammon.json');
@@ -91,11 +90,14 @@ test('saved Backgammon opening ties remain clear after computer rerolls and the 
   // Rotate an active match so the board fit and hit testing are checked together.
   await page.setViewportSize({width:844,height:390});
   const canvas=board.locator('svg').first();
+  const dock=page.getByTestId('match-floating-controls');
   await expect(canvas).toHaveAttribute('preserveAspectRatio','none');
   await expect.poll(async()=>{
-    const frame=await canvas.boundingBox();
-    return frame&&{width:Math.round(frame.width),height:Math.round(frame.height)};
-  }).toEqual({width:844,height:390-MATCH_DOCK_CLEARANCE});
+    const [frame,controls]=await Promise.all([canvas.boundingBox(),dock.boundingBox()]);
+    if(!frame||!controls)return null;
+    return {width:Math.round(frame.width),bottom:Math.round(frame.y+frame.height),
+      belowControls:frame.y>=controls.y+controls.height-1};
+  }).toEqual({width:844,bottom:390,belowControls:true});
   const wood=board.locator('svg > g > rect[width="700"][height="440"]');
   await expect.poll(async()=>{
     const [woodBox,canvasBox]=await Promise.all([wood.boundingBox(),board.locator('svg').first().boundingBox()]);
