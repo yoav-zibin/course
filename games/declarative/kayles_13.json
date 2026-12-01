@@ -1,0 +1,1661 @@
+{
+  "name": "Kayles (13 pins)",
+  "rules": "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.",
+  "ui_instructions": "Select a piece, then its destination, or use a legal move below.",
+  "description": "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "alice",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "bob",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Remove the leftmost pin; the other twelve remain.",
+        "expected_state": {
+          "aux": [],
+          "board": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 1,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "bob"
+        ],
+        "expected_view_of_mover": {
+          "actions": [],
+          "aux": [],
+          "board": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 1,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": null
+        },
+        "expected_view_of_other": {
+          "actions": [
+            {
+              "a": -1,
+              "b": 1,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 1,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 2,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 2,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 3,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 3,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 4,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 4,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 5,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 5,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 6,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 6,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 7,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 7,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 8,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 8,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 9,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 9,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 10,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 10,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 11,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 11,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 12,
+              "c": 1
+            }
+          ],
+          "aux": [],
+          "board": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 1,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": null
+        },
+        "images": [
+          {
+            "caption": "Before: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"74.0\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"126.3076923076923\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"178.6153846153846\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"230.9230769230769\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"283.2307692307692\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"335.53846153846155\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"387.8461538461538\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"440.15384615384613\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"492.46153846153845\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"544.7692307692307\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"597.0769230769231\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"649.3846153846154\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"701.6923076923076\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Before: Alice</text></svg>"
+          },
+          {
+            "caption": "Before: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"74.0\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"126.3076923076923\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"178.6153846153846\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"230.9230769230769\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"283.2307692307692\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"335.53846153846155\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"387.8461538461538\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"440.15384615384613\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"492.46153846153845\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"544.7692307692307\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"597.0769230769231\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"649.3846153846154\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"701.6923076923076\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Before: Bob</text></svg>"
+          },
+          {
+            "caption": "After: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"126.3076923076923\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"178.6153846153846\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"230.9230769230769\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"283.2307692307692\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"335.53846153846155\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"387.8461538461538\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"440.15384615384613\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"492.46153846153845\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"544.7692307692307\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"597.0769230769231\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"649.3846153846154\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"701.6923076923076\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">After: Alice</text></svg>"
+          },
+          {
+            "caption": "After: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"126.3076923076923\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"178.6153846153846\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"230.9230769230769\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"283.2307692307692\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"335.53846153846155\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"387.8461538461538\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"440.15384615384613\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"492.46153846153845\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"544.7692307692307\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"597.0769230769231\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"649.3846153846154\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"701.6923076923076\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">After: Bob</text></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "a": -1,
+          "b": 0,
+          "c": 1
+        },
+        "name": "opening",
+        "other_player_id": "bob",
+        "player_id": "alice",
+        "state": {
+          "aux": [],
+          "board": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 0,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "actions": [
+            {
+              "a": -1,
+              "b": 0,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 0,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 1,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 1,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 2,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 2,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 3,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 3,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 4,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 4,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 5,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 5,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 6,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 6,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 7,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 7,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 8,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 8,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 9,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 9,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 10,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 10,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 11,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 11,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 12,
+              "c": 1
+            }
+          ],
+          "aux": [],
+          "board": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 0,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        },
+        "view_of_other": {
+          "actions": [],
+          "aux": [],
+          "board": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 0,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 8,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "alice",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "bob",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Removing one pin of a pair leaves one legal single removal.",
+        "expected_state": {
+          "aux": [],
+          "board": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 9,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "bob"
+        ],
+        "expected_view_of_mover": {
+          "actions": [],
+          "aux": [],
+          "board": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 9,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": null
+        },
+        "expected_view_of_other": {
+          "actions": [
+            {
+              "a": -1,
+              "b": 1,
+              "c": 1
+            }
+          ],
+          "aux": [],
+          "board": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 9,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": null
+        },
+        "images": [
+          {
+            "caption": "Before: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"74.0\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"126.3076923076923\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Before: Alice</text></svg>"
+          },
+          {
+            "caption": "Before: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"74.0\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"126.3076923076923\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Before: Bob</text></svg>"
+          },
+          {
+            "caption": "After: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"126.3076923076923\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">After: Alice</text></svg>"
+          },
+          {
+            "caption": "After: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"126.3076923076923\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">After: Bob</text></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "a": -1,
+          "b": 0,
+          "c": 1
+        },
+        "name": "split-pair",
+        "other_player_id": "bob",
+        "player_id": "alice",
+        "state": {
+          "aux": [],
+          "board": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 8,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "actions": [
+            {
+              "a": -1,
+              "b": 0,
+              "c": 1
+            },
+            {
+              "a": -1,
+              "b": 0,
+              "c": 2
+            },
+            {
+              "a": -1,
+              "b": 1,
+              "c": 1
+            }
+          ],
+          "aux": [],
+          "board": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 8,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        },
+        "view_of_other": {
+          "actions": [],
+          "aux": [],
+          "board": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 8,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 12,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "alice",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "bob",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Removing the last pin wins; no move remains.",
+        "expected_payouts": {},
+        "expected_state": {
+          "aux": [],
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 13,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "actions": [],
+          "aux": [],
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 13,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": 0
+        },
+        "expected_view_of_other": {
+          "actions": [],
+          "aux": [],
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 13,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": 0
+        },
+        "images": [
+          {
+            "caption": "Before: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"74.0\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Before: Alice</text></svg>"
+          },
+          {
+            "caption": "Before: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"74.0\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Before: Bob</text></svg>"
+          },
+          {
+            "caption": "After: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">After: Alice</text></svg>"
+          },
+          {
+            "caption": "After: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">After: Bob</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "a": -1,
+          "b": 0,
+          "c": 1
+        },
+        "name": "last-pin",
+        "other_player_id": "bob",
+        "player_id": "alice",
+        "state": {
+          "aux": [],
+          "board": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 12,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "actions": [
+            {
+              "a": -1,
+              "b": 0,
+              "c": 1
+            }
+          ],
+          "aux": [],
+          "board": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 12,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        },
+        "view_of_other": {
+          "actions": [],
+          "aux": [],
+          "board": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 12,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "alice"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "maximum": 500,
+          "minimum": -3,
+          "type": "integer"
+        },
+        "b": {
+          "maximum": 500,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "c": {
+          "maximum": 500,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "c"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aux": {
+          "items": {
+            "maximum": 200,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "board": {
+          "items": {
+            "maximum": 200,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 13,
+          "minItems": 13,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "history": {
+          "items": {
+            "maxLength": 8000,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "phase": {
+          "maximum": 100,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "ply": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reserve": {
+          "items": {
+            "maximum": 30,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "turn": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "board",
+        "turn",
+        "reserve",
+        "phase",
+        "aux",
+        "ply",
+        "winner",
+        "draw",
+        "history"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "a": {
+                "maximum": 500,
+                "minimum": -3,
+                "type": "integer"
+              },
+              "b": {
+                "maximum": 500,
+                "minimum": -1,
+                "type": "integer"
+              },
+              "c": {
+                "maximum": 500,
+                "minimum": -1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "a",
+              "b",
+              "c"
+            ],
+            "type": "object"
+          },
+          "maxItems": 5000,
+          "type": "array"
+        },
+        "aux": {
+          "items": {
+            "maximum": 200,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "board": {
+          "items": {
+            "maximum": 200,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 13,
+          "minItems": 13,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "history": {
+          "items": {
+            "maxLength": 8000,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "phase": {
+          "maximum": 100,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "ply": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reserve": {
+          "items": {
+            "maximum": 30,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "turn": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "board",
+        "turn",
+        "reserve",
+        "phase",
+        "aux",
+        "ply",
+        "winner",
+        "draw",
+        "history",
+        "actions"
+      ],
+      "type": "object"
+    }
+  },
+  "images": [
+    {
+      "caption": "Kayles cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"74.0\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"126.3076923076923\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"178.6153846153846\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"230.9230769230769\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"283.2307692307692\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"335.53846153846155\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"387.8461538461538\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"440.15384615384613\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"492.46153846153845\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"544.7692307692307\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"597.0769230769231\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"649.3846153846154\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"701.6923076923076\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/></svg>"
+    },
+    {
+      "caption": "Opening move",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"126.3076923076923\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"178.6153846153846\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"230.9230769230769\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"283.2307692307692\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"335.53846153846155\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"387.8461538461538\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"440.15384615384613\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"492.46153846153845\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"544.7692307692307\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"597.0769230769231\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"649.3846153846154\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"701.6923076923076\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Opening move</text></svg>"
+    },
+    {
+      "caption": "A tactical position",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"74.0\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"126.3076923076923\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">A tactical position</text></svg>"
+    },
+    {
+      "caption": "Game result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55.0\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"107.3076923076923\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"159.6153846153846\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"211.9230769230769\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"264.2307692307692\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"316.53846153846155\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"368.8461538461538\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"421.15384615384613\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"473.46153846153845\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"525.7692307692307\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"578.0769230769231\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"630.3846153846154\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"682.6923076923076\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Game result</text></svg>"
+    }
+  ],
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><main><h1>How to play</h1><p>Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.</p></main>",
+    "text": "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins."
+  },
+  "translations": {
+    "ar": {
+      "display_name": "Kayles (13)",
+      "short_description": "تبدأ ثلاثة عشر قطعة في صف. أزل قطعة واحدة أو قطعتين متجاورتين في الصف الأصلي في دورك. تبقى الفجوات فارغة ولا تتحرك القطع لتتقارب. من يزيل آخر قطعة يفوز.",
+      "game_logic_rules": "تبدأ ثلاثة عشر قطعة في صف. أزل قطعة واحدة أو قطعتين متجاورتين في الصف الأصلي في دورك. تبقى الفجوات فارغة ولا تتحرك القطع لتتقارب. من يزيل آخر قطعة يفوز.",
+      "game_ui_rules": "اختر قطعة ثم وجهتها، أو حركة قانونية أدناه.",
+      "tutorial_strings": {
+        "How to play": "كيفية اللعب",
+        "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.": "تبدأ ثلاثة عشر قطعة في صف. أزل قطعة واحدة أو قطعتين متجاورتين في الصف الأصلي في دورك. تبقى الفجوات فارغة ولا تتحرك القطع لتتقارب. من يزيل آخر قطعة يفوز."
+      },
+      "client_strings": {
+        "blue": "الأزرق: اللاعب 2",
+        "cell": "الموضع {n}: {value}",
+        "color_edge": "لوّن الحافة {to}",
+        "cover": "غطّ {from} + {to}",
+        "cut_edge": "اقطع الحافة {to}",
+        "draw": "تعادل.",
+        "gobble": "الكومة {stack}: الحجم {size} → {to}",
+        "help": "كيفية اللعب",
+        "hint": "اختر قطعة ثم وجهتها، أو حركة قانونية أدناه.",
+        "move": "{from} → {to}",
+        "moves": "الحركات: {count}",
+        "one_pin": "أزل القطعة {to}",
+        "pass": "تمرير",
+        "pin_hint": "أزل قطعة أو قطعتين متجاورتين. لا تنغلق الفجوات.",
+        "place": "ضع في {to}",
+        "red": "الأحمر: اللاعب 1",
+        "remove": "أزل {to}",
+        "rules": "تبدأ ثلاثة عشر قطعة في صف. أزل قطعة واحدة أو قطعتين متجاورتين في الصف الأصلي في دورك. تبقى الفجوات فارغة ولا تتحرك القطع لتتقارب. من يزيل آخر قطعة يفوز.",
+        "server_legal": "اختر حركة قانونية",
+        "server_over": "انتهت اللعبة",
+        "server_turn": "ليس دورك",
+        "sow": "ابذر الحفرة {to}",
+        "subtitle": "تبدأ ثلاثة عشر قطعة في صف. أزل قطعة واحدة أو قطعتين متجاورتين في الصف الأصلي في دورك. تبقى الفجوات فارغة ولا تتحرك القطع لتتقارب. من يزيل آخر قطعة يفوز.",
+        "title": "Kayles (13)",
+        "two_pins": "أزل القطعتين {from} + {to}",
+        "waiting": "بانتظار {name}.",
+        "winner": "يفوز {name}.",
+        "yourturn": "دورك، {name}.",
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
+        "board_position": "العب في الموضع {n}",
+        "board_select": "حدد الموضع {n}",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
+        "line_remove_one": "أزل قطعة واحدة",
+        "line_remove_pair": "أزل هذه القطعة والتي تليها"
+      }
+    },
+    "de": {
+      "display_name": "Kayles (13)",
+      "short_description": "Dreizehn Kegel stehen in einer Reihe. Entferne einen Kegel oder zwei in der ursprünglichen Reihe benachbarte Kegel. Lücken bleiben bestehen. Wer den letzten Kegel entfernt, gewinnt.",
+      "game_logic_rules": "Dreizehn Kegel stehen in einer Reihe. Entferne einen Kegel oder zwei in der ursprünglichen Reihe benachbarte Kegel. Lücken bleiben bestehen. Wer den letzten Kegel entfernt, gewinnt.",
+      "game_ui_rules": "Wähle eine Figur und ihr Ziel oder unten einen erlaubten Zug.",
+      "tutorial_strings": {
+        "How to play": "Spielregeln",
+        "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.": "Dreizehn Kegel stehen in einer Reihe. Entferne einen Kegel oder zwei in der ursprünglichen Reihe benachbarte Kegel. Lücken bleiben bestehen. Wer den letzten Kegel entfernt, gewinnt."
+      },
+      "client_strings": {
+        "blue": "Blau: Spieler 2",
+        "cell": "Feld {n}: {value}",
+        "color_edge": "Kante {to} färben",
+        "cover": "{from} + {to} bedecken",
+        "cut_edge": "Kante {to} schneiden",
+        "draw": "Unentschieden.",
+        "gobble": "Stapel {stack}: Größe {size} → {to}",
+        "help": "Spielregeln",
+        "hint": "Wähle eine Figur und ihr Ziel oder unten einen erlaubten Zug.",
+        "move": "{from} → {to}",
+        "moves": "Züge: {count}",
+        "one_pin": "Kegel {to} entfernen",
+        "pass": "Passen",
+        "pin_hint": "Entferne einen Kegel oder zwei benachbarte. Lücken bleiben bestehen.",
+        "place": "Auf {to} setzen",
+        "red": "Rot: Spieler 1",
+        "remove": "{to} entfernen",
+        "rules": "Dreizehn Kegel stehen in einer Reihe. Entferne einen Kegel oder zwei in der ursprünglichen Reihe benachbarte Kegel. Lücken bleiben bestehen. Wer den letzten Kegel entfernt, gewinnt.",
+        "server_legal": "Wähle einen erlaubten Zug",
+        "server_over": "Das Spiel ist vorbei",
+        "server_turn": "Du bist nicht am Zug",
+        "sow": "Mulde {to} säen",
+        "subtitle": "Dreizehn Kegel stehen in einer Reihe. Entferne einen Kegel oder zwei in der ursprünglichen Reihe benachbarte Kegel. Lücken bleiben bestehen. Wer den letzten Kegel entfernt, gewinnt.",
+        "title": "Kayles (13)",
+        "two_pins": "Kegel {from} + {to} entfernen",
+        "waiting": "Warten auf {name}.",
+        "winner": "{name} gewinnt.",
+        "yourturn": "Du bist dran, {name}.",
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
+        "board_position": "Auf Feld {n} spielen",
+        "board_select": "Feld {n} auswählen",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
+        "line_remove_one": "Einen Kegel entfernen",
+        "line_remove_pair": "Diesen und den nächsten Kegel entfernen"
+      }
+    },
+    "es": {
+      "display_name": "Kayles (13)",
+      "short_description": "Hay trece bolos en una fila. En tu turno quita un bolo, o dos bolos contiguos en la fila original. Los huecos quedan vacíos y los bolos no se juntan. Gana quien quite el último bolo.",
+      "game_logic_rules": "Hay trece bolos en una fila. En tu turno quita un bolo, o dos bolos contiguos en la fila original. Los huecos quedan vacíos y los bolos no se juntan. Gana quien quite el último bolo.",
+      "game_ui_rules": "Selecciona una pieza y su destino, o usa una jugada legal de abajo.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.": "Hay trece bolos en una fila. En tu turno quita un bolo, o dos bolos contiguos en la fila original. Los huecos quedan vacíos y los bolos no se juntan. Gana quien quite el último bolo."
+      },
+      "client_strings": {
+        "blue": "Azul: jugador 2",
+        "cell": "Posición {n}: {value}",
+        "color_edge": "Colorear arista {to}",
+        "cover": "Cubrir {from} + {to}",
+        "cut_edge": "Cortar arista {to}",
+        "draw": "Empate.",
+        "gobble": "Pila {stack}: tamaño {size} → {to}",
+        "help": "Cómo jugar",
+        "hint": "Selecciona una pieza y su destino, o usa una jugada legal de abajo.",
+        "move": "{from} → {to}",
+        "moves": "Jugadas: {count}",
+        "one_pin": "Quitar bolo {to}",
+        "pass": "Pasar",
+        "pin_hint": "Quita un bolo o dos vecinos. Los huecos no se cierran.",
+        "place": "Colocar en {to}",
+        "red": "Rojo: jugador 1",
+        "remove": "Quitar {to}",
+        "rules": "Hay trece bolos en una fila. En tu turno quita un bolo, o dos bolos contiguos en la fila original. Los huecos quedan vacíos y los bolos no se juntan. Gana quien quite el último bolo.",
+        "server_legal": "Elige una jugada legal",
+        "server_over": "La partida ha terminado",
+        "server_turn": "No es tu turno",
+        "sow": "Sembrar hoyo {to}",
+        "subtitle": "Hay trece bolos en una fila. En tu turno quita un bolo, o dos bolos contiguos en la fila original. Los huecos quedan vacíos y los bolos no se juntan. Gana quien quite el último bolo.",
+        "title": "Kayles (13)",
+        "two_pins": "Quitar bolos {from} + {to}",
+        "waiting": "Esperando a {name}.",
+        "winner": "{name} gana.",
+        "yourturn": "Tu turno, {name}.",
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
+        "board_position": "Juega en la posición {n}",
+        "board_select": "Selecciona la posición {n}",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
+        "line_remove_one": "Quitar un bolo",
+        "line_remove_pair": "Quitar este bolo y el siguiente"
+      }
+    },
+    "fr": {
+      "display_name": "Kayles (13)",
+      "short_description": "Treize quilles forment une rangée. Retirez une quille ou deux quilles voisines dans la rangée d’origine. Les espaces restent vides, sans rapprocher les quilles. La dernière quille retirée fait gagner.",
+      "game_logic_rules": "Treize quilles forment une rangée. Retirez une quille ou deux quilles voisines dans la rangée d’origine. Les espaces restent vides, sans rapprocher les quilles. La dernière quille retirée fait gagner.",
+      "game_ui_rules": "Sélectionnez une pièce puis sa destination, ou un coup légal ci-dessous.",
+      "tutorial_strings": {
+        "How to play": "Règles du jeu",
+        "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.": "Treize quilles forment une rangée. Retirez une quille ou deux quilles voisines dans la rangée d’origine. Les espaces restent vides, sans rapprocher les quilles. La dernière quille retirée fait gagner."
+      },
+      "client_strings": {
+        "blue": "Bleu : joueur 2",
+        "cell": "Position {n} : {value}",
+        "color_edge": "Colorier l’arête {to}",
+        "cover": "Couvrir {from} + {to}",
+        "cut_edge": "Couper l’arête {to}",
+        "draw": "Match nul.",
+        "gobble": "Pile {stack} : taille {size} → {to}",
+        "help": "Règles du jeu",
+        "hint": "Sélectionnez une pièce puis sa destination, ou un coup légal ci-dessous.",
+        "move": "{from} → {to}",
+        "moves": "Coups : {count}",
+        "one_pin": "Retirer la quille {to}",
+        "pass": "Passer",
+        "pin_hint": "Retirez une quille ou deux voisines. Les espaces restent vides.",
+        "place": "Placer en {to}",
+        "red": "Rouge : joueur 1",
+        "remove": "Retirer {to}",
+        "rules": "Treize quilles forment une rangée. Retirez une quille ou deux quilles voisines dans la rangée d’origine. Les espaces restent vides, sans rapprocher les quilles. La dernière quille retirée fait gagner.",
+        "server_legal": "Choisissez un coup légal",
+        "server_over": "La partie est terminée",
+        "server_turn": "Ce n’est pas votre tour",
+        "sow": "Semer dans le trou {to}",
+        "subtitle": "Treize quilles forment une rangée. Retirez une quille ou deux quilles voisines dans la rangée d’origine. Les espaces restent vides, sans rapprocher les quilles. La dernière quille retirée fait gagner.",
+        "title": "Kayles (13)",
+        "two_pins": "Retirer les quilles {from} + {to}",
+        "waiting": "En attente de {name}.",
+        "winner": "{name} gagne.",
+        "yourturn": "À vous, {name}.",
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
+        "board_position": "Jouer en position {n}",
+        "board_select": "Choisir la position {n}",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
+        "line_remove_one": "Enlever une quille",
+        "line_remove_pair": "Enlever cette quille et la suivante"
+      }
+    },
+    "hi": {
+      "display_name": "Kayles (13)",
+      "short_description": "एक पंक्ति में तेरह पिन हैं। अपनी बारी में एक पिन या मूल पंक्ति के दो सटे हुए पिन हटाएँ। खाली जगहें बनी रहती हैं; पिन पास नहीं खिसकते। अंतिम पिन हटाने वाला जीतता है।",
+      "game_logic_rules": "एक पंक्ति में तेरह पिन हैं। अपनी बारी में एक पिन या मूल पंक्ति के दो सटे हुए पिन हटाएँ। खाली जगहें बनी रहती हैं; पिन पास नहीं खिसकते। अंतिम पिन हटाने वाला जीतता है।",
+      "game_ui_rules": "मोहरा और फिर गंतव्य चुनें, या नीचे वैध चाल चुनें।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.": "एक पंक्ति में तेरह पिन हैं। अपनी बारी में एक पिन या मूल पंक्ति के दो सटे हुए पिन हटाएँ। खाली जगहें बनी रहती हैं; पिन पास नहीं खिसकते। अंतिम पिन हटाने वाला जीतता है।"
+      },
+      "client_strings": {
+        "blue": "नीला: खिलाड़ी 2",
+        "cell": "स्थान {n}: {value}",
+        "color_edge": "धारी {to} रंगें",
+        "cover": "{from} + {to} ढकें",
+        "cut_edge": "धारी {to} काटें",
+        "draw": "बराबरी।",
+        "gobble": "ढेर {stack}: आकार {size} → {to}",
+        "help": "कैसे खेलें",
+        "hint": "मोहरा और फिर गंतव्य चुनें, या नीचे वैध चाल चुनें।",
+        "move": "{from} → {to}",
+        "moves": "चालें: {count}",
+        "one_pin": "पिन {to} हटाएँ",
+        "pass": "बारी छोड़ें",
+        "pin_hint": "एक पिन या दो सटे पिन हटाएँ। खाली जगहें बंद नहीं होतीं।",
+        "place": "{to} पर रखें",
+        "red": "लाल: खिलाड़ी 1",
+        "remove": "{to} हटाएँ",
+        "rules": "एक पंक्ति में तेरह पिन हैं। अपनी बारी में एक पिन या मूल पंक्ति के दो सटे हुए पिन हटाएँ। खाली जगहें बनी रहती हैं; पिन पास नहीं खिसकते। अंतिम पिन हटाने वाला जीतता है।",
+        "server_legal": "वैध चाल चुनें",
+        "server_over": "खेल समाप्त है",
+        "server_turn": "आपकी बारी नहीं है",
+        "sow": "गड्ढा {to} बोएँ",
+        "subtitle": "एक पंक्ति में तेरह पिन हैं। अपनी बारी में एक पिन या मूल पंक्ति के दो सटे हुए पिन हटाएँ। खाली जगहें बनी रहती हैं; पिन पास नहीं खिसकते। अंतिम पिन हटाने वाला जीतता है।",
+        "title": "Kayles (13)",
+        "two_pins": "पिन {from} + {to} हटाएँ",
+        "waiting": "{name} की प्रतीक्षा।",
+        "winner": "{name} जीते।",
+        "yourturn": "आपकी बारी, {name}।",
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
+        "board_position": "स्थान {n} पर खेलें",
+        "board_select": "स्थान {n} चुनें",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
+        "line_remove_one": "एक पिन हटाएँ",
+        "line_remove_pair": "यह पिन और अगला हटाएँ"
+      }
+    },
+    "pt": {
+      "display_name": "Kayles (13)",
+      "short_description": "Treze pinos começam em fila. Retire um pino ou dois pinos adjacentes na fila original. As lacunas continuam vazias; os pinos não se aproximam. Quem retirar o último pino vence.",
+      "game_logic_rules": "Treze pinos começam em fila. Retire um pino ou dois pinos adjacentes na fila original. As lacunas continuam vazias; os pinos não se aproximam. Quem retirar o último pino vence.",
+      "game_ui_rules": "Selecione uma peça e o destino, ou uma jogada válida abaixo.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.": "Treze pinos começam em fila. Retire um pino ou dois pinos adjacentes na fila original. As lacunas continuam vazias; os pinos não se aproximam. Quem retirar o último pino vence."
+      },
+      "client_strings": {
+        "blue": "Azul: jogador 2",
+        "cell": "Posição {n}: {value}",
+        "color_edge": "Colorir aresta {to}",
+        "cover": "Cobrir {from} + {to}",
+        "cut_edge": "Cortar aresta {to}",
+        "draw": "Empate.",
+        "gobble": "Pilha {stack}: tamanho {size} → {to}",
+        "help": "Como jogar",
+        "hint": "Selecione uma peça e o destino, ou uma jogada válida abaixo.",
+        "move": "{from} → {to}",
+        "moves": "Jogadas: {count}",
+        "one_pin": "Retirar pino {to}",
+        "pass": "Passar",
+        "pin_hint": "Retire um pino ou dois vizinhos. As lacunas não fecham.",
+        "place": "Colocar em {to}",
+        "red": "Vermelho: jogador 1",
+        "remove": "Remover {to}",
+        "rules": "Treze pinos começam em fila. Retire um pino ou dois pinos adjacentes na fila original. As lacunas continuam vazias; os pinos não se aproximam. Quem retirar o último pino vence.",
+        "server_legal": "Escolha uma jogada válida",
+        "server_over": "A partida terminou",
+        "server_turn": "Não é sua vez",
+        "sow": "Semear cova {to}",
+        "subtitle": "Treze pinos começam em fila. Retire um pino ou dois pinos adjacentes na fila original. As lacunas continuam vazias; os pinos não se aproximam. Quem retirar o último pino vence.",
+        "title": "Kayles (13)",
+        "two_pins": "Retirar pinos {from} + {to}",
+        "waiting": "Aguardando {name}.",
+        "winner": "{name} vence.",
+        "yourturn": "Sua vez, {name}.",
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
+        "board_position": "Jogar na posição {n}",
+        "board_select": "Selecionar a posição {n}",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
+        "line_remove_one": "Tirar um pino",
+        "line_remove_pair": "Tirar este pino e o seguinte"
+      }
+    },
+    "zh": {
+      "display_name": "Kayles (13)",
+      "short_description": "初始有一排十三枚棋子。每回合移走一枚，或原位置相邻的两枚棋子。空隙保持不变，棋子不会靠拢。移走最后一枚者获胜。",
+      "game_logic_rules": "初始有一排十三枚棋子。每回合移走一枚，或原位置相邻的两枚棋子。空隙保持不变，棋子不会靠拢。移走最后一枚者获胜。",
+      "game_ui_rules": "先选棋子再选目标，或使用下方的合法走法。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.": "初始有一排十三枚棋子。每回合移走一枚，或原位置相邻的两枚棋子。空隙保持不变，棋子不会靠拢。移走最后一枚者获胜。"
+      },
+      "client_strings": {
+        "blue": "蓝色：玩家2",
+        "cell": "位置{n}：{value}",
+        "color_edge": "涂色边{to}",
+        "cover": "覆盖{from} + {to}",
+        "cut_edge": "剪断边{to}",
+        "draw": "平局。",
+        "gobble": "外堆{stack}：尺寸{size} → {to}",
+        "help": "玩法",
+        "hint": "先选棋子再选目标，或使用下方的合法走法。",
+        "move": "{from} → {to}",
+        "moves": "步数：{count}",
+        "one_pin": "移除棋子{to}",
+        "pass": "跳过",
+        "pin_hint": "移除一枚或相邻两枚棋子。空隙不会合拢。",
+        "place": "放在{to}",
+        "red": "红色：玩家1",
+        "remove": "移除{to}",
+        "rules": "初始有一排十三枚棋子。每回合移走一枚，或原位置相邻的两枚棋子。空隙保持不变，棋子不会靠拢。移走最后一枚者获胜。",
+        "server_legal": "请选择合法走法",
+        "server_over": "游戏已结束",
+        "server_turn": "还没轮到你",
+        "sow": "播种坑{to}",
+        "subtitle": "初始有一排十三枚棋子。每回合移走一枚，或原位置相邻的两枚棋子。空隙保持不变，棋子不会靠拢。移走最后一枚者获胜。",
+        "title": "Kayles (13)",
+        "two_pins": "移除棋子{from} + {to}",
+        "waiting": "等待{name}。",
+        "winner": "{name}获胜。",
+        "yourturn": "轮到你了，{name}。",
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
+        "board_position": "在位置 {n} 落子",
+        "board_select": "选择位置 {n}",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
+        "line_remove_one": "取走一个瓶",
+        "line_remove_pair": "取走这一个及下一个瓶"
+      }
+    }
+  },
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "all_state_public": true,
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "alternative_names": [],
+  "server_code": "const CFG={\"type\":\"kayles\",\"width\":13,\"initial\":{\"board\":[1,1,1,1,1,1,1,1,1,1,1,1,1],\"turn\":0,\"reserve\":[0,0],\"phase\":0,\"aux\":[],\"ply\":0,\"winner\":null,\"draw\":false,\"history\":[]},\"edges\":[],\"height\":1};\n\"use strict\";\n// CFG is a per-game immutable rule specification, supplied by build.py.\nfunction clone(x) { return JSON.parse(JSON.stringify(x)); }\nfunction act(a,b,c) { return {a:a,b:b,c:c||0}; }\nfunction neighbors(i) { return CFG.edges.filter(e=>e[0]===i||e[1]===i).map(e=>e[0]===i?e[1]:e[0]); }\nfunction count(s,p) { return s.board.filter(v=>v===p+1).length; }\nfunction linesWin(b,p,lines) { return lines.some(l=>l.every(i=>b[i]===p+1)); }\nfunction key(s) { return JSON.stringify([s.board,s.turn,s.reserve,s.aux,s.phase]); }\nfunction payout(s,ctx) {\n  const humans=ctx.players.filter(p=>p.kind==='human'&&p.active!==false);\n  if(!ctx.pot||!humans.length)return {};\n  const win=s.winner===null?null:ctx.players[s.winner];\n  if(win&&win.kind==='human'&&win.active!==false)return {[win.id]:ctx.pot};\n  const base=Math.floor(ctx.pot/humans.length),rem=ctx.pot%humans.length;\n  return Object.fromEntries(humans.map((p,i)=>[p.id,base+(i<rem?1:0)]));\n}\nfunction allowed(s,p) {\n  const b=s.board,out=[],n=b.length,w=CFG.width;\n  const add=(a,z,c)=>out.push(act(a,z,c));\n  switch(CFG.type) {\n  case 'kayles':\n    for(let i=0;i<n;i++)if(b[i]){add(-1,i,1);if(i+1<n&&b[i+1])add(-1,i,2);}break;\n  case 'col':case 'snort':\n    for(let i=0;i<n;i++)if(!b[i]&&!neighbors(i).some(j=>b[j]===(CFG.type==='col'?p+1:2-p)))add(-1,i);break;\n  case 'domino':\n    for(let i=0;i<n;i++)if(!b[i])for(const d of CFG.partisan?(p===0?[w]:[1]):[1,w]) {\n      const j=i+d;if(j<n&&!b[j]&&(d!==1||Math.floor(i/w)===Math.floor(j/w)))add(i,j);\n    }break;\n  case 'sim':for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;\n  case 'pawn': {\n    const cap=[],step=[];for(let i=0;i<n;i++)if(b[i]===p+1){const r=Math.floor(i/w),c=i%w,rr=r+(p===0?-1:1);if(rr<0||rr>=3)continue;\n      if(!b[rr*w+c])step.push(act(i,rr*w+c));for(const dc of [-1,1])if(c+dc>=0&&c+dc<w&&b[rr*w+c+dc]===2-p)cap.push(act(i,rr*w+c+dc));\n    }return CFG.mandatory&&cap.length?cap:cap.concat(step);\n  }\n  case 'line':\n    for(let i=0;i<n;i++)if(!b[i]&&(!CFG.gravity||i<16||b[i-16]))add(-1,i);break;\n  case 'connect6':for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;\n  case 'ultimate': {\n    for(let i=0;i<n;i++){const g=Math.floor(i/9);if(!b[i]&&s.aux[g]===0&&(s.phase<0||s.phase===g))add(-1,i);}break;\n  }\n  case 'align': {\n    if(s.reserve[p]){for(let i=0;i<n;i++)if(!b[i]&&!(CFG.centerDelay&&i===CFG.center&&s.ply<2))add(-1,i);}\n    else if(s.reserve[1-p]===0)for(let i=0;i<n;i++)if(b[i]===p+1){\n      for(const j of neighbors(i))if(!b[j])add(i,j);\n      if(CFG.jump)for(const t of CFG.triples||[])if((t[0]===i||t[2]===i)&&b[t[1]]&& !b[t[0]===i?t[2]:t[0]])add(i,t[0]===i?t[2]:t[0]);\n      if(CFG.free)for(let j=0;j<n;j++)if(!b[j])add(i,j);\n    }break;\n  }\n  case 'pong':for(let i=0;i<n;i++)if(b[i]===p+1)for(const j of neighbors(i))if(!b[j])add(i,j);break;\n  case 'toads':for(let i=0;i<n;i++)if(b[i]===p+1){const d=p===0?1:-1;if(b[i+d]===0)add(i,i+d);if(b[i+d]===2-p&&b[i+2*d]===0)add(i,i+2*d);}break;\n  case 'hacken':for(let i=0;i<n;i++)if(b[i]&&(CFG.colors[i]===0||CFG.colors[i]===p+1))add(-1,i);break;\n  case 'custodian':\n    for(let i=0;i<n;i++)if(b[i]===p+1)for(const [dr,dc]of [[1,0],[-1,0],[0,1],[0,-1]]){\n      let r=Math.floor(i/w)+dr,c=i%w+dc;while(r>=0&&r<CFG.height&&c>=0&&c<w&&!b[r*w+c]){add(i,r*w+c);r+=dr;c+=dc;}\n    }break;\n  case 'gonnect':for(let i=0;i<n;i++)if(!b[i]&&goBoard(s,p,i)!==null)add(-1,i);break;\n  case 'hunt': {\n    const pred=p===CFG.predator;\n    if(!pred&&s.reserve[p]){for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;}\n    for(let i=0;i<n;i++)if(pred?b[i]===p+1:(b[i]>0&&b[i]!==CFG.predator+1)){\n      for(const j of neighbors(i))if(!b[j])add(i,j);\n      if(pred)for(const t of CFG.triples)if(t[0]===i||t[2]===i){const z=t[0]===i?t[2]:t[0];if(!b[z]&&b[t[1]]>0&&b[t[1]]!==p+1)add(i,z,t[1]+1);}\n    }break;\n  }\n  case 'felli':for(let i=0;i<n;i++)if(b[i]===p+1){for(const j of neighbors(i))if(!b[j])add(i,j);for(const t of CFG.triples)if(t[0]===i||t[2]===i){let z=t[0]===i?t[2]:t[0];if(!b[z]&&b[t[1]]===2-p)add(i,z,t[1]+1);}}break;\n  case 'morris': {\n    if(s.phase===1){const targets=[];for(let i=0;i<n;i++)if(b[i]===2-p&&!CFG.lines.some(l=>l.includes(i)&&l.every(j=>b[j]===2-p)))targets.push(i);\n      for(let i=0;i<n;i++)if(b[i]===2-p&&(!targets.length||targets.includes(i)))add(-2,i);break;}\n    if(s.reserve[p])for(let i=0;i<n;i++)if(!b[i])add(-1,i);\n    if(CFG.mixing||!s.reserve[0]&&!s.reserve[1])for(let i=0;i<n;i++)if(b[i]===p+1){\n      const dest=CFG.flying&&count(s,p)===3?b.map((_,j)=>j):neighbors(i);for(const j of dest)if(!b[j])add(i,j);\n    }break;\n  }\n  case 'bridgit':for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;\n  case 'kamisado': {\n    for(let i=0;i<n;i++)if(b[i]&&Math.floor((b[i]-1)/8)===p&&(s.phase===-1||(b[i]-1)%8===s.phase)){\n      for(const dc of [-1,0,1]){let r=Math.floor(i/8)+(p===0?-1:1),c=i%8+dc;while(r>=0&&r<8&&c>=0&&c<8&&!b[r*8+c]){add(i,r*8+c);r+=p===0?-1:1;c+=dc;}}\n    }if(!out.length)add(-3,-1);break;\n  }\n  case 'dakon':for(let i=p===0?0:8;i<(p===0?7:15);i++)if(b[i])add(-1,i);break;\n  case 'gobblet': {\n    const tops=Array.from({length:16},(_,i)=>top(s,i));const threat=new Set();\n    for(const l of CFG.lines)if(l.filter(i=>tops[i]&&owner(tops[i])===1-p).length===3)for(const i of l)if(tops[i]&&owner(tops[i])===1-p)threat.add(i);\n    for(let stack=0;stack<3;stack++){const size=s.reserve[p*3+stack];if(size)for(let j=0;j<16;j++)if(!tops[j]||(size>pieceSize(tops[j])&&threat.has(j)))add(-1-stack,j,size);}\n    for(let i=0;i<16;i++)if(tops[i]&&owner(tops[i])===p)for(let j=0;j<16;j++)if(i!==j&&(!tops[j]||pieceSize(tops[i])>pieceSize(tops[j])))add(i,j,tops[i]);\n    break;\n  }\n  }\n  return out;\n}\nfunction top(s,i){for(let z=3;z>=0;z--)if(s.board[i*4+z])return s.board[i*4+z];return 0;}\nfunction owner(v){return Math.floor((v-1)/4);}\nfunction pieceSize(v){return (v-1)%4+1;}\nfunction goGroup(b,i){const color=b[i],set=new Set([i]),q=[i];let liberty=false;while(q.length)for(const j of neighbors(q.pop())){if(!b[j])liberty=true;else if(b[j]===color&&!set.has(j)){set.add(j);q.push(j);}}return {cells:[...set],liberty};}\nfunction goBoard(s,p,i){const b=s.board.slice();b[i]=p+1;for(const j of neighbors(i))if(b[j]===2-p){const g=goGroup(b,j);if(!g.liberty)for(const k of g.cells)b[k]=0;}if(!goGroup(b,i).liberty)return null;if(s.aux.length&&JSON.stringify(b)===JSON.stringify(s.aux))return null;return b;}\nfunction connected(b,p,edges,starts,ends){const seen=new Set(starts.filter(i=>b[i]===p+1)),q=[...seen],goal=new Set(ends);while(q.length){const i=q.pop();if(goal.has(i))return true;for(const e of edges){const j=e[0]===i?e[1]:e[1]===i?e[0]:-1;if(j>=0&&b[j]===p+1&&!seen.has(j)){seen.add(j);q.push(j);}}}return false;}\nfunction step(s,p,m){\n  const b=s.board,other=1-p;let next=other;\n  switch(CFG.type){\n  case 'kayles':for(let i=0;i<m.c;i++)b[m.b+i]=0;break;\n  case 'col':case 'snort':b[m.b]=p+1;break;\n  case 'domino':b[m.a]=b[m.b]=p+1;break;\n  case 'sim':b[m.b]=p+1;for(const l of CFG.lines)if(l.every(i=>b[i]===p+1))s.winner=other;break;\n  case 'pawn':b[m.a]=0;b[m.b]=p+1;if(!CFG.mandatory&&Math.floor(m.b/CFG.width)===(p===0?0:2))s.winner=p;break;\n  case 'line':b[m.b]=p+1;if(linesWin(b,p,CFG.lines))s.winner=p;else if(b.every(Boolean))s.draw=true;break;\n  case 'connect6':b[m.b]=p+1;if(CFG.lines.some(l=>l.every(i=>b[i]===p+1)))s.winner=p;if(!s.ply||s.phase===1){s.phase=2;next=other;}else{s.phase=1;next=p;}if(b.every(Boolean)&&s.winner===null)s.draw=true;break;\n  case 'ultimate':{\n    b[m.b]=p+1;const g=Math.floor(m.b/9),local=b.slice(g*9,g*9+9);if(linesWin(local,p,CFG.lines))s.aux[g]=p+1;else if(local.every(Boolean))s.aux[g]=3;\n    if(linesWin(s.aux,p,CFG.lines))s.winner=p;else if(s.aux.every(Boolean))s.draw=true;const dest=m.b%9;s.phase=s.aux[dest]? -1:dest;break;\n  }\n  case 'align':if(m.a<0)s.reserve[p]--;else b[m.a]=0;b[m.b]=p+1;if(linesWin(b,p,CFG.lines))s.winner=p;break;\n  case 'pong':case 'toads':b[m.a]=0;b[m.b]=p+1;break;\n  case 'hacken':{\n    b[m.b]=0;const seen=new Set(CFG.ground),q=[...seen];while(q.length){const v=q.pop();CFG.graph.forEach((e,i)=>{if(b[i]&&(e[0]===v||e[1]===v)){const j=e[0]===v?e[1]:e[0];if(!seen.has(j)){seen.add(j);q.push(j);}}});}CFG.graph.forEach((e,i)=>{if(!seen.has(e[0])||!seen.has(e[1]))b[i]=0;});break;\n  }\n  case 'custodian':{\n    b[m.a]=0;b[m.b]=p+1;const w=CFG.width,h=CFG.height;\n    for(const [dr,dc]of [[1,0],[-1,0],[0,1],[0,-1]]){let r=Math.floor(m.b/w)+dr,c=m.b%w+dc,chain=[];while(r>=0&&r<h&&c>=0&&c<w&&b[r*w+c]===other+1){chain.push(r*w+c);r+=dr;c+=dc;}if(chain.length&&r>=0&&r<h&&c>=0&&c<w&&b[r*w+c]===p+1)for(const i of chain)b[i]=0;}\n    if(CFG.corners)for(const i of [0,w-1,w*(h-1),w*h-1])if(b[i]===other+1&&neighbors(i).every(j=>b[j]===p+1))b[i]=0;\n    if(count(s,other)<=CFG.remaining)s.winner=p;break;\n  }\n  case 'gonnect':s.aux=b.slice();s.board=goBoard(s,p,m.b);{const a=s.board,w=CFG.width;const lr=connected(a,p,CFG.edges,Array.from({length:w},(_,i)=>i*w),Array.from({length:w},(_,i)=>i*w+w-1));const tb=connected(a,p,CFG.edges,Array.from({length:w},(_,i)=>i),Array.from({length:w},(_,i)=>w*(w-1)+i));if(lr||tb)s.winner=p;}break;\n  case 'hunt':{\n    if(m.a<0){s.reserve[p]--;b[m.b]=p+1;}else{if(p!==CFG.predator&&b[m.a]>2)b[m.a]--;else b[m.a]=0;b[m.b]=p+1;}\n    if(m.c){const i=m.c-1;if(b[i]>2)b[i]--;else b[i]=0;s.aux[0]++;}if(s.aux[0]>=CFG.target)s.winner=CFG.predator;\n    break;\n  }\n  case 'felli':b[m.a]=0;b[m.b]=p+1;if(m.c)b[m.c-1]=0;if(!count(s,other))s.winner=p;break;\n  case 'morris':{\n    if(s.phase===1){b[m.b]=0;s.phase=0;if(!s.reserve[other]&&count(s,other)<3)s.winner=p;break;}\n    if(m.a<0)s.reserve[p]--;else b[m.a]=0;b[m.b]=p+1;\n    if(CFG.lines.some(l=>l.includes(m.b)&&l.every(i=>b[i]===p+1))&&count(s,other)>0){s.phase=1;next=p;}break;\n  }\n  case 'bridgit':{\n    b[m.b]=p+1;const graph=CFG.bridges[p],seen=new Set(CFG.starts[p]),q=[...seen];while(q.length){const x=q.pop();if(CFG.ends[p].includes(x)){s.winner=p;break;}for(let i=0;i<graph.length;i++)if(b[i]===p+1){const e=graph[i],z=e[0]===x?e[1]:e[1]===x?e[0]:-1;if(z>=0&&!seen.has(z)){seen.add(z);q.push(z);}}}break;\n  }\n  case 'kamisado':if(m.a===-3){const i=b.findIndex(v=>v&&Math.floor((v-1)/8)===p&&(v-1)%8===s.phase);s.phase=CFG.colors[i];s.aux[0]++;if(s.aux[0]>=2)s.winner=p;}else{b[m.b]=b[m.a];b[m.a]=0;s.phase=CFG.colors[m.b];s.aux[0]=0;if(Math.floor(m.b/8)===(p===0?0:7))s.winner=p;}break;\n  case 'dakon':{\n    let i=m.b,seeds=b[i];b[i]=0;const store=p===0?7:15,skip=p===0?15:7;let done=false;\n    while(!done){while(seeds){i=(i+1)%16;if(i===skip)continue;b[i]++;seeds--;}\n      if(i===store){next=p;done=true;}else if(b[i]>1){seeds=b[i];b[i]=0;}else{const own=p===0?i<7:i>7&&i<15;if(own&&b[14-i]){b[store]+=b[14-i]+1;b[i]=b[14-i]=0;}done=true;}}\n    if(!b.slice(0,7).some(Boolean)||!b.slice(8,15).some(Boolean)){b[7]+=b.slice(0,7).reduce((a,z)=>a+z,0);b[15]+=b.slice(8,15).reduce((a,z)=>a+z,0);for(let z=0;z<16;z++)if(z!==7&&z!==15)b[z]=0;s.winner=b[7]===b[15]?null:b[7]>b[15]?0:1;s.draw=b[7]===b[15];}break;\n  }\n  case 'gobblet':{\n    let piece;if(m.a<0){let slot=p*3+(-m.a-1);piece=p*4+s.reserve[slot];s.reserve[slot]--;}else{piece=top(s,m.a);b[m.a*4+pieceSize(piece)-1]=0;}\n    b[m.b*4+pieceSize(piece)-1]=piece;\n    const tops=Array.from({length:16},(_,i)=>{const v=top(s,i);return v?owner(v)+1:0;});\n    if(linesWin(tops,other,CFG.lines))s.winner=other;else if(linesWin(tops,p,CFG.lines))s.winner=p;break;\n  }\n  }\n  s.turn=next;s.ply++;\n  if(s.winner===null&&!s.draw){\n    if(CFG.type==='hunt'&&!allowed(s,CFG.predator).length)s.winner=1-CFG.predator;\n    else if(CFG.type!=='hunt'&&CFG.type!=='kamisado'&&!allowed(s,next).length)s.winner=p;\n  }\n  if(CFG.repetition&&s.winner===null&&!s.draw){const k=key(s);s.history.push(k);if(s.history.filter(v=>v===k).length>=3)s.draw=true;}\n  return s;\n}\nconst game={\n  newMatch(ctx){const s=clone(CFG.initial);return {state:s,turn:[ctx.players[s.turn].id]};},\n  applyMove(state,id,move,ctx){\n    if(state.winner!==null||state.draw)throw new InvalidMove('The game is over');\n    if(!ctx.players[state.turn]||ctx.players[state.turn].id!==id)throw new InvalidMove('It is not your turn');\n    if(!move||typeof move!=='object'||Array.isArray(move)||Object.keys(move).length!==3||!Number.isInteger(move.a)||!Number.isInteger(move.b)||!Number.isInteger(move.c))throw new InvalidMove('Choose a legal move');\n    const legal=allowed(state,state.turn).some(m=>m.a===move.a&&m.b===move.b&&m.c===move.c);if(!legal)throw new InvalidMove('Choose a legal move');\n    const s=step(clone(state),state.turn,move),over=s.winner!==null||s.draw;\n    return {state:s,turn:over?null:[ctx.players[s.turn].id],...(over?{payouts:payout(s,ctx)}:{})};\n  },\n  viewFor(state,id,ctx){const p=ctx.players.findIndex(x=>x.id===id),over=state.winner!==null||state.draw;return {...clone(state),actions:!over&&p===state.turn?allowed(state,p):[]};},\n  randomMove(state,id,ctx){const a=allowed(state,state.turn);return a[Math.floor(ctx.random()*a.length)];},\n  computerMove(state,id,ctx){const a=allowed(state,state.turn),p=state.turn;if(a.length<200)for(const m of a){const s=step(clone(state),p,m);if(s.winner===p)return m;}return a[Math.floor(ctx.random()*a.length)];}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 595,
+      "height": 269,
+      "camera_controls": false
+    },
+    "boards": [
+      {
+        "id": "background",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "height": 269,
+        "width": 595,
+        "color": "#253038",
+        "line_color": "#253038"
+      },
+      {
+        "id": "play",
+        "kind": "grid",
+        "x": 45,
+        "y": 95,
+        "width": 504,
+        "height": 144,
+        "rows": 2,
+        "columns": 7,
+        "color": "#906b4c",
+        "alternate_color": "#a27e57",
+        "line_color": "#564238"
+      }
+    ],
+    "piece_types": {
+      "first": {
+        "shape": "circle",
+        "width": 54.72,
+        "height": 54.72,
+        "color": "#e9c78c",
+        "font_size": 32,
+        "text_color": "#28242d"
+      },
+      "second": {
+        "shape": "circle",
+        "width": 54.72,
+        "height": 54.72,
+        "color": "#70bfb7",
+        "font_size": 32,
+        "text_color": "#18262f"
+      },
+      "pin": {
+        "shape": "circle",
+        "width": 38,
+        "height": 54,
+        "color": "#e2c696",
+        "font_size": 22,
+        "text_color": "#231f27"
+      },
+      "selected": {
+        "shape": "circle",
+        "width": 42,
+        "height": 58,
+        "color": "#f5dc83",
+        "font_size": 25,
+        "text_color": "#231f27"
+      }
+    },
+    "strings": {
+      "yourturn": "Your move, {name}.",
+      "waiting": "Waiting for {name}.",
+      "winner": "{name} wins.",
+      "draw": "Draw.",
+      "moves": "Moves: {count}",
+      "help": "How to play",
+      "red": "Red: player 1",
+      "blue": "Blue: player 2",
+      "hint": "Select a piece, then its destination, or use a legal move below.",
+      "place": "Place at {to}",
+      "move": "{from} → {to}",
+      "remove": "Remove {to}",
+      "pass": "Pass",
+      "cell": "Position {n}: {value}",
+      "server_over": "The game is over",
+      "server_turn": "It is not your turn",
+      "server_legal": "Choose a legal move",
+      "one_pin": "Remove pin {to}",
+      "two_pins": "Remove pins {from} + {to}",
+      "pin_hint": "Remove one pin or a neighboring pair. Empty gaps never close.",
+      "cover": "Cover {from} + {to}",
+      "color_edge": "Color edge {to}",
+      "cut_edge": "Cut edge {to}",
+      "sow": "Sow pit {to}",
+      "gobble": "Stack {stack}: size {size} → {to}",
+      "title": "Kayles (13 pins)",
+      "subtitle": "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.",
+      "rules": "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.",
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "board_position": "Play at position {n}",
+      "board_select": "Select position {n}",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "line_remove_one": "Remove one pin",
+      "line_remove_pair": "Remove this pin and the next"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"kayles\", \"columns\": 7, \"cell\": 72, \"top\": 95, \"offset\": 45};\nconst WORDS = {\"yourturn\": \"Your move, {name}.\", \"waiting\": \"Waiting for {name}.\", \"winner\": \"{name} wins.\", \"draw\": \"Draw.\", \"moves\": \"Moves: {count}\", \"help\": \"How to play\", \"red\": \"Red: player 1\", \"blue\": \"Blue: player 2\", \"hint\": \"Select a piece, then its destination, or use a legal move below.\", \"place\": \"Place at {to}\", \"move\": \"{from} → {to}\", \"remove\": \"Remove {to}\", \"pass\": \"Pass\", \"cell\": \"Position {n}: {value}\", \"server_over\": \"The game is over\", \"server_turn\": \"It is not your turn\", \"server_legal\": \"Choose a legal move\", \"one_pin\": \"Remove pin {to}\", \"two_pins\": \"Remove pins {from} + {to}\", \"pin_hint\": \"Remove one pin or a neighboring pair. Empty gaps never close.\", \"cover\": \"Cover {from} + {to}\", \"color_edge\": \"Color edge {to}\", \"cut_edge\": \"Cut edge {to}\", \"sow\": \"Sow pit {to}\", \"gobble\": \"Stack {stack}: size {size} → {to}\", \"title\": \"Kayles (13 pins)\", \"subtitle\": \"Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.\", \"rules\": \"Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"line_remove_one\": \"Remove one pin\", \"line_remove_pair\": \"Remove this pin and the next\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g,\n      (_, arg) => String(values[arg] ?? ''));\n    const scene = {pieces: [], labels: [], targets: [], controls: [], paths: []};\n    const moves = new Map();\n    const over = state.status === 'over' || view.winner != null || view.draw;\n    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index != null;\n    const turn = state.turn_of_player_indices?.[0];\n    const names = state.players.map(player => Array.from(player.name).slice(0, 21).join(''));\n    const id = state.move_count ?? 0;\n    let letter = previous?.id === id ? previous.letter : 'S';\n    let pin = previous?.id === id ? previous.pin : null;\n    const label = (id, text, x, y, font_size, color = '#fff0d7') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    label('title', t('title'), 20, 15, 26);\n    label('status', over ? view.winner >= 0 && view.winner != null ? t('board_wins', {name: names[view.winner]}) :\n      t(view.draw || view.winner === -1 ? 'board_draw' : 'board_finished') :\n      active ? t('board_turn') : t('board_wait', {name: names[turn]}), 20, 53, 19, '#b6ded2');\n    if (view.scores) view.scores.forEach((score, seat) =>\n      label('score_' + seat, names[seat] + ' · ' + score, 20 + seat * 270, 82, 17));\n    if (active && BOARD.mode === 'sos' && event?.type === 'tap' && ['letter_s', 'letter_o'].includes(event.id)) {\n      letter = event.id === 'letter_s' ? 'S' : 'O';\n    }\n    if (active && BOARD.mode === 'kayles' && event?.type === 'tap' && /^pin_\\d+$/.test(event.id)) {\n      const at = Number(event.id.slice(4));\n      if (view.actions.some(action => action.b === at)) pin = pin === at ? null : at;\n    }\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const locate = point => ({x: (point % BOARD.columns + 0.5) * BOARD.cell,\n      y: (Math.floor(point / BOARD.columns) + 0.5) * BOARD.cell});\n    const piece = (id, point, type, text) =>\n      scene.pieces.push({id, type, board: 'play', position: locate(point), text, actions: []});\n    const target = (id, point, name) => {\n      scene.targets.push({id, board: 'play', position: locate(point), aria_label: name,\n        color: '#f1cc81', hit_area: {x: 0, y: 0, width: BOARD.cell - 2, height: BOARD.cell - 2}});\n    };\n    if (BOARD.mode === 'kayles') {\n      view.board.forEach((standing, point) => {\n        if (!standing) return;\n        piece('peg_' + point, point, point === pin ? 'selected' : 'pin');\n        if (active) target('pin_' + point, point, t('board_select', {n: point + 1}));\n      });\n      if (active && pin != null) {\n        for (const action of view.actions.filter(move => move.b === pin)) {\n          const id = 'remove_' + action.c;\n          control(id, t(action.c === 1 ? 'line_remove_one' : 'line_remove_pair'));\n          moves.set(id, action);\n        }\n      }\n    } else {\n      view.board.forEach((value, point) => {\n        if (active && !value) {\n          const id = 'cell_' + point;\n          target(id, point, t('board_position', {n: point + 1}));\n          moves.set(id, BOARD.mode === 'sos' ? {idx: point, letter} : {cell: point});\n        }\n        if (!value) return;\n        const first = value === 1 || value === 'S';\n        piece('tile_' + point, point, first ? 'first' : 'second', typeof value === 'string' ? value : '');\n      });\n      if (active && BOARD.mode === 'sos') {\n        control('letter_s', letter === 'S' ? '✓ S' : 'S');\n        control('letter_o', letter === 'O' ? '✓ O' : 'O');\n      }\n      const lines = view.lines || (view.winLine?.length ? [view.winLine] : []);\n      for (const [i, line] of lines.entries()) {\n        const points = line.map(point => {\n          const at = locate(point);\n          return {x: BOARD.offset + at.x, y: BOARD.top + at.y};\n        });\n        scene.paths.push({id: 'line_' + i, points, color: '#ffca7b', width: 6});\n      }\n    }\n    const selected = active && event?.type === 'tap' ? moves.get(event.id) : null;\n    return {scene, local_state: {id, letter, pin}, ...(selected ? {make_move: selected} : {})};\n  },\n};\n"
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-kayles_13"
+}

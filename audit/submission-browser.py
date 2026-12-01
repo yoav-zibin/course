@@ -16,6 +16,14 @@ SEED = 271828
 REPO = Path(__file__).resolve().parents[1]
 
 
+class IncompleteBrowserRun(ValueError):
+    reason: str
+
+    def __init__(self, reason):
+        super().__init__(reason)
+        self.reason = reason
+
+
 def call(path, *, payload=None):
     provider = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=" + quote(BASE, safe="")
     with urlopen(Request(provider, headers={
@@ -62,14 +70,19 @@ def browser_report(candidate):
                                     else Path(attachment["path"]).read_bytes())
                 failed = bool(replay["issues"])
                 if replay["seed"] != SEED or result["status"] != ("failed" if failed else "passed"):
-                    raise ValueError("Browser infrastructure did not complete the candidate")
+                    status = result["status"]
+                    if status == "timedOut":
+                        raise IncompleteBrowserRun("a Playwright replay timed out")
+                    if status == "interrupted":
+                        raise IncompleteBrowserRun("a Playwright replay was interrupted")
+                    raise IncompleteBrowserRun("replay results did not agree with the browser report")
                 runs.append({"project": replay["project"], "players": replay["players"],
                              "actions": len(replay["actions"]), "moves": replay["savedMoveCount"], "failed": failed})
                 if failed and len(replays) < 4:
                     replays.append(replay)
         expected = {(project, count) for project in ("chromium", "mobile") for count in game["allowed_player_counts"]}
         if len(runs) != len(expected) or {(r["project"], r["players"]) for r in runs} != expected:
-            raise ValueError("Browser report does not include every roster on both devices")
+            raise IncompleteBrowserRun("the report is missing a roster or device")
         return {"inputs_hash": candidate["inputs_hash"], "seed": SEED, "runs": runs, "replays": replays}
 
 
@@ -139,7 +152,12 @@ def drain_queue():
                 print(f'Recorded {len(report["runs"])} private browser runs', flush=True)
             except (OSError, ValueError, StopIteration, KeyError, subprocess.SubprocessError) as error:
                 # Public workflow logs must never include a draft, report or test output.
-                reason = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+                if isinstance(error, IncompleteBrowserRun):
+                    reason = error.reason
+                elif isinstance(error, HTTPError):
+                    reason = f"HTTP {error.code}"
+                else:
+                    reason = type(error).__name__
                 print(f"Browser audit could not {stage} ({reason})", flush=True)
                 failures += 1
         if time.monotonic() >= deadline:

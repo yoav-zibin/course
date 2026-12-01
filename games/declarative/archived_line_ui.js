@@ -1,0 +1,82 @@
+const gameUI = {
+  reduce(message, previous) {
+    const event = message.type === 'ui_event' ? message.event : null;
+    const state = event ? message.state_changed : message;
+    const view = state.view;
+    const strings = {...WORDS, ...state.strings};
+    const t = (key, values = {}) => strings[key].replace(/\{(\w+)\}/g,
+      (_, arg) => String(values[arg] ?? ''));
+    const scene = {pieces: [], labels: [], targets: [], controls: [], paths: []};
+    const moves = new Map();
+    const over = state.status === 'over' || view.winner != null || view.draw;
+    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index != null;
+    const turn = state.turn_of_player_indices?.[0];
+    const names = state.players.map(player => Array.from(player.name).slice(0, 21).join(''));
+    const id = state.move_count ?? 0;
+    let letter = previous?.id === id ? previous.letter : 'S';
+    let pin = previous?.id === id ? previous.pin : null;
+    const label = (id, text, x, y, font_size, color = '#fff0d7') =>
+      scene.labels.push({id, text, x, y, font_size, color});
+    label('title', t('title'), 20, 15, 26);
+    label('status', over ? view.winner >= 0 && view.winner != null ? t('board_wins', {name: names[view.winner]}) :
+      t(view.draw || view.winner === -1 ? 'board_draw' : 'board_finished') :
+      active ? t('board_turn') : t('board_wait', {name: names[turn]}), 20, 53, 19, '#b6ded2');
+    if (view.scores) view.scores.forEach((score, seat) =>
+      label('score_' + seat, names[seat] + ' · ' + score, 20 + seat * 270, 82, 17));
+    if (active && BOARD.mode === 'sos' && event?.type === 'tap' && ['letter_s', 'letter_o'].includes(event.id)) {
+      letter = event.id === 'letter_s' ? 'S' : 'O';
+    }
+    if (active && BOARD.mode === 'kayles' && event?.type === 'tap' && /^pin_\d+$/.test(event.id)) {
+      const at = Number(event.id.slice(4));
+      if (view.actions.some(action => action.b === at)) pin = pin === at ? null : at;
+    }
+    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});
+    const locate = point => ({x: (point % BOARD.columns + 0.5) * BOARD.cell,
+      y: (Math.floor(point / BOARD.columns) + 0.5) * BOARD.cell});
+    const piece = (id, point, type, text) =>
+      scene.pieces.push({id, type, board: 'play', position: locate(point), text, actions: []});
+    const target = (id, point, name) => {
+      scene.targets.push({id, board: 'play', position: locate(point), aria_label: name,
+        color: '#f1cc81', hit_area: {x: 0, y: 0, width: BOARD.cell - 2, height: BOARD.cell - 2}});
+    };
+    if (BOARD.mode === 'kayles') {
+      view.board.forEach((standing, point) => {
+        if (!standing) return;
+        piece('peg_' + point, point, point === pin ? 'selected' : 'pin');
+        if (active) target('pin_' + point, point, t('board_select', {n: point + 1}));
+      });
+      if (active && pin != null) {
+        for (const action of view.actions.filter(move => move.b === pin)) {
+          const id = 'remove_' + action.c;
+          control(id, t(action.c === 1 ? 'line_remove_one' : 'line_remove_pair'));
+          moves.set(id, action);
+        }
+      }
+    } else {
+      view.board.forEach((value, point) => {
+        if (active && !value) {
+          const id = 'cell_' + point;
+          target(id, point, t('board_position', {n: point + 1}));
+          moves.set(id, BOARD.mode === 'sos' ? {idx: point, letter} : {cell: point});
+        }
+        if (!value) return;
+        const first = value === 1 || value === 'S';
+        piece('tile_' + point, point, first ? 'first' : 'second', typeof value === 'string' ? value : '');
+      });
+      if (active && BOARD.mode === 'sos') {
+        control('letter_s', letter === 'S' ? '✓ S' : 'S');
+        control('letter_o', letter === 'O' ? '✓ O' : 'O');
+      }
+      const lines = view.lines || (view.winLine?.length ? [view.winLine] : []);
+      for (const [i, line] of lines.entries()) {
+        const points = line.map(point => {
+          const at = locate(point);
+          return {x: BOARD.offset + at.x, y: BOARD.top + at.y};
+        });
+        scene.paths.push({id: 'line_' + i, points, color: '#ffca7b', width: 6});
+      }
+    }
+    const selected = active && event?.type === 'tap' ? moves.get(event.id) : null;
+    return {scene, local_state: {id, letter, pin}, ...(selected ? {make_move: selected} : {})};
+  },
+};
