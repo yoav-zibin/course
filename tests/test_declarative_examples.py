@@ -102,6 +102,19 @@ def test_archived_html_ui_can_emit_every_documented_legal_move(kind):
         assert emitted.get('make_move')==case['move'], (kind,case['name'],case['move'])
 
 
+def test_four_by_four_tic_tac_toe_rejects_a_move_after_a_win():
+    body = load('tic_tac_toe_4x4')
+    logic = GameLogic(body.server_code, game_schemas=body.game_schemas())
+    won = next(case for case in body.unit_tests['cases']
+               if case.get('expected_outcome', {}).get('kind') == 'win')
+    state = won['expected_state']
+    seat = state['moves'] % 2
+    move = {'cell': state['board'].index('')}
+    with pytest.raises(InvalidMoveError, match='The game has ended'):
+        logic.call('applyMove', state, won['ctx']['players'][seat]['id'], move,
+                   ctx=won['ctx'], seed=11)
+
+
 def test_morris_capture_choices_are_selected_on_the_board():
     body = load('six_mens_morris')
     ui = DeclarativeLogic(body.declarative_ui)

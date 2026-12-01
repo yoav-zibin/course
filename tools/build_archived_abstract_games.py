@@ -156,6 +156,37 @@ GRAPH_ALIGN_INSTRUCTIONS = (
     "اضغط على نقطة مميزة لوضع قطعة. لتحريكها اضغط على القطعة ثم على وجهة مميزة.",
 )
 
+GRAPH_PLACE_INSTRUCTIONS = (
+    "Tap a highlighted square to place your color.",
+    "Toca una casilla resaltada para colocar tu color.",
+    "Touchez une case en surbrillance pour poser votre couleur.",
+    "Tippe auf ein markiertes Feld, um deine Farbe zu setzen.",
+    "Toque numa casa destacada para colocar sua cor.",
+    "点击高亮方格放置你的颜色。",
+    "अपना रंग रखने के लिए चमकते खाने पर टैप करें।",
+    "اضغط على مربع مميز لوضع لونك.",
+)
+GRAPH_CHAIN_INSTRUCTIONS = (
+    "Select a piece and tap a highlighted point. After a capture, use Stop capturing if you want to end the turn.",
+    "Selecciona una ficha y toca un punto resaltado. Tras una captura, usa Terminar captura para acabar el turno.",
+    "Choisissez un pion et touchez un point en surbrillance. Après une prise, utilisez Arrêter la capture pour terminer le tour.",
+    "Wähle eine Figur und tippe auf einen markierten Punkt. Nach einem Schlag kannst du den Zug mit Schlagen beenden abschließen.",
+    "Selecione uma peça e toque num ponto destacado. Após uma captura, use Parar de capturar para terminar a vez.",
+    "选择棋子并点击高亮点。吃子后如要结束本回合，请选择停止吃子。",
+    "गोटी चुनकर चमकते बिंदु पर टैप करें। पकड़ने के बाद बारी खत्म करने के लिए पकड़ना बंद करें चुनें।",
+    "حدد قطعة واضغط على نقطة مميزة. بعد الأسر، استخدم إيقاف الأسر لإنهاء الدور.",
+)
+GRAPH_ULTIMATE_INSTRUCTIONS = (
+    "Tap an empty cell in the highlighted board. When any board is open to you, tap a highlighted cell in any of them.",
+    "Toca una casilla libre del tablero resaltado. Si puedes elegir tablero, toca una casilla resaltada de cualquiera de ellos.",
+    "Touchez une case libre du plateau en surbrillance. Si vous pouvez choisir le plateau, touchez n’importe quelle case en surbrillance.",
+    "Tippe auf ein freies Feld im markierten Teilbrett. Bei freier Wahl tippe auf ein markiertes Feld in einem beliebigen offenen Teilbrett.",
+    "Toque numa casa livre no tabuleiro destacado. Quando puder escolher o tabuleiro, toque numa casa destacada de qualquer um deles.",
+    "点击高亮小棋盘中的空格。如果可以自由选择棋盘，请点击任一高亮空格。",
+    "चमकते छोटे बोर्ड के खाली खाने पर टैप करें। बोर्ड चुनने की छूट हो तो किसी भी चमकते खाने पर टैप करें।",
+    "اضغط على خانة فارغة في اللوحة المميزة. عندما يمكنك اختيار اللوحة، اضغط على أي خانة مميزة.",
+)
+
 
 def grid_positions(columns, rows, *, flip=False):
     return [(x, rows - 1 - y if flip else y) for y in range(rows) for x in range(columns)]
@@ -229,7 +260,9 @@ def build_graph(kind, package, source):
     elif kind in {"hare_and_hounds", "hasami_shogi", "petteia", "pong_hau_ki"}:
         instructions = GRAPH_MOVE_INSTRUCTIONS
     else:
-        instructions = None
+        instructions = {"adugo": GRAPH_CHAIN_INSTRUCTIONS, "col": GRAPH_PLACE_INSTRUCTIONS,
+                        "felli": GRAPH_CHAIN_INSTRUCTIONS,
+                        "ultimate_tic_tac_toe": GRAPH_ULTIMATE_INSTRUCTIONS}[kind]
     locales = {"en": package["declarative_ui"]["strings"]}
     locales.update({k: v["client_strings"] for k, v in package["translations"].items()})
     for i, language in enumerate(LOCALES):

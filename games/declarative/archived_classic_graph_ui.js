@@ -16,6 +16,8 @@ const gameUI = {
     sources.delete(undefined);
     if (previous?.turn === local.turn && previous?.seat === local.seat &&
         sources.has(previous.source)) local.source = previous.source;
+    const continuingCapture = (kind === 'felli' && Number.isInteger(view.chain) && view.chain >= 0) || (kind === 'adugo' && view.chain);
+    if (continuingCapture && sources.size === 1) local.source = sources.values().next().value;
 
     let makeMove;
     if (active && message.event?.type === 'tap') {
