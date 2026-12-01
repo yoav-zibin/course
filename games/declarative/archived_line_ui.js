@@ -31,12 +31,16 @@ const gameUI = {
       if (view.actions.some(action => action.b === at)) pin = pin === at ? null : at;
     }
     const control = (id, label) => scene.controls.push({id, label, kind: 'button'});
-    const locate = point => ({x: (point % BOARD.columns + 0.5) * BOARD.cell,
-      y: (Math.floor(point / BOARD.columns) + 0.5) * BOARD.cell});
+    const boardCells = BOARD.columns * (BOARD.rows ?? 1);
+    const localCell = point => BOARD.layers ? point % boardCells : point;
+    const layer = point => BOARD.layers ? Math.floor(point / boardCells) : 0;
+    const boardId = point => BOARD.layers ? 'level_' + layer(point) : 'play';
+    const locate = point => ({x: (localCell(point) % BOARD.columns + 0.5) * BOARD.cell,
+      y: (Math.floor(localCell(point) / BOARD.columns) + 0.5) * BOARD.cell});
     const piece = (id, point, type, text) =>
-      scene.pieces.push({id, type, board: 'play', position: locate(point), text, actions: []});
+      scene.pieces.push({id, type, board: boardId(point), position: locate(point), text, actions: []});
     const target = (id, point, name) => {
-      scene.targets.push({id, board: 'play', position: locate(point), aria_label: name,
+      scene.targets.push({id, board: boardId(point), position: locate(point), aria_label: name,
         color: '#f1cc81', hit_area: {x: 0, y: 0, width: BOARD.cell - 2, height: BOARD.cell - 2}});
     };
     if (BOARD.mode === 'kayles') {
@@ -52,6 +56,20 @@ const gameUI = {
           moves.set(id, action);
         }
       }
+    } else if (BOARD.layers) {
+      BOARD.layers.forEach((level, i) => label('level_' + i, t('line_level', {n: i + 1}),
+        level.x, level.y - 25, 17, '#efd298'));
+      const winning = new Set(over && view.winner >= 0 && view.winner != null ?
+        BOARD.lines.filter(line => line.every(point => view.board[point] === view.winner + 1)).flat() : []);
+      view.board.forEach((value, point) => {
+        if (winning.has(point)) piece('winning_' + point, point, 'winner');
+        if (value) piece('stone_' + point, point, value === 1 ? 'first' : 'second');
+      });
+      if (active) view.actions.forEach(move => {
+        const id = 'cell_' + move.b;
+        target(id, move.b, t('line_level_position', {level: layer(move.b) + 1, n: localCell(move.b) + 1}));
+        moves.set(id, move);
+      });
     } else {
       view.board.forEach((value, point) => {
         if (active && !value) {
