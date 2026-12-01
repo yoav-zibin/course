@@ -1092,6 +1092,398 @@
             "u1"
           ]
         }
+      },
+      {
+        "name": "Shield blocks missiles after the opening rounds",
+        "description": "A Palm-Palm suffix shields both hands from missiles even when the history also contains an earlier gesture.",
+        "kind": "intermediate",
+        "ctx": {
+          "move_count": 5,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "state": {
+          "seat": 1,
+          "round": 2,
+          "hp": [
+            6,
+            2
+          ],
+          "history": [
+            [
+              "DS",
+              "DS"
+            ],
+            [
+              "FP",
+              "FP"
+            ]
+          ],
+          "pending": 14,
+          "winners": []
+        },
+        "move": {
+          "gesture": 0
+        },
+        "player_id": "u2",
+        "other_player_id": "u1",
+        "expected_state": {
+          "seat": 0,
+          "round": 3,
+          "hp": [
+            6,
+            2
+          ],
+          "history": [
+            [
+              "DSD",
+              "DSD"
+            ],
+            [
+              "FPP",
+              "FPP"
+            ]
+          ],
+          "pending": -1,
+          "winners": []
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "view_of_mover": {
+          "seat": 1,
+          "round": 2,
+          "hp": [
+            6,
+            2
+          ],
+          "history": [
+            [
+              "DS",
+              "DS"
+            ],
+            [
+              "FP",
+              "FP"
+            ]
+          ],
+          "winners": [],
+          "choices": [
+            {
+              "gesture": 0
+            },
+            {
+              "gesture": 1
+            },
+            {
+              "gesture": 2
+            },
+            {
+              "gesture": 3
+            },
+            {
+              "gesture": 4
+            },
+            {
+              "gesture": 5
+            },
+            {
+              "gesture": 6
+            },
+            {
+              "gesture": 7
+            },
+            {
+              "gesture": 8
+            },
+            {
+              "gesture": 9
+            },
+            {
+              "gesture": 10
+            },
+            {
+              "gesture": 11
+            },
+            {
+              "gesture": 12
+            },
+            {
+              "gesture": 13
+            },
+            {
+              "gesture": 14
+            },
+            {
+              "gesture": 15
+            },
+            {
+              "gesture": 16
+            },
+            {
+              "gesture": 17
+            },
+            {
+              "gesture": 18
+            },
+            {
+              "gesture": 19
+            },
+            {
+              "gesture": 20
+            },
+            {
+              "gesture": 21
+            },
+            {
+              "gesture": 22
+            },
+            {
+              "gesture": 23
+            },
+            {
+              "gesture": 24
+            },
+            {
+              "gesture": 25
+            },
+            {
+              "gesture": 26
+            },
+            {
+              "gesture": 27
+            },
+            {
+              "gesture": 28
+            },
+            {
+              "gesture": 29
+            },
+            {
+              "gesture": 30
+            },
+            {
+              "gesture": 31
+            },
+            {
+              "gesture": 32
+            },
+            {
+              "gesture": 33
+            },
+            {
+              "gesture": 34
+            },
+            {
+              "gesture": 35
+            }
+          ]
+        },
+        "view_of_other": {
+          "seat": 1,
+          "round": 2,
+          "hp": [
+            6,
+            2
+          ],
+          "history": [
+            [
+              "DS",
+              "DS"
+            ],
+            [
+              "FP",
+              "FP"
+            ]
+          ],
+          "winners": [],
+          "choices": []
+        },
+        "expected_view_of_mover": {
+          "seat": 0,
+          "round": 3,
+          "hp": [
+            6,
+            2
+          ],
+          "history": [
+            [
+              "DSD",
+              "DSD"
+            ],
+            [
+              "FPP",
+              "FPP"
+            ]
+          ],
+          "winners": [],
+          "choices": []
+        },
+        "expected_view_of_other": {
+          "seat": 0,
+          "round": 3,
+          "hp": [
+            6,
+            2
+          ],
+          "history": [
+            [
+              "DSD",
+              "DSD"
+            ],
+            [
+              "FPP",
+              "FPP"
+            ]
+          ],
+          "winners": [],
+          "choices": [
+            {
+              "gesture": 0
+            },
+            {
+              "gesture": 1
+            },
+            {
+              "gesture": 2
+            },
+            {
+              "gesture": 3
+            },
+            {
+              "gesture": 4
+            },
+            {
+              "gesture": 5
+            },
+            {
+              "gesture": 6
+            },
+            {
+              "gesture": 7
+            },
+            {
+              "gesture": 8
+            },
+            {
+              "gesture": 9
+            },
+            {
+              "gesture": 10
+            },
+            {
+              "gesture": 11
+            },
+            {
+              "gesture": 12
+            },
+            {
+              "gesture": 13
+            },
+            {
+              "gesture": 14
+            },
+            {
+              "gesture": 15
+            },
+            {
+              "gesture": 16
+            },
+            {
+              "gesture": 17
+            },
+            {
+              "gesture": 18
+            },
+            {
+              "gesture": 19
+            },
+            {
+              "gesture": 20
+            },
+            {
+              "gesture": 21
+            },
+            {
+              "gesture": 22
+            },
+            {
+              "gesture": 23
+            },
+            {
+              "gesture": 24
+            },
+            {
+              "gesture": 25
+            },
+            {
+              "gesture": 26
+            },
+            {
+              "gesture": 27
+            },
+            {
+              "gesture": 28
+            },
+            {
+              "gesture": 29
+            },
+            {
+              "gesture": 30
+            },
+            {
+              "gesture": 31
+            },
+            {
+              "gesture": 32
+            },
+            {
+              "gesture": 33
+            },
+            {
+              "gesture": 34
+            },
+            {
+              "gesture": 35
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#293e43\"/><circle cx=\"24\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"37\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"50\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"63\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"76\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"89\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><text x=\"22\" y=\"78\" fill=\"#ffe1a6\" font-size=\"14\">DS DS</text><circle cx=\"149\" cy=\"41\" r=\"5\" fill=\"#9ac9d0\"/><circle cx=\"162\" cy=\"41\" r=\"5\" fill=\"#9ac9d0\"/><circle cx=\"175\" cy=\"41\" r=\"5\" fill=\"#566479\"/><circle cx=\"188\" cy=\"41\" r=\"5\" fill=\"#566479\"/><circle cx=\"201\" cy=\"41\" r=\"5\" fill=\"#566479\"/><circle cx=\"214\" cy=\"41\" r=\"5\" fill=\"#566479\"/><text x=\"147\" y=\"78\" fill=\"#ffe1a6\" font-size=\"14\">FP FP</text></svg>"
+          },
+          {
+            "caption": "Before · other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#293e43\"/><circle cx=\"24\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"37\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"50\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"63\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"76\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"89\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><text x=\"22\" y=\"78\" fill=\"#ffe1a6\" font-size=\"14\">DS DS</text><circle cx=\"149\" cy=\"41\" r=\"5\" fill=\"#9ac9d0\"/><circle cx=\"162\" cy=\"41\" r=\"5\" fill=\"#9ac9d0\"/><circle cx=\"175\" cy=\"41\" r=\"5\" fill=\"#566479\"/><circle cx=\"188\" cy=\"41\" r=\"5\" fill=\"#566479\"/><circle cx=\"201\" cy=\"41\" r=\"5\" fill=\"#566479\"/><circle cx=\"214\" cy=\"41\" r=\"5\" fill=\"#566479\"/><text x=\"147\" y=\"78\" fill=\"#ffe1a6\" font-size=\"14\">FP FP</text></svg>"
+          },
+          {
+            "caption": "After · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#293e43\"/><circle cx=\"24\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"37\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"50\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"63\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"76\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"89\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><text x=\"22\" y=\"78\" fill=\"#ffe1a6\" font-size=\"14\">DSD DSD</text><circle cx=\"149\" cy=\"41\" r=\"5\" fill=\"#9ac9d0\"/><circle cx=\"162\" cy=\"41\" r=\"5\" fill=\"#9ac9d0\"/><circle cx=\"175\" cy=\"41\" r=\"5\" fill=\"#566479\"/><circle cx=\"188\" cy=\"41\" r=\"5\" fill=\"#566479\"/><circle cx=\"201\" cy=\"41\" r=\"5\" fill=\"#566479\"/><circle cx=\"214\" cy=\"41\" r=\"5\" fill=\"#566479\"/><text x=\"147\" y=\"78\" fill=\"#ffe1a6\" font-size=\"14\">FPP FPP</text></svg>"
+          },
+          {
+            "caption": "After · other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#293e43\"/><circle cx=\"24\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"37\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"50\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"63\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"76\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><circle cx=\"89\" cy=\"41\" r=\"5\" fill=\"#e4979c\"/><text x=\"22\" y=\"78\" fill=\"#ffe1a6\" font-size=\"14\">DSD DSD</text><circle cx=\"149\" cy=\"41\" r=\"5\" fill=\"#9ac9d0\"/><circle cx=\"162\" cy=\"41\" r=\"5\" fill=\"#9ac9d0\"/><circle cx=\"175\" cy=\"41\" r=\"5\" fill=\"#566479\"/><circle cx=\"188\" cy=\"41\" r=\"5\" fill=\"#566479\"/><circle cx=\"201\" cy=\"41\" r=\"5\" fill=\"#566479\"/><circle cx=\"214\" cy=\"41\" r=\"5\" fill=\"#566479\"/><text x=\"147\" y=\"78\" fill=\"#ffe1a6\" font-size=\"14\">FPP FPP</text></svg>"
+          }
+        ]
       }
     ],
     "move_schema": {
