@@ -2,6 +2,7 @@ import {test,expect,type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {createUser,uniqueName} from './helpers';
+import {MATCH_DOCK_CLEARANCE} from '../src/ui/bugPosition';
 
 const load=(name:string)=>JSON.parse(readFileSync(path.resolve(__dirname,'../../..',name),'utf8'));
 const packageBody=load('games/declarative/backgammon.json');
@@ -94,7 +95,7 @@ test('saved Backgammon opening ties remain clear after computer rerolls and the 
   await expect.poll(async()=>{
     const frame=await canvas.boundingBox();
     return frame&&{width:Math.round(frame.width),height:Math.round(frame.height)};
-  }).toEqual({width:844,height:390});
+  }).toEqual({width:844,height:390-MATCH_DOCK_CLEARANCE});
   const wood=board.locator('svg > g > rect[width="700"][height="440"]');
   await expect.poll(async()=>{
     const [woodBox,canvasBox]=await Promise.all([wood.boundingBox(),board.locator('svg').first().boundingBox()]);

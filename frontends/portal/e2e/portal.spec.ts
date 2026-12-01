@@ -446,7 +446,7 @@ test('bundled public-state game is playable offline without handoffs, persists, 
   await ensureMatchMenuOpen(page);
   await expect(page.getByTestId('match-outcome')).toHaveText('Player 1 won');
   await ensureMatchMenuClosed(page);await page.getByRole('button',{name:'Previous move',exact:true}).click();await expect(page.getByTestId('history-status')).toHaveText('Move 4 of 5');
-  await page.getByRole('button',{name:'Play history',exact:true}).click();await expect(page.getByTestId('history-status')).toHaveText(/^Current turn|Finished$/);await expect(page.getByRole('button',{name:'Play history',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Play history',exact:true}).click();await expect(page.getByTestId('match-outcome')).toHaveText('Player 1 won');await expect(page.getByTestId('history-status')).toHaveCount(0);await expect(page.getByRole('button',{name:'Play history',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Go to end',exact:true})).toBeDisabled();
   await context.setOffline(false);
   await page.goto('/portal#local');

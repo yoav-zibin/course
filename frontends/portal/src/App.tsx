@@ -332,7 +332,7 @@ export default function App() {
       copyText(player?.kind==='computer'?'Computer {v0}':'Player {v0}',{v0:index+1});
   })?.join(', ');
   const matchStatus=p.replayIndex!==null?copyText('Move {v0} of {v1}',{v0:history.controls.position,v1:history.controls.total}):
-    match?.status==='over'?copyText('Finished'):turnNames?`${copyText('Current turn')} · ${turnNames}`:copyText('Waiting for a move');
+    match?.status==='over'?undefined:turnNames?`${copyText('Current turn')} · ${turnNames}`:copyText('Waiting for a move');
   const embedded=Platform.OS==='web'?document.getElementById('declarative-spec'):null;
   const EmbeddedGameHost=embedded?(require('./game/EmbeddedGameHost') as typeof import('./game/EmbeddedGameHost')).EmbeddedGameHost:null;
   return <NativeGestureRoot>
