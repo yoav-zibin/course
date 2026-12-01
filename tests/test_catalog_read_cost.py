@@ -242,7 +242,7 @@ def test_translation_bundle_reuses_cached_tables_with_game_scoped_translations()
     platform._translate_for_bundle.assert_called_once_with([], "es")
 
 
-def test_carousel_pages_share_catalog_reads_and_invalidate_on_visibility_change():
+def test_carousel_pages_share_catalog_reads_and_patch_visibility_changes():
     from game_platform.game_catalog import game_categories
 
     store = query_store()
@@ -296,7 +296,7 @@ def test_carousel_pages_share_catalog_reads_and_invalidate_on_visibility_change(
             store.set_game_published(featured[0], False)
             board = api.ok('GET', f'{root}/board')
             assert [game['id'] for game in board['items']] == list(featured[1:])
-            assert sum(call.args[0] == 'games' for call in query.call_args_list) == 2
+            assert sum(call.args[0] == 'games' for call in query.call_args_list) == 1
     finally:
         api.client.close()
         store.close()
