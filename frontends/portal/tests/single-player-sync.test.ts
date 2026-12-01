@@ -153,6 +153,25 @@ for(const [status,reason] of [[404,'Not Found'],[405,'Method Not Allowed'],[404,
   const saved=await repository.read('alice');assert.equal(posts,2);assert.equal(needsCloudSave(saved.local['local-offline']),false);assert.equal(saved.conflicts['local-offline'],undefined);
 });
 
+test('a bundled outcome survives an upload before the backend supports its rules version',async()=>{
+  const match=local(true);
+  match.game_id='bundled-tictactoe';
+  match.game_version=2;
+  match.outcome={kind:'win',winner_indices:[1]};
+  const {repository}=await fixture(match);
+  let deployed=false;
+  const api=mockApi(body=>{
+    if(!deployed)throw new ApiError(404,'game version not found');
+    assert.deepEqual(body.match.outcome,match.outcome);
+    return cloud(body.match,1);
+  });
+  await assert.rejects(syncSinglePlayerMatches(api,repository,account,{guard(){}}),RetryableSyncCompatibilityError);
+  assert.equal((await repository.read('alice')).conflicts[match.id],undefined);
+  deployed=true;
+  await syncSinglePlayerMatches(api,repository,account,{guard(){}});
+  assert.equal(needsCloudSave((await repository.read('alice')).local[match.id]),false);
+});
+
 for(const reason of ['Not Found','Method Not Allowed','לא נמצא','Não encontrado','Método não permitido','未找到','不允许的请求方法','नहीं मिला','विधि की अनुमति नहीं है'])test(`a legacy initial-save conflict for ${reason} resumes after backend deployment`,async()=>{
   const {repository}=await fixture();await repository.mutate('alice',data=>{data.conflicts['local-offline']={message:`Cloud saving needs attention: ${reason}. Your saved turns are preserved.`};});
   let posts=0;await syncSinglePlayerMatches(mockApi(body=>{posts++;return cloud(body.match,1);}),repository,account,{guard(){}});

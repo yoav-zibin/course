@@ -381,6 +381,7 @@
   "ui.match.result_unavailable": "Résultat indisponible",
   "ui.match.you_won": "Vous avez gagné",
   "ui.match.you_lost": "Vous avez perdu",
+  "ui.match.defeat": "Défaite",
   "ui.match.won": "{name} a gagné",
   "ui.match.draw": "Match nul",
   "ui.match.awaiting_sync": "en attente de synchronisation",

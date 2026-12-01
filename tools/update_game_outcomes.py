@@ -8,7 +8,9 @@ after it passes. Run 'check' on CI to exercise the candidate rules.
 import argparse
 import hashlib
 import json
+import logging
 import sys
+import time
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -22,6 +24,8 @@ MARKER = "// Report the game's outcome independently of its token settlement."
 # directly supports team or cooperative victories.
 RULES = {
     "winner": "return single(state.winner);",
+    "solo-winner": "return roster.length === 1 && state.winner === 1 ? {kind: 'loss'} : single(state.winner);",
+    "solo-leaders": "return roster.length === 1 && state.winners.length === 1 && state.winners[0] === 1 ? {kind: 'loss'} : tied(state.winners);",
     "tied-leaders": "return tied(state.winners);",
     "team-winners": "return win(state.winners);",
     "alternating-team": "return team(state.winnerTeam);",
@@ -121,22 +125,67 @@ def candidate(base, entry):
     return game, report_outcome(game["server_code"], entry["recipe"])
 
 
-def publish(base, entry, mode, credential):
+def release(base, entry, *, queue, credential):
     game, code = candidate(base, entry)
     path = f"/games/{entry['id']}"
     current = request(base, path)
     if current["server_code"] == code:
-        return "published"
+        return {"state": "published", "version": current["version"]}
     if current["version"] != game["version"]:
         raise ValueError(f"current version is {current['version']}; review its source before updating")
     body = {"game_addition_request_id_and_secret": credential, "server_code": code}
-    if mode == "queue":
+    if queue:
         reply = request(base, f"/game-test/browser-audit/edits/{entry['id']}", "POST", body)
-        return reply["browser_audit"]["state"]
+        status = reply["browser_audit"]
+        return {**status, "submission_id": reply.get("submission_id") or status.get("submission_id")}
     reply = request(base, path, "PATCH", body)
     if reply["id"] != entry["id"] or reply["server_code"] != code:
         raise ValueError("published source did not match the candidate")
-    return f"published v{reply['version']}"
+    return {"state": "published", "version": reply["version"]}
+
+
+def release_summary(result):
+    state = result["state"]
+    return f"published v{result['version']}" if state == "published" else state
+
+
+def rollout(base, entries, credential):
+    pending = []
+    failed = 0
+    for entry in entries:
+        try:
+            result = release(base, entry, queue=True, credential=credential)
+            if result["state"] == "passed":
+                result = release(base, entry, queue=False, credential=credential)
+            if result["state"] == "pending":
+                if not result.get("submission_id"):
+                    raise ValueError("production is missing independent audit status for game edits")
+                pending.append((entry, result["submission_id"]))
+            print(f"{entry['name']}: {release_summary(result)}", flush=True)
+        except (OSError, ValueError) as error:
+            failed += 1
+            print(f"{entry['name']}: {error}", flush=True)
+    while pending:
+        time.sleep(45)
+        waiting = []
+        for entry, submission in pending:
+            try:
+                result = request(base, "/game-test/browser-audit/status", "POST",
+                                 {"secret": credential, "submission_id": submission})
+                if result.get("submission_id") != submission:
+                    raise ValueError("the exact candidate's browser audit is unavailable")
+                if result["state"] == "pending":
+                    waiting.append((entry, submission))
+                    continue
+                if result["state"] != "passed":
+                    raise ValueError(f"browser audit {result['state']}")
+                result = release(base, entry, queue=False, credential=credential)
+                print(f"{entry['name']}: {release_summary(result)}", flush=True)
+            except (OSError, ValueError) as error:
+                failed += 1
+                print(f"{entry['name']}: {error}", flush=True)
+        pending = waiting
+    return int(failed > 0)
 
 
 def check(base, entry):
@@ -153,7 +202,7 @@ def check(base, entry):
         code, game_schemas=game["game_schemas"], game_id=game["id"],
         rules=GameRules(allowed_player_counts=tuple(game["allowed_player_counts"]),
                         allows_join_mid_match=False, allows_leave_mid_match=False),
-        max_walks=6, budget_seconds=12, first_walk_budget_seconds=30, run_seed=271828,
+        max_walks=6, max_moves_per_walk=1100, budget_seconds=12, first_walk_budget_seconds=30, run_seed=271828,
         sample_observer=observe,
     )
     if not report.passed:
@@ -165,7 +214,7 @@ def check(base, entry):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("check", "queue", "publish"))
+    parser.add_argument("mode", choices=("check", "queue", "publish", "rollout"))
     parser.add_argument("--base-url", default="https://buildplay.fun")
     parser.add_argument("--secret-file", type=Path)
     parser.add_argument("--game", action="append", help="Only process the named game or ID")
@@ -174,6 +223,9 @@ def main():
     args = parser.parse_args()
     if not 0 <= args.shard < args.shards:
         parser.error("shard must be between zero and shards minus one")
+    # The walk report captures failures. Per-call schema metrics would log
+    # thousands of intentional rejection probes and obscure that summary.
+    logging.getLogger("game_platform.game_input_metrics").setLevel(logging.ERROR)
     credential = None
     if args.mode != "check":
         if args.secret_file is None:
@@ -185,11 +237,15 @@ def main():
     entries = [e for e in catalog if not args.game or e["name"] in args.game or e["id"] in args.game]
     if not entries:
         parser.error("no games matched")
+    entries = entries[args.shard::args.shards]
+    if args.mode == "rollout":
+        return rollout(args.base_url, entries, credential)
     failed = 0
-    for entry in entries[args.shard::args.shards]:
+    for entry in entries:
         try:
             result = (check(args.base_url, entry) if args.mode == "check"
-                      else publish(args.base_url, entry, args.mode, credential))
+                      else release_summary(release(args.base_url, entry, queue=args.mode == "queue",
+                                                   credential=credential)))
         except (OSError, ValueError) as error:
             failed += 1
             result = str(error)

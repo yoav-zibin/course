@@ -1,6 +1,6 @@
 import type {Match, Player, ReportedOutcome} from './types';
 
-export type Outcome = {kind:'win'|'loss'|'draw'|'winner'|'early'|'unknown'|'finished';winner?:number;winners?:number[]};
+export type Outcome = {kind:'win'|'loss'|'defeat'|'draw'|'winner'|'early'|'unknown'|'finished';winner?:number;winners?:number[]};
 
 export function resolveRulesOutcome(value: unknown, turn: string[] | null, players: Player[]): ReportedOutcome | null {
   if (value === undefined) return null;
@@ -19,6 +19,7 @@ export function matchOutcome(match:Match,viewer?:string|null):Outcome|null {
   if(match.status!=='over')return null;
   const seat=viewer?match.players.find(player=>player.user_id===viewer):null;
   if(match.outcome){
+    if(match.outcome.kind==='loss'&&!seat)return {kind:'defeat'};
     if(match.outcome.kind!=='win')return {kind:match.outcome.kind};
     const winners=match.outcome.winner_indices;
     const kind=seat?(winners.includes(seat.player_index)?'win':'loss'):'winner';

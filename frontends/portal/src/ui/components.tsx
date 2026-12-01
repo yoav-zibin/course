@@ -16,7 +16,7 @@ function playerCopy(children: ReactNode): ReactNode {
   return React.Children.map(children, child => typeof child === 'string' ? playerText(child) : child);
 }
 
-export function Copy({children, muted, small, style, ...props}: {children?: ReactNode; muted?: boolean; small?: boolean; style?: any; selectable?: boolean; numberOfLines?: number; accessibilityRole?: 'header' | 'text'; testID?: string}) {
+export function Copy({children, muted, small, style, ...props}: {children?: ReactNode; muted?: boolean; small?: boolean; style?: any; selectable?: boolean; numberOfLines?: number; accessibilityRole?: 'header' | 'text'; accessibilityLiveRegion?: 'none' | 'polite' | 'assertive'; testID?: string}) {
   return <Text {...props} style={[styles.copy, muted && styles.muted, small && styles.small, style]}>{playerCopy(children)}</Text>;
 }
 

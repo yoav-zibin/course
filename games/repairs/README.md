@@ -3,6 +3,12 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+The [match outcome catalog](match-outcomes.json) records the pinned source and
+terminal result rule for each candidate. `tools/update_game_outcomes.py`
+generates the server-code edit, verifies its version, and submits it through
+the browser audit and PATCH API. Poker reports completion without naming a
+match winner.
+
 | Game | Base version | Game ID |
 | --- | --- | --- |
 | Senet | 4 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |

@@ -381,6 +381,7 @@
   "ui.match.result_unavailable": "暂无结果",
   "ui.match.you_won": "你赢了",
   "ui.match.you_lost": "你输了",
+  "ui.match.defeat": "失败",
   "ui.match.won": "{name} 赢了",
   "ui.match.draw": "平局",
   "ui.match.awaiting_sync": "等待同步",

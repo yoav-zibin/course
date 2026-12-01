@@ -12,7 +12,7 @@ export function MatchOutcome({match}:{match:Match}) {
   const kind=matchKind(match);
   const viewer=kind==='pass_and_play'&&match.players.length>1?null:kind==='computer'?match.players.find(player=>player.kind==='human')?.user_id:p.account?.id;
   const outcome=matchOutcome(match,viewer);if(!outcome)return null;
-  const labels={win:['ui.match.you_won','You won'],loss:['ui.match.you_lost','You lost'],draw:['ui.match.draw','Draw'],early:['ui.match.ended_early','Ended early'],unknown:['ui.match.result_unavailable','Result unavailable'],finished:['end_reason.finished','Finished'],winner:['ui.match.won','{name} won']} as const;
+  const labels={win:['ui.match.you_won','You won'],loss:['ui.match.you_lost','You lost'],defeat:['ui.match.defeat','Defeat'],draw:['ui.match.draw','Draw'],early:['ui.match.ended_early','Ended early'],unknown:['ui.match.result_unavailable','Result unavailable'],finished:['end_reason.finished','Finished'],winner:['ui.match.won','{name} won']} as const;
   const [key,fallback]=labels[outcome.kind];
   const winners=outcome.winners??(outcome.winner===undefined?[]:[outcome.winner]);
   const names=winners.map(index=>{
@@ -23,5 +23,5 @@ export function MatchOutcome({match}:{match:Match}) {
   let label=text(p,key,fallback,{name});
   if(match.outcome?.kind==='win'&&outcome.kind==='loss')label+=' · '+text(p,'ui.match.won','{name} won',{name});
   if(match.pending||match.conflict)label+=' · '+text(p,'ui.match.awaiting_sync','awaiting sync');
-  return <Copy testID="match-outcome" style={{fontWeight:'700',color:outcome.kind==='win'?colors.accent:outcome.kind==='loss'?colors.error:outcome.kind==='draw'?colors.purple:colors.muted}}>{label}</Copy>;
+  return <Copy testID="match-outcome" accessibilityLiveRegion="polite" style={{fontWeight:'700',color:outcome.kind==='win'?colors.accent:outcome.kind==='loss'||outcome.kind==='defeat'?colors.error:outcome.kind==='draw'?colors.purple:colors.muted}}>{label}</Copy>;
 }

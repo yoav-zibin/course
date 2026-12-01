@@ -2,6 +2,7 @@
 import json
 import time
 from functools import lru_cache
+from hmac import compare_digest
 
 import httpx
 from cryptography.hazmat.primitives import serialization
@@ -50,8 +51,9 @@ def evidence(store, row, *, game_id, version=None):
             or (version is not None and job["version"] != version)):
         return {"state": "missing"}
     if job["kind"] == PENDING:
-        return {"state": "pending"}
-    return {"state": job["state"], "run_id": job["run_id"], **json.loads(job["report"])}
+        return {"state": "pending", "submission_id": row["id"]}
+    return {"state": job["state"], "submission_id": row["id"],
+            "run_id": job["run_id"], **json.loads(job["report"])}
 
 
 def status_for(store, body, *, game_id, version=None):
@@ -145,6 +147,7 @@ def worker_identity(authorization: str = Header(default="")):
 
 class BrowserStatusRequest(BaseModel):
     secret: str = Field(min_length=1, max_length=200)
+    submission_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{32}$")
 
 
 class BrowserRun(BaseModel):
@@ -195,11 +198,18 @@ def make_router(platform_dependency):
     @router.post("/status")
     def status(payload: BrowserStatusRequest, request: Request, platform=Depends(platform_dependency)):
         store = store_of(request, platform)
-        row = game_traces.latest_submission(store, game_traces.secret_hash(payload.secret))
+        digest = game_traces.secret_hash(payload.secret)
+        if payload.submission_id:
+            stored = store.raw_get(store.ref(game_traces.TRACE_KIND, payload.submission_id))
+            row = ({**stored, "id": payload.submission_id}
+                   if stored and stored.get("kind") == "submission"
+                   and compare_digest(stored["secret_hash"], digest) else None)
+        else:
+            row = game_traces.latest_submission(store, digest)
         job = store.raw_get(audit_ref(store, row["id"])) if row else None
         if job is None:
             return {"state": "missing"}
-        return {"submission_id": row["id"], **evidence(store, row, game_id=job["game_id"])}
+        return evidence(store, row, game_id=job["game_id"])
 
     @router.get("/queue")
     def queue(request: Request, platform=Depends(platform_dependency), run_id=Depends(worker_identity)):

@@ -381,6 +381,7 @@
   "ui.match.result_unavailable": "परिणाम उपलब्ध नहीं",
   "ui.match.you_won": "आप जीत गए",
   "ui.match.you_lost": "आप हार गए",
+  "ui.match.defeat": "हार",
   "ui.match.won": "{name} जीत गया",
   "ui.match.draw": "ड्रॉ",
   "ui.match.awaiting_sync": "सिंक की प्रतीक्षा में",

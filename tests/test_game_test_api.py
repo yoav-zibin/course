@@ -595,5 +595,8 @@ def test_logic_edit_queues_merged_candidate_but_metadata_does_not(api):
                  for project in ("chromium", "mobile")],
     }
     assert api.client.put(first_job_path, json=report).status_code == 204
+    submission_id = response.json()["submission_id"]
+    assert api.client.post(base + "/status", json={"secret": SECRET, "submission_id": submission_id}).json()["state"] == "passed"
+    assert api.client.post(base + "/status", json={"secret": "wrong-secret", "submission_id": submission_id}).json() == {"state": "missing"}
     assert api.client.patch(patch_path, json=second_change).status_code == 422
     assert api.client.patch(patch_path, json=change).status_code == 200

@@ -381,6 +381,7 @@
   "ui.match.result_unavailable": "النتيجة غير متاحة",
   "ui.match.you_won": "لقد فزت",
   "ui.match.you_lost": "لقد خسرت",
+  "ui.match.defeat": "هزيمة",
   "ui.match.won": "فاز {name}",
   "ui.match.draw": "تعادل",
   "ui.match.awaiting_sync": "بانتظار المزامنة",
