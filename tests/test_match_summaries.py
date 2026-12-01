@@ -7,6 +7,8 @@ from it, who won a finished match, travels as a small [result] instead.
 Match details are unchanged and still return the caller's view.
 """
 
+import pytest
+
 from game_platform.tests.helpers import Api
 
 COUNTER_GAME = r"""
@@ -92,11 +94,15 @@ def test_match_list_omits_state_and_keeps_the_list_fields(api: Api) -> None:
     assert detail["state"] == {"pot": 0}
 
 
-def test_finished_match_list_carries_the_result_without_the_state(api: Api) -> None:
+@pytest.mark.parametrize("use_player_id", [False, True])
+def test_finished_match_list_carries_the_result_without_the_state(
+    api: Api, use_player_id: bool,
+) -> None:
     owner, other = api.new_user("owner"), api.new_user("other")
     game_id = api.new_game(owner=owner)
     match_id = api.new_match(game_id=game_id, owner=owner, joiners=[other], start=True)
-    response = api.move(match_id, as_user=owner, next_turn=None, state={"winner": 0})
+    winner = owner if use_player_id else 0
+    response = api.move(match_id, as_user=owner, next_turn=None, state={"winner": winner})
     assert response.status_code == 201
 
     item = _listed(api, match_id, as_user=owner)
@@ -105,7 +111,7 @@ def test_finished_match_list_carries_the_result_without_the_state(api: Api) -> N
     assert item["result"] == {"winner": 0, "draw": False, "done": False}
 
     detail = api.ok("GET", f"/matches/{match_id}", as_user=owner)
-    assert detail["state"] == {"winner": 0}
+    assert detail["state"] == {"winner": winner}
 
 
 def test_server_game_list_ships_no_view_and_detail_keeps_views(api: Api) -> None:

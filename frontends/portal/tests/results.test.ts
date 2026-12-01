@@ -13,6 +13,9 @@ test('raw summaries and public detail views report seat zero wins, losses and na
     assert.deepEqual(matchOutcome(record,'spectator'),{kind:'winner',winner:0});
   }
   assert.deepEqual(matchOutcome(match({result:{winner:0},state:{hidden:true}}),'alice'),{kind:'win',winner:0});
+  assert.deepEqual(matchOutcome(match({result:{winner:'a'}}),'alice'),{kind:'win',winner:0});
+  assert.deepEqual(matchOutcome(match({state:{winner:'b'}}),'alice'),{kind:'loss',winner:1});
+  assert.deepEqual(matchOutcome(match({result:{winner:'b'}}),'spectator'),{kind:'winner',winner:1});
 });
 
 test('draws require a truthful numeric sentinel or null with a terminal/draw flag',()=>{

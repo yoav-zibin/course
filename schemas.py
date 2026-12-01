@@ -827,6 +827,9 @@ class MatchResultOut(BaseModel):
         if not isinstance(state, dict):
             return None
         winner = state.get("winner")
+        if isinstance(winner, str):
+            winning_seat = match.seat_of_player_id(winner)
+            winner = winning_seat.player_index if winning_seat is not None else None
         if not isinstance(winner, int) or isinstance(winner, bool):
             winner = None
         result = cls(

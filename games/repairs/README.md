@@ -75,6 +75,9 @@ changed source for games whose full packages are maintained in the catalog.
 | Senet | 5 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
 | Alhambra | 9 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 | Aurora Stations | 4 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
+| Take-away Nim | 4 | `ff4a4668-8ec4-4274-b2d3-508cc64b282c` |
+| Domineering | 4 | `a5275b2a-5fab-4d10-ad98-722537e06f94` |
+| Shut the Box | 6 | `6f5251ee-c77b-4273-9c96-3768895698ee` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to

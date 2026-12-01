@@ -159,8 +159,12 @@ test('exact rich Connect Four presentation adds game-authored falling paths whil
   }
   const original=fixture.declarative_ui;
   const helper=readFileSync(resolve(root,'games/declarative/connect4-move-animations.js'),'utf8');
-  assert.deepEqual(connectFourReplacement,{...original,ui_code:original.ui_code+'\n'+helper});
-  assert.equal(await digest(canonical(connectFourReplacement)),'1450713baa36d87bdd7b6aa23fba1263c0db48912bbc3bfec9b55f35a9da4d75');
+  const corrected=original.ui_code.replace(
+    "t(active?'turn':'waiting',{n:s.turn+1})",
+    "t(active?'turn':'waiting',{n:active?m.move_count+1:s.turn+1})",
+  );
+  assert.deepEqual(connectFourReplacement,{...original,ui_code:corrected+'\n'+helper});
+  assert.equal(await digest(canonical(connectFourReplacement)),'8cfdf10d9302c19ee17c62950c305099b894b402501c8de3af3f1529b24905ca');
   const board=Array(42).fill(-1),disc_ids=Array(42).fill(-1);board[35]=0;disc_ids[35]=0;
   const message={type:'state_changed',status:'ongoing',my_player_index:0,acting_for_player_index:null,
     view:{board,disc_ids,turns:1,turn:1,over:false,winner:-1}};
@@ -169,6 +173,9 @@ test('exact rich Connect Four presentation adds game-authored falling paths whil
   const animations=validateMoveAnimations(spec,scene,result.last_move_animations)!;
   assert.deepEqual(animations,[{piece_id:'disc_0',duration_ms:600,path:[
     {board:'main',position:{x:25,y:-28}},{board:'main',position:{x:25,y:284}}]}]);
+  const active={...message,my_player_index:1,acting_for_player_index:1,turn_of_player_indices:[1],move_count:2};
+  const activeResult=JSON.parse(runInNewContext(presentationSource(connectFourReplacement.ui_code,active,null)));
+  assert.equal(activeResult.scene.labels.find((label:{id:string})=>label.id==='status_0').text,'Turn: 3');
 });
 
 test('Connect Four repair fails safely for changes to identity, rules, presentation or digest',async()=>{
