@@ -142,11 +142,21 @@ def drain_queue(shard, shards):
     # Reuse the installed browser across several pages. Leave time for a
     # complete candidate and for workflow setup within the 35-minute job.
     deadline = time.monotonic() + 18 * 60
-    for _ in range(3):
-        queued = [job for job in call(QUEUE_PAGE)["submissions"]
-                  if job not in attempted and int(job, 16) % shards == shard]
-        if not queued:
+    idle_deadline = None
+    while time.monotonic() < deadline:
+        pending = call(QUEUE_PAGE)["submissions"]
+        if not pending:
             break
+        queued = [job for job in pending if job not in attempted and int(job, 16) % shards == shard]
+        if not queued:
+            # A sibling can complete a candidate and expose another page for this shard.
+            now = time.monotonic()
+            idle_deadline = idle_deadline or now + 120
+            if now >= idle_deadline or shards == 1:
+                break
+            time.sleep(max(0, min(20, idle_deadline - now, deadline - now)))
+            continue
+        idle_deadline = None
         for submission_id in queued:
             if time.monotonic() >= deadline:
                 break
@@ -174,8 +184,6 @@ def drain_queue(shard, shards):
                 tag = hashlib.sha256(f"{run}:{submission_id}".encode()).hexdigest()[:12]
                 print(f"Browser audit could not {stage} ({reason}, job {tag})", flush=True)
                 failures += 1
-        if time.monotonic() >= deadline:
-            break
     if failures:
         raise SystemExit(f"{failures} browser audit jobs could not be completed and remain queued")
 
