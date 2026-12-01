@@ -51,7 +51,7 @@ const gameUI = {
       label('player_' + seat, names[seat], x, y, 16, '#e5eaf2');
       label('score_' + seat, String(score), x + 193, y, 20, '#f4cd83');
     });
-    const last = view.history.at(-1);
+    const last = view.history[view.history.length - 1];
     if (last) {
       pieces.push({id: 'result', type: last.correct ? 'right' : 'wrong', board: 'background',
         position: {x: 49, y: 393}, text: last.correct ? '✓' : '×', actions: []});

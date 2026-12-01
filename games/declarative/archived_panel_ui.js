@@ -30,7 +30,7 @@ function plan(panels, text) {
       pages.push([]);
       y = START;
     }
-    pages.at(-1).push({...row, y});
+    pages[pages.length - 1].push({...row, y});
     y += height;
   };
   for (const panel of panels) {
