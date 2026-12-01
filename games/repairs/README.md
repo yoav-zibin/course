@@ -74,6 +74,7 @@ changed source for games whose full packages are maintained in the catalog.
 | Sittuyin | 6 | `05029c9d-c266-426e-b96c-b6dac311d90c` |
 | Senet | 5 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
 | Alhambra | 9 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
+| Aurora Stations | 4 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
