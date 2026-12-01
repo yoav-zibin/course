@@ -20,6 +20,52 @@ HIDDEN_FIXTURES = {"battleship", "catan", "crazy_eights", "go_fish", "guess_who"
                    "mastermind", "scattergories", "ticket_to_ride_europe",
                    "aurora_stations", "lantern_quay", "beacon_blackout", "tidepool_atlas"}
 
+# These migrations retain per-viewer projections for hidden hands, codes,
+# server random seeds, fog-of-war boards, and the archived panel engine.
+HIDDEN_FIXTURES.update({
+    "1000_blank_white_cards", "1989_dawn_of_freedom", "a_house_divided", "agram",
+    "aluette", "anti_monopoly", "asara", "auf_achse", "bagels", "barbut",
+    "barrel_of_monkeys", "bashni", "battle_cry", "battle_dice", "bau_cua",
+    "bavarian_tarock", "beetle", "bester_bube", "bete", "black_maria",
+    "black_orchestra", "blitzkrieg", "blue_moon_city", "boston",
+    "bottom_of_the_9th", "brisca", "brusquembille", "buckaroo",
+    "bulls_and_cows_duel", "bulls_and_cows_letters", "calabresella", "chicago",
+    "chicken_cha_cha_cha", "cho_han", "choboichi", "chuck_a_luck", "circular_chess",
+    "coinche", "conflict_of_heroes", "cookie_fu", "cosmic_wimpout",
+    "couch_of_power", "crocodile_dentist", "crown_and_anchor", "cucumber", "dameo",
+    "dark_souls_the_board_game", "demon_dice", "dialect", "diceland",
+    "dinosaur_island", "doom_the_board_game", "doppelkopf", "dordle", "dragon_dice",
+    "dream_home", "dreidel", "dreierles", "dreiertarock", "embassy_chess",
+    "fall_of_magic", "falling_sky", "fallout_the_board_game", "fiasco",
+    "fire_in_the_lake", "fireball_island", "firefly_the_game", "five_hundred",
+    "for_the_queen", "friedrich", "funfzehnern", "gator_golf",
+    "general_knowledge_trivia", "geography_trivia", "german_whist", "gettysburg",
+    "gift_trap", "glen_more", "grand_bulls_and_cows", "halma", "hazard",
+    "here_comes_an_old_soldier_from_botany_bay", "here_i_stand", "heroscape",
+    "hexagonal_chess", "history_trivia", "how_to_host_a_murder", "hunt_the_thimble",
+    "i_packed_my_bag", "imhotep", "incan_gold", "jass", "jenga", "jotto",
+    "jungle_speed", "karnoffel", "keno", "kerplunk", "kingsburg", "kitsune_bakuchi",
+    "klaberjass", "knockout_whist", "knuffeln", "kriegspiel", "libertalia",
+    "loaded_questions", "loopin_louie", "los_alamos_chess", "macao", "manhattan",
+    "marbles", "mastermind_duel", "masterpiece", "mensch_argere_dich_nicht",
+    "mexico", "microscope", "mini_bulls_and_cows", "mini_mastermind",
+    "movie_trivia", "omega_chess", "once_upon_a_time", "panzerblitz",
+    "pass_the_parcel", "pass_the_pigs", "perfection", "pick_up_sticks",
+    "pin_the_tail_on_the_donkey", "pirates_cove", "poker_dice", "polignac",
+    "pop_up_pirate", "preference", "psychiatrist", "quadrille",
+    "quartermaster_general", "ramsch", "relative_insanity", "reversis",
+    "ristikontra", "russian_railroads", "san_marco", "schafkopf", "science_trivia",
+    "scissors", "scruples", "sedma", "shogun", "sic_bo", "soccer_city",
+    "space_alert", "squeak_piggy_squeak", "stock_ticker", "sueca",
+    "super_mastermind", "take_it_easy", "tarneeb",
+    "the_extraordinary_adventures_of_baron_munchausen", "the_farmer_in_the_dell",
+    "the_godfather_corleones_empire", "the_magic_labyrinth", "the_quiet_year",
+    "three_check_chess", "tikal", "torres", "ultimate_mastermind", "utter_nonsense",
+    "vinci", "vint", "washingtons_war", "waterloo", "white_elephant_gift_exchange",
+    "wink_murder", "word_chain", "wordle", "would_you_rather",
+    "xcom_the_board_game", "zwikken",
+})
+
 
 def test_every_declarative_fixture_explicitly_classifies_its_gameplay_state():
     packages = {path.stem: json.loads(path.read_text())
