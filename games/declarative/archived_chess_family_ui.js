@@ -108,7 +108,9 @@ const gameUI = {
       label('status', winnerName ? text('board_wins', {name: winnerName}) :
         text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 54);
     } else if (active || name) {
-      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 54);
+      const status = !active ? text('board_wait', {name}) : view.referee_refused ?
+        text('referee_refused') : BOARD.referee && view.in_check ? text('referee_check') : text('board_turn');
+      label('status', status, 22, 54);
     }
 
     if (BOARD.reserves && canDeploy) {

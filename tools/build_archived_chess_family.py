@@ -179,6 +179,17 @@ def triangle_board(unit, code):
     return cells, lines
 
 
+KRIEGSPIEL_TEXT = {
+    "referee_refused": ("Referee declined that move. Try another.", "El árbitro rechazó esa jugada. Intenta otra.",
+                        "L’arbitre a refusé ce coup. Essayez-en un autre.", "Der Schiedsrichter hat den Zug abgelehnt. Versuche einen anderen.",
+                        "O árbitro recusou a jogada. Tente outra.", "裁判拒绝了这一步，请换一种走法。",
+                        "रेफ़री ने चाल अस्वीकार की। दूसरी चाल चलें।", "رفض الحكم هذه الحركة. جرّب حركة أخرى."),
+    "referee_check": ("The referee announces check.", "El árbitro anuncia jaque.",
+                      "L’arbitre annonce un échec.", "Der Schiedsrichter meldet Schach.",
+                      "O árbitro anuncia xeque.", "裁判宣布将军。", "रेफ़री ने शह घोषित की।", "أعلن الحكم كش ملك."),
+}
+
+
 def rebuild(kind, package, source, assets):
     columns, rows = GAMES[kind]
     mode = ("draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else
@@ -275,6 +286,8 @@ def rebuild(kind, package, source, assets):
         previous = selector if loc == "en" else package["translations"][loc]["client_strings"]
         strings = {key: previous[key] for key in retained}
         strings.update({key: variants[i] for key, variants in TEXT.items()})
+        if kind == "kriegspiel":
+            strings.update({key: variants[i] for key, variants in KRIEGSPIEL_TEXT.items()})
         if kind in DRAW_CONTROLS:
             strings["chess_resign_confirm"] = RESIGN[i]
         if mode == "amazons":
@@ -299,6 +312,8 @@ def rebuild(kind, package, source, assets):
         package["ui_instructions"] = instructions[0]
     settings = {"mode": mode, "columns": columns, "rows": rows, "unit": unit,
                 "reverseRanks": mode in {"letters", "ploy"}, "tables": tables, "height": height}
+    if kind == "kriegspiel":
+        settings["referee"] = True
     if mode == "khet":
         settings["rotations"] = True
     if mode == "ploy":
