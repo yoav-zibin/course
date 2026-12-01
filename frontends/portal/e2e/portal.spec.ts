@@ -442,8 +442,8 @@ test('bundled public-state game is playable offline without handoffs, persists, 
   await page.reload();await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'I’m ready'})).toHaveCount(0);
   for(const cell of [4,2,5,3]){await page.getByRole('button',{name:`Cell ${cell}`,exact:true}).click();await expect(page.getByRole('button',{name:'Cell '+cell,exact:true})).toHaveCount(0);}
+  await expect(page.getByTestId('match-outcome')).toHaveText('Player 1 won');
   await ensureMatchMenuOpen(page);
-  await expect(page.getByText('Finished',{exact:true}).first()).toBeVisible();
   await expect(page.getByTestId('match-outcome')).toHaveText('Player 1 won');
   await ensureMatchMenuClosed(page);await page.getByRole('button',{name:'Previous move',exact:true}).click();await expect(page.getByTestId('history-status')).toHaveText('Replay · move 4 of 5');
   await page.getByRole('button',{name:'Play history',exact:true}).click();await expect(page.getByTestId('history-status')).toHaveText('Live board');await expect(page.getByRole('button',{name:'Play history',exact:true})).toBeVisible();
@@ -526,7 +526,10 @@ test('two browser players share turns, a lost reply cannot duplicate a move, and
   await page.context().setOffline(false);await expect(bob.getByRole('button',{name:'Cell 5',exact:true})).toBeVisible({timeout:20000});
   await bob.getByRole('button',{name:'Cell 5',exact:true}).click();await expect(page.getByRole('button',{name:'Cell 3',exact:true})).toBeVisible();await page.getByRole('button',{name:'Cell 3',exact:true}).click();
   await ensureMatchMenuOpen(page);await ensureMatchMenuOpen(bob);
-  await expect(page.getByText('Finished',{exact:true}).first()).toBeVisible();await expect(bob.getByText('Finished',{exact:true}).first()).toBeVisible();
-  expect((await(await request.get(`/matches/${match.id}`,{headers})).json()).move_count).toBe(5);
+  await expect(page.getByTestId('match-outcome')).toHaveText('You won');
+  await expect(bob.getByTestId('match-outcome')).toHaveText('You lost · Shared Alice won');
+  const final=await(await request.get(`/matches/${match.id}`,{headers})).json();
+  expect(final.move_count).toBe(5);
+  expect(final.outcome).toEqual({kind:'win',winner_indices:[0]});
   await partner.close();
 });
