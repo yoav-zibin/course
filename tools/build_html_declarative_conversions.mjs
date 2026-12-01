@@ -26,7 +26,7 @@ const entries = [
     rules:'Move by standard chess rules. Checkmate wins; stalemate, threefold repetition, the 50-move rule, and insufficient material draw.',
     ui:'Select a highlighted piece, then its legal destination. Choose a promotion when offered; the server validates every move.'},
   {kind:'four_player_chess', source:'4 player chess', players:[4],
-    rules:'Four players move around a shared cross-shaped chessboard. Capture opposing pieces and protect your king; the server determines legal moves and team victory.',
+    rules:'Four players share a cross-shaped board. Opposite seats are teammates. If you have no legal move, your army is removed, including in stalemate. Eliminate both opposing armies to win. After 24 turns total, the team with more material wins. Pawns count 1, knights and bishops 3, rooks 5, and queens 9. Equal material is a draw.',
     ui:'Select a highlighted piece, then its legal destination on the shared board. Player colors, eliminated armies, checks, and the winning team remain visible.'},
   {kind:'quoridor', source:'Quoridor', players:[2],
     rules:'Race your pawn to the opposite edge. Move one square or place a wall each turn; walls may slow a rival but may never block every route.',

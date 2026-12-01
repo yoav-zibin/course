@@ -694,13 +694,13 @@
     },
     "four_player_chess": {
       "rules": [
-        "Cuatro jugadores comparten un tablero de ajedrez en cruz. Captura piezas rivales y protege tu rey; el servidor determina los movimientos legales y la victoria por equipos.",
-        "Quatre joueurs partagent un échiquier en croix. Prenez les pièces adverses et protégez votre roi ; le serveur détermine les coups légaux et la victoire par équipe.",
-        "Vier Spieler teilen ein kreuzförmiges Schachbrett. Schlage gegnerische Figuren und schütze deinen König; der Server bestimmt gültige Züge und den Teamsieg.",
-        "Quatro jogadores compartilham um tabuleiro em cruz. Capture peças rivais e proteja seu rei; o servidor determina os lances válidos e a vitória por equipes.",
-        "四名玩家在十字形棋盘上对弈。吃掉对方棋子并保护自己的王；合法走法和团队胜利由服务器判定。",
-        "चार खिलाड़ी साझा क्रॉस-आकार के शतरंज बोर्ड पर खेलते हैं। विरोधी मोहरे मारें और अपने राजा को बचाएँ; वैध चाल और टीम की जीत सर्वर तय करता है।",
-        "يلعب أربعة لاعبين على رقعة شطرنج مشتركة بشكل صليب. أسر قطع الخصم واحمِ ملكك؛ يحدد الخادم النقلات القانونية وفوز الفريق."
+        "Cuatro jugadores comparten un tablero en cruz. Los asientos opuestos forman equipo. Si no tienes ningún movimiento legal, tu ejército se retira, incluso si estás en tablas por ahogado. Elimina a los dos ejércitos rivales para ganar. Tras 24 turnos en total, gana el equipo con más material. Los peones valen 1, los caballos y alfiles 3, las torres 5 y las damas 9. Si el material es igual, hay empate.",
+        "Quatre joueurs partagent un échiquier en croix. Les joueurs face à face forment une équipe. Si vous n’avez aucun coup légal, votre armée est retirée, y compris en cas de pat. Éliminez les deux armées adverses pour gagner. Après 24 tours au total, l’équipe qui a le plus de matériel gagne. Un pion vaut 1, un cavalier ou un fou 3, une tour 5 et une dame 9. À matériel égal, la partie est nulle.",
+        "Vier Spieler teilen ein kreuzförmiges Brett. Gegenübersitzende bilden ein Team. Wer keinen legalen Zug hat, verliert seine Armee, auch bei Patt. Wer beide gegnerischen Armeen ausschaltet, gewinnt. Nach insgesamt 24 Zügen gewinnt das Team mit mehr Material. Bauern zählen 1, Springer und Läufer 3, Türme 5 und Damen 9. Bei gleichem Material endet die Partie remis.",
+        "Quatro jogadores compartilham um tabuleiro em cruz. Os jogadores em posições opostas formam uma equipe. Se você não tiver um lance legal, seu exército é removido, inclusive em caso de afogamento. Elimine os dois exércitos adversários para vencer. Após 24 turnos no total, vence a equipe com mais material. Peões valem 1, cavalos e bispos 3, torres 5 e damas 9. Material igual dá empate.",
+        "四名玩家共用一个十字形棋盘，相对座位的玩家互为队友。没有合法走法时，你的棋子会被移除，逼和时也是如此。淘汰对方两支队伍即可获胜。共进行24个回合后，剩余棋子总分较高的一方获胜。兵计1分，马和象计3分，车计5分，后计9分。总分相同则为平局。",
+        "चार खिलाड़ी क्रॉस-आकार का बोर्ड साझा करते हैं। आमने-सामने बैठे खिलाड़ी एक टीम में होते हैं। कोई वैध चाल न होने पर आपकी सेना हटा दी जाती है, भले ही राजा शह में न हो। जीतने के लिए विरोधी टीम की दोनों सेनाएँ हटाएँ। कुल 24 बारी के बाद ज़्यादा मोहरा-मूल्य वाली टीम जीतती है। प्यादे का मूल्य 1, घोड़े और ऊँट का 3, हाथी का 5 और रानी का 9 है। बराबर मूल्य पर खेल ड्रॉ होता है।",
+        "يتشارك أربعة لاعبين رقعة على شكل صليب. يشكّل اللاعبان المتقابلان فريقًا. إذا لم تكن لديك نقلة قانونية، يُستبعد جيشك حتى إن لم يكن ملكك في كش. استبعد جيشي الخصم للفوز. بعد 24 دورًا إجمالًا، يفوز الفريق الذي يملك قطعًا أعلى قيمة. قيمة البيدق 1، والحصان والفيل 3، والرخ 5، والوزير 9. تساوي القيم يعني التعادل."
       ],
       "ui": [
         "Selecciona una pieza resaltada y después un destino legal en el tablero compartido. Se muestran colores, ejércitos eliminados, jaques y equipo ganador.",

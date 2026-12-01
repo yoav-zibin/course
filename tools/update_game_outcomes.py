@@ -73,6 +73,12 @@ HELPERS = {
     };""",
 }
 
+class RequestError(ValueError):
+    def __init__(self, status, detail):
+        super().__init__(f"HTTP {status}: {detail}")
+        self.status = status
+        self.detail = detail
+
 
 def report_outcome(code, recipe):
     rule = RULES[recipe]
@@ -113,7 +119,7 @@ def request(base, path, method="GET", body=None):
             detail = detail.replace(credential, "[credential]")
         if not isinstance(detail, str):
             detail = "Request rejected"
-        raise ValueError(f"HTTP {error.code}: {detail}") from None
+        raise RequestError(error.code, detail) from None
 
 
 def candidate(base, entry):
@@ -122,7 +128,8 @@ def candidate(base, entry):
     digest = hashlib.sha256(game["server_code"].encode()).hexdigest()
     if digest != entry["sha256"]:
         raise ValueError("pinned game source changed")
-    return game, report_outcome(game["server_code"], entry["recipe"])
+    code = game["server_code"]
+    return game, code if MARKER in code else report_outcome(code, entry["recipe"])
 
 
 def release(base, entry, *, queue, credential):
@@ -149,6 +156,23 @@ def release_summary(result):
     return f"published v{result['version']}" if state == "published" else state
 
 
+def publish_approved(base, entry, credential):
+    try:
+        return release(base, entry, queue=False, credential=credential)
+    except RequestError as error:
+        # Another editor may have updated the title's presentation or text
+        # since its audit. Merge again through the edit endpoint. release()
+        # still rejects a changed rules source before submitting anything.
+        stale_audit = error.status == 422 and error.detail.startswith("Record the exact candidate for the browser audit")
+        if error.status != 409 and not stale_audit:
+            raise
+        retry = release(base, entry, queue=True, credential=credential)
+        if retry["state"] in ("pending", "published"):
+            return retry
+        # A passing audit for the same candidate cannot repair this failure.
+        raise
+
+
 def rollout(base, entries, credential):
     pending = []
     failed = 0
@@ -156,7 +180,7 @@ def rollout(base, entries, credential):
         try:
             result = release(base, entry, queue=True, credential=credential)
             if result["state"] == "passed":
-                result = release(base, entry, queue=False, credential=credential)
+                result = publish_approved(base, entry, credential)
             if result["state"] == "pending":
                 if not result.get("submission_id"):
                     raise ValueError("production is missing independent audit status for game edits")
@@ -179,7 +203,11 @@ def rollout(base, entries, credential):
                     continue
                 if result["state"] != "passed":
                     raise ValueError(f"browser audit {result['state']}")
-                result = release(base, entry, queue=False, credential=credential)
+                result = publish_approved(base, entry, credential)
+                if result["state"] == "pending":
+                    if not result.get("submission_id") or result["submission_id"] == submission:
+                        raise ValueError("the changed game needs a new browser audit")
+                    waiting.append((entry, result["submission_id"]))
                 print(f"{entry['name']}: {release_summary(result)}", flush=True)
             except (OSError, ValueError) as error:
                 failed += 1

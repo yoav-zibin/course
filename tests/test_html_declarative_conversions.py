@@ -26,6 +26,17 @@ KINDS = ('battleship', 'checkers', 'chess', 'four_player_chess', 'quoridor',
 def package(kind):
     return json.loads((DIRECTORY / (kind + '.json')).read_text())
 
+@pytest.mark.parametrize('kind', ['pass', 'elim'])
+def test_four_player_chess_retains_an_army_that_has_legal_moves(kind):
+    body = GameImport.model_validate(package('four_player_chess'))
+    logic = GameLogic(body.server_code, game_schemas=body.game_schemas())
+    ctx = body.unit_tests['cases'][0]['ctx']
+    opening = logic.call('newMatch', ctx=ctx, seed=1)
+    player = opening['turn'][0]
+    assert logic.call('viewFor', opening['state'], player, ctx=ctx, seed=1)['legalMoves']
+    with pytest.raises(InvalidMoveError, match='moves available'):
+        logic.call('applyMove', opening['state'], player, {'kind': kind}, ctx=ctx, seed=1)
+
 
 @pytest.mark.parametrize('kind', ['chess', 'checkers'])
 def test_chess_and_checkers_preserve_the_piece_id_across_a_move(kind):
