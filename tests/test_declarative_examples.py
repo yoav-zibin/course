@@ -33,7 +33,9 @@ ARCHIVED_HTML_KINDS = ('mau_mau','dos','kisolo','thirty_one','gobblet','chutes_l
                        'gothic_chess', 'madrasi_chess', 'minichess', 'patrol_chess',
                        'agram', 'bete', 'black_maria', 'brisca', 'doppelkopf', 'german_whist',
                        'jass', 'klaberjass', 'knockout_whist', 'polignac', 'schafkopf',
-                       'sueca', 'tarneeb')
+                       'sueca', 'tarneeb', 'fidchell', 'brandubh', 'tablut', 'tawlbwrdd',
+                       'alea_evangelii', 'bester_bube', 'brusquembille', 'funfzehnern',
+                       'cucumber', 'sedma')
 
 
 def load(kind):

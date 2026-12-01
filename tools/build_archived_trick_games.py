@@ -6,8 +6,8 @@ import re
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_STRINGS
 
 INDEXED_GAMES = {"doppelkopf", "jass", "klaberjass", "schafkopf", "tarneeb"}
-STANDARD_INDEX = {"bete", "black_maria", "polignac"}
-GAMES = INDEXED_GAMES | STANDARD_INDEX | {"agram", "brisca", "german_whist", "knockout_whist", "sueca"}
+STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "funfzehnern", "polignac"}
+GAMES = INDEXED_GAMES | STANDARD_INDEX | {"agram", "brisca", "cucumber", "german_whist", "knockout_whist", "sedma", "sueca"}
 TEAM_GAMES = {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
 TEXT = {
     **{key: BOARD_STRINGS[key] for key in ("board_turn", "board_wait", "board_wins", "board_draw", "board_finished")},

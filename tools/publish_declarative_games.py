@@ -190,7 +190,7 @@ def _board_route_event(ui, message, frame, move):
     if not isinstance(move, dict):
         return None
     route = move.get("path") or [move.get("from"), move.get("to")]
-    if len(route) < 2 or not all(type(point) is int for point in route):
+    if not isinstance(route, list) or len(route) < 2 or not all(type(point) is int for point in route):
         return None
     board = move.get("board", 0)
     origin, *destinations = route
@@ -369,7 +369,9 @@ def request(base, path, data=None, *, method=None):
             publication = path == "/games/declarative" or method == "PATCH"
             retryable = exc.code == 429 or (exc.code == 409 and publication)
             if retryable and attempt < 4:
-                time.sleep(min(15, int(exc.headers.get("Retry-After", "5"))))
+                retry_after = exc.headers.get("Retry-After", "")
+                wait = int(retry_after) if retry_after.isdigit() else 5
+                time.sleep(min(60, max(wait, 5 * 2**attempt)))
                 continue
             private_keys = {"secret", "game_addition_request_id_and_secret"}
             parts = urllib.parse.urlsplit(path)
