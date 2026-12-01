@@ -1,0 +1,985 @@
+{
+  "name": "Chopsticks",
+  "description": "Each hand starts with one finger. Tap an opposing hand to add your attacking hand’s fingers. Five or more disables that hand. You may split two live hands without changing their total. Disable both opposing hands to win.",
+  "rules": "Each hand starts with one finger. Tap an opposing hand to add your attacking hand’s fingers. Five or more disables that hand. You may split two live hands without changing their total. Disable both opposing hands to win.",
+  "ui_instructions": "Each hand starts with one finger. Tap an opposing hand to add your attacking hand’s fingers. Five or more disables that hand. You may split two live hands without changing their total. Disable both opposing hands to win.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_leave_mid_match": true,
+  "allows_join_mid_match": false,
+  "all_state_public": true,
+  "alternative_names": [],
+  "server_code": "const game = {\n newMatch(ctx) {\n  const state = { hands: [[1,1],[1,1]], turnIndex: 0, status: 'active', winnerIndex: null };\n  return { state, turn: [ctx.players[0].id] };\n },\n _isSwap(a,b,left,right){return (left===b&&right===a&&a!==b);},\n _validateSplit(cur, left, right) {\n  if (!Number.isInteger(left) || !Number.isInteger(right)) throw new InvalidMove(\"Illegal move\");\n  const [a,b] = cur;\n  if (a <= 0 || b <= 0) throw new InvalidMove(\"Illegal move\");\n  if (a<0||a>4||b<0||b>4) throw new InvalidMove(\"Illegal move\");\n  if (left < 1 || left > 4 || right < 1 || right > 4) throw new InvalidMove(\"Illegal move\");\n  if (left + right !== a + b) throw new InvalidMove(\"Illegal move\");\n  if (left === a && right === b) throw new InvalidMove(\"Illegal move\");\n  if (this._isSwap(a,b,left,right)) throw new InvalidMove(\"Illegal move\");\n  return true;\n },\n _legalMoves(state) {\n  if (state.status !== 'active') return [];\n  const me = state.turnIndex, op = me === 0 ? 1 : 0;\n  const moves = [];\n  const mh = state.hands[me], oh = state.hands[op];\n  for (let f=0; f<2; f++) for (let t=0; t<2; t++)\n   if (mh[f] > 0 && oh[t] > 0) moves.push({kind:'attack',from:f,to:t});\n  const [a,b] = mh;\n  if (a>0 && b>0) {\n   const total=a+b;\n   for (let l=1;l<=4;l++){const r=total-l;if(r<1||r>4)continue;if(l===a&&r===b)continue;if(l===b&&r===a&&a!==b)continue;moves.push({kind:'split',left:l,right:r});}\n  }\n  return moves;\n },\n applyMove(state, playerId, move, ctx) {\n  if (state.status !== 'active') throw new InvalidMove(\"Illegal move\");\n  if (!move || typeof move !== 'object') throw new InvalidMove(\"Illegal move\");\n  const curId = ctx.players[state.turnIndex] ? ctx.players[state.turnIndex].id : null;\n  if (playerId !== curId) throw new InvalidMove(\"Illegal move\");\n  const me = state.turnIndex, op = me === 0 ? 1 : 0;\n  const hands = [state.hands[0].slice(), state.hands[1].slice()];\n  if (move.kind === 'attack') {\n   const {from,to} = move;\n   if (from!==0&&from!==1) throw new InvalidMove(\"Illegal move\");\n   if (to!==0&&to!==1) throw new InvalidMove(\"Illegal move\");\n   if (hands[me][from]===0) throw new InvalidMove(\"Illegal move\");\n   if (hands[op][to]===0) throw new InvalidMove(\"Illegal move\");\n   let nv = hands[op][to]+hands[me][from];\n   hands[op][to] = nv>=5?0:nv;\n  } else if (move.kind === 'split') {\n   this._validateSplit(hands[me], move.left, move.right);\n   hands[me]=[move.left,move.right];\n  } else throw new InvalidMove(\"Illegal move\");\n  if (hands[op][0]===0 && hands[op][1]===0) {\n   const ns={hands,turnIndex:me,status:'won',winnerIndex:me};\n   const payouts={};\n   const humans=ctx.players.filter(p=>p.kind==='human' && p.active !== false);\n   const wid=ctx.players[me]?ctx.players[me].id:null;\n   const wIsHuman=humans.some(h=>h.id===wid);\n   if(wIsHuman){humans.forEach(h=>{payouts[h.id]=h.id===wid?ctx.pot:0;});}\n   else{const n=humans.length;if(n>0){const each=Math.floor(ctx.pot/n);let rem=ctx.pot-each*n;humans.forEach(h=>{payouts[h.id]=each+(rem-->0?1:0);});}}\n   return {state:ns,turn:null,payouts};\n  }\n  const ns={hands,turnIndex:op,status:'active',winnerIndex:null};\n  return {state:ns,turn:[ctx.players[op].id]};\n },\n computerMove(state, playerId, ctx) {\n  const moves=this._legalMoves(state);\n  if(!moves.length)return {kind:'attack',from:0,to:0};\n  const me=state.turnIndex,op=me===0?1:0;\n  for(const m of moves){if(m.kind==='attack'){const t=state.hands[op][m.to]+state.hands[me][m.from];if(t>=5){const nh=state.hands[op].slice();nh[m.to]=0;if(nh[1-m.to]===0)return m;}}}\n  for(const m of moves){if(m.kind==='attack'){const t=state.hands[op][m.to]+state.hands[me][m.from];if(t>=5)return m;}}\n  const atk=moves.filter(m=>m.kind==='attack');\n  if(atk.length&&moves.length>atk.length&&ctx.random()<0.85){return atk[Math.floor(ctx.random()*atk.length)%atk.length];}\n  const i=Math.floor(ctx.random()*moves.length)%moves.length;\n  return moves[i];\n },\n randomMove(state, playerId, ctx) {\n  const moves=this._legalMoves(state);\n  if(!moves.length) throw new InvalidMove(\"Illegal move\");\n  return moves[Math.floor(ctx.random()*moves.length)%moves.length];\n },\n viewFor(state, playerId, ctx) {\n  const seat = ctx.players.findIndex(p => p.id === playerId);\n  const options = seat === state.turnIndex ? this._legalMoves(state) : [];\n  return {options, hands: [state.hands[0].slice(),state.hands[1].slice()], turnIndex: state.turnIndex, status: state.status, winnerIndex: state.winnerIndex };\n },\n\n playerLeft(state, playerId, ctx) {\n  const roster = ctx.players;\n  const leaving = roster.findIndex(player => player.id === playerId);\n  const winnerIndex = 1 - leaving;\n  const opponent = roster[winnerIndex];\n  const otherHuman = opponent?.kind === 'human' && opponent.active !== false;\n  const payout = otherHuman && ctx.pot > 0\n    ? Math.floor(ctx.pot * ctx.estimateWinChance(state, playerId)) : ctx.pot;\n  const payouts = otherHuman ? {[playerId]: payout, [opponent.id]: ctx.pot - payout} : {[playerId]: payout};\n  return {state: {...state, status: 'won', winnerIndex}, turn: null, payouts,\n    outcome: {kind: 'win', winner_ids: [opponent.id]}};\n }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winnerIndex);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "game_addition_request_id_and_secret": "unpublished-example-chopsticks",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 600,
+      "height": 464
+    },
+    "boards": [
+      {
+        "id": "table",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 600,
+        "height": 464,
+        "color": "#303b52",
+        "line_color": "#303b52"
+      }
+    ],
+    "piece_types": {
+      "gold": {
+        "shape": "rect",
+        "width": 195,
+        "height": 111,
+        "color": "#e2c28d",
+        "font_size": 115,
+        "text_color": "#798296"
+      },
+      "blue": {
+        "shape": "rect",
+        "width": 195,
+        "height": 111,
+        "color": "#b3cedd",
+        "font_size": 115,
+        "text_color": "#798296"
+      },
+      "dead": {
+        "shape": "rect",
+        "width": 195,
+        "height": 111,
+        "color": "#9b9ca8",
+        "font_size": 115,
+        "text_color": "#798296"
+      },
+      "highlighted": {
+        "shape": "rect",
+        "width": 195,
+        "height": 111,
+        "color": "#e7d8a9",
+        "font_size": 115,
+        "text_color": "#798296"
+      },
+      "raised": {
+        "shape": "rect",
+        "width": 24,
+        "height": 49,
+        "color": "#8a5e46",
+        "font_size": 14,
+        "text_color": "#5d4c4d"
+      },
+      "lowered": {
+        "shape": "rect",
+        "width": 23,
+        "height": 21,
+        "color": "#74869a",
+        "font_size": 14,
+        "text_color": "#5d677b"
+      }
+    },
+    "strings": {
+      "title": "Chopsticks",
+      "server_illegal_move": "Illegal move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "hand_choose": "Choose one of your hands",
+      "hand_attack": "Choose an opposing hand",
+      "hand_left": "Left",
+      "hand_right": "Right",
+      "select_named": "Select {side} hand · {fingers}",
+      "attack_named": "Attack {side} hand · {fingers}",
+      "hand_split": "Split {left} / {right}",
+      "hand_clear": "Clear selection"
+    },
+    "ui_code": "const WORDS = {\"title\": \"Chopsticks\", \"server_illegal_move\": \"Illegal move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"hand_choose\": \"Choose one of your hands\", \"hand_attack\": \"Choose an opposing hand\", \"hand_left\": \"Left\", \"hand_right\": \"Right\", \"select_named\": \"Select {side} hand · {fingers}\", \"attack_named\": \"Attack {side} hand · {fingers}\", \"hand_split\": \"Split {left} / {right}\", \"hand_clear\": \"Clear selection\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const options = active ? view.options || [] : [];\n    const key = state.move_count + ':' + seat;\n    const local = {key, from: active && key === previous?.key ? previous.from : null};\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    if (event === 'clear') local.from = null;\n    const selection = /^hand_([01])$/.exec(event);\n    const attack = options.filter(move => move.kind === 'attack');\n    if (selection && attack.some(move => move.from === Number(selection[1]))) local.from = Number(selection[1]);\n    const scene = {labels: [], pieces: [], controls: [], targets: []};\n    const label = (id, value, x, y, font_size, color = '#f9edd7') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, x, y, text) => scene.pieces.push({id, type, board: 'table', position: {x,y},\n      ...(text === undefined ? {} : {text})});\n    const target = (id, x, y, aria_label) => scene.targets.push({id, board: 'table', position: {x,y},\n      color: '#00000000', aria_label, hit_area: {x: 0, y: 0, width: 184, height: 108}});\n    const name = i => state.players?.[i]?.name;\n    let makeMove;\n    label('title', t('title'), 24, 15, 32);\n    const winner = name(view.winnerIndex);\n    label('status', winner ? t('board_wins', {name: winner}) :\n      active ? t(local.from === null ? 'hand_choose' : 'hand_attack') :\n        turn !== undefined ? t('board_wait', {name: name(turn)}) : '', 24, 62, 22);\n    for (const [i, counts] of (view.hands || []).entries()) {\n      const y = 178 + i * 194;\n      label('player_' + i, name(i), 44, y - 79, 19, i ? '#cfdeeb' : '#eed6a4');\n      for (const [hand, fingers] of counts.entries()) {\n        const x = 162 + 276 * hand;\n        const canSelect = active && i === seat && attack.some(move => move.from === hand);\n        const strike = active && i !== seat && attack.find(move => move.from === local.from && move.to === hand);\n        const highlighted = i === seat && local.from === hand || strike;\n        piece(`hand_${i}_${hand}`, highlighted ? 'highlighted' : fingers ? i ? 'blue' : 'gold' : 'dead', x, y);\n        label(`hand_name_${i}_${hand}`, t(hand ? 'hand_right' : 'hand_left'), x - 72, y - 40, 16, '#24323e');\n        for (let pin = 0; pin < 4; pin++) piece(`pin_${i}_${hand}_${pin}`, pin < fingers ? 'raised' : 'lowered',\n          x - 58 + pin * 37, y + 10);\n        if (canSelect || strike) {\n          const id = (strike ? 'attack_' : 'hand_') + hand;\n          target(id, x, y, t(strike ? 'attack_named' : 'select_named',\n            {side: t(hand ? 'hand_right' : 'hand_left'), fingers}));\n          if (event === id && strike) makeMove = strike;\n        }\n      }\n    }\n    for (const move of options.filter(move => move.kind === 'split')) {\n      const id = `split_${move.left}_${move.right}`;\n      scene.controls.push({id, kind: 'button', label: t('hand_split', move)});\n      if (event === id) makeMove = move;\n    }\n    if (local.from !== null) scene.controls.push({id: 'clear', kind: 'button', label: t('hand_clear')});\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n"
+  },
+  "tutorial": {
+    "text": "Each hand starts with one finger. Tap an opposing hand to add your attacking hand’s fingers. Five or more disables that hand. You may split two live hands without changing their total. Disable both opposing hands to win.",
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><p>Each hand starts with one finger. Tap an opposing hand to add your attacking hand’s fingers. Five or more disables that hand. You may split two live hands without changing their total. Disable both opposing hands to win.</p>"
+  },
+  "unit_tests": {
+    "state_schema": {
+      "type": "object",
+      "properties": {
+        "hands": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "turnIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "status": {
+          "enum": [
+            "active",
+            "won"
+          ]
+        },
+        "winnerIndex": {
+          "enum": [
+            null,
+            0,
+            1
+          ]
+        }
+      },
+      "required": [
+        "hands",
+        "turnIndex",
+        "status",
+        "winnerIndex"
+      ],
+      "additionalProperties": false
+    },
+    "move_schema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "attack"
+            },
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "kind",
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "split"
+            },
+            "left": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "right": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            }
+          },
+          "required": [
+            "kind",
+            "left",
+            "right"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "view_schema": {
+      "type": "object",
+      "properties": {
+        "hands": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "turnIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "status": {
+          "enum": [
+            "active",
+            "won"
+          ]
+        },
+        "winnerIndex": {
+          "enum": [
+            null,
+            0,
+            1
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "attack"
+                  },
+                  "from": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "to": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "from",
+                  "to"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "split"
+                  },
+                  "left": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  },
+                  "right": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "kind",
+                  "left",
+                  "right"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "hands",
+        "turnIndex",
+        "status",
+        "winnerIndex",
+        "options"
+      ],
+      "additionalProperties": false
+    },
+    "cases": [
+      {
+        "name": "Initial hand position",
+        "description": "Attack with a live hand or redistribute two live hands.",
+        "kind": "initial",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Alice",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Bob",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            }
+          ],
+          "pot": 0,
+          "move_count": 0,
+          "seed": 5
+        },
+        "state": {
+          "hands": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "turnIndex": 0,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "move": {
+          "kind": "attack",
+          "from": 1,
+          "to": 0
+        },
+        "player_id": "u1",
+        "other_player_id": null,
+        "expected_state": {
+          "hands": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "turnIndex": 1,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "view_of_mover": {
+          "options": [
+            {
+              "kind": "attack",
+              "from": 0,
+              "to": 0
+            },
+            {
+              "kind": "attack",
+              "from": 0,
+              "to": 1
+            },
+            {
+              "kind": "attack",
+              "from": 1,
+              "to": 0
+            },
+            {
+              "kind": "attack",
+              "from": 1,
+              "to": 1
+            }
+          ],
+          "hands": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "turnIndex": 0,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "view_of_other": {
+          "options": [],
+          "hands": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "turnIndex": 0,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "expected_view_of_mover": {
+          "options": [],
+          "hands": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "turnIndex": 1,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "expected_view_of_other": {
+          "options": [],
+          "hands": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "turnIndex": 1,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "images": [
+          {
+            "caption": "Before · player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"51\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"150\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"51\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+          },
+          {
+            "caption": "Before · spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"51\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"150\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"51\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+          },
+          {
+            "caption": "After · player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"51\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"150\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"51\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+          },
+          {
+            "caption": "After · spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"51\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"150\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"51\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+          }
+        ]
+      },
+      {
+        "name": "Intermediate hand position",
+        "description": "Attack with a live hand or redistribute two live hands.",
+        "kind": "intermediate",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Alice",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Bob",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            }
+          ],
+          "pot": 0,
+          "move_count": 4,
+          "seed": 9
+        },
+        "state": {
+          "hands": [
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "turnIndex": 0,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "move": {
+          "kind": "attack",
+          "from": 1,
+          "to": 0
+        },
+        "player_id": "u1",
+        "other_player_id": null,
+        "expected_state": {
+          "hands": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "turnIndex": 1,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "view_of_mover": {
+          "options": [
+            {
+              "kind": "attack",
+              "from": 1,
+              "to": 0
+            },
+            {
+              "kind": "attack",
+              "from": 1,
+              "to": 1
+            }
+          ],
+          "hands": [
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "turnIndex": 0,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "view_of_other": {
+          "options": [],
+          "hands": [
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "turnIndex": 0,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "expected_view_of_mover": {
+          "options": [],
+          "hands": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "turnIndex": 1,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "expected_view_of_other": {
+          "options": [],
+          "hands": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "turnIndex": 1,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "images": [
+          {
+            "caption": "Before · player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"150\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"51\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+          },
+          {
+            "caption": "Before · spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"150\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"51\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+          },
+          {
+            "caption": "After · player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"150\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+          },
+          {
+            "caption": "After · spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"150\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+          }
+        ]
+      },
+      {
+        "name": "Terminal hand position",
+        "description": "Attack with a live hand or redistribute two live hands.",
+        "kind": "terminal",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Alice",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Bob",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            }
+          ],
+          "pot": 0,
+          "move_count": 7,
+          "seed": 12
+        },
+        "state": {
+          "hands": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "turnIndex": 1,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "move": {
+          "kind": "attack",
+          "from": 1,
+          "to": 1
+        },
+        "player_id": "u2",
+        "other_player_id": null,
+        "expected_state": {
+          "hands": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "turnIndex": 1,
+          "status": "won",
+          "winnerIndex": 1
+        },
+        "expected_turn": null,
+        "view_of_mover": {
+          "options": [
+            {
+              "kind": "attack",
+              "from": 1,
+              "to": 1
+            }
+          ],
+          "hands": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "turnIndex": 1,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "view_of_other": {
+          "options": [],
+          "hands": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "turnIndex": 1,
+          "status": "active",
+          "winnerIndex": null
+        },
+        "expected_view_of_mover": {
+          "options": [],
+          "hands": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "turnIndex": 1,
+          "status": "won",
+          "winnerIndex": 1
+        },
+        "expected_view_of_other": {
+          "options": [],
+          "hands": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "turnIndex": 1,
+          "status": "won",
+          "winnerIndex": 1
+        },
+        "images": [
+          {
+            "caption": "Before · player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"150\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+          },
+          {
+            "caption": "Before · spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"150\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+          },
+          {
+            "caption": "After · player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"150\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+          },
+          {
+            "caption": "After · spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"150\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+          }
+        ],
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u2"
+          ]
+        }
+      }
+    ]
+  },
+  "translations": {
+    "es": {
+      "display_name": "Palillos",
+      "short_description": "Cada mano empieza con un dedo. Toca una mano rival para sumarle los dedos de tu mano atacante. Con cinco o más queda anulada. Puedes repartir los dedos entre dos manos activas sin cambiar el total. Ganas al anular ambas manos rivales.",
+      "game_logic_rules": "Cada mano empieza con un dedo. Toca una mano rival para sumarle los dedos de tu mano atacante. Con cinco o más queda anulada. Puedes repartir los dedos entre dos manos activas sin cambiar el total. Ganas al anular ambas manos rivales.",
+      "game_ui_rules": "Cada mano empieza con un dedo. Toca una mano rival para sumarle los dedos de tu mano atacante. Con cinco o más queda anulada. Puedes repartir los dedos entre dos manos activas sin cambiar el total. Ganas al anular ambas manos rivales.",
+      "tutorial_strings": {
+        "Each hand starts with one finger. Tap an opposing hand to add your attacking hand’s fingers. Five or more disables that hand. You may split two live hands without changing their total. Disable both opposing hands to win.": "Cada mano empieza con un dedo. Toca una mano rival para sumarle los dedos de tu mano atacante. Con cinco o más queda anulada. Puedes repartir los dedos entre dos manos activas sin cambiar el total. Ganas al anular ambas manos rivales."
+      },
+      "client_strings": {
+        "title": "Palillos",
+        "server_illegal_move": "Jugada no válida",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
+        "hand_choose": "Elige una de tus manos",
+        "hand_attack": "Elige una mano rival",
+        "hand_left": "Izquierda",
+        "hand_right": "Derecha",
+        "select_named": "Seleccionar mano {side} · {fingers}",
+        "attack_named": "Atacar mano {side} · {fingers}",
+        "hand_split": "Repartir {left} / {right}",
+        "hand_clear": "Borrar selección"
+      }
+    },
+    "fr": {
+      "display_name": "Baguettes",
+      "short_description": "Chaque main commence avec un doigt. Touchez une main adverse pour lui ajouter les doigts de votre main attaquante. Elle est éliminée à partir de cinq doigts. Vous pouvez répartir les doigts entre deux mains actives sans changer leur total. Éliminez les deux mains adverses pour gagner.",
+      "game_logic_rules": "Chaque main commence avec un doigt. Touchez une main adverse pour lui ajouter les doigts de votre main attaquante. Elle est éliminée à partir de cinq doigts. Vous pouvez répartir les doigts entre deux mains actives sans changer leur total. Éliminez les deux mains adverses pour gagner.",
+      "game_ui_rules": "Chaque main commence avec un doigt. Touchez une main adverse pour lui ajouter les doigts de votre main attaquante. Elle est éliminée à partir de cinq doigts. Vous pouvez répartir les doigts entre deux mains actives sans changer leur total. Éliminez les deux mains adverses pour gagner.",
+      "tutorial_strings": {
+        "Each hand starts with one finger. Tap an opposing hand to add your attacking hand’s fingers. Five or more disables that hand. You may split two live hands without changing their total. Disable both opposing hands to win.": "Chaque main commence avec un doigt. Touchez une main adverse pour lui ajouter les doigts de votre main attaquante. Elle est éliminée à partir de cinq doigts. Vous pouvez répartir les doigts entre deux mains actives sans changer leur total. Éliminez les deux mains adverses pour gagner."
+      },
+      "client_strings": {
+        "title": "Baguettes",
+        "server_illegal_move": "Coup non valide",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
+        "hand_choose": "Choisissez une de vos mains",
+        "hand_attack": "Choisissez une main adverse",
+        "hand_left": "Gauche",
+        "hand_right": "Droite",
+        "select_named": "Sélectionner la main {side} · {fingers}",
+        "attack_named": "Attaquer la main {side} · {fingers}",
+        "hand_split": "Répartir {left} / {right}",
+        "hand_clear": "Effacer la sélection"
+      }
+    },
+    "de": {
+      "display_name": "Essstäbchen",
+      "short_description": "Jede Hand beginnt mit einem Finger. Tippe eine gegnerische Hand an, um die Finger deiner angreifenden Hand zu addieren. Ab fünf fällt die Hand aus. Du kannst Finger zwischen zwei aktiven Händen umverteilen, ohne die Summe zu ändern. Schalte beide gegnerischen Hände aus.",
+      "game_logic_rules": "Jede Hand beginnt mit einem Finger. Tippe eine gegnerische Hand an, um die Finger deiner angreifenden Hand zu addieren. Ab fünf fällt die Hand aus. Du kannst Finger zwischen zwei aktiven Händen umverteilen, ohne die Summe zu ändern. Schalte beide gegnerischen Hände aus.",
+      "game_ui_rules": "Jede Hand beginnt mit einem Finger. Tippe eine gegnerische Hand an, um die Finger deiner angreifenden Hand zu addieren. Ab fünf fällt die Hand aus. Du kannst Finger zwischen zwei aktiven Händen umverteilen, ohne die Summe zu ändern. Schalte beide gegnerischen Hände aus.",
+      "tutorial_strings": {
+        "Each hand starts with one finger. Tap an opposing hand to add your attacking hand’s fingers. Five or more disables that hand. You may split two live hands without changing their total. Disable both opposing hands to win.": "Jede Hand beginnt mit einem Finger. Tippe eine gegnerische Hand an, um die Finger deiner angreifenden Hand zu addieren. Ab fünf fällt die Hand aus. Du kannst Finger zwischen zwei aktiven Händen umverteilen, ohne die Summe zu ändern. Schalte beide gegnerischen Hände aus."
+      },
+      "client_strings": {
+        "title": "Essstäbchen",
+        "server_illegal_move": "Ungültiger Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
+        "hand_choose": "Wähle eine deiner Hände",
+        "hand_attack": "Wähle eine gegnerische Hand",
+        "hand_left": "Links",
+        "hand_right": "Rechts",
+        "select_named": "{side} auswählen · {fingers}",
+        "attack_named": "{side} angreifen · {fingers}",
+        "hand_split": "Teilen {left} / {right}",
+        "hand_clear": "Auswahl aufheben"
+      }
+    },
+    "pt": {
+      "display_name": "Palitinhos",
+      "short_description": "Cada mão começa com um dedo. Toque numa mão adversária para somar os dedos da mão atacante. Cinco ou mais eliminam a mão. Você pode redistribuir os dedos entre duas mãos ativas sem alterar o total. Elimine as duas mãos adversárias para vencer.",
+      "game_logic_rules": "Cada mão começa com um dedo. Toque numa mão adversária para somar os dedos da mão atacante. Cinco ou mais eliminam a mão. Você pode redistribuir os dedos entre duas mãos ativas sem alterar o total. Elimine as duas mãos adversárias para vencer.",
+      "game_ui_rules": "Cada mão começa com um dedo. Toque numa mão adversária para somar os dedos da mão atacante. Cinco ou mais eliminam a mão. Você pode redistribuir os dedos entre duas mãos ativas sem alterar o total. Elimine as duas mãos adversárias para vencer.",
+      "tutorial_strings": {
+        "Each hand starts with one finger. Tap an opposing hand to add your attacking hand’s fingers. Five or more disables that hand. You may split two live hands without changing their total. Disable both opposing hands to win.": "Cada mão começa com um dedo. Toque numa mão adversária para somar os dedos da mão atacante. Cinco ou mais eliminam a mão. Você pode redistribuir os dedos entre duas mãos ativas sem alterar o total. Elimine as duas mãos adversárias para vencer."
+      },
+      "client_strings": {
+        "title": "Palitinhos",
+        "server_illegal_move": "Jogada inválida",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
+        "hand_choose": "Escolha uma de suas mãos",
+        "hand_attack": "Escolha uma mão adversária",
+        "hand_left": "Esquerda",
+        "hand_right": "Direita",
+        "select_named": "Escolher mão {side} · {fingers}",
+        "attack_named": "Atacar mão {side} · {fingers}",
+        "hand_split": "Dividir {left} / {right}",
+        "hand_clear": "Limpar seleção"
+      }
+    },
+    "zh": {
+      "display_name": "手指游戏",
+      "short_description": "每只手初始伸出一根手指。点击对手的一只手，将进攻手的手指数加上去。达到五根或以上时该手出局。两只仍在场的手可以重新分配手指，但总数不变。使对手双手都出局即可获胜。",
+      "game_logic_rules": "每只手初始伸出一根手指。点击对手的一只手，将进攻手的手指数加上去。达到五根或以上时该手出局。两只仍在场的手可以重新分配手指，但总数不变。使对手双手都出局即可获胜。",
+      "game_ui_rules": "每只手初始伸出一根手指。点击对手的一只手，将进攻手的手指数加上去。达到五根或以上时该手出局。两只仍在场的手可以重新分配手指，但总数不变。使对手双手都出局即可获胜。",
+      "tutorial_strings": {
+        "Each hand starts with one finger. Tap an opposing hand to add your attacking hand’s fingers. Five or more disables that hand. You may split two live hands without changing their total. Disable both opposing hands to win.": "每只手初始伸出一根手指。点击对手的一只手，将进攻手的手指数加上去。达到五根或以上时该手出局。两只仍在场的手可以重新分配手指，但总数不变。使对手双手都出局即可获胜。"
+      },
+      "client_strings": {
+        "title": "手指游戏",
+        "server_illegal_move": "无效走法",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
+        "hand_choose": "选择自己的一只手",
+        "hand_attack": "选择对手的一只手",
+        "hand_left": "左手",
+        "hand_right": "右手",
+        "select_named": "选择{side} · {fingers}",
+        "attack_named": "攻击{side} · {fingers}",
+        "hand_split": "分配 {left} / {right}",
+        "hand_clear": "清除选择"
+      }
+    },
+    "hi": {
+      "display_name": "चॉपस्टिक्स",
+      "short_description": "हर हाथ एक उँगली से शुरू होता है। अपने हमलावर हाथ की उँगलियाँ जोड़ने के लिए विरोधी के हाथ पर टैप करें। पाँच या अधिक होने पर वह हाथ बाहर होता है। दो सक्रिय हाथों के बीच वही कुल उँगलियाँ बाँट सकते हैं। विरोधी के दोनों हाथ बाहर करके जीतें।",
+      "game_logic_rules": "हर हाथ एक उँगली से शुरू होता है। अपने हमलावर हाथ की उँगलियाँ जोड़ने के लिए विरोधी के हाथ पर टैप करें। पाँच या अधिक होने पर वह हाथ बाहर होता है। दो सक्रिय हाथों के बीच वही कुल उँगलियाँ बाँट सकते हैं। विरोधी के दोनों हाथ बाहर करके जीतें।",
+      "game_ui_rules": "हर हाथ एक उँगली से शुरू होता है। अपने हमलावर हाथ की उँगलियाँ जोड़ने के लिए विरोधी के हाथ पर टैप करें। पाँच या अधिक होने पर वह हाथ बाहर होता है। दो सक्रिय हाथों के बीच वही कुल उँगलियाँ बाँट सकते हैं। विरोधी के दोनों हाथ बाहर करके जीतें।",
+      "tutorial_strings": {
+        "Each hand starts with one finger. Tap an opposing hand to add your attacking hand’s fingers. Five or more disables that hand. You may split two live hands without changing their total. Disable both opposing hands to win.": "हर हाथ एक उँगली से शुरू होता है। अपने हमलावर हाथ की उँगलियाँ जोड़ने के लिए विरोधी के हाथ पर टैप करें। पाँच या अधिक होने पर वह हाथ बाहर होता है। दो सक्रिय हाथों के बीच वही कुल उँगलियाँ बाँट सकते हैं। विरोधी के दोनों हाथ बाहर करके जीतें।"
+      },
+      "client_strings": {
+        "title": "चॉपस्टिक्स",
+        "server_illegal_move": "अमान्य चाल",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
+        "hand_choose": "अपना एक हाथ चुनें",
+        "hand_attack": "प्रतिद्वंद्वी का एक हाथ चुनें",
+        "hand_left": "बायाँ",
+        "hand_right": "दायाँ",
+        "select_named": "{side} हाथ चुनें · {fingers}",
+        "attack_named": "{side} हाथ पर वार करें · {fingers}",
+        "hand_split": "बाँटें {left} / {right}",
+        "hand_clear": "चयन हटाएँ"
+      }
+    },
+    "ar": {
+      "display_name": "عيدان الطعام",
+      "short_description": "تبدأ كل يد بإصبع واحد. اضغط على يد الخصم لتضيف إليها أصابع يدك المهاجمة. تُستبعد اليد عند خمسة أصابع أو أكثر. يمكنك توزيع الأصابع بين يدين نشطتين مع إبقاء المجموع ثابتًا. تفوز باستبعاد يدي الخصم.",
+      "game_logic_rules": "تبدأ كل يد بإصبع واحد. اضغط على يد الخصم لتضيف إليها أصابع يدك المهاجمة. تُستبعد اليد عند خمسة أصابع أو أكثر. يمكنك توزيع الأصابع بين يدين نشطتين مع إبقاء المجموع ثابتًا. تفوز باستبعاد يدي الخصم.",
+      "game_ui_rules": "تبدأ كل يد بإصبع واحد. اضغط على يد الخصم لتضيف إليها أصابع يدك المهاجمة. تُستبعد اليد عند خمسة أصابع أو أكثر. يمكنك توزيع الأصابع بين يدين نشطتين مع إبقاء المجموع ثابتًا. تفوز باستبعاد يدي الخصم.",
+      "tutorial_strings": {
+        "Each hand starts with one finger. Tap an opposing hand to add your attacking hand’s fingers. Five or more disables that hand. You may split two live hands without changing their total. Disable both opposing hands to win.": "تبدأ كل يد بإصبع واحد. اضغط على يد الخصم لتضيف إليها أصابع يدك المهاجمة. تُستبعد اليد عند خمسة أصابع أو أكثر. يمكنك توزيع الأصابع بين يدين نشطتين مع إبقاء المجموع ثابتًا. تفوز باستبعاد يدي الخصم."
+      },
+      "client_strings": {
+        "title": "عيدان الطعام",
+        "server_illegal_move": "حركة غير صالحة",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
+        "hand_choose": "اختر إحدى يديك",
+        "hand_attack": "اختر إحدى يدي الخصم",
+        "hand_left": "اليسرى",
+        "hand_right": "اليمنى",
+        "select_named": "اختر اليد {side} · {fingers}",
+        "attack_named": "هاجم اليد {side} · {fingers}",
+        "hand_split": "قسّم {left} / {right}",
+        "hand_clear": "امسح التحديد"
+      }
+    }
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"51\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"150\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"51\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+    },
+    {
+      "caption": "After · player",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"51\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"150\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"51\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+    },
+    {
+      "caption": "After · player",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#e2c28d\"/><rect x=\"150\" y=\"32\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+    },
+    {
+      "caption": "After · player",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#303b52\"/><rect x=\"43\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"22\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"150\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"46\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"43\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#9b9ca8\"/><rect x=\"51\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"65\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"79\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"93\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"142\" y=\"82\" rx=\"6\" width=\"70\" height=\"43\" fill=\"#b3cedd\"/><rect x=\"150\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"164\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"178\" y=\"92\" width=\"9\" height=\"24\" rx=\"3\" fill=\"#6d544d\"/><rect x=\"192\" y=\"106\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#6d544d\"/></svg>"
+    }
+  ]
+}
