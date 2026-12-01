@@ -511,8 +511,17 @@ def publish(base, state_path, kinds):
             step_key = f"{i}:{mode}:{count}:{seat if seat is not None else 'all'}"
             if step_key in entry["steps"]:
                 continue
-            trace, observations = play_trace(body, seed=903 + i, mode=mode, human_seat=seat,
-                                             num_players=count)
+            observation = None
+            for attempt in range(6):
+                trace, observations = play_trace(body, seed=903 + i + 1009 * attempt, mode=mode,
+                                                 human_seat=seat, num_players=count)
+                if mode != "against_computers":
+                    break
+                observation = next((row for row in observations if row["player_index"] == seat), None)
+                if observation is not None:
+                    break
+            else:
+                raise ValueError(f"{kind}: no trace gave human seat {seat + 1} a turn with {count} players")
             config = {"num_players": len(trace["players"]), "resolution": RESOLUTIONS[i % len(RESOLUTIONS)]["label"],
                       "orientation": "vertical" if i % 2 == 0 else "horizontal",
                       "human_player_index": seat}
@@ -521,8 +530,7 @@ def publish(base, state_path, kinds):
             verified = request(base, "/game-test/verify-match", {**record, **trace})
             if not verified.get("verified"):
                 raise RuntimeError(f"{kind}: trace replay failed")
-            if mode == "against_computers":
-                observation = next(row for row in observations if row["player_index"] == seat)
+            if observation is not None:
                 request(base, "/game-test/moves", {**record, **observation})
             entry["steps"][step_key] = True
             entry["sessions"].append({"mode": mode, "config": config, "moves_verified": len(trace["moves"])})

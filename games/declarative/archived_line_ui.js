@@ -19,7 +19,7 @@ const gameUI = {
       scene.labels.push({id, text, x, y, font_size, color});
     label('title', t('title'), 20, 15, 26);
     label('status', over ? view.winner >= 0 && view.winner != null ? t('board_wins', {name: names[view.winner]}) :
-      t(view.draw || view.winner === -1 ? 'board_draw' : 'board_finished') :
+      t(view.draw || view.winner === -1 || view.winner === 'draw' ? 'board_draw' : 'board_finished') :
       active ? t('board_turn') : t('board_wait', {name: names[turn]}), 20, 53, 19, '#b6ded2');
     if (view.scores) view.scores.forEach((score, seat) =>
       label('score_' + seat, names[seat] + ' · ' + score, 20 + seat * 270, 82, 17));
@@ -72,20 +72,24 @@ const gameUI = {
       });
     } else {
       view.board.forEach((value, point) => {
-        if (active && !value) {
+        const marks = BOARD.mode === 'tictactoe';
+        const empty = marks ? value === null : !value;
+        if (active && empty) {
           const id = 'cell_' + point;
           target(id, point, t('board_position', {n: point + 1}));
           moves.set(id, BOARD.mode === 'sos' ? {idx: point, letter} : {cell: point});
         }
-        if (!value) return;
-        const first = value === 1 || value === 'S';
-        piece('tile_' + point, point, first ? 'first' : 'second', typeof value === 'string' ? value : '');
+        if (empty) return;
+        const first = marks ? value === 0 : value === 1 || value === 'S';
+        const text = marks ? first ? '×' : '○' : typeof value === 'string' ? value : '';
+        piece('tile_' + point, point, first ? 'first' : 'second', text);
       });
       if (active && BOARD.mode === 'sos') {
         control('letter_s', letter === 'S' ? '✓ S' : 'S');
         control('letter_o', letter === 'O' ? '✓ O' : 'O');
       }
-      const lines = view.lines || (view.winLine?.length ? [view.winLine] : []);
+      const winning = view.winLine ?? view.winningLine;
+      const lines = view.lines || (winning?.length ? [winning] : []);
       for (const [i, line] of lines.entries()) {
         const points = line.map(point => {
           const at = locate(point);
