@@ -142,7 +142,7 @@
       try {
         const response = await nativeFetch("/bug-reports", {method: "POST", credentials: adminUser ? "same-origin" : "omit",
           headers, body: JSON.stringify(body), signal: controller.signal});
-        if (!response.ok) throw Object.assign(new Error(`report upload failed (${response.status})`), {status: response.status});
+        if (!response.ok) throw Object.assign(new Error(String(response.status)), {status: response.status});
         return await response.json();
       } finally {clearTimeout(timeout);}
     };
