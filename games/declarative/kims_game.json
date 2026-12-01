@@ -1,0 +1,987 @@
+{
+  "name": "Kim's Game",
+  "description": "Study the tray of eight objects. After every player is ready, the tray is hidden. Select up to eight objects you remember and submit your answer. Each correctly recalled object earns a point. Highest score wins.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Study the tray of eight objects. After every player is ready, the tray is hidden. Select up to eight objects you remember and submit your answer. Each correctly recalled object earns a point. Highest score wins.",
+  "ui_instructions": "Study the tray of eight objects. After every player is ready, the tray is hidden. Select up to eight objects you remember and submit your answer. Each correctly recalled object earns a point. Highest score wins.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "ready": 1,
+          "scores": [
+            -1,
+            -1
+          ],
+          "seat": 1,
+          "tray": [
+            10,
+            20,
+            5,
+            14,
+            4,
+            6,
+            9,
+            13
+          ],
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "ready": 1,
+          "scores": [
+            -1,
+            -1
+          ],
+          "seat": 1,
+          "tray": [
+            10,
+            20,
+            5,
+            14,
+            4,
+            6,
+            9,
+            13
+          ],
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "ready": 1,
+          "scores": [
+            -1,
+            -1
+          ],
+          "seat": 1,
+          "tray": [
+            10,
+            20,
+            5,
+            14,
+            4,
+            6,
+            9,
+            13
+          ],
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "ready": true
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "ready": 0,
+          "scores": [
+            -1,
+            -1
+          ],
+          "seat": 0,
+          "tray": [
+            10,
+            20,
+            5,
+            14,
+            4,
+            6,
+            9,
+            13
+          ],
+          "winners": []
+        },
+        "view_of_mover": {
+          "ready": 0,
+          "scores": [
+            -1,
+            -1
+          ],
+          "seat": 0,
+          "tray": [
+            10,
+            20,
+            5,
+            14,
+            4,
+            6,
+            9,
+            13
+          ],
+          "winners": []
+        },
+        "view_of_other": {
+          "ready": 0,
+          "scores": [
+            -1,
+            -1
+          ],
+          "seat": 0,
+          "tray": [
+            10,
+            20,
+            5,
+            14,
+            4,
+            6,
+            9,
+            13
+          ],
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 2,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "ready": 2,
+          "scores": [
+            5,
+            -1
+          ],
+          "seat": 1,
+          "tray": [
+            10,
+            20,
+            5,
+            14,
+            4,
+            6,
+            9,
+            13
+          ],
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "ready": 2,
+          "scores": [
+            5,
+            -1
+          ],
+          "seat": 1,
+          "tray": [],
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "ready": 2,
+          "scores": [
+            5,
+            -1
+          ],
+          "seat": 1,
+          "tray": [],
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "recall": [
+            10,
+            20,
+            5,
+            14,
+            4,
+            0,
+            1,
+            2
+          ]
+        },
+        "name": "intermediate move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "ready": 2,
+          "scores": [
+            -1,
+            -1
+          ],
+          "seat": 0,
+          "tray": [
+            10,
+            20,
+            5,
+            14,
+            4,
+            6,
+            9,
+            13
+          ],
+          "winners": []
+        },
+        "view_of_mover": {
+          "ready": 2,
+          "scores": [
+            -1,
+            -1
+          ],
+          "seat": 0,
+          "tray": [],
+          "winners": []
+        },
+        "view_of_other": {
+          "ready": 2,
+          "scores": [
+            -1,
+            -1
+          ],
+          "seat": 0,
+          "tray": [],
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 3,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "ready": 2,
+          "scores": [
+            5,
+            5
+          ],
+          "seat": 0,
+          "tray": [
+            10,
+            20,
+            5,
+            14,
+            4,
+            6,
+            9,
+            13
+          ],
+          "winners": [
+            0,
+            1
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "ready": 2,
+          "scores": [
+            5,
+            5
+          ],
+          "seat": 0,
+          "tray": [
+            10,
+            20,
+            5,
+            14,
+            4,
+            6,
+            9,
+            13
+          ],
+          "winners": [
+            0,
+            1
+          ]
+        },
+        "expected_view_of_other": {
+          "ready": 2,
+          "scores": [
+            5,
+            5
+          ],
+          "seat": 0,
+          "tray": [
+            10,
+            20,
+            5,
+            14,
+            4,
+            6,
+            9,
+            13
+          ],
+          "winners": [
+            0,
+            1
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "recall": [
+            10,
+            20,
+            5,
+            14,
+            4,
+            0,
+            1,
+            2
+          ]
+        },
+        "name": "terminal move",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "ready": 2,
+          "scores": [
+            5,
+            -1
+          ],
+          "seat": 1,
+          "tray": [
+            10,
+            20,
+            5,
+            14,
+            4,
+            6,
+            9,
+            13
+          ],
+          "winners": []
+        },
+        "view_of_mover": {
+          "ready": 2,
+          "scores": [
+            5,
+            -1
+          ],
+          "seat": 1,
+          "tray": [],
+          "winners": []
+        },
+        "view_of_other": {
+          "ready": 2,
+          "scores": [
+            5,
+            -1
+          ],
+          "seat": 1,
+          "tray": [],
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "draw"
+        }
+      }
+    ],
+    "move_schema": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ready": {
+              "const": true
+            }
+          },
+          "required": [
+            "ready"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "recall": {
+              "items": {
+                "maximum": 23,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 8,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "recall"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "ready": {
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scores": {
+          "items": {
+            "maximum": 8,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tray": {
+          "items": {
+            "maximum": 23,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "winners": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "ready",
+        "tray",
+        "scores",
+        "winners"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "ready": {
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scores": {
+          "items": {
+            "maximum": 8,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tray": {
+          "items": {
+            "maximum": 23,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "winners": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "ready",
+        "tray",
+        "scores",
+        "winners"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Study the tray of eight objects. After every player is ready, the tray is hidden. Select up to eight objects you remember and submit your answer. Each correctly recalled object earns a point. Highest score wins.</p>",
+    "text": "Study the tray of eight objects. After every player is ready, the tray is hidden. Select up to eight objects you remember and submit your answer. Each correctly recalled object earns a point. Highest score wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "server_code": "const items = 24;\nconst game = {\n  newMatch(ctx) {\n    const tray = Array.from({length:items}, (_,i)=>i);\n    for(let i=tray.length-1;i>0;i--){\n      const j=Math.floor(ctx.random()*(i+1));[tray[i],tray[j]]=[tray[j],tray[i]];\n    }\n    return {state:{tray:tray.slice(0,8),seat:0,ready:0,scores:ctx.players.map(()=>-1),winners:[]},turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    const count=ctx.players.length;\n    if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[s.seat].id!==id)\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const seat=(s.seat+1)%count;\n    if(s.ready<count){\n      if(m.ready!==true)throw new InvalidMove(\"Choose a legal move on your turn.\");\n      return {state:{...s,seat,ready:s.ready+1},turn:[ctx.players[seat].id]};\n    }\n    if(!Array.isArray(m.recall)||m.recall.length>8||new Set(m.recall).size!==m.recall.length||\n      !m.recall.every(n=>Number.isInteger(n)&&n>=0&&n<items))\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const scores=[...s.scores];\n    scores[s.seat]=m.recall.filter(item=>s.tray.includes(item)).length;\n    const high=Math.max(...scores);\n    const winners=scores.includes(-1)?[]:scores.flatMap((n,i)=>n===high?[i]:[]);\n    const state={...s,seat,scores,winners};\n    if(!winners.length)return {state,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const winning=humans.filter(p=>winners.includes(ctx.players.indexOf(p)));\n    const paid=winning.length?winning:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(s,id,ctx){\n    const {tray,...visible}=s;\n    return {...visible,tray:s.ready<ctx.players.length||s.winners.length?tray:[]};\n  },\n  computerMove(s,id,ctx){\n    return s.ready<ctx.players.length?{ready:true}:{recall:[...s.tray.slice(0,5),...Array.from({length:items},(_,i)=>i).filter(i=>!s.tray.includes(i)).slice(0,3)]};\n  },\n  randomMove(s,id,ctx){return this.computerMove(s,id,ctx);}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Kim's Game",
+      "short_description": "احفظ ثمانية أشياء. يخفى الطبق بعد استعداد الجميع. اختر حتى ثمانية أشياء تتذكرها وأرسل الإجابة. لكل إجابة صحيحة نقطة. يفوز أعلى مجموع.",
+      "game_logic_rules": "احفظ ثمانية أشياء. يخفى الطبق بعد استعداد الجميع. اختر حتى ثمانية أشياء تتذكرها وأرسل الإجابة. لكل إجابة صحيحة نقطة. يفوز أعلى مجموع.",
+      "game_ui_rules": "احفظ ثمانية أشياء. يخفى الطبق بعد استعداد الجميع. اختر حتى ثمانية أشياء تتذكرها وأرسل الإجابة. لكل إجابة صحيحة نقطة. يفوز أعلى مجموع.",
+      "tutorial_strings": {
+        "Study the tray of eight objects. After every player is ready, the tray is hidden. Select up to eight objects you remember and submit your answer. Each correctly recalled object earns a point. Highest score wins.": "احفظ ثمانية أشياء. يخفى الطبق بعد استعداد الجميع. اختر حتى ثمانية أشياء تتذكرها وأرسل الإجابة. لكل إجابة صحيحة نقطة. يفوز أعلى مجموع."
+      },
+      "client_strings": {
+        "cards": "البطاقات: {cards}",
+        "ready": "جاهز",
+        "recall": "أرسل الإجابة",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "title": "Kim's Game",
+        "turn": "دور {name}",
+        "winners": "الفائز: {names}",
+        "memorize": "احفظ الأشياء الثمانية",
+        "recall_prompt": "حدد الأشياء التي تتذكرها",
+        "memory_count": "المحدد · {n} من 8",
+        "points": "النقاط {n}"
+      }
+    },
+    "de": {
+      "display_name": "Kim's Game",
+      "short_description": "Merke dir die acht Gegenstände. Sind alle bereit, wird das Tablett verdeckt. Wähle bis zu acht Gegenstände und bestätige. Jeder Treffer gibt einen Punkt. Die meisten Punkte gewinnen.",
+      "game_logic_rules": "Merke dir die acht Gegenstände. Sind alle bereit, wird das Tablett verdeckt. Wähle bis zu acht Gegenstände und bestätige. Jeder Treffer gibt einen Punkt. Die meisten Punkte gewinnen.",
+      "game_ui_rules": "Merke dir die acht Gegenstände. Sind alle bereit, wird das Tablett verdeckt. Wähle bis zu acht Gegenstände und bestätige. Jeder Treffer gibt einen Punkt. Die meisten Punkte gewinnen.",
+      "tutorial_strings": {
+        "Study the tray of eight objects. After every player is ready, the tray is hidden. Select up to eight objects you remember and submit your answer. Each correctly recalled object earns a point. Highest score wins.": "Merke dir die acht Gegenstände. Sind alle bereit, wird das Tablett verdeckt. Wähle bis zu acht Gegenstände und bestätige. Jeder Treffer gibt einen Punkt. Die meisten Punkte gewinnen."
+      },
+      "client_strings": {
+        "cards": "Karten: {cards}",
+        "ready": "Bereit",
+        "recall": "Antwort senden",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "title": "Kim's Game",
+        "turn": "{name} ist am Zug",
+        "winners": "Gewonnen: {names}",
+        "memorize": "Präge dir die acht Gegenstände ein",
+        "recall_prompt": "Wähle die Gegenstände, an die du dich erinnerst",
+        "memory_count": "Ausgewählt · {n} von 8",
+        "points": "Punkte {n}"
+      }
+    },
+    "es": {
+      "display_name": "Kim's Game",
+      "short_description": "Memoriza los ocho objetos. Cuando todos estén listos, se ocultan. Selecciona hasta ocho objetos que recuerdes y envía tu respuesta. Cada acierto vale un punto. Gana el mayor total.",
+      "game_logic_rules": "Memoriza los ocho objetos. Cuando todos estén listos, se ocultan. Selecciona hasta ocho objetos que recuerdes y envía tu respuesta. Cada acierto vale un punto. Gana el mayor total.",
+      "game_ui_rules": "Memoriza los ocho objetos. Cuando todos estén listos, se ocultan. Selecciona hasta ocho objetos que recuerdes y envía tu respuesta. Cada acierto vale un punto. Gana el mayor total.",
+      "tutorial_strings": {
+        "Study the tray of eight objects. After every player is ready, the tray is hidden. Select up to eight objects you remember and submit your answer. Each correctly recalled object earns a point. Highest score wins.": "Memoriza los ocho objetos. Cuando todos estén listos, se ocultan. Selecciona hasta ocho objetos que recuerdes y envía tu respuesta. Cada acierto vale un punto. Gana el mayor total."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "ready": "Listo",
+        "recall": "Enviar respuesta",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "title": "Kim's Game",
+        "turn": "Turno de {name}",
+        "winners": "Gana: {names}",
+        "memorize": "Estudia los ocho objetos",
+        "recall_prompt": "Marca los objetos que recuerdes",
+        "memory_count": "Elegidos · {n} de 8",
+        "points": "Puntos {n}"
+      }
+    },
+    "fr": {
+      "display_name": "Kim's Game",
+      "short_description": "Mémorisez les huit objets. Le plateau disparaît quand tous sont prêts. Choisissez jusqu’à huit objets et envoyez la réponse. Chaque bon objet vaut un point. Le meilleur total gagne.",
+      "game_logic_rules": "Mémorisez les huit objets. Le plateau disparaît quand tous sont prêts. Choisissez jusqu’à huit objets et envoyez la réponse. Chaque bon objet vaut un point. Le meilleur total gagne.",
+      "game_ui_rules": "Mémorisez les huit objets. Le plateau disparaît quand tous sont prêts. Choisissez jusqu’à huit objets et envoyez la réponse. Chaque bon objet vaut un point. Le meilleur total gagne.",
+      "tutorial_strings": {
+        "Study the tray of eight objects. After every player is ready, the tray is hidden. Select up to eight objects you remember and submit your answer. Each correctly recalled object earns a point. Highest score wins.": "Mémorisez les huit objets. Le plateau disparaît quand tous sont prêts. Choisissez jusqu’à huit objets et envoyez la réponse. Chaque bon objet vaut un point. Le meilleur total gagne."
+      },
+      "client_strings": {
+        "cards": "Cartes : {cards}",
+        "ready": "Prêt",
+        "recall": "Envoyer la réponse",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "title": "Kim's Game",
+        "turn": "Tour de {name}",
+        "winners": "Victoire : {names}",
+        "memorize": "Mémorisez les huit objets",
+        "recall_prompt": "Sélectionnez les objets dont vous vous souvenez",
+        "memory_count": "Sélection · {n} sur 8",
+        "points": "Points {n}"
+      }
+    },
+    "hi": {
+      "display_name": "Kim's Game",
+      "short_description": "आठ वस्तुएँ याद करें। सब तैयार हों तो ट्रे छिपती है। याद की अधिकतम आठ वस्तुएँ चुनकर उत्तर दें। हर सही वस्तु का एक अंक है। सबसे अधिक अंक जीतते हैं।",
+      "game_logic_rules": "आठ वस्तुएँ याद करें। सब तैयार हों तो ट्रे छिपती है। याद की अधिकतम आठ वस्तुएँ चुनकर उत्तर दें। हर सही वस्तु का एक अंक है। सबसे अधिक अंक जीतते हैं।",
+      "game_ui_rules": "आठ वस्तुएँ याद करें। सब तैयार हों तो ट्रे छिपती है। याद की अधिकतम आठ वस्तुएँ चुनकर उत्तर दें। हर सही वस्तु का एक अंक है। सबसे अधिक अंक जीतते हैं।",
+      "tutorial_strings": {
+        "Study the tray of eight objects. After every player is ready, the tray is hidden. Select up to eight objects you remember and submit your answer. Each correctly recalled object earns a point. Highest score wins.": "आठ वस्तुएँ याद करें। सब तैयार हों तो ट्रे छिपती है। याद की अधिकतम आठ वस्तुएँ चुनकर उत्तर दें। हर सही वस्तु का एक अंक है। सबसे अधिक अंक जीतते हैं।"
+      },
+      "client_strings": {
+        "cards": "पत्ते: {cards}",
+        "ready": "तैयार",
+        "recall": "उत्तर भेजें",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "title": "Kim's Game",
+        "turn": "{name} की बारी",
+        "winners": "विजेता: {names}",
+        "memorize": "आठ वस्तुएँ याद करें",
+        "recall_prompt": "याद रही वस्तुएँ चुनें",
+        "memory_count": "चुने गए · {n}/8",
+        "points": "अंक {n}"
+      }
+    },
+    "pt": {
+      "display_name": "Kim's Game",
+      "short_description": "Memoriza oito objetos. Quando todos estiverem prontos, a bandeja é escondida. Seleciona até oito objetos e envia a resposta. Cada acerto vale um ponto. Vence o maior total.",
+      "game_logic_rules": "Memoriza oito objetos. Quando todos estiverem prontos, a bandeja é escondida. Seleciona até oito objetos e envia a resposta. Cada acerto vale um ponto. Vence o maior total.",
+      "game_ui_rules": "Memoriza oito objetos. Quando todos estiverem prontos, a bandeja é escondida. Seleciona até oito objetos e envia a resposta. Cada acerto vale um ponto. Vence o maior total.",
+      "tutorial_strings": {
+        "Study the tray of eight objects. After every player is ready, the tray is hidden. Select up to eight objects you remember and submit your answer. Each correctly recalled object earns a point. Highest score wins.": "Memoriza oito objetos. Quando todos estiverem prontos, a bandeja é escondida. Seleciona até oito objetos e envia a resposta. Cada acerto vale um ponto. Vence o maior total."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "ready": "Pronto",
+        "recall": "Enviar resposta",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "title": "Kim's Game",
+        "turn": "Vez de {name}",
+        "winners": "Vitória: {names}",
+        "memorize": "Memorize os oito objetos",
+        "recall_prompt": "Selecione os objetos que lembra",
+        "memory_count": "Selecionados · {n} de 8",
+        "points": "Pontos {n}"
+      }
+    },
+    "zh": {
+      "display_name": "Kim's Game",
+      "short_description": "记住托盘上的八个物品。所有人准备好后托盘隐藏。选择最多八个记得的物品并提交。每答对一个得一分，最高分获胜。",
+      "game_logic_rules": "记住托盘上的八个物品。所有人准备好后托盘隐藏。选择最多八个记得的物品并提交。每答对一个得一分，最高分获胜。",
+      "game_ui_rules": "记住托盘上的八个物品。所有人准备好后托盘隐藏。选择最多八个记得的物品并提交。每答对一个得一分，最高分获胜。",
+      "tutorial_strings": {
+        "Study the tray of eight objects. After every player is ready, the tray is hidden. Select up to eight objects you remember and submit your answer. Each correctly recalled object earns a point. Highest score wins.": "记住托盘上的八个物品。所有人准备好后托盘隐藏。选择最多八个记得的物品并提交。每答对一个得一分，最高分获胜。"
+      },
+      "client_strings": {
+        "cards": "手牌：{cards}",
+        "ready": "准备好了",
+        "recall": "提交答案",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "title": "Kim's Game",
+        "turn": "轮到 {name}",
+        "winners": "获胜：{names}",
+        "memorize": "记住这八件物品",
+        "recall_prompt": "选出你记得的物品",
+        "memory_count": "已选 · {n}/8",
+        "points": "分数 {n}"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-kims_game",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 635,
+      "height": 626
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 635,
+        "height": 626,
+        "color": "#26394d",
+        "line_color": "#57778c"
+      }
+    ],
+    "piece_types": {
+      "glyph": {
+        "shape": "rect",
+        "width": 51,
+        "height": 51,
+        "color": "#e4c89b",
+        "font_size": 30,
+        "text_color": "#293548"
+      },
+      "keyboard": {
+        "shape": "rect",
+        "width": 47,
+        "height": 47,
+        "color": "#b7cfe0",
+        "font_size": 28,
+        "text_color": "#293548"
+      },
+      "object": {
+        "shape": "rect",
+        "width": 66,
+        "height": 66,
+        "color": "#e4d4ab",
+        "font_size": 39,
+        "text_color": "#293548"
+      },
+      "waypoint": {
+        "shape": "circle",
+        "width": 36,
+        "height": 36,
+        "color": "#a8b7a4",
+        "font_size": 21,
+        "text_color": "#263138"
+      },
+      "tree": {
+        "shape": "circle",
+        "width": 46,
+        "height": 46,
+        "color": "#48755f",
+        "font_size": 27,
+        "text_color": "#fce4b6"
+      },
+      "castle": {
+        "shape": "rect",
+        "width": 46,
+        "height": 46,
+        "color": "#d3b384",
+        "font_size": 27,
+        "text_color": "#293548"
+      },
+      "slot_a": {
+        "shape": "rect",
+        "width": 49,
+        "height": 49,
+        "color": "#43596e",
+        "font_size": 29,
+        "text_color": "#231f27"
+      },
+      "slot_b": {
+        "shape": "rect",
+        "width": 49,
+        "height": 49,
+        "color": "#3a5065",
+        "font_size": 29,
+        "text_color": "#231f27"
+      },
+      "atom": {
+        "shape": "rect",
+        "width": 49,
+        "height": 49,
+        "color": "#dd917e",
+        "font_size": 29,
+        "text_color": "#233140"
+      },
+      "mark": {
+        "shape": "rect",
+        "width": 49,
+        "height": 49,
+        "color": "#efd1a0",
+        "font_size": 29,
+        "text_color": "#233140"
+      },
+      "edge": {
+        "shape": "circle",
+        "width": 32,
+        "height": 32,
+        "color": "#6d8a9f",
+        "font_size": 19,
+        "text_color": "#202d38"
+      },
+      "observed": {
+        "shape": "circle",
+        "width": 33,
+        "height": 33,
+        "color": "#e4cf99",
+        "font_size": 19,
+        "text_color": "#233140"
+      },
+      "pawn_0": {
+        "shape": "circle",
+        "width": 21,
+        "height": 21,
+        "color": "#f5bd7c",
+        "font_size": 12,
+        "text_color": "#231f27"
+      },
+      "pawn_1": {
+        "shape": "circle",
+        "width": 21,
+        "height": 21,
+        "color": "#92cbe2",
+        "font_size": 12,
+        "text_color": "#231f27"
+      },
+      "pawn_2": {
+        "shape": "circle",
+        "width": 21,
+        "height": 21,
+        "color": "#b8aae0",
+        "font_size": 12,
+        "text_color": "#231f27"
+      },
+      "pawn_3": {
+        "shape": "circle",
+        "width": 21,
+        "height": 21,
+        "color": "#d7908a",
+        "font_size": 12,
+        "text_color": "#231f27"
+      }
+    },
+    "strings": {
+      "title": "Kim's Game",
+      "ready": "Ready",
+      "recall": "Submit recall",
+      "cards": "Cards: {cards}",
+      "turn": "Player {name}'s turn",
+      "winners": "{names} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "memorize": "Study the eight objects",
+      "recall_prompt": "Select the objects you remember",
+      "memory_count": "Selected · {n} of 8",
+      "points": "Points {n}"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"memory\", \"items\": [\"🍎\", \"⚽\", \"🧤\", \"🔑\", \"📕\", \"✏️\", \"🧸\", \"☂️\", \"🥄\", \"🧦\", \"🧢\", \"🪥\", \"🍋\", \"🍌\", \"🎸\", \"📎\", \"🧲\", \"🥕\", \"🔔\", \"🎲\", \"🪁\", \"🪮\", \"🧵\", \"🖍\"], \"treasures\": [\"♛\", \"♜\", \"◇\", \"⚿\", \"♫\", \"◉\", \"◆\", \"⚔\", \"♟\", \"▤\", \"♪\", \"✦\"]};\nconst WORDS = {\"title\": \"Kim's Game\", \"ready\": \"Ready\", \"recall\": \"Submit recall\", \"cards\": \"Cards: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"memorize\": \"Study the eight objects\", \"recall_prompt\": \"Select the objects you remember\", \"memory_count\": \"Selected · {n} of 8\", \"points\": \"Points {n}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const input = message.event;\n    const event = input?.type === 'tap' ? input.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const ghost = mode === 'ghost';\n    const memory = mode === 'memory';\n    const forest = mode === 'forest';\n    const seat = view.to_move ?? view.seat;\n    const active = state.status === 'ongoing' && !state.replay && state.acting_for_player_index === seat;\n    const over = state.status === 'over' || view.over || view.winner != null || view.draw || view.winners?.length;\n    const key = state.move_count + ':' + seat;\n    let selected = active && previous?.key === key ? previous.selected : [];\n    let guessing = active && previous?.key === key ? previous.guessing : false;\n    let answer = active && previous?.key === key ? previous.answer : '';\n    if (active && input?.type === 'change' && input.id === 'word') answer = String(input.value).slice(0,30);\n    if (active && event === 'guess_mode') guessing = true;\n    if (event === 'cancel_guess') {\n      guessing = false;\n      selected = [];\n    }\n    const pick = /^(?:guess_cell|recall)_(\\d+)$/.exec(event);\n    if (active && pick && (memory || guessing)) {\n      const index = Number(pick[1]);\n      if (selected.includes(index)) selected = selected.filter(item=>item!==index);\n      else if (selected.length < (memory ? 8 : 4)) selected = [...selected,index];\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const t = (key,args={}) => strings[key].replace(/\\{(\\w+)\\}/g,(_, name)=>args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0,14).join(''));\n    const scene = {labels:[],pieces:[],targets:[],controls:[],paths:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color='#f2e9df') => scene.labels.push({id,text,x,y,font_size,color});\n    const piece = (id,type,x,y,text,chosen=false,aria_label) => scene.pieces.push({\n      id,type,board:'main',position:{x,y},text,selected:chosen,...(aria_label ? {aria_label} : {}),\n    });\n    const target = (id,x,y,aria_label,move,size=44) => {\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#eedfa466',\n        hit_area:{x:-size/2,y:-size/2,width:size,height:size}});\n      if (move) moves.set(id,move);\n    };\n    const control = (id,label,move,disabled=false) => {\n      scene.controls.push({id,kind:'button',label,disabled});\n      if (move && !disabled) moves.set(id,move);\n    };\n    label('heading',t('title'),24,18,32);\n    if (ghost) {\n      const puzzle = view.challenge;\n      const status = over ? t('player_wins',{name:names[view.winner]}) :\n        puzzle ? active ? t('challenged',{name:names[puzzle.by]}) : t('waiting_answer',{name:names[seat]}) :\n          active ? t(view.fragment ? 'your_turn':'your_turn_first') : t('waiting',{name:names[seat]});\n      label('status',status,24,60,17,'#c8d8ef');\n      label('round',t('meta',{round:view.round}),24,96,16,'#ecce96');\n      view.letters.forEach((amount,i)=>{\n        const x = 27 + (i%3)*208, y=134+Math.floor(i/3)*52;\n        label('player_'+i,names[i],x,y,16,i===seat ? '#f7d99c':'#d1e1e7');\n        label('tally_'+i,'GHOST'.slice(0,amount).padEnd(5,'·'),x,y+22,19,amount===5 ? '#e99b91':'#bdcedb');\n      });\n      const word = view.fragment.toUpperCase();\n      if (word.length) {\n        const visible = word.length > 20 ? '…' + word.slice(-19) : word;\n        Array.from(visible).forEach((chr,i)=>piece('fragment_'+i,'glyph',\n          42+(i%10)*60,285+Math.floor(i/10)*58,chr));\n      } else label('empty',t('empty_fragment'),25,272,18,'#c8d8ef');\n      if (view.last) {\n        const last = view.last;\n        label('last',t('last_'+last.reason,{name:names[last.loser],word:last.word}),24,397,16,'#ecce96');\n      }\n      if (active && !over && puzzle) {\n        scene.controls.push({id:'word',kind:'text',label:t('word_placeholder'),value:answer});\n        control('answer',t('answer'),{word:answer.trim()},!/^[a-z]{1,30}$/i.test(answer.trim()));\n        control('give_up',t('give_up'),{give_up:true});\n      } else if (active && !over) {\n        Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ').forEach((chr,i)=>{\n          const x=46+(i%9)*67, y=455+Math.floor(i/9)*54;\n          piece('letter_'+chr,'keyboard',x,y,chr);\n          target('write_'+chr.toLowerCase(),x,y,chr,{letter:chr.toLowerCase()});\n        });\n        if (word.length) control('challenge',t('challenge'),{challenge:true});\n      }\n    } else if (memory) {\n      const showing = view.tray.length > 0;\n      const winners = view.winners.map(i=>names[i]).join(' · ');\n      const status = over ? t('winners',{names:winners}) : showing ?\n        t('memorize') : active ? t('recall_prompt') : t('turn',{name:names[seat]});\n      label('status',status,24,62,19,'#c8d8ef');\n      view.scores.forEach((score,i)=>{\n        const x=25+(i%4)*154, y=110+47*Math.floor(i/4);\n        label('player_'+i,names[i],x,y,15,i===seat ? '#f7d99c':'#d1e1e7');\n        if (score>=0) label('points_'+i,t('points',{n:score}),x,y+18,14,'#c8d8ef');\n      });\n      if (showing) {\n        view.tray.forEach((item,i)=>piece('object_'+i,'object',82+(i%4)*151,310+Math.floor(i/4)*100,BOARD.items[item]));\n        if (active && !over) control('ready',t('ready'),{ready:true});\n      } else if (active && !over) {\n        BOARD.items.forEach((icon,i)=>{\n          const x=70+(i%6)*102, y=282+Math.floor(i/6)*83;\n          piece('object_'+i,'object',x,y,icon,selected.includes(i));\n          target('recall_'+i,x,y,icon,null,62);\n        });\n        label('selected',t('memory_count',{n:selected.length}),25,590,17,'#ecce96');\n        control('recall_submit',t('recall'),{recall:selected});\n      }\n    } else if (forest) {\n      const items = t('item_names').split('|');\n      const symbols = BOARD.treasures;\n      const known = new Map(view.seen);\n      const status = over ? view.winner != null ? t('wins',{name:names[view.winner]}) : t('draw') :\n        active ? t('your_move') : t('waiting_for',{name:names[seat]});\n      label('status',status,24,60,19,'#c8d8ef');\n      label('target',t('target_label',{thing:items[view.target]}),24,98,19,'#f0d294');\n      const coords = i => [73+(Math.floor(i/6)%2 ? 5-i%6 : i%6)*98,175+Math.floor(i/6)*96];\n      scene.paths.push({id:'trail',points:Array.from({length:26},(_,i)=>{\n        const [x,y] = coords(i); return {x,y};\n      }),width:6,color:'#a5aa7a'});\n      for (let i=0;i<26;i++){\n        const [x,y]=coords(i);\n        const tree = i>=2 && i<=24 && i%2===0;\n        piece('step_'+i,tree?'tree':i===25?'castle':'waypoint',x,y,\n          known.has(i) ? symbols[known.get(i)] : tree ? '♠' : i===25 ? '♜' : String(i));\n      }\n      view.pos.forEach((cell,i)=>{\n        const [x,y]=coords(cell);\n        piece('pawn_'+i,'pawn_'+i,x-19+i*12,y+24,String(i+1));\n      });\n      if (active && !over) for (const move of view.options) {\n        if (move.go) control('roll',t('go_word'),move);\n        else {\n          const [x,y]=coords(move.announce);\n          target('tree_'+move.announce,x,y,t('announce_label',{n:move.announce}),move);\n        }\n      }\n      const clues = [...known.entries()];\n      clues.forEach(([cell,treasure],i)=>label('clue_'+cell,t('saw_label',{n:cell,thing:items[treasure]}),\n        24+(i%2)*311,645+Math.floor(i/2)*22,14,'#e2e2c1'));\n    } else {\n      const status = over ? view.winner != null ? t('wins',{name:names[view.winner]}) : t('draw') :\n        active ? t('your_move',{name:names[seat]}) : t('waiting_for',{names:names[seat]});\n      label('status',status,24,61,18,'#c8d8ef');\n      label('hint',t(guessing ? 'guess_hint':'fire_hint'),24,92,15,'#ecce96');\n      label('ray_count',t('rays_count',{count:view.history.length}),24,124,16,'#c8d8ef');\n      const name = i => 'ABCDEFGH'[i%8]+(8-Math.floor(i/8));\n      for (let i=0;i<64;i++){\n        const x=131+i%8*52, y=218+Math.floor(i/8)*52;\n        const atom = view.atoms?.includes(i);\n        const picked = selected.includes(i);\n        piece('square_'+i,atom ? 'atom' : picked ? 'mark' : (i+Math.floor(i/8))%2?'slot_a':'slot_b',\n          x,y,atom ? '✦' : picked ? '×' : '',picked,t(atom ? 'atom_revealed':'square',{name:name(i)}));\n        if (active && !over && guessing) target('guess_cell_'+i,x,y,t('guess_pick',{name:name(i)}),null,43);\n      }\n      const observed = new Map();\n      const pairs = new Map();\n      for (const shot of view.history) {\n        const {entry,outcome} = shot;\n        if (outcome.kind==='exit') {\n          const link = [entry,outcome.exit].sort((a,b)=>a-b).join(':');\n          if (!pairs.has(link)) pairs.set(link,String(pairs.size+1));\n          const tag = pairs.get(link);\n          observed.set(entry,tag);\n          observed.set(outcome.exit,tag);\n        } else observed.set(entry,outcome.kind==='hit'?'×':'↶');\n      }\n      const fired = view.history.map(shot=>shot.entry);\n      for (let i=0;i<32;i++){\n        const offset=(i%8)*52, side=Math.floor(i/8);\n        const [x,y]=[[131+offset,163],[548,218+offset],[131+offset,634],[76,218+offset]][side];\n        piece('edge_'+i,observed.has(i)?'observed':'edge',x,y,observed.get(i)??['↓','←','↑','→'][side]);\n        if (active && !over && !guessing && !fired.includes(i))\n          target('fire_'+i,x,y,t('fire_entry',{entry:i+1}),{fire:i},34);\n      }\n      if (active && !over && !guessing) control('guess_mode',t('guess_button'));\n      if (active && !over && guessing) {\n        control('confirm_guess',t('confirm_guess',{count:selected.length}),{guess:selected},selected.length!==4);\n        control('cancel_guess',t('cancel'));\n      }\n    }\n    const move = active && !over ? moves.get(event) : null;\n    return {scene,local_state:{key,selected,guessing,answer},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}

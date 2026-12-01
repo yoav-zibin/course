@@ -1,0 +1,1176 @@
+{
+  "name": "Enchanted Forest",
+  "description": "Enchanted Forest: wander the forest path, peek under the treasure trees, and be first to tell the king where his treasure hides.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Twelve treasures are hidden, one under each of the twelve treasure trees along the path — the trees at spaces 2, 4, 6 and so on up to 24 — and the king announces which treasure he seeks. On your turn, roll and move that many spaces toward the castle at space 25; a roll that would carry you past the castle leaves you where you are. Land on a tree and you privately learn which treasure lies under it. Reach the castle and on your turn you may, instead of rolling, announce a tree: if the treasure the king seeks is under it, you win at once; if not, you are sent back to the village at space 0. If 400 turns pass, the game is drawn.",
+  "ui_instructions": "The board shows everyone's space, the treasure the king seeks, and the trees you have peeked under — only you see your own finds. At the castle, buttons let you name a tree.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The searchers set off from the village.",
+        "expected_state": {
+          "draw": false,
+          "over": false,
+          "plies": 1,
+          "pos": [
+            1,
+            0
+          ],
+          "seat": 1,
+          "seen": [
+            [],
+            []
+          ],
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "draw": false,
+          "options": [],
+          "over": false,
+          "plies_left": 399,
+          "pos": [
+            1,
+            0
+          ],
+          "seat": 1,
+          "seen": [],
+          "target": 4,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "options": [
+            {
+              "announce": -1,
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 399,
+          "pos": [
+            1,
+            0
+          ],
+          "seat": 1,
+          "seen": [],
+          "target": 4,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "announce": -1,
+          "go": true
+        },
+        "name": "First roll",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "over": false,
+          "plies": 0,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "seen": [
+            [],
+            []
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "options": [
+            {
+              "announce": -1,
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 400,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "seen": [],
+          "target": 4,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "draw": false,
+          "options": [],
+          "over": false,
+          "plies_left": 400,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "seen": [],
+          "target": 4,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 30,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "One treasure is already known; the next roll leads onward.",
+        "expected_state": {
+          "draw": false,
+          "over": false,
+          "plies": 1,
+          "pos": [
+            25,
+            5
+          ],
+          "seat": 1,
+          "seen": [
+            [
+              [
+                24,
+                0
+              ]
+            ],
+            []
+          ],
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "draw": false,
+          "options": [],
+          "over": false,
+          "plies_left": 399,
+          "pos": [
+            25,
+            5
+          ],
+          "seat": 1,
+          "seen": [
+            [
+              24,
+              0
+            ]
+          ],
+          "target": 4,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "options": [
+            {
+              "announce": -1,
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 399,
+          "pos": [
+            25,
+            5
+          ],
+          "seat": 1,
+          "seen": [],
+          "target": 4,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "announce": -1,
+          "go": true
+        },
+        "name": "Another tree",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "over": false,
+          "plies": 0,
+          "pos": [
+            24,
+            5
+          ],
+          "seat": 0,
+          "seen": [
+            [
+              [
+                24,
+                0
+              ]
+            ],
+            []
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "options": [
+            {
+              "announce": -1,
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 400,
+          "pos": [
+            24,
+            5
+          ],
+          "seat": 0,
+          "seen": [
+            [
+              24,
+              0
+            ]
+          ],
+          "target": 4,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "draw": false,
+          "options": [],
+          "over": false,
+          "plies_left": 400,
+          "pos": [
+            24,
+            5
+          ],
+          "seat": 0,
+          "seen": [],
+          "target": 4,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 60,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "At the castle, the searcher names the tree hiding the king's treasure — and is right.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "draw": false,
+          "over": true,
+          "plies": 1,
+          "pos": [
+            25,
+            3
+          ],
+          "seat": 0,
+          "seen": [
+            [
+              [
+                12,
+                4
+              ]
+            ],
+            []
+          ],
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "draw": false,
+          "options": [],
+          "over": true,
+          "plies_left": 399,
+          "pos": [
+            25,
+            3
+          ],
+          "seat": 0,
+          "seen": [
+            [
+              12,
+              4
+            ]
+          ],
+          "target": 4,
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "options": [],
+          "over": true,
+          "plies_left": 399,
+          "pos": [
+            25,
+            3
+          ],
+          "seat": 0,
+          "seen": [],
+          "target": 4,
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "announce": 12,
+          "go": false
+        },
+        "name": "The announcement",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "over": false,
+          "plies": 0,
+          "pos": [
+            25,
+            3
+          ],
+          "seat": 0,
+          "seen": [
+            [
+              [
+                12,
+                4
+              ]
+            ],
+            []
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "options": [
+            {
+              "announce": -1,
+              "go": true
+            },
+            {
+              "announce": 2,
+              "go": false
+            },
+            {
+              "announce": 4,
+              "go": false
+            },
+            {
+              "announce": 6,
+              "go": false
+            },
+            {
+              "announce": 8,
+              "go": false
+            },
+            {
+              "announce": 10,
+              "go": false
+            },
+            {
+              "announce": 12,
+              "go": false
+            },
+            {
+              "announce": 14,
+              "go": false
+            },
+            {
+              "announce": 16,
+              "go": false
+            },
+            {
+              "announce": 18,
+              "go": false
+            },
+            {
+              "announce": 20,
+              "go": false
+            },
+            {
+              "announce": 22,
+              "go": false
+            },
+            {
+              "announce": 24,
+              "go": false
+            }
+          ],
+          "over": false,
+          "plies_left": 400,
+          "pos": [
+            25,
+            3
+          ],
+          "seat": 0,
+          "seen": [
+            [
+              12,
+              4
+            ]
+          ],
+          "target": 4,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "draw": false,
+          "options": [],
+          "over": false,
+          "plies_left": 400,
+          "pos": [
+            25,
+            3
+          ],
+          "seat": 0,
+          "seen": [],
+          "target": 4,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "announce": {
+          "maximum": 24,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "go": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "go",
+        "announce"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "draw": {
+          "type": "boolean"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies": {
+          "maximum": 400,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pos": {
+          "items": {
+            "maximum": 25,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seen": {
+          "items": {
+            "items": {
+              "items": {
+                "maximum": 24,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "maxItems": 12,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "layout": {
+          "type": "object",
+          "required": [
+            "target",
+            "treasures"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "target": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            "treasures": {
+              "type": "object",
+              "propertyNames": {
+                "pattern": "^(?:[2468]|1[02468]|2[024])$"
+              },
+              "minProperties": 12,
+              "maxProperties": 12,
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "pos",
+        "seen",
+        "seat",
+        "winner",
+        "over",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "draw": {
+          "type": "boolean"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "announce": {
+                "maximum": 24,
+                "minimum": -1,
+                "type": "integer"
+              },
+              "go": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "go",
+              "announce"
+            ],
+            "type": "object"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies_left": {
+          "maximum": 400,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pos": {
+          "items": {
+            "maximum": 25,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seen": {
+          "items": {
+            "items": {
+              "maximum": 24,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 12,
+          "type": "array"
+        },
+        "target": {
+          "maximum": 11,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pos",
+        "seen",
+        "target",
+        "seat",
+        "your_seat",
+        "winner",
+        "winner_name",
+        "over",
+        "draw",
+        "plies_left",
+        "options"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>A wrong announcement at the castle walks you all the way home.</p>",
+    "text": "A wrong announcement at the castle walks you all the way home."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#eef3ea\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#1e2b1e\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#3f7a4e\" opacity=\"0.55\"/><path d=\"M0 620 Q 200 540 400 620 T 800 620 T 1200 620 T 1600 620 V 900 H 0 Z\" opacity=\"0.5\"/><path d=\"M0 720 Q 200 650 400 720 T 800 720 T 1200 720 T 1600 720 V 900 H 0 Z\" opacity=\"0.35\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
+    }
+  ],
+  "server_code": "\nconst BUDGET = 400;\nconst TREES = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24];\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction spin(state, ctx, salt, n) {\n  const text = ctx.players.map((p) => p.id).join(\"|\") + \"|\" + state.plies + \"|\" + state.seat + salt;\n  return hashStr(text) % n;\n}\nfunction shuffled(n, seedText) {\n  let seed = hashStr(seedText);\n  const ids = [];\n  for (let i = 0; i < n; i++) ids.push(i);\n  const next = () => {\n    seed = (seed + 0x6D2B79F5) >>> 0;\n    let t = seed;\n    t = Math.imul(t ^ (t >>> 15), t | 1);\n    t ^= (t + Math.imul(t ^ (t >>> 7), t | 61)) >>> 0;\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n  for (let i = n - 1; i > 0; i--) {\n    const j = Math.floor(next() * (i + 1));\n    const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;\n  }\n  return ids;\n}\nfunction setup(ctx, state) {\n  if (state.layout) return state.layout;\n  const base = ctx.players.map((p) => p.id).join(\"|\");\n  const perm = shuffled(12, base + \"|trees\");\n  const treasures = {};\n  TREES.forEach((t, k) => { treasures[t] = perm[k]; });\n  return { treasures, target: hashStr(base + \"|target\") % 12 };\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const moves = [{ go: true, announce: -1 }];\n  if (state.pos[state.seat] === 25) {\n    for (const t of TREES) moves.push({ go: false, announce: t });\n  }\n  return moves;\n}\nfunction sameMove(a, b) { return a.go === b.go && a.announce === b.announce; }\nconst game = {\n  newMatch(ctx) {\n    const permutation = Array.from({length: TREES.length}, (_, i) => i);\n    for (let i = permutation.length - 1; i > 0; i--) {\n      const j = Math.floor(ctx.random() * (i + 1));\n      [permutation[i], permutation[j]] = [permutation[j], permutation[i]];\n    }\n    const treasures = Object.fromEntries(TREES.map((tree, index) => [tree, permutation[index]]));\n    const layout = {treasures, target: Math.floor(ctx.random() * TREES.length)};\n    return { state: { layout, pos: ctx.players.map(() => 0), seen: ctx.players.map(() => []), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    const { target } = setup(ctx, state);\n    return {\n      pos: state.pos, seen: yourSeat >= 0 ? state.seen[yourSeat] : [], target,\n      seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: yourSeat === state.seat ? legalMoves(state) : []\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const { treasures, target } = setup(ctx, state);\n    const st = JSON.parse(JSON.stringify(state));\n    const dieRoll = 1 + (state.layout ? Math.floor(ctx.random()*6) : spin(state, ctx, \"|forest\", 6));\n    st.plies = state.plies + 1;\n    if (!move.go) {\n      if (treasures[move.announce] === target) {\n        st.winner = seat;\n        st.over = true;\n        return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n      }\n      st.pos[seat] = 0;\n    } else {\n      const landed = st.pos[seat] + dieRoll;\n      if (landed <= 25) st.pos[seat] = landed;\n      if (Object.prototype.hasOwnProperty.call(treasures, st.pos[seat])) {\n        const pair = [st.pos[seat], treasures[st.pos[seat]]];\n        if (!st.seen[seat].some((pr) => pr[0] === pair[0] && pr[1] === pair[1])) {\n          st.seen[seat].push(pair);\n          st.seen[seat].sort((a, b) => a[0] - b[0]);\n        }\n      }\n    }\n    st.seat = (seat + 1) % ctx.players.length;\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    const {target} = setup(ctx, state);\n    const seen = new Map(state.seen[state.seat]);\n    const known = opts.find(move => !move.go && seen.get(move.announce) === target);\n    if (known) return known;\n    const guesses = opts.filter(move => !move.go && !seen.has(move.announce));\n    return guesses.length ? guesses[Math.floor(ctx.random()*guesses.length)] : opts[0];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "الغابة المسحورة",
+      "short_description": "الغابة المسحورة: تجوّل في درب الغابة، والقِ نظرة تحت أشجار الكنوز، وكن أول من يخبر الملك أين يختبئ كنزه.",
+      "game_logic_rules": "اثنا عشر كنزاً مخبأة، واحد تحت كل من أشجار الكنوز الاثنتي عشرة على الدرب — الأشجار عند المربعات 2 و4 و6 وهكذا حتى 24 — والملك يعلن أي كنز يبحث عنه. في دورك، ارمِ وتحرّك بذلك العدد من المربعات نحو القلعة عند المربع 25؛ ورمية تحملك إلى ما بعد القلعة تتركك حيث أنت. فإذا نزلت على شجرة تعلّمت سراً أي كنز يرقد تحتها. وبلوغك القلعة يتيح لك في دورك، بدل الرمي، أن تعلن شجرة: فإذا كان الكنز الذي يبحث عنه الملك تحتها، فزت فوراً؛ وإلا أُعدت إلى القرية عند المربع 0. وإن مرّت 400 دور، تعادلت المباراة.",
+      "game_ui_rules": "يُظهر اللوح مربع كل شخص، والكنز الذي يبحث عنه الملك، والأشجار التي ألقيت نظرة تحتها — وحدك ترى ما وجدته. وعند القلعة تتيح لك الأزرار تسمية شجرة.",
+      "tutorial_strings": {
+        "A wrong announcement at the castle walks you all the way home.": "الإعلان الخاطئ عند القلعة يعيدك سيراً إلى البيت.",
+        "How to play": "كيفية اللعب"
+      },
+      "client_strings": {
+        "announce_label": "أعلن الشجرة عند {n}",
+        "draw": "إنه تعادل.",
+        "go_word": "ارمِ",
+        "item_names": "التاج|الكأس|الخاتم|المفتاح|القيثارة|المرآة|الجوهرة|السيف|الجرس|الكتاب|الناي|العصا",
+        "pos_label": "{name}: {n}",
+        "saw_label": "تحت الشجرة عند {n}: {thing}",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "target_label": "الملك يبحث عن {thing}",
+        "title": "الغابة المسحورة",
+        "waiting_for": "في انتظار {name}.",
+        "wins": "{name} يفوز!",
+        "your_move": "دورك."
+      }
+    },
+    "de": {
+      "display_name": "Enchanted Forest",
+      "short_description": "Enchanted Forest: Wandere den Waldweg entlang, schaue unter die Schatzbäume und sage dem König als Erster, wo sein Schatz sich versteckt.",
+      "game_logic_rules": "Zwölf Schätze sind versteckt, einer unter jedem der zwölf Schatzbäume am Weg — den Bäumen auf den Feldern 2, 4, 6 und so weiter bis 24 — und der König verkündet, welchen Schatz er sucht. Würfle in deinem Zug und ziehe so viele Felder zum Schloss auf Feld 25; ein Wurf, der dich über das Schloss hinaus trüge, lässt dich, wo du bist. Landest du auf einem Baum, erfährst du privat, welcher Schatz darunter liegt. Erreiche das Schloss, und du darfst in deinem Zug statt zu würfeln einen Baum ansagen: Liegt der Schatz, den der König sucht, darunter, gewinnst du sofort; wenn nicht, wirst du ins Dorf auf Feld 0 zurückgeschickt. Vergehen 400 Züge, ist die Partie unentschieden.",
+      "game_ui_rules": "Das Brett zeigt das Feld jedes Spielers, den Schatz, den der König sucht, und die Bäume, unter die du geschaut hast — nur du siehst deine Funde. Am Schloss lassen dich Knöpfe einen Baum nennen.",
+      "tutorial_strings": {
+        "A wrong announcement at the castle walks you all the way home.": "Eine falsche Ansage am Schloss schickt dich zu Fuß den ganzen Weg nach Hause.",
+        "How to play": "So wird gespielt"
+      },
+      "client_strings": {
+        "announce_label": "Den Baum bei {n} ansagen",
+        "draw": "Unentschieden.",
+        "go_word": "Würfeln",
+        "item_names": "die Krone|der Kelch|der Ring|der Schlüssel|die Harfe|der Spiegel|das Juwel|das Schwert|die Glocke|das Buch|die Flöte|der Zauberstab",
+        "pos_label": "{name}: {n}",
+        "saw_label": "Unter dem Baum bei {n}: {thing}",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "target_label": "Der König sucht {thing}",
+        "title": "Enchanted Forest",
+        "waiting_for": "Warten auf {name}.",
+        "wins": "{name} gewinnt!",
+        "your_move": "Du bist dran."
+      }
+    },
+    "es": {
+      "display_name": "Enchanted Forest",
+      "short_description": "Enchanted Forest: recorre el sendero del bosque, mira bajo los árboles del tesoro, y sé el primero en decirle al rey dónde se esconde su tesoro.",
+      "game_logic_rules": "Doce tesoros están escondidos, uno bajo cada uno de los doce árboles del tesoro del sendero — los árboles en las casillas 2, 4, 6 y así hasta la 24 — y el rey anuncia qué tesoro busca. En tu turno, tira y avanza tantas casillas hacia el castillo en la casilla 25; una tirada que te llevara más allá del castillo te deja donde estás. Si caes en un árbol, aprendes en privado qué tesoro yace bajo él. Llega al castillo y en tu turno puedes, en vez de tirar, anunciar un árbol: si el tesoro que el rey busca está bajo él, ganas al instante; si no, te envían de vuelta a la aldea en la casilla 0. Si pasan 400 turnos, la partida es tablas.",
+      "game_ui_rules": "El tablero muestra la casilla de cada uno, el tesoro que busca el rey, y los árboles que has mirado — solo tú ves tus hallazgos. En el castillo, los botones te dejan nombrar un árbol.",
+      "tutorial_strings": {
+        "A wrong announcement at the castle walks you all the way home.": "Un anuncio equivocado en el castillo te hace volver a casa andando.",
+        "How to play": "Cómo jugar"
+      },
+      "client_strings": {
+        "announce_label": "Anuncia el árbol en {n}",
+        "draw": "Es un empate.",
+        "go_word": "Tirar",
+        "item_names": "la corona|la copa|el anillo|la llave|el arpa|el espejo|la joya|la espada|la campana|el libro|la flauta|la varita",
+        "pos_label": "{name}: {n}",
+        "saw_label": "Bajo el árbol en {n}: {thing}",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "target_label": "El rey busca {thing}",
+        "title": "Enchanted Forest",
+        "waiting_for": "Esperando a {name}.",
+        "wins": "¡{name} gana!",
+        "your_move": "Tu turno."
+      }
+    },
+    "fr": {
+      "display_name": "Enchanted Forest",
+      "short_description": "Enchanted Forest : parcourez le sentier de la forêt, regardez sous les arbres aux trésors, et soyez le premier à dire au roi où se cache son trésor.",
+      "game_logic_rules": "Douze trésors sont cachés, un sous chacun des douze arbres aux trésors du sentier — les arbres aux cases 2, 4, 6 et ainsi de suite jusqu'à 24 — et le roi annonce quel trésor il cherche. À votre tour, lancez et avancez d'autant de cases vers le château à la case 25 ; un lancer qui vous emmènerait au-delà du château vous laisse où vous êtes. Atterrissez sur un arbre et vous apprenez en privé quel trésor gît dessous. Atteignez le château et à votre tour vous pouvez, au lieu de lancer, annoncer un arbre : si le trésor que cherche le roi est dessous, vous gagnez aussitôt ; sinon, vous êtes renvoyé au village à la case 0. Si 400 tours passent, la partie est nulle.",
+      "game_ui_rules": "Le plateau montre la case de chacun, le trésor que cherche le roi, et les arbres que vous avez regardés — vous seul voyez vos trouvailles. Au château, des boutons vous laissent nommer un arbre.",
+      "tutorial_strings": {
+        "A wrong announcement at the castle walks you all the way home.": "Une mauvaise annonce au château vous ramène à pied jusqu'à la maison.",
+        "How to play": "Comment jouer"
+      },
+      "client_strings": {
+        "announce_label": "Annoncer l'arbre en {n}",
+        "draw": "Match nul.",
+        "go_word": "Lancer",
+        "item_names": "la couronne|la coupe|l'anneau|la clé|la harpe|le miroir|le joyau|l'épée|la cloche|le livre|la flûte|la baguette",
+        "pos_label": "{name} : {n}",
+        "saw_label": "Sous l'arbre en {n} : {thing}",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "target_label": "Le roi cherche {thing}",
+        "title": "Enchanted Forest",
+        "waiting_for": "En attente de {name}.",
+        "wins": "{name} gagne !",
+        "your_move": "À vous de jouer."
+      }
+    },
+    "hi": {
+      "display_name": "जादुई वन",
+      "short_description": "जादुई वन: जंगल के रास्ते पर घूमें, खज़ाने वाले पेड़ों के नीचे झाँकें, और सबसे पहले राजा को बताएँ कि उनका खज़ाना कहाँ छिपा है।",
+      "game_logic_rules": "बारह खज़ाने छिपे हैं, रास्ते के बारह खज़ाने वाले पेड़ों में से हर एक के नीचे एक — पेड़ खाने 2, 4, 6 और इसी तरह 24 तक — और राजा घोषणा करते हैं कि वे कौन-सा खज़ाना खोज रहे हैं। अपनी बारी पर पासा फेंकें और खाने 25 पर स्थित महल की ओर उतने खाने बढ़ें; ऐसा फेंक जो आपको महल से आगे ले जाए, आपको वहीं छोड़ देता है। किसी पेड़ पर उतरने पर आपको निजी तौर पर पता चलता है कि उसके नीचे कौन-सा खज़ाना है। महल पहुँचें और अपनी बारी पर आप फेंकने के बजाय किसी पेड़ की घोषणा कर सकते हैं: यदि राजा जो खज़ाना खोज रहे हैं वह उसके नीचे हो, तो आप तुरंत जीतते हैं; यदि नहीं, तो आपको खाने 0 पर गाँव वापस भेज दिया जाता है। यदि 400 बारी बीत जाएँ, तो खेल ड्रॉ होता है।",
+      "game_ui_rules": "बोर्ड हर किसी का खाना, राजा जो खज़ाना खोज रहे हैं, और वे पेड़ दिखाता है जिनके नीचे आपने झाँका है — केवल आप अपनी खोजें देखते हैं। महल पर बटन आपको एक पेड़ का नाम लेने देते हैं।",
+      "tutorial_strings": {
+        "A wrong announcement at the castle walks you all the way home.": "महल पर गलत घोषणा आपको पैदल घर तक ले जाती है।",
+        "How to play": "कैसे खेलें"
+      },
+      "client_strings": {
+        "announce_label": "{n} पर पेड़ की घोषणा करें",
+        "draw": "यह बराबरी है।",
+        "go_word": "पासा फेंकें",
+        "item_names": "मुकुट|प्याला|अंगूठी|चाबी|वीणा|दर्पण|रत्न|तलवार|घंटी|किताब|बाँसुरी|छड़ी",
+        "pos_label": "{name}: {n}",
+        "saw_label": "{n} पर पेड़ के नीचे: {thing}",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "target_label": "राजा {thing} खोज रहे हैं",
+        "title": "जादुई वन",
+        "waiting_for": "{name} की प्रतीक्षा है।",
+        "wins": "{name} जीता!",
+        "your_move": "आपकी बारी।"
+      }
+    },
+    "pt": {
+      "display_name": "Enchanted Forest",
+      "short_description": "Enchanted Forest: percorra o caminho da floresta, espreite sob as árvores do tesouro, e seja o primeiro a dizer ao rei onde o seu tesouro se esconde.",
+      "game_logic_rules": "Doze tesouros estão escondidos, um sob cada uma das doze árvores do tesouro do caminho — as árvores nas casas 2, 4, 6 e assim por diante até à 24 — e o rei anuncia que tesouro procura. Na sua vez, role e avance esse número de casas em direção ao castelo na casa 25; uma rolagem que o levasse além do castelo deixa-o onde está. Se cair numa árvore, aprende em privado que tesouro jaz sob ela. Chegue ao castelo e, na sua vez, pode, em vez de rolar, anunciar uma árvore: se o tesoro que o rei procura estiver sob ela, vence de imediato; se não, é enviado de volta à aldeia na casa 0. Se passarem 400 turnos, o jogo é empate.",
+      "game_ui_rules": "O tabuleiro mostra a casa de cada um, o tesouro que o rei procura, e as árvores que espreitou — só você vê os seus achados. No castelo, os botões deixam-no nomear uma árvore.",
+      "tutorial_strings": {
+        "A wrong announcement at the castle walks you all the way home.": "Um anúncio errado no castelo fá-lo voltar a pé para casa.",
+        "How to play": "Como jogar"
+      },
+      "client_strings": {
+        "announce_label": "Anunciar a árvore em {n}",
+        "draw": "É um empate.",
+        "go_word": "Rolar",
+        "item_names": "a coroa|o cálice|o anel|a chave|a harpa|o espelho|a joia|a espada|o sino|o livro|a flauta|a varinha",
+        "pos_label": "{name}: {n}",
+        "saw_label": "Sob a árvore em {n}: {thing}",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "target_label": "O rei procura {thing}",
+        "title": "Enchanted Forest",
+        "waiting_for": "Aguardando {name}.",
+        "wins": "{name} vence!",
+        "your_move": "Sua vez."
+      }
+    },
+    "zh": {
+      "display_name": "魔法森林",
+      "short_description": "魔法森林：沿着林间小路前行，偷看宝藏树下的东西，率先告诉国王他的宝藏藏在哪里。",
+      "game_logic_rules": "十二件宝藏被藏了起来，沿途十二棵宝藏树下各藏一件——宝藏树位于第 2、4、6 格，以此类推直到第 24 格——国王会宣布他要寻找哪件宝藏。轮到你时，掷骰子并朝位于第 25 格的城堡前进相应格数；若掷出的点数会让你越过城堡，你就留在原地。落在树上，你就能私下得知树下藏的是哪件宝藏。到达城堡后，在你的回合中可以不掷骰子，转而宣布一棵树：如果国王寻找的宝藏就在那棵树下，你立即获胜；如果不在，你会被送回位于第 0 格的村庄。若 400 个回合过去，则平局。",
+      "game_ui_rules": "棋盘显示每个人的位置、国王寻找的宝藏，以及你偷看过的树——只有你能看到自己的发现。在城堡处，按钮可以让你说出一棵树。",
+      "tutorial_strings": {
+        "A wrong announcement at the castle walks you all the way home.": "在城堡宣布错误，你就得一路走回家。",
+        "How to play": "玩法"
+      },
+      "client_strings": {
+        "announce_label": "宣布{n}号树",
+        "draw": "平局。",
+        "go_word": "掷骰",
+        "item_names": "王冠|高脚杯|戒指|钥匙|竖琴|镜子|宝石|宝剑|铃铛|书|长笛|魔杖",
+        "pos_label": "{name}：{n}",
+        "saw_label": "在{n}号树下：{thing}",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "target_label": "国王在寻找{thing}",
+        "title": "魔法森林",
+        "waiting_for": "等待{name}。",
+        "wins": "{name}获胜！",
+        "your_move": "轮到你了。"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-enchanted_forest",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 635,
+      "height": 795
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 635,
+        "height": 795,
+        "color": "#29483e",
+        "line_color": "#57778c"
+      }
+    ],
+    "piece_types": {
+      "glyph": {
+        "shape": "rect",
+        "width": 51,
+        "height": 51,
+        "color": "#e4c89b",
+        "font_size": 30,
+        "text_color": "#293548"
+      },
+      "keyboard": {
+        "shape": "rect",
+        "width": 47,
+        "height": 47,
+        "color": "#b7cfe0",
+        "font_size": 28,
+        "text_color": "#293548"
+      },
+      "object": {
+        "shape": "rect",
+        "width": 66,
+        "height": 66,
+        "color": "#e4d4ab",
+        "font_size": 39,
+        "text_color": "#293548"
+      },
+      "waypoint": {
+        "shape": "circle",
+        "width": 36,
+        "height": 36,
+        "color": "#a8b7a4",
+        "font_size": 21,
+        "text_color": "#263138"
+      },
+      "tree": {
+        "shape": "circle",
+        "width": 46,
+        "height": 46,
+        "color": "#48755f",
+        "font_size": 27,
+        "text_color": "#fce4b6"
+      },
+      "castle": {
+        "shape": "rect",
+        "width": 46,
+        "height": 46,
+        "color": "#d3b384",
+        "font_size": 27,
+        "text_color": "#293548"
+      },
+      "slot_a": {
+        "shape": "rect",
+        "width": 49,
+        "height": 49,
+        "color": "#43596e",
+        "font_size": 29,
+        "text_color": "#231f27"
+      },
+      "slot_b": {
+        "shape": "rect",
+        "width": 49,
+        "height": 49,
+        "color": "#3a5065",
+        "font_size": 29,
+        "text_color": "#231f27"
+      },
+      "atom": {
+        "shape": "rect",
+        "width": 49,
+        "height": 49,
+        "color": "#dd917e",
+        "font_size": 29,
+        "text_color": "#233140"
+      },
+      "mark": {
+        "shape": "rect",
+        "width": 49,
+        "height": 49,
+        "color": "#efd1a0",
+        "font_size": 29,
+        "text_color": "#233140"
+      },
+      "edge": {
+        "shape": "circle",
+        "width": 32,
+        "height": 32,
+        "color": "#6d8a9f",
+        "font_size": 19,
+        "text_color": "#202d38"
+      },
+      "observed": {
+        "shape": "circle",
+        "width": 33,
+        "height": 33,
+        "color": "#e4cf99",
+        "font_size": 19,
+        "text_color": "#233140"
+      },
+      "pawn_0": {
+        "shape": "circle",
+        "width": 21,
+        "height": 21,
+        "color": "#f5bd7c",
+        "font_size": 12,
+        "text_color": "#231f27"
+      },
+      "pawn_1": {
+        "shape": "circle",
+        "width": 21,
+        "height": 21,
+        "color": "#92cbe2",
+        "font_size": 12,
+        "text_color": "#231f27"
+      },
+      "pawn_2": {
+        "shape": "circle",
+        "width": 21,
+        "height": 21,
+        "color": "#b8aae0",
+        "font_size": 12,
+        "text_color": "#231f27"
+      },
+      "pawn_3": {
+        "shape": "circle",
+        "width": 21,
+        "height": 21,
+        "color": "#d7908a",
+        "font_size": 12,
+        "text_color": "#231f27"
+      }
+    },
+    "strings": {
+      "title": "Enchanted Forest",
+      "your_move": "Your move.",
+      "waiting_for": "Waiting for {name}.",
+      "wins": "{name} wins!",
+      "go_word": "Roll",
+      "pos_label": "{name}: {n}",
+      "item_names": "the crown|the goblet|the ring|the key|the harp|the mirror|the jewel|the sword|the bell|the book|the flute|the wand",
+      "target_label": "The king seeks {thing}",
+      "saw_label": "Under the tree at {n}: {thing}",
+      "announce_label": "Announce the tree at {n}",
+      "draw": "It's a draw.",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"forest\", \"items\": [\"🍎\", \"⚽\", \"🧤\", \"🔑\", \"📕\", \"✏️\", \"🧸\", \"☂️\", \"🥄\", \"🧦\", \"🧢\", \"🪥\", \"🍋\", \"🍌\", \"🎸\", \"📎\", \"🧲\", \"🥕\", \"🔔\", \"🎲\", \"🪁\", \"🪮\", \"🧵\", \"🖍\"], \"treasures\": [\"♛\", \"♜\", \"◇\", \"⚿\", \"♫\", \"◉\", \"◆\", \"⚔\", \"♟\", \"▤\", \"♪\", \"✦\"]};\nconst WORDS = {\"title\": \"Enchanted Forest\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"go_word\": \"Roll\", \"pos_label\": \"{name}: {n}\", \"item_names\": \"the crown|the goblet|the ring|the key|the harp|the mirror|the jewel|the sword|the bell|the book|the flute|the wand\", \"target_label\": \"The king seeks {thing}\", \"saw_label\": \"Under the tree at {n}: {thing}\", \"announce_label\": \"Announce the tree at {n}\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const input = message.event;\n    const event = input?.type === 'tap' ? input.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const ghost = mode === 'ghost';\n    const memory = mode === 'memory';\n    const forest = mode === 'forest';\n    const seat = view.to_move ?? view.seat;\n    const active = state.status === 'ongoing' && !state.replay && state.acting_for_player_index === seat;\n    const over = state.status === 'over' || view.over || view.winner != null || view.draw || view.winners?.length;\n    const key = state.move_count + ':' + seat;\n    let selected = active && previous?.key === key ? previous.selected : [];\n    let guessing = active && previous?.key === key ? previous.guessing : false;\n    let answer = active && previous?.key === key ? previous.answer : '';\n    if (active && input?.type === 'change' && input.id === 'word') answer = String(input.value).slice(0,30);\n    if (active && event === 'guess_mode') guessing = true;\n    if (event === 'cancel_guess') {\n      guessing = false;\n      selected = [];\n    }\n    const pick = /^(?:guess_cell|recall)_(\\d+)$/.exec(event);\n    if (active && pick && (memory || guessing)) {\n      const index = Number(pick[1]);\n      if (selected.includes(index)) selected = selected.filter(item=>item!==index);\n      else if (selected.length < (memory ? 8 : 4)) selected = [...selected,index];\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const t = (key,args={}) => strings[key].replace(/\\{(\\w+)\\}/g,(_, name)=>args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0,14).join(''));\n    const scene = {labels:[],pieces:[],targets:[],controls:[],paths:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color='#f2e9df') => scene.labels.push({id,text,x,y,font_size,color});\n    const piece = (id,type,x,y,text,chosen=false,aria_label) => scene.pieces.push({\n      id,type,board:'main',position:{x,y},text,selected:chosen,...(aria_label ? {aria_label} : {}),\n    });\n    const target = (id,x,y,aria_label,move,size=44) => {\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#eedfa466',\n        hit_area:{x:-size/2,y:-size/2,width:size,height:size}});\n      if (move) moves.set(id,move);\n    };\n    const control = (id,label,move,disabled=false) => {\n      scene.controls.push({id,kind:'button',label,disabled});\n      if (move && !disabled) moves.set(id,move);\n    };\n    label('heading',t('title'),24,18,32);\n    if (ghost) {\n      const puzzle = view.challenge;\n      const status = over ? t('player_wins',{name:names[view.winner]}) :\n        puzzle ? active ? t('challenged',{name:names[puzzle.by]}) : t('waiting_answer',{name:names[seat]}) :\n          active ? t(view.fragment ? 'your_turn':'your_turn_first') : t('waiting',{name:names[seat]});\n      label('status',status,24,60,17,'#c8d8ef');\n      label('round',t('meta',{round:view.round}),24,96,16,'#ecce96');\n      view.letters.forEach((amount,i)=>{\n        const x = 27 + (i%3)*208, y=134+Math.floor(i/3)*52;\n        label('player_'+i,names[i],x,y,16,i===seat ? '#f7d99c':'#d1e1e7');\n        label('tally_'+i,'GHOST'.slice(0,amount).padEnd(5,'·'),x,y+22,19,amount===5 ? '#e99b91':'#bdcedb');\n      });\n      const word = view.fragment.toUpperCase();\n      if (word.length) {\n        const visible = word.length > 20 ? '…' + word.slice(-19) : word;\n        Array.from(visible).forEach((chr,i)=>piece('fragment_'+i,'glyph',\n          42+(i%10)*60,285+Math.floor(i/10)*58,chr));\n      } else label('empty',t('empty_fragment'),25,272,18,'#c8d8ef');\n      if (view.last) {\n        const last = view.last;\n        label('last',t('last_'+last.reason,{name:names[last.loser],word:last.word}),24,397,16,'#ecce96');\n      }\n      if (active && !over && puzzle) {\n        scene.controls.push({id:'word',kind:'text',label:t('word_placeholder'),value:answer});\n        control('answer',t('answer'),{word:answer.trim()},!/^[a-z]{1,30}$/i.test(answer.trim()));\n        control('give_up',t('give_up'),{give_up:true});\n      } else if (active && !over) {\n        Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ').forEach((chr,i)=>{\n          const x=46+(i%9)*67, y=455+Math.floor(i/9)*54;\n          piece('letter_'+chr,'keyboard',x,y,chr);\n          target('write_'+chr.toLowerCase(),x,y,chr,{letter:chr.toLowerCase()});\n        });\n        if (word.length) control('challenge',t('challenge'),{challenge:true});\n      }\n    } else if (memory) {\n      const showing = view.tray.length > 0;\n      const winners = view.winners.map(i=>names[i]).join(' · ');\n      const status = over ? t('winners',{names:winners}) : showing ?\n        t('memorize') : active ? t('recall_prompt') : t('turn',{name:names[seat]});\n      label('status',status,24,62,19,'#c8d8ef');\n      view.scores.forEach((score,i)=>{\n        const x=25+(i%4)*154, y=110+47*Math.floor(i/4);\n        label('player_'+i,names[i],x,y,15,i===seat ? '#f7d99c':'#d1e1e7');\n        if (score>=0) label('points_'+i,t('points',{n:score}),x,y+18,14,'#c8d8ef');\n      });\n      if (showing) {\n        view.tray.forEach((item,i)=>piece('object_'+i,'object',82+(i%4)*151,310+Math.floor(i/4)*100,BOARD.items[item]));\n        if (active && !over) control('ready',t('ready'),{ready:true});\n      } else if (active && !over) {\n        BOARD.items.forEach((icon,i)=>{\n          const x=70+(i%6)*102, y=282+Math.floor(i/6)*83;\n          piece('object_'+i,'object',x,y,icon,selected.includes(i));\n          target('recall_'+i,x,y,icon,null,62);\n        });\n        label('selected',t('memory_count',{n:selected.length}),25,590,17,'#ecce96');\n        control('recall_submit',t('recall'),{recall:selected});\n      }\n    } else if (forest) {\n      const items = t('item_names').split('|');\n      const symbols = BOARD.treasures;\n      const known = new Map(view.seen);\n      const status = over ? view.winner != null ? t('wins',{name:names[view.winner]}) : t('draw') :\n        active ? t('your_move') : t('waiting_for',{name:names[seat]});\n      label('status',status,24,60,19,'#c8d8ef');\n      label('target',t('target_label',{thing:items[view.target]}),24,98,19,'#f0d294');\n      const coords = i => [73+(Math.floor(i/6)%2 ? 5-i%6 : i%6)*98,175+Math.floor(i/6)*96];\n      scene.paths.push({id:'trail',points:Array.from({length:26},(_,i)=>{\n        const [x,y] = coords(i); return {x,y};\n      }),width:6,color:'#a5aa7a'});\n      for (let i=0;i<26;i++){\n        const [x,y]=coords(i);\n        const tree = i>=2 && i<=24 && i%2===0;\n        piece('step_'+i,tree?'tree':i===25?'castle':'waypoint',x,y,\n          known.has(i) ? symbols[known.get(i)] : tree ? '♠' : i===25 ? '♜' : String(i));\n      }\n      view.pos.forEach((cell,i)=>{\n        const [x,y]=coords(cell);\n        piece('pawn_'+i,'pawn_'+i,x-19+i*12,y+24,String(i+1));\n      });\n      if (active && !over) for (const move of view.options) {\n        if (move.go) control('roll',t('go_word'),move);\n        else {\n          const [x,y]=coords(move.announce);\n          target('tree_'+move.announce,x,y,t('announce_label',{n:move.announce}),move);\n        }\n      }\n      const clues = [...known.entries()];\n      clues.forEach(([cell,treasure],i)=>label('clue_'+cell,t('saw_label',{n:cell,thing:items[treasure]}),\n        24+(i%2)*311,645+Math.floor(i/2)*22,14,'#e2e2c1'));\n    } else {\n      const status = over ? view.winner != null ? t('wins',{name:names[view.winner]}) : t('draw') :\n        active ? t('your_move',{name:names[seat]}) : t('waiting_for',{names:names[seat]});\n      label('status',status,24,61,18,'#c8d8ef');\n      label('hint',t(guessing ? 'guess_hint':'fire_hint'),24,92,15,'#ecce96');\n      label('ray_count',t('rays_count',{count:view.history.length}),24,124,16,'#c8d8ef');\n      const name = i => 'ABCDEFGH'[i%8]+(8-Math.floor(i/8));\n      for (let i=0;i<64;i++){\n        const x=131+i%8*52, y=218+Math.floor(i/8)*52;\n        const atom = view.atoms?.includes(i);\n        const picked = selected.includes(i);\n        piece('square_'+i,atom ? 'atom' : picked ? 'mark' : (i+Math.floor(i/8))%2?'slot_a':'slot_b',\n          x,y,atom ? '✦' : picked ? '×' : '',picked,t(atom ? 'atom_revealed':'square',{name:name(i)}));\n        if (active && !over && guessing) target('guess_cell_'+i,x,y,t('guess_pick',{name:name(i)}),null,43);\n      }\n      const observed = new Map();\n      const pairs = new Map();\n      for (const shot of view.history) {\n        const {entry,outcome} = shot;\n        if (outcome.kind==='exit') {\n          const link = [entry,outcome.exit].sort((a,b)=>a-b).join(':');\n          if (!pairs.has(link)) pairs.set(link,String(pairs.size+1));\n          const tag = pairs.get(link);\n          observed.set(entry,tag);\n          observed.set(outcome.exit,tag);\n        } else observed.set(entry,outcome.kind==='hit'?'×':'↶');\n      }\n      const fired = view.history.map(shot=>shot.entry);\n      for (let i=0;i<32;i++){\n        const offset=(i%8)*52, side=Math.floor(i/8);\n        const [x,y]=[[131+offset,163],[548,218+offset],[131+offset,634],[76,218+offset]][side];\n        piece('edge_'+i,observed.has(i)?'observed':'edge',x,y,observed.get(i)??['↓','←','↑','→'][side]);\n        if (active && !over && !guessing && !fired.includes(i))\n          target('fire_'+i,x,y,t('fire_entry',{entry:i+1}),{fire:i},34);\n      }\n      if (active && !over && !guessing) control('guess_mode',t('guess_button'));\n      if (active && !over && guessing) {\n        control('confirm_guess',t('confirm_guess',{count:selected.length}),{guess:selected},selected.length!==4);\n        control('cancel_guess',t('cancel'));\n      }\n    }\n    const move = active && !over ? moves.get(event) : null;\n    return {scene,local_state:{key,selected,guessing,answer},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}

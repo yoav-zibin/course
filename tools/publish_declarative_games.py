@@ -334,6 +334,25 @@ def _segment_event(ui, message, frame, move):
     return frame if frame.get("make_move") == move else None
 
 
+def _marked_items_event(ui, message, frame, move):
+    """Select the actual board targets in order and press the visible submit button."""
+    available = offered_events(frame["scene"])
+    if "recall" in move and {"type": "tap", "id": "recall_submit"} in available:
+        ids = [*(f"recall_{item}" for item in move["recall"]), "recall_submit"]
+    elif (isinstance(move.get("guess"), list)
+          and {"type": "tap", "id": "guess_mode"} in available):
+        ids = ["guess_mode", *(f"guess_cell_{item}" for item in move["guess"]), "confirm_guess"]
+    else:
+        return None
+    for ident in ids:
+        event = {"type": "tap", "id": ident}
+        if event not in offered_events(frame["scene"]):
+            return None
+        frame = ui.reduce({"type": "ui_event", "event": event,
+                           "state_changed": message}, frame.get("local_state"))
+    return frame if frame.get("make_move") == move else None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -342,6 +361,10 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     best-first search over distinct local states. Events whose IDs mention the
     move's values are tried first; the reducer must still emit the exact move.
     """
+    if isinstance(move, dict) and ("recall" in move or isinstance(move.get("guess"), list)):
+        result = _marked_items_event(ui, message, frame, move)
+        if result is not None:
+            return result
     if (isinstance(move, dict) and isinstance(move.get("word"), str)
             and (message.get("view") or {}).get("mode") == "boggle"):
         return _boggle_match_event(ui, message, frame, move["word"])
