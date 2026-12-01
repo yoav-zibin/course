@@ -1,0 +1,78 @@
+"""Rebuild the portable stack, insertion, and marble boards."""
+import argparse
+import json
+
+from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
+
+GAMES = {"tzaar": "tzaar", "dvonn": "dvonn", "gipf": "gipf", "zertz": "zertz"}
+TEXT = {
+    "board_draw": STRINGS["board_draw"],
+    "push_direction": ("Push in direction {arrow}", "Empujar en dirección {arrow}",
+                       "Pousser dans la direction {arrow}", "In Richtung {arrow} schieben",
+                       "Empurrar na direção {arrow}", "向 {arrow} 推入", "{arrow} दिशा में धकेलें", "ادفع في اتجاه {arrow}"),
+    "select_stack": ("Select stack {n}", "Seleccionar pila {n}", "Sélectionner la pile {n}",
+                     "Stapel {n} auswählen", "Selecionar pilha {n}", "选择棋叠 {n}", "ढेर {n} चुनें", "اختر الكومة {n}"),
+    "clear_selection": ("Clear selection", "Borrar selección", "Effacer la sélection", "Auswahl aufheben",
+                        "Limpar seleção", "取消选择", "चयन हटाएँ", "امسح التحديد"),
+}
+
+
+def rebuild(package, mode, source):
+    radius = 4 if mode in {"gipf", "tzaar"} else 3
+    coordinates = [(q, r) for r in range(-radius, radius+1) for q in range(-radius, radius+1)
+                   if abs(q+r) <= radius]
+    if mode == "tzaar":
+        coordinates = sorted(qr for qr in coordinates if qr != (0, 0))
+    positions = {(q, r): i for i, (q, r) in enumerate(coordinates)}
+    points = [{"x": 309 + 58*(q+r/2), "y": 42 + (radius+r)*50} for q, r in coordinates]
+    neighbors = [[positions.get((q+dq,r+dr),-1) for dq,dr in ((1,0),(-1,0),(0,1),(0,-1),(1,-1),(-1,1))]
+                 for q,r in coordinates]
+    cells = [
+        {"id": str(i), **point, "color": "#486861" if mode == "gipf" and
+         max(abs(q),abs(r),abs(q+r)) == radius else "#31534f"}
+        for i, ((q,r),point) in enumerate(zip(coordinates,points,strict=True))
+    ]
+    height = 120+2*radius*50+84+(65 if mode in {"zertz","tzaar"} else 8)
+    settings = {"mode":mode, "height":height, "points":points, "neighbors":neighbors}
+    types = {
+        "stone_0": piece("circle", 42, "#edca8c", "#283b34"),
+        "stone_1": piece("circle", 42, "#a2d4de", "#283b34"),
+        "stone_2": piece("circle", 42, "#d67672", "#fff0e6"),
+        "anchor": piece("circle", 13, "#e98b87", "#fff0e6"),
+        "arrow": piece("circle", 24, "#f6dc8b", "#304943"),
+        "ring": {**piece("circle", 48, "#4f7670"), "border_color":"#8ab7a6"},
+        "hole": piece("hex", 49, "#203b39"),
+        "marble_1": {**piece("circle", 35, "#fbf1cc"), "border_color":"#a9875f"},
+        "marble_2": {**piece("circle", 35, "#a6bcc1"), "border_color":"#405d64"},
+        "marble_3": {**piece("circle", 35, "#354552"), "border_color":"#688f9a"},
+    }
+    english = package["declarative_ui"]["strings"]
+    for i, locale in enumerate(LOCALES):
+        strings = english if i == 0 else package["translations"][locale]["client_strings"]
+        strings.update({key: labels[i] for key, labels in TEXT.items()})
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": 618, "height": height},
+        "boards": [
+            {"id":"background","kind":"free","x":0,"y":0,"width":618,"height":height,
+             "color":"#223c3a","line_color":"#3b5c57"},
+            {"id":"main","kind":"hex","x":0,"y":115,"width":618,"height":2*radius*50+84,
+             "columns":10,"rows":2*radius+1,"color":"#294641","line_color":"#5f8579","cells":cells},
+        ],
+        "piece_types": types, "strings": english,
+        "ui_code": f"const BOARD = {json.dumps(settings)};\n"
+                   f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games", nargs="*", default=list(GAMES))
+    args = parser.parse_args()
+    source = (PACKAGES / "archived_hex_stacks_ui.js").read_text(encoding="utf-8")
+    for kind in args.games:
+        if kind not in GAMES:
+            parser.error(f"Unknown game: {kind}")
+        path = PACKAGES / f"{kind}.json"
+        package = json.loads(path.read_text(encoding="utf-8"))
+        rebuild(package, GAMES[kind], source)
+        path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -1,0 +1,3916 @@
+{
+  "name": "DVONN",
+  "description": "DVONN: stacks leap exactly their own height and pile onto each other, while anything cut off from the red DVONN pieces falls off the board.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": true,
+  "alternative_names": [],
+  "rules": "The board starts completely filled: single pieces of both colours, with three neutral red DVONN pieces among them. A stack belongs to whoever owns its top piece. On your turn, take one of your stacks and move it in a straight line by exactly as many points as it has pieces — one, two, three or more — landing on top of another stack; it may pass over anything on the way. Red pieces inside a stack stay in it and move with it. After every move, any stack that is no longer connected, through neighbouring stacks, to a stack containing a red piece is removed from the board. If you have no stack that can move, you pass; when both players pass in a row, the game ends and the player whose stacks hold more pieces in total wins, ties drawn. A red-topped stack belongs to nobody and never moves. 300 plies is the limit.",
+  "ui_instructions": "Each hex shows the top piece of its stack: filled dots are the first player's pieces, rings the second player's, diamonds the DVONN pieces; a small number in the corner counts a stack's height. On your turn, drag one of your stacks onto a highlighted hex, or tap the stack and then tap the highlighted hex. Drop it anywhere else and it slides back. If none of your stacks can move, a pass chip appears under the board (tapping the board passes too). The status line names whose turn it is or who won. Keep it readable on phones, tablets and laptops, in both orientations.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "A lone piece hops one point and lands on its neighbour.",
+        "expected_state": {
+          "cells": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "aa",
+            "x",
+            "b",
+            "a",
+            "b",
+            "",
+            "b",
+            "a",
+            "b"
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 1,
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "cells": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "aa",
+            "x",
+            "b",
+            "a",
+            "b",
+            "",
+            "b",
+            "a",
+            "b"
+          ],
+          "score": [
+            17,
+            17
+          ],
+          "seat": 1,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 1,
+          "plies_left": 299,
+          "options": [
+            {
+              "from": 1,
+              "to": 2,
+              "pass": false
+            },
+            {
+              "from": 1,
+              "to": 0,
+              "pass": false
+            },
+            {
+              "from": 1,
+              "to": 6,
+              "pass": false
+            },
+            {
+              "from": 1,
+              "to": 5,
+              "pass": false
+            },
+            {
+              "from": 3,
+              "to": 2,
+              "pass": false
+            },
+            {
+              "from": 3,
+              "to": 8,
+              "pass": false
+            },
+            {
+              "from": 3,
+              "to": 7,
+              "pass": false
+            },
+            {
+              "from": 5,
+              "to": 6,
+              "pass": false
+            },
+            {
+              "from": 5,
+              "to": 4,
+              "pass": false
+            },
+            {
+              "from": 5,
+              "to": 11,
+              "pass": false
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "pass": false
+            },
+            {
+              "from": 5,
+              "to": 1,
+              "pass": false
+            },
+            {
+              "from": 5,
+              "to": 10,
+              "pass": false
+            },
+            {
+              "from": 8,
+              "to": 7,
+              "pass": false
+            },
+            {
+              "from": 8,
+              "to": 14,
+              "pass": false
+            },
+            {
+              "from": 8,
+              "to": 3,
+              "pass": false
+            },
+            {
+              "from": 8,
+              "to": 13,
+              "pass": false
+            },
+            {
+              "from": 10,
+              "to": 11,
+              "pass": false
+            },
+            {
+              "from": 10,
+              "to": 9,
+              "pass": false
+            },
+            {
+              "from": 10,
+              "to": 17,
+              "pass": false
+            },
+            {
+              "from": 10,
+              "to": 4,
+              "pass": false
+            },
+            {
+              "from": 10,
+              "to": 5,
+              "pass": false
+            },
+            {
+              "from": 10,
+              "to": 16,
+              "pass": false
+            },
+            {
+              "from": 12,
+              "to": 13,
+              "pass": false
+            },
+            {
+              "from": 12,
+              "to": 11,
+              "pass": false
+            },
+            {
+              "from": 12,
+              "to": 19,
+              "pass": false
+            },
+            {
+              "from": 12,
+              "to": 6,
+              "pass": false
+            },
+            {
+              "from": 12,
+              "to": 7,
+              "pass": false
+            },
+            {
+              "from": 12,
+              "to": 18,
+              "pass": false
+            },
+            {
+              "from": 14,
+              "to": 13,
+              "pass": false
+            },
+            {
+              "from": 14,
+              "to": 21,
+              "pass": false
+            },
+            {
+              "from": 14,
+              "to": 8,
+              "pass": false
+            },
+            {
+              "from": 14,
+              "to": 20,
+              "pass": false
+            },
+            {
+              "from": 16,
+              "to": 17,
+              "pass": false
+            },
+            {
+              "from": 16,
+              "to": 15,
+              "pass": false
+            },
+            {
+              "from": 16,
+              "to": 23,
+              "pass": false
+            },
+            {
+              "from": 16,
+              "to": 9,
+              "pass": false
+            },
+            {
+              "from": 16,
+              "to": 10,
+              "pass": false
+            },
+            {
+              "from": 16,
+              "to": 22,
+              "pass": false
+            },
+            {
+              "from": 19,
+              "to": 20,
+              "pass": false
+            },
+            {
+              "from": 19,
+              "to": 18,
+              "pass": false
+            },
+            {
+              "from": 19,
+              "to": 26,
+              "pass": false
+            },
+            {
+              "from": 19,
+              "to": 12,
+              "pass": false
+            },
+            {
+              "from": 19,
+              "to": 13,
+              "pass": false
+            },
+            {
+              "from": 19,
+              "to": 25,
+              "pass": false
+            },
+            {
+              "from": 21,
+              "to": 20,
+              "pass": false
+            },
+            {
+              "from": 21,
+              "to": 14,
+              "pass": false
+            },
+            {
+              "from": 21,
+              "to": 27,
+              "pass": false
+            },
+            {
+              "from": 23,
+              "to": 24,
+              "pass": false
+            },
+            {
+              "from": 23,
+              "to": 22,
+              "pass": false
+            },
+            {
+              "from": 23,
+              "to": 29,
+              "pass": false
+            },
+            {
+              "from": 23,
+              "to": 16,
+              "pass": false
+            },
+            {
+              "from": 23,
+              "to": 17,
+              "pass": false
+            },
+            {
+              "from": 23,
+              "to": 28,
+              "pass": false
+            },
+            {
+              "from": 25,
+              "to": 26,
+              "pass": false
+            },
+            {
+              "from": 25,
+              "to": 24,
+              "pass": false
+            },
+            {
+              "from": 25,
+              "to": 31,
+              "pass": false
+            },
+            {
+              "from": 25,
+              "to": 18,
+              "pass": false
+            },
+            {
+              "from": 25,
+              "to": 19,
+              "pass": false
+            },
+            {
+              "from": 25,
+              "to": 30,
+              "pass": false
+            },
+            {
+              "from": 27,
+              "to": 26,
+              "pass": false
+            },
+            {
+              "from": 27,
+              "to": 20,
+              "pass": false
+            },
+            {
+              "from": 27,
+              "to": 21,
+              "pass": false
+            },
+            {
+              "from": 27,
+              "to": 32,
+              "pass": false
+            },
+            {
+              "from": 30,
+              "to": 31,
+              "pass": false
+            },
+            {
+              "from": 30,
+              "to": 29,
+              "pass": false
+            },
+            {
+              "from": 30,
+              "to": 35,
+              "pass": false
+            },
+            {
+              "from": 30,
+              "to": 24,
+              "pass": false
+            },
+            {
+              "from": 30,
+              "to": 25,
+              "pass": false
+            },
+            {
+              "from": 30,
+              "to": 34,
+              "pass": false
+            },
+            {
+              "from": 32,
+              "to": 31,
+              "pass": false
+            },
+            {
+              "from": 32,
+              "to": 26,
+              "pass": false
+            },
+            {
+              "from": 32,
+              "to": 27,
+              "pass": false
+            },
+            {
+              "from": 32,
+              "to": 36,
+              "pass": false
+            },
+            {
+              "from": 34,
+              "to": 35,
+              "pass": false
+            },
+            {
+              "from": 34,
+              "to": 29,
+              "pass": false
+            },
+            {
+              "from": 34,
+              "to": 30,
+              "pass": false
+            },
+            {
+              "from": 36,
+              "to": 35,
+              "pass": false
+            },
+            {
+              "from": 36,
+              "to": 31,
+              "pass": false
+            },
+            {
+              "from": 36,
+              "to": 32,
+              "pass": false
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "cells": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "aa",
+            "x",
+            "b",
+            "a",
+            "b",
+            "",
+            "b",
+            "a",
+            "b"
+          ],
+          "score": [
+            17,
+            17
+          ],
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 1,
+          "plies_left": 299,
+          "options": [
+            {
+              "from": 1,
+              "to": 2,
+              "pass": false
+            },
+            {
+              "from": 1,
+              "to": 0,
+              "pass": false
+            },
+            {
+              "from": 1,
+              "to": 6,
+              "pass": false
+            },
+            {
+              "from": 1,
+              "to": 5,
+              "pass": false
+            },
+            {
+              "from": 3,
+              "to": 2,
+              "pass": false
+            },
+            {
+              "from": 3,
+              "to": 8,
+              "pass": false
+            },
+            {
+              "from": 3,
+              "to": 7,
+              "pass": false
+            },
+            {
+              "from": 5,
+              "to": 6,
+              "pass": false
+            },
+            {
+              "from": 5,
+              "to": 4,
+              "pass": false
+            },
+            {
+              "from": 5,
+              "to": 11,
+              "pass": false
+            },
+            {
+              "from": 5,
+              "to": 0,
+              "pass": false
+            },
+            {
+              "from": 5,
+              "to": 1,
+              "pass": false
+            },
+            {
+              "from": 5,
+              "to": 10,
+              "pass": false
+            },
+            {
+              "from": 8,
+              "to": 7,
+              "pass": false
+            },
+            {
+              "from": 8,
+              "to": 14,
+              "pass": false
+            },
+            {
+              "from": 8,
+              "to": 3,
+              "pass": false
+            },
+            {
+              "from": 8,
+              "to": 13,
+              "pass": false
+            },
+            {
+              "from": 10,
+              "to": 11,
+              "pass": false
+            },
+            {
+              "from": 10,
+              "to": 9,
+              "pass": false
+            },
+            {
+              "from": 10,
+              "to": 17,
+              "pass": false
+            },
+            {
+              "from": 10,
+              "to": 4,
+              "pass": false
+            },
+            {
+              "from": 10,
+              "to": 5,
+              "pass": false
+            },
+            {
+              "from": 10,
+              "to": 16,
+              "pass": false
+            },
+            {
+              "from": 12,
+              "to": 13,
+              "pass": false
+            },
+            {
+              "from": 12,
+              "to": 11,
+              "pass": false
+            },
+            {
+              "from": 12,
+              "to": 19,
+              "pass": false
+            },
+            {
+              "from": 12,
+              "to": 6,
+              "pass": false
+            },
+            {
+              "from": 12,
+              "to": 7,
+              "pass": false
+            },
+            {
+              "from": 12,
+              "to": 18,
+              "pass": false
+            },
+            {
+              "from": 14,
+              "to": 13,
+              "pass": false
+            },
+            {
+              "from": 14,
+              "to": 21,
+              "pass": false
+            },
+            {
+              "from": 14,
+              "to": 8,
+              "pass": false
+            },
+            {
+              "from": 14,
+              "to": 20,
+              "pass": false
+            },
+            {
+              "from": 16,
+              "to": 17,
+              "pass": false
+            },
+            {
+              "from": 16,
+              "to": 15,
+              "pass": false
+            },
+            {
+              "from": 16,
+              "to": 23,
+              "pass": false
+            },
+            {
+              "from": 16,
+              "to": 9,
+              "pass": false
+            },
+            {
+              "from": 16,
+              "to": 10,
+              "pass": false
+            },
+            {
+              "from": 16,
+              "to": 22,
+              "pass": false
+            },
+            {
+              "from": 19,
+              "to": 20,
+              "pass": false
+            },
+            {
+              "from": 19,
+              "to": 18,
+              "pass": false
+            },
+            {
+              "from": 19,
+              "to": 26,
+              "pass": false
+            },
+            {
+              "from": 19,
+              "to": 12,
+              "pass": false
+            },
+            {
+              "from": 19,
+              "to": 13,
+              "pass": false
+            },
+            {
+              "from": 19,
+              "to": 25,
+              "pass": false
+            },
+            {
+              "from": 21,
+              "to": 20,
+              "pass": false
+            },
+            {
+              "from": 21,
+              "to": 14,
+              "pass": false
+            },
+            {
+              "from": 21,
+              "to": 27,
+              "pass": false
+            },
+            {
+              "from": 23,
+              "to": 24,
+              "pass": false
+            },
+            {
+              "from": 23,
+              "to": 22,
+              "pass": false
+            },
+            {
+              "from": 23,
+              "to": 29,
+              "pass": false
+            },
+            {
+              "from": 23,
+              "to": 16,
+              "pass": false
+            },
+            {
+              "from": 23,
+              "to": 17,
+              "pass": false
+            },
+            {
+              "from": 23,
+              "to": 28,
+              "pass": false
+            },
+            {
+              "from": 25,
+              "to": 26,
+              "pass": false
+            },
+            {
+              "from": 25,
+              "to": 24,
+              "pass": false
+            },
+            {
+              "from": 25,
+              "to": 31,
+              "pass": false
+            },
+            {
+              "from": 25,
+              "to": 18,
+              "pass": false
+            },
+            {
+              "from": 25,
+              "to": 19,
+              "pass": false
+            },
+            {
+              "from": 25,
+              "to": 30,
+              "pass": false
+            },
+            {
+              "from": 27,
+              "to": 26,
+              "pass": false
+            },
+            {
+              "from": 27,
+              "to": 20,
+              "pass": false
+            },
+            {
+              "from": 27,
+              "to": 21,
+              "pass": false
+            },
+            {
+              "from": 27,
+              "to": 32,
+              "pass": false
+            },
+            {
+              "from": 30,
+              "to": 31,
+              "pass": false
+            },
+            {
+              "from": 30,
+              "to": 29,
+              "pass": false
+            },
+            {
+              "from": 30,
+              "to": 35,
+              "pass": false
+            },
+            {
+              "from": 30,
+              "to": 24,
+              "pass": false
+            },
+            {
+              "from": 30,
+              "to": 25,
+              "pass": false
+            },
+            {
+              "from": 30,
+              "to": 34,
+              "pass": false
+            },
+            {
+              "from": 32,
+              "to": 31,
+              "pass": false
+            },
+            {
+              "from": 32,
+              "to": 26,
+              "pass": false
+            },
+            {
+              "from": 32,
+              "to": 27,
+              "pass": false
+            },
+            {
+              "from": 32,
+              "to": 36,
+              "pass": false
+            },
+            {
+              "from": 34,
+              "to": 35,
+              "pass": false
+            },
+            {
+              "from": 34,
+              "to": 29,
+              "pass": false
+            },
+            {
+              "from": 34,
+              "to": 30,
+              "pass": false
+            },
+            {
+              "from": 36,
+              "to": 35,
+              "pass": false
+            },
+            {
+              "from": 36,
+              "to": 31,
+              "pass": false
+            },
+            {
+              "from": 36,
+              "to": 32,
+              "pass": false
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "from": 33,
+          "pass": false,
+          "to": 28
+        },
+        "name": "First hop",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cells": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b"
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 0,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cells": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b"
+          ],
+          "score": [
+            17,
+            17
+          ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 0,
+          "plies_left": 300,
+          "options": [
+            {
+              "from": 0,
+              "to": 1,
+              "pass": false
+            },
+            {
+              "from": 0,
+              "to": 5,
+              "pass": false
+            },
+            {
+              "from": 0,
+              "to": 4,
+              "pass": false
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "pass": false
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "pass": false
+            },
+            {
+              "from": 2,
+              "to": 7,
+              "pass": false
+            },
+            {
+              "from": 2,
+              "to": 6,
+              "pass": false
+            },
+            {
+              "from": 4,
+              "to": 5,
+              "pass": false
+            },
+            {
+              "from": 4,
+              "to": 10,
+              "pass": false
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "pass": false
+            },
+            {
+              "from": 4,
+              "to": 9,
+              "pass": false
+            },
+            {
+              "from": 6,
+              "to": 7,
+              "pass": false
+            },
+            {
+              "from": 6,
+              "to": 5,
+              "pass": false
+            },
+            {
+              "from": 6,
+              "to": 12,
+              "pass": false
+            },
+            {
+              "from": 6,
+              "to": 1,
+              "pass": false
+            },
+            {
+              "from": 6,
+              "to": 2,
+              "pass": false
+            },
+            {
+              "from": 6,
+              "to": 11,
+              "pass": false
+            },
+            {
+              "from": 9,
+              "to": 10,
+              "pass": false
+            },
+            {
+              "from": 9,
+              "to": 16,
+              "pass": false
+            },
+            {
+              "from": 9,
+              "to": 4,
+              "pass": false
+            },
+            {
+              "from": 9,
+              "to": 15,
+              "pass": false
+            },
+            {
+              "from": 11,
+              "to": 12,
+              "pass": false
+            },
+            {
+              "from": 11,
+              "to": 10,
+              "pass": false
+            },
+            {
+              "from": 11,
+              "to": 18,
+              "pass": false
+            },
+            {
+              "from": 11,
+              "to": 5,
+              "pass": false
+            },
+            {
+              "from": 11,
+              "to": 6,
+              "pass": false
+            },
+            {
+              "from": 11,
+              "to": 17,
+              "pass": false
+            },
+            {
+              "from": 13,
+              "to": 14,
+              "pass": false
+            },
+            {
+              "from": 13,
+              "to": 12,
+              "pass": false
+            },
+            {
+              "from": 13,
+              "to": 20,
+              "pass": false
+            },
+            {
+              "from": 13,
+              "to": 7,
+              "pass": false
+            },
+            {
+              "from": 13,
+              "to": 8,
+              "pass": false
+            },
+            {
+              "from": 13,
+              "to": 19,
+              "pass": false
+            },
+            {
+              "from": 15,
+              "to": 16,
+              "pass": false
+            },
+            {
+              "from": 15,
+              "to": 22,
+              "pass": false
+            },
+            {
+              "from": 15,
+              "to": 9,
+              "pass": false
+            },
+            {
+              "from": 17,
+              "to": 18,
+              "pass": false
+            },
+            {
+              "from": 17,
+              "to": 16,
+              "pass": false
+            },
+            {
+              "from": 17,
+              "to": 24,
+              "pass": false
+            },
+            {
+              "from": 17,
+              "to": 10,
+              "pass": false
+            },
+            {
+              "from": 17,
+              "to": 11,
+              "pass": false
+            },
+            {
+              "from": 17,
+              "to": 23,
+              "pass": false
+            },
+            {
+              "from": 20,
+              "to": 21,
+              "pass": false
+            },
+            {
+              "from": 20,
+              "to": 19,
+              "pass": false
+            },
+            {
+              "from": 20,
+              "to": 27,
+              "pass": false
+            },
+            {
+              "from": 20,
+              "to": 13,
+              "pass": false
+            },
+            {
+              "from": 20,
+              "to": 14,
+              "pass": false
+            },
+            {
+              "from": 20,
+              "to": 26,
+              "pass": false
+            },
+            {
+              "from": 22,
+              "to": 23,
+              "pass": false
+            },
+            {
+              "from": 22,
+              "to": 28,
+              "pass": false
+            },
+            {
+              "from": 22,
+              "to": 15,
+              "pass": false
+            },
+            {
+              "from": 22,
+              "to": 16,
+              "pass": false
+            },
+            {
+              "from": 24,
+              "to": 25,
+              "pass": false
+            },
+            {
+              "from": 24,
+              "to": 23,
+              "pass": false
+            },
+            {
+              "from": 24,
+              "to": 30,
+              "pass": false
+            },
+            {
+              "from": 24,
+              "to": 17,
+              "pass": false
+            },
+            {
+              "from": 24,
+              "to": 18,
+              "pass": false
+            },
+            {
+              "from": 24,
+              "to": 29,
+              "pass": false
+            },
+            {
+              "from": 26,
+              "to": 27,
+              "pass": false
+            },
+            {
+              "from": 26,
+              "to": 25,
+              "pass": false
+            },
+            {
+              "from": 26,
+              "to": 32,
+              "pass": false
+            },
+            {
+              "from": 26,
+              "to": 19,
+              "pass": false
+            },
+            {
+              "from": 26,
+              "to": 20,
+              "pass": false
+            },
+            {
+              "from": 26,
+              "to": 31,
+              "pass": false
+            },
+            {
+              "from": 28,
+              "to": 29,
+              "pass": false
+            },
+            {
+              "from": 28,
+              "to": 33,
+              "pass": false
+            },
+            {
+              "from": 28,
+              "to": 22,
+              "pass": false
+            },
+            {
+              "from": 28,
+              "to": 23,
+              "pass": false
+            },
+            {
+              "from": 31,
+              "to": 32,
+              "pass": false
+            },
+            {
+              "from": 31,
+              "to": 30,
+              "pass": false
+            },
+            {
+              "from": 31,
+              "to": 36,
+              "pass": false
+            },
+            {
+              "from": 31,
+              "to": 25,
+              "pass": false
+            },
+            {
+              "from": 31,
+              "to": 26,
+              "pass": false
+            },
+            {
+              "from": 31,
+              "to": 35,
+              "pass": false
+            },
+            {
+              "from": 33,
+              "to": 34,
+              "pass": false
+            },
+            {
+              "from": 33,
+              "to": 28,
+              "pass": false
+            },
+            {
+              "from": 33,
+              "to": 29,
+              "pass": false
+            },
+            {
+              "from": 35,
+              "to": 36,
+              "pass": false
+            },
+            {
+              "from": 35,
+              "to": 34,
+              "pass": false
+            },
+            {
+              "from": 35,
+              "to": 30,
+              "pass": false
+            },
+            {
+              "from": 35,
+              "to": 31,
+              "pass": false
+            }
+          ]
+        },
+        "view_of_other": {
+          "cells": [
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "x",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b",
+            "a",
+            "b"
+          ],
+          "score": [
+            17,
+            17
+          ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 0,
+          "plies_left": 300,
+          "options": [
+            {
+              "from": 0,
+              "to": 1,
+              "pass": false
+            },
+            {
+              "from": 0,
+              "to": 5,
+              "pass": false
+            },
+            {
+              "from": 0,
+              "to": 4,
+              "pass": false
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "pass": false
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "pass": false
+            },
+            {
+              "from": 2,
+              "to": 7,
+              "pass": false
+            },
+            {
+              "from": 2,
+              "to": 6,
+              "pass": false
+            },
+            {
+              "from": 4,
+              "to": 5,
+              "pass": false
+            },
+            {
+              "from": 4,
+              "to": 10,
+              "pass": false
+            },
+            {
+              "from": 4,
+              "to": 0,
+              "pass": false
+            },
+            {
+              "from": 4,
+              "to": 9,
+              "pass": false
+            },
+            {
+              "from": 6,
+              "to": 7,
+              "pass": false
+            },
+            {
+              "from": 6,
+              "to": 5,
+              "pass": false
+            },
+            {
+              "from": 6,
+              "to": 12,
+              "pass": false
+            },
+            {
+              "from": 6,
+              "to": 1,
+              "pass": false
+            },
+            {
+              "from": 6,
+              "to": 2,
+              "pass": false
+            },
+            {
+              "from": 6,
+              "to": 11,
+              "pass": false
+            },
+            {
+              "from": 9,
+              "to": 10,
+              "pass": false
+            },
+            {
+              "from": 9,
+              "to": 16,
+              "pass": false
+            },
+            {
+              "from": 9,
+              "to": 4,
+              "pass": false
+            },
+            {
+              "from": 9,
+              "to": 15,
+              "pass": false
+            },
+            {
+              "from": 11,
+              "to": 12,
+              "pass": false
+            },
+            {
+              "from": 11,
+              "to": 10,
+              "pass": false
+            },
+            {
+              "from": 11,
+              "to": 18,
+              "pass": false
+            },
+            {
+              "from": 11,
+              "to": 5,
+              "pass": false
+            },
+            {
+              "from": 11,
+              "to": 6,
+              "pass": false
+            },
+            {
+              "from": 11,
+              "to": 17,
+              "pass": false
+            },
+            {
+              "from": 13,
+              "to": 14,
+              "pass": false
+            },
+            {
+              "from": 13,
+              "to": 12,
+              "pass": false
+            },
+            {
+              "from": 13,
+              "to": 20,
+              "pass": false
+            },
+            {
+              "from": 13,
+              "to": 7,
+              "pass": false
+            },
+            {
+              "from": 13,
+              "to": 8,
+              "pass": false
+            },
+            {
+              "from": 13,
+              "to": 19,
+              "pass": false
+            },
+            {
+              "from": 15,
+              "to": 16,
+              "pass": false
+            },
+            {
+              "from": 15,
+              "to": 22,
+              "pass": false
+            },
+            {
+              "from": 15,
+              "to": 9,
+              "pass": false
+            },
+            {
+              "from": 17,
+              "to": 18,
+              "pass": false
+            },
+            {
+              "from": 17,
+              "to": 16,
+              "pass": false
+            },
+            {
+              "from": 17,
+              "to": 24,
+              "pass": false
+            },
+            {
+              "from": 17,
+              "to": 10,
+              "pass": false
+            },
+            {
+              "from": 17,
+              "to": 11,
+              "pass": false
+            },
+            {
+              "from": 17,
+              "to": 23,
+              "pass": false
+            },
+            {
+              "from": 20,
+              "to": 21,
+              "pass": false
+            },
+            {
+              "from": 20,
+              "to": 19,
+              "pass": false
+            },
+            {
+              "from": 20,
+              "to": 27,
+              "pass": false
+            },
+            {
+              "from": 20,
+              "to": 13,
+              "pass": false
+            },
+            {
+              "from": 20,
+              "to": 14,
+              "pass": false
+            },
+            {
+              "from": 20,
+              "to": 26,
+              "pass": false
+            },
+            {
+              "from": 22,
+              "to": 23,
+              "pass": false
+            },
+            {
+              "from": 22,
+              "to": 28,
+              "pass": false
+            },
+            {
+              "from": 22,
+              "to": 15,
+              "pass": false
+            },
+            {
+              "from": 22,
+              "to": 16,
+              "pass": false
+            },
+            {
+              "from": 24,
+              "to": 25,
+              "pass": false
+            },
+            {
+              "from": 24,
+              "to": 23,
+              "pass": false
+            },
+            {
+              "from": 24,
+              "to": 30,
+              "pass": false
+            },
+            {
+              "from": 24,
+              "to": 17,
+              "pass": false
+            },
+            {
+              "from": 24,
+              "to": 18,
+              "pass": false
+            },
+            {
+              "from": 24,
+              "to": 29,
+              "pass": false
+            },
+            {
+              "from": 26,
+              "to": 27,
+              "pass": false
+            },
+            {
+              "from": 26,
+              "to": 25,
+              "pass": false
+            },
+            {
+              "from": 26,
+              "to": 32,
+              "pass": false
+            },
+            {
+              "from": 26,
+              "to": 19,
+              "pass": false
+            },
+            {
+              "from": 26,
+              "to": 20,
+              "pass": false
+            },
+            {
+              "from": 26,
+              "to": 31,
+              "pass": false
+            },
+            {
+              "from": 28,
+              "to": 29,
+              "pass": false
+            },
+            {
+              "from": 28,
+              "to": 33,
+              "pass": false
+            },
+            {
+              "from": 28,
+              "to": 22,
+              "pass": false
+            },
+            {
+              "from": 28,
+              "to": 23,
+              "pass": false
+            },
+            {
+              "from": 31,
+              "to": 32,
+              "pass": false
+            },
+            {
+              "from": 31,
+              "to": 30,
+              "pass": false
+            },
+            {
+              "from": 31,
+              "to": 36,
+              "pass": false
+            },
+            {
+              "from": 31,
+              "to": 25,
+              "pass": false
+            },
+            {
+              "from": 31,
+              "to": 26,
+              "pass": false
+            },
+            {
+              "from": 31,
+              "to": 35,
+              "pass": false
+            },
+            {
+              "from": 33,
+              "to": 34,
+              "pass": false
+            },
+            {
+              "from": 33,
+              "to": 28,
+              "pass": false
+            },
+            {
+              "from": 33,
+              "to": 29,
+              "pass": false
+            },
+            {
+              "from": 35,
+              "to": 36,
+              "pass": false
+            },
+            {
+              "from": 35,
+              "to": 34,
+              "pass": false
+            },
+            {
+              "from": 35,
+              "to": 30,
+              "pass": false
+            },
+            {
+              "from": 35,
+              "to": 31,
+              "pass": false
+            }
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 5,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Two pieces high, the stack jumps two points, swallows the enemy single, and leaves nothing on the board that can still move.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "baa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "draw": false,
+          "over": true,
+          "plies": 6,
+          "seat": 0,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "baa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "score": [
+            3,
+            0
+          ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": 0,
+          "winner_name": "Alice",
+          "over": true,
+          "draw": false,
+          "plies": 6,
+          "plies_left": 294,
+          "options": []
+        },
+        "expected_view_of_other": {
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "baa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "score": [
+            3,
+            0
+          ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": 0,
+          "winner_name": "Alice",
+          "over": true,
+          "draw": false,
+          "plies": 6,
+          "plies_left": 294,
+          "options": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "from": 25,
+          "pass": false,
+          "to": 27
+        },
+        "name": "The long jump",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "aa",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 5,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "aa",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "score": [
+            2,
+            1
+          ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 5,
+          "plies_left": 295,
+          "options": [
+            {
+              "from": 25,
+              "to": 27,
+              "pass": false
+            }
+          ]
+        },
+        "view_of_other": {
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "aa",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "score": [
+            2,
+            1
+          ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 5,
+          "plies_left": 295,
+          "options": [
+            {
+              "from": 25,
+              "to": 27,
+              "pass": false
+            }
+          ]
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 9,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The bridge stack climbs onto the red one, and the far enemy stack, tethered no longer, falls.",
+        "expected_state": {
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "xa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 6,
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "xa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "score": [
+            2,
+            1
+          ],
+          "seat": 1,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 6,
+          "plies_left": 294,
+          "options": [
+            {
+              "from": 25,
+              "to": 18,
+              "pass": false
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "xa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "score": [
+            2,
+            1
+          ],
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 6,
+          "plies_left": 294,
+          "options": [
+            {
+              "from": 25,
+              "to": 18,
+              "pass": false
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "from": 7,
+          "pass": false,
+          "to": 12
+        },
+        "name": "Cut off",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cells": [
+            "",
+            "",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "a",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 5,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cells": [
+            "",
+            "",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "a",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "score": [
+            1,
+            2
+          ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 5,
+          "plies_left": 295,
+          "options": [
+            {
+              "from": 7,
+              "to": 3,
+              "pass": false
+            },
+            {
+              "from": 7,
+              "to": 12,
+              "pass": false
+            }
+          ]
+        },
+        "view_of_other": {
+          "cells": [
+            "",
+            "",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "a",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "score": [
+            1,
+            2
+          ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 5,
+          "plies_left": 295,
+          "options": [
+            {
+              "from": 7,
+              "to": 3,
+              "pass": false
+            },
+            {
+              "from": 7,
+              "to": 12,
+              "pass": false
+            }
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 30,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The same cut leaves the enemy with nothing, and neither side can move again.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "xa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "draw": false,
+          "over": true,
+          "plies": 6,
+          "seat": 0,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "xa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "score": [
+            2,
+            0
+          ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": 0,
+          "winner_name": "Alice",
+          "over": true,
+          "draw": false,
+          "plies": 6,
+          "plies_left": 294,
+          "options": []
+        },
+        "expected_view_of_other": {
+          "cells": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "xa",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "score": [
+            2,
+            0
+          ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": 0,
+          "winner_name": "Alice",
+          "over": true,
+          "draw": false,
+          "plies": 6,
+          "plies_left": 294,
+          "options": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "from": 7,
+          "pass": false,
+          "to": 12
+        },
+        "name": "Stranded for good",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cells": [
+            "",
+            "",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "a",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 5,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cells": [
+            "",
+            "",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "a",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "score": [
+            1,
+            1
+          ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 5,
+          "plies_left": 295,
+          "options": [
+            {
+              "from": 7,
+              "to": 3,
+              "pass": false
+            },
+            {
+              "from": 7,
+              "to": 12,
+              "pass": false
+            }
+          ]
+        },
+        "view_of_other": {
+          "cells": [
+            "",
+            "",
+            "",
+            "b",
+            "",
+            "",
+            "",
+            "a",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "x",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "score": [
+            1,
+            1
+          ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 5,
+          "plies_left": 295,
+          "options": [
+            {
+              "from": 7,
+              "to": 3,
+              "pass": false
+            },
+            {
+              "from": 7,
+              "to": 12,
+              "pass": false
+            }
+          ]
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "maximum": 36,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "pass": {
+          "type": "boolean"
+        },
+        "to": {
+          "maximum": 36,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "pass"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cells": {
+          "items": {
+            "maxLength": 37,
+            "type": "string"
+          },
+          "maxItems": 37,
+          "minItems": 37,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "cells",
+        "seat",
+        "winner",
+        "over",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cells": {
+          "items": {
+            "maxLength": 37,
+            "type": "string"
+          },
+          "maxItems": 37,
+          "minItems": 37,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "maximum": 36,
+                "minimum": -1,
+                "type": "integer"
+              },
+              "pass": {
+                "type": "boolean"
+              },
+              "to": {
+                "maximum": 36,
+                "minimum": -1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "pass"
+            ],
+            "type": "object"
+          },
+          "maxItems": 300,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies_left": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "score": {
+          "items": {
+            "maximum": 37,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "plies": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cells",
+        "score",
+        "seat",
+        "your_seat",
+        "winner",
+        "winner_name",
+        "over",
+        "draw",
+        "plies_left",
+        "options",
+        "plies"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Stay tethered to the red pieces, and strand the enemy.</p>",
+    "text": "Stay tethered to the red pieces, and strand the enemy."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#fdf6ec\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#2b2118\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#b3552e\" opacity=\"0.55\"/><polygon points=\"800,180 885,380 1095,390 930,520 985,725 800,605 615,725 670,520 505,390 715,380\" opacity=\"0.8\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#b3552e\"/></svg>"
+    }
+  ],
+  "server_code": "\nconst RADIUS = 3;\nconst COORDS = [];\nfor (let r = -RADIUS; r <= RADIUS; r++) for (let q = -RADIUS; q <= RADIUS; q++) {\n  if (Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) <= RADIUS) COORDS.push([q, r]);\n}\nconst N = COORDS.length, BUDGET = 300;\nconst INDEX = {};\nCOORDS.forEach((c, i) => { INDEX[c[0] + \",\" + c[1]] = i; });\nconst DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]];\nconst SPOTS = [[-2, 2], [0, 0], [2, -2]].map((c) => INDEX[c[0] + \",\" + c[1]]);\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction startCells() {\n  const cells = [];\n  let flip = 0;\n  for (let i = 0; i < N; i++) {\n    if (SPOTS.includes(i)) cells.push(\"x\");\n    else { cells.push(flip % 2 === 0 ? \"a\" : \"b\"); flip++; }\n  }\n  return cells;\n}\nfunction stackMoves(state) {\n  const cells = state.cells, mine = \"ab\"[state.seat];\n  const moves = [];\n  for (let i = 0; i < N; i++) {\n    const s = cells[i];\n    if (!s || s[s.length - 1] !== mine) continue;\n    const h = s.length, [q, r] = COORDS[i];\n    for (const [dq, dr] of DIRS) {\n      const t = INDEX[(q + dq * h) + \",\" + (r + dr * h)];\n      if (t !== undefined && cells[t] !== \"\") moves.push({ from: i, to: t, pass: false });\n    }\n  }\n  return moves;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const moves = stackMoves(state);\n  if (moves.length === 0) return [{ from: -1, to: -1, pass: true }];\n  return moves;\n}\nfunction scores(cells) {\n  const out = [0, 0];\n  for (const s of cells) {\n    if (s && \"ab\".includes(s[s.length - 1])) out[\"ab\".indexOf(s[s.length - 1])] += s.length;\n  }\n  return out;\n}\nfunction sameMove(a, b) { return a.from === b.from && a.to === b.to && a.pass === b.pass; }\nconst game = {\n  newMatch(ctx) {\n    return { state: { cells: startCells(), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      cells: state.cells, score: scores(state.cells), seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies: state.plies, plies_left: BUDGET - state.plies, options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    const cells = st.cells;\n    if (!move.pass) {\n      cells[move.to] = cells[move.to] + cells[move.from];\n      cells[move.from] = \"\";\n      const keep = new Set();\n      const stack = [];\n      cells.forEach((s, i) => { if (s.includes(\"x\")) { keep.add(i); stack.push(i); } });\n      while (stack.length) {\n        const cur = stack.pop();\n        const [q, r] = COORDS[cur];\n        for (const [dq, dr] of DIRS) {\n          const j = INDEX[(q + dq) + \",\" + (r + dr)];\n          if (j !== undefined && cells[j] !== \"\" && !keep.has(j)) { keep.add(j); stack.push(j); }\n        }\n      }\n      for (let i = 0; i < N; i++) if (cells[i] !== \"\" && !keep.has(i)) cells[i] = \"\";\n    }\n    st.seat = 1 - seat;\n    let passes = move.pass ? 1 : 0;\n    const finish = () => {\n      st.over = true;\n      const sc = scores(cells);\n      if (sc[0] === sc[1]) {\n        st.draw = true;\n        return { state: st, turn: null, payouts: settle(null, ctx) };\n      }\n      const w = sc[0] > sc[1] ? 0 : 1;\n      st.winner = w;\n      return { state: st, turn: null, payouts: settle(ctx.players[w].id, ctx) };\n    };\n    while (stackMoves(st).length === 0) {\n      passes += 1;\n      if (passes >= 2 || st.plies >= BUDGET) return finish();\n      st.seat = 1 - st.seat;\n    }\n    if (st.plies >= BUDGET) return finish();\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(opts.length / 2)];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "دفون",
+      "short_description": "دفون: الأكوام تقفز بارتفاعها بالضبط وتتكدس فوق بعضها، بينما كل ما ينقطع عن قطع دفون الحمراء يسقط من اللوحة.",
+      "game_logic_rules": "تبدأ اللوحة ممتلئة تماماً: قطع مفردة من كلا اللونين، بينها ثلاث قطع دفون حمراء محايدة. والكومة ملك لمن يملك قطعتها العليا. في دورك، خذ إحدى كوماتك وحرّكها في خط مستقيم بعدد من النقاط يساوي تماماً عدد قطعها — واحدة أو اثنتين أو ثلاثاً أو أكثر — لتهبط فوق كومة أخرى؛ ويجوز أن تمرّ فوق أي شيء في الطريق. والقطع الحمراء داخل الكومة تبقى فيها وتتحرك معها. وبعد كل حركة، تُزال من اللوحة أي كومة لم تعد متصلة، عبر كومات مجاورة، بكومة تحوي قطعة حمراء. فإذا لم تستطع أي كومة لك التحرك، تخطّيت؛ وحين يتخطى اللاعبان على التوالي، تنتهي المباراة ويفوز من تحوي كوماته قطعاً أكثر في المجموع، والتعادل تعادل. والكومة التي تعلوها قطعة حمراء لا تخص أحداً ولا تتحرك أبداً. والحد 300 نصف حركة.",
+      "game_ui_rules": "كل سداسي يُظهر القطعة العليا في كومته: النقاط المملوءة قطع اللاعب الأول، والحلقات قطع الثاني، والماسات قطع DVONN؛ ورقم صغير في الزاوية يعدّ ارتفاع الكومة. في دورك، اسحب إحدى كوماتك إلى سداسي مميز، أو المس الكومة ثم المس السداسي المميز. إذا أفلتها في مكان آخر، تعود إلى مكانها. إذا لم تستطع أي كومة التحرك، تظهر شريحة تمرير أسفل اللوحة (ولمس اللوحة يمرر أيضًا). يذكر سطر الحالة صاحب الدور أو الفائز. اجعله مقروءًا على الهواتف والأجهزة اللوحية والمحمولة في كلا الاتجاهين.",
+      "tutorial_strings": {
+        "How to play": "كيفية اللعب",
+        "Stay tethered to the red pieces, and strand the enemy.": "ابقَ مربوطاً بالقطع الحمراء، واعزل العدو."
+      },
+      "client_strings": {
+        "draw": "إنه تعادل.",
+        "move_label": "{to} ← {from}",
+        "pass_word": "تخطَّ",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "stacks_label": "القطع الممسوكة: {a} – {b}",
+        "title": "دفون",
+        "waiting_for": "في انتظار {name}.",
+        "wins": "{name} يفوز!",
+        "your_move": "دورك.",
+        "board_draw": "تعادل",
+        "push_direction": "ادفع في اتجاه {arrow}",
+        "select_stack": "اختر الكومة {n}",
+        "clear_selection": "امسح التحديد"
+      }
+    },
+    "de": {
+      "display_name": "DVONN",
+      "short_description": "DVONN: Stapel springen genau ihre eigene Höhe und türmen sich aufeinander, während alles, was von den roten DVONN-Steinen abgeschnitten ist, vom Brett fällt.",
+      "game_logic_rules": "Das Brett beginnt vollständig gefüllt: einzelne Steine beider Farben, mit drei neutralen roten DVONN-Steinen dazwischen. Ein Stapel gehört dem, dem sein oberster Stein gehört. In deinem Zug nimmst du einen deiner Stapel und bewegst ihn geradlinig um genau so viele Punkte, wie er Steine hat — einen, zwei, drei oder mehr — und landest oben auf einem anderen Stapel; unterwegs darf er über alles hinweg. Rote Steine in einem Stapel bleiben darin und ziehen mit. Nach jedem Zug wird jeder Stapel, der nicht mehr über benachbarte Stapel mit einem Stapel verbunden ist, der einen roten Stein enthält, vom Brett entfernt. Kann keiner deiner Stapel ziehen, passt du; passen beide Spieler nacheinander, endet die Partie und der Spieler, dessen Stapel insgesamt mehr Steine halten, gewinnt; Gleichstand ist unentschieden. Ein Stapel mit rotem Oberstein gehört niemandem und bewegt sich nie. 300 Halbzüge sind die Grenze.",
+      "game_ui_rules": "Jedes Hexfeld zeigt den obersten Stein seines Stapels: Gefüllte Punkte sind die Steine des ersten Spielers, Ringe die des zweiten, Rauten die DVONN-Steine; eine kleine Zahl in der Ecke zählt die Stapelhöhe. Ziehe in deinem Zug einen deiner Stapel auf ein markiertes Hexfeld, oder tippe den Stapel und dann das markierte Hexfeld an. Lässt du ihn woanders los, gleitet er zurück. Kann keiner deiner Stapel ziehen, erscheint ein Pass-Knopf unter dem Brett (auch ein Tippen aufs Brett passt). Die Statuszeile nennt, wer dran ist oder gewonnen hat. Auf Telefonen, Tablets und Laptops in beiden Ausrichtungen gut lesbar.",
+      "tutorial_strings": {
+        "How to play": "So wird gespielt",
+        "Stay tethered to the red pieces, and strand the enemy.": "Bleibe an die roten Steine gebunden und schneide den Feind ab."
+      },
+      "client_strings": {
+        "draw": "Unentschieden.",
+        "move_label": "{from} → {to}",
+        "pass_word": "Passen",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "stacks_label": "Gehaltene Steine: {a} – {b}",
+        "title": "DVONN",
+        "waiting_for": "Warten auf {name}.",
+        "wins": "{name} gewinnt!",
+        "your_move": "Du bist dran.",
+        "board_draw": "Unentschieden",
+        "push_direction": "In Richtung {arrow} schieben",
+        "select_stack": "Stapel {n} auswählen",
+        "clear_selection": "Auswahl aufheben"
+      }
+    },
+    "es": {
+      "display_name": "DVONN",
+      "short_description": "DVONN: las pilas saltan exactamente su propia altura y se amontonan unas sobre otras, mientras todo lo que queda aislado de las piezas rojas DVONN cae del tablero.",
+      "game_logic_rules": "El tablero empieza completamente lleno: piezas sueltas de ambos colores, con tres piezas rojas neutras DVONN entre ellas. Una pila pertenece a quien posea su pieza superior. En tu turno, toma una de tus pilas y muévela en línea recta exactamente tantos puntos como piezas tenga — una, dos, tres o más — aterrizando sobre otra pila; puede pasar por encima de lo que sea en el camino. Las piezas rojas dentro de una pila permanecen en ella y se mueven con ella. Tras cada movimiento, cualquier pila que ya no esté conectada, a través de pilas vecinas, con una pila que contenga una pieza roja es retirada del tablero. Si no tienes ninguna pila que pueda moverse, pasas; cuando ambos jugadores pasan seguidos, la partida termina y gana el jugador cuyas pilas contengan más piezas en total, y el empate es tablas. Una pila coronada por una pieza roja no pertenece a nadie y nunca se mueve. 300 pliegos es el límite.",
+      "game_ui_rules": "Cada hexágono muestra la pieza superior de su pila: los puntos llenos son las piezas del primer jugador, los anillos las del segundo, los rombos las piezas DVONN; un número pequeño en la esquina cuenta la altura de la pila. En tu turno, arrastra una de tus pilas hasta un hexágono resaltado, o toca la pila y luego toca el hexágono resaltado. Si la sueltas en otro lugar, vuelve a su sitio. Si ninguna de tus pilas puede moverse, aparece una ficha de pasar bajo el tablero (tocar el tablero también pasa). La línea de estado indica de quién es el turno o quién ganó. Debe leerse bien en teléfonos, tabletas y portátiles, en ambas orientaciones.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "Stay tethered to the red pieces, and strand the enemy.": "Mantente atado a las piezas rojas, y aísla al enemigo."
+      },
+      "client_strings": {
+        "draw": "Es un empate.",
+        "move_label": "{from} → {to}",
+        "pass_word": "Pasar",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "stacks_label": "Piezas controladas: {a} – {b}",
+        "title": "DVONN",
+        "waiting_for": "Esperando a {name}.",
+        "wins": "¡{name} gana!",
+        "your_move": "Tu turno.",
+        "board_draw": "Empate",
+        "push_direction": "Empujar en dirección {arrow}",
+        "select_stack": "Seleccionar pila {n}",
+        "clear_selection": "Borrar selección"
+      }
+    },
+    "fr": {
+      "display_name": "DVONN",
+      "short_description": "DVONN : les piles sautent d'exactement leur propre hauteur et s'entassent les unes sur les autres, tandis que tout ce qui est coupé des pièces rouges DVONN tombe du plateau.",
+      "game_logic_rules": "Le plateau commence entièrement rempli : des pièces simples des deux couleurs, avec trois pièces rouges neutres DVONN parmi elles. Une pile appartient à qui possède sa pièce du dessus. À votre tour, prenez l'une de vos piles et déplacez-la en ligne droite d'exactement autant de points qu'elle compte de pièces — une, deux, trois ou davantage — en atterrissant sur une autre pile ; elle peut passer par-dessus n'importe quoi en chemin. Les pièces rouges à l'intérieur d'une pile y restent et bougent avec elle. Après chaque coup, toute pile qui n'est plus connectée, par des piles voisines, à une pile contenant une pièce rouge est retirée du plateau. Si aucune de vos piles ne peut bouger, vous passez ; quand les deux joueurs passent de suite, la partie s'arrête et le joueur dont les piles détiennent le plus de pièces au total gagne, l'égalité étant nulle. Une pile coiffée d'une pièce rouge n'appartient à personne et ne bouge jamais. 300 plis est la limite.",
+      "game_ui_rules": "Chaque hexagone montre la pièce supérieure de sa pile : les points pleins sont les pièces du premier joueur, les anneaux celles du second, les losanges les pièces DVONN ; un petit nombre dans le coin compte la hauteur de la pile. À votre tour, faites glisser l'une de vos piles sur un hexagone en surbrillance, ou touchez la pile puis touchez l'hexagone en surbrillance. Relâchez-la ailleurs et elle revient à sa place. Si aucune de vos piles ne peut bouger, une pastille pour passer apparaît sous le plateau (toucher le plateau fait aussi passer). La ligne de statut indique à qui le tour ou qui a gagné. Restez lisible sur téléphones, tablettes et portables, dans les deux orientations.",
+      "tutorial_strings": {
+        "How to play": "Comment jouer",
+        "Stay tethered to the red pieces, and strand the enemy.": "Restez amarré aux pièces rouges, et isolez l'ennemi."
+      },
+      "client_strings": {
+        "draw": "Match nul.",
+        "move_label": "{from} → {to}",
+        "pass_word": "Passer",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "stacks_label": "Pièces tenues : {a} – {b}",
+        "title": "DVONN",
+        "waiting_for": "En attente de {name}.",
+        "wins": "{name} gagne !",
+        "your_move": "À vous de jouer.",
+        "board_draw": "Match nul",
+        "push_direction": "Pousser dans la direction {arrow}",
+        "select_stack": "Sélectionner la pile {n}",
+        "clear_selection": "Effacer la sélection"
+      }
+    },
+    "hi": {
+      "display_name": "द्वॉन",
+      "short_description": "द्वॉन: ढेर ठीक अपनी ऊँचाई के बराबर छलाँग लगाकर एक-दूसरे पर चढ़ते हैं, जबकि लाल द्वॉन मोहरों से कटा हर ढेर बोर्ड से गिर जाता है।",
+      "game_logic_rules": "बोर्ड पूरी तरह भरा शुरू होता है: दोनों रंगों की इकलौती गाँठें, उनके बीच तीन तटस्थ लाल द्वॉन गाँठें। ढेर उसी का होता है जिसकी ऊपरी गाँठ हो। अपनी बारी पर, अपना एक ढेर लें और उसे सीधी रेखा में ठीक उतने बिंदु चलाएँ जितनी उसमें गाँठें हैं — एक, दो, तीन या अधिक — और दूसरे ढेर के ऊपर उतरें; रास्ते में वह किसी भी चीज़ के ऊपर से गुज़र सकता है। ढेर के अंदर की लाल गाँठें उसी में रहती हैं और साथ चलती हैं। हर चाल के बाद, जो ढेर पड़ोसी ढेरों के माध्यम से लाल गाँठ वाले ढेर से जुड़ा न रहे, वह बोर्ड से हटा दिया जाता है। यदि आपका कोई ढेर न चल सके, तो आप छोड़ते हैं; जब दोनों खिलाड़ी लगातार छोड़ें, तो खेल समाप्त होता है और जिसके ढेरों में कुल अधिक गाँठें हों वह जीतता है, बराबरी पर ड्रॉ होता है। लाल शीर्ष वाला ढेर किसी का नहीं होता और कभी नहीं चलता। सीमा 300 अर्ध-चालें हैं।",
+      "game_ui_rules": "हर षट्कोण अपने ढेर का सबसे ऊपरी मोहरा दिखाता है: भरे हुए बिंदु पहले खिलाड़ी के मोहरे हैं, छल्ले दूसरे खिलाड़ी के, हीरे DVONN मोहरे हैं; कोने में छोटा अंक ढेर की ऊँचाई बताता है। अपनी बारी में, अपने किसी ढेर को किसी हाइलाइट किए गए षट्कोण पर खींचकर छोड़ें, या ढेर को छूकर फिर हाइलाइट किए गए षट्कोण को छूएँ। कहीं और छोड़ने पर वह वापस अपनी जगह आ जाता है। यदि आपका कोई ढेर नहीं चल सकता, तो बोर्ड के नीचे एक पास चिप दिखाई देती है (बोर्ड छूने से भी पास हो जाता है)। स्थिति पंक्ति बताती है कि किसकी बारी है या कौन जीता। फ़ोन, टैबलेट और लैपटॉप पर, दोनों दिशाओं में, पढ़ने योग्य रखें।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "Stay tethered to the red pieces, and strand the enemy.": "लाल गाँठों से बँधे रहें, और दुश्मn को अलग-थलग करें।"
+      },
+      "client_strings": {
+        "draw": "यह बराबरी है।",
+        "move_label": "{from} → {to}",
+        "pass_word": "छोड़ें",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "stacks_label": "कब्ज़े के मोहरे: {a} – {b}",
+        "title": "द्वॉन",
+        "waiting_for": "{name} की प्रतीक्षा है।",
+        "wins": "{name} जीता!",
+        "your_move": "आपकी बारी।",
+        "board_draw": "बराबरी",
+        "push_direction": "{arrow} दिशा में धकेलें",
+        "select_stack": "ढेर {n} चुनें",
+        "clear_selection": "चयन हटाएँ"
+      }
+    },
+    "pt": {
+      "display_name": "DVONN",
+      "short_description": "DVONN: as pilhas saltam exatamente a sua própria altura e empilham-se umas sobre as outras, enquanto tudo o que ficar isolado das peças vermelhas DVONN cai do tabuleiro.",
+      "game_logic_rules": "O tabuleiro começa completamente cheio: peças simples de ambas as cores, com três peças vermelhas neutras DVONN entre elas. Uma pilha pertence a quem possuir a sua peça de cima. Na sua vez, pegue numa das suas pilhas e mova-a em linha reta exatamente tantos pontos quantas as peças que ela tem — uma, duas, três ou mais — pousando sobre outra pilha; pode passar por cima de qualquer coisa no caminho. As peças vermelhas dentro de uma pilha ficam nela e movem-se com ela. Após cada jogada, qualquer pilha que já não esteja ligada, através de pilhas vizinhas, a uma pilha que contenha uma peça vermelha é removida do tabuleiro. Se não tiver nenhuma pilha que possa mover-se, passa; quando ambos os jogadores passam seguidos, o jogo termina e vence quem tiver mais peças no total nas suas pilhas, e o empate é empate. Uma pilha coroada por uma peça vermelha não pertence a ninguém e nunca se move. 300 lances é o limite.",
+      "game_ui_rules": "Cada hexágono mostra a peça do topo da sua pilha: os pontos cheios são as peças do primeiro jogador, os anéis as do segundo, os losangos as peças DVONN; um número pequeno no canto conta a altura da pilha. Na sua vez, arraste uma das suas pilhas para um hexágono destacado, ou toque na pilha e depois no hexágono destacado. Se a soltar noutro lugar, ela volta ao sítio. Se nenhuma das suas pilhas puder mover-se, aparece uma ficha de passar sob o tabuleiro (tocar no tabuleiro também passa). A linha de status indica de quem é a vez ou quem venceu. Legível em telefones, tablets e laptops, nas duas orientações.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "Stay tethered to the red pieces, and strand the enemy.": "Mantenha-se ligado às peças vermelhas, e isole o inimigo."
+      },
+      "client_strings": {
+        "draw": "É um empate.",
+        "move_label": "{from} → {to}",
+        "pass_word": "Passar",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "stacks_label": "Peças detidas: {a} – {b}",
+        "title": "DVONN",
+        "waiting_for": "Aguardando {name}.",
+        "wins": "{name} vence!",
+        "your_move": "Sua vez.",
+        "board_draw": "Empate",
+        "push_direction": "Empurrar na direção {arrow}",
+        "select_stack": "Selecionar pilha {n}",
+        "clear_selection": "Limpar seleção"
+      }
+    },
+    "zh": {
+      "display_name": "多翁棋",
+      "short_description": "多翁棋：棋堆恰好跳跃自身高度并互相堆叠，而任何与红色多翁子失联的棋堆都会掉出棋盘。",
+      "game_logic_rules": "棋盘开局完全填满：双方的单枚棋子，其中混有三枚中立的红色多翁子。一摞棋堆归其顶枚棋子的所有者所有。轮到你时，取你的一摞棋堆，沿直线移动恰好等于其棋子数的格数——一、二、三或更多——落到另一摞棋堆之上；途中可以越过任何东西。棋堆内的红色棋子留在堆中随之移动。每次移动后，任何不再通过相邻棋堆与含有红色棋子的棋堆相连的棋堆，都会被移出棋盘。若你没有可移动的棋堆，则跳过；当双方连续跳过时，对局结束，棋堆中棋子总数多者获胜，相同则平局。顶端为红色棋子的棋堆不属于任何人，也永不移动。上限为 300 个半回合。",
+      "game_ui_rules": "每个六角格显示其叠堆的顶层棋子:实心点是第一位玩家的棋子,圆环是第二位玩家的,菱形是 DVONN 棋子;角落的小数字表示叠堆的高度。轮到你时,将你的一个叠堆拖到高亮的六角格上,也可以先点选叠堆,再点选高亮的六角格。若放到其他位置,它会滑回原处。若你的叠堆都无法移动,棋盘下方会出现一个跳过标记(点棋盘也可跳过)。状态行显示轮到谁或谁获胜。在手机、平板和笔记本上、两种方向都要清晰可读。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "Stay tethered to the red pieces, and strand the enemy.": "紧系红色棋子，并让敌人失联。"
+      },
+      "client_strings": {
+        "draw": "平局。",
+        "move_label": "{from} → {to}",
+        "pass_word": "跳过",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "stacks_label": "掌控的棋子：{a} – {b}",
+        "title": "多翁棋",
+        "waiting_for": "等待{name}。",
+        "wins": "{name}获胜！",
+        "your_move": "轮到你了。",
+        "board_draw": "平局",
+        "push_direction": "向 {arrow} 推入",
+        "select_stack": "选择棋叠 {n}",
+        "clear_selection": "取消选择"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-dvonn",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 618,
+      "height": 512
+    },
+    "boards": [
+      {
+        "id": "background",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 618,
+        "height": 512,
+        "color": "#223c3a",
+        "line_color": "#3b5c57"
+      },
+      {
+        "id": "main",
+        "kind": "hex",
+        "x": 0,
+        "y": 115,
+        "width": 618,
+        "height": 384,
+        "columns": 10,
+        "rows": 7,
+        "color": "#294641",
+        "line_color": "#5f8579",
+        "cells": [
+          {
+            "id": "0",
+            "x": 222.0,
+            "y": 42,
+            "color": "#31534f"
+          },
+          {
+            "id": "1",
+            "x": 280.0,
+            "y": 42,
+            "color": "#31534f"
+          },
+          {
+            "id": "2",
+            "x": 338.0,
+            "y": 42,
+            "color": "#31534f"
+          },
+          {
+            "id": "3",
+            "x": 396.0,
+            "y": 42,
+            "color": "#31534f"
+          },
+          {
+            "id": "4",
+            "x": 193.0,
+            "y": 92,
+            "color": "#31534f"
+          },
+          {
+            "id": "5",
+            "x": 251.0,
+            "y": 92,
+            "color": "#31534f"
+          },
+          {
+            "id": "6",
+            "x": 309.0,
+            "y": 92,
+            "color": "#31534f"
+          },
+          {
+            "id": "7",
+            "x": 367.0,
+            "y": 92,
+            "color": "#31534f"
+          },
+          {
+            "id": "8",
+            "x": 425.0,
+            "y": 92,
+            "color": "#31534f"
+          },
+          {
+            "id": "9",
+            "x": 164.0,
+            "y": 142,
+            "color": "#31534f"
+          },
+          {
+            "id": "10",
+            "x": 222.0,
+            "y": 142,
+            "color": "#31534f"
+          },
+          {
+            "id": "11",
+            "x": 280.0,
+            "y": 142,
+            "color": "#31534f"
+          },
+          {
+            "id": "12",
+            "x": 338.0,
+            "y": 142,
+            "color": "#31534f"
+          },
+          {
+            "id": "13",
+            "x": 396.0,
+            "y": 142,
+            "color": "#31534f"
+          },
+          {
+            "id": "14",
+            "x": 454.0,
+            "y": 142,
+            "color": "#31534f"
+          },
+          {
+            "id": "15",
+            "x": 135.0,
+            "y": 192,
+            "color": "#31534f"
+          },
+          {
+            "id": "16",
+            "x": 193.0,
+            "y": 192,
+            "color": "#31534f"
+          },
+          {
+            "id": "17",
+            "x": 251.0,
+            "y": 192,
+            "color": "#31534f"
+          },
+          {
+            "id": "18",
+            "x": 309.0,
+            "y": 192,
+            "color": "#31534f"
+          },
+          {
+            "id": "19",
+            "x": 367.0,
+            "y": 192,
+            "color": "#31534f"
+          },
+          {
+            "id": "20",
+            "x": 425.0,
+            "y": 192,
+            "color": "#31534f"
+          },
+          {
+            "id": "21",
+            "x": 483.0,
+            "y": 192,
+            "color": "#31534f"
+          },
+          {
+            "id": "22",
+            "x": 164.0,
+            "y": 242,
+            "color": "#31534f"
+          },
+          {
+            "id": "23",
+            "x": 222.0,
+            "y": 242,
+            "color": "#31534f"
+          },
+          {
+            "id": "24",
+            "x": 280.0,
+            "y": 242,
+            "color": "#31534f"
+          },
+          {
+            "id": "25",
+            "x": 338.0,
+            "y": 242,
+            "color": "#31534f"
+          },
+          {
+            "id": "26",
+            "x": 396.0,
+            "y": 242,
+            "color": "#31534f"
+          },
+          {
+            "id": "27",
+            "x": 454.0,
+            "y": 242,
+            "color": "#31534f"
+          },
+          {
+            "id": "28",
+            "x": 193.0,
+            "y": 292,
+            "color": "#31534f"
+          },
+          {
+            "id": "29",
+            "x": 251.0,
+            "y": 292,
+            "color": "#31534f"
+          },
+          {
+            "id": "30",
+            "x": 309.0,
+            "y": 292,
+            "color": "#31534f"
+          },
+          {
+            "id": "31",
+            "x": 367.0,
+            "y": 292,
+            "color": "#31534f"
+          },
+          {
+            "id": "32",
+            "x": 425.0,
+            "y": 292,
+            "color": "#31534f"
+          },
+          {
+            "id": "33",
+            "x": 222.0,
+            "y": 342,
+            "color": "#31534f"
+          },
+          {
+            "id": "34",
+            "x": 280.0,
+            "y": 342,
+            "color": "#31534f"
+          },
+          {
+            "id": "35",
+            "x": 338.0,
+            "y": 342,
+            "color": "#31534f"
+          },
+          {
+            "id": "36",
+            "x": 396.0,
+            "y": 342,
+            "color": "#31534f"
+          }
+        ]
+      }
+    ],
+    "piece_types": {
+      "stone_0": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42,
+        "color": "#edca8c",
+        "font_size": 25,
+        "text_color": "#283b34"
+      },
+      "stone_1": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42,
+        "color": "#a2d4de",
+        "font_size": 25,
+        "text_color": "#283b34"
+      },
+      "stone_2": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42,
+        "color": "#d67672",
+        "font_size": 25,
+        "text_color": "#fff0e6"
+      },
+      "anchor": {
+        "shape": "circle",
+        "width": 13,
+        "height": 13,
+        "color": "#e98b87",
+        "font_size": 8,
+        "text_color": "#fff0e6"
+      },
+      "arrow": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24,
+        "color": "#f6dc8b",
+        "font_size": 14,
+        "text_color": "#304943"
+      },
+      "ring": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48,
+        "color": "#4f7670",
+        "font_size": 28,
+        "text_color": "#231f27",
+        "border_color": "#8ab7a6"
+      },
+      "hole": {
+        "shape": "hex",
+        "width": 49,
+        "height": 49,
+        "color": "#203b39",
+        "font_size": 29,
+        "text_color": "#231f27"
+      },
+      "marble_1": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#fbf1cc",
+        "font_size": 21,
+        "text_color": "#231f27",
+        "border_color": "#a9875f"
+      },
+      "marble_2": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#a6bcc1",
+        "font_size": 21,
+        "text_color": "#231f27",
+        "border_color": "#405d64"
+      },
+      "marble_3": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#354552",
+        "font_size": 21,
+        "text_color": "#231f27",
+        "border_color": "#688f9a"
+      }
+    },
+    "strings": {
+      "title": "DVONN",
+      "your_move": "Your move.",
+      "waiting_for": "Waiting for {name}.",
+      "wins": "{name} wins!",
+      "move_label": "{from} → {to}",
+      "stacks_label": "Pieces held: {a} – {b}",
+      "pass_word": "Pass",
+      "draw": "It's a draw.",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "board_draw": "Draw",
+      "push_direction": "Push in direction {arrow}",
+      "select_stack": "Select stack {n}",
+      "clear_selection": "Clear selection"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"dvonn\", \"height\": 512, \"points\": [{\"x\": 222.0, \"y\": 42}, {\"x\": 280.0, \"y\": 42}, {\"x\": 338.0, \"y\": 42}, {\"x\": 396.0, \"y\": 42}, {\"x\": 193.0, \"y\": 92}, {\"x\": 251.0, \"y\": 92}, {\"x\": 309.0, \"y\": 92}, {\"x\": 367.0, \"y\": 92}, {\"x\": 425.0, \"y\": 92}, {\"x\": 164.0, \"y\": 142}, {\"x\": 222.0, \"y\": 142}, {\"x\": 280.0, \"y\": 142}, {\"x\": 338.0, \"y\": 142}, {\"x\": 396.0, \"y\": 142}, {\"x\": 454.0, \"y\": 142}, {\"x\": 135.0, \"y\": 192}, {\"x\": 193.0, \"y\": 192}, {\"x\": 251.0, \"y\": 192}, {\"x\": 309.0, \"y\": 192}, {\"x\": 367.0, \"y\": 192}, {\"x\": 425.0, \"y\": 192}, {\"x\": 483.0, \"y\": 192}, {\"x\": 164.0, \"y\": 242}, {\"x\": 222.0, \"y\": 242}, {\"x\": 280.0, \"y\": 242}, {\"x\": 338.0, \"y\": 242}, {\"x\": 396.0, \"y\": 242}, {\"x\": 454.0, \"y\": 242}, {\"x\": 193.0, \"y\": 292}, {\"x\": 251.0, \"y\": 292}, {\"x\": 309.0, \"y\": 292}, {\"x\": 367.0, \"y\": 292}, {\"x\": 425.0, \"y\": 292}, {\"x\": 222.0, \"y\": 342}, {\"x\": 280.0, \"y\": 342}, {\"x\": 338.0, \"y\": 342}, {\"x\": 396.0, \"y\": 342}], \"neighbors\": [[1, -1, 5, -1, -1, 4], [2, 0, 6, -1, -1, 5], [3, 1, 7, -1, -1, 6], [-1, 2, 8, -1, -1, 7], [5, -1, 10, -1, 0, 9], [6, 4, 11, 0, 1, 10], [7, 5, 12, 1, 2, 11], [8, 6, 13, 2, 3, 12], [-1, 7, 14, 3, -1, 13], [10, -1, 16, -1, 4, 15], [11, 9, 17, 4, 5, 16], [12, 10, 18, 5, 6, 17], [13, 11, 19, 6, 7, 18], [14, 12, 20, 7, 8, 19], [-1, 13, 21, 8, -1, 20], [16, -1, 22, -1, 9, -1], [17, 15, 23, 9, 10, 22], [18, 16, 24, 10, 11, 23], [19, 17, 25, 11, 12, 24], [20, 18, 26, 12, 13, 25], [21, 19, 27, 13, 14, 26], [-1, 20, -1, 14, -1, 27], [23, -1, 28, 15, 16, -1], [24, 22, 29, 16, 17, 28], [25, 23, 30, 17, 18, 29], [26, 24, 31, 18, 19, 30], [27, 25, 32, 19, 20, 31], [-1, 26, -1, 20, 21, 32], [29, -1, 33, 22, 23, -1], [30, 28, 34, 23, 24, 33], [31, 29, 35, 24, 25, 34], [32, 30, 36, 25, 26, 35], [-1, 31, -1, 26, 27, 36], [34, -1, -1, 28, 29, -1], [35, 33, -1, 29, 30, -1], [36, 34, -1, 30, 31, -1], [-1, 35, -1, 31, 32, -1]]};\nconst WORDS = {\"title\": \"DVONN\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"move_label\": \"{from} → {to}\", \"stacks_label\": \"Pieces held: {a} – {b}\", \"pass_word\": \"Pass\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"board_draw\": \"Draw\", \"push_direction\": \"Push in direction {arrow}\", \"select_stack\": \"Select stack {n}\", \"clear_selection\": \"Clear selection\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const marbles = mode === 'zertz';\n    const insert = mode === 'gipf';\n    const types = mode === 'tzaar';\n    const seat = view.to_move ?? view.seat;\n    const over = state.status === 'over' || view.over || view.winner != null || view.draw;\n    const active = !over && state.status === 'ongoing' && !state.replay && seat === state.acting_for_player_index;\n    const key = state.move_count + ':' + seat;\n    let from = active && key === previous?.key ? previous.from : null;\n    let at = active && key === previous?.key ? previous.at : null;\n    let color = active && key === previous?.key ? previous.color : null;\n    const source = /^from_(\\d+)$/.exec(event);\n    if (active && source) {\n      const cell = Number(source[1]);\n      from = from === cell ? null : cell;\n    }\n    const colors = ['white','grey','black'];\n    const colorTap = /^color_(white|grey|black)$/.exec(event);\n    if (active && colorTap) {\n      color = colorTap[1];\n      at = null;\n    }\n    const place = /^place_(\\d+)$/.exec(event);\n    const drop = active && marbles && place ? view.drops.find(move => move.at === Number(place[1])) : null;\n    if (drop?.remove.length) at = drop.at;\n    if (event === 'cancel') {\n      at = null;\n      from = null;\n      color = null;\n    }\n\n    const w = {...WORDS, ...state.strings};\n    const t = (key,args={}) => w[key].replace(/\\{(\\w+)\\}/g, (_,name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0,15).join(''));\n    const scene = {labels:[],pieces:[],targets:[],controls:[],paths:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color='#f6e8d7') => scene.labels.push({id,text,x,y,font_size,color});\n    const piece = (id,type,position,extra) => scene.pieces.push({id,type,board:'main',position,...extra});\n    const pos = i => ({cell:String(i)});\n    const point = i => BOARD.points[i];\n    const target = (id,position,aria_label,move,size=38,visible=true) => {\n      scene.targets.push({id,board:'main',position,aria_label,color:visible ? '#f9d88ba0' : '#00000000',\n        hit_area:{x:-size/2,y:-size/2,width:size,height:size}});\n      if (move) moves.set(id,move);\n    };\n    const button = (id,label,move) => {\n      scene.controls.push({id,label,kind:'button'});\n      if (move) moves.set(id,move);\n    };\n    const namesFor = {name:names[seat],names:names[seat]};\n    const winnerName = {name:names[view.winner]};\n    const won = types ? view.reason === 'blocked' ? 'blocked_win' : view.reason ? 'type_win' : 'wins' : 'wins';\n    const status = over ? (view.winner != null ? t(won,winnerName) : t('board_draw')) :\n      active ? t(types ? 'your_turn' : 'your_move',namesFor) : t(types ? 'waiting' : 'waiting_for',namesFor);\n    label('title',t('title'),24,16,31);\n    label('status',status,24,53,18,'#b7d9cd');\n    let move;\n    if (marbles) {\n      const counts = ([white,grey,black]) => ({white,grey,black});\n      const jumps = view.jumps.map(([from,to]) => ({from,to}));\n      const jumping = jumps.length > 0;\n      if (view.chain >= 0) from = view.chain;\n      const pool = view.pool.some(Boolean) ? view.pool : view.captured[seat];\n      const help = jumping ? (view.chain >= 0 ? 'hint_chain' : 'hint_capture') :\n        at !== null ? 'hint_remove' : color ? 'hint_place' : 'hint_colour';\n      if (active) label('hint',t(help),24,81,17,'#e8cc91');\n      label('pool',t(view.pool.some(Boolean) ? 'pool_line' : 'captured_line',counts(pool)),\n        24,BOARD.height-64,16,'#b7d9cd');\n      view.captured.forEach((taken,i) => label('captured_'+i,\n        t('player_captured',{name:names[i],...counts(taken)}),24+i*301,BOARD.height-37,15));\n      view.rings.forEach((ring,i) => {\n        if (!ring) {\n          piece('empty_' + i,'hole',pos(i));\n          return;\n        }\n        piece('ring_' + i,'ring',pos(i));\n        const value = at === i && color ? colors.indexOf(color)+1 : view.board[i];\n        if (value) piece('marble_' + i,'marble_' + value,pos(i),{selected:i === from || i === at,\n          aria_label:t('marble_here',{colour:t('colour_'+colors[value-1]),ring:i+1})});\n      });\n      if (active && jumping) {\n        const origins = [...new Set(jumps.map(jump=>jump.from))];\n        for (const i of origins) if (i !== from) target('from_'+i,pos(i),t('jump_from',{ring:i+1}),null);\n        for (const jump of jumps) if (jump.from === from) {\n          target('to_'+jump.to,pos(jump.to),t('jump_to',{ring:jump.to+1}),{from:jump.from,to:jump.to});\n        }\n      } else if (active && !jumping) {\n        for (const [i,name] of colors.entries()) {\n          if (pool[i] > 0) button('color_'+name,t('play_colour',{colour:t('colour_'+name),count:pool[i]}));\n        }\n        if (color && at === null) {\n          for (const placement of view.drops) target('place_'+placement.at,pos(placement.at),\n            t('place_here',{ring:placement.at+1}),null);\n          if (drop && !drop.remove.length) move = {place:color,at:drop.at};\n        } else if (color && at !== null) {\n          const placement = view.drops.find(item=>item.at===at);\n          for (const remove of placement?.remove ?? []) target('remove_'+remove,pos(remove),\n            t('remove_this',{ring:remove+1}),{place:color,at,remove});\n        }\n      }\n    } else if (insert) {\n      label('stock',t('reserve_label',{a:view.reserve[0],b:view.reserve[1]}),24,82,17,'#e8cc91');\n      view.cells.forEach((value,i) => {\n        if (value) piece('stone_'+i,'stone_'+((value-1)%2),pos(i),{text:value > 2 ? '◆' : '',selected:from === i});\n      });\n      if (active) {\n        for (const cell of new Set(view.options.map(move=>move.at))) {\n          if (cell !== from) target('from_'+cell,pos(cell),t('enter_label',{cell:cell+1}),null,30);\n        }\n        for (const option of view.options) {\n          if (option.at !== from) continue;\n          const next = BOARD.neighbors[from][option.dir];\n          const a = point(from), b = point(next);\n          const position = {x:(a.x + b.x)/2,y:(a.y + b.y)/2};\n          const arrow = ['→','←','↘','↖','↗','↙'][option.dir];\n          piece('arrow_'+option.dir,'arrow',position,{text:arrow});\n          target('dir_'+option.dir,position,t('push_direction',{arrow}),option,24,false);\n        }\n      }\n    } else {\n      const board = types ? view.board : view.cells;\n      const options = !active ? [] : types ? view.legal_moves.map(([from,to])=>({type:'move',from,to})) : view.options;\n      if (types) {\n        label('phase',t(view.phase === 'choice' ? 'choice_phase' : 'capture_phase'),24,82,17,'#e8cc91');\n        view.top_counts.forEach(([tzaar,tzarra,tott],i) =>\n          label('score_'+i,names[i]+' · '+t('counts',{tzaar,tzarra,tott}),24+i*301,BOARD.height-34,15));\n      } else label('score',t('stacks_label',{a:view.score[0],b:view.score[1]}),24,82,17,'#e8cc91');\n      const symbols = ['✦','◆','●'];\n      for (const [i, stack] of board.entries()) {\n        if (!stack.length) continue;\n        const top = stack[stack.length-1];\n        const owner = types ? Math.floor(top/3) : 'abx'.indexOf(top);\n        piece('stack_'+i,'stone_'+owner,pos(i),{\n          text:types ? symbols[top%3]+stack.length : String(stack.length),selected:i===from,\n        });\n        if (!types && stack.includes('x') && top !== 'x') {\n          const {x,y} = point(i);\n          piece('anchor_'+i,'anchor',{x:x+15,y:y-14});\n        }\n      }\n      for (const i of new Set(options.filter(move=>move.from>=0).map(move=>move.from))) {\n        if (i !== from) target('from_'+i,pos(i),t('select_stack',{n:i+1}),null);\n      }\n      for (const option of options) if (option.from === from) {\n        const targetName = types ? t(Math.floor(board[option.to].at(-1)/3) === seat ? 'stack_move' : 'capture_move',\n          {from:from+1,to:option.to+1}) : t('move_label',{from:from+1,to:option.to+1});\n        target('to_'+option.to,pos(option.to),targetName,option);\n      }\n      const pass = types && active && view.can_pass ? {type:'pass'} : options.find(move=>move.pass);\n      if (pass) button('pass',t(types ? 'pass' : 'pass_word'),pass);\n    }\n    if (active && (at !== null || from !== null && (!marbles || view.chain < 0))) button('cancel',t('clear_selection'));\n    move = active ? move ?? moves.get(event) : null;\n    return {scene,local_state:{key,from,at,color},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}

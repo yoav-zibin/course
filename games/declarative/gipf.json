@@ -1,0 +1,7361 @@
+{
+  "name": "GIPF",
+  "description": "GIPF: push pieces onto a hex board from its rim — lines of four of one colour burst, and an empty reserve loses.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": true,
+  "alternative_names": [],
+  "rules": "The hex board begins with three GIPF pieces of each colour on the rim — shown larger — and each player holds 24 ordinary pieces in reserve. On your turn, take a piece from your reserve, set it on any rim point, and push it straight inward: every piece in that line shifts one point to make room, as long as an empty point exists further along the line. After every move, any straight line of four or more pieces of one colour — GIPF pieces count as their colour — bursts, whichever colour it belongs to, since a push can complete the enemy's line as easily as your own: that colour's ordinary pieces in the line return to their owner's reserve, while GIPF pieces stay on the board. Pieces are never captured; the pressure is your reserve. If you begin your turn with an empty reserve, you have no move and lose. If 200 plies pass, the player with more pieces on the board wins, ties drawn.",
+  "ui_instructions": "The hex board shows both sides: filled dots are the first player's basic pieces and the filled ring its GIPF piece; open dots and the open ring are the second player's. On your turn, tap a highlighted dot on the rim of the board, then tap the neighbouring hex your new piece pushes toward, and the whole line slides in. The line under the board counts each side's reserve of pieces still to enter. The status line names whose turn it is or who won. Keep it readable on phones, tablets and laptops, in both orientations.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "A fresh piece enters from the rim and pushes nothing but air.",
+        "expected_state": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 1,
+          "reserve": [
+            23,
+            24
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            23,
+            24
+          ],
+          "seat": 1,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 1,
+          "plies_left": 199,
+          "options": [
+            {
+              "at": 0,
+              "dir": 0
+            },
+            {
+              "at": 0,
+              "dir": 2
+            },
+            {
+              "at": 0,
+              "dir": 5
+            },
+            {
+              "at": 1,
+              "dir": 0
+            },
+            {
+              "at": 1,
+              "dir": 2
+            },
+            {
+              "at": 1,
+              "dir": 5
+            },
+            {
+              "at": 2,
+              "dir": 0
+            },
+            {
+              "at": 2,
+              "dir": 1
+            },
+            {
+              "at": 2,
+              "dir": 2
+            },
+            {
+              "at": 2,
+              "dir": 5
+            },
+            {
+              "at": 3,
+              "dir": 1
+            },
+            {
+              "at": 3,
+              "dir": 2
+            },
+            {
+              "at": 3,
+              "dir": 5
+            },
+            {
+              "at": 4,
+              "dir": 1
+            },
+            {
+              "at": 4,
+              "dir": 2
+            },
+            {
+              "at": 4,
+              "dir": 5
+            },
+            {
+              "at": 5,
+              "dir": 0
+            },
+            {
+              "at": 5,
+              "dir": 2
+            },
+            {
+              "at": 5,
+              "dir": 5
+            },
+            {
+              "at": 10,
+              "dir": 1
+            },
+            {
+              "at": 10,
+              "dir": 2
+            },
+            {
+              "at": 10,
+              "dir": 5
+            },
+            {
+              "at": 11,
+              "dir": 0
+            },
+            {
+              "at": 11,
+              "dir": 2
+            },
+            {
+              "at": 11,
+              "dir": 4
+            },
+            {
+              "at": 11,
+              "dir": 5
+            },
+            {
+              "at": 17,
+              "dir": 1
+            },
+            {
+              "at": 17,
+              "dir": 3
+            },
+            {
+              "at": 17,
+              "dir": 5
+            },
+            {
+              "at": 18,
+              "dir": 0
+            },
+            {
+              "at": 18,
+              "dir": 2
+            },
+            {
+              "at": 18,
+              "dir": 4
+            },
+            {
+              "at": 25,
+              "dir": 1
+            },
+            {
+              "at": 25,
+              "dir": 3
+            },
+            {
+              "at": 25,
+              "dir": 5
+            },
+            {
+              "at": 26,
+              "dir": 0
+            },
+            {
+              "at": 26,
+              "dir": 2
+            },
+            {
+              "at": 26,
+              "dir": 4
+            },
+            {
+              "at": 34,
+              "dir": 1
+            },
+            {
+              "at": 34,
+              "dir": 3
+            },
+            {
+              "at": 34,
+              "dir": 5
+            },
+            {
+              "at": 35,
+              "dir": 0
+            },
+            {
+              "at": 35,
+              "dir": 2
+            },
+            {
+              "at": 35,
+              "dir": 4
+            },
+            {
+              "at": 42,
+              "dir": 1
+            },
+            {
+              "at": 42,
+              "dir": 3
+            },
+            {
+              "at": 42,
+              "dir": 5
+            },
+            {
+              "at": 43,
+              "dir": 0
+            },
+            {
+              "at": 43,
+              "dir": 2
+            },
+            {
+              "at": 43,
+              "dir": 3
+            },
+            {
+              "at": 43,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 1
+            },
+            {
+              "at": 49,
+              "dir": 3
+            },
+            {
+              "at": 49,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 5
+            },
+            {
+              "at": 50,
+              "dir": 0
+            },
+            {
+              "at": 50,
+              "dir": 3
+            },
+            {
+              "at": 50,
+              "dir": 4
+            },
+            {
+              "at": 55,
+              "dir": 1
+            },
+            {
+              "at": 55,
+              "dir": 3
+            },
+            {
+              "at": 55,
+              "dir": 4
+            },
+            {
+              "at": 56,
+              "dir": 0
+            },
+            {
+              "at": 56,
+              "dir": 3
+            },
+            {
+              "at": 56,
+              "dir": 4
+            },
+            {
+              "at": 57,
+              "dir": 0
+            },
+            {
+              "at": 57,
+              "dir": 3
+            },
+            {
+              "at": 57,
+              "dir": 4
+            },
+            {
+              "at": 58,
+              "dir": 0
+            },
+            {
+              "at": 58,
+              "dir": 1
+            },
+            {
+              "at": 58,
+              "dir": 3
+            },
+            {
+              "at": 58,
+              "dir": 4
+            },
+            {
+              "at": 59,
+              "dir": 1
+            },
+            {
+              "at": 59,
+              "dir": 3
+            },
+            {
+              "at": 59,
+              "dir": 4
+            },
+            {
+              "at": 60,
+              "dir": 1
+            },
+            {
+              "at": 60,
+              "dir": 3
+            },
+            {
+              "at": 60,
+              "dir": 4
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            23,
+            24
+          ],
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 1,
+          "plies_left": 199,
+          "options": [
+            {
+              "at": 0,
+              "dir": 0
+            },
+            {
+              "at": 0,
+              "dir": 2
+            },
+            {
+              "at": 0,
+              "dir": 5
+            },
+            {
+              "at": 1,
+              "dir": 0
+            },
+            {
+              "at": 1,
+              "dir": 2
+            },
+            {
+              "at": 1,
+              "dir": 5
+            },
+            {
+              "at": 2,
+              "dir": 0
+            },
+            {
+              "at": 2,
+              "dir": 1
+            },
+            {
+              "at": 2,
+              "dir": 2
+            },
+            {
+              "at": 2,
+              "dir": 5
+            },
+            {
+              "at": 3,
+              "dir": 1
+            },
+            {
+              "at": 3,
+              "dir": 2
+            },
+            {
+              "at": 3,
+              "dir": 5
+            },
+            {
+              "at": 4,
+              "dir": 1
+            },
+            {
+              "at": 4,
+              "dir": 2
+            },
+            {
+              "at": 4,
+              "dir": 5
+            },
+            {
+              "at": 5,
+              "dir": 0
+            },
+            {
+              "at": 5,
+              "dir": 2
+            },
+            {
+              "at": 5,
+              "dir": 5
+            },
+            {
+              "at": 10,
+              "dir": 1
+            },
+            {
+              "at": 10,
+              "dir": 2
+            },
+            {
+              "at": 10,
+              "dir": 5
+            },
+            {
+              "at": 11,
+              "dir": 0
+            },
+            {
+              "at": 11,
+              "dir": 2
+            },
+            {
+              "at": 11,
+              "dir": 4
+            },
+            {
+              "at": 11,
+              "dir": 5
+            },
+            {
+              "at": 17,
+              "dir": 1
+            },
+            {
+              "at": 17,
+              "dir": 3
+            },
+            {
+              "at": 17,
+              "dir": 5
+            },
+            {
+              "at": 18,
+              "dir": 0
+            },
+            {
+              "at": 18,
+              "dir": 2
+            },
+            {
+              "at": 18,
+              "dir": 4
+            },
+            {
+              "at": 25,
+              "dir": 1
+            },
+            {
+              "at": 25,
+              "dir": 3
+            },
+            {
+              "at": 25,
+              "dir": 5
+            },
+            {
+              "at": 26,
+              "dir": 0
+            },
+            {
+              "at": 26,
+              "dir": 2
+            },
+            {
+              "at": 26,
+              "dir": 4
+            },
+            {
+              "at": 34,
+              "dir": 1
+            },
+            {
+              "at": 34,
+              "dir": 3
+            },
+            {
+              "at": 34,
+              "dir": 5
+            },
+            {
+              "at": 35,
+              "dir": 0
+            },
+            {
+              "at": 35,
+              "dir": 2
+            },
+            {
+              "at": 35,
+              "dir": 4
+            },
+            {
+              "at": 42,
+              "dir": 1
+            },
+            {
+              "at": 42,
+              "dir": 3
+            },
+            {
+              "at": 42,
+              "dir": 5
+            },
+            {
+              "at": 43,
+              "dir": 0
+            },
+            {
+              "at": 43,
+              "dir": 2
+            },
+            {
+              "at": 43,
+              "dir": 3
+            },
+            {
+              "at": 43,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 1
+            },
+            {
+              "at": 49,
+              "dir": 3
+            },
+            {
+              "at": 49,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 5
+            },
+            {
+              "at": 50,
+              "dir": 0
+            },
+            {
+              "at": 50,
+              "dir": 3
+            },
+            {
+              "at": 50,
+              "dir": 4
+            },
+            {
+              "at": 55,
+              "dir": 1
+            },
+            {
+              "at": 55,
+              "dir": 3
+            },
+            {
+              "at": 55,
+              "dir": 4
+            },
+            {
+              "at": 56,
+              "dir": 0
+            },
+            {
+              "at": 56,
+              "dir": 3
+            },
+            {
+              "at": 56,
+              "dir": 4
+            },
+            {
+              "at": 57,
+              "dir": 0
+            },
+            {
+              "at": 57,
+              "dir": 3
+            },
+            {
+              "at": 57,
+              "dir": 4
+            },
+            {
+              "at": 58,
+              "dir": 0
+            },
+            {
+              "at": 58,
+              "dir": 1
+            },
+            {
+              "at": 58,
+              "dir": 3
+            },
+            {
+              "at": 58,
+              "dir": 4
+            },
+            {
+              "at": 59,
+              "dir": 1
+            },
+            {
+              "at": 59,
+              "dir": 3
+            },
+            {
+              "at": 59,
+              "dir": 4
+            },
+            {
+              "at": 60,
+              "dir": 1
+            },
+            {
+              "at": 60,
+              "dir": 3
+            },
+            {
+              "at": 60,
+              "dir": 4
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "at": 25,
+          "dir": 1
+        },
+        "name": "First entry",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 0,
+          "reserve": [
+            24,
+            24
+          ],
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            24,
+            24
+          ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 0,
+          "plies_left": 200,
+          "options": [
+            {
+              "at": 0,
+              "dir": 0
+            },
+            {
+              "at": 0,
+              "dir": 2
+            },
+            {
+              "at": 0,
+              "dir": 5
+            },
+            {
+              "at": 1,
+              "dir": 0
+            },
+            {
+              "at": 1,
+              "dir": 2
+            },
+            {
+              "at": 1,
+              "dir": 5
+            },
+            {
+              "at": 2,
+              "dir": 0
+            },
+            {
+              "at": 2,
+              "dir": 1
+            },
+            {
+              "at": 2,
+              "dir": 2
+            },
+            {
+              "at": 2,
+              "dir": 5
+            },
+            {
+              "at": 3,
+              "dir": 1
+            },
+            {
+              "at": 3,
+              "dir": 2
+            },
+            {
+              "at": 3,
+              "dir": 5
+            },
+            {
+              "at": 4,
+              "dir": 1
+            },
+            {
+              "at": 4,
+              "dir": 2
+            },
+            {
+              "at": 4,
+              "dir": 5
+            },
+            {
+              "at": 5,
+              "dir": 0
+            },
+            {
+              "at": 5,
+              "dir": 2
+            },
+            {
+              "at": 5,
+              "dir": 5
+            },
+            {
+              "at": 10,
+              "dir": 1
+            },
+            {
+              "at": 10,
+              "dir": 2
+            },
+            {
+              "at": 10,
+              "dir": 5
+            },
+            {
+              "at": 11,
+              "dir": 0
+            },
+            {
+              "at": 11,
+              "dir": 2
+            },
+            {
+              "at": 11,
+              "dir": 4
+            },
+            {
+              "at": 11,
+              "dir": 5
+            },
+            {
+              "at": 17,
+              "dir": 1
+            },
+            {
+              "at": 17,
+              "dir": 2
+            },
+            {
+              "at": 17,
+              "dir": 3
+            },
+            {
+              "at": 17,
+              "dir": 5
+            },
+            {
+              "at": 18,
+              "dir": 0
+            },
+            {
+              "at": 18,
+              "dir": 2
+            },
+            {
+              "at": 18,
+              "dir": 4
+            },
+            {
+              "at": 25,
+              "dir": 1
+            },
+            {
+              "at": 25,
+              "dir": 3
+            },
+            {
+              "at": 25,
+              "dir": 5
+            },
+            {
+              "at": 26,
+              "dir": 0
+            },
+            {
+              "at": 26,
+              "dir": 2
+            },
+            {
+              "at": 26,
+              "dir": 4
+            },
+            {
+              "at": 34,
+              "dir": 1
+            },
+            {
+              "at": 34,
+              "dir": 3
+            },
+            {
+              "at": 34,
+              "dir": 5
+            },
+            {
+              "at": 35,
+              "dir": 0
+            },
+            {
+              "at": 35,
+              "dir": 2
+            },
+            {
+              "at": 35,
+              "dir": 4
+            },
+            {
+              "at": 42,
+              "dir": 1
+            },
+            {
+              "at": 42,
+              "dir": 3
+            },
+            {
+              "at": 42,
+              "dir": 5
+            },
+            {
+              "at": 43,
+              "dir": 0
+            },
+            {
+              "at": 43,
+              "dir": 2
+            },
+            {
+              "at": 43,
+              "dir": 3
+            },
+            {
+              "at": 43,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 1
+            },
+            {
+              "at": 49,
+              "dir": 3
+            },
+            {
+              "at": 49,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 5
+            },
+            {
+              "at": 50,
+              "dir": 0
+            },
+            {
+              "at": 50,
+              "dir": 3
+            },
+            {
+              "at": 50,
+              "dir": 4
+            },
+            {
+              "at": 55,
+              "dir": 1
+            },
+            {
+              "at": 55,
+              "dir": 3
+            },
+            {
+              "at": 55,
+              "dir": 4
+            },
+            {
+              "at": 56,
+              "dir": 0
+            },
+            {
+              "at": 56,
+              "dir": 3
+            },
+            {
+              "at": 56,
+              "dir": 4
+            },
+            {
+              "at": 57,
+              "dir": 0
+            },
+            {
+              "at": 57,
+              "dir": 3
+            },
+            {
+              "at": 57,
+              "dir": 4
+            },
+            {
+              "at": 58,
+              "dir": 0
+            },
+            {
+              "at": 58,
+              "dir": 1
+            },
+            {
+              "at": 58,
+              "dir": 3
+            },
+            {
+              "at": 58,
+              "dir": 4
+            },
+            {
+              "at": 59,
+              "dir": 1
+            },
+            {
+              "at": 59,
+              "dir": 3
+            },
+            {
+              "at": 59,
+              "dir": 4
+            },
+            {
+              "at": 60,
+              "dir": 1
+            },
+            {
+              "at": 60,
+              "dir": 3
+            },
+            {
+              "at": 60,
+              "dir": 4
+            }
+          ]
+        },
+        "view_of_other": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            24,
+            24
+          ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 0,
+          "plies_left": 200,
+          "options": [
+            {
+              "at": 0,
+              "dir": 0
+            },
+            {
+              "at": 0,
+              "dir": 2
+            },
+            {
+              "at": 0,
+              "dir": 5
+            },
+            {
+              "at": 1,
+              "dir": 0
+            },
+            {
+              "at": 1,
+              "dir": 2
+            },
+            {
+              "at": 1,
+              "dir": 5
+            },
+            {
+              "at": 2,
+              "dir": 0
+            },
+            {
+              "at": 2,
+              "dir": 1
+            },
+            {
+              "at": 2,
+              "dir": 2
+            },
+            {
+              "at": 2,
+              "dir": 5
+            },
+            {
+              "at": 3,
+              "dir": 1
+            },
+            {
+              "at": 3,
+              "dir": 2
+            },
+            {
+              "at": 3,
+              "dir": 5
+            },
+            {
+              "at": 4,
+              "dir": 1
+            },
+            {
+              "at": 4,
+              "dir": 2
+            },
+            {
+              "at": 4,
+              "dir": 5
+            },
+            {
+              "at": 5,
+              "dir": 0
+            },
+            {
+              "at": 5,
+              "dir": 2
+            },
+            {
+              "at": 5,
+              "dir": 5
+            },
+            {
+              "at": 10,
+              "dir": 1
+            },
+            {
+              "at": 10,
+              "dir": 2
+            },
+            {
+              "at": 10,
+              "dir": 5
+            },
+            {
+              "at": 11,
+              "dir": 0
+            },
+            {
+              "at": 11,
+              "dir": 2
+            },
+            {
+              "at": 11,
+              "dir": 4
+            },
+            {
+              "at": 11,
+              "dir": 5
+            },
+            {
+              "at": 17,
+              "dir": 1
+            },
+            {
+              "at": 17,
+              "dir": 2
+            },
+            {
+              "at": 17,
+              "dir": 3
+            },
+            {
+              "at": 17,
+              "dir": 5
+            },
+            {
+              "at": 18,
+              "dir": 0
+            },
+            {
+              "at": 18,
+              "dir": 2
+            },
+            {
+              "at": 18,
+              "dir": 4
+            },
+            {
+              "at": 25,
+              "dir": 1
+            },
+            {
+              "at": 25,
+              "dir": 3
+            },
+            {
+              "at": 25,
+              "dir": 5
+            },
+            {
+              "at": 26,
+              "dir": 0
+            },
+            {
+              "at": 26,
+              "dir": 2
+            },
+            {
+              "at": 26,
+              "dir": 4
+            },
+            {
+              "at": 34,
+              "dir": 1
+            },
+            {
+              "at": 34,
+              "dir": 3
+            },
+            {
+              "at": 34,
+              "dir": 5
+            },
+            {
+              "at": 35,
+              "dir": 0
+            },
+            {
+              "at": 35,
+              "dir": 2
+            },
+            {
+              "at": 35,
+              "dir": 4
+            },
+            {
+              "at": 42,
+              "dir": 1
+            },
+            {
+              "at": 42,
+              "dir": 3
+            },
+            {
+              "at": 42,
+              "dir": 5
+            },
+            {
+              "at": 43,
+              "dir": 0
+            },
+            {
+              "at": 43,
+              "dir": 2
+            },
+            {
+              "at": 43,
+              "dir": 3
+            },
+            {
+              "at": 43,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 1
+            },
+            {
+              "at": 49,
+              "dir": 3
+            },
+            {
+              "at": 49,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 5
+            },
+            {
+              "at": 50,
+              "dir": 0
+            },
+            {
+              "at": 50,
+              "dir": 3
+            },
+            {
+              "at": 50,
+              "dir": 4
+            },
+            {
+              "at": 55,
+              "dir": 1
+            },
+            {
+              "at": 55,
+              "dir": 3
+            },
+            {
+              "at": 55,
+              "dir": 4
+            },
+            {
+              "at": 56,
+              "dir": 0
+            },
+            {
+              "at": 56,
+              "dir": 3
+            },
+            {
+              "at": 56,
+              "dir": 4
+            },
+            {
+              "at": 57,
+              "dir": 0
+            },
+            {
+              "at": 57,
+              "dir": 3
+            },
+            {
+              "at": 57,
+              "dir": 4
+            },
+            {
+              "at": 58,
+              "dir": 0
+            },
+            {
+              "at": 58,
+              "dir": 1
+            },
+            {
+              "at": 58,
+              "dir": 3
+            },
+            {
+              "at": 58,
+              "dir": 4
+            },
+            {
+              "at": 59,
+              "dir": 1
+            },
+            {
+              "at": 59,
+              "dir": 3
+            },
+            {
+              "at": 59,
+              "dir": 4
+            },
+            {
+              "at": 60,
+              "dir": 1
+            },
+            {
+              "at": 60,
+              "dir": 3
+            },
+            {
+              "at": 60,
+              "dir": 4
+            }
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 5,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Entering on an occupied point shoves the whole line one step inward.",
+        "expected_state": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 6,
+          "reserve": [
+            23,
+            24
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            23,
+            24
+          ],
+          "seat": 1,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 6,
+          "plies_left": 194,
+          "options": [
+            {
+              "at": 0,
+              "dir": 0
+            },
+            {
+              "at": 0,
+              "dir": 2
+            },
+            {
+              "at": 0,
+              "dir": 5
+            },
+            {
+              "at": 1,
+              "dir": 0
+            },
+            {
+              "at": 1,
+              "dir": 2
+            },
+            {
+              "at": 1,
+              "dir": 5
+            },
+            {
+              "at": 2,
+              "dir": 0
+            },
+            {
+              "at": 2,
+              "dir": 1
+            },
+            {
+              "at": 2,
+              "dir": 2
+            },
+            {
+              "at": 2,
+              "dir": 5
+            },
+            {
+              "at": 3,
+              "dir": 1
+            },
+            {
+              "at": 3,
+              "dir": 2
+            },
+            {
+              "at": 3,
+              "dir": 5
+            },
+            {
+              "at": 4,
+              "dir": 1
+            },
+            {
+              "at": 4,
+              "dir": 2
+            },
+            {
+              "at": 4,
+              "dir": 5
+            },
+            {
+              "at": 5,
+              "dir": 0
+            },
+            {
+              "at": 5,
+              "dir": 2
+            },
+            {
+              "at": 5,
+              "dir": 5
+            },
+            {
+              "at": 10,
+              "dir": 1
+            },
+            {
+              "at": 10,
+              "dir": 2
+            },
+            {
+              "at": 10,
+              "dir": 5
+            },
+            {
+              "at": 11,
+              "dir": 0
+            },
+            {
+              "at": 11,
+              "dir": 2
+            },
+            {
+              "at": 11,
+              "dir": 4
+            },
+            {
+              "at": 11,
+              "dir": 5
+            },
+            {
+              "at": 17,
+              "dir": 1
+            },
+            {
+              "at": 17,
+              "dir": 2
+            },
+            {
+              "at": 17,
+              "dir": 3
+            },
+            {
+              "at": 17,
+              "dir": 5
+            },
+            {
+              "at": 18,
+              "dir": 0
+            },
+            {
+              "at": 18,
+              "dir": 2
+            },
+            {
+              "at": 18,
+              "dir": 4
+            },
+            {
+              "at": 25,
+              "dir": 1
+            },
+            {
+              "at": 25,
+              "dir": 3
+            },
+            {
+              "at": 25,
+              "dir": 5
+            },
+            {
+              "at": 26,
+              "dir": 0
+            },
+            {
+              "at": 26,
+              "dir": 2
+            },
+            {
+              "at": 26,
+              "dir": 4
+            },
+            {
+              "at": 34,
+              "dir": 1
+            },
+            {
+              "at": 34,
+              "dir": 3
+            },
+            {
+              "at": 34,
+              "dir": 5
+            },
+            {
+              "at": 35,
+              "dir": 0
+            },
+            {
+              "at": 35,
+              "dir": 2
+            },
+            {
+              "at": 35,
+              "dir": 4
+            },
+            {
+              "at": 42,
+              "dir": 1
+            },
+            {
+              "at": 42,
+              "dir": 3
+            },
+            {
+              "at": 42,
+              "dir": 5
+            },
+            {
+              "at": 43,
+              "dir": 0
+            },
+            {
+              "at": 43,
+              "dir": 2
+            },
+            {
+              "at": 43,
+              "dir": 3
+            },
+            {
+              "at": 43,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 1
+            },
+            {
+              "at": 49,
+              "dir": 3
+            },
+            {
+              "at": 49,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 5
+            },
+            {
+              "at": 50,
+              "dir": 0
+            },
+            {
+              "at": 50,
+              "dir": 3
+            },
+            {
+              "at": 50,
+              "dir": 4
+            },
+            {
+              "at": 55,
+              "dir": 1
+            },
+            {
+              "at": 55,
+              "dir": 3
+            },
+            {
+              "at": 55,
+              "dir": 4
+            },
+            {
+              "at": 56,
+              "dir": 0
+            },
+            {
+              "at": 56,
+              "dir": 3
+            },
+            {
+              "at": 56,
+              "dir": 4
+            },
+            {
+              "at": 57,
+              "dir": 0
+            },
+            {
+              "at": 57,
+              "dir": 3
+            },
+            {
+              "at": 57,
+              "dir": 4
+            },
+            {
+              "at": 58,
+              "dir": 0
+            },
+            {
+              "at": 58,
+              "dir": 1
+            },
+            {
+              "at": 58,
+              "dir": 3
+            },
+            {
+              "at": 58,
+              "dir": 4
+            },
+            {
+              "at": 59,
+              "dir": 1
+            },
+            {
+              "at": 59,
+              "dir": 3
+            },
+            {
+              "at": 59,
+              "dir": 4
+            },
+            {
+              "at": 60,
+              "dir": 1
+            },
+            {
+              "at": 60,
+              "dir": 3
+            },
+            {
+              "at": 60,
+              "dir": 4
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            23,
+            24
+          ],
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 6,
+          "plies_left": 194,
+          "options": [
+            {
+              "at": 0,
+              "dir": 0
+            },
+            {
+              "at": 0,
+              "dir": 2
+            },
+            {
+              "at": 0,
+              "dir": 5
+            },
+            {
+              "at": 1,
+              "dir": 0
+            },
+            {
+              "at": 1,
+              "dir": 2
+            },
+            {
+              "at": 1,
+              "dir": 5
+            },
+            {
+              "at": 2,
+              "dir": 0
+            },
+            {
+              "at": 2,
+              "dir": 1
+            },
+            {
+              "at": 2,
+              "dir": 2
+            },
+            {
+              "at": 2,
+              "dir": 5
+            },
+            {
+              "at": 3,
+              "dir": 1
+            },
+            {
+              "at": 3,
+              "dir": 2
+            },
+            {
+              "at": 3,
+              "dir": 5
+            },
+            {
+              "at": 4,
+              "dir": 1
+            },
+            {
+              "at": 4,
+              "dir": 2
+            },
+            {
+              "at": 4,
+              "dir": 5
+            },
+            {
+              "at": 5,
+              "dir": 0
+            },
+            {
+              "at": 5,
+              "dir": 2
+            },
+            {
+              "at": 5,
+              "dir": 5
+            },
+            {
+              "at": 10,
+              "dir": 1
+            },
+            {
+              "at": 10,
+              "dir": 2
+            },
+            {
+              "at": 10,
+              "dir": 5
+            },
+            {
+              "at": 11,
+              "dir": 0
+            },
+            {
+              "at": 11,
+              "dir": 2
+            },
+            {
+              "at": 11,
+              "dir": 4
+            },
+            {
+              "at": 11,
+              "dir": 5
+            },
+            {
+              "at": 17,
+              "dir": 1
+            },
+            {
+              "at": 17,
+              "dir": 2
+            },
+            {
+              "at": 17,
+              "dir": 3
+            },
+            {
+              "at": 17,
+              "dir": 5
+            },
+            {
+              "at": 18,
+              "dir": 0
+            },
+            {
+              "at": 18,
+              "dir": 2
+            },
+            {
+              "at": 18,
+              "dir": 4
+            },
+            {
+              "at": 25,
+              "dir": 1
+            },
+            {
+              "at": 25,
+              "dir": 3
+            },
+            {
+              "at": 25,
+              "dir": 5
+            },
+            {
+              "at": 26,
+              "dir": 0
+            },
+            {
+              "at": 26,
+              "dir": 2
+            },
+            {
+              "at": 26,
+              "dir": 4
+            },
+            {
+              "at": 34,
+              "dir": 1
+            },
+            {
+              "at": 34,
+              "dir": 3
+            },
+            {
+              "at": 34,
+              "dir": 5
+            },
+            {
+              "at": 35,
+              "dir": 0
+            },
+            {
+              "at": 35,
+              "dir": 2
+            },
+            {
+              "at": 35,
+              "dir": 4
+            },
+            {
+              "at": 42,
+              "dir": 1
+            },
+            {
+              "at": 42,
+              "dir": 3
+            },
+            {
+              "at": 42,
+              "dir": 5
+            },
+            {
+              "at": 43,
+              "dir": 0
+            },
+            {
+              "at": 43,
+              "dir": 2
+            },
+            {
+              "at": 43,
+              "dir": 3
+            },
+            {
+              "at": 43,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 1
+            },
+            {
+              "at": 49,
+              "dir": 3
+            },
+            {
+              "at": 49,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 5
+            },
+            {
+              "at": 50,
+              "dir": 0
+            },
+            {
+              "at": 50,
+              "dir": 3
+            },
+            {
+              "at": 50,
+              "dir": 4
+            },
+            {
+              "at": 55,
+              "dir": 1
+            },
+            {
+              "at": 55,
+              "dir": 3
+            },
+            {
+              "at": 55,
+              "dir": 4
+            },
+            {
+              "at": 56,
+              "dir": 0
+            },
+            {
+              "at": 56,
+              "dir": 3
+            },
+            {
+              "at": 56,
+              "dir": 4
+            },
+            {
+              "at": 57,
+              "dir": 0
+            },
+            {
+              "at": 57,
+              "dir": 3
+            },
+            {
+              "at": 57,
+              "dir": 4
+            },
+            {
+              "at": 58,
+              "dir": 0
+            },
+            {
+              "at": 58,
+              "dir": 1
+            },
+            {
+              "at": 58,
+              "dir": 3
+            },
+            {
+              "at": 58,
+              "dir": 4
+            },
+            {
+              "at": 59,
+              "dir": 1
+            },
+            {
+              "at": 59,
+              "dir": 3
+            },
+            {
+              "at": 59,
+              "dir": 4
+            },
+            {
+              "at": 60,
+              "dir": 1
+            },
+            {
+              "at": 60,
+              "dir": 3
+            },
+            {
+              "at": 60,
+              "dir": 4
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "at": 26,
+          "dir": 0
+        },
+        "name": "The shove",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 5,
+          "reserve": [
+            24,
+            24
+          ],
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            24,
+            24
+          ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 5,
+          "plies_left": 195,
+          "options": [
+            {
+              "at": 0,
+              "dir": 0
+            },
+            {
+              "at": 0,
+              "dir": 2
+            },
+            {
+              "at": 0,
+              "dir": 5
+            },
+            {
+              "at": 1,
+              "dir": 0
+            },
+            {
+              "at": 1,
+              "dir": 2
+            },
+            {
+              "at": 1,
+              "dir": 5
+            },
+            {
+              "at": 2,
+              "dir": 0
+            },
+            {
+              "at": 2,
+              "dir": 1
+            },
+            {
+              "at": 2,
+              "dir": 2
+            },
+            {
+              "at": 2,
+              "dir": 5
+            },
+            {
+              "at": 3,
+              "dir": 1
+            },
+            {
+              "at": 3,
+              "dir": 2
+            },
+            {
+              "at": 3,
+              "dir": 5
+            },
+            {
+              "at": 4,
+              "dir": 1
+            },
+            {
+              "at": 4,
+              "dir": 2
+            },
+            {
+              "at": 4,
+              "dir": 5
+            },
+            {
+              "at": 5,
+              "dir": 0
+            },
+            {
+              "at": 5,
+              "dir": 2
+            },
+            {
+              "at": 5,
+              "dir": 5
+            },
+            {
+              "at": 10,
+              "dir": 1
+            },
+            {
+              "at": 10,
+              "dir": 2
+            },
+            {
+              "at": 10,
+              "dir": 5
+            },
+            {
+              "at": 11,
+              "dir": 0
+            },
+            {
+              "at": 11,
+              "dir": 2
+            },
+            {
+              "at": 11,
+              "dir": 4
+            },
+            {
+              "at": 11,
+              "dir": 5
+            },
+            {
+              "at": 17,
+              "dir": 1
+            },
+            {
+              "at": 17,
+              "dir": 2
+            },
+            {
+              "at": 17,
+              "dir": 3
+            },
+            {
+              "at": 17,
+              "dir": 5
+            },
+            {
+              "at": 18,
+              "dir": 0
+            },
+            {
+              "at": 18,
+              "dir": 2
+            },
+            {
+              "at": 18,
+              "dir": 4
+            },
+            {
+              "at": 25,
+              "dir": 1
+            },
+            {
+              "at": 25,
+              "dir": 3
+            },
+            {
+              "at": 25,
+              "dir": 5
+            },
+            {
+              "at": 26,
+              "dir": 0
+            },
+            {
+              "at": 26,
+              "dir": 2
+            },
+            {
+              "at": 26,
+              "dir": 4
+            },
+            {
+              "at": 34,
+              "dir": 1
+            },
+            {
+              "at": 34,
+              "dir": 3
+            },
+            {
+              "at": 34,
+              "dir": 5
+            },
+            {
+              "at": 35,
+              "dir": 0
+            },
+            {
+              "at": 35,
+              "dir": 2
+            },
+            {
+              "at": 35,
+              "dir": 4
+            },
+            {
+              "at": 42,
+              "dir": 1
+            },
+            {
+              "at": 42,
+              "dir": 3
+            },
+            {
+              "at": 42,
+              "dir": 5
+            },
+            {
+              "at": 43,
+              "dir": 0
+            },
+            {
+              "at": 43,
+              "dir": 2
+            },
+            {
+              "at": 43,
+              "dir": 3
+            },
+            {
+              "at": 43,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 1
+            },
+            {
+              "at": 49,
+              "dir": 3
+            },
+            {
+              "at": 49,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 5
+            },
+            {
+              "at": 50,
+              "dir": 0
+            },
+            {
+              "at": 50,
+              "dir": 3
+            },
+            {
+              "at": 50,
+              "dir": 4
+            },
+            {
+              "at": 55,
+              "dir": 1
+            },
+            {
+              "at": 55,
+              "dir": 3
+            },
+            {
+              "at": 55,
+              "dir": 4
+            },
+            {
+              "at": 56,
+              "dir": 0
+            },
+            {
+              "at": 56,
+              "dir": 3
+            },
+            {
+              "at": 56,
+              "dir": 4
+            },
+            {
+              "at": 57,
+              "dir": 0
+            },
+            {
+              "at": 57,
+              "dir": 3
+            },
+            {
+              "at": 57,
+              "dir": 4
+            },
+            {
+              "at": 58,
+              "dir": 0
+            },
+            {
+              "at": 58,
+              "dir": 1
+            },
+            {
+              "at": 58,
+              "dir": 3
+            },
+            {
+              "at": 58,
+              "dir": 4
+            },
+            {
+              "at": 59,
+              "dir": 1
+            },
+            {
+              "at": 59,
+              "dir": 3
+            },
+            {
+              "at": 59,
+              "dir": 4
+            },
+            {
+              "at": 60,
+              "dir": 1
+            },
+            {
+              "at": 60,
+              "dir": 3
+            },
+            {
+              "at": 60,
+              "dir": 4
+            }
+          ]
+        },
+        "view_of_other": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            24,
+            24
+          ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 5,
+          "plies_left": 195,
+          "options": [
+            {
+              "at": 0,
+              "dir": 0
+            },
+            {
+              "at": 0,
+              "dir": 2
+            },
+            {
+              "at": 0,
+              "dir": 5
+            },
+            {
+              "at": 1,
+              "dir": 0
+            },
+            {
+              "at": 1,
+              "dir": 2
+            },
+            {
+              "at": 1,
+              "dir": 5
+            },
+            {
+              "at": 2,
+              "dir": 0
+            },
+            {
+              "at": 2,
+              "dir": 1
+            },
+            {
+              "at": 2,
+              "dir": 2
+            },
+            {
+              "at": 2,
+              "dir": 5
+            },
+            {
+              "at": 3,
+              "dir": 1
+            },
+            {
+              "at": 3,
+              "dir": 2
+            },
+            {
+              "at": 3,
+              "dir": 5
+            },
+            {
+              "at": 4,
+              "dir": 1
+            },
+            {
+              "at": 4,
+              "dir": 2
+            },
+            {
+              "at": 4,
+              "dir": 5
+            },
+            {
+              "at": 5,
+              "dir": 0
+            },
+            {
+              "at": 5,
+              "dir": 2
+            },
+            {
+              "at": 5,
+              "dir": 5
+            },
+            {
+              "at": 10,
+              "dir": 1
+            },
+            {
+              "at": 10,
+              "dir": 2
+            },
+            {
+              "at": 10,
+              "dir": 5
+            },
+            {
+              "at": 11,
+              "dir": 0
+            },
+            {
+              "at": 11,
+              "dir": 2
+            },
+            {
+              "at": 11,
+              "dir": 4
+            },
+            {
+              "at": 11,
+              "dir": 5
+            },
+            {
+              "at": 17,
+              "dir": 1
+            },
+            {
+              "at": 17,
+              "dir": 2
+            },
+            {
+              "at": 17,
+              "dir": 3
+            },
+            {
+              "at": 17,
+              "dir": 5
+            },
+            {
+              "at": 18,
+              "dir": 0
+            },
+            {
+              "at": 18,
+              "dir": 2
+            },
+            {
+              "at": 18,
+              "dir": 4
+            },
+            {
+              "at": 25,
+              "dir": 1
+            },
+            {
+              "at": 25,
+              "dir": 3
+            },
+            {
+              "at": 25,
+              "dir": 5
+            },
+            {
+              "at": 26,
+              "dir": 0
+            },
+            {
+              "at": 26,
+              "dir": 2
+            },
+            {
+              "at": 26,
+              "dir": 4
+            },
+            {
+              "at": 34,
+              "dir": 1
+            },
+            {
+              "at": 34,
+              "dir": 3
+            },
+            {
+              "at": 34,
+              "dir": 5
+            },
+            {
+              "at": 35,
+              "dir": 0
+            },
+            {
+              "at": 35,
+              "dir": 2
+            },
+            {
+              "at": 35,
+              "dir": 4
+            },
+            {
+              "at": 42,
+              "dir": 1
+            },
+            {
+              "at": 42,
+              "dir": 3
+            },
+            {
+              "at": 42,
+              "dir": 5
+            },
+            {
+              "at": 43,
+              "dir": 0
+            },
+            {
+              "at": 43,
+              "dir": 2
+            },
+            {
+              "at": 43,
+              "dir": 3
+            },
+            {
+              "at": 43,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 1
+            },
+            {
+              "at": 49,
+              "dir": 3
+            },
+            {
+              "at": 49,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 5
+            },
+            {
+              "at": 50,
+              "dir": 0
+            },
+            {
+              "at": 50,
+              "dir": 3
+            },
+            {
+              "at": 50,
+              "dir": 4
+            },
+            {
+              "at": 55,
+              "dir": 1
+            },
+            {
+              "at": 55,
+              "dir": 3
+            },
+            {
+              "at": 55,
+              "dir": 4
+            },
+            {
+              "at": 56,
+              "dir": 0
+            },
+            {
+              "at": 56,
+              "dir": 3
+            },
+            {
+              "at": 56,
+              "dir": 4
+            },
+            {
+              "at": 57,
+              "dir": 0
+            },
+            {
+              "at": 57,
+              "dir": 3
+            },
+            {
+              "at": 57,
+              "dir": 4
+            },
+            {
+              "at": 58,
+              "dir": 0
+            },
+            {
+              "at": 58,
+              "dir": 1
+            },
+            {
+              "at": 58,
+              "dir": 3
+            },
+            {
+              "at": 58,
+              "dir": 4
+            },
+            {
+              "at": 59,
+              "dir": 1
+            },
+            {
+              "at": 59,
+              "dir": 3
+            },
+            {
+              "at": 59,
+              "dir": 4
+            },
+            {
+              "at": 60,
+              "dir": 1
+            },
+            {
+              "at": 60,
+              "dir": 3
+            },
+            {
+              "at": 60,
+              "dir": 4
+            }
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 12,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The entry pushes the GIPF piece into the line; five of one colour burst, the basics come home, and the GIPF piece stays.",
+        "expected_state": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 6,
+          "reserve": [
+            26,
+            24
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            26,
+            24
+          ],
+          "seat": 1,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 6,
+          "plies_left": 194,
+          "options": [
+            {
+              "at": 0,
+              "dir": 0
+            },
+            {
+              "at": 0,
+              "dir": 2
+            },
+            {
+              "at": 0,
+              "dir": 5
+            },
+            {
+              "at": 1,
+              "dir": 0
+            },
+            {
+              "at": 1,
+              "dir": 2
+            },
+            {
+              "at": 1,
+              "dir": 5
+            },
+            {
+              "at": 2,
+              "dir": 0
+            },
+            {
+              "at": 2,
+              "dir": 1
+            },
+            {
+              "at": 2,
+              "dir": 2
+            },
+            {
+              "at": 2,
+              "dir": 5
+            },
+            {
+              "at": 3,
+              "dir": 1
+            },
+            {
+              "at": 3,
+              "dir": 2
+            },
+            {
+              "at": 3,
+              "dir": 5
+            },
+            {
+              "at": 4,
+              "dir": 1
+            },
+            {
+              "at": 4,
+              "dir": 2
+            },
+            {
+              "at": 4,
+              "dir": 5
+            },
+            {
+              "at": 5,
+              "dir": 0
+            },
+            {
+              "at": 5,
+              "dir": 2
+            },
+            {
+              "at": 5,
+              "dir": 5
+            },
+            {
+              "at": 10,
+              "dir": 1
+            },
+            {
+              "at": 10,
+              "dir": 2
+            },
+            {
+              "at": 10,
+              "dir": 5
+            },
+            {
+              "at": 11,
+              "dir": 0
+            },
+            {
+              "at": 11,
+              "dir": 2
+            },
+            {
+              "at": 11,
+              "dir": 4
+            },
+            {
+              "at": 11,
+              "dir": 5
+            },
+            {
+              "at": 17,
+              "dir": 1
+            },
+            {
+              "at": 17,
+              "dir": 2
+            },
+            {
+              "at": 17,
+              "dir": 3
+            },
+            {
+              "at": 17,
+              "dir": 5
+            },
+            {
+              "at": 18,
+              "dir": 0
+            },
+            {
+              "at": 18,
+              "dir": 2
+            },
+            {
+              "at": 18,
+              "dir": 4
+            },
+            {
+              "at": 18,
+              "dir": 5
+            },
+            {
+              "at": 25,
+              "dir": 1
+            },
+            {
+              "at": 25,
+              "dir": 3
+            },
+            {
+              "at": 25,
+              "dir": 5
+            },
+            {
+              "at": 26,
+              "dir": 0
+            },
+            {
+              "at": 26,
+              "dir": 2
+            },
+            {
+              "at": 26,
+              "dir": 4
+            },
+            {
+              "at": 34,
+              "dir": 1
+            },
+            {
+              "at": 34,
+              "dir": 3
+            },
+            {
+              "at": 34,
+              "dir": 5
+            },
+            {
+              "at": 35,
+              "dir": 0
+            },
+            {
+              "at": 35,
+              "dir": 2
+            },
+            {
+              "at": 35,
+              "dir": 3
+            },
+            {
+              "at": 35,
+              "dir": 4
+            },
+            {
+              "at": 42,
+              "dir": 1
+            },
+            {
+              "at": 42,
+              "dir": 3
+            },
+            {
+              "at": 42,
+              "dir": 5
+            },
+            {
+              "at": 43,
+              "dir": 0
+            },
+            {
+              "at": 43,
+              "dir": 2
+            },
+            {
+              "at": 43,
+              "dir": 3
+            },
+            {
+              "at": 43,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 1
+            },
+            {
+              "at": 49,
+              "dir": 3
+            },
+            {
+              "at": 49,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 5
+            },
+            {
+              "at": 50,
+              "dir": 0
+            },
+            {
+              "at": 50,
+              "dir": 3
+            },
+            {
+              "at": 50,
+              "dir": 4
+            },
+            {
+              "at": 55,
+              "dir": 1
+            },
+            {
+              "at": 55,
+              "dir": 3
+            },
+            {
+              "at": 55,
+              "dir": 4
+            },
+            {
+              "at": 56,
+              "dir": 0
+            },
+            {
+              "at": 56,
+              "dir": 3
+            },
+            {
+              "at": 56,
+              "dir": 4
+            },
+            {
+              "at": 57,
+              "dir": 0
+            },
+            {
+              "at": 57,
+              "dir": 3
+            },
+            {
+              "at": 57,
+              "dir": 4
+            },
+            {
+              "at": 58,
+              "dir": 0
+            },
+            {
+              "at": 58,
+              "dir": 1
+            },
+            {
+              "at": 58,
+              "dir": 3
+            },
+            {
+              "at": 58,
+              "dir": 4
+            },
+            {
+              "at": 59,
+              "dir": 1
+            },
+            {
+              "at": 59,
+              "dir": 3
+            },
+            {
+              "at": 59,
+              "dir": 4
+            },
+            {
+              "at": 60,
+              "dir": 1
+            },
+            {
+              "at": 60,
+              "dir": 3
+            },
+            {
+              "at": 60,
+              "dir": 4
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            26,
+            24
+          ],
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 6,
+          "plies_left": 194,
+          "options": [
+            {
+              "at": 0,
+              "dir": 0
+            },
+            {
+              "at": 0,
+              "dir": 2
+            },
+            {
+              "at": 0,
+              "dir": 5
+            },
+            {
+              "at": 1,
+              "dir": 0
+            },
+            {
+              "at": 1,
+              "dir": 2
+            },
+            {
+              "at": 1,
+              "dir": 5
+            },
+            {
+              "at": 2,
+              "dir": 0
+            },
+            {
+              "at": 2,
+              "dir": 1
+            },
+            {
+              "at": 2,
+              "dir": 2
+            },
+            {
+              "at": 2,
+              "dir": 5
+            },
+            {
+              "at": 3,
+              "dir": 1
+            },
+            {
+              "at": 3,
+              "dir": 2
+            },
+            {
+              "at": 3,
+              "dir": 5
+            },
+            {
+              "at": 4,
+              "dir": 1
+            },
+            {
+              "at": 4,
+              "dir": 2
+            },
+            {
+              "at": 4,
+              "dir": 5
+            },
+            {
+              "at": 5,
+              "dir": 0
+            },
+            {
+              "at": 5,
+              "dir": 2
+            },
+            {
+              "at": 5,
+              "dir": 5
+            },
+            {
+              "at": 10,
+              "dir": 1
+            },
+            {
+              "at": 10,
+              "dir": 2
+            },
+            {
+              "at": 10,
+              "dir": 5
+            },
+            {
+              "at": 11,
+              "dir": 0
+            },
+            {
+              "at": 11,
+              "dir": 2
+            },
+            {
+              "at": 11,
+              "dir": 4
+            },
+            {
+              "at": 11,
+              "dir": 5
+            },
+            {
+              "at": 17,
+              "dir": 1
+            },
+            {
+              "at": 17,
+              "dir": 2
+            },
+            {
+              "at": 17,
+              "dir": 3
+            },
+            {
+              "at": 17,
+              "dir": 5
+            },
+            {
+              "at": 18,
+              "dir": 0
+            },
+            {
+              "at": 18,
+              "dir": 2
+            },
+            {
+              "at": 18,
+              "dir": 4
+            },
+            {
+              "at": 18,
+              "dir": 5
+            },
+            {
+              "at": 25,
+              "dir": 1
+            },
+            {
+              "at": 25,
+              "dir": 3
+            },
+            {
+              "at": 25,
+              "dir": 5
+            },
+            {
+              "at": 26,
+              "dir": 0
+            },
+            {
+              "at": 26,
+              "dir": 2
+            },
+            {
+              "at": 26,
+              "dir": 4
+            },
+            {
+              "at": 34,
+              "dir": 1
+            },
+            {
+              "at": 34,
+              "dir": 3
+            },
+            {
+              "at": 34,
+              "dir": 5
+            },
+            {
+              "at": 35,
+              "dir": 0
+            },
+            {
+              "at": 35,
+              "dir": 2
+            },
+            {
+              "at": 35,
+              "dir": 3
+            },
+            {
+              "at": 35,
+              "dir": 4
+            },
+            {
+              "at": 42,
+              "dir": 1
+            },
+            {
+              "at": 42,
+              "dir": 3
+            },
+            {
+              "at": 42,
+              "dir": 5
+            },
+            {
+              "at": 43,
+              "dir": 0
+            },
+            {
+              "at": 43,
+              "dir": 2
+            },
+            {
+              "at": 43,
+              "dir": 3
+            },
+            {
+              "at": 43,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 1
+            },
+            {
+              "at": 49,
+              "dir": 3
+            },
+            {
+              "at": 49,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 5
+            },
+            {
+              "at": 50,
+              "dir": 0
+            },
+            {
+              "at": 50,
+              "dir": 3
+            },
+            {
+              "at": 50,
+              "dir": 4
+            },
+            {
+              "at": 55,
+              "dir": 1
+            },
+            {
+              "at": 55,
+              "dir": 3
+            },
+            {
+              "at": 55,
+              "dir": 4
+            },
+            {
+              "at": 56,
+              "dir": 0
+            },
+            {
+              "at": 56,
+              "dir": 3
+            },
+            {
+              "at": 56,
+              "dir": 4
+            },
+            {
+              "at": 57,
+              "dir": 0
+            },
+            {
+              "at": 57,
+              "dir": 3
+            },
+            {
+              "at": 57,
+              "dir": 4
+            },
+            {
+              "at": 58,
+              "dir": 0
+            },
+            {
+              "at": 58,
+              "dir": 1
+            },
+            {
+              "at": 58,
+              "dir": 3
+            },
+            {
+              "at": 58,
+              "dir": 4
+            },
+            {
+              "at": 59,
+              "dir": 1
+            },
+            {
+              "at": 59,
+              "dir": 3
+            },
+            {
+              "at": 59,
+              "dir": 4
+            },
+            {
+              "at": 60,
+              "dir": 1
+            },
+            {
+              "at": 60,
+              "dir": 3
+            },
+            {
+              "at": 60,
+              "dir": 4
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "at": 26,
+          "dir": 0
+        },
+        "name": "Four in a row",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 5,
+          "reserve": [
+            23,
+            24
+          ],
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            23,
+            24
+          ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 5,
+          "plies_left": 195,
+          "options": [
+            {
+              "at": 0,
+              "dir": 0
+            },
+            {
+              "at": 0,
+              "dir": 2
+            },
+            {
+              "at": 0,
+              "dir": 5
+            },
+            {
+              "at": 1,
+              "dir": 0
+            },
+            {
+              "at": 1,
+              "dir": 2
+            },
+            {
+              "at": 1,
+              "dir": 5
+            },
+            {
+              "at": 2,
+              "dir": 0
+            },
+            {
+              "at": 2,
+              "dir": 1
+            },
+            {
+              "at": 2,
+              "dir": 2
+            },
+            {
+              "at": 2,
+              "dir": 5
+            },
+            {
+              "at": 3,
+              "dir": 1
+            },
+            {
+              "at": 3,
+              "dir": 2
+            },
+            {
+              "at": 3,
+              "dir": 5
+            },
+            {
+              "at": 4,
+              "dir": 1
+            },
+            {
+              "at": 4,
+              "dir": 2
+            },
+            {
+              "at": 4,
+              "dir": 5
+            },
+            {
+              "at": 5,
+              "dir": 0
+            },
+            {
+              "at": 5,
+              "dir": 2
+            },
+            {
+              "at": 5,
+              "dir": 5
+            },
+            {
+              "at": 10,
+              "dir": 1
+            },
+            {
+              "at": 10,
+              "dir": 2
+            },
+            {
+              "at": 10,
+              "dir": 5
+            },
+            {
+              "at": 11,
+              "dir": 0
+            },
+            {
+              "at": 11,
+              "dir": 2
+            },
+            {
+              "at": 11,
+              "dir": 4
+            },
+            {
+              "at": 11,
+              "dir": 5
+            },
+            {
+              "at": 17,
+              "dir": 1
+            },
+            {
+              "at": 17,
+              "dir": 2
+            },
+            {
+              "at": 17,
+              "dir": 3
+            },
+            {
+              "at": 17,
+              "dir": 5
+            },
+            {
+              "at": 18,
+              "dir": 0
+            },
+            {
+              "at": 18,
+              "dir": 2
+            },
+            {
+              "at": 18,
+              "dir": 4
+            },
+            {
+              "at": 25,
+              "dir": 1
+            },
+            {
+              "at": 25,
+              "dir": 3
+            },
+            {
+              "at": 25,
+              "dir": 5
+            },
+            {
+              "at": 26,
+              "dir": 0
+            },
+            {
+              "at": 26,
+              "dir": 2
+            },
+            {
+              "at": 26,
+              "dir": 4
+            },
+            {
+              "at": 34,
+              "dir": 1
+            },
+            {
+              "at": 34,
+              "dir": 3
+            },
+            {
+              "at": 34,
+              "dir": 5
+            },
+            {
+              "at": 35,
+              "dir": 0
+            },
+            {
+              "at": 35,
+              "dir": 2
+            },
+            {
+              "at": 35,
+              "dir": 4
+            },
+            {
+              "at": 42,
+              "dir": 1
+            },
+            {
+              "at": 42,
+              "dir": 3
+            },
+            {
+              "at": 42,
+              "dir": 5
+            },
+            {
+              "at": 43,
+              "dir": 0
+            },
+            {
+              "at": 43,
+              "dir": 2
+            },
+            {
+              "at": 43,
+              "dir": 3
+            },
+            {
+              "at": 43,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 1
+            },
+            {
+              "at": 49,
+              "dir": 3
+            },
+            {
+              "at": 49,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 5
+            },
+            {
+              "at": 50,
+              "dir": 0
+            },
+            {
+              "at": 50,
+              "dir": 3
+            },
+            {
+              "at": 50,
+              "dir": 4
+            },
+            {
+              "at": 55,
+              "dir": 1
+            },
+            {
+              "at": 55,
+              "dir": 3
+            },
+            {
+              "at": 55,
+              "dir": 4
+            },
+            {
+              "at": 56,
+              "dir": 0
+            },
+            {
+              "at": 56,
+              "dir": 3
+            },
+            {
+              "at": 56,
+              "dir": 4
+            },
+            {
+              "at": 57,
+              "dir": 0
+            },
+            {
+              "at": 57,
+              "dir": 3
+            },
+            {
+              "at": 57,
+              "dir": 4
+            },
+            {
+              "at": 58,
+              "dir": 0
+            },
+            {
+              "at": 58,
+              "dir": 1
+            },
+            {
+              "at": 58,
+              "dir": 3
+            },
+            {
+              "at": 58,
+              "dir": 4
+            },
+            {
+              "at": 59,
+              "dir": 1
+            },
+            {
+              "at": 59,
+              "dir": 3
+            },
+            {
+              "at": 59,
+              "dir": 4
+            },
+            {
+              "at": 60,
+              "dir": 1
+            },
+            {
+              "at": 60,
+              "dir": 3
+            },
+            {
+              "at": 60,
+              "dir": 4
+            }
+          ]
+        },
+        "view_of_other": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            23,
+            24
+          ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 5,
+          "plies_left": 195,
+          "options": [
+            {
+              "at": 0,
+              "dir": 0
+            },
+            {
+              "at": 0,
+              "dir": 2
+            },
+            {
+              "at": 0,
+              "dir": 5
+            },
+            {
+              "at": 1,
+              "dir": 0
+            },
+            {
+              "at": 1,
+              "dir": 2
+            },
+            {
+              "at": 1,
+              "dir": 5
+            },
+            {
+              "at": 2,
+              "dir": 0
+            },
+            {
+              "at": 2,
+              "dir": 1
+            },
+            {
+              "at": 2,
+              "dir": 2
+            },
+            {
+              "at": 2,
+              "dir": 5
+            },
+            {
+              "at": 3,
+              "dir": 1
+            },
+            {
+              "at": 3,
+              "dir": 2
+            },
+            {
+              "at": 3,
+              "dir": 5
+            },
+            {
+              "at": 4,
+              "dir": 1
+            },
+            {
+              "at": 4,
+              "dir": 2
+            },
+            {
+              "at": 4,
+              "dir": 5
+            },
+            {
+              "at": 5,
+              "dir": 0
+            },
+            {
+              "at": 5,
+              "dir": 2
+            },
+            {
+              "at": 5,
+              "dir": 5
+            },
+            {
+              "at": 10,
+              "dir": 1
+            },
+            {
+              "at": 10,
+              "dir": 2
+            },
+            {
+              "at": 10,
+              "dir": 5
+            },
+            {
+              "at": 11,
+              "dir": 0
+            },
+            {
+              "at": 11,
+              "dir": 2
+            },
+            {
+              "at": 11,
+              "dir": 4
+            },
+            {
+              "at": 11,
+              "dir": 5
+            },
+            {
+              "at": 17,
+              "dir": 1
+            },
+            {
+              "at": 17,
+              "dir": 2
+            },
+            {
+              "at": 17,
+              "dir": 3
+            },
+            {
+              "at": 17,
+              "dir": 5
+            },
+            {
+              "at": 18,
+              "dir": 0
+            },
+            {
+              "at": 18,
+              "dir": 2
+            },
+            {
+              "at": 18,
+              "dir": 4
+            },
+            {
+              "at": 25,
+              "dir": 1
+            },
+            {
+              "at": 25,
+              "dir": 3
+            },
+            {
+              "at": 25,
+              "dir": 5
+            },
+            {
+              "at": 26,
+              "dir": 0
+            },
+            {
+              "at": 26,
+              "dir": 2
+            },
+            {
+              "at": 26,
+              "dir": 4
+            },
+            {
+              "at": 34,
+              "dir": 1
+            },
+            {
+              "at": 34,
+              "dir": 3
+            },
+            {
+              "at": 34,
+              "dir": 5
+            },
+            {
+              "at": 35,
+              "dir": 0
+            },
+            {
+              "at": 35,
+              "dir": 2
+            },
+            {
+              "at": 35,
+              "dir": 4
+            },
+            {
+              "at": 42,
+              "dir": 1
+            },
+            {
+              "at": 42,
+              "dir": 3
+            },
+            {
+              "at": 42,
+              "dir": 5
+            },
+            {
+              "at": 43,
+              "dir": 0
+            },
+            {
+              "at": 43,
+              "dir": 2
+            },
+            {
+              "at": 43,
+              "dir": 3
+            },
+            {
+              "at": 43,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 1
+            },
+            {
+              "at": 49,
+              "dir": 3
+            },
+            {
+              "at": 49,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 5
+            },
+            {
+              "at": 50,
+              "dir": 0
+            },
+            {
+              "at": 50,
+              "dir": 3
+            },
+            {
+              "at": 50,
+              "dir": 4
+            },
+            {
+              "at": 55,
+              "dir": 1
+            },
+            {
+              "at": 55,
+              "dir": 3
+            },
+            {
+              "at": 55,
+              "dir": 4
+            },
+            {
+              "at": 56,
+              "dir": 0
+            },
+            {
+              "at": 56,
+              "dir": 3
+            },
+            {
+              "at": 56,
+              "dir": 4
+            },
+            {
+              "at": 57,
+              "dir": 0
+            },
+            {
+              "at": 57,
+              "dir": 3
+            },
+            {
+              "at": 57,
+              "dir": 4
+            },
+            {
+              "at": 58,
+              "dir": 0
+            },
+            {
+              "at": 58,
+              "dir": 1
+            },
+            {
+              "at": 58,
+              "dir": 3
+            },
+            {
+              "at": 58,
+              "dir": 4
+            },
+            {
+              "at": 59,
+              "dir": 1
+            },
+            {
+              "at": 59,
+              "dir": 3
+            },
+            {
+              "at": 59,
+              "dir": 4
+            },
+            {
+              "at": 60,
+              "dir": 1
+            },
+            {
+              "at": 60,
+              "dir": 3
+            },
+            {
+              "at": 60,
+              "dir": 4
+            }
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 40,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "With no pieces left in reserve, the second player has no move to make and loses.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "draw": false,
+          "over": true,
+          "plies": 6,
+          "reserve": [
+            4,
+            0
+          ],
+          "seat": 1,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            4,
+            0
+          ],
+          "seat": 1,
+          "your_seat": 0,
+          "winner": 0,
+          "winner_name": "Alice",
+          "over": true,
+          "draw": false,
+          "plies": 6,
+          "plies_left": 194,
+          "options": []
+        },
+        "expected_view_of_other": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            4,
+            0
+          ],
+          "seat": 1,
+          "your_seat": 1,
+          "winner": 0,
+          "winner_name": "Alice",
+          "over": true,
+          "draw": false,
+          "plies": 6,
+          "plies_left": 194,
+          "options": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "at": 25,
+          "dir": 1
+        },
+        "name": "An empty reserve",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 5,
+          "reserve": [
+            5,
+            0
+          ],
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            5,
+            0
+          ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 5,
+          "plies_left": 195,
+          "options": [
+            {
+              "at": 0,
+              "dir": 0
+            },
+            {
+              "at": 0,
+              "dir": 2
+            },
+            {
+              "at": 0,
+              "dir": 5
+            },
+            {
+              "at": 1,
+              "dir": 0
+            },
+            {
+              "at": 1,
+              "dir": 2
+            },
+            {
+              "at": 1,
+              "dir": 5
+            },
+            {
+              "at": 2,
+              "dir": 0
+            },
+            {
+              "at": 2,
+              "dir": 1
+            },
+            {
+              "at": 2,
+              "dir": 2
+            },
+            {
+              "at": 2,
+              "dir": 5
+            },
+            {
+              "at": 3,
+              "dir": 1
+            },
+            {
+              "at": 3,
+              "dir": 2
+            },
+            {
+              "at": 3,
+              "dir": 5
+            },
+            {
+              "at": 4,
+              "dir": 1
+            },
+            {
+              "at": 4,
+              "dir": 2
+            },
+            {
+              "at": 4,
+              "dir": 5
+            },
+            {
+              "at": 5,
+              "dir": 0
+            },
+            {
+              "at": 5,
+              "dir": 2
+            },
+            {
+              "at": 5,
+              "dir": 5
+            },
+            {
+              "at": 10,
+              "dir": 1
+            },
+            {
+              "at": 10,
+              "dir": 2
+            },
+            {
+              "at": 10,
+              "dir": 5
+            },
+            {
+              "at": 11,
+              "dir": 0
+            },
+            {
+              "at": 11,
+              "dir": 2
+            },
+            {
+              "at": 11,
+              "dir": 4
+            },
+            {
+              "at": 11,
+              "dir": 5
+            },
+            {
+              "at": 17,
+              "dir": 1
+            },
+            {
+              "at": 17,
+              "dir": 2
+            },
+            {
+              "at": 17,
+              "dir": 3
+            },
+            {
+              "at": 17,
+              "dir": 5
+            },
+            {
+              "at": 18,
+              "dir": 0
+            },
+            {
+              "at": 18,
+              "dir": 2
+            },
+            {
+              "at": 18,
+              "dir": 4
+            },
+            {
+              "at": 25,
+              "dir": 1
+            },
+            {
+              "at": 25,
+              "dir": 3
+            },
+            {
+              "at": 25,
+              "dir": 5
+            },
+            {
+              "at": 26,
+              "dir": 0
+            },
+            {
+              "at": 26,
+              "dir": 2
+            },
+            {
+              "at": 26,
+              "dir": 4
+            },
+            {
+              "at": 34,
+              "dir": 1
+            },
+            {
+              "at": 34,
+              "dir": 3
+            },
+            {
+              "at": 34,
+              "dir": 5
+            },
+            {
+              "at": 35,
+              "dir": 0
+            },
+            {
+              "at": 35,
+              "dir": 2
+            },
+            {
+              "at": 35,
+              "dir": 4
+            },
+            {
+              "at": 42,
+              "dir": 1
+            },
+            {
+              "at": 42,
+              "dir": 3
+            },
+            {
+              "at": 42,
+              "dir": 5
+            },
+            {
+              "at": 43,
+              "dir": 0
+            },
+            {
+              "at": 43,
+              "dir": 2
+            },
+            {
+              "at": 43,
+              "dir": 3
+            },
+            {
+              "at": 43,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 1
+            },
+            {
+              "at": 49,
+              "dir": 3
+            },
+            {
+              "at": 49,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 5
+            },
+            {
+              "at": 50,
+              "dir": 0
+            },
+            {
+              "at": 50,
+              "dir": 3
+            },
+            {
+              "at": 50,
+              "dir": 4
+            },
+            {
+              "at": 55,
+              "dir": 1
+            },
+            {
+              "at": 55,
+              "dir": 3
+            },
+            {
+              "at": 55,
+              "dir": 4
+            },
+            {
+              "at": 56,
+              "dir": 0
+            },
+            {
+              "at": 56,
+              "dir": 3
+            },
+            {
+              "at": 56,
+              "dir": 4
+            },
+            {
+              "at": 57,
+              "dir": 0
+            },
+            {
+              "at": 57,
+              "dir": 3
+            },
+            {
+              "at": 57,
+              "dir": 4
+            },
+            {
+              "at": 58,
+              "dir": 0
+            },
+            {
+              "at": 58,
+              "dir": 1
+            },
+            {
+              "at": 58,
+              "dir": 3
+            },
+            {
+              "at": 58,
+              "dir": 4
+            },
+            {
+              "at": 59,
+              "dir": 1
+            },
+            {
+              "at": 59,
+              "dir": 3
+            },
+            {
+              "at": 59,
+              "dir": 4
+            },
+            {
+              "at": 60,
+              "dir": 1
+            },
+            {
+              "at": 60,
+              "dir": 3
+            },
+            {
+              "at": 60,
+              "dir": 4
+            }
+          ]
+        },
+        "view_of_other": {
+          "cells": [
+            3,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "reserve": [
+            5,
+            0
+          ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies": 5,
+          "plies_left": 195,
+          "options": [
+            {
+              "at": 0,
+              "dir": 0
+            },
+            {
+              "at": 0,
+              "dir": 2
+            },
+            {
+              "at": 0,
+              "dir": 5
+            },
+            {
+              "at": 1,
+              "dir": 0
+            },
+            {
+              "at": 1,
+              "dir": 2
+            },
+            {
+              "at": 1,
+              "dir": 5
+            },
+            {
+              "at": 2,
+              "dir": 0
+            },
+            {
+              "at": 2,
+              "dir": 1
+            },
+            {
+              "at": 2,
+              "dir": 2
+            },
+            {
+              "at": 2,
+              "dir": 5
+            },
+            {
+              "at": 3,
+              "dir": 1
+            },
+            {
+              "at": 3,
+              "dir": 2
+            },
+            {
+              "at": 3,
+              "dir": 5
+            },
+            {
+              "at": 4,
+              "dir": 1
+            },
+            {
+              "at": 4,
+              "dir": 2
+            },
+            {
+              "at": 4,
+              "dir": 5
+            },
+            {
+              "at": 5,
+              "dir": 0
+            },
+            {
+              "at": 5,
+              "dir": 2
+            },
+            {
+              "at": 5,
+              "dir": 5
+            },
+            {
+              "at": 10,
+              "dir": 1
+            },
+            {
+              "at": 10,
+              "dir": 2
+            },
+            {
+              "at": 10,
+              "dir": 5
+            },
+            {
+              "at": 11,
+              "dir": 0
+            },
+            {
+              "at": 11,
+              "dir": 2
+            },
+            {
+              "at": 11,
+              "dir": 4
+            },
+            {
+              "at": 11,
+              "dir": 5
+            },
+            {
+              "at": 17,
+              "dir": 1
+            },
+            {
+              "at": 17,
+              "dir": 2
+            },
+            {
+              "at": 17,
+              "dir": 3
+            },
+            {
+              "at": 17,
+              "dir": 5
+            },
+            {
+              "at": 18,
+              "dir": 0
+            },
+            {
+              "at": 18,
+              "dir": 2
+            },
+            {
+              "at": 18,
+              "dir": 4
+            },
+            {
+              "at": 25,
+              "dir": 1
+            },
+            {
+              "at": 25,
+              "dir": 3
+            },
+            {
+              "at": 25,
+              "dir": 5
+            },
+            {
+              "at": 26,
+              "dir": 0
+            },
+            {
+              "at": 26,
+              "dir": 2
+            },
+            {
+              "at": 26,
+              "dir": 4
+            },
+            {
+              "at": 34,
+              "dir": 1
+            },
+            {
+              "at": 34,
+              "dir": 3
+            },
+            {
+              "at": 34,
+              "dir": 5
+            },
+            {
+              "at": 35,
+              "dir": 0
+            },
+            {
+              "at": 35,
+              "dir": 2
+            },
+            {
+              "at": 35,
+              "dir": 4
+            },
+            {
+              "at": 42,
+              "dir": 1
+            },
+            {
+              "at": 42,
+              "dir": 3
+            },
+            {
+              "at": 42,
+              "dir": 5
+            },
+            {
+              "at": 43,
+              "dir": 0
+            },
+            {
+              "at": 43,
+              "dir": 2
+            },
+            {
+              "at": 43,
+              "dir": 3
+            },
+            {
+              "at": 43,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 1
+            },
+            {
+              "at": 49,
+              "dir": 3
+            },
+            {
+              "at": 49,
+              "dir": 4
+            },
+            {
+              "at": 49,
+              "dir": 5
+            },
+            {
+              "at": 50,
+              "dir": 0
+            },
+            {
+              "at": 50,
+              "dir": 3
+            },
+            {
+              "at": 50,
+              "dir": 4
+            },
+            {
+              "at": 55,
+              "dir": 1
+            },
+            {
+              "at": 55,
+              "dir": 3
+            },
+            {
+              "at": 55,
+              "dir": 4
+            },
+            {
+              "at": 56,
+              "dir": 0
+            },
+            {
+              "at": 56,
+              "dir": 3
+            },
+            {
+              "at": 56,
+              "dir": 4
+            },
+            {
+              "at": 57,
+              "dir": 0
+            },
+            {
+              "at": 57,
+              "dir": 3
+            },
+            {
+              "at": 57,
+              "dir": 4
+            },
+            {
+              "at": 58,
+              "dir": 0
+            },
+            {
+              "at": 58,
+              "dir": 1
+            },
+            {
+              "at": 58,
+              "dir": 3
+            },
+            {
+              "at": 58,
+              "dir": 4
+            },
+            {
+              "at": 59,
+              "dir": 1
+            },
+            {
+              "at": 59,
+              "dir": 3
+            },
+            {
+              "at": 59,
+              "dir": 4
+            },
+            {
+              "at": 60,
+              "dir": 1
+            },
+            {
+              "at": 60,
+              "dir": 3
+            },
+            {
+              "at": 60,
+              "dir": 4
+            }
+          ]
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "maximum": 60,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "dir": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "at",
+        "dir"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cells": {
+          "items": {
+            "maximum": 4,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 61,
+          "minItems": 61,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reserve": {
+          "items": {
+            "maximum": 28,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "cells",
+        "reserve",
+        "seat",
+        "winner",
+        "over",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cells": {
+          "items": {
+            "maximum": 4,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 61,
+          "minItems": 61,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "at": {
+                "maximum": 60,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "dir": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "at",
+              "dir"
+            ],
+            "type": "object"
+          },
+          "maxItems": 200,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies_left": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reserve": {
+          "items": {
+            "maximum": 28,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "plies": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cells",
+        "reserve",
+        "seat",
+        "your_seat",
+        "winner",
+        "winner_name",
+        "over",
+        "draw",
+        "plies_left",
+        "options",
+        "plies"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Burst your own lines before your reserve runs dry.</p>",
+    "text": "Burst your own lines before your reserve runs dry."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#f3efe6\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#232323\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#7a4a21\" opacity=\"0.55\"/><path d=\"M0 620 Q 200 540 400 620 T 800 620 T 1200 620 T 1600 620 V 900 H 0 Z\" opacity=\"0.5\"/><path d=\"M0 720 Q 200 650 400 720 T 800 720 T 1200 720 T 1600 720 V 900 H 0 Z\" opacity=\"0.35\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f3efe6\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+    }
+  ],
+  "server_code": "\nconst RADIUS = 4;\nconst COORDS = [];\nfor (let r = -RADIUS; r <= RADIUS; r++) for (let q = -RADIUS; q <= RADIUS; q++) {\n  if (Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) <= RADIUS) COORDS.push([q, r]);\n}\nconst N = COORDS.length, BUDGET = 200;\nconst INDEX = {};\nCOORDS.forEach((c, i) => { INDEX[c[0] + \",\" + c[1]] = i; });\nconst DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]];\nconst GIPF_START = { 0: [[-4, 4], [-4, 0], [0, -4]], 1: [[4, -4], [4, 0], [0, 4]] };\nconst LINES = [];\nfor (const [dq, dr] of [[1, 0], [0, 1], [1, -1]]) {\n  const seen = new Set();\n  for (const [q, r] of COORDS) {\n    const key = dq === 1 && dr === 0 ? \"row\" + r : dq === 0 ? \"col\" + q : \"diag\" + (q + r);\n    if (seen.has(key)) continue;\n    seen.add(key);\n    const line = [];\n    let qq = q, rr = r;\n    while (INDEX[qq + \",\" + rr] !== undefined) { line.push(INDEX[qq + \",\" + rr]); qq += dq; rr += dr; }\n    qq = q - dq; rr = r - dr;\n    while (INDEX[qq + \",\" + rr] !== undefined) { line.unshift(INDEX[qq + \",\" + rr]); qq -= dq; rr -= dr; }\n    LINES.push(line);\n  }\n}\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction startCells() {\n  const cells = Array(N).fill(0);\n  for (const seat of [0, 1]) for (const c of GIPF_START[seat]) cells[INDEX[c[0] + \",\" + c[1]]] = seat + 3;\n  return cells;\n}\nfunction shiftPossible(cells, at, dq, dr) {\n  let [q, r] = COORDS[at];\n  q += dq; r += dr;\n  while (INDEX[q + \",\" + r] !== undefined) {\n    if (cells[INDEX[q + \",\" + r]] === 0) return true;\n    q += dq; r += dr;\n  }\n  return false;\n}\nfunction legalMoves(state) {\n  if (state.over || state.reserve[state.seat] <= 0) return [];\n  const cells = state.cells, moves = [];\n  COORDS.forEach(([q, r], i) => {\n    if (Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) !== RADIUS) return;\n    DIRS.forEach(([dq, dr], d) => {\n      if (INDEX[(q + dq) + \",\" + (r + dr)] === undefined) return;\n      if (shiftPossible(cells, i, dq, dr)) moves.push({ at: i, dir: d });\n    });\n  });\n  return moves;\n}\nfunction sameMove(a, b) { return a.at === b.at && a.dir === b.dir; }\nconst game = {\n  newMatch(ctx) {\n    return { state: { cells: startCells(), reserve: [24, 24], seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      cells: state.cells, reserve: state.reserve, seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies: state.plies, plies_left: BUDGET - state.plies, options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    const cells = st.cells;\n    const [dq, dr] = DIRS[move.dir];\n    const line = [];\n    let [q, r] = COORDS[move.at];\n    while (INDEX[q + \",\" + r] !== undefined) {\n      line.push(INDEX[q + \",\" + r]);\n      if (cells[INDEX[q + \",\" + r]] === 0) break;\n      q += dq; r += dr;\n    }\n    for (let j = line.length - 1; j > 0; j--) cells[line[j]] = cells[line[j - 1]];\n    cells[move.at] = seat + 1;\n    st.reserve[seat] -= 1;\n    for (const colorSeat of [seat, 1 - seat]) {\n      const mine = [colorSeat + 1, colorSeat + 3];\n      const doomedBasic = new Set();\n      for (const lineCells of LINES) {\n        let run = [];\n        for (const j of lineCells.concat([null])) {\n          const v = j === null ? 0 : cells[j];\n          if (mine.includes(v)) run.push(j);\n          else {\n            if (run.length >= 4) {\n              for (const cellJ of run) {\n                if (cells[cellJ] === colorSeat + 1) doomedBasic.add(cellJ);\n              }\n            }\n            run = [];\n          }\n        }\n      }\n      for (const j of doomedBasic) { cells[j] = 0; st.reserve[colorSeat] += 1; }\n    }\n    st.seat = 1 - seat;\n    if (st.reserve[st.seat] <= 0) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      const totals = [cells.filter((v) => v === 1 || v === 3).length,\n                      cells.filter((v) => v === 2 || v === 4).length];\n      if (totals[0] === totals[1]) {\n        st.draw = true;\n        return { state: st, turn: null, payouts: settle(null, ctx) };\n      }\n      const w = totals[0] > totals[1] ? 0 : 1;\n      st.winner = w;\n      return { state: st, turn: null, payouts: settle(ctx.players[w].id, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(opts.length / 2)];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "غيبف",
+      "short_description": "غيبف: ادفع القطع إلى لوحة سداسية من حافتها — خطوط الأربعة من لون واحد تنفجر، والاحتياط الفارغ يخسر.",
+      "game_logic_rules": "تبدأ اللوحة السداسية بثلاث قطع غيبف من كل لون على الحافة — معروضة أكبر — ويحتفظ كل لاعب بـ24 قطعة عادية في الاحتياط. في دورك، خذ قطعة من احتياطك وضعها على أي نقطة على الحافة وادفعها مستقيمة إلى الداخل: كل قطعة في ذلك الخط تنزاح نقطة واحدة لتفسح المجال، ما دامت توجد نقطة فارغة أبعد على الخط. وبعد كل حركة، ينفجر أي خط مستقيم من أربع قطع أو أكثر من لون واحد — وقطع غيبف تُحسب من لونها — أياً كان لونه، لأن الدفع قد يكمل خط العدو بسهولة إكماله خطك: قطع ذلك اللون العادية في الخط تعود إلى احتياط صاحبها، بينما تبقى قطع غيبف على اللوحة. القطع لا تُؤسر أبداً؛ والضغط هو احتياطك. فإذا بدأت دورك باحتياط فارغ، فلا حركة لك وتخسر. وإن مرّت 200 نصف حركة، فاز من له قطع أكثر على اللوحة، والتعادل تعادل.",
+      "game_ui_rules": "تُظهر اللوحة السداسية الطرفين: النقاط المملوءة هي القطع الأساسية للاعب الأول والحلقة المملوءة قطعته GIPF؛ والنقاط المفرغة والحلقة المفرغة للاعب الثاني. في دورك، المس نقطة مميزة على حافة اللوحة، ثم المس السداسي المجاور الذي تدفع قطعتك الجديدة نحوه، فينزلق الخط بأكمله. يعدّ السطر أسفل اللوحة احتياطي كل طرف من القطع التي لم تدخل بعد. يذكر سطر الحالة صاحب الدور أو الفائز. اجعله مقروءًا على الهواتف والأجهزة اللوحية والمحمولة في كلا الاتجاهين.",
+      "tutorial_strings": {
+        "Burst your own lines before your reserve runs dry.": "فجّر خطوطك بنفسك قبل أن يجف احتياطك.",
+        "How to play": "كيفية اللعب"
+      },
+      "client_strings": {
+        "draw": "إنه تعادل.",
+        "enter_label": "ادخل عند {cell}",
+        "reserve_label": "في الاحتياط: {a} – {b}",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "title": "غيبف",
+        "waiting_for": "في انتظار {name}.",
+        "wins": "{name} يفوز!",
+        "your_move": "دورك.",
+        "board_draw": "تعادل",
+        "push_direction": "ادفع في اتجاه {arrow}",
+        "select_stack": "اختر الكومة {n}",
+        "clear_selection": "امسح التحديد"
+      }
+    },
+    "de": {
+      "display_name": "GIPF",
+      "short_description": "GIPF: Schiebe Steine vom Rand auf ein sechseckiges Brett — Viererlinien einer Farbe platzen, und eine leere Reserve verliert.",
+      "game_logic_rules": "Das sechseckige Brett beginnt mit drei GIPF-Steinen jeder Farbe auf dem Rand — größer dargestellt — und jeder Spieler hält 24 gewöhnliche Steine in Reserve. In deinem Zug nimmst du einen Stein aus deiner Reserve, setzt ihn auf einen beliebigen Randpunkt und schiebst ihn gerade nach innen: Jeder Stein in dieser Linie rückt einen Punkt weiter, um Platz zu machen, solange es weiter entlang der Linie einen leeren Punkt gibt. Nach jedem Zug platzt jede gerade Linie aus vier oder mehr Steinen einer Farbe — GIPF-Steine zählen als ihre Farbe — gleich welcher Farbe sie gehört, denn ein Schieben kann die feindliche Linie so leicht vollenden wie die eigene: Die gewöhnlichen Steine dieser Farbe in der Linie kehren in die Reserve ihres Besitzers zurück, während GIPF-Steine auf dem Brett bleiben. Steine werden nie geschlagen; der Druck ist deine Reserve. Beginnst du deinen Zug mit leerer Reserve, hast du keinen Zug und verlierst. Vergehen 200 Halbzüge, gewinnt der Spieler mit mehr Steinen auf dem Brett; Gleichstand ist unentschieden.",
+      "game_ui_rules": "Das Hexbrett zeigt beide Seiten: Gefüllte Punkte sind die Basissteine des ersten Spielers und der gefüllte Ring sein GIPF-Stein; offene Punkte und der offene Ring gehören dem zweiten Spieler. Tippe in deinem Zug einen markierten Punkt am Brettrand an und dann das Nachbarfeld, in dessen Richtung dein neuer Stein schiebt, und die ganze Linie rückt ein. Die Zeile unter dem Brett zählt die Reserve beider Seiten an Steinen, die noch einzusetzen sind. Die Statuszeile nennt, wer dran ist oder gewonnen hat. Auf Telefonen, Tablets und Laptops in beiden Ausrichtungen gut lesbar.",
+      "tutorial_strings": {
+        "Burst your own lines before your reserve runs dry.": "Platze deine eigenen Linien, bevor deine Reserve versiegt.",
+        "How to play": "So wird gespielt"
+      },
+      "client_strings": {
+        "draw": "Unentschieden.",
+        "enter_label": "Einsetzen bei {cell}",
+        "reserve_label": "In Reserve: {a} – {b}",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "title": "GIPF",
+        "waiting_for": "Warten auf {name}.",
+        "wins": "{name} gewinnt!",
+        "your_move": "Du bist dran.",
+        "board_draw": "Unentschieden",
+        "push_direction": "In Richtung {arrow} schieben",
+        "select_stack": "Stapel {n} auswählen",
+        "clear_selection": "Auswahl aufheben"
+      }
+    },
+    "es": {
+      "display_name": "GIPF",
+      "short_description": "GIPF: empuja piezas a un tablero hexagonal desde su borde — las líneas de cuatro de un color estallan, y una reserva vacía pierde.",
+      "game_logic_rules": "El tablero hexagonal comienza con tres piezas GIPF de cada color en el borde — mostradas más grandes — y cada jugador guarda 24 piezas ordinarias en reserva. En tu turno, toma una pieza de tu reserva, colócala en cualquier punto del borde y empújala recta hacia dentro: cada pieza de esa línea se desplaza un punto para hacer sitio, siempre que exista un punto vacío más adelante en la línea. Tras cada movimiento, cualquier línea recta de cuatro o más piezas de un color — las piezas GIPF cuentan como su color — estalla, sea del color que sea, porque un empuje puede completar la línea enemiga tan fácilmente como la tuya: las piezas ordinarias de ese color en la línea vuelven a la reserva de su dueño, mientras las piezas GIPF permanecen en el tablero. Las piezas nunca se capturan; la presión es tu reserva. Si comienzas tu turno con la reserva vacía, no tienes movimiento y pierdes. Si pasan 200 pliegos, gana el jugador con más piezas en el tablero, y el empate es tablas.",
+      "game_ui_rules": "El tablero hexagonal muestra ambos bandos: los puntos llenos son las piezas básicas del primer jugador y el anillo lleno su pieza GIPF; los puntos huecos y el anillo hueco son del segundo jugador. En tu turno, toca un punto resaltado en el borde del tablero y luego toca el hexágono vecino hacia el que empuja tu nueva pieza, y toda la línea se desliza. La línea bajo el tablero cuenta la reserva de piezas de cada bando que aún deben entrar. La línea de estado indica de quién es el turno o quién ganó. Debe leerse bien en teléfonos, tabletas y portátiles, en ambas orientaciones.",
+      "tutorial_strings": {
+        "Burst your own lines before your reserve runs dry.": "Explota tus propias líneas antes de que tu reserva se seque.",
+        "How to play": "Cómo jugar"
+      },
+      "client_strings": {
+        "draw": "Es un empate.",
+        "enter_label": "Entrar en {cell}",
+        "reserve_label": "En reserva: {a} – {b}",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "title": "GIPF",
+        "waiting_for": "Esperando a {name}.",
+        "wins": "¡{name} gana!",
+        "your_move": "Tu turno.",
+        "board_draw": "Empate",
+        "push_direction": "Empujar en dirección {arrow}",
+        "select_stack": "Seleccionar pila {n}",
+        "clear_selection": "Borrar selección"
+      }
+    },
+    "fr": {
+      "display_name": "GIPF",
+      "short_description": "GIPF : poussez des pièces sur un plateau hexagonal depuis son bord — les lignes de quatre d’une couleur éclatent, et une réserve vide perd.",
+      "game_logic_rules": "Le plateau hexagonal commence avec trois pièces GIPF de chaque couleur sur le bord — montrées plus grandes — et chaque joueur garde 24 pièces ordinaires en réserve. À votre tour, prenez une pièce de votre réserve, posez-la sur n'importe quel point du bord et poussez-la droit vers l'intérieur : chaque pièce de cette ligne se décale d'un point pour faire de la place, tant qu'un point vide existe plus loin sur la ligne. Après chaque coup, toute ligne droite de quatre pièces ou plus d'une même couleur — les pièces GIPF comptent comme leur couleur — éclate, quelle que soit sa couleur, car une poussée peut compléter la ligne ennemie aussi facilement que la vôtre : les pièces ordinaires de cette couleur dans la ligne retournent dans la réserve de leur propriétaire, tandis que les pièces GIPF restent sur le plateau. Les pièces ne sont jamais capturées ; la pression, c'est votre réserve. Si vous commencez votre tour avec une réserve vide, vous n'avez aucun coup et perdez. Si 200 plis passent, le joueur avec le plus de pièces sur le plateau gagne, l'égalité étant nulle.",
+      "game_ui_rules": "Le plateau hexagonal montre les deux camps : les points pleins sont les pièces de base du premier joueur et l'anneau plein sa pièce GIPF ; les points vides et l'anneau vide sont ceux du second joueur. À votre tour, touchez un point en surbrillance sur le bord du plateau, puis touchez l'hexagone voisin vers lequel votre nouvelle pièce pousse, et toute la ligne glisse. La ligne sous le plateau compte la réserve de pièces de chaque camp restant à faire entrer. La ligne de statut indique à qui le tour ou qui a gagné. Restez lisible sur téléphones, tablettes et portables, dans les deux orientations.",
+      "tutorial_strings": {
+        "Burst your own lines before your reserve runs dry.": "Faites éclater vos propres lignes avant que votre réserve ne s’épuise.",
+        "How to play": "Comment jouer"
+      },
+      "client_strings": {
+        "draw": "Match nul.",
+        "enter_label": "Entrer en {cell}",
+        "reserve_label": "En réserve : {a} – {b}",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "title": "GIPF",
+        "waiting_for": "En attente de {name}.",
+        "wins": "{name} gagne !",
+        "your_move": "À vous de jouer.",
+        "board_draw": "Match nul",
+        "push_direction": "Pousser dans la direction {arrow}",
+        "select_stack": "Sélectionner la pile {n}",
+        "clear_selection": "Effacer la sélection"
+      }
+    },
+    "hi": {
+      "display_name": "गिप्फ़",
+      "short_description": "गिप्फ़: षट्कोणीय बोर्ड पर किनारे से मोहरे धकेलें — एक रंग की चार की पंक्तियाँ फटती हैं, और खाली आरक्षित हारता है।",
+      "game_logic_rules": "षट्कोणीय बोर्ड की शुरुआत किनारे पर हर रंग के तीन गिप्फ़ मोहरों से होती है — बड़े दिखाए गए — और हर खिलाड़ी के पास 24 साधारण मोहरे आरक्षित होते हैं। अपनी बारी पर, आरक्षित से एक मोहरा लें, उसे किसी किनारा बिंदु पर रखें, और सीधा अंदर धकेलें: उस रेखा का हर मोहरा एक बिंदु खिसककर जगह बनाता है, बशर्ते रेखा में आगे खाली बिंदु हो। हर चाल के बाद, एक रंग की चार या अधिक गाँठों की कोई भी सीधी रेखा — गिप्फ़ मोहरे अपने रंग गिने जाते हैं — फट जाती है, चाहे वह किसी भी रंग की हो, क्योंकि धकेल दुश्मन की रेखा भी उतनी ही आसानी से पूरी कर सकता है जितनी आपकी: उस रंग की साधारण गाँठें रेखा से उनके मालिक के आरक्षित में लौटती हैं, जबकि गिप्फ़ मोहरे बोर्ड पर रहते हैं। मोहरे कभी मारे नहीं जाते; दबाव आपका आरक्षित है। यदि आप अपनी बारी खाली आरक्षित से शुरू करें, तो आपके पास कोई चाल नहीं और आप हार जाते हैं। यदि 200 अर्ध-चालें बीत जाएँ, तो बोर्ड पर अधिक मोहरों वाला जीतता है, बराबरी पर ड्रॉ होता है।",
+      "game_ui_rules": "षट्कोण बोर्ड दोनों पक्ष दिखाता है: भरे हुए बिंदु पहले खिलाड़ी के मूल मोहरे हैं और भरा छल्ला उसका GIPF मोहरा; खाली बिंदु और खाली छल्ला दूसरे खिलाड़ी के हैं। अपनी बारी में, बोर्ड के किनारे पर किसी हाइलाइट किए गए बिंदु को छूएँ, फिर उस पड़ोसी षट्कोण को छूएँ जिधर आपका नया मोहरा धकेलता है, और पूरी पंक्ति अंदर खिसक जाती है। बोर्ड के नीचे की पंक्ति हर पक्ष के शेष मोहरों की गिनती बताती है। स्थिति पंक्ति बताती है कि किसकी बारी है या कौन जीता। फ़ोन, टैबलेट और लैपटॉप पर, दोनों दिशाओं में, पढ़ने योग्य रखें।",
+      "tutorial_strings": {
+        "Burst your own lines before your reserve runs dry.": "आरक्षित सूखने से पहले अपनी पंक्तियाँ खुद फोड़ें।",
+        "How to play": "कैसे खेलें"
+      },
+      "client_strings": {
+        "draw": "यह बराबरी है।",
+        "enter_label": "{cell} पर प्रवेश करें",
+        "reserve_label": "आरक्षित: {a} – {b}",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "title": "गिप्फ़",
+        "waiting_for": "{name} की प्रतीक्षा है।",
+        "wins": "{name} जीता!",
+        "your_move": "आपकी बारी।",
+        "board_draw": "बराबरी",
+        "push_direction": "{arrow} दिशा में धकेलें",
+        "select_stack": "ढेर {n} चुनें",
+        "clear_selection": "चयन हटाएँ"
+      }
+    },
+    "pt": {
+      "display_name": "GIPF",
+      "short_description": "GIPF: empurre peças para um tabuleiro hexagonal a partir da borda — linhas de quatro de uma cor rebentam, e uma reserva vazia perde.",
+      "game_logic_rules": "O tabuleiro hexagonal começa com três peças GIPF de cada cor na borda — mostradas maiores — e cada jogador guarda 24 peças comuns na reserva. Na sua vez, pegue numa peça da sua reserva, coloque-a em qualquer ponto da borda e empurre-a a direito para dentro: cada peça nessa linha desloca-se um ponto para abrir espaço, desde que exista um ponto vazio mais adiante na linha. Após cada jogada, qualquer linha reta de quatro ou mais peças de uma cor — as peças GIPF contam como a sua cor — rebenta, seja de que cor for, porque um empurrão pode completar a linha inimiga tão facilmente como a sua: as peças comuns dessa cor na linha voltam à reserva do seu dono, enquanto as peças GIPF ficam no tabuleiro. As peças nunca são capturadas; a pressão é a sua reserva. Se começar o seu turno com a reserva vazia, não tem jogada e perde. Se passarem 200 lances, vence quem tiver mais peças no tabuleiro, e o empate é empate.",
+      "game_ui_rules": "O tabuleiro hexagonal mostra os dois lados: os pontos cheios são as peças básicas do primeiro jogador e o anel cheio a sua peça GIPF; os pontos vazios e o anel vazio são do segundo jogador. Na sua vez, toque num ponto destacado no bordo do tabuleiro e depois no hexágono vizinho para onde a sua nova peça empurra, e toda a linha desliza. A linha sob o tabuleiro conta a reserva de peças de cada lado que ainda vão entrar. A linha de status indica de quem é a vez ou quem venceu. Legível em telefones, tablets e laptops, nas duas orientações.",
+      "tutorial_strings": {
+        "Burst your own lines before your reserve runs dry.": "Rebente as suas próprias linhas antes que a sua reserva seque.",
+        "How to play": "Como jogar"
+      },
+      "client_strings": {
+        "draw": "É um empate.",
+        "enter_label": "Entrar em {cell}",
+        "reserve_label": "Na reserva: {a} – {b}",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "title": "GIPF",
+        "waiting_for": "Aguardando {name}.",
+        "wins": "{name} vence!",
+        "your_move": "Sua vez.",
+        "board_draw": "Empate",
+        "push_direction": "Empurrar na direção {arrow}",
+        "select_stack": "Selecionar pilha {n}",
+        "clear_selection": "Limpar seleção"
+      }
+    },
+    "zh": {
+      "display_name": "吉普夫棋",
+      "short_description": "吉普夫棋：将棋子从边缘推入六角棋盘——连成四子的一色线会爆裂，而后备耗空则落败。",
+      "game_logic_rules": "六角棋盘开局时，边缘上各有三枚双方的吉普夫子（显示得更大），每位玩家另有 24 枚普通棋子在后备中。轮到你时，从后备中取一枚棋子，放在任意边缘点上，沿直线向内推进：该线上的每枚棋子都移动一格让出位置，前提是该线前方还有空点。每次移动后，任意一条由四个或更多同色棋子组成的直线（吉普夫子按其颜色计算）都会爆裂，无论属于哪一方，因为一次推进既能完成敌方的线，也能完成自己的线：该线中属于该颜色的普通棋子返回其所有者的后备，而吉普夫子留在棋盘上。棋子永不被吃掉；压力来自你的后备。若你在回合开始时后备已空，你将无棋可下并落败。若 200 个半回合过去，则棋盘上棋子多者获胜，相同则平局。",
+      "game_ui_rules": "六角棋盘显示双方:实心点是第一位玩家的基本棋子,实心环是其 GIPF 棋子;空心点和空心环属于第二位玩家。轮到你时,先点击棋盘边缘高亮的点,再点击你的新棋子要推向的相邻六角格,整条线随之滑入。棋盘下方的计数显示双方各自还剩多少后备棋子。状态行显示轮到谁或谁获胜。在手机、平板和笔记本上、两种方向都要清晰可读。",
+      "tutorial_strings": {
+        "Burst your own lines before your reserve runs dry.": "在后备耗尽之前，先引爆自己的线。",
+        "How to play": "玩法"
+      },
+      "client_strings": {
+        "draw": "平局。",
+        "enter_label": "从{cell}进入",
+        "reserve_label": "后备：{a} – {b}",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "title": "吉普夫棋",
+        "waiting_for": "等待{name}。",
+        "wins": "{name}获胜！",
+        "your_move": "轮到你了。",
+        "board_draw": "平局",
+        "push_direction": "向 {arrow} 推入",
+        "select_stack": "选择棋叠 {n}",
+        "clear_selection": "取消选择"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-gipf",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 618,
+      "height": 612
+    },
+    "boards": [
+      {
+        "id": "background",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 618,
+        "height": 612,
+        "color": "#223c3a",
+        "line_color": "#3b5c57"
+      },
+      {
+        "id": "main",
+        "kind": "hex",
+        "x": 0,
+        "y": 115,
+        "width": 618,
+        "height": 484,
+        "columns": 10,
+        "rows": 9,
+        "color": "#294641",
+        "line_color": "#5f8579",
+        "cells": [
+          {
+            "id": "0",
+            "x": 193.0,
+            "y": 42,
+            "color": "#486861"
+          },
+          {
+            "id": "1",
+            "x": 251.0,
+            "y": 42,
+            "color": "#486861"
+          },
+          {
+            "id": "2",
+            "x": 309.0,
+            "y": 42,
+            "color": "#486861"
+          },
+          {
+            "id": "3",
+            "x": 367.0,
+            "y": 42,
+            "color": "#486861"
+          },
+          {
+            "id": "4",
+            "x": 425.0,
+            "y": 42,
+            "color": "#486861"
+          },
+          {
+            "id": "5",
+            "x": 164.0,
+            "y": 92,
+            "color": "#486861"
+          },
+          {
+            "id": "6",
+            "x": 222.0,
+            "y": 92,
+            "color": "#31534f"
+          },
+          {
+            "id": "7",
+            "x": 280.0,
+            "y": 92,
+            "color": "#31534f"
+          },
+          {
+            "id": "8",
+            "x": 338.0,
+            "y": 92,
+            "color": "#31534f"
+          },
+          {
+            "id": "9",
+            "x": 396.0,
+            "y": 92,
+            "color": "#31534f"
+          },
+          {
+            "id": "10",
+            "x": 454.0,
+            "y": 92,
+            "color": "#486861"
+          },
+          {
+            "id": "11",
+            "x": 135.0,
+            "y": 142,
+            "color": "#486861"
+          },
+          {
+            "id": "12",
+            "x": 193.0,
+            "y": 142,
+            "color": "#31534f"
+          },
+          {
+            "id": "13",
+            "x": 251.0,
+            "y": 142,
+            "color": "#31534f"
+          },
+          {
+            "id": "14",
+            "x": 309.0,
+            "y": 142,
+            "color": "#31534f"
+          },
+          {
+            "id": "15",
+            "x": 367.0,
+            "y": 142,
+            "color": "#31534f"
+          },
+          {
+            "id": "16",
+            "x": 425.0,
+            "y": 142,
+            "color": "#31534f"
+          },
+          {
+            "id": "17",
+            "x": 483.0,
+            "y": 142,
+            "color": "#486861"
+          },
+          {
+            "id": "18",
+            "x": 106.0,
+            "y": 192,
+            "color": "#486861"
+          },
+          {
+            "id": "19",
+            "x": 164.0,
+            "y": 192,
+            "color": "#31534f"
+          },
+          {
+            "id": "20",
+            "x": 222.0,
+            "y": 192,
+            "color": "#31534f"
+          },
+          {
+            "id": "21",
+            "x": 280.0,
+            "y": 192,
+            "color": "#31534f"
+          },
+          {
+            "id": "22",
+            "x": 338.0,
+            "y": 192,
+            "color": "#31534f"
+          },
+          {
+            "id": "23",
+            "x": 396.0,
+            "y": 192,
+            "color": "#31534f"
+          },
+          {
+            "id": "24",
+            "x": 454.0,
+            "y": 192,
+            "color": "#31534f"
+          },
+          {
+            "id": "25",
+            "x": 512.0,
+            "y": 192,
+            "color": "#486861"
+          },
+          {
+            "id": "26",
+            "x": 77.0,
+            "y": 242,
+            "color": "#486861"
+          },
+          {
+            "id": "27",
+            "x": 135.0,
+            "y": 242,
+            "color": "#31534f"
+          },
+          {
+            "id": "28",
+            "x": 193.0,
+            "y": 242,
+            "color": "#31534f"
+          },
+          {
+            "id": "29",
+            "x": 251.0,
+            "y": 242,
+            "color": "#31534f"
+          },
+          {
+            "id": "30",
+            "x": 309.0,
+            "y": 242,
+            "color": "#31534f"
+          },
+          {
+            "id": "31",
+            "x": 367.0,
+            "y": 242,
+            "color": "#31534f"
+          },
+          {
+            "id": "32",
+            "x": 425.0,
+            "y": 242,
+            "color": "#31534f"
+          },
+          {
+            "id": "33",
+            "x": 483.0,
+            "y": 242,
+            "color": "#31534f"
+          },
+          {
+            "id": "34",
+            "x": 541.0,
+            "y": 242,
+            "color": "#486861"
+          },
+          {
+            "id": "35",
+            "x": 106.0,
+            "y": 292,
+            "color": "#486861"
+          },
+          {
+            "id": "36",
+            "x": 164.0,
+            "y": 292,
+            "color": "#31534f"
+          },
+          {
+            "id": "37",
+            "x": 222.0,
+            "y": 292,
+            "color": "#31534f"
+          },
+          {
+            "id": "38",
+            "x": 280.0,
+            "y": 292,
+            "color": "#31534f"
+          },
+          {
+            "id": "39",
+            "x": 338.0,
+            "y": 292,
+            "color": "#31534f"
+          },
+          {
+            "id": "40",
+            "x": 396.0,
+            "y": 292,
+            "color": "#31534f"
+          },
+          {
+            "id": "41",
+            "x": 454.0,
+            "y": 292,
+            "color": "#31534f"
+          },
+          {
+            "id": "42",
+            "x": 512.0,
+            "y": 292,
+            "color": "#486861"
+          },
+          {
+            "id": "43",
+            "x": 135.0,
+            "y": 342,
+            "color": "#486861"
+          },
+          {
+            "id": "44",
+            "x": 193.0,
+            "y": 342,
+            "color": "#31534f"
+          },
+          {
+            "id": "45",
+            "x": 251.0,
+            "y": 342,
+            "color": "#31534f"
+          },
+          {
+            "id": "46",
+            "x": 309.0,
+            "y": 342,
+            "color": "#31534f"
+          },
+          {
+            "id": "47",
+            "x": 367.0,
+            "y": 342,
+            "color": "#31534f"
+          },
+          {
+            "id": "48",
+            "x": 425.0,
+            "y": 342,
+            "color": "#31534f"
+          },
+          {
+            "id": "49",
+            "x": 483.0,
+            "y": 342,
+            "color": "#486861"
+          },
+          {
+            "id": "50",
+            "x": 164.0,
+            "y": 392,
+            "color": "#486861"
+          },
+          {
+            "id": "51",
+            "x": 222.0,
+            "y": 392,
+            "color": "#31534f"
+          },
+          {
+            "id": "52",
+            "x": 280.0,
+            "y": 392,
+            "color": "#31534f"
+          },
+          {
+            "id": "53",
+            "x": 338.0,
+            "y": 392,
+            "color": "#31534f"
+          },
+          {
+            "id": "54",
+            "x": 396.0,
+            "y": 392,
+            "color": "#31534f"
+          },
+          {
+            "id": "55",
+            "x": 454.0,
+            "y": 392,
+            "color": "#486861"
+          },
+          {
+            "id": "56",
+            "x": 193.0,
+            "y": 442,
+            "color": "#486861"
+          },
+          {
+            "id": "57",
+            "x": 251.0,
+            "y": 442,
+            "color": "#486861"
+          },
+          {
+            "id": "58",
+            "x": 309.0,
+            "y": 442,
+            "color": "#486861"
+          },
+          {
+            "id": "59",
+            "x": 367.0,
+            "y": 442,
+            "color": "#486861"
+          },
+          {
+            "id": "60",
+            "x": 425.0,
+            "y": 442,
+            "color": "#486861"
+          }
+        ]
+      }
+    ],
+    "piece_types": {
+      "stone_0": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42,
+        "color": "#edca8c",
+        "font_size": 25,
+        "text_color": "#283b34"
+      },
+      "stone_1": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42,
+        "color": "#a2d4de",
+        "font_size": 25,
+        "text_color": "#283b34"
+      },
+      "stone_2": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42,
+        "color": "#d67672",
+        "font_size": 25,
+        "text_color": "#fff0e6"
+      },
+      "anchor": {
+        "shape": "circle",
+        "width": 13,
+        "height": 13,
+        "color": "#e98b87",
+        "font_size": 8,
+        "text_color": "#fff0e6"
+      },
+      "arrow": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24,
+        "color": "#f6dc8b",
+        "font_size": 14,
+        "text_color": "#304943"
+      },
+      "ring": {
+        "shape": "circle",
+        "width": 48,
+        "height": 48,
+        "color": "#4f7670",
+        "font_size": 28,
+        "text_color": "#231f27",
+        "border_color": "#8ab7a6"
+      },
+      "hole": {
+        "shape": "hex",
+        "width": 49,
+        "height": 49,
+        "color": "#203b39",
+        "font_size": 29,
+        "text_color": "#231f27"
+      },
+      "marble_1": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#fbf1cc",
+        "font_size": 21,
+        "text_color": "#231f27",
+        "border_color": "#a9875f"
+      },
+      "marble_2": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#a6bcc1",
+        "font_size": 21,
+        "text_color": "#231f27",
+        "border_color": "#405d64"
+      },
+      "marble_3": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#354552",
+        "font_size": 21,
+        "text_color": "#231f27",
+        "border_color": "#688f9a"
+      }
+    },
+    "strings": {
+      "title": "GIPF",
+      "your_move": "Your move.",
+      "waiting_for": "Waiting for {name}.",
+      "wins": "{name} wins!",
+      "enter_label": "Enter at {cell}",
+      "reserve_label": "In reserve: {a} – {b}",
+      "draw": "It's a draw.",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "board_draw": "Draw",
+      "push_direction": "Push in direction {arrow}",
+      "select_stack": "Select stack {n}",
+      "clear_selection": "Clear selection"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"gipf\", \"height\": 612, \"points\": [{\"x\": 193.0, \"y\": 42}, {\"x\": 251.0, \"y\": 42}, {\"x\": 309.0, \"y\": 42}, {\"x\": 367.0, \"y\": 42}, {\"x\": 425.0, \"y\": 42}, {\"x\": 164.0, \"y\": 92}, {\"x\": 222.0, \"y\": 92}, {\"x\": 280.0, \"y\": 92}, {\"x\": 338.0, \"y\": 92}, {\"x\": 396.0, \"y\": 92}, {\"x\": 454.0, \"y\": 92}, {\"x\": 135.0, \"y\": 142}, {\"x\": 193.0, \"y\": 142}, {\"x\": 251.0, \"y\": 142}, {\"x\": 309.0, \"y\": 142}, {\"x\": 367.0, \"y\": 142}, {\"x\": 425.0, \"y\": 142}, {\"x\": 483.0, \"y\": 142}, {\"x\": 106.0, \"y\": 192}, {\"x\": 164.0, \"y\": 192}, {\"x\": 222.0, \"y\": 192}, {\"x\": 280.0, \"y\": 192}, {\"x\": 338.0, \"y\": 192}, {\"x\": 396.0, \"y\": 192}, {\"x\": 454.0, \"y\": 192}, {\"x\": 512.0, \"y\": 192}, {\"x\": 77.0, \"y\": 242}, {\"x\": 135.0, \"y\": 242}, {\"x\": 193.0, \"y\": 242}, {\"x\": 251.0, \"y\": 242}, {\"x\": 309.0, \"y\": 242}, {\"x\": 367.0, \"y\": 242}, {\"x\": 425.0, \"y\": 242}, {\"x\": 483.0, \"y\": 242}, {\"x\": 541.0, \"y\": 242}, {\"x\": 106.0, \"y\": 292}, {\"x\": 164.0, \"y\": 292}, {\"x\": 222.0, \"y\": 292}, {\"x\": 280.0, \"y\": 292}, {\"x\": 338.0, \"y\": 292}, {\"x\": 396.0, \"y\": 292}, {\"x\": 454.0, \"y\": 292}, {\"x\": 512.0, \"y\": 292}, {\"x\": 135.0, \"y\": 342}, {\"x\": 193.0, \"y\": 342}, {\"x\": 251.0, \"y\": 342}, {\"x\": 309.0, \"y\": 342}, {\"x\": 367.0, \"y\": 342}, {\"x\": 425.0, \"y\": 342}, {\"x\": 483.0, \"y\": 342}, {\"x\": 164.0, \"y\": 392}, {\"x\": 222.0, \"y\": 392}, {\"x\": 280.0, \"y\": 392}, {\"x\": 338.0, \"y\": 392}, {\"x\": 396.0, \"y\": 392}, {\"x\": 454.0, \"y\": 392}, {\"x\": 193.0, \"y\": 442}, {\"x\": 251.0, \"y\": 442}, {\"x\": 309.0, \"y\": 442}, {\"x\": 367.0, \"y\": 442}, {\"x\": 425.0, \"y\": 442}], \"neighbors\": [[1, -1, 6, -1, -1, 5], [2, 0, 7, -1, -1, 6], [3, 1, 8, -1, -1, 7], [4, 2, 9, -1, -1, 8], [-1, 3, 10, -1, -1, 9], [6, -1, 12, -1, 0, 11], [7, 5, 13, 0, 1, 12], [8, 6, 14, 1, 2, 13], [9, 7, 15, 2, 3, 14], [10, 8, 16, 3, 4, 15], [-1, 9, 17, 4, -1, 16], [12, -1, 19, -1, 5, 18], [13, 11, 20, 5, 6, 19], [14, 12, 21, 6, 7, 20], [15, 13, 22, 7, 8, 21], [16, 14, 23, 8, 9, 22], [17, 15, 24, 9, 10, 23], [-1, 16, 25, 10, -1, 24], [19, -1, 27, -1, 11, 26], [20, 18, 28, 11, 12, 27], [21, 19, 29, 12, 13, 28], [22, 20, 30, 13, 14, 29], [23, 21, 31, 14, 15, 30], [24, 22, 32, 15, 16, 31], [25, 23, 33, 16, 17, 32], [-1, 24, 34, 17, -1, 33], [27, -1, 35, -1, 18, -1], [28, 26, 36, 18, 19, 35], [29, 27, 37, 19, 20, 36], [30, 28, 38, 20, 21, 37], [31, 29, 39, 21, 22, 38], [32, 30, 40, 22, 23, 39], [33, 31, 41, 23, 24, 40], [34, 32, 42, 24, 25, 41], [-1, 33, -1, 25, -1, 42], [36, -1, 43, 26, 27, -1], [37, 35, 44, 27, 28, 43], [38, 36, 45, 28, 29, 44], [39, 37, 46, 29, 30, 45], [40, 38, 47, 30, 31, 46], [41, 39, 48, 31, 32, 47], [42, 40, 49, 32, 33, 48], [-1, 41, -1, 33, 34, 49], [44, -1, 50, 35, 36, -1], [45, 43, 51, 36, 37, 50], [46, 44, 52, 37, 38, 51], [47, 45, 53, 38, 39, 52], [48, 46, 54, 39, 40, 53], [49, 47, 55, 40, 41, 54], [-1, 48, -1, 41, 42, 55], [51, -1, 56, 43, 44, -1], [52, 50, 57, 44, 45, 56], [53, 51, 58, 45, 46, 57], [54, 52, 59, 46, 47, 58], [55, 53, 60, 47, 48, 59], [-1, 54, -1, 48, 49, 60], [57, -1, -1, 50, 51, -1], [58, 56, -1, 51, 52, -1], [59, 57, -1, 52, 53, -1], [60, 58, -1, 53, 54, -1], [-1, 59, -1, 54, 55, -1]]};\nconst WORDS = {\"title\": \"GIPF\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"enter_label\": \"Enter at {cell}\", \"reserve_label\": \"In reserve: {a} – {b}\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"board_draw\": \"Draw\", \"push_direction\": \"Push in direction {arrow}\", \"select_stack\": \"Select stack {n}\", \"clear_selection\": \"Clear selection\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const marbles = mode === 'zertz';\n    const insert = mode === 'gipf';\n    const types = mode === 'tzaar';\n    const seat = view.to_move ?? view.seat;\n    const over = state.status === 'over' || view.over || view.winner != null || view.draw;\n    const active = !over && state.status === 'ongoing' && !state.replay && seat === state.acting_for_player_index;\n    const key = state.move_count + ':' + seat;\n    let from = active && key === previous?.key ? previous.from : null;\n    let at = active && key === previous?.key ? previous.at : null;\n    let color = active && key === previous?.key ? previous.color : null;\n    const source = /^from_(\\d+)$/.exec(event);\n    if (active && source) {\n      const cell = Number(source[1]);\n      from = from === cell ? null : cell;\n    }\n    const colors = ['white','grey','black'];\n    const colorTap = /^color_(white|grey|black)$/.exec(event);\n    if (active && colorTap) {\n      color = colorTap[1];\n      at = null;\n    }\n    const place = /^place_(\\d+)$/.exec(event);\n    const drop = active && marbles && place ? view.drops.find(move => move.at === Number(place[1])) : null;\n    if (drop?.remove.length) at = drop.at;\n    if (event === 'cancel') {\n      at = null;\n      from = null;\n      color = null;\n    }\n\n    const w = {...WORDS, ...state.strings};\n    const t = (key,args={}) => w[key].replace(/\\{(\\w+)\\}/g, (_,name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0,15).join(''));\n    const scene = {labels:[],pieces:[],targets:[],controls:[],paths:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color='#f6e8d7') => scene.labels.push({id,text,x,y,font_size,color});\n    const piece = (id,type,position,extra) => scene.pieces.push({id,type,board:'main',position,...extra});\n    const pos = i => ({cell:String(i)});\n    const point = i => BOARD.points[i];\n    const target = (id,position,aria_label,move,size=38,visible=true) => {\n      scene.targets.push({id,board:'main',position,aria_label,color:visible ? '#f9d88ba0' : '#00000000',\n        hit_area:{x:-size/2,y:-size/2,width:size,height:size}});\n      if (move) moves.set(id,move);\n    };\n    const button = (id,label,move) => {\n      scene.controls.push({id,label,kind:'button'});\n      if (move) moves.set(id,move);\n    };\n    const namesFor = {name:names[seat],names:names[seat]};\n    const winnerName = {name:names[view.winner]};\n    const won = types ? view.reason === 'blocked' ? 'blocked_win' : view.reason ? 'type_win' : 'wins' : 'wins';\n    const status = over ? (view.winner != null ? t(won,winnerName) : t('board_draw')) :\n      active ? t(types ? 'your_turn' : 'your_move',namesFor) : t(types ? 'waiting' : 'waiting_for',namesFor);\n    label('title',t('title'),24,16,31);\n    label('status',status,24,53,18,'#b7d9cd');\n    let move;\n    if (marbles) {\n      const counts = ([white,grey,black]) => ({white,grey,black});\n      const jumps = view.jumps.map(([from,to]) => ({from,to}));\n      const jumping = jumps.length > 0;\n      if (view.chain >= 0) from = view.chain;\n      const pool = view.pool.some(Boolean) ? view.pool : view.captured[seat];\n      const help = jumping ? (view.chain >= 0 ? 'hint_chain' : 'hint_capture') :\n        at !== null ? 'hint_remove' : color ? 'hint_place' : 'hint_colour';\n      if (active) label('hint',t(help),24,81,17,'#e8cc91');\n      label('pool',t(view.pool.some(Boolean) ? 'pool_line' : 'captured_line',counts(pool)),\n        24,BOARD.height-64,16,'#b7d9cd');\n      view.captured.forEach((taken,i) => label('captured_'+i,\n        t('player_captured',{name:names[i],...counts(taken)}),24+i*301,BOARD.height-37,15));\n      view.rings.forEach((ring,i) => {\n        if (!ring) {\n          piece('empty_' + i,'hole',pos(i));\n          return;\n        }\n        piece('ring_' + i,'ring',pos(i));\n        const value = at === i && color ? colors.indexOf(color)+1 : view.board[i];\n        if (value) piece('marble_' + i,'marble_' + value,pos(i),{selected:i === from || i === at,\n          aria_label:t('marble_here',{colour:t('colour_'+colors[value-1]),ring:i+1})});\n      });\n      if (active && jumping) {\n        const origins = [...new Set(jumps.map(jump=>jump.from))];\n        for (const i of origins) if (i !== from) target('from_'+i,pos(i),t('jump_from',{ring:i+1}),null);\n        for (const jump of jumps) if (jump.from === from) {\n          target('to_'+jump.to,pos(jump.to),t('jump_to',{ring:jump.to+1}),{from:jump.from,to:jump.to});\n        }\n      } else if (active && !jumping) {\n        for (const [i,name] of colors.entries()) {\n          if (pool[i] > 0) button('color_'+name,t('play_colour',{colour:t('colour_'+name),count:pool[i]}));\n        }\n        if (color && at === null) {\n          for (const placement of view.drops) target('place_'+placement.at,pos(placement.at),\n            t('place_here',{ring:placement.at+1}),null);\n          if (drop && !drop.remove.length) move = {place:color,at:drop.at};\n        } else if (color && at !== null) {\n          const placement = view.drops.find(item=>item.at===at);\n          for (const remove of placement?.remove ?? []) target('remove_'+remove,pos(remove),\n            t('remove_this',{ring:remove+1}),{place:color,at,remove});\n        }\n      }\n    } else if (insert) {\n      label('stock',t('reserve_label',{a:view.reserve[0],b:view.reserve[1]}),24,82,17,'#e8cc91');\n      view.cells.forEach((value,i) => {\n        if (value) piece('stone_'+i,'stone_'+((value-1)%2),pos(i),{text:value > 2 ? '◆' : '',selected:from === i});\n      });\n      if (active) {\n        for (const cell of new Set(view.options.map(move=>move.at))) {\n          if (cell !== from) target('from_'+cell,pos(cell),t('enter_label',{cell:cell+1}),null,30);\n        }\n        for (const option of view.options) {\n          if (option.at !== from) continue;\n          const next = BOARD.neighbors[from][option.dir];\n          const a = point(from), b = point(next);\n          const position = {x:(a.x + b.x)/2,y:(a.y + b.y)/2};\n          const arrow = ['→','←','↘','↖','↗','↙'][option.dir];\n          piece('arrow_'+option.dir,'arrow',position,{text:arrow});\n          target('dir_'+option.dir,position,t('push_direction',{arrow}),option,24,false);\n        }\n      }\n    } else {\n      const board = types ? view.board : view.cells;\n      const options = !active ? [] : types ? view.legal_moves.map(([from,to])=>({type:'move',from,to})) : view.options;\n      if (types) {\n        label('phase',t(view.phase === 'choice' ? 'choice_phase' : 'capture_phase'),24,82,17,'#e8cc91');\n        view.top_counts.forEach(([tzaar,tzarra,tott],i) =>\n          label('score_'+i,names[i]+' · '+t('counts',{tzaar,tzarra,tott}),24+i*301,BOARD.height-34,15));\n      } else label('score',t('stacks_label',{a:view.score[0],b:view.score[1]}),24,82,17,'#e8cc91');\n      const symbols = ['✦','◆','●'];\n      for (const [i, stack] of board.entries()) {\n        if (!stack.length) continue;\n        const top = stack[stack.length-1];\n        const owner = types ? Math.floor(top/3) : 'abx'.indexOf(top);\n        piece('stack_'+i,'stone_'+owner,pos(i),{\n          text:types ? symbols[top%3]+stack.length : String(stack.length),selected:i===from,\n        });\n        if (!types && stack.includes('x') && top !== 'x') {\n          const {x,y} = point(i);\n          piece('anchor_'+i,'anchor',{x:x+15,y:y-14});\n        }\n      }\n      for (const i of new Set(options.filter(move=>move.from>=0).map(move=>move.from))) {\n        if (i !== from) target('from_'+i,pos(i),t('select_stack',{n:i+1}),null);\n      }\n      for (const option of options) if (option.from === from) {\n        const targetName = types ? t(Math.floor(board[option.to].at(-1)/3) === seat ? 'stack_move' : 'capture_move',\n          {from:from+1,to:option.to+1}) : t('move_label',{from:from+1,to:option.to+1});\n        target('to_'+option.to,pos(option.to),targetName,option);\n      }\n      const pass = types && active && view.can_pass ? {type:'pass'} : options.find(move=>move.pass);\n      if (pass) button('pass',t(types ? 'pass' : 'pass_word'),pass);\n    }\n    if (active && (at !== null || from !== null && (!marbles || view.chain < 0))) button('cancel',t('clear_selection'));\n    move = active ? move ?? moves.get(event) : null;\n    return {scene,local_state:{key,from,at,color},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}
