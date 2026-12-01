@@ -944,26 +944,40 @@ for (const scenario of [
 
 test('a guest who leaves a waiting lobby can rejoin and see it in their matches again', async () => {
   const saved = browserStorage(); saved['game-platform.accounts.v1'] = JSON.stringify([{ id: 'bob', password: 'synthetic-secret', display_name: 'Bob' }]); saved['game-platform.current-account.v1'] = 'bob';
-  let joined = true;
+  let joined = true, listReads = 0;
+  let startDownload!: () => void, finishDownload!: () => void;
+  const downloadStarted = new Promise<void>(resolve => { startDownload = resolve; });
+  const downloadGate = new Promise<void>(resolve => { finishDownload = resolve; });
   const alice = { id: 'alice', user_id: 'alice', kind: 'human', player_index: 0 }, bob = { id: 'bob', user_id: 'bob', kind: 'human', player_index: 1 };
   const match = () => ({ id: 'rejoin-lobby', game_id: 'bundled-tictactoe', game_version: 1, owner_user_id: 'alice', status: 'waiting_for_players', players: joined ? [alice, bob] : [alice], state: null, turn_of_player_indices: null, move_count: 0, created_at: '2026-01-01T00:00:00Z' });
-  const restore = mockedFetch((url, init) => {
+  const restore = mockedFetch(async (url, init) => {
     if (url.pathname === '/matches/rejoin-lobby/leave' && init.method === 'POST') { joined = false; return match(); }
     if (url.pathname === '/matches/rejoin-lobby/join' && init.method === 'POST') { joined = true; return match(); }
     if (url.pathname === '/matches/rejoin-lobby') return match();
-    if (url.pathname === '/matches') return joined ? [match()] : [];
+    if (url.pathname === '/matches') {
+      const snapshot = joined ? [match()] : [];
+      if (++listReads === 2) { startDownload(); await downloadGate; }
+      return snapshot;
+    }
     if (url.pathname === '/users/bob') return { id: 'bob', token_balance: 100 };
   });
   try {
     const store = new PortalStore(testRuntime()); await store.bootstrap('https://local.test'); await store.actions.selectMatch('rejoin-lobby');
-    await store.actions.leaveMatch(); await store.actions.refresh();
+    await downloadStarted;
+    const downloading = (store as any).offlineDownloadPromise;
+    await store.actions.leaveMatch();
+    finishDownload();
+    await downloading;
     assert.deepEqual(store.getSnapshot().myMatches, []);
+    const left = await new AccountRepository('https://local.test').read('bob');
+    assert.deepEqual(left.responses['/matches'], []);
+    assert.equal(left.responses['/matches/rejoin-lobby'], undefined);
     await store.actions.selectMatch('rejoin-lobby'); await store.actions.matchAction('join'); store.actions.clearMatch(); await store.actions.refresh();
     assert.deepEqual(store.getSnapshot().myMatches.map(item => item.id), ['rejoin-lobby']);
     const durable = await new AccountRepository('https://local.test').read('bob');
     assert.deepEqual(durable.responses['/matches'].map((item: any) => item.id), ['rejoin-lobby']);
     assert.equal(durable.archivedMatches.length, 0);
-  } finally { restore(); }
+  } finally { finishDownload(); restore(); }
 });
 
 test('a refused Leave match keeps the match selected and saved', async () => {

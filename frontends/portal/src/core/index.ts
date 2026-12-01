@@ -68,6 +68,7 @@ export class PortalStore {
   private data = emptyAccountData();
   private generation = 0;
   private profileRevision = 0;
+  private matchIndexRevision = 0;
   private selection = 0;
   private replaySelection = 0;
   private localOnly = false;
@@ -225,11 +226,14 @@ export class PortalStore {
   }
   private async list(kind: ListKind, more = false): Promise<void> {
     const guard = this.capture(); const search = this.state.query; const query = new URLSearchParams(); query.set('limit', '50');
+    const matchIndexRevision = this.matchIndexRevision;
     if (more && !this.state.cursors[kind]) return;
     if (kind === 'games' && this.state.query) query.set('q', this.state.query);
     if (more && this.state.cursors[kind]) query.set('cursor', this.state.cursors[kind]!);
     const path = this.paginated ? `/v2${listPaths[kind]}?${query}` : listPaths[kind];
-    const result = await this.read(path); guard(); if (kind === 'games' && search !== this.state.query) return;
+    const result = await this.read(path, true, undefined, kind !== 'myMatches' || this.paginated); guard();
+    if (kind === 'games' && search !== this.state.query) return;
+    if (kind === 'myMatches' && matchIndexRevision !== this.matchIndexRevision) return;
     let items = this.paginated ? result.items : result;
     if (!Array.isArray(items)) throw new Error('Invalid list response');
     if (!this.paginated && kind === 'games' && this.state.query) items = items.filter((g: Game) => [g.name,g.description,...(g.alternative_names??[]),...(g.hidden_alternative_names??[])].join(' ').toLowerCase().includes(this.state.query.toLowerCase()));
@@ -376,7 +380,11 @@ export class PortalStore {
     if (scope === this.offlineDownloadScope && (this.offlineDownloadPromise || Date.now() < this.offlineDownloadAfter)) return;
     this.offlineDownloadScope = scope;
     this.offlineDownloadAfter = Date.now()+60000;
-    const guard = this.capture();
+    const guardAccount = this.capture(), matchIndexRevision = this.matchIndexRevision;
+    const guard = () => {
+      guardAccount();
+      if (matchIndexRevision !== this.matchIndexRevision) throw new Error('Match membership changed during download');
+    };
     const pending = this.downloadOwnMatches(guard).catch(() => {
       // Optional downloads never turn a working online view into an error.
       if (scope === this.offlineDownloadScope) this.offlineDownloadAfter = Date.now()+15000;
@@ -1019,7 +1027,12 @@ export class PortalStore {
     const result = await this.requestMatchAction(match,waiting ? 'leave' : 'playerLeft'); guard();
     // A guest can rejoin this lobby later, so the server's membership list
     // should decide its visibility instead of a permanent local hide record.
-    if (waiting) await this.archiveMatch(match.id, { deleted: true, hidePermanently: false });
+    if (waiting) {
+      // Do not let a list or background download started before this leave
+      // restore the lobby from a snapshot that still includes the guest.
+      ++this.matchIndexRevision;
+      await this.archiveMatch(match.id, { deleted: true, hidePermanently: false });
+    }
     else if (id) {await this.reloadData();guard();}
     return result;
   }
