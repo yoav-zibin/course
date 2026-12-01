@@ -22,9 +22,9 @@
           receipt = await send(entry.body, entry.id);
         } catch (error) {
           const status = error?.status;
-          // An account may need to be signed in again. A full daily quota also
-          // clears on its own. Invalid evidence needs correction by the sender.
-          if (status >= 400 && status < 500 && ![401, 403, 408, 429].includes(status)) {
+          // Retry authentication, timeouts, transaction conflicts and rate
+          // limits. Invalid evidence needs correction by the sender.
+          if (status >= 400 && status < 500 && ![401, 403, 408, 409, 429].includes(status)) {
             await exclusive(() => storage.removeItem(key));
             throw error;
           }
