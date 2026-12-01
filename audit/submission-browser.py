@@ -57,6 +57,7 @@ def browser_report(candidate):
             "PATH", "HOME", "LANG", "TMPDIR", "CI", "PLAYWRIGHT_BROWSERS_PATH",
         }}
         env.update(E2E_GAME_CATALOG=str(catalog), CHAOS_ALL_ROSTERS="1", CHAOS_SEED=str(SEED),
+                   CHAOS_EXTENDED_CASES="1",
                    CHAOS_REPORT=str(report), CHAOS_OUTPUT_DIR=str(directory / "results"))
         subprocess.run(["npx", "--no-install", "playwright", "test", "-c", "playwright.chaos.config.ts"],
                        cwd=REPO, env=env, timeout=480, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
