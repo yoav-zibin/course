@@ -26,6 +26,7 @@ HIDDEN_FIXTURES.update({
     "anagrams", "categories_elimination", "geography", "shiritori",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",
+    "dala", "eleven_mens_morris", "lasker_morris", "shax",
     "1000_blank_white_cards", "1989_dawn_of_freedom", "a_house_divided", "agram",
     "aluette", "anti_monopoly", "asara", "auf_achse", "bagels", "barbut",
     "barrel_of_monkeys", "bashni", "battle_cry", "battle_dice", "bau_cua",
