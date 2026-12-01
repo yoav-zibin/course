@@ -370,6 +370,11 @@ const gameUI = {
         mode === 'yote' ? 'remove_prompt' : 'chess_continue'), 22, height - (mode === 'yote' ? 63 : 29), 18);
     }
     if (local.path.length) control('reset', text('chess_reset'));
+    const stop = BOARD.foxHunt && moves.find(move => move.stop);
+    if (stop) {
+      control('stop_jumping', text('stop_jumping'));
+      if (event === 'stop_jumping') makeMove = stop;
+    }
     if (active && BOARD.drawControls) {
       const drawActions = [];
       const variant = BOARD.drawControls;

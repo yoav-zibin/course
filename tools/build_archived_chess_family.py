@@ -32,7 +32,7 @@ OTHER_BOARDS = {
     "bashni": (8, 8), "halma": (10, 10), "game_of_the_amazons": (10, 10),
     "kharbaga": (5, 5), "terrace": (8, 8), "epaminondas": (14, 12), "gess": (20, 20),
     "focus": (8, 8), "yote": (6, 5), "ploy": (9, 9), "agon": (11, 11),
-    "bagh_bandi": (5, 5), "fox_and_geese": (7, 7), "kamisado": (8, 8), "bizingo": (13, 12), "khet": (10, 8),
+    "bagh_bandi": (5, 5), "fox_and_geese": (7, 7), "fox_and_geese_orthogonal": (7, 7), "kamisado": (8, 8), "bizingo": (13, 12), "khet": (10, 8),
 }
 DRAW_CONTROLS = {"embassy_chess": "embassy", "los_alamos_chess": "los", "three_check_chess": "three"}
 GEOMETRY = {"circular_chess": "ring", "hexagonal_chess": "hex", "agon": "hex"}
@@ -194,6 +194,8 @@ def rebuild(kind, package, source, assets):
     columns, rows = GAMES[kind]
     mode = ("draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else
             "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
+    if kind == "fox_and_geese_orthogonal":
+        mode = "fox_and_geese"
     if kind in {"gess", "focus", "yote", "ploy", "agon", "bagh_bandi", "fox_and_geese", "kamisado", "bizingo", "khet"}:
         mode = kind
     elif kind == "epaminondas":
@@ -210,7 +212,7 @@ def rebuild(kind, package, source, assets):
     tables = [{"x": 25, "y": 95}]
     if kind == "alice_chess":
         tables.append({"x": 25, "y": 95 + rows * unit + 57})
-    height = tables[-1]["y"] + board_height + (80 if kind in {"seirawan_chess", "focus", "yote", "agon", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo", "khet"} else 56)
+    height = tables[-1]["y"] + board_height + (80 if kind in {"seirawan_chess", "focus", "yote", "agon", "kamisado", "bagh_bandi", "fox_and_geese", "fox_and_geese_orthogonal", "bizingo", "khet"} else 56)
     colors = ("#e1be91", "#73515b") if mode == "draughts" else ("#dbc6a4", "#526c6b")
     if mode == "ploy":
         colors = ("#d8c8a1", "#7d826a")
@@ -278,7 +280,7 @@ def rebuild(kind, package, source, assets):
             types.update({f"{prefix}_{size}": piece("circle", unit * (0.30 + size * 0.12), color, outline)
                           for size in range(1, 5)})
     selector = package["declarative_ui"]["strings"]
-    retained = sorted(key for key in selector if kind in DRAW_CONTROLS or kind in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo", "khet"} or key.startswith("server_") or key == "title")
+    retained = sorted(key for key in selector if kind in DRAW_CONTROLS or mode in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo", "khet"} or key.startswith("server_") or key == "title")
     instructions = DRAUGHTS_INSTRUCTIONS if mode in {"draughts", "tower", "runners"} else CHESS_INSTRUCTIONS
     if mode == "amazons":
         instructions = AMAZON_INSTRUCTIONS
@@ -325,6 +327,8 @@ def rebuild(kind, package, source, assets):
     if mode == "bizingo":
         settings["centers"], settings["triangle_lines"] = triangle_board(unit, package["server_code"])
         settings["hit"] = unit * .55
+    if kind == "fox_and_geese_orthogonal":
+        settings["foxHunt"] = True
     if mode == "fox_and_geese":
         points = re.search(r"^const POINTS = (\[.*?^\]);", package["server_code"], re.MULTILINE | re.DOTALL)[1]
         settings["locations"] = json.loads(re.sub(r",\s*]", "]", points))
@@ -337,7 +341,7 @@ def rebuild(kind, package, source, assets):
                 orthogonal = abs(t - r) + abs(f - c) == 1
                 diagonal = abs(t - r) == abs(f - c) == 1
                 diagonal_links = (r + c) % 2 == 0 if mode == "bagh_bandi" else all(2 <= x <= 4 for x in (r, c, t, f))
-                if orthogonal or diagonal and diagonal_links:
+                if orthogonal or diagonal and diagonal_links and not settings.get("foxHunt"):
                     links.append((a, b))
         settings["links"] = links
     if mode == "focus":

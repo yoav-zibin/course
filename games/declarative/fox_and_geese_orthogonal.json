@@ -1,0 +1,2867 @@
+{
+  "name": "Fox and Geese (Orthogonal)",
+  "description": "One fox hunts 13 geese. The fox captures by jumping (even several jumps in a row); the geese move only down or sideways and win by trapping the fox. The fox wins when only 4 geese are left. 60 moves without a capture is a draw.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_join_mid_match": true,
+  "allows_leave_mid_match": true,
+  "all_state_public": true,
+  "alternative_names": [],
+  "rules": "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.",
+  "ui_instructions": "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.",
+  "unit_tests": {
+    "state_schema": {
+      "type": "object",
+      "properties": {
+        "fox": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "geese": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 0,
+          "maxItems": 13
+        },
+        "captured": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 13
+        },
+        "last_move": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "seat": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "from": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "to": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "captured": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 6
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "seat",
+                "from",
+                "to",
+                "captured"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "jumping": {
+          "type": "boolean"
+        },
+        "quiet_moves": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "winner": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "toMove": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "fox",
+        "geese",
+        "captured",
+        "last_move",
+        "jumping",
+        "quiet_moves",
+        "winner",
+        "draw",
+        "toMove"
+      ],
+      "additionalProperties": false
+    },
+    "move_schema": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "stop": {
+              "const": true
+            }
+          },
+          "required": [
+            "stop"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "view_schema": {
+      "type": "object",
+      "properties": {
+        "fox": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "geese": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 0,
+          "maxItems": 13
+        },
+        "captured": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 13
+        },
+        "last_move": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "seat": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "from": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "to": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "captured": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 6
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "seat",
+                "from",
+                "to",
+                "captured"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "jumping": {
+          "type": "boolean"
+        },
+        "quiet_moves": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "winner": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "toMove": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "youAre": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "board": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "minItems": 33,
+          "maxItems": 33
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 32
+                  },
+                  "to": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 32
+                  }
+                },
+                "required": [
+                  "from",
+                  "to"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "stop": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "stop"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "fox",
+        "geese",
+        "captured",
+        "last_move",
+        "jumping",
+        "quiet_moves",
+        "winner",
+        "draw",
+        "toMove",
+        "youAre",
+        "board",
+        "options"
+      ],
+      "additionalProperties": false
+    },
+    "cases": [
+      {
+        "name": "A goose advances toward the fox",
+        "description": "A goose advances toward the fox.",
+        "kind": "initial",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Fox",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Geese",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            }
+          ],
+          "pot": 0,
+          "move_count": 0,
+          "seed": 3
+        },
+        "state": {
+          "fox": [
+            3,
+            3
+          ],
+          "geese": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "captured": 0,
+          "last_move": null,
+          "jumping": false,
+          "quiet_moves": 0,
+          "draw": false,
+          "winner": null,
+          "toMove": 1
+        },
+        "move": {
+          "from": 8,
+          "to": 15
+        },
+        "player_id": "u2",
+        "other_player_id": "u1",
+        "expected_state": {
+          "fox": [
+            3,
+            3
+          ],
+          "geese": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "captured": 0,
+          "last_move": {
+            "seat": 1,
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              3,
+              2
+            ],
+            "captured": null
+          },
+          "jumping": false,
+          "quiet_moves": 1,
+          "draw": false,
+          "winner": null,
+          "toMove": 0
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "view_of_mover": {
+          "fox": [
+            3,
+            3
+          ],
+          "geese": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "captured": 0,
+          "last_move": null,
+          "jumping": false,
+          "quiet_moves": 0,
+          "draw": false,
+          "winner": null,
+          "toMove": 1,
+          "youAre": 1,
+          "board": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "options": [
+            {
+              "from": 6,
+              "to": 13
+            },
+            {
+              "from": 7,
+              "to": 14
+            },
+            {
+              "from": 8,
+              "to": 15
+            },
+            {
+              "from": 10,
+              "to": 17
+            },
+            {
+              "from": 11,
+              "to": 18
+            },
+            {
+              "from": 12,
+              "to": 19
+            }
+          ]
+        },
+        "view_of_other": {
+          "fox": [
+            3,
+            3
+          ],
+          "geese": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "captured": 0,
+          "last_move": null,
+          "jumping": false,
+          "quiet_moves": 0,
+          "draw": false,
+          "winner": null,
+          "toMove": 1,
+          "youAre": 0,
+          "board": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "options": [
+            {
+              "from": 6,
+              "to": 13
+            },
+            {
+              "from": 7,
+              "to": 14
+            },
+            {
+              "from": 8,
+              "to": 15
+            },
+            {
+              "from": 10,
+              "to": 17
+            },
+            {
+              "from": 11,
+              "to": 18
+            },
+            {
+              "from": 12,
+              "to": 19
+            }
+          ]
+        },
+        "expected_view_of_mover": {
+          "fox": [
+            3,
+            3
+          ],
+          "geese": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "captured": 0,
+          "last_move": {
+            "seat": 1,
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              3,
+              2
+            ],
+            "captured": null
+          },
+          "jumping": false,
+          "quiet_moves": 1,
+          "draw": false,
+          "winner": null,
+          "toMove": 0,
+          "youAre": 1,
+          "board": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "options": [
+            {
+              "from": 16,
+              "to": 23
+            },
+            {
+              "from": 16,
+              "to": 14
+            },
+            {
+              "from": 16,
+              "to": 17
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "fox": [
+            3,
+            3
+          ],
+          "geese": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "captured": 0,
+          "last_move": {
+            "seat": 1,
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              3,
+              2
+            ],
+            "captured": null
+          },
+          "jumping": false,
+          "quiet_moves": 1,
+          "draw": false,
+          "winner": null,
+          "toMove": 0,
+          "youAre": 0,
+          "board": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "options": [
+            {
+              "from": 16,
+              "to": 23
+            },
+            {
+              "from": 16,
+              "to": 14
+            },
+            {
+              "from": 16,
+              "to": 17
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"79\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"199\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+          },
+          {
+            "caption": "Before · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"79\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"199\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+          },
+          {
+            "caption": "After · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"79\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"199\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"71\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+          },
+          {
+            "caption": "After · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"79\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"199\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"71\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+          }
+        ]
+      },
+      {
+        "name": "The fox jumps a goose",
+        "description": "The fox jumps a goose.",
+        "kind": "intermediate",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Fox",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Geese",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            }
+          ],
+          "pot": 0,
+          "move_count": 1,
+          "seed": 3
+        },
+        "state": {
+          "fox": [
+            3,
+            3
+          ],
+          "geese": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "captured": 0,
+          "last_move": {
+            "seat": 1,
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              3,
+              2
+            ],
+            "captured": null
+          },
+          "jumping": false,
+          "quiet_moves": 1,
+          "draw": false,
+          "winner": null,
+          "toMove": 0
+        },
+        "move": {
+          "from": 16,
+          "to": 14
+        },
+        "player_id": "u1",
+        "other_player_id": "u2",
+        "expected_state": {
+          "fox": [
+            3,
+            1
+          ],
+          "geese": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "captured": 1,
+          "last_move": {
+            "seat": 0,
+            "from": [
+              3,
+              3
+            ],
+            "to": [
+              3,
+              1
+            ],
+            "captured": [
+              3,
+              2
+            ]
+          },
+          "jumping": false,
+          "quiet_moves": 0,
+          "draw": false,
+          "winner": null,
+          "toMove": 1
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "view_of_mover": {
+          "fox": [
+            3,
+            3
+          ],
+          "geese": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "captured": 0,
+          "last_move": {
+            "seat": 1,
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              3,
+              2
+            ],
+            "captured": null
+          },
+          "jumping": false,
+          "quiet_moves": 1,
+          "draw": false,
+          "winner": null,
+          "toMove": 0,
+          "youAre": 0,
+          "board": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "options": [
+            {
+              "from": 16,
+              "to": 23
+            },
+            {
+              "from": 16,
+              "to": 14
+            },
+            {
+              "from": 16,
+              "to": 17
+            }
+          ]
+        },
+        "view_of_other": {
+          "fox": [
+            3,
+            3
+          ],
+          "geese": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "captured": 0,
+          "last_move": {
+            "seat": 1,
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              3,
+              2
+            ],
+            "captured": null
+          },
+          "jumping": false,
+          "quiet_moves": 1,
+          "draw": false,
+          "winner": null,
+          "toMove": 0,
+          "youAre": 1,
+          "board": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "options": [
+            {
+              "from": 16,
+              "to": 23
+            },
+            {
+              "from": 16,
+              "to": 14
+            },
+            {
+              "from": 16,
+              "to": 17
+            }
+          ]
+        },
+        "expected_view_of_mover": {
+          "fox": [
+            3,
+            1
+          ],
+          "geese": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "captured": 1,
+          "last_move": {
+            "seat": 0,
+            "from": [
+              3,
+              3
+            ],
+            "to": [
+              3,
+              1
+            ],
+            "captured": [
+              3,
+              2
+            ]
+          },
+          "jumping": false,
+          "quiet_moves": 0,
+          "draw": false,
+          "winner": null,
+          "toMove": 1,
+          "youAre": 0,
+          "board": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "options": [
+            {
+              "from": 3,
+              "to": 8
+            },
+            {
+              "from": 6,
+              "to": 13
+            },
+            {
+              "from": 7,
+              "to": 8
+            },
+            {
+              "from": 9,
+              "to": 16
+            },
+            {
+              "from": 9,
+              "to": 8
+            },
+            {
+              "from": 10,
+              "to": 17
+            },
+            {
+              "from": 11,
+              "to": 18
+            },
+            {
+              "from": 12,
+              "to": 19
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "fox": [
+            3,
+            1
+          ],
+          "geese": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "captured": 1,
+          "last_move": {
+            "seat": 0,
+            "from": [
+              3,
+              3
+            ],
+            "to": [
+              3,
+              1
+            ],
+            "captured": [
+              3,
+              2
+            ]
+          },
+          "jumping": false,
+          "quiet_moves": 0,
+          "draw": false,
+          "winner": null,
+          "toMove": 1,
+          "youAre": 1,
+          "board": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "options": [
+            {
+              "from": 3,
+              "to": 8
+            },
+            {
+              "from": 6,
+              "to": 13
+            },
+            {
+              "from": 7,
+              "to": 8
+            },
+            {
+              "from": 9,
+              "to": 16
+            },
+            {
+              "from": 9,
+              "to": 8
+            },
+            {
+              "from": 10,
+              "to": 17
+            },
+            {
+              "from": 11,
+              "to": 18
+            },
+            {
+              "from": 12,
+              "to": 19
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"79\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"199\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"71\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+          },
+          {
+            "caption": "Before · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"79\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"199\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"71\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+          },
+          {
+            "caption": "After · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"79\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"199\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"103\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+          },
+          {
+            "caption": "After · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"79\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"199\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"103\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+          }
+        ]
+      },
+      {
+        "name": "Four remaining geese give the fox the win",
+        "description": "Four remaining geese give the fox the win.",
+        "kind": "terminal",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Fox",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Geese",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            }
+          ],
+          "pot": 0,
+          "move_count": 21,
+          "seed": 3
+        },
+        "state": {
+          "fox": [
+            3,
+            3
+          ],
+          "geese": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "captured": 8,
+          "last_move": {
+            "seat": 1,
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              3,
+              2
+            ],
+            "captured": null
+          },
+          "jumping": false,
+          "quiet_moves": 1,
+          "draw": false,
+          "winner": null,
+          "toMove": 0
+        },
+        "move": {
+          "from": 16,
+          "to": 14
+        },
+        "player_id": "u1",
+        "other_player_id": "u2",
+        "expected_state": {
+          "fox": [
+            3,
+            1
+          ],
+          "geese": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "captured": 9,
+          "last_move": {
+            "seat": 0,
+            "from": [
+              3,
+              3
+            ],
+            "to": [
+              3,
+              1
+            ],
+            "captured": [
+              3,
+              2
+            ]
+          },
+          "jumping": false,
+          "quiet_moves": 0,
+          "draw": false,
+          "winner": 0,
+          "toMove": 0
+        },
+        "expected_turn": null,
+        "view_of_mover": {
+          "fox": [
+            3,
+            3
+          ],
+          "geese": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "captured": 8,
+          "last_move": {
+            "seat": 1,
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              3,
+              2
+            ],
+            "captured": null
+          },
+          "jumping": false,
+          "quiet_moves": 1,
+          "draw": false,
+          "winner": null,
+          "toMove": 0,
+          "youAre": 0,
+          "board": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "options": [
+            {
+              "from": 16,
+              "to": 4
+            },
+            {
+              "from": 16,
+              "to": 23
+            },
+            {
+              "from": 16,
+              "to": 14
+            },
+            {
+              "from": 16,
+              "to": 17
+            }
+          ]
+        },
+        "view_of_other": {
+          "fox": [
+            3,
+            3
+          ],
+          "geese": [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "captured": 8,
+          "last_move": {
+            "seat": 1,
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              3,
+              2
+            ],
+            "captured": null
+          },
+          "jumping": false,
+          "quiet_moves": 1,
+          "draw": false,
+          "winner": null,
+          "toMove": 0,
+          "youAre": 1,
+          "board": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "options": [
+            {
+              "from": 16,
+              "to": 4
+            },
+            {
+              "from": 16,
+              "to": 23
+            },
+            {
+              "from": 16,
+              "to": 14
+            },
+            {
+              "from": 16,
+              "to": 17
+            }
+          ]
+        },
+        "expected_view_of_mover": {
+          "fox": [
+            3,
+            1
+          ],
+          "geese": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "captured": 9,
+          "last_move": {
+            "seat": 0,
+            "from": [
+              3,
+              3
+            ],
+            "to": [
+              3,
+              1
+            ],
+            "captured": [
+              3,
+              2
+            ]
+          },
+          "jumping": false,
+          "quiet_moves": 0,
+          "draw": false,
+          "winner": 0,
+          "toMove": 0,
+          "youAre": 0,
+          "board": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "options": []
+        },
+        "expected_view_of_other": {
+          "fox": [
+            3,
+            1
+          ],
+          "geese": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "captured": 9,
+          "last_move": {
+            "seat": 0,
+            "from": [
+              3,
+              3
+            ],
+            "to": [
+              3,
+              1
+            ],
+            "captured": [
+              3,
+              2
+            ]
+          },
+          "jumping": false,
+          "quiet_moves": 0,
+          "draw": false,
+          "winner": 0,
+          "toMove": 0,
+          "youAre": 1,
+          "board": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "options": []
+        },
+        "images": [
+          {
+            "caption": "Before · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"71\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+          },
+          {
+            "caption": "Before · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"71\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+          },
+          {
+            "caption": "After · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"103\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+          },
+          {
+            "caption": "After · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"103\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+          }
+        ],
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        },
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        }
+      }
+    ]
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"79\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"199\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+    },
+    {
+      "caption": "After · mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"79\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"199\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"71\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+    },
+    {
+      "caption": "After · mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"17\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"35\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"79\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"103\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"199\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"103\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+    },
+    {
+      "caption": "After · mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#667d6f\"/><circle cx=\"103\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"17\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"35\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"127\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"151\" cy=\"53\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"53\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"71\" r=\"7\" fill=\"#354c5d\"/><circle cx=\"103\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"175\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"71\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"55\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"79\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"89\" r=\"7\" fill=\"#f7ebc6\"/><circle cx=\"175\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"199\" cy=\"89\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"107\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"103\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"127\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/><circle cx=\"151\" cy=\"125\" r=\"4\" fill=\"#eecf94\"/></svg>"
+    }
+  ],
+  "tutorial": {
+    "text": "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.",
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.</p>"
+  },
+  "server_code": "const game = {\n  newMatch(ctx) {\n    const geese = [];\n    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++)\n      if (H.isPoint(r, c) && r <= 2) geese.push([r, c]);\n    const state = { fox: [3, 3], geese, captured: 0, last_move: null, jumping: false, quiet_moves: 0, draw: false, winner: null, toMove: 1 };\n    return { state, turn: [ctx.players[1].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== 0 && seat !== 1) throw new InvalidMove(\"unknown player\");\n    if (state.winner !== null || state.draw) throw new InvalidMove(\"match over\");\n    if (seat !== state.toMove) throw new InvalidMove(\"not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"illegal move\");\n    const turnFor = (s) => [ctx.players[s].id];\n    const end = (next, winner) => ({ state: { ...next, winner, jumping: false, toMove: winner }, turn: null, payouts: H.payouts({ ...next, winner }, ctx) });\n    const toGeese = (next) => {\n      if (H.geeseMoves(next).length === 0) return end(next, 0);\n      return { state: { ...next, toMove: 1 }, turn: turnFor(1) };\n    };\n    if (move.stop) {\n      if (seat !== 0 || !state.jumping) throw new InvalidMove(\"nothing to stop\");\n      return toGeese({ ...state, jumping: false });\n    }\n    if (!Array.isArray(move.from) || !Array.isArray(move.to)) throw new InvalidMove(\"illegal move\");\n    const legal = H.legalMoves(state, seat).find((m) => H.same(m.from, move.from) && H.same(m.to, move.to));\n    if (!legal) throw new InvalidMove(\"illegal move\");\n    const last_move = { seat, from: legal.from.slice(), to: legal.to.slice(), captured: legal.capture ? legal.capture.slice() : null };\n    const quiet_moves = legal.capture ? 0 : (state.quiet_moves || 0) + 1;\n    if (seat === 1) {\n      const geese = state.geese.map((g) => (H.same(g, legal.from) ? legal.to.slice() : g.slice()));\n      const next = { ...state, geese, last_move, quiet_moves, jumping: false, fox: state.fox.slice() };\n      if (H.foxMoves(next, false).length === 0) return end(next, 1);\n      const st = { ...next, toMove: 0 };\n      if (st.quiet_moves >= 60) return end({ ...st, draw: true, winner: null }, null);\n      return { state: st, turn: turnFor(0) };\n    }\n    if (!legal.capture) {\n      const next = { ...state, fox: legal.to.slice(), geese: state.geese.map((g) => g.slice()), last_move, quiet_moves, jumping: false };\n      if (quiet_moves >= 60) return end({ ...next, draw: true, winner: null }, null);\n      return toGeese(next);\n    }\n    const geese = state.geese.filter((g) => !H.same(g, legal.capture)).map((g) => g.slice());\n    const next = { ...state, fox: legal.to.slice(), geese, captured: state.captured + 1, last_move, quiet_moves, jumping: false };\n    if (geese.length <= 4) return end(next, 0);\n    if (H.foxMoves(next, true).length > 0) {\n      return { state: { ...next, jumping: true, toMove: 0 }, turn: turnFor(0) };\n    }\n    if (quiet_moves >= 60) return end({ ...next, draw: true, winner: null }, null);\n    return toGeese(next);\n  },\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const s = seat === 0 || seat === 1 ? seat : state.toMove;\n    const rnd = () => ctx.random();\n    if (s === 0) {\n      const jumps = H.foxMoves(state, true);\n      if (jumps.length) return H.pickBest(jumps, (m) => {\n        const next = { ...state, fox: m.to.slice(), geese: state.geese.filter((g) => !H.same(g, m.capture)) };\n        return [-(1 + H.longestChain(next))];\n      }, rnd);\n      if (state.jumping) return { stop: true };\n      return H.pickBest(H.foxMoves(state, false), (m) => [-H.foxMoves({ ...state, fox: m.to.slice(), geese: state.geese }, false).length], rnd);\n    }\n    return H.pickBest(H.geeseMoves(state), (m) => {\n      const geese = state.geese.map((g) => (H.same(g, m.from) ? m.to.slice() : g.slice()));\n      const next = { fox: state.fox.slice(), geese };\n      const fm = H.foxMoves(next, false);\n      const threats = fm.filter((f) => f.capture).length;\n      let together = 0;\n      for (const [r, c] of geese) for (const [dr, dc] of H.DIRS) {\n        if (geese.some((g) => g[0] === r + dr && g[1] === c + dc)) together++;\n      }\n      const sideways = m.to[0] === m.from[0] ? 1 : 0;\n      return [threats, H.foxArea(next), fm.length, sideways, -together];\n    }, rnd);\n  },\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const s = seat === 0 || seat === 1 ? seat : state.toMove;\n    const opts = s === 0\n      ? [...H.foxMoves(state, state.jumping), ...(state.jumping ? [{ stop: true }] : [])]\n      : H.geeseMoves(state);\n    if (!opts.length) throw new InvalidMove(\"no moves\");\n    return opts[Math.floor(ctx.random() * opts.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = playerId === null ? -1 : ctx.players.findIndex((p) => p.id === playerId);\n    const forSeat = seat === 0 || seat === 1 ? seat : state.toMove;\n    let moves = [];\n    if (state.winner === null && !state.draw) {\n      moves = H.legalMoves(state, state.toMove);\n      if (state.toMove === 0 && state.jumping) moves = [...moves, { stop: true }];\n    }\n    return {\n      fox: state.fox.slice(), geese: state.geese.map((g) => g.slice()),\n      captured: state.captured, last_move: state.last_move ? { ...state.last_move } : null,\n      jumping: !!state.jumping, quiet_moves: state.quiet_moves || 0,\n      draw: !!state.draw, winner: state.winner, toMove: state.toMove, moves,\n      youAre: forSeat\n    };\n  },\n  playerJoined(state, playerId, ctx) {\n    if (state.winner !== null || state.draw) return { state, turn: null };\n    const p = ctx.players[state.toMove];\n    return { state, turn: p ? [p.id] : null };\n  },\n  playerLeft(state, playerId, ctx) {\n    const payout = Math.floor(ctx.pot * ctx.estimateWinChance(state, playerId));\n    if (state.winner !== null || state.draw) return { state, turn: null, payout };\n    const p = ctx.players[state.toMove];\n    return { state, turn: p ? [p.id] : null, payout };\n  }\n};\nconst H = {\n  DIRS: [[-1, 0], [1, 0], [0, -1], [0, 1]],\n  GOOSE_DIRS: [[1, 0], [0, -1], [0, 1]],\n  isPoint: (r, c) => r >= 0 && r < 7 && c >= 0 && c < 7 && (r >= 2 && r <= 4 || c >= 2 && c <= 4),\n  same: (a, b) => !!a && !!b && a[0] === b[0] && a[1] === b[1],\n  hasGoose: (st, r, c) => st.geese.some((g) => g[0] === r && g[1] === c),\n  isEmpty: (st, r, c) => H.isPoint(r, c) && !H.hasGoose(st, r, c) && !(st.fox[0] === r && st.fox[1] === c),\n  foxMoves(st, jumpsOnly) {\n    const [r, c] = st.fox, out = [];\n    for (const [dr, dc] of H.DIRS) {\n      if (!jumpsOnly && H.isEmpty(st, r + dr, c + dc)) out.push({ from: [r, c], to: [r + dr, c + dc], capture: null });\n      if (H.hasGoose(st, r + dr, c + dc) && H.isEmpty(st, r + 2 * dr, c + 2 * dc))\n        out.push({ from: [r, c], to: [r + 2 * dr, c + 2 * dc], capture: [r + dr, c + dc] });\n    }\n    return out;\n  },\n  geeseMoves(st) {\n    const out = [];\n    for (const [r, c] of st.geese)\n      for (const [dr, dc] of H.GOOSE_DIRS)\n        if (H.isEmpty(st, r + dr, c + dc)) out.push({ from: [r, c], to: [r + dr, c + dc], capture: null });\n    return out;\n  },\n  legalMoves(st, seat) { return seat === 0 ? H.foxMoves(st, !!st.jumping) : H.geeseMoves(st); },\n  foxArea(st) {\n    const seen = new Set([st.fox.join(\",\")]), todo = [st.fox];\n    while (todo.length) {\n      const [r, c] = todo.pop();\n      for (const [dr, dc] of H.DIRS) {\n        const k = (r + dr) + \",\" + (c + dc);\n        if (!seen.has(k) && H.isEmpty(st, r + dr, c + dc)) { seen.add(k); todo.push([r + dr, c + dc]); }\n      }\n    }\n    return seen.size;\n  },\n  longestChain(st) {\n    let best = 0;\n    for (const m of H.foxMoves(st, true)) {\n      const next = { fox: m.to.slice(), geese: st.geese.filter((g) => !H.same(g, m.capture)) };\n      best = Math.max(best, 1 + H.longestChain(next));\n    }\n    return best;\n  },\n  pickBest(moves, score, rnd) {\n    const cmp = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };\n    let best = [], bestScore = null;\n    for (const m of moves) {\n      const s = score(m);\n      const c = bestScore === null ? -1 : cmp(s, bestScore);\n      if (c < 0) { best = [m]; bestScore = s; } else if (c === 0) best.push(m);\n    }\n    const c = best[Math.floor(rnd() * best.length)];\n    if (c.stop) return { stop: true };\n    return { from: c.from.slice(), to: c.to.slice() };\n  },\n  payouts(st, ctx) {\n    const humans = ctx.players.filter((p) => p.kind === \"human\");\n    const out = {};\n    if (!humans.length) return out;\n    if (ctx.pot <= 0) { for (const h of humans) out[h.id] = 0; return out; }\n    if (st.draw || st.winner === null || st.winner === undefined) {\n      const base = Math.floor(ctx.pot / humans.length);\n      let rem = ctx.pot - base * humans.length;\n      for (const h of humans) out[h.id] = base + (rem-- > 0 ? 1 : 0);\n      return out;\n    }\n    const w = ctx.players[st.winner];\n    if (w && w.kind === \"human\") { for (const h of humans) out[h.id] = h.id === w.id ? ctx.pot : 0; return out; }\n    const base = Math.floor(ctx.pot / humans.length);\n    let rem = ctx.pot - base * humans.length;\n    for (const h of humans) out[h.id] = base + (rem-- > 0 ? 1 : 0);\n    return out;\n  }\n};\nconst POINTS = [\n  [0, 2],\n  [0, 3],\n  [0, 4],\n  [1, 2],\n  [1, 3],\n  [1, 4],\n  [2, 0],\n  [2, 1],\n  [2, 2],\n  [2, 3],\n  [2, 4],\n  [2, 5],\n  [2, 6],\n  [3, 0],\n  [3, 1],\n  [3, 2],\n  [3, 3],\n  [3, 4],\n  [3, 5],\n  [3, 6],\n  [4, 0],\n  [4, 1],\n  [4, 2],\n  [4, 3],\n  [4, 4],\n  [4, 5],\n  [4, 6],\n  [5, 2],\n  [5, 3],\n  [5, 4],\n  [6, 2],\n  [6, 3],\n  [6, 4]\n];\n\n{\n  const index = square => POINTS.findIndex(point => H.same(point,square));\n  const portableMove = move => move.stop ? {stop:true} : {from:index(move.from),to:index(move.to)};\n  const {applyMove,viewFor,computerMove,randomMove} = game;\n  game.applyMove = function(state,id,move,ctx) {\n    const translated = move.stop ? move : {from:POINTS[move.from],to:POINTS[move.to]};\n    return applyMove.call(this,state,id,translated,ctx);\n  };\n  game.viewFor = function(state,id,ctx) {\n    const {moves, ...view} = viewFor.call(this,state,id,ctx);\n    const board = POINTS.map(point => H.same(state.fox,point) ? 0 :\n      H.hasGoose(state,point[0],point[1]) ? 1 : -1);\n    return {...view,board,options:moves.map(portableMove)};\n  };\n  game.computerMove = function(state,id,ctx) {return portableMove(computerMove.call(this,state,id,ctx));};\n  game.randomMove = function(state,id,ctx) {return portableMove(randomMove.call(this,state,id,ctx));};\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "game_addition_request_id_and_secret": "unpublished-example-fox_and_geese_orthogonal",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 552,
+      "height": 679,
+      "camera_controls": false
+    },
+    "boards": [
+      {
+        "id": "background",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 552,
+        "height": 679,
+        "color": "#26313b",
+        "line_color": "#26313b"
+      },
+      {
+        "id": "board_0",
+        "kind": "free",
+        "x": 25,
+        "y": 95,
+        "width": 504,
+        "height": 504,
+        "color": "#c6ab83",
+        "line_color": "#735e54"
+      }
+    ],
+    "piece_types": {
+      "selected": {
+        "shape": "rect",
+        "width": 70,
+        "height": 70,
+        "color": "#f2ce76",
+        "font_size": 41,
+        "text_color": "#231f27"
+      },
+      "hint": {
+        "shape": "circle",
+        "width": 51.839999999999996,
+        "height": 51.839999999999996,
+        "color": "#adcab8",
+        "font_size": 31,
+        "text_color": "#231f27"
+      },
+      "void": {
+        "shape": "rect",
+        "width": 72,
+        "height": 72,
+        "color": "#26313b",
+        "font_size": 42,
+        "text_color": "#231f27"
+      },
+      "light_man": {
+        "shape": "circle",
+        "width": 52.56,
+        "height": 52.56,
+        "color": "#f7dba2",
+        "font_size": 31,
+        "text_color": "#3d2d2e"
+      },
+      "dark_man": {
+        "shape": "circle",
+        "width": 52.56,
+        "height": 52.56,
+        "color": "#352e42",
+        "font_size": 31,
+        "text_color": "#f7e1ad"
+      },
+      "white_fairy": {
+        "shape": "circle",
+        "width": 51.839999999999996,
+        "height": 51.839999999999996,
+        "color": "#f5e8c8",
+        "font_size": 31,
+        "text_color": "#292b35"
+      },
+      "black_fairy": {
+        "shape": "circle",
+        "width": 51.839999999999996,
+        "height": 51.839999999999996,
+        "color": "#2d3042",
+        "font_size": 31,
+        "text_color": "#f8e3b2"
+      },
+      "chess_piece": {
+        "shape": "image",
+        "width": 66.24000000000001,
+        "height": 66.24000000000001
+      }
+    },
+    "assets": {},
+    "strings": {
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "cell_empty": "Row {row}, column {column}: empty",
+      "cell_fox": "Row {row}, column {column}: fox",
+      "cell_geese": "Row {row}, column {column}: goose",
+      "chess_continue": "Choose the next landing square",
+      "chess_destination": "Move to {square}",
+      "chess_origin": "Select piece on {square}",
+      "chess_play": "Play move",
+      "chess_promote": "Promote to {piece}",
+      "chess_reset": "Clear selection",
+      "over": "The match is over.",
+      "piece_fox": "Fox",
+      "piece_geese": "Geese",
+      "player_label": "{name} ({piece})",
+      "replay": "Viewing move {index} of {total} · read only",
+      "score_fox": "{name} captured {count} geese",
+      "score_geese": "{name} has {count} geese left",
+      "select_piece": "Tap one of your pieces, then tap where it should go.",
+      "server_send_a_move": "send a move",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "server_that_point_is_taken": "that point is taken",
+      "server_the_game_is_over": "the game is over",
+      "server_you_are_not_in_this_match": "you are not in this match",
+      "stop_jumping": "End the jump sequence",
+      "title": "Fox and Geese (Orthogonal)",
+      "waiting_for": "Waiting for {names}.",
+      "waiting_platform": "Waiting for the platform…",
+      "wins": "{name} wins!",
+      "your_move": "Your move, {name}."
+    },
+    "ui_code": "const BOARD = {\"mode\": \"fox_and_geese\", \"columns\": 7, \"rows\": 7, \"unit\": 72, \"reverseRanks\": false, \"tables\": [{\"x\": 25, \"y\": 95}], \"height\": 679, \"foxHunt\": true, \"locations\": [[0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4], [2, 0], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [3, 0], [3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [4, 0], [4, 1], [4, 2], [4, 3], [4, 4], [4, 5], [4, 6], [5, 2], [5, 3], [5, 4], [6, 2], [6, 3], [6, 4]], \"links\": [[0, 1], [0, 3], [1, 2], [1, 4], [2, 5], [3, 4], [3, 8], [4, 5], [4, 9], [5, 10], [6, 7], [6, 13], [7, 8], [7, 14], [8, 9], [8, 15], [9, 10], [9, 16], [10, 11], [10, 17], [11, 12], [11, 18], [12, 19], [13, 14], [13, 20], [14, 15], [14, 21], [15, 16], [15, 22], [16, 17], [16, 23], [17, 18], [17, 24], [18, 19], [18, 25], [19, 26], [20, 21], [21, 22], [22, 23], [22, 27], [23, 24], [23, 28], [24, 25], [24, 29], [25, 26], [27, 28], [27, 30], [28, 29], [28, 31], [29, 32], [30, 31], [31, 32]]};\nconst WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"cell_empty\": \"Row {row}, column {column}: empty\", \"cell_fox\": \"Row {row}, column {column}: fox\", \"cell_geese\": \"Row {row}, column {column}: goose\", \"chess_continue\": \"Choose the next landing square\", \"chess_destination\": \"Move to {square}\", \"chess_origin\": \"Select piece on {square}\", \"chess_play\": \"Play move\", \"chess_promote\": \"Promote to {piece}\", \"chess_reset\": \"Clear selection\", \"over\": \"The match is over.\", \"piece_fox\": \"Fox\", \"piece_geese\": \"Geese\", \"player_label\": \"{name} ({piece})\", \"replay\": \"Viewing move {index} of {total} · read only\", \"score_fox\": \"{name} captured {count} geese\", \"score_geese\": \"{name} has {count} geese left\", \"select_piece\": \"Tap one of your pieces, then tap where it should go.\", \"server_send_a_move\": \"send a move\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_that_point_is_taken\": \"that point is taken\", \"server_the_game_is_over\": \"the game is over\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"stop_jumping\": \"End the jump sequence\", \"title\": \"Fox and Geese (Orthogonal)\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"wins\": \"{name} wins!\", \"your_move\": \"Your move, {name}.\"};\n\n// The server supplies complete legal moves. The board only builds a choice\n// among those moves and preserves their payloads, including promotion codes.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {mode, columns, rows, unit, reverseRanks, tables, height, geometry} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const moves = active ? (view.options || view.legal || view.moves || []) : [];\n    const pathFor = move => move.path || (BOARD.rotations && move.rotate !== undefined ? [move.rotate] :\n      mode === 'amazons' ? [move.from, move.to, move.arrow] :\n      mode === 'yote' && move.remove !== undefined ? [move.from, move.to, move.remove] : [move.from, move.to]);\n    const boardFor = move => move.board ?? 0;\n    const boardMoves = moves.filter(move => Number.isInteger(pathFor(move)[0]));\n    const same = (prefix, path) => prefix.every((point, i) => point === path[i]);\n    const matching = (board, prefix) => boardMoves.filter(move => boardFor(move) === board && same(prefix, pathFor(move)));\n    const current = previous?.count === state.move_count && previous?.seat === seat;\n    const placementPoint = move => move.place ?? move.enter;\n    const placements = moves.filter(move => placementPoint(move) !== undefined);\n    const canEnterQueen = mode === 'agon' && placements.some(move => move.queen);\n    const canEnterGuard = mode === 'agon' && placements.some(move => !move.queen);\n    const local = {count: state.move_count, seat, board: 0, path: [],\n      ...(BOARD.placement ? {placing: placements.length > 0 && (!boardMoves.length || current && previous?.placing)} : {}),\n      ...(mode === 'agon' ? {queen: canEnterQueen && (!canEnterGuard || current && previous?.queen === true)} : {}),\n      ...(BOARD.drawControls ? {offer: current && previous?.offer === true, resign: current && previous?.resign === true} : {})};\n    if (previous?.count === local.count && previous?.seat === seat && previous.path?.length &&\n        matching(previous.board, previous.path).length) {\n      local.board = previous.board;\n      local.path = previous.path.slice();\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const targeted = /^(from|to)_(\\d+)_(\\d+)$/.exec(event);\n    const place = /^(?:place|enter)_(\\d+)$/.exec(event);\n    const promotion = /^choose_(\\d+)$/.exec(event);\n    let makeMove;\n    if (BOARD.placement && event === 'choose_placement' && placements.length) {\n      local.path = [];\n      local.placing = !local.placing;\n    } else if (mode === 'agon' && ['enter_guard', 'enter_queen'].includes(event)) {\n      local.queen = event === 'enter_queen';\n    } else if (place && local.placing) {\n      makeMove = placements.find(move => placementPoint(move) === Number(place[1]) && move.queen === local.queen);\n    } else if (targeted) {\n      const board = Number(targeted[2]), point = Number(targeted[3]);\n      if (targeted[1] === 'from' && matching(board, [point]).length) {\n        local.path = local.board === board && local.path.length === 1 && local.path[0] === point ? [] : [point];\n        local.board = board;\n      } else if (targeted[1] === 'to' && board === local.board && local.path.length) {\n        const path = [...local.path, point];\n        const choices = matching(board, path);\n        if (choices.length) {\n          local.path = path;\n          if (choices.length === 1 && pathFor(choices[0]).length === path.length) makeMove = choices[0];\n        }\n      }\n    } else if (event === 'reset') {\n      local.path = [];\n    } else if (BOARD.drawControls && event === 'offer_draw') {\n      local.offer = !local.offer;\n    } else if (BOARD.drawControls && event === 'confirm_resign') {\n      local.resign = !local.resign;\n    } else if (promotion && local.path.length >= (BOARD.rotations ? 1 : 2)) {\n      makeMove = matching(local.board, local.path)\n        .filter(move => pathFor(move).length === local.path.length)[Number(promotion[1])];\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 20, color = '#eeeada') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push({id, type, board, position, ...extra});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const position = point => {\n      if (BOARD.centers) return BOARD.centers[point];\n      if (geometry === 'ring') {\n        const angle = -Math.PI / 2 + Math.PI / 8 * Math.floor(point / 4);\n        const radius = 93 + 45 * (point % 4);\n        return {x: 276 + radius * Math.cos(angle), y: 276 + radius * Math.sin(angle)};\n      }\n      const [row, col] = BOARD.locations?.[point] || [Math.floor(point / columns), point % columns];\n      if (geometry === 'hex') {\n        return {x: (0.5 + point % columns + (row - (rows - 1) / 2) / 2) * unit,\n          y: (1 + (rows - 1 - row) * 0.85) * unit};\n      }\n      return {x: (col + 0.5) * unit,\n        y: ((reverseRanks ? rows - 1 - row : row) + 0.5) * unit};\n    };\n    const coordinate = point => {\n      if (BOARD.centers) return String(point + 1);\n      if (geometry === 'ring') return `${String.fromCharCode(97 + Math.floor(point / 4))}${1 + point % 4}`;\n      const [row, col] = BOARD.locations?.[point] || [Math.floor(point / columns), point % columns];\n      return String.fromCharCode(97 + col) + (reverseRanks ? row + 1 : rows - row);\n    };\n    const numericSymbols = BOARD.reserves ? '.PNBRQKEH' : '.PNBRQKCAM';\n    const canDeploy = view.reserves?.[seat];\n    const reserveName = gate => text(gate === 7 ? 'chess_elephant' : 'chess_hawk');\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    label('title', text('title'), 22, 15, 30);\n    if (state.status === 'over') {\n      label('status', winnerName ? text('board_wins', {name: winnerName}) :\n        text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 54);\n    } else if (active || name) {\n      const status = !active ? text('board_wait', {name}) : view.referee_refused ?\n        text('referee_refused') : BOARD.referee && view.in_check ? text('referee_check') : text('board_turn');\n      label('status', status, 22, 54);\n    }\n\n    if (BOARD.reserves && canDeploy) {\n      const names = [7, 8].filter(gate => canDeploy & (1 << (gate - 7))).map(reserveName);\n      label('reserves', text('chess_reserves', {pieces: names.join(' · ')}), 22, height - 40, 17);\n    }\n    if (mode === 'khet' && view.last) {\n      const shot = view.last;\n      const points = shot.path.map(index => {\n        const pos = position(index);\n        return {x: tables[0].x + pos.x, y: tables[0].y + pos.y};\n      });\n      if (points.length > 1) {\n        scene.paths.push({id: 'beam_glow', points, color: '#e8847082', width: 9},\n          {id: 'beam_core', points, color: '#ffe2a0', width: 3});\n      }\n      const detail = shot.destroyed ? 'last_shot_destroyed' : shot.hit >= 0 ? 'last_shot_hit' : 'last_shot_missed';\n      label('shot', text(detail, {point: shot.hit >= 0 ? coordinate(shot.hit).toUpperCase() : ''}),\n        22, height - 39, 17, '#ecd3a4');\n    }\n    if (mode === 'kamisado' && active && view.required >= 0) {\n      const color = ['brown','green','red','yellow','pink','purple','blue','orange'][view.required];\n      label('dictated', text('dictated_hint', {colour: text('colour_' + color)}), 22, height - 37, 17);\n    }\n    if (mode === 'bagh_bandi') label('captured', text('goats_captured', {count: view.captured || 0}), 22, height - 37, 17);\n    if (mode === 'bizingo') label('captured', text('captures', {\n      light: view.captured?.[0] || 0, dark: view.captured?.[1] || 0,\n    }), 22, height - 39, 17);\n    if (mode === 'fox_and_geese') label('captured', text('score_fox', {name: state.players?.[0]?.name, count: view.captured || 0}),\n      22, height - 37, 17);\n    if (BOARD.placement) {\n      const reserve = view.reserve || view.hand || [];\n      reserve.forEach((count, i) => label('reserve_' + i, text('reserve_count', {name: state.players?.[i]?.name, count}),\n        22 + 270 * i, height - 39, 17));\n      if (mode === 'agon') {\n        (view.off || []).forEach(([guards, queen], i) => {\n          if (guards || queen) label('return_' + i, text('removed_agon', {name: state.players?.[i]?.name, guards, queen}),\n            22 + 270 * i, height - 39, 16);\n        });\n        if (local.placing && canEnterGuard && canEnterQueen) {\n          control(local.queen ? 'enter_guard' : 'enter_queen', text(local.queen ? 'enter_guard' : 'enter_queen'));\n        }\n      }\n      if (active && placements.length && boardMoves.length) {\n        control('choose_placement', text(local.placing ? 'chess_reset' : 'place_reserve'));\n      }\n    }\n    const placeByCell = new Map(local.placing ? placements.filter(move => move.queen === local.queen)\n      .map(move => [placementPoint(move), move]) : []);\n    const sourceCells = tables.map((_, board) => new Set(boardMoves.filter(move => boardFor(move) === board)\n      .map(move => pathFor(move)[0])));\n    const routes = local.path.length ? matching(local.board, local.path) : [];\n    const destinationCells = new Set(routes.map(move => pathFor(move)[local.path.length]).filter(Number.isInteger));\n    const boards = view.boards || [view.board || []];\n    for (const [boardIndex, table] of tables.entries()) {\n      const board = `board_${boardIndex}`;\n      const rawBoard = boards[boardIndex] || [];\n      let boardState = typeof rawBoard === 'string' ? rawBoard.split('') : rawBoard;\n      if (mode === 'gess' && rawBoard.length) {\n        const field = boardState;\n        boardState = Array.from({length: rows * columns}, (_, point) => {\n          const row = Math.floor(point / columns), col = point % columns;\n          return row === 0 || col === 0 || row === rows - 1 || col === columns - 1 ? '#' :\n            Number(field[(row - 1) * (columns - 2) + col - 1]);\n        });\n      }\n      if (mode === 'kamisado' && view.grid) {\n        boardState = view.grid.map(() => null);\n        view.towers?.forEach((towers, player) => towers.forEach((point, color) => {\n          boardState[point] = {player, color};\n        }));\n      }\n      if (mode === 'bagh_bandi' && view.goats) {\n        boardState = view.goats.map((count, point) => view.tigers.includes(point) ? -1 : count);\n      }\n      const selectedBoard = boardIndex === local.board;\n      if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);\n      for (let col = 0; !geometry && !BOARD.centers && col < columns; col++) {\n        label(`file_${boardIndex}_${col}`, String.fromCharCode(97 + col),\n          table.x + col * unit + unit / 2 - 4, table.y + rows * unit + 5, 14);\n      }\n      for (let row = 0; !geometry && !BOARD.centers && row < rows; row++) {\n        label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),\n          table.y + row * unit + unit / 2 - 7, 14);\n      }\n      if (BOARD.triangle_lines) {\n        for (const [i, line] of BOARD.triangle_lines.entries()) scene.paths.push({\n          id: 'triangle_' + i, color: '#b3a085', width: 1.4,\n          points: line.map(({x, y}) => ({x: x + table.x, y: y + table.y})),\n        });\n      }\n      if (BOARD.links) {\n        for (const [i, [from, to]] of BOARD.links.entries()) {\n          scene.paths.push({id: 'board_link_' + i, color: '#735e4c', width: 3, points: [from, to].map(point => {\n            const pos = position(point);\n            return {x: table.x + pos.x, y: table.y + pos.y};\n          })});\n        }\n      }\n      if (mode === 'lattice') {\n        const line = (from, to) => {\n          const points = [from, to].map(index => {\n            const pos = position(index);\n            return {x: table.x + pos.x, y: table.y + pos.y};\n          });\n          scene.paths.push({id: `lattice_${from}_${to}`, color: '#705342', width: 2, points});\n        };\n        for (let i = 0; i < rows; i++) {\n          line(i * columns, i * columns + columns - 1);\n          line(i, (rows - 1) * columns + i);\n        }\n        for (let r = 0; r < rows - 1; r++) {\n          for (let c = 0; c < columns - 1; c++) {\n            const from = r * columns + c;\n            line(from, from + columns + 1);\n            line(from + 1, from + columns);\n          }\n        }\n      }\n      for (const [point, original] of boardState.entries()) {\n        const aiming = mode === 'amazons' && local.path.length === 2;\n        const choosingCapture = mode === 'yote' && local.path.length === 2;\n        const moving = aiming || choosingCapture;\n        const jumped = choosingCapture ? (local.path[0] + local.path[1]) / 2 : -1;\n        const value = (mode === 'phalanx' || mode === 'fox_and_geese') ? original + 1 :\n          moving && (point === local.path[0] || point === jumped) ? 0 :\n          moving && point === local.path[1] ? boardState[local.path[0]] : original;\n        if (geometry && value === '#') continue;\n        if (mode === 'agon') {\n          const q = point % columns - 5, r = Math.floor(point / columns) - 5;\n          if (Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) > 5) continue;\n        }\n        const pos = position(point);\n        if (geometry) {\n          const tone = geometry === 'hex' ? (point % columns + 2 * Math.floor(point / columns)) % 3 :\n            (point + Math.floor(point / 4)) % 2;\n          piece(`surface_${point}`, mode === 'agon' && point === 60 ? 'throne' : 'surface_' + tone, board, pos);\n        }\n        if (mode === 'khet') {\n          const red = point % 10 === 0 || point === 8 || point === 78;\n          const silver = point % 10 === 9 || point === 1 || point === 71;\n          if (red || silver) piece(`edge_${point}`, red ? 'red_edge' : 'silver_edge', board, pos);\n          if (view.last?.destroyed && view.last.hit === point) piece('beam_hit', 'hit', board, pos);\n        }\n        if (mode === 'kamisado') piece(`tile_${point}`, 'tower_tile_' + view.grid[point], board, pos);\n        if (mode === 'focus') {\n          const [r, c] = BOARD.locations[point];\n          piece(`surface_${point}`, (r + c) % 2 ? 'focus_dark' : 'focus_light', board, pos);\n        }\n        if (mode === 'gess') {\n          const center = local.path[0];\n          const inFootprint = Math.abs(point % columns - center % columns) <= 1 &&\n            Math.abs(Math.floor(point / columns) - Math.floor(center / columns)) <= 1;\n          if (original === '#') piece(`margin_${point}`, 'margin', board, pos);\n          if (inFootprint) piece(`footprint_${point}`, 'footprint', board, pos);\n        }\n        if (mode === 'terrace') {\n          const row = Math.floor(point / columns), col = point % columns;\n          const level = 7 - Math.min(Math.max(col, 7 - row), Math.max(7 - col, row));\n          piece(`terrace_${point}`, 'terrace_' + level, board, pos);\n          label(`level_${point}`, String(level), table.x + pos.x - unit * .42,\n            table.y + pos.y - unit * .43, 13, '#243038');\n        }\n        const placeTarget = placeByCell.has(point);\n        const destination = selectedBoard && destinationCells.has(point);\n        const source = !local.placing && sourceCells[boardIndex].has(point) && local.path.length < 2;\n        if (selectedBoard && local.path.includes(point)) piece(`selected_${boardIndex}_${point}`, 'selected', board, pos);\n        if (destination || placeTarget) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);\n        if (value === '#' && mode !== 'gess') {\n          piece(`void_${point}`, 'void', board, pos);\n        } else if (value && value !== '#' && value !== '.' && value !== '_') {\n          if (mode === 'tower') {\n            piece(`man_${point}`, value[0].toLowerCase() === 'a' ? 'light_man' : 'dark_man', board, pos,\n              {text: (value[0] === value[0].toUpperCase() ? '◆' : '') + (value.length > 1 ? value.length : '')});\n          } else if (mode === 'khet') {\n            const facing = view.rot[point];\n            const icon = ['','△','◈','⬟','♛','✦'][value % 10];\n            piece(`carved_${point}`, value < 10 ? 'silver_piece' : 'red_piece', board, pos, {text: icon});\n            const angle = facing * Math.PI / 2;\n            piece(`facing_${point}`, 'facing', board,\n              {x: pos.x + unit * .30 * Math.sin(angle), y: pos.y - unit * .30 * Math.cos(angle)},\n              {text: ['↑','→','↓','←'][facing]});\n          } else if (mode === 'kamisado') {\n            piece(`tower_${point}`, value.player === 0 ? 'dark_man' : 'light_man', board, pos);\n            piece(`tower_color_${point}`, 'tower_dot_' + value.color, board, pos, {text: String(value.color + 1)});\n          } else if (mode === 'bagh_bandi') {\n            piece(`man_${point}`, value < 0 ? 'dark_man' : 'light_man', board, pos,\n              {text: value < 0 ? '◆' : value > 1 ? String(value) : ''});\n          } else if (mode === 'fox_and_geese') {\n            piece(`man_${point}`, value === 1 ? 'dark_man' : 'light_man', board, pos, {text: value === 1 ? '◆' : ''});\n          } else if (mode === 'ploy') {\n            piece(`oriented_${point}`, value.o === 0 ? 'ploy_green' : 'ploy_red', board, pos, {text: value.k});\n            for (const base of BOARD.directions[value.k][value.v]) {\n              const angle = (value.f + base) * Math.PI / 4;\n              piece(`needle_${point}_${base}`, 'ploy_needle', board, {\n                x: pos.x + unit * .29 * Math.sin(angle), y: pos.y - unit * .29 * Math.cos(angle),\n              });\n            }\n          } else if (mode === 'focus') {\n            const color = value[value.length - 1] === 'R' ? 'dark_man' : 'light_man';\n            piece(`stack_${point}`, color, board, pos, {text: String(value.length)});\n          } else if (['runners', 'phalanx', 'gess', 'yote'].includes(mode)) {\n            piece(`man_${point}`, value === 1 ? 'light_man' : 'dark_man', board, pos);\n          } else if (mode === 'amazons') {\n            if (value === 3) piece(`block_${point}`, 'arrow_block', board, pos, {text: '×'});\n            else piece(`queen_${aiming && point === local.path[1] ? local.path[0] : point}`,\n              'chess_piece', board, pos, {asset: value === 1 ? 'white_5' : 'black_5'});\n          } else if (mode === 'terrace') {\n            const royal = value % 10 === 5;\n            piece(`man_${point}`, (value < 20 ? 'ivory_' : 'slate_') + (royal ? 1 : value % 10),\n              board, pos, royal ? {text: 'T'} : {});\n          } else if (['draughts', 'lattice', 'agon', 'bizingo'].includes(mode)) {\n            piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,\n              value % 2 === 0 ? {text: '◆'} : {});\n          } else {\n            const token = mode === 'numeric' ? numericSymbols[Math.abs(value)] : value.toUpperCase();\n            const white = mode === 'numeric' ? value > 0 : value === token;\n            const color = white ? 'white' : 'black';\n            const standard = '.PNBRQK'.indexOf(token);\n            piece(`man_${boardIndex}_${point}`, standard > 0 ? 'chess_piece' : `${color}_fairy`, board, pos,\n              standard > 0 ? {asset: `${color}_${standard}`} : {text: token || '?'});\n          }\n        }\n        if (placeTarget) {\n          scene.targets.push({id: (mode === 'agon' ? 'enter_' : 'place_') + point, board, position: pos, color: '#00000000',\n            hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n            aria_label: text('place_at', {square: coordinate(point)})});\n        }\n        if (!destination && !source) continue;\n        scene.targets.push({id: `${destination ? 'to' : 'from'}_${boardIndex}_${point}`,\n          board, position: pos, hit_area: {x: 0, y: 0, width: BOARD.hit || unit - 1, height: BOARD.hit || unit - 1},\n          color: '#00000000', aria_label: text(destination ? (aiming ? 'arrow_target' : choosingCapture ? 'remove_at' : 'chess_destination') : 'chess_origin',\n            {square: (tables.length > 1 ? ['A ', 'B '][boardIndex] : '') + coordinate(point)})});\n      }\n    }\n\n    const table = tables[local.board];\n    if (local.path.length > 1) scene.paths.push({id: 'route', color: '#ffda7c', width: 5, points: local.path.map(point => {\n      const pos = position(point);\n      return {x: table.x + pos.x, y: table.y + pos.y};\n    })});\n    if (local.path.length >= (BOARD.rotations ? 1 : 2)) {\n      const complete = routes.filter(move => pathFor(move).length === local.path.length);\n      for (const [i, move] of complete.entries()) {\n        const code = move.promo || (typeof move.promote === 'string' ? move.promote :\n          move.promote ? '.PNBRQKCA'[move.promote] : '');\n        const rotation = move.steps ?? move.rot;\n        const choice = mode === 'khet' && move.rotate !== undefined ? text(move.dir === 1 ? 'rotate_right' : 'rotate_left') :\n          rotation && BOARD.rotations ? text(move.rot ? 'ploy_move_turn' : 'ploy_turn',\n          {degrees: rotation <= 4 ? rotation * 45 : (rotation - 8) * 45}) :\n          move.gate ? text('chess_gate', {piece: reserveName(move.gate)}) :\n          code ? text('chess_promote', {piece: code}) :\n            mode === 'phalanx' ? text('phalanx_size', {count: move.count}) : text('chess_play');\n        control(`choose_${i}`, choice);\n      }\n      if (destinationCells.size && (!BOARD.rotations || local.path.length > 1)) label('continue', text(mode === 'amazons' ? 'arrow_prompt' :\n        mode === 'yote' ? 'remove_prompt' : 'chess_continue'), 22, height - (mode === 'yote' ? 63 : 29), 18);\n    }\n    if (local.path.length) control('reset', text('chess_reset'));\n    const stop = BOARD.foxHunt && moves.find(move => move.stop);\n    if (stop) {\n      control('stop_jumping', text('stop_jumping'));\n      if (event === 'stop_jumping') makeMove = stop;\n    }\n    if (active && BOARD.drawControls) {\n      const drawActions = [];\n      const variant = BOARD.drawControls;\n      const type = (type, action) => variant === 'three' ? {action} : {type};\n      const described = move => `${coordinate(move.from)} → ${coordinate(move.to)}`;\n      if (variant === 'three') {\n        for (const claim of view.claims) {\n          const key = 'claim_' + (claim.move ? 'intended_' : 'current_') + claim.claim;\n          drawActions.push([text(key, {move: claim.move ? described(claim.move) : ''}), claim]);\n        }\n      } else {\n        if (view.claim_now) drawActions.push([text('claim'), {type: 'claim'}]);\n        for (const entry of view.claim_moves) {\n          const move = variant === 'embassy' ? view.moves[entry] : entry;\n          if (!move) continue;\n          const args = {from: coordinate(move.from), to: coordinate(move.to), promo: move.promo || move.promote || ''};\n          const intent = variant === 'embassy' ? {from: move.from, to: move.to, promote: move.promote} : move;\n          drawActions.push([text('claim_after', args), {type: 'claim', ...intent}]);\n        }\n      }\n      const plies = view.ply ?? 300 - view.plies_left;\n      if ((view.offer ?? view.draw_offer) === 1 - seat && plies >= 2) {\n        drawActions.push([text(variant === 'three' ? 'accept_draw' : 'accept'), type('accept', 'accept_draw')]);\n      }\n      if (local.resign) {\n        drawActions.push([text('chess_resign_confirm'), type('resign', 'resign')]);\n        control('confirm_resign', text('chess_reset'));\n      } else control('confirm_resign', text('resign'));\n      control('offer_draw', (local.offer ? '✓ ' : '') + text(variant === 'los' ? 'offer' : 'offer_draw'));\n      drawActions.forEach(([label, move], index) => {\n        const id = 'draw_action_' + index;\n        control(id, label);\n        if (event === id) makeMove = move;\n      });\n      if (makeMove?.from !== undefined && !makeMove.type && !makeMove.action && local.offer) {\n        makeMove = variant === 'embassy' ? {...makeMove, offer: true} : {...makeMove, offer_draw: true};\n      }\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "motion": {
+      "move_ms": 240,
+      "turn_pause_ms": 0
+    }
+  },
+  "translations": {
+    "es": {
+      "display_name": "Zorro y ocas (Ortogonal)",
+      "short_description": "El zorro se mueve o salta por líneas rectas. Puede encadenar saltos o acabar el turno. Las ocas avanzan o se mueven de lado y ganan si atrapan al zorro. El zorro gana cuando quedan cuatro ocas. Sesenta jugadas sin captura son tablas.",
+      "game_logic_rules": "El zorro se mueve o salta por líneas rectas. Puede encadenar saltos o acabar el turno. Las ocas avanzan o se mueven de lado y ganan si atrapan al zorro. El zorro gana cuando quedan cuatro ocas. Sesenta jugadas sin captura son tablas.",
+      "game_ui_rules": "El zorro se mueve o salta por líneas rectas. Puede encadenar saltos o acabar el turno. Las ocas avanzan o se mueven de lado y ganan si atrapan al zorro. El zorro gana cuando quedan cuatro ocas. Sesenta jugadas sin captura son tablas.",
+      "tutorial_strings": {
+        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "El zorro se mueve o salta por líneas rectas. Puede encadenar saltos o acabar el turno. Las ocas avanzan o se mueven de lado y ganan si atrapan al zorro. El zorro gana cuando quedan cuatro ocas. Sesenta jugadas sin captura son tablas."
+      },
+      "client_strings": {
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
+        "cell_empty": "Fila {row}, columna {column}: vacía",
+        "cell_fox": "Fila {row}, columna {column}: zorro",
+        "cell_geese": "Fila {row}, columna {column}: ganso",
+        "chess_continue": "Elige la siguiente casilla de llegada",
+        "chess_destination": "Mover a {square}",
+        "chess_origin": "Seleccionar pieza en {square}",
+        "chess_play": "Jugar movimiento",
+        "chess_promote": "Coronar a {piece}",
+        "chess_reset": "Borrar selección",
+        "over": "La partida ha terminado.",
+        "piece_fox": "Zorro",
+        "piece_geese": "Gansos",
+        "player_label": "{name} ({piece})",
+        "replay": "Viendo el movimiento {index} de {total} · solo lectura",
+        "score_fox": "{name} capturó {count} gansos",
+        "score_geese": "A {name} le quedan {count} gansos",
+        "select_piece": "Toca una de tus piezas y luego toca adónde debe ir.",
+        "server_send_a_move": "envía una jugada",
+        "server_that_move_is_not_allowed": "esa jugada no está permitida",
+        "server_that_point_is_taken": "ese punto está ocupado",
+        "server_the_game_is_over": "la partida ha terminado",
+        "server_you_are_not_in_this_match": "no estás en esta partida",
+        "stop_jumping": "Terminar los saltos",
+        "title": "Zorro y ocas (Ortogonal)",
+        "waiting_for": "Esperando a {names}.",
+        "waiting_platform": "Esperando a la plataforma…",
+        "wins": "¡{name} gana!",
+        "your_move": "Tu turno, {name}."
+      }
+    },
+    "fr": {
+      "display_name": "Renard et oies (Orthogonal)",
+      "short_description": "Le renard se déplace ou saute en ligne droite. Il peut continuer ses sauts ou passer. Les oies avancent ou vont de côté et gagnent si elles piègent le renard. Le renard gagne quand il reste quatre oies. Soixante coups sans prise donnent une nulle.",
+      "game_logic_rules": "Le renard se déplace ou saute en ligne droite. Il peut continuer ses sauts ou passer. Les oies avancent ou vont de côté et gagnent si elles piègent le renard. Le renard gagne quand il reste quatre oies. Soixante coups sans prise donnent une nulle.",
+      "game_ui_rules": "Le renard se déplace ou saute en ligne droite. Il peut continuer ses sauts ou passer. Les oies avancent ou vont de côté et gagnent si elles piègent le renard. Le renard gagne quand il reste quatre oies. Soixante coups sans prise donnent une nulle.",
+      "tutorial_strings": {
+        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "Le renard se déplace ou saute en ligne droite. Il peut continuer ses sauts ou passer. Les oies avancent ou vont de côté et gagnent si elles piègent le renard. Le renard gagne quand il reste quatre oies. Soixante coups sans prise donnent une nulle."
+      },
+      "client_strings": {
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
+        "cell_empty": "Ligne {row}, colonne {column} : vide",
+        "cell_fox": "Ligne {row}, colonne {column} : renard",
+        "cell_geese": "Ligne {row}, colonne {column} : oie",
+        "chess_continue": "Choisissez la prochaine case d’arrivée",
+        "chess_destination": "Déplacer en {square}",
+        "chess_origin": "Choisir la pièce en {square}",
+        "chess_play": "Jouer le coup",
+        "chess_promote": "Promouvoir en {piece}",
+        "chess_reset": "Effacer la sélection",
+        "over": "La partie est terminée.",
+        "piece_fox": "Renard",
+        "piece_geese": "Oies",
+        "player_label": "{name} ({piece})",
+        "replay": "Coup {index} sur {total} affiché · lecture seule",
+        "score_fox": "{name} a capturé {count} oies",
+        "score_geese": "Il reste {count} oies à {name}",
+        "select_piece": "Touchez l'une de vos pièces, puis touchez sa destination.",
+        "server_send_a_move": "envoyez un coup",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_that_point_is_taken": "ce point est occupé",
+        "server_the_game_is_over": "la partie est terminée",
+        "server_you_are_not_in_this_match": "vous n'êtes pas dans cette partie",
+        "stop_jumping": "Terminer les sauts",
+        "title": "Renard et oies (Orthogonal)",
+        "waiting_for": "En attente de {names}.",
+        "waiting_platform": "En attente de la plateforme…",
+        "wins": "{name} gagne !",
+        "your_move": "À vous de jouer, {name}."
+      }
+    },
+    "de": {
+      "display_name": "Fuchs und Gänse (Orthogonal)",
+      "short_description": "Der Fuchs zieht oder springt gerade. Weitere Sprünge sind freiwillig. Die Gänse ziehen vorwärts oder seitwärts und gewinnen, wenn sie den Fuchs einschließen. Bei vier Gänsen gewinnt der Fuchs. Sechzig Züge ohne Schlag führen zum Remis.",
+      "game_logic_rules": "Der Fuchs zieht oder springt gerade. Weitere Sprünge sind freiwillig. Die Gänse ziehen vorwärts oder seitwärts und gewinnen, wenn sie den Fuchs einschließen. Bei vier Gänsen gewinnt der Fuchs. Sechzig Züge ohne Schlag führen zum Remis.",
+      "game_ui_rules": "Der Fuchs zieht oder springt gerade. Weitere Sprünge sind freiwillig. Die Gänse ziehen vorwärts oder seitwärts und gewinnen, wenn sie den Fuchs einschließen. Bei vier Gänsen gewinnt der Fuchs. Sechzig Züge ohne Schlag führen zum Remis.",
+      "tutorial_strings": {
+        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "Der Fuchs zieht oder springt gerade. Weitere Sprünge sind freiwillig. Die Gänse ziehen vorwärts oder seitwärts und gewinnen, wenn sie den Fuchs einschließen. Bei vier Gänsen gewinnt der Fuchs. Sechzig Züge ohne Schlag führen zum Remis."
+      },
+      "client_strings": {
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
+        "cell_empty": "Zeile {row}, Spalte {column}: leer",
+        "cell_fox": "Zeile {row}, Spalte {column}: Fuchs",
+        "cell_geese": "Zeile {row}, Spalte {column}: Gans",
+        "chess_continue": "Wähle das nächste Landefeld",
+        "chess_destination": "Nach {square} ziehen",
+        "chess_origin": "Figur auf {square} auswählen",
+        "chess_play": "Zug spielen",
+        "chess_promote": "In {piece} umwandeln",
+        "chess_reset": "Auswahl aufheben",
+        "over": "Die Partie ist vorbei.",
+        "piece_fox": "Fuchs",
+        "piece_geese": "Gänse",
+        "player_label": "{name} ({piece})",
+        "replay": "Zug {index} von {total} wird angezeigt · nur lesen",
+        "score_fox": "{name} hat {count} Gänse geschlagen",
+        "score_geese": "{name} hat noch {count} Gänse",
+        "select_piece": "Tippe auf eine deiner Figuren und dann darauf, wohin sie soll.",
+        "server_send_a_move": "sende einen Zug",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_that_point_is_taken": "dieser Punkt ist belegt",
+        "server_the_game_is_over": "die Partie ist vorbei",
+        "server_you_are_not_in_this_match": "du bist nicht in dieser Partie",
+        "stop_jumping": "Sprünge beenden",
+        "title": "Fuchs und Gänse (Orthogonal)",
+        "waiting_for": "Warten auf {names}.",
+        "waiting_platform": "Warten auf die Plattform…",
+        "wins": "{name} gewinnt!",
+        "your_move": "Du bist am Zug, {name}."
+      }
+    },
+    "pt": {
+      "display_name": "Raposa e gansos (Ortogonal)",
+      "short_description": "A raposa move ou salta em linha reta. Pode continuar a saltar ou terminar a vez. Os gansos avançam ou andam de lado e vencem se prenderem a raposa. A raposa vence quando restarem quatro gansos. Sessenta jogadas sem captura dão empate.",
+      "game_logic_rules": "A raposa move ou salta em linha reta. Pode continuar a saltar ou terminar a vez. Os gansos avançam ou andam de lado e vencem se prenderem a raposa. A raposa vence quando restarem quatro gansos. Sessenta jogadas sem captura dão empate.",
+      "game_ui_rules": "A raposa move ou salta em linha reta. Pode continuar a saltar ou terminar a vez. Os gansos avançam ou andam de lado e vencem se prenderem a raposa. A raposa vence quando restarem quatro gansos. Sessenta jogadas sem captura dão empate.",
+      "tutorial_strings": {
+        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "A raposa move ou salta em linha reta. Pode continuar a saltar ou terminar a vez. Os gansos avançam ou andam de lado e vencem se prenderem a raposa. A raposa vence quando restarem quatro gansos. Sessenta jogadas sem captura dão empate."
+      },
+      "client_strings": {
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
+        "cell_empty": "Linha {row}, coluna {column}: vazia",
+        "cell_fox": "Linha {row}, coluna {column}: raposa",
+        "cell_geese": "Linha {row}, coluna {column}: ganso",
+        "chess_continue": "Escolha a próxima casa de chegada",
+        "chess_destination": "Mover para {square}",
+        "chess_origin": "Selecionar peça em {square}",
+        "chess_play": "Jogar lance",
+        "chess_promote": "Promover a {piece}",
+        "chess_reset": "Limpar seleção",
+        "over": "A partida terminou.",
+        "piece_fox": "Raposa",
+        "piece_geese": "Gansos",
+        "player_label": "{name} ({piece})",
+        "replay": "Vendo a jogada {index} de {total} · somente leitura",
+        "score_fox": "{name} capturou {count} gansos",
+        "score_geese": "{name} ainda tem {count} gansos",
+        "select_piece": "Toque em uma das suas peças e depois toque para onde ela deve ir.",
+        "server_send_a_move": "envie uma jogada",
+        "server_that_move_is_not_allowed": "essa jogada não é permitida",
+        "server_that_point_is_taken": "esse ponto está ocupado",
+        "server_the_game_is_over": "a partida terminou",
+        "server_you_are_not_in_this_match": "você não está nesta partida",
+        "stop_jumping": "Encerrar os saltos",
+        "title": "Raposa e gansos (Ortogonal)",
+        "waiting_for": "Aguardando {names}.",
+        "waiting_platform": "Aguardando a plataforma…",
+        "wins": "{name} vence!",
+        "your_move": "Sua vez, {name}."
+      }
+    },
+    "zh": {
+      "display_name": "狐狸与鹅（横竖走法）",
+      "short_description": "狐狸沿直线移动或跳吃。狐狸可以继续跳吃，也可以结束回合。鹅向前或横向移动，困住狐狸获胜。只剩四只鹅时狐狸获胜。连续六十步未吃子则和棋。",
+      "game_logic_rules": "狐狸沿直线移动或跳吃。狐狸可以继续跳吃，也可以结束回合。鹅向前或横向移动，困住狐狸获胜。只剩四只鹅时狐狸获胜。连续六十步未吃子则和棋。",
+      "game_ui_rules": "狐狸沿直线移动或跳吃。狐狸可以继续跳吃，也可以结束回合。鹅向前或横向移动，困住狐狸获胜。只剩四只鹅时狐狸获胜。连续六十步未吃子则和棋。",
+      "tutorial_strings": {
+        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "狐狸沿直线移动或跳吃。狐狸可以继续跳吃，也可以结束回合。鹅向前或横向移动，困住狐狸获胜。只剩四只鹅时狐狸获胜。连续六十步未吃子则和棋。"
+      },
+      "client_strings": {
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
+        "cell_empty": "第 {row} 行，第 {column} 列：空",
+        "cell_fox": "第 {row} 行，第 {column} 列：狐狸",
+        "cell_geese": "第 {row} 行，第 {column} 列：鹅",
+        "chess_continue": "选择下一个落点",
+        "chess_destination": "移到 {square}",
+        "chess_origin": "选择 {square} 上的棋子",
+        "chess_play": "落子",
+        "chess_promote": "升变为 {piece}",
+        "chess_reset": "清除选择",
+        "over": "比赛已结束。",
+        "piece_fox": "狐狸",
+        "piece_geese": "鹅",
+        "player_label": "{name}（{piece}）",
+        "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
+        "score_fox": "{name}俘获了 {count} 只鹅",
+        "score_geese": "{name}还剩 {count} 只鹅",
+        "select_piece": "点击你的一枚棋子，再点击它要去的位置。",
+        "server_send_a_move": "发送一步棋",
+        "server_that_move_is_not_allowed": "这一步棋不合法",
+        "server_that_point_is_taken": "该点已被占用",
+        "server_the_game_is_over": "比赛已结束",
+        "server_you_are_not_in_this_match": "你不在这场比赛中",
+        "stop_jumping": "结束连续跳吃",
+        "title": "狐狸与鹅（横竖走法）",
+        "waiting_for": "等待{names}。",
+        "waiting_platform": "正在等待平台…",
+        "wins": "{name}获胜！",
+        "your_move": "轮到你了，{name}。"
+      }
+    },
+    "hi": {
+      "display_name": "लोमड़ी और हंस (सीधी चालें)",
+      "short_description": "लोमड़ी सीधी रेखा में चलती या कूदती है। वह कूद जारी रख सकती है या बारी खत्म कर सकती है। हंस आगे या बगल चलते हैं और लोमड़ी को फँसाकर जीतते हैं। चार हंस बचने पर लोमड़ी जीतती है। साठ चालों तक कोई पकड़ न होने पर ड्रॉ होता है।",
+      "game_logic_rules": "लोमड़ी सीधी रेखा में चलती या कूदती है। वह कूद जारी रख सकती है या बारी खत्म कर सकती है। हंस आगे या बगल चलते हैं और लोमड़ी को फँसाकर जीतते हैं। चार हंस बचने पर लोमड़ी जीतती है। साठ चालों तक कोई पकड़ न होने पर ड्रॉ होता है।",
+      "game_ui_rules": "लोमड़ी सीधी रेखा में चलती या कूदती है। वह कूद जारी रख सकती है या बारी खत्म कर सकती है। हंस आगे या बगल चलते हैं और लोमड़ी को फँसाकर जीतते हैं। चार हंस बचने पर लोमड़ी जीतती है। साठ चालों तक कोई पकड़ न होने पर ड्रॉ होता है।",
+      "tutorial_strings": {
+        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "लोमड़ी सीधी रेखा में चलती या कूदती है। वह कूद जारी रख सकती है या बारी खत्म कर सकती है। हंस आगे या बगल चलते हैं और लोमड़ी को फँसाकर जीतते हैं। चार हंस बचने पर लोमड़ी जीतती है। साठ चालों तक कोई पकड़ न होने पर ड्रॉ होता है।"
+      },
+      "client_strings": {
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
+        "cell_empty": "पंक्ति {row}, स्तंभ {column}: खाली",
+        "cell_fox": "पंक्ति {row}, स्तंभ {column}: लोमड़ी",
+        "cell_geese": "पंक्ति {row}, स्तंभ {column}: हंस",
+        "chess_continue": "अगला उतरने का खाना चुनें",
+        "chess_destination": "{square} पर चलें",
+        "chess_origin": "{square} की गोटी चुनें",
+        "chess_play": "चाल चलें",
+        "chess_promote": "{piece} में पदोन्नति",
+        "chess_reset": "चयन हटाएँ",
+        "over": "मैच समाप्त हो गया है।",
+        "piece_fox": "लोमड़ी",
+        "piece_geese": "हंस",
+        "player_label": "{name} ({piece})",
+        "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ने के लिए",
+        "score_fox": "{name} ने {count} हंस पकड़े",
+        "score_geese": "{name} के पास {count} हंस बचे हैं",
+        "select_piece": "अपनी एक गोटी पर टैप करें, फिर उस पर टैप करें जहाँ उसे जाना है।",
+        "server_send_a_move": "एक चाल भेजें",
+        "server_that_move_is_not_allowed": "वह चाल अनुमत नहीं है",
+        "server_that_point_is_taken": "वह बिंदु भरा हुआ है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "server_you_are_not_in_this_match": "आप इस मैच में नहीं हैं",
+        "stop_jumping": "कूद खत्म करें",
+        "title": "लोमड़ी और हंस (सीधी चालें)",
+        "waiting_for": "{names} की प्रतीक्षा हो रही है।",
+        "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा हो रही है…",
+        "wins": "{name} जीत गया!",
+        "your_move": "आपकी बारी है, {name}।"
+      }
+    },
+    "ar": {
+      "display_name": "الثعلب والإوز (حركة مستقيمة)",
+      "short_description": "يتحرك الثعلب أو يقفز على خطوط مستقيمة. يمكنه مواصلة القفز أو إنهاء دوره. يمشي الإوز إلى الأمام أو الجانب ويفوز بحصار الثعلب. يفوز الثعلب عند بقاء أربع إوزات. ستون حركة دون أسر تعني التعادل.",
+      "game_logic_rules": "يتحرك الثعلب أو يقفز على خطوط مستقيمة. يمكنه مواصلة القفز أو إنهاء دوره. يمشي الإوز إلى الأمام أو الجانب ويفوز بحصار الثعلب. يفوز الثعلب عند بقاء أربع إوزات. ستون حركة دون أسر تعني التعادل.",
+      "game_ui_rules": "يتحرك الثعلب أو يقفز على خطوط مستقيمة. يمكنه مواصلة القفز أو إنهاء دوره. يمشي الإوز إلى الأمام أو الجانب ويفوز بحصار الثعلب. يفوز الثعلب عند بقاء أربع إوزات. ستون حركة دون أسر تعني التعادل.",
+      "tutorial_strings": {
+        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "يتحرك الثعلب أو يقفز على خطوط مستقيمة. يمكنه مواصلة القفز أو إنهاء دوره. يمشي الإوز إلى الأمام أو الجانب ويفوز بحصار الثعلب. يفوز الثعلب عند بقاء أربع إوزات. ستون حركة دون أسر تعني التعادل."
+      },
+      "client_strings": {
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
+        "cell_empty": "الصف {row}، العمود {column}: فارغ",
+        "cell_fox": "الصف {row}، العمود {column}: ثعلب",
+        "cell_geese": "الصف {row}، العمود {column}: إوزة",
+        "chess_continue": "اختر مربع الهبوط التالي",
+        "chess_destination": "انتقل إلى {square}",
+        "chess_origin": "حدد القطعة على {square}",
+        "chess_play": "العب النقلة",
+        "chess_promote": "رقِّ إلى {piece}",
+        "chess_reset": "امسح التحديد",
+        "over": "انتهت المباراة.",
+        "piece_fox": "ثعلب",
+        "piece_geese": "إوز",
+        "player_label": "{name} ({piece})",
+        "replay": "عرض النقلة {index} من {total} · للقراءة فقط",
+        "score_fox": "{name} أسر {count} إوزات",
+        "score_geese": "بقي لدى {name} {count} إوزات",
+        "select_piece": "المس إحدى قطعك، ثم المس المكان الذي يجب أن تذهب إليه.",
+        "server_send_a_move": "أرسل نقلة",
+        "server_that_move_is_not_allowed": "هذه النقلة غير مسموح بها",
+        "server_that_point_is_taken": "هذه النقطة مشغولة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "server_you_are_not_in_this_match": "أنت لست في هذه المباراة",
+        "stop_jumping": "أنه سلسلة القفزات",
+        "title": "الثعلب والإوز (حركة مستقيمة)",
+        "waiting_for": "في انتظار {names}.",
+        "waiting_platform": "في انتظار المنصة…",
+        "wins": "{name} يفوز!",
+        "your_move": "دورك، {name}."
+      }
+    }
+  }
+}
