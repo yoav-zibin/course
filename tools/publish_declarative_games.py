@@ -439,7 +439,10 @@ def request(base, path, data=None, *, method=None):
             # before commit. PATCH retries retain the same target and payload;
             # creation retries retain the same unique submission secret.
             publication = path == "/games/declarative" or method == "PATCH"
-            retryable = exc.code == 429 or (exc.code == 409 and publication)
+            read_only = (method or ("POST" if data is not None else "GET")) == "GET"
+            read_only |= path == "/game-test/browser-audit/status"
+            retryable = (exc.code == 429 or (exc.code == 409 and publication)
+                         or (read_only and exc.code in (502, 503, 504)))
             if retryable and attempt < 4:
                 retry_after = exc.headers.get("Retry-After", "")
                 wait = int(retry_after) if retry_after.isdigit() else 5

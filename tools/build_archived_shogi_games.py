@@ -42,6 +42,8 @@ def build(kind, package, source):
     height = top + rows * unit + 119
     settings = dict(columns=columns, rows=rows, unit=unit, width=width, height=height,
                     left=left, top=top, names=names, countedHands=kind == "judkins_shogi")
+    if kind == "microshogi":
+        settings["reverseFaces"] = {2: 6, 3: 7, 4: 8, 5: 9}
     source_table = package["declarative_ui"]["strings"]
     extra = {"impasse", "accept", "decline", "resign", "confirm"} if kind == "judkins_shogi" else set()
     keys = sorted({key for key in source_table if key.startswith("server_") or key == "title"} | extra)

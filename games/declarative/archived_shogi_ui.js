@@ -98,7 +98,9 @@ const gameUI = {
     for (const [owner, hand] of hands.entries()) {
       const belongs = owner === seat;
       const y = owner ? 109 : height - 44;
-      hand.forEach(([value, count], index) => {
+      const faces = hand.flatMap(([value, count]) => BOARD.reverseFaces?.[value] === undefined ?
+        [[value, count]] : [[value, count], [BOARD.reverseFaces[value], count]]);
+      faces.forEach(([value, count], index) => {
         const pos = {x: 25 + 22 + (index % 11) * ((width - 55) / 11),
           y: y + (owner ? 1 : -1) * Math.floor(index / 11) * 36};
         const source = `drop_${value}`;
