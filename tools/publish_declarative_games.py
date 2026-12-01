@@ -193,10 +193,12 @@ def _boggle_match_event(ui, message, frame, word):
 
 
 def _board_route_event(ui, message, frame, move):
-    """Follow an offered chess move or a complete draughts capture path."""
+    """Follow a multi-stage board move, including captures and arrow shots."""
     if not isinstance(move, dict):
         return None
     route = move.get("path") or [move.get("from"), move.get("to")]
+    if "arrow" in move:
+        route = [*route, move["arrow"]]
     if not isinstance(route, list) or len(route) < 2 or not all(type(point) is int for point in route):
         return None
     board = move.get("board", 0)

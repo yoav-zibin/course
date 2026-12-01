@@ -26,7 +26,7 @@ NUMERIC_CHESS = {
     "gothic_chess": (10, 8), "madrasi_chess": (8, 8), "minichess": (5, 5),
     "patrol_chess": (8, 8),
 }
-OTHER_BOARDS = {"bashni": (8, 8), "halma": (10, 10)}
+OTHER_BOARDS = {"bashni": (8, 8), "halma": (10, 10), "game_of_the_amazons": (10, 10)}
 DRAW_CONTROLS = {"embassy_chess": "embassy", "los_alamos_chess": "los", "three_check_chess": "three"}
 GEOMETRY = {"circular_chess": "ring", "hexagonal_chess": "hex"}
 GAMES = {**DRAUGHTS, **LETTER_CHESS, **NUMERIC_CHESS, **OTHER_BOARDS}
@@ -39,6 +39,21 @@ TEXT = {
     "chess_continue": ("Choose the next landing square", "Elige la siguiente casilla de llegada", "Choisissez la prochaine case d’arrivée", "Wähle das nächste Landefeld", "Escolha a próxima casa de chegada", "选择下一个落点", "अगला उतरने का खाना चुनें", "اختر مربع الهبوط التالي"),
     "chess_reset": ("Clear selection", "Borrar selección", "Effacer la sélection", "Auswahl aufheben", "Limpar seleção", "清除选择", "चयन हटाएँ", "امسح التحديد"),
 }
+AMAZON_INSTRUCTIONS = (
+    "Select a queen, choose where she lands, then shoot an arrow at a highlighted square.",
+    "Elige una reina, su casilla de destino y la casilla resaltada a la que disparará.",
+    "Choisissez une reine, sa case d’arrivée, puis la case en surbrillance où tirer.",
+    "Wähle eine Dame, ihr Zielfeld und dann ein markiertes Feld für den Pfeil.",
+    "Escolha uma rainha, a casa de destino e a casa destacada para disparar a flecha.",
+    "选择一枚女王，选定落点，再向高亮格射箭。",
+    "एक रानी चुनें, उसका गंतव्य चुनें, फिर चमकते खाने पर तीर चलाएँ।",
+    "اختر ملكة ثم اختر مربع انتقالها وأطلق السهم على مربع مميز.",
+)
+ARROW_LABEL = ("Shoot at {square}", "Disparar a {square}", "Tirer sur {square}", "Auf {square} schießen",
+               "Disparar para {square}", "向 {square} 射箭", "{square} पर तीर चलाएँ", "أطلق السهم على {square}")
+ARROW_PROMPT = ("Choose the arrow’s target", "Elige el blanco de la flecha", "Choisissez la cible de la flèche",
+                "Wähle das Ziel des Pfeils", "Escolha o alvo da flecha", "选择射箭目标",
+                "तीर का निशाना चुनें", "اختر هدف السهم")
 RESIGN = ("Confirm resignation", "Confirmar abandono", "Confirmer l’abandon", "Aufgabe bestätigen", "Confirmar desistência", "确认认输", "हार मानने की पुष्टि करें", "أكّد الاستسلام")
 CHESS_INSTRUCTIONS = (
     "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
@@ -65,7 +80,7 @@ DRAUGHTS_INSTRUCTIONS = (
 def rebuild(kind, package, source, assets):
     columns, rows = GAMES[kind]
     mode = ("draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else
-            "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
+            "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
     geometry = GEOMETRY.get(kind)
     unit = 39 if geometry == "ring" else min(72, 552 // columns)
     board_width = 552 if geometry == "ring" else columns * unit
@@ -76,6 +91,8 @@ def rebuild(kind, package, source, assets):
         tables.append({"x": 25, "y": 95 + rows * unit + 57})
     height = tables[-1]["y"] + board_height + 56
     colors = ("#e1be91", "#73515b") if mode == "draughts" else ("#dbc6a4", "#526c6b")
+    if mode == "amazons":
+        colors = ("#dccaa2", "#527767")
     if kind == "monochromatic_chess":
         colors = ("#d6bfa0", "#73505a")
     boards = [
@@ -90,6 +107,7 @@ def rebuild(kind, package, source, assets):
     types = {
         "selected": piece("rect", unit - 2, "#f2ce76"),
         "hint": piece("circle", unit * 0.72, "#adcab8"),
+        **({"arrow_block": piece("rect", unit * 0.68, "#4e3331", "#f2bc79")} if mode == "amazons" else {}),
         "void": piece("rect", unit, "#26313b"),
         "light_man": piece("circle", unit * 0.73, "#f7dba2", "#3d2d2e"),
         "dark_man": piece("circle", unit * 0.73, "#352e42", "#f7e1ad"),
@@ -100,12 +118,16 @@ def rebuild(kind, package, source, assets):
     selector = package["declarative_ui"]["strings"]
     retained = sorted(key for key in selector if kind in DRAW_CONTROLS or key.startswith("server_") or key == "title")
     instructions = DRAUGHTS_INSTRUCTIONS if mode in {"draughts", "tower", "runners"} else CHESS_INSTRUCTIONS
+    if mode == "amazons":
+        instructions = AMAZON_INSTRUCTIONS
     for i, loc in enumerate(LOCALES):
         previous = selector if loc == "en" else package["translations"][loc]["client_strings"]
         strings = {key: previous[key] for key in retained}
         strings.update({key: variants[i] for key, variants in TEXT.items()})
         if kind in DRAW_CONTROLS:
             strings["chess_resign_confirm"] = RESIGN[i]
+        if mode == "amazons":
+            strings.update(arrow_target=ARROW_LABEL[i], arrow_prompt=ARROW_PROMPT[i])
         if loc == "en":
             source_strings = strings
         else:
@@ -125,7 +147,7 @@ def rebuild(kind, package, source, assets):
         "format": "buildplay-ui", "version": 1,
         "viewport": {"width": width, "height": height, "camera_controls": columns >= 10 or len(tables) > 1},
         "boards": boards, "piece_types": types,
-        "assets": assets if mode in {"numeric", "letters"} else {},
+        "assets": assets if mode in {"amazons", "numeric", "letters"} else {},
         "strings": source_strings,
         "ui_code": f"const BOARD = {json.dumps(settings)};\n"
                    f"const WORDS = {json.dumps(source_strings, ensure_ascii=False)};\n\n" + source,
