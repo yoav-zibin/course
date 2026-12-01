@@ -1,5 +1,5 @@
 [
-  {"name": "4 player chess (Declarative)", "id": "9ec4c247-3a06-4099-a529-7912e53f31fa", "version": 3, "sha256": "1cbef1ad4dfcb11cd909b127646503ab29e067529e9848ce610bf2b50ede35a0", "recipe": "alternating-team"},
+  {"name": "4 player chess (Declarative)", "id": "9ec4c247-3a06-4099-a529-7912e53f31fa", "version": 5, "sha256": "099744cec5161416e5d20719a95f8f0fb29d4ab2df51483690f75ba21e885f22", "recipe": "alternating-team"},
   {"name": "Aggravation", "id": "51ac3ade-c79d-4e17-a57e-1d087c50453f", "version": 5, "sha256": "c81c07f802b3e4be29a48a5b3eec31e63b75fb96cb4e3efb47be31f129e76cfb", "recipe": "winner"},
   {"name": "Alhambra", "id": "7f8dde79-ad30-4047-a9fa-9616b410c5df", "version": 10, "sha256": "3880dd90329cdfdce5c3852d3b4a66c16107881e130e084ab11a3cb9bd04b656", "recipe": "winner"},
   {"name": "All Fives", "id": "c7d6cbeb-e209-4260-a1b5-fcb0cf14ed0e", "version": 6, "sha256": "7c2a0a85687e93afab81875ea7bf50b557e9e31d0e6242bcdb233c59903f3dc5", "recipe": "winner"},
