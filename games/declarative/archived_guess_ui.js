@@ -2,7 +2,18 @@ const gameUI = {
   reduce(message, previous) {
     const event = message.type === 'ui_event' ? message.event : null;
     const state = event ? message.state_changed : message;
-    const v = state.view;
+    const view = state.view;
+    const notebook = BOARD.notebook;
+    const v = notebook ? {
+      ...view, seat: view.active, phase: view.phase === 'setup' ? 'set' : view.phase,
+      code_len: 4, over: view.phase === 'over', your_secret: view.ownSecret,
+      secrets: view.phase === 'over' ? view.revealed : null,
+      guesses: Array.from({length: Math.max(...view.logs.map(log => log.length / 6))}, (_, row) =>
+        [view.first, 1 - view.first].flatMap(seat => {
+          const cell = view.logs[seat].slice(row * 6, row * 6 + 6);
+          return cell ? [{seat, code: cell.slice(0,4), bulls: Number(cell[4]), cows: Number(cell[5])}] : [];
+        })).flat(),
+    } : view;
     const strings = {...WORDS, ...state.strings};
     const t = (key, values = {}) => (strings[key] ?? key).replace(/\{(\w+)\}/g,
       (token, arg) => String(values[arg] ?? token));
@@ -10,7 +21,7 @@ const gameUI = {
     const pegGame = BOARD.mode === 'pegs';
     const wordGrid = BOARD.mode === 'grid';
     const setting = v.phase === 'set';
-    const field = setting ? 'secret' : 'guess';
+    const field = notebook ? 'code' : setting ? 'secret' : 'guess';
     const length = v.pegs ?? v.code_len ?? 5;
     const over = state.status === 'over' || v.over;
     const active = !over && !state.replay && state.status === 'ongoing' && state.acting_for_player_index === v.seat;
@@ -21,6 +32,7 @@ const gameUI = {
     let page = old.page ?? (pageCount - 1);
     if (event?.type === 'tap') {
       if (event.id === 'guess_previous') page = Math.max(0, page - 1);
+      if (notebook && active && event.id === 'suggested' && v.recommended) draft = v.recommended.code;
       if (event.id === 'guess_next') page = Math.min(pageCount - 1, page + 1);
       if (active && pegGame && event.id === 'guess_erase') draft = draft.slice(0, -1);
       if (active && pegGame && /^guess_peg_[0-7]$/.test(event.id)) {
@@ -40,16 +52,16 @@ const gameUI = {
     const button = (id, label, disabled = false) => scene.controls.push({id, kind: 'button', label, disabled});
     const algebra = BOARD.letters ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : '0123456789';
     const displayCode = code => Array.isArray(code) ? code.map(value => algebra[value]).join('') : code;
-    const prompt = over ? v.winner == null || v.draw ? t('draw') :
+    const prompt = over ? v.winner == null || v.winner === -1 || v.draw ? t('draw') :
       t(v.boards === 2 ? 'won_dordle' : 'won', {name: names[v.winner]}) :
-      active ? t(setting ? 'set_prompt' : 'your_turn') : t('waiting', {name: names[v.seat]});
+      active ? t(notebook ? (setting ? 'setup' : 'guess') : setting ? 'set_prompt' : 'your_turn') : t('waiting', {name: names[v.seat]});
     label('title', t('title'), 25, 16, 27, '#fff0d0');
     label('status', prompt.length > 64 ? prompt.slice(0, 63) + '…' : prompt,
       25, 52, 16, '#b1dfd3');
     if (!over && !setting && v.guesses_left != null && v.your_seat >= 0) {
       label('left', t('round_left' in strings ? 'round_left' : 'guesses_left', {n: v.guesses_left}), 25, 78, 16);
     }
-    if (!over && !active && v.your_secret) {
+    if (!over && !active && v.your_secret && !notebook) {
       label('own', t('your_secret', {word: v.your_secret, code: displayCode(v.your_secret)}),
         25, 100, 15, '#e9d3a4');
     }
@@ -80,7 +92,7 @@ const gameUI = {
       } else {
         const code = displayCode(guess.code) ?? guess.word;
         label('code_' + row, code, 184, y - 12, 23, '#fff0d0');
-        const feedback = BOARD.mode === 'jotto' ? t('guess_matches', {n: guess.score}) :
+        const feedback = notebook ? `${t('bulls')} ${guess.bulls} · ${t('cows')} ${guess.cows}` : BOARD.mode === 'jotto' ? t('guess_matches', {n: guess.score}) :
           t(BOARD.pico ? 'guess_pico' : 'guess_feedback', {exact: guess.bulls, partial: guess.cows});
         label('feedback_' + row, feedback, 363, y - 9, 16);
       }
@@ -112,18 +124,21 @@ const gameUI = {
       }
       button('guess_erase', t('guess_remove'), draft.length === 0);
     } else if (active) {
-      const hint = wordGrid || BOARD.mode === 'jotto' ? t('placeholder') :
+      const hint = notebook ? t('code') : wordGrid || BOARD.mode === 'jotto' ? t('placeholder') :
         t(BOARD.letters ? 'placeholder_letters' : 'placeholder_digits', {len: length});
       scene.controls.push({id: field, kind: 'text', label: hint, value: draft});
     }
 
-    if (active) button('guess_submit', t(setting ? BOARD.mode === 'jotto' ? 'set_submit' :
+    if (active && notebook && v.recommended) button('suggested', t('suggested', {code: v.recommended.code}));
+    if (active) button('guess_submit', notebook ? t(setting ? 'seal' : 'submit', {code: draft || '····'}) :
+      t(setting ? BOARD.mode === 'jotto' ? 'set_submit' :
       pegGame ? 'guess_set' : 'set_submit' : pegGame ? 'guess_send' : 'submit'), pegGame && draft.length !== length);
     if (page > 0) button('guess_previous', t('guess_previous'));
     if (page + 1 < pageCount) button('guess_next', t('guess_next'));
     const pattern = BOARD.letters ? /^[A-Z]+$/ : /^[0-9]+$/;
-    const valid = draft.length === length && (pegGame || pattern.test(draft));
+    const valid = draft.length === length && (pegGame || pattern.test(draft)) &&
+      (!notebook || new Set(draft).size === length);
     const submitted = active && valid && event?.type === 'tap' && event.id === 'guess_submit';
-    return {scene, local_state: {key, draft, page}, ...(submitted ? {make_move: {[field]: draft}} : {})};
+    return {scene, local_state: {key, draft, page}, ...(submitted ? {make_move: notebook ? {type: setting ? 'secret' : 'guess', code: draft} : {[field]: draft}} : {})};
   },
 };
