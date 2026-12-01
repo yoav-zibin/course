@@ -131,8 +131,8 @@ def release(base, entry, *, queue, credential):
     current = request(base, path)
     if current["server_code"] == code:
         return {"state": "published", "version": current["version"]}
-    if current["version"] != game["version"]:
-        raise ValueError(f"current version is {current['version']}; review its source before updating")
+    if current["server_code"] != game["server_code"]:
+        raise ValueError(f"current version {current['version']} has different server rules; review its source before updating")
     body = {"game_addition_request_id_and_secret": credential, "server_code": code}
     if queue:
         reply = request(base, f"/game-test/browser-audit/edits/{entry['id']}", "POST", body)

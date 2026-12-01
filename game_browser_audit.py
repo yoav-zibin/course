@@ -58,11 +58,19 @@ def evidence(store, row, *, game_id, version=None):
 
 def status_for(store, body, *, game_id, version=None):
     inputs_hash = game_traces.inputs_hash(body.model_dump())
+    digest = game_traces.secret_hash(body.game_addition_request_id_and_secret)
     if game_id is not None and version is not None:
         edit = store.raw_get(edit_audit_ref(store, game_id, version, inputs_hash))
         if edit is not None:
             return evidence(store, {"id": edit["submission_id"]}, game_id=game_id, version=version)
-    row = game_traces.latest_submission(store, game_traces.secret_hash(body.game_addition_request_id_and_secret))
+        # Older edits and full presentation submissions lack the direct index.
+        for row in reversed(game_traces.submissions_with_ids(store, digest)):
+            if row["inputs_hash"] == inputs_hash:
+                audit = evidence(store, row, game_id=game_id, version=version)
+                if audit["state"] != "missing":
+                    return audit
+        return {"state": "missing"}
+    row = game_traces.latest_submission(store, digest)
     if row and row["inputs_hash"] == inputs_hash:
         return evidence(store, row, game_id=game_id, version=version)
     return {"state": "missing"}
