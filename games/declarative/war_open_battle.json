@@ -1,0 +1,2629 @@
+{
+  "name": "War (Open Battle)",
+  "description": "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.",
+  "ui_instructions": "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.",
+  "unit_tests": {
+    "state_schema": {
+      "type": "object",
+      "required": [
+        "faceUp",
+        "revealed",
+        "warDepth",
+        "round",
+        "log",
+        "winner",
+        "pids",
+        "decks",
+        "pot"
+      ],
+      "properties": {
+        "faceUp": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "r",
+                  "s"
+                ],
+                "properties": {
+                  "r": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 14
+                  },
+                  "s": {
+                    "enum": [
+                      "♣",
+                      "♦",
+                      "♥",
+                      "♠"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "revealed": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "warDepth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 26
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 602
+        },
+        "log": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "winner": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "decks": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "r",
+                "s"
+              ],
+              "properties": {
+                "r": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 14
+                },
+                "s": {
+                  "enum": [
+                    "♣",
+                    "♦",
+                    "♥",
+                    "♠"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 52
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "pot": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "r",
+              "s"
+            ],
+            "properties": {
+              "r": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 14
+              },
+              "s": {
+                "enum": [
+                  "♣",
+                  "♦",
+                  "♥",
+                  "♠"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 52
+        },
+        "lastFaceUp": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "r",
+                  "s"
+                ],
+                "properties": {
+                  "r": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 14
+                  },
+                  "s": {
+                    "enum": [
+                      "♣",
+                      "♦",
+                      "♥",
+                      "♠"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "additionalProperties": false
+    },
+    "move_schema": {
+      "type": "object",
+      "required": [
+        "flip"
+      ],
+      "properties": {
+        "flip": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "view_schema": {
+      "type": "object",
+      "required": [
+        "faceUp",
+        "revealed",
+        "warDepth",
+        "round",
+        "log",
+        "winner",
+        "lastFaceUp",
+        "counts",
+        "potCount"
+      ],
+      "properties": {
+        "faceUp": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "r",
+                  "s"
+                ],
+                "properties": {
+                  "r": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 14
+                  },
+                  "s": {
+                    "enum": [
+                      "♣",
+                      "♦",
+                      "♥",
+                      "♠"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "revealed": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "warDepth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 26
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 602
+        },
+        "log": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "winner": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastFaceUp": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "r",
+                  "s"
+                ],
+                "properties": {
+                  "r": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 14
+                  },
+                  "s": {
+                    "enum": [
+                      "♣",
+                      "♦",
+                      "♥",
+                      "♠"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 54
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "potCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 54
+        }
+      },
+      "additionalProperties": false
+    },
+    "cases": [
+      {
+        "name": "One player flips the first card",
+        "description": "One player flips the first card.",
+        "kind": "initial",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Player 1",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Player 2",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            }
+          ],
+          "pot": 0,
+          "move_count": 0,
+          "seed": 3
+        },
+        "state": {
+          "pids": [
+            "u1",
+            "u2"
+          ],
+          "decks": [
+            [
+              {
+                "r": 4,
+                "s": "♥"
+              },
+              {
+                "r": 11,
+                "s": "♦"
+              },
+              {
+                "r": 10,
+                "s": "♣"
+              },
+              {
+                "r": 13,
+                "s": "♣"
+              },
+              {
+                "r": 14,
+                "s": "♠"
+              },
+              {
+                "r": 4,
+                "s": "♠"
+              },
+              {
+                "r": 7,
+                "s": "♠"
+              },
+              {
+                "r": 6,
+                "s": "♠"
+              },
+              {
+                "r": 10,
+                "s": "♥"
+              },
+              {
+                "r": 6,
+                "s": "♥"
+              },
+              {
+                "r": 8,
+                "s": "♠"
+              },
+              {
+                "r": 9,
+                "s": "♥"
+              },
+              {
+                "r": 5,
+                "s": "♣"
+              },
+              {
+                "r": 14,
+                "s": "♣"
+              },
+              {
+                "r": 9,
+                "s": "♦"
+              },
+              {
+                "r": 2,
+                "s": "♥"
+              },
+              {
+                "r": 2,
+                "s": "♦"
+              },
+              {
+                "r": 14,
+                "s": "♦"
+              },
+              {
+                "r": 2,
+                "s": "♣"
+              },
+              {
+                "r": 3,
+                "s": "♥"
+              },
+              {
+                "r": 7,
+                "s": "♣"
+              },
+              {
+                "r": 3,
+                "s": "♣"
+              },
+              {
+                "r": 5,
+                "s": "♦"
+              },
+              {
+                "r": 12,
+                "s": "♠"
+              },
+              {
+                "r": 8,
+                "s": "♥"
+              },
+              {
+                "r": 3,
+                "s": "♦"
+              }
+            ],
+            [
+              {
+                "r": 4,
+                "s": "♣"
+              },
+              {
+                "r": 10,
+                "s": "♦"
+              },
+              {
+                "r": 2,
+                "s": "♠"
+              },
+              {
+                "r": 7,
+                "s": "♦"
+              },
+              {
+                "r": 14,
+                "s": "♥"
+              },
+              {
+                "r": 5,
+                "s": "♥"
+              },
+              {
+                "r": 8,
+                "s": "♣"
+              },
+              {
+                "r": 11,
+                "s": "♠"
+              },
+              {
+                "r": 13,
+                "s": "♥"
+              },
+              {
+                "r": 6,
+                "s": "♣"
+              },
+              {
+                "r": 8,
+                "s": "♦"
+              },
+              {
+                "r": 6,
+                "s": "♦"
+              },
+              {
+                "r": 7,
+                "s": "♥"
+              },
+              {
+                "r": 4,
+                "s": "♦"
+              },
+              {
+                "r": 11,
+                "s": "♣"
+              },
+              {
+                "r": 10,
+                "s": "♠"
+              },
+              {
+                "r": 12,
+                "s": "♥"
+              },
+              {
+                "r": 13,
+                "s": "♠"
+              },
+              {
+                "r": 9,
+                "s": "♠"
+              },
+              {
+                "r": 9,
+                "s": "♣"
+              },
+              {
+                "r": 12,
+                "s": "♣"
+              },
+              {
+                "r": 12,
+                "s": "♦"
+              },
+              {
+                "r": 5,
+                "s": "♠"
+              },
+              {
+                "r": 11,
+                "s": "♥"
+              },
+              {
+                "r": 3,
+                "s": "♠"
+              },
+              {
+                "r": 13,
+                "s": "♦"
+              }
+            ]
+          ],
+          "pot": [],
+          "faceUp": [
+            null,
+            null
+          ],
+          "revealed": [
+            false,
+            false
+          ],
+          "warDepth": 0,
+          "round": 1,
+          "log": "War begins! Both players flip.",
+          "winner": null
+        },
+        "move": {
+          "flip": true
+        },
+        "player_id": "u1",
+        "other_player_id": "u2",
+        "expected_state": {
+          "pids": [
+            "u1",
+            "u2"
+          ],
+          "decks": [
+            [
+              {
+                "r": 11,
+                "s": "♦"
+              },
+              {
+                "r": 10,
+                "s": "♣"
+              },
+              {
+                "r": 13,
+                "s": "♣"
+              },
+              {
+                "r": 14,
+                "s": "♠"
+              },
+              {
+                "r": 4,
+                "s": "♠"
+              },
+              {
+                "r": 7,
+                "s": "♠"
+              },
+              {
+                "r": 6,
+                "s": "♠"
+              },
+              {
+                "r": 10,
+                "s": "♥"
+              },
+              {
+                "r": 6,
+                "s": "♥"
+              },
+              {
+                "r": 8,
+                "s": "♠"
+              },
+              {
+                "r": 9,
+                "s": "♥"
+              },
+              {
+                "r": 5,
+                "s": "♣"
+              },
+              {
+                "r": 14,
+                "s": "♣"
+              },
+              {
+                "r": 9,
+                "s": "♦"
+              },
+              {
+                "r": 2,
+                "s": "♥"
+              },
+              {
+                "r": 2,
+                "s": "♦"
+              },
+              {
+                "r": 14,
+                "s": "♦"
+              },
+              {
+                "r": 2,
+                "s": "♣"
+              },
+              {
+                "r": 3,
+                "s": "♥"
+              },
+              {
+                "r": 7,
+                "s": "♣"
+              },
+              {
+                "r": 3,
+                "s": "♣"
+              },
+              {
+                "r": 5,
+                "s": "♦"
+              },
+              {
+                "r": 12,
+                "s": "♠"
+              },
+              {
+                "r": 8,
+                "s": "♥"
+              },
+              {
+                "r": 3,
+                "s": "♦"
+              }
+            ],
+            [
+              {
+                "r": 4,
+                "s": "♣"
+              },
+              {
+                "r": 10,
+                "s": "♦"
+              },
+              {
+                "r": 2,
+                "s": "♠"
+              },
+              {
+                "r": 7,
+                "s": "♦"
+              },
+              {
+                "r": 14,
+                "s": "♥"
+              },
+              {
+                "r": 5,
+                "s": "♥"
+              },
+              {
+                "r": 8,
+                "s": "♣"
+              },
+              {
+                "r": 11,
+                "s": "♠"
+              },
+              {
+                "r": 13,
+                "s": "♥"
+              },
+              {
+                "r": 6,
+                "s": "♣"
+              },
+              {
+                "r": 8,
+                "s": "♦"
+              },
+              {
+                "r": 6,
+                "s": "♦"
+              },
+              {
+                "r": 7,
+                "s": "♥"
+              },
+              {
+                "r": 4,
+                "s": "♦"
+              },
+              {
+                "r": 11,
+                "s": "♣"
+              },
+              {
+                "r": 10,
+                "s": "♠"
+              },
+              {
+                "r": 12,
+                "s": "♥"
+              },
+              {
+                "r": 13,
+                "s": "♠"
+              },
+              {
+                "r": 9,
+                "s": "♠"
+              },
+              {
+                "r": 9,
+                "s": "♣"
+              },
+              {
+                "r": 12,
+                "s": "♣"
+              },
+              {
+                "r": 12,
+                "s": "♦"
+              },
+              {
+                "r": 5,
+                "s": "♠"
+              },
+              {
+                "r": 11,
+                "s": "♥"
+              },
+              {
+                "r": 3,
+                "s": "♠"
+              },
+              {
+                "r": 13,
+                "s": "♦"
+              }
+            ]
+          ],
+          "pot": [
+            {
+              "r": 4,
+              "s": "♥"
+            }
+          ],
+          "faceUp": [
+            {
+              "r": 4,
+              "s": "♥"
+            },
+            null
+          ],
+          "revealed": [
+            true,
+            false
+          ],
+          "warDepth": 0,
+          "round": 1,
+          "log": "Waiting for Player 2 to flip...",
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "view_of_mover": {
+          "counts": [
+            26,
+            26
+          ],
+          "potCount": 0,
+          "faceUp": [
+            null,
+            null
+          ],
+          "lastFaceUp": [
+            null,
+            null
+          ],
+          "revealed": [
+            false,
+            false
+          ],
+          "warDepth": 0,
+          "round": 1,
+          "log": "War begins! Both players flip.",
+          "winner": null
+        },
+        "view_of_other": {
+          "counts": [
+            26,
+            26
+          ],
+          "potCount": 0,
+          "faceUp": [
+            null,
+            null
+          ],
+          "lastFaceUp": [
+            null,
+            null
+          ],
+          "revealed": [
+            false,
+            false
+          ],
+          "warDepth": 0,
+          "round": 1,
+          "log": "War begins! Both players flip.",
+          "winner": null
+        },
+        "expected_view_of_mover": {
+          "counts": [
+            25,
+            26
+          ],
+          "potCount": 1,
+          "faceUp": [
+            {
+              "r": 4,
+              "s": "♥"
+            },
+            null
+          ],
+          "lastFaceUp": [
+            null,
+            null
+          ],
+          "revealed": [
+            true,
+            false
+          ],
+          "warDepth": 0,
+          "round": 1,
+          "log": "Waiting for Player 2 to flip...",
+          "winner": null
+        },
+        "expected_view_of_other": {
+          "counts": [
+            25,
+            26
+          ],
+          "potCount": 1,
+          "faceUp": [
+            {
+              "r": 4,
+              "s": "♥"
+            },
+            null
+          ],
+          "lastFaceUp": [
+            null,
+            null
+          ],
+          "revealed": [
+            true,
+            false
+          ],
+          "warDepth": 0,
+          "round": 1,
+          "log": "Waiting for Player 2 to flip...",
+          "winner": null
+        },
+        "images": [
+          {
+            "caption": "Before · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">26</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">26</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">◇</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">◇</text></svg>"
+          },
+          {
+            "caption": "Before · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">26</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">26</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">◇</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">◇</text></svg>"
+          },
+          {
+            "caption": "After · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">25</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">26</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">4♥</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">◇</text></svg>"
+          },
+          {
+            "caption": "After · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">25</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">26</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">4♥</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">◇</text></svg>"
+          }
+        ]
+      },
+      {
+        "name": "The other player reveals the result",
+        "description": "The other player reveals the result.",
+        "kind": "intermediate",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Player 1",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Player 2",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            }
+          ],
+          "pot": 0,
+          "move_count": 0,
+          "seed": 3
+        },
+        "state": {
+          "pids": [
+            "u1",
+            "u2"
+          ],
+          "decks": [
+            [
+              {
+                "r": 11,
+                "s": "♦"
+              },
+              {
+                "r": 10,
+                "s": "♣"
+              },
+              {
+                "r": 13,
+                "s": "♣"
+              },
+              {
+                "r": 14,
+                "s": "♠"
+              },
+              {
+                "r": 4,
+                "s": "♠"
+              },
+              {
+                "r": 7,
+                "s": "♠"
+              },
+              {
+                "r": 6,
+                "s": "♠"
+              },
+              {
+                "r": 10,
+                "s": "♥"
+              },
+              {
+                "r": 6,
+                "s": "♥"
+              },
+              {
+                "r": 8,
+                "s": "♠"
+              },
+              {
+                "r": 9,
+                "s": "♥"
+              },
+              {
+                "r": 5,
+                "s": "♣"
+              },
+              {
+                "r": 14,
+                "s": "♣"
+              },
+              {
+                "r": 9,
+                "s": "♦"
+              },
+              {
+                "r": 2,
+                "s": "♥"
+              },
+              {
+                "r": 2,
+                "s": "♦"
+              },
+              {
+                "r": 14,
+                "s": "♦"
+              },
+              {
+                "r": 2,
+                "s": "♣"
+              },
+              {
+                "r": 3,
+                "s": "♥"
+              },
+              {
+                "r": 7,
+                "s": "♣"
+              },
+              {
+                "r": 3,
+                "s": "♣"
+              },
+              {
+                "r": 5,
+                "s": "♦"
+              },
+              {
+                "r": 12,
+                "s": "♠"
+              },
+              {
+                "r": 8,
+                "s": "♥"
+              },
+              {
+                "r": 3,
+                "s": "♦"
+              }
+            ],
+            [
+              {
+                "r": 4,
+                "s": "♣"
+              },
+              {
+                "r": 10,
+                "s": "♦"
+              },
+              {
+                "r": 2,
+                "s": "♠"
+              },
+              {
+                "r": 7,
+                "s": "♦"
+              },
+              {
+                "r": 14,
+                "s": "♥"
+              },
+              {
+                "r": 5,
+                "s": "♥"
+              },
+              {
+                "r": 8,
+                "s": "♣"
+              },
+              {
+                "r": 11,
+                "s": "♠"
+              },
+              {
+                "r": 13,
+                "s": "♥"
+              },
+              {
+                "r": 6,
+                "s": "♣"
+              },
+              {
+                "r": 8,
+                "s": "♦"
+              },
+              {
+                "r": 6,
+                "s": "♦"
+              },
+              {
+                "r": 7,
+                "s": "♥"
+              },
+              {
+                "r": 4,
+                "s": "♦"
+              },
+              {
+                "r": 11,
+                "s": "♣"
+              },
+              {
+                "r": 10,
+                "s": "♠"
+              },
+              {
+                "r": 12,
+                "s": "♥"
+              },
+              {
+                "r": 13,
+                "s": "♠"
+              },
+              {
+                "r": 9,
+                "s": "♠"
+              },
+              {
+                "r": 9,
+                "s": "♣"
+              },
+              {
+                "r": 12,
+                "s": "♣"
+              },
+              {
+                "r": 12,
+                "s": "♦"
+              },
+              {
+                "r": 5,
+                "s": "♠"
+              },
+              {
+                "r": 11,
+                "s": "♥"
+              },
+              {
+                "r": 3,
+                "s": "♠"
+              },
+              {
+                "r": 13,
+                "s": "♦"
+              }
+            ]
+          ],
+          "pot": [
+            {
+              "r": 4,
+              "s": "♥"
+            }
+          ],
+          "faceUp": [
+            {
+              "r": 4,
+              "s": "♥"
+            },
+            null
+          ],
+          "revealed": [
+            true,
+            false
+          ],
+          "warDepth": 0,
+          "round": 1,
+          "log": "Waiting for Player 2 to flip...",
+          "winner": null
+        },
+        "move": {
+          "flip": true
+        },
+        "player_id": "u2",
+        "other_player_id": "u1",
+        "expected_state": {
+          "pids": [
+            "u1",
+            "u2"
+          ],
+          "decks": [
+            [
+              {
+                "r": 11,
+                "s": "♦"
+              },
+              {
+                "r": 10,
+                "s": "♣"
+              },
+              {
+                "r": 13,
+                "s": "♣"
+              },
+              {
+                "r": 14,
+                "s": "♠"
+              },
+              {
+                "r": 4,
+                "s": "♠"
+              },
+              {
+                "r": 7,
+                "s": "♠"
+              },
+              {
+                "r": 6,
+                "s": "♠"
+              },
+              {
+                "r": 10,
+                "s": "♥"
+              },
+              {
+                "r": 6,
+                "s": "♥"
+              },
+              {
+                "r": 8,
+                "s": "♠"
+              },
+              {
+                "r": 9,
+                "s": "♥"
+              },
+              {
+                "r": 5,
+                "s": "♣"
+              },
+              {
+                "r": 14,
+                "s": "♣"
+              },
+              {
+                "r": 9,
+                "s": "♦"
+              },
+              {
+                "r": 2,
+                "s": "♥"
+              },
+              {
+                "r": 2,
+                "s": "♦"
+              },
+              {
+                "r": 14,
+                "s": "♦"
+              },
+              {
+                "r": 2,
+                "s": "♣"
+              },
+              {
+                "r": 3,
+                "s": "♥"
+              },
+              {
+                "r": 7,
+                "s": "♣"
+              },
+              {
+                "r": 3,
+                "s": "♣"
+              },
+              {
+                "r": 5,
+                "s": "♦"
+              },
+              {
+                "r": 12,
+                "s": "♠"
+              },
+              {
+                "r": 8,
+                "s": "♥"
+              },
+              {
+                "r": 3,
+                "s": "♦"
+              }
+            ],
+            [
+              {
+                "r": 10,
+                "s": "♦"
+              },
+              {
+                "r": 2,
+                "s": "♠"
+              },
+              {
+                "r": 7,
+                "s": "♦"
+              },
+              {
+                "r": 14,
+                "s": "♥"
+              },
+              {
+                "r": 5,
+                "s": "♥"
+              },
+              {
+                "r": 8,
+                "s": "♣"
+              },
+              {
+                "r": 11,
+                "s": "♠"
+              },
+              {
+                "r": 13,
+                "s": "♥"
+              },
+              {
+                "r": 6,
+                "s": "♣"
+              },
+              {
+                "r": 8,
+                "s": "♦"
+              },
+              {
+                "r": 6,
+                "s": "♦"
+              },
+              {
+                "r": 7,
+                "s": "♥"
+              },
+              {
+                "r": 4,
+                "s": "♦"
+              },
+              {
+                "r": 11,
+                "s": "♣"
+              },
+              {
+                "r": 10,
+                "s": "♠"
+              },
+              {
+                "r": 12,
+                "s": "♥"
+              },
+              {
+                "r": 13,
+                "s": "♠"
+              },
+              {
+                "r": 9,
+                "s": "♠"
+              },
+              {
+                "r": 9,
+                "s": "♣"
+              },
+              {
+                "r": 12,
+                "s": "♣"
+              },
+              {
+                "r": 12,
+                "s": "♦"
+              },
+              {
+                "r": 5,
+                "s": "♠"
+              },
+              {
+                "r": 11,
+                "s": "♥"
+              },
+              {
+                "r": 3,
+                "s": "♠"
+              },
+              {
+                "r": 13,
+                "s": "♦"
+              }
+            ]
+          ],
+          "pot": [
+            {
+              "r": 4,
+              "s": "♥"
+            },
+            {
+              "r": 4,
+              "s": "♣"
+            }
+          ],
+          "faceUp": [
+            null,
+            null
+          ],
+          "revealed": [
+            false,
+            false
+          ],
+          "warDepth": 1,
+          "round": 1,
+          "log": "WAR! Both 4s! Each places 1 down + 1 up. (Pot 2)",
+          "winner": null,
+          "lastFaceUp": [
+            {
+              "r": 4,
+              "s": "♥"
+            },
+            {
+              "r": 4,
+              "s": "♣"
+            }
+          ]
+        },
+        "expected_turn": [
+          "u1",
+          "u2"
+        ],
+        "view_of_mover": {
+          "counts": [
+            25,
+            26
+          ],
+          "potCount": 1,
+          "faceUp": [
+            {
+              "r": 4,
+              "s": "♥"
+            },
+            null
+          ],
+          "lastFaceUp": [
+            null,
+            null
+          ],
+          "revealed": [
+            true,
+            false
+          ],
+          "warDepth": 0,
+          "round": 1,
+          "log": "Waiting for Player 2 to flip...",
+          "winner": null
+        },
+        "view_of_other": {
+          "counts": [
+            25,
+            26
+          ],
+          "potCount": 1,
+          "faceUp": [
+            {
+              "r": 4,
+              "s": "♥"
+            },
+            null
+          ],
+          "lastFaceUp": [
+            null,
+            null
+          ],
+          "revealed": [
+            true,
+            false
+          ],
+          "warDepth": 0,
+          "round": 1,
+          "log": "Waiting for Player 2 to flip...",
+          "winner": null
+        },
+        "expected_view_of_mover": {
+          "counts": [
+            25,
+            25
+          ],
+          "potCount": 2,
+          "faceUp": [
+            null,
+            null
+          ],
+          "lastFaceUp": [
+            {
+              "r": 4,
+              "s": "♥"
+            },
+            {
+              "r": 4,
+              "s": "♣"
+            }
+          ],
+          "revealed": [
+            false,
+            false
+          ],
+          "warDepth": 1,
+          "round": 1,
+          "log": "WAR! Both 4s! Each places 1 down + 1 up. (Pot 2)",
+          "winner": null
+        },
+        "expected_view_of_other": {
+          "counts": [
+            25,
+            25
+          ],
+          "potCount": 2,
+          "faceUp": [
+            null,
+            null
+          ],
+          "lastFaceUp": [
+            {
+              "r": 4,
+              "s": "♥"
+            },
+            {
+              "r": 4,
+              "s": "♣"
+            }
+          ],
+          "revealed": [
+            false,
+            false
+          ],
+          "warDepth": 1,
+          "round": 1,
+          "log": "WAR! Both 4s! Each places 1 down + 1 up. (Pot 2)",
+          "winner": null
+        },
+        "images": [
+          {
+            "caption": "Before · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">25</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">26</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">4♥</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">◇</text></svg>"
+          },
+          {
+            "caption": "Before · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">25</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">26</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">4♥</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">◇</text></svg>"
+          },
+          {
+            "caption": "After · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">25</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">25</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">4♥</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">4♣</text></svg>"
+          },
+          {
+            "caption": "After · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">25</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">25</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">4♥</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">4♣</text></svg>"
+          }
+        ]
+      },
+      {
+        "name": "The last card loses the battle",
+        "description": "The last card loses the battle.",
+        "kind": "terminal",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Player 1",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Player 2",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 0
+            }
+          ],
+          "pot": 0,
+          "move_count": 15,
+          "seed": 3
+        },
+        "state": {
+          "pids": [
+            "u1",
+            "u2"
+          ],
+          "decks": [
+            [
+              {
+                "r": 2,
+                "s": "♦"
+              },
+              {
+                "r": 2,
+                "s": "♥"
+              },
+              {
+                "r": 2,
+                "s": "♠"
+              },
+              {
+                "r": 3,
+                "s": "♣"
+              },
+              {
+                "r": 3,
+                "s": "♦"
+              },
+              {
+                "r": 3,
+                "s": "♥"
+              },
+              {
+                "r": 3,
+                "s": "♠"
+              },
+              {
+                "r": 4,
+                "s": "♣"
+              },
+              {
+                "r": 4,
+                "s": "♦"
+              },
+              {
+                "r": 4,
+                "s": "♥"
+              },
+              {
+                "r": 4,
+                "s": "♠"
+              },
+              {
+                "r": 5,
+                "s": "♣"
+              },
+              {
+                "r": 5,
+                "s": "♦"
+              },
+              {
+                "r": 5,
+                "s": "♥"
+              },
+              {
+                "r": 5,
+                "s": "♠"
+              },
+              {
+                "r": 6,
+                "s": "♣"
+              },
+              {
+                "r": 6,
+                "s": "♦"
+              },
+              {
+                "r": 6,
+                "s": "♥"
+              },
+              {
+                "r": 6,
+                "s": "♠"
+              },
+              {
+                "r": 7,
+                "s": "♣"
+              },
+              {
+                "r": 7,
+                "s": "♦"
+              },
+              {
+                "r": 7,
+                "s": "♥"
+              },
+              {
+                "r": 7,
+                "s": "♠"
+              },
+              {
+                "r": 8,
+                "s": "♣"
+              },
+              {
+                "r": 8,
+                "s": "♦"
+              },
+              {
+                "r": 8,
+                "s": "♥"
+              },
+              {
+                "r": 8,
+                "s": "♠"
+              },
+              {
+                "r": 9,
+                "s": "♣"
+              },
+              {
+                "r": 9,
+                "s": "♦"
+              },
+              {
+                "r": 9,
+                "s": "♥"
+              },
+              {
+                "r": 9,
+                "s": "♠"
+              },
+              {
+                "r": 10,
+                "s": "♣"
+              },
+              {
+                "r": 10,
+                "s": "♦"
+              },
+              {
+                "r": 10,
+                "s": "♥"
+              },
+              {
+                "r": 10,
+                "s": "♠"
+              },
+              {
+                "r": 11,
+                "s": "♣"
+              },
+              {
+                "r": 11,
+                "s": "♦"
+              },
+              {
+                "r": 11,
+                "s": "♥"
+              },
+              {
+                "r": 11,
+                "s": "♠"
+              },
+              {
+                "r": 12,
+                "s": "♣"
+              },
+              {
+                "r": 12,
+                "s": "♦"
+              },
+              {
+                "r": 12,
+                "s": "♥"
+              },
+              {
+                "r": 12,
+                "s": "♠"
+              },
+              {
+                "r": 13,
+                "s": "♣"
+              },
+              {
+                "r": 13,
+                "s": "♦"
+              },
+              {
+                "r": 13,
+                "s": "♥"
+              },
+              {
+                "r": 13,
+                "s": "♠"
+              },
+              {
+                "r": 14,
+                "s": "♣"
+              },
+              {
+                "r": 14,
+                "s": "♦"
+              },
+              {
+                "r": 14,
+                "s": "♥"
+              }
+            ],
+            [
+              {
+                "r": 2,
+                "s": "♣"
+              }
+            ]
+          ],
+          "pot": [
+            {
+              "r": 14,
+              "s": "♠"
+            }
+          ],
+          "faceUp": [
+            {
+              "r": 14,
+              "s": "♠"
+            },
+            null
+          ],
+          "revealed": [
+            true,
+            false
+          ],
+          "warDepth": 0,
+          "round": 1,
+          "log": "Waiting for Player 2 to flip...",
+          "winner": null
+        },
+        "move": {
+          "flip": true
+        },
+        "player_id": "u2",
+        "other_player_id": "u1",
+        "expected_state": {
+          "pids": [
+            "u1",
+            "u2"
+          ],
+          "decks": [
+            [
+              {
+                "r": 2,
+                "s": "♦"
+              },
+              {
+                "r": 2,
+                "s": "♥"
+              },
+              {
+                "r": 2,
+                "s": "♠"
+              },
+              {
+                "r": 3,
+                "s": "♣"
+              },
+              {
+                "r": 3,
+                "s": "♦"
+              },
+              {
+                "r": 3,
+                "s": "♥"
+              },
+              {
+                "r": 3,
+                "s": "♠"
+              },
+              {
+                "r": 4,
+                "s": "♣"
+              },
+              {
+                "r": 4,
+                "s": "♦"
+              },
+              {
+                "r": 4,
+                "s": "♥"
+              },
+              {
+                "r": 4,
+                "s": "♠"
+              },
+              {
+                "r": 5,
+                "s": "♣"
+              },
+              {
+                "r": 5,
+                "s": "♦"
+              },
+              {
+                "r": 5,
+                "s": "♥"
+              },
+              {
+                "r": 5,
+                "s": "♠"
+              },
+              {
+                "r": 6,
+                "s": "♣"
+              },
+              {
+                "r": 6,
+                "s": "♦"
+              },
+              {
+                "r": 6,
+                "s": "♥"
+              },
+              {
+                "r": 6,
+                "s": "♠"
+              },
+              {
+                "r": 7,
+                "s": "♣"
+              },
+              {
+                "r": 7,
+                "s": "♦"
+              },
+              {
+                "r": 7,
+                "s": "♥"
+              },
+              {
+                "r": 7,
+                "s": "♠"
+              },
+              {
+                "r": 8,
+                "s": "♣"
+              },
+              {
+                "r": 8,
+                "s": "♦"
+              },
+              {
+                "r": 8,
+                "s": "♥"
+              },
+              {
+                "r": 8,
+                "s": "♠"
+              },
+              {
+                "r": 9,
+                "s": "♣"
+              },
+              {
+                "r": 9,
+                "s": "♦"
+              },
+              {
+                "r": 9,
+                "s": "♥"
+              },
+              {
+                "r": 9,
+                "s": "♠"
+              },
+              {
+                "r": 10,
+                "s": "♣"
+              },
+              {
+                "r": 10,
+                "s": "♦"
+              },
+              {
+                "r": 10,
+                "s": "♥"
+              },
+              {
+                "r": 10,
+                "s": "♠"
+              },
+              {
+                "r": 11,
+                "s": "♣"
+              },
+              {
+                "r": 11,
+                "s": "♦"
+              },
+              {
+                "r": 11,
+                "s": "♥"
+              },
+              {
+                "r": 11,
+                "s": "♠"
+              },
+              {
+                "r": 12,
+                "s": "♣"
+              },
+              {
+                "r": 12,
+                "s": "♦"
+              },
+              {
+                "r": 12,
+                "s": "♥"
+              },
+              {
+                "r": 12,
+                "s": "♠"
+              },
+              {
+                "r": 13,
+                "s": "♣"
+              },
+              {
+                "r": 13,
+                "s": "♦"
+              },
+              {
+                "r": 13,
+                "s": "♥"
+              },
+              {
+                "r": 13,
+                "s": "♠"
+              },
+              {
+                "r": 14,
+                "s": "♣"
+              },
+              {
+                "r": 14,
+                "s": "♦"
+              },
+              {
+                "r": 14,
+                "s": "♥"
+              },
+              {
+                "r": 14,
+                "s": "♠"
+              },
+              {
+                "r": 2,
+                "s": "♣"
+              }
+            ],
+            []
+          ],
+          "pot": [],
+          "faceUp": [
+            {
+              "r": 14,
+              "s": "♠"
+            },
+            {
+              "r": 2,
+              "s": "♣"
+            }
+          ],
+          "revealed": [
+            false,
+            false
+          ],
+          "warDepth": 0,
+          "round": 2,
+          "log": "Player 1 wins A vs 2 and takes all 2 cards — GAME OVER!",
+          "winner": 0,
+          "lastFaceUp": [
+            {
+              "r": 14,
+              "s": "♠"
+            },
+            {
+              "r": 2,
+              "s": "♣"
+            }
+          ]
+        },
+        "expected_turn": null,
+        "view_of_mover": {
+          "counts": [
+            50,
+            1
+          ],
+          "potCount": 1,
+          "faceUp": [
+            {
+              "r": 14,
+              "s": "♠"
+            },
+            null
+          ],
+          "lastFaceUp": [
+            null,
+            null
+          ],
+          "revealed": [
+            true,
+            false
+          ],
+          "warDepth": 0,
+          "round": 1,
+          "log": "Waiting for Player 2 to flip...",
+          "winner": null
+        },
+        "view_of_other": {
+          "counts": [
+            50,
+            1
+          ],
+          "potCount": 1,
+          "faceUp": [
+            {
+              "r": 14,
+              "s": "♠"
+            },
+            null
+          ],
+          "lastFaceUp": [
+            null,
+            null
+          ],
+          "revealed": [
+            true,
+            false
+          ],
+          "warDepth": 0,
+          "round": 1,
+          "log": "Waiting for Player 2 to flip...",
+          "winner": null
+        },
+        "expected_view_of_mover": {
+          "counts": [
+            52,
+            0
+          ],
+          "potCount": 0,
+          "faceUp": [
+            {
+              "r": 14,
+              "s": "♠"
+            },
+            {
+              "r": 2,
+              "s": "♣"
+            }
+          ],
+          "lastFaceUp": [
+            {
+              "r": 14,
+              "s": "♠"
+            },
+            {
+              "r": 2,
+              "s": "♣"
+            }
+          ],
+          "revealed": [
+            false,
+            false
+          ],
+          "warDepth": 0,
+          "round": 2,
+          "log": "Player 1 wins A vs 2 and takes all 2 cards — GAME OVER!",
+          "winner": 0
+        },
+        "expected_view_of_other": {
+          "counts": [
+            52,
+            0
+          ],
+          "potCount": 0,
+          "faceUp": [
+            {
+              "r": 14,
+              "s": "♠"
+            },
+            {
+              "r": 2,
+              "s": "♣"
+            }
+          ],
+          "lastFaceUp": [
+            {
+              "r": 14,
+              "s": "♠"
+            },
+            {
+              "r": 2,
+              "s": "♣"
+            }
+          ],
+          "revealed": [
+            false,
+            false
+          ],
+          "warDepth": 0,
+          "round": 2,
+          "log": "Player 1 wins A vs 2 and takes all 2 cards — GAME OVER!",
+          "winner": 0
+        },
+        "images": [
+          {
+            "caption": "Before · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">50</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">1</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">14♠</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">◇</text></svg>"
+          },
+          {
+            "caption": "Before · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">50</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">1</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">14♠</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">◇</text></svg>"
+          },
+          {
+            "caption": "After · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">52</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">0</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">14♠</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">2♣</text></svg>"
+          },
+          {
+            "caption": "After · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">52</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">0</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">14♠</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">2♣</text></svg>"
+          }
+        ],
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        },
+        "expected_payouts": {}
+      }
+    ]
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">26</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">26</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">◇</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">◇</text></svg>"
+    },
+    {
+      "caption": "After · mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">25</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">26</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">4♥</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">◇</text></svg>"
+    },
+    {
+      "caption": "After · mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">25</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">25</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">4♥</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">4♣</text></svg>"
+    },
+    {
+      "caption": "After · mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273446\"/><rect x=\"8\" y=\"25\" width=\"240\" height=\"109\" rx=\"11\" fill=\"#344a5d\"/><text x=\"26\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">52</text><text x=\"55\" y=\"48\" fill=\"#ffe0a2\" font-size=\"11\">0</text><rect x=\"30\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"36\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">14♠</text><rect x=\"79\" y=\"59\" width=\"36\" height=\"53\" rx=\"4\" fill=\"#fcf0d9\"/><text x=\"85\" y=\"91\" fill=\"#2e4454\" font-size=\"13\">2♣</text></svg>"
+    }
+  ],
+  "tutorial": {
+    "text": "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.",
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.</p>"
+  },
+  "server_code": "const game = {\n  shuffledDeck(ctx) {\n    const suits = ['\\u2660','\\u2665','\\u2666','\\u2663'];\n    const d = [];\n    for (let s = 0; s < 4; s++) for (let r = 2; r <= 14; r++) d.push({ r, s: suits[s] });\n    for (let i = d.length - 1; i > 0; i--) {\n      const j = Math.floor(ctx.random() * (i + 1));\n      const t = d[i]; d[i] = d[j]; d[j] = t;\n    }\n    return d;\n  },\n  payoutsFor(ctx, winnerIdx, pids) {\n    const pot = ctx.pot;\n    const humans = ctx.players.filter(p => p.kind === 'human' && p.active !== false);\n    const out = {};\n    if (pot <= 0) return out;\n    if (humans.length === 0) return out;\n    if (winnerIdx === -1) {\n      const base = Math.floor(pot / humans.length);\n      let rem = pot - base * humans.length;\n      for (const h of humans) {\n        out[h.id] = base + (rem > 0 ? 1 : 0);\n        if (rem > 0) rem--;\n      }\n      return out;\n    }\n    const wid = pids[winnerIdx];\n    const wh = humans.find(h => h.id === wid);\n    if (wh) {\n      for (const h of humans) out[h.id] = 0;\n      out[wid] = pot;\n      return out;\n    }\n    const base = Math.floor(pot / humans.length);\n    let rem = pot - base * humans.length;\n    for (const h of humans) {\n      out[h.id] = base + (rem > 0 ? 1 : 0);\n      if (rem > 0) rem--;\n    }\n    return out;\n  },\n  newMatch(ctx) {\n    const pids = ctx.players.map(p => p.id);\n    const deck = this.shuffledDeck(ctx);\n    const state = {\n      pids: pids.slice(),\n      decks: [deck.slice(0, 26), deck.slice(26)],\n      pot: [],\n      faceUp: [null, null],\n      revealed: [false, false],\n      warDepth: 0,\n      round: 1,\n      log: 'War begins! Both players flip.',\n      winner: null\n    };\n    return { state, turn: pids.slice() };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const idx = state.pids.indexOf(playerId);\n    if (idx < 0) throw new InvalidMove('not seated');\n    if (state.winner !== null) throw new InvalidMove('game over');\n    if (!move || move.flip !== true) throw new InvalidMove('flip to play');\n    if (state.revealed[idx]) throw new InvalidMove('already flipped');\n    const other = 1 - idx;\n    const decks = [state.decks[0].slice(), state.decks[1].slice()];\n    const pot = state.pot.map(c => ({ r: c.r, s: c.s }));\n    let faceUp = [state.faceUp[0] ? { ...state.faceUp[0] } : null, state.faceUp[1] ? { ...state.faceUp[1] } : null];\n    let revealed = [state.revealed[0], state.revealed[1]];\n    let warDepth = state.warDepth;\n    let round = state.round;\n    const name = (i) => (ctx.players[i] ? ctx.players[i].display_name || ('Player ' + (i + 1)) : ('Player ' + (i + 1)));\n    const isNewRound = !revealed[0] && !revealed[1];\n    if (isNewRound) faceUp = [null, null];\n    if (warDepth === 0) {\n      if (decks[idx].length === 0) {\n        state.decks = decks; state.pot = pot; state.faceUp = faceUp; state.revealed = revealed;\n        state.log = name(idx) + ' has no cards to flip!';\n        state.winner = other;\n        return { state, turn: null, payouts: this.payoutsFor(ctx, other, state.pids) };\n      }\n      const up = decks[idx].shift();\n      pot.push({ r: up.r, s: up.s });\n      faceUp[idx] = { r: up.r, s: up.s };\n    } else {\n      if (decks[idx].length === 0) {\n        state.decks = decks; state.pot = pot; state.faceUp = faceUp; state.revealed = revealed;\n        state.log = name(idx) + ' ran out during War!';\n        state.winner = other;\n        return { state, turn: null, payouts: this.payoutsFor(ctx, other, state.pids) };\n      } else if (decks[idx].length >= 2) {\n        const down = decks[idx].shift(); pot.push({ r: down.r, s: down.s });\n        const up = decks[idx].shift(); pot.push({ r: up.r, s: up.s });\n        faceUp[idx] = { r: up.r, s: up.s };\n      } else {\n        const up = decks[idx].shift(); pot.push({ r: up.r, s: up.s });\n        faceUp[idx] = { r: up.r, s: up.s };\n      }\n    }\n    revealed[idx] = true;\n    const rankLabel = (r) => r === 14 ? 'A' : r === 13 ? 'K' : r === 12 ? 'Q' : r === 11 ? 'J' : String(r);\n    if (!revealed[other]) {\n      state.decks = decks; state.pot = pot; state.faceUp = faceUp; state.revealed = revealed;\n      state.warDepth = warDepth; state.round = round;\n      state.log = warDepth > 0 ? ('War card placed. Waiting for ' + name(other) + '...') : ('Waiting for ' + name(other) + ' to flip...');\n      return { state, turn: [state.pids[other]] };\n    }\n    const c0 = faceUp[0], c1 = faceUp[1];\n    state.lastFaceUp = [c0,c1];\n    const potSize = pot.length;\n    if (c0 && c1 && c0.r === c1.r) {\n      if (decks[0].length === 0 && decks[1].length === 0) {\n        state.decks = decks; state.pot = pot; state.faceUp = faceUp;\n        state.revealed = [false, false]; state.warDepth = warDepth; state.round = round;\n        state.log = 'Double knockout on War ' + rankLabel(c0.r) + \"! It's a draw!\";\n        state.winner = -1;\n        return { state, turn: null, payouts: this.payoutsFor(ctx, -1, state.pids) };\n      } else if (decks[0].length === 0) {\n        state.decks = decks; state.pot = pot; state.faceUp = faceUp; state.revealed = revealed;\n        state.log = 'War on ' + rankLabel(c0.r) + 's! ' + name(0) + ' is out of cards! ' + name(1) + ' wins!';\n        state.winner = 1;\n        return { state, turn: null, payouts: this.payoutsFor(ctx, 1, state.pids) };\n      } else if (decks[1].length === 0) {\n        state.decks = decks; state.pot = pot; state.faceUp = faceUp; state.revealed = revealed;\n        state.log = 'War on ' + rankLabel(c0.r) + 's! ' + name(1) + ' is out of cards! ' + name(0) + ' wins!';\n        state.winner = 0;\n        return { state, turn: null, payouts: this.payoutsFor(ctx, 0, state.pids) };\n      } else {\n        warDepth += 1;\n        state.decks = decks; state.pot = pot;\n        state.faceUp = [null, null]; state.revealed = [false, false];\n        state.warDepth = warDepth; state.round = round;\n        state.log = 'WAR! Both ' + rankLabel(c0.r) + 's! Each places 1 down + 1 up. (Pot ' + potSize + ')';\n        return { state, turn: state.pids.slice() };\n      }\n    } else {\n      const bw = (c0.r > c1.r) ? 0 : 1;\n      const lw = 1 - bw;\n      for (let i = pot.length - 1; i > 0; i--) {\n        const j = Math.floor(ctx.random() * (i + 1));\n        const t = pot[i]; pot[i] = pot[j]; pot[j] = t;\n      }\n      decks[bw] = decks[bw].concat(pot.map(c => ({ r: c.r, s: c.s })));\n      if (decks[lw].length === 0) {\n        state.decks = decks; state.pot = [];\n        state.faceUp = [c0, c1]; state.revealed = [false, false];\n        state.warDepth = 0; state.round = round + 1;\n        state.log = name(bw) + ' wins ' + rankLabel(c0.r) + ' vs ' + rankLabel(c1.r) + ' and takes all ' + potSize + ' cards \\u2014 GAME OVER!';\n        state.winner = bw;\n        return { state, turn: null, payouts: this.payoutsFor(ctx, bw, state.pids) };\n      } else {\n        state.decks = decks; state.pot = [];\n        state.faceUp = [c0, c1]; state.revealed = [false, false];\n        state.warDepth = 0; state.round = round + 1;\n        state.log = name(bw) + ' wins ' + rankLabel(c0.r) + c0.s + ' vs ' + rankLabel(c1.r) + c1.s + ' (+' + potSize + ')';\n        return { state, turn: state.pids.slice() };\n      }\n    }\n  },\n  computerMove(state, playerId, ctx) { return { flip: true }; },\n  randomMove(state, playerId, ctx) { return { flip: true }; },\n  viewFor(state, playerId, ctx) {\n    return {\n      counts: [state.decks[0].length, state.decks[1].length],\n      potCount: state.pot.length,\n      faceUp: state.faceUp,\n      lastFaceUp: state.lastFaceUp ?? [null,null],\n      revealed: state.revealed,\n      warDepth: state.warDepth,\n      round: state.round,\n      log: state.log,\n      winner: state.winner\n    };\n  }\n};\n{\n  const apply = game.applyMove;\n  game.applyMove = function(state,id,move,ctx) {\n    const result = apply.call(this,state,id,move,ctx);\n    if (result.turn?.length !== 2 || ctx.move_count < 599) return result;\n    const s = result.state;\n    const counts = s.decks.map(d=>d.length);\n    s.winner = counts[0] === counts[1] ? -1 : counts[0] > counts[1] ? 0 : 1;\n    s.log = 'Flip limit reached';\n    return {state:s,turn:null,payouts:this.payoutsFor(ctx,s.winner,s.pids)};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "game_addition_request_id_and_secret": "unpublished-example-war_open_battle",
+  "translations": {
+    "es": {
+      "display_name": "Guerra (Batalla abierta)",
+      "short_description": "Voltea la carta superior. El rango mayor se lleva ambas. En empate, cada jugador pone una boca abajo y voltea otra si puede. Gana con toda la baraja o más cartas tras 600 giros.",
+      "game_logic_rules": "Voltea la carta superior. El rango mayor se lleva ambas. En empate, cada jugador pone una boca abajo y voltea otra si puede. Gana con toda la baraja o más cartas tras 600 giros.",
+      "game_ui_rules": "Voltea la carta superior. El rango mayor se lleva ambas. En empate, cada jugador pone una boca abajo y voltea otra si puede. Gana con toda la baraja o más cartas tras 600 giros.",
+      "tutorial_strings": {
+        "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.": "Voltea la carta superior. El rango mayor se lleva ambas. En empate, cada jugador pone una boca abajo y voltea otra si puede. Gana con toda la baraja o más cartas tras 600 giros."
+      },
+      "client_strings": {
+        "title": "Guerra (Batalla abierta)",
+        "wins": "Gana {name}",
+        "draw": "Empate",
+        "your_turn": "Tu turno",
+        "waiting": "Esperando {name}",
+        "pass_card": "Pasar {card}",
+        "round": "Ronda {count}",
+        "stake": "Cartas en juego · {count}",
+        "war": "Guerra · rangos iguales",
+        "flip": "Voltear carta",
+        "flip_war": "Jugar carta de guerra",
+        "slap": "Golpear la pila",
+        "bottom": "Carta del fondo",
+        "challenge": "Intentos · {count}",
+        "spoons_left": "Cucharas · {count}",
+        "hand": "Tu mano",
+        "grab": "Tomar una cuchara",
+        "next_round": "Repartir otra ronda",
+        "missed": "{name} se quedó sin cuchara"
+      }
+    },
+    "fr": {
+      "display_name": "Bataille (Cartes ouvertes)",
+      "short_description": "Retournez la première carte. La plus forte prend les deux. En cas d’égalité, posez une carte cachée puis retournez-en une si possible. Gagnez avec tout le paquet ou le plus de cartes après 600 cartes retournées.",
+      "game_logic_rules": "Retournez la première carte. La plus forte prend les deux. En cas d’égalité, posez une carte cachée puis retournez-en une si possible. Gagnez avec tout le paquet ou le plus de cartes après 600 cartes retournées.",
+      "game_ui_rules": "Retournez la première carte. La plus forte prend les deux. En cas d’égalité, posez une carte cachée puis retournez-en une si possible. Gagnez avec tout le paquet ou le plus de cartes après 600 cartes retournées.",
+      "tutorial_strings": {
+        "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.": "Retournez la première carte. La plus forte prend les deux. En cas d’égalité, posez une carte cachée puis retournez-en une si possible. Gagnez avec tout le paquet ou le plus de cartes après 600 cartes retournées."
+      },
+      "client_strings": {
+        "title": "Bataille (Cartes ouvertes)",
+        "wins": "{name} gagne",
+        "draw": "Match nul",
+        "your_turn": "À vous",
+        "waiting": "En attente {name}",
+        "pass_card": "Passer {card}",
+        "round": "Manche {count}",
+        "stake": "Cartes en jeu · {count}",
+        "war": "Bataille · valeurs égales",
+        "flip": "Retourner une carte",
+        "flip_war": "Jouer une carte de bataille",
+        "slap": "Taper sur la pile",
+        "bottom": "Carte du dessous",
+        "challenge": "Essais restants · {count}",
+        "spoons_left": "Cuillères · {count}",
+        "hand": "Votre main",
+        "grab": "Prendre une cuillère",
+        "next_round": "Distribuer la manche suivante",
+        "missed": "{name} a manqué une cuillère"
+      }
+    },
+    "de": {
+      "display_name": "Krieg (Offene Schlacht)",
+      "short_description": "Decke die oberste Karte auf. Der höhere Rang nimmt beide. Bei Gleichstand legt jeder eine verdeckt und deckt eine weitere auf, wenn möglich. Das ganze Deck oder mehr Karten nach 600 Aufdeckungen gewinnen.",
+      "game_logic_rules": "Decke die oberste Karte auf. Der höhere Rang nimmt beide. Bei Gleichstand legt jeder eine verdeckt und deckt eine weitere auf, wenn möglich. Das ganze Deck oder mehr Karten nach 600 Aufdeckungen gewinnen.",
+      "game_ui_rules": "Decke die oberste Karte auf. Der höhere Rang nimmt beide. Bei Gleichstand legt jeder eine verdeckt und deckt eine weitere auf, wenn möglich. Das ganze Deck oder mehr Karten nach 600 Aufdeckungen gewinnen.",
+      "tutorial_strings": {
+        "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.": "Decke die oberste Karte auf. Der höhere Rang nimmt beide. Bei Gleichstand legt jeder eine verdeckt und deckt eine weitere auf, wenn möglich. Das ganze Deck oder mehr Karten nach 600 Aufdeckungen gewinnen."
+      },
+      "client_strings": {
+        "title": "Krieg (Offene Schlacht)",
+        "wins": "{name} gewinnt",
+        "draw": "Unentschieden",
+        "your_turn": "Du bist dran",
+        "waiting": "Warte auf {name}",
+        "pass_card": "{card} weitergeben",
+        "round": "Runde {count}",
+        "stake": "Karten im Spiel · {count}",
+        "war": "Krieg · gleiche Ränge",
+        "flip": "Karte aufdecken",
+        "flip_war": "Kriegskarte spielen",
+        "slap": "Auf den Stapel schlagen",
+        "bottom": "Unterste Karte",
+        "challenge": "Versuche übrig · {count}",
+        "spoons_left": "Löffel übrig · {count}",
+        "hand": "Deine Hand",
+        "grab": "Löffel greifen",
+        "next_round": "Nächste Runde austeilen",
+        "missed": "{name} bekam keinen Löffel"
+      }
+    },
+    "pt": {
+      "display_name": "Guerra (Batalha aberta)",
+      "short_description": "Vire a primeira carta. O maior valor leva as duas. No empate, cada um põe uma carta fechada e vira outra se puder. Ganhe com o baralho todo ou com mais cartas após 600 viradas.",
+      "game_logic_rules": "Vire a primeira carta. O maior valor leva as duas. No empate, cada um põe uma carta fechada e vira outra se puder. Ganhe com o baralho todo ou com mais cartas após 600 viradas.",
+      "game_ui_rules": "Vire a primeira carta. O maior valor leva as duas. No empate, cada um põe uma carta fechada e vira outra se puder. Ganhe com o baralho todo ou com mais cartas após 600 viradas.",
+      "tutorial_strings": {
+        "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.": "Vire a primeira carta. O maior valor leva as duas. No empate, cada um põe uma carta fechada e vira outra se puder. Ganhe com o baralho todo ou com mais cartas após 600 viradas."
+      },
+      "client_strings": {
+        "title": "Guerra (Batalha aberta)",
+        "wins": "{name} vence",
+        "draw": "Empate",
+        "your_turn": "Sua vez",
+        "waiting": "Esperando {name}",
+        "pass_card": "Passar {card}",
+        "round": "Rodada {count}",
+        "stake": "Cartas em jogo · {count}",
+        "war": "Guerra · valores iguais",
+        "flip": "Virar carta",
+        "flip_war": "Jogar carta de guerra",
+        "slap": "Bater na pilha",
+        "bottom": "Carta de baixo",
+        "challenge": "Tentativas · {count}",
+        "spoons_left": "Colheres · {count}",
+        "hand": "Sua mão",
+        "grab": "Pegar uma colher",
+        "next_round": "Distribuir nova rodada",
+        "missed": "{name} ficou sem colher"
+      }
+    },
+    "zh": {
+      "display_name": "战争（明牌对决）",
+      "short_description": "翻开牌堆顶牌。点数大的拿走两张。平手时双方各盖一张，再翻一张（若有）。拿到全副牌，或翻牌600次后持牌更多的一方获胜。",
+      "game_logic_rules": "翻开牌堆顶牌。点数大的拿走两张。平手时双方各盖一张，再翻一张（若有）。拿到全副牌，或翻牌600次后持牌更多的一方获胜。",
+      "game_ui_rules": "翻开牌堆顶牌。点数大的拿走两张。平手时双方各盖一张，再翻一张（若有）。拿到全副牌，或翻牌600次后持牌更多的一方获胜。",
+      "tutorial_strings": {
+        "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.": "翻开牌堆顶牌。点数大的拿走两张。平手时双方各盖一张，再翻一张（若有）。拿到全副牌，或翻牌600次后持牌更多的一方获胜。"
+      },
+      "client_strings": {
+        "title": "战争（明牌对决）",
+        "wins": "{name} 获胜",
+        "draw": "平局",
+        "your_turn": "轮到你",
+        "waiting": "等待 {name}",
+        "pass_card": "传出 {card}",
+        "round": "第 {count} 轮",
+        "stake": "场上牌数 · {count}",
+        "war": "战争 · 点数相同",
+        "flip": "翻牌",
+        "flip_war": "打出战争牌",
+        "slap": "拍牌",
+        "bottom": "底牌",
+        "challenge": "剩余机会 · {count}",
+        "spoons_left": "剩余勺子 · {count}",
+        "hand": "你的手牌",
+        "grab": "抢勺子",
+        "next_round": "开始下一轮",
+        "missed": "{name} 没抢到勺子"
+      }
+    },
+    "hi": {
+      "display_name": "वॉर (खुली लड़ाई)",
+      "short_description": "अपने ढेर का ऊपर का पत्ता पलटें। ऊँचा रैंक दोनों लेता है। बराबरी पर एक पत्ता उल्टा रखकर, हो सके तो दूसरा पलटें। पूरी गड्डी लेकर या 600 बार पलटने के बाद अधिक पत्तों से जीतें।",
+      "game_logic_rules": "अपने ढेर का ऊपर का पत्ता पलटें। ऊँचा रैंक दोनों लेता है। बराबरी पर एक पत्ता उल्टा रखकर, हो सके तो दूसरा पलटें। पूरी गड्डी लेकर या 600 बार पलटने के बाद अधिक पत्तों से जीतें।",
+      "game_ui_rules": "अपने ढेर का ऊपर का पत्ता पलटें। ऊँचा रैंक दोनों लेता है। बराबरी पर एक पत्ता उल्टा रखकर, हो सके तो दूसरा पलटें। पूरी गड्डी लेकर या 600 बार पलटने के बाद अधिक पत्तों से जीतें।",
+      "tutorial_strings": {
+        "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.": "अपने ढेर का ऊपर का पत्ता पलटें। ऊँचा रैंक दोनों लेता है। बराबरी पर एक पत्ता उल्टा रखकर, हो सके तो दूसरा पलटें। पूरी गड्डी लेकर या 600 बार पलटने के बाद अधिक पत्तों से जीतें।"
+      },
+      "client_strings": {
+        "title": "वॉर (खुली लड़ाई)",
+        "wins": "{name} जीते",
+        "draw": "ड्रॉ",
+        "your_turn": "आपकी बारी",
+        "waiting": "{name} की प्रतीक्षा",
+        "pass_card": "{card} दें",
+        "round": "राउंड {count}",
+        "stake": "खेल में पत्ते · {count}",
+        "war": "वॉर · समान रैंक",
+        "flip": "पत्ता पलटें",
+        "flip_war": "वॉर का पत्ता खेलें",
+        "slap": "ढेर पर थपकी दें",
+        "bottom": "नीचे का पत्ता",
+        "challenge": "बाकी मौके · {count}",
+        "spoons_left": "बाकी चम्मच · {count}",
+        "hand": "आपके पत्ते",
+        "grab": "चम्मच लें",
+        "next_round": "अगला राउंड बाँटें",
+        "missed": "{name} को चम्मच नहीं मिला"
+      }
+    },
+    "ar": {
+      "display_name": "الحرب (مواجهة مفتوحة)",
+      "short_description": "اقلب أعلى ورقة. يأخذ صاحب الرتبة الأعلى الورقتين. عند التعادل يضع كل لاعب ورقة مقلوبة ويقلب أخرى إن استطاع. يفوز من يجمع الرزمة أو يملك أوراقًا أكثر بعد 600 قلبة.",
+      "game_logic_rules": "اقلب أعلى ورقة. يأخذ صاحب الرتبة الأعلى الورقتين. عند التعادل يضع كل لاعب ورقة مقلوبة ويقلب أخرى إن استطاع. يفوز من يجمع الرزمة أو يملك أوراقًا أكثر بعد 600 قلبة.",
+      "game_ui_rules": "اقلب أعلى ورقة. يأخذ صاحب الرتبة الأعلى الورقتين. عند التعادل يضع كل لاعب ورقة مقلوبة ويقلب أخرى إن استطاع. يفوز من يجمع الرزمة أو يملك أوراقًا أكثر بعد 600 قلبة.",
+      "tutorial_strings": {
+        "Flip the top card of your stack. The higher rank takes both cards. On a tie, each player puts one card down and flips another if they can. Win by taking the deck or having more cards after 600 flips.": "اقلب أعلى ورقة. يأخذ صاحب الرتبة الأعلى الورقتين. عند التعادل يضع كل لاعب ورقة مقلوبة ويقلب أخرى إن استطاع. يفوز من يجمع الرزمة أو يملك أوراقًا أكثر بعد 600 قلبة."
+      },
+      "client_strings": {
+        "title": "الحرب (مواجهة مفتوحة)",
+        "wins": "فاز {name}",
+        "draw": "تعادل",
+        "your_turn": "دورك",
+        "waiting": "بانتظار {name}",
+        "pass_card": "مرر {card}",
+        "round": "الجولة {count}",
+        "stake": "أوراق اللعب · {count}",
+        "war": "حرب · رتب متساوية",
+        "flip": "اقلب ورقة",
+        "flip_war": "العب ورقة الحرب",
+        "slap": "اصفع الكومة",
+        "bottom": "الورقة السفلى",
+        "challenge": "المحاولات المتبقية · {count}",
+        "spoons_left": "الملاعق المتبقية · {count}",
+        "hand": "يدك",
+        "grab": "خذ ملعقة",
+        "next_round": "وزّع الجولة التالية",
+        "missed": "لم يحصل {name} على ملعقة"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 630,
+      "height": 496
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 630,
+        "height": 496,
+        "color": "#273446",
+        "line_color": "#48627a"
+      },
+      {
+        "id": "table",
+        "kind": "zone",
+        "x": 12,
+        "y": 172,
+        "width": 606,
+        "height": 268,
+        "color": "#344a5d",
+        "line_color": "#567187"
+      }
+    ],
+    "piece_types": {
+      "back": {
+        "shape": "rect",
+        "width": 81,
+        "height": 98,
+        "color": "#496881",
+        "font_size": 39,
+        "text_color": "#cde1d9"
+      },
+      "red": {
+        "shape": "rect",
+        "width": 81,
+        "height": 98,
+        "color": "#f5e8d2",
+        "font_size": 32,
+        "text_color": "#a33b50"
+      },
+      "dark": {
+        "shape": "rect",
+        "width": 81,
+        "height": 98,
+        "color": "#f5e8d2",
+        "font_size": 32,
+        "text_color": "#24384a"
+      },
+      "spoon_bowl": {
+        "shape": "circle",
+        "width": 29,
+        "height": 29,
+        "color": "#ebcf94"
+      },
+      "spoon_handle": {
+        "shape": "rect",
+        "width": 7,
+        "height": 53,
+        "color": "#ebcf94"
+      },
+      "spoon_taken_bowl": {
+        "shape": "circle",
+        "width": 29,
+        "height": 29,
+        "color": "#617889"
+      },
+      "spoon_taken_handle": {
+        "shape": "rect",
+        "width": 7,
+        "height": 53,
+        "color": "#617889"
+      }
+    },
+    "strings": {
+      "title": "War (Open Battle)",
+      "wins": "{name} wins",
+      "draw": "Draw",
+      "your_turn": "Your turn",
+      "waiting": "Waiting {name}",
+      "pass_card": "Pass {card}",
+      "round": "Round {count}",
+      "stake": "Cards in play · {count}",
+      "war": "War · equal ranks",
+      "flip": "Flip a card",
+      "flip_war": "Play a war card",
+      "slap": "Slap the pile",
+      "bottom": "Bottom card",
+      "challenge": "Attempts left · {count}",
+      "spoons_left": "Spoons left · {count}",
+      "hand": "Your hand",
+      "grab": "Grab a spoon",
+      "next_round": "Deal next round",
+      "missed": "{name} missed a spoon"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"war\"};\nconst WORDS = {\"title\": \"War (Open Battle)\", \"wins\": \"{name} wins\", \"draw\": \"Draw\", \"your_turn\": \"Your turn\", \"waiting\": \"Waiting {name}\", \"pass_card\": \"Pass {card}\", \"round\": \"Round {count}\", \"stake\": \"Cards in play · {count}\", \"war\": \"War · equal ranks\", \"flip\": \"Flip a card\", \"flip_war\": \"Play a war card\", \"slap\": \"Slap the pile\", \"bottom\": \"Bottom card\", \"challenge\": \"Attempts left · {count}\", \"spoons_left\": \"Spoons left · {count}\", \"hand\": \"Your hand\", \"grab\": \"Grab a spoon\", \"next_round\": \"Deal next round\", \"missed\": \"{name} missed a spoon\"};\n\nconst SUIT = {S:'♠', H:'♥', D:'♦', C:'♣'};\nconst RANK = {11:'J', 12:'Q', 13:'K', 14:'A'};\n\nfunction face(card) {\n  if (typeof card === 'string') return card;\n  if (card.r === 99) return '★';\n  return (RANK[card.r] ?? card.r) + (SUIT[card.s] ?? card.s);\n}\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (id,args={}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, key) => args[key] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0,13).join(''));\n    const seat = state.acting_for_player_index;\n    const turns = state.turn_of_player_indices ?? [];\n    const ongoing = state.status === 'ongoing';\n    const active = ongoing && !state.replay && turns.includes(seat);\n    const over = state.status === 'over';\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const commands = new Map();\n    const label = (id,text,x,y,font_size=20,color='#f4e7d1') =>\n      scene.labels.push({id,text,x,y,font_size,color});\n    const button = (id,label,move) => {\n      scene.controls.push({id,label,kind:'button'});\n      commands.set(id,move);\n    };\n    const piece = (id,type,x,y,text) => scene.pieces.push({id,type,board:'main',position:{x,y},text,actions:[]});\n    const card = (id,value,x,y,action = null) => {\n      const text = value == null ? '◇' : face(value);\n      const type = value == null ? 'back' : text.endsWith('♦') || text.endsWith('♥') ? 'red' : 'dark';\n      piece('body_'+id,type,x,y,text);\n      if (action) {\n        scene.targets.push({id,board:'main',position:{x,y},aria_label:t('pass_card',{card:text}),\n          color:'#00000000',hit_area:{x:-40,y:-49,width:80,height:98}});\n        commands.set(id,action);\n      }\n    };\n\n    label('title',t('title'),23,16,33);\n    const status = over ? v.winner >= 0 && v.winner != null ? t('wins',{name:names[v.winner]}) : t('draw') :\n      active ? t('your_turn') : t('waiting',{name:turns.length === 1 ? names[turns[0]] : ''});\n    label('status',status,24,58,20,'#a9d3c7');\n    const counts = v.counts ?? v.handCounts;\n    counts.forEach((count,i) => {\n      const turn = turns.includes(i);\n      const progress = v.letters?.[i];\n      const mark = v.spoons?.includes(i) ? ' ◆' : v.passed?.[i] ? ' ✓' : '';\n      const caption = names[i]+' · '+(progress || count)+mark;\n      label('player_'+i,caption,24+(i%3)*204,98+Math.floor(i/3)*25,16,turn?'#ffc879':'#eee1cb');\n    });\n\n    if (BOARD.kind === 'war') {\n      label('round',t('round',{count:v.round}),24,186,18);\n      label('stock',t('stake',{count:v.potCount}),455,186,18);\n      const shown = v.faceUp.some(Boolean) ? v.faceUp : v.lastFaceUp;\n      for (let i=0; i<2; i++) {\n        card('battle_'+i,shown?.[i],190+i*238,303);\n        label('battle_name_'+i,names[i],147+i*238,376,19);\n      }\n      if (v.warDepth) label('war',t('war'),24,414,20,'#ffc879');\n      if (active) button('flip',t(v.warDepth?'flip_war':'flip'),{flip:true});\n    } else if (BOARD.kind === 'ers') {\n      const pile = v.pile;\n      label('pile_count',t('stake',{count:pile.length}),24,186,18);\n      if (v.challenge) label('challenge',t('challenge',{count:v.challenge.left}),355,186,18);\n      const cards = pile.slice(-4);\n      if (pile.length > cards.length) {\n        card('bottom',pile[0],72,304);\n        label('bottom_label',t('bottom'),31,369,14,'#a9d3c7');\n      }\n      if (cards.length) cards.forEach((value,i) => card('pile_'+i,value,206+i*101,304));\n      else card('pile_empty',null,310,304);\n      if (v.slap) label('slap_call',t('slap'),24,404,26,'#ffc879');\n      if (active && !v.slap) button('flip',t('flip'),{type:'flip'});\n      if (active && pile.length) button('slap',t('slap'),{type:'slap'});\n    } else {\n      label('round',t('round',{count:v.round}),24,186,18);\n      label('spoons',t('spoons_left',{count:v.spoonsLeft}),410,186,18);\n      const spoons = Math.max(0,v.aliveCount-1);\n      for (let i=0; i<spoons; i++) {\n        const x = 49+i*82;\n        const color = i < v.spoons.length ? 'spoon_taken' : 'spoon';\n        piece('handle_'+i,color+'_handle',x,263);\n        piece('bowl_'+i,color+'_bowl',x,230);\n      }\n      const playerHand = v.hand ?? [];\n      if (playerHand.length) label('hand',t('hand'),24,310,19,'#a9d3c7');\n      playerHand.forEach((value,i) => card('hand_'+i,value,153+i*103,390,\n        active && v.phase === 'pass' ? {kind:'pass',card:value} : null));\n      const four = playerHand.length === 4 && playerHand.every(c=>c.slice(0,-1) === playerHand[0].slice(0,-1));\n      if (active && (v.phase === 'grab' || (v.phase === 'pass' && four))) button('grab',t('grab'),{kind:'grab'});\n      if (active && v.phase === 'roundEnd') button('next',t('next_round'),{kind:'next'});\n      if (v.phase === 'roundEnd' && v.loser != null) label('missed',t('missed',{name:names[v.loser]}),24,457,18);\n    }\n    const move = event?.type === 'tap' ? commands.get(event.id) : null;\n    return {scene,...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}
