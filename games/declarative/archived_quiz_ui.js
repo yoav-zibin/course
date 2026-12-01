@@ -35,6 +35,7 @@ const gameUI = {
     }
     const submit = active && event?.type === 'tap' && event.id === 'submit' && draft.trim();
     const labels = [];
+    const pieces = [];
     const label = (id, text, x, y, font_size, color) => labels.push({id, text, x, y, font_size, color});
     const status = over ? view.draw || view.winner == null ? s.draw : fill(s.won, {name: names[view.winner]})
       : active ? s.your_turn : fill(s.waiting, {name: names[view.seat]});
@@ -52,17 +53,19 @@ const gameUI = {
     });
     const last = view.history.at(-1);
     if (last) {
+      pieces.push({id: 'result', type: last.correct ? 'right' : 'wrong', board: 'background',
+        position: {x: 49, y: 393}, text: last.correct ? '✓' : '×', actions: []});
       const text = fill(last.correct ? s.hist_right : s.hist_wrong, {
         name: names[last.seat], answer: Array.from(last.answer).slice(0, 38).join(''), right: last.right,
       });
-      wrap(text, 55, 3).forEach((line, i) =>
-        label('feedback_' + i, line, 38, 382 + 20 * i, 16, last.correct ? '#9adec5' : '#ffc2aa'));
+      wrap(text, 52, 3).forEach((line, i) =>
+        label('feedback_' + i, line, 73, 382 + 20 * i, 16, last.correct ? '#9adec5' : '#ffc2aa'));
     }
     const controls = active ? [
       {id: 'answer', kind: 'text', label: s.placeholder, value: draft},
       {id: 'submit', kind: 'button', label: s.submit},
     ] : [];
-    const output = {scene: {labels, controls}, local_state: {key, draft}};
+    const output = {scene: {pieces, labels, controls}, local_state: {key, draft}};
     if (submit) output.make_move = {answer: draft.trim()};
     return output;
   },

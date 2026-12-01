@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from build_archived_abstract_games import PACKAGES
+from build_archived_abstract_games import PACKAGES, piece
 
 GAMES = {"history_trivia", "science_trivia", "geography_trivia", "general_knowledge_trivia", "movie_trivia"}
 
@@ -20,7 +20,10 @@ def rebuild(package, source):
             {"id": "score_card", "kind": "zone", "x": 23, "y": 278, "width": 554, "height": 82,
              "color": "#23324a", "line_color": "#465b77"},
         ],
-        "piece_types": {},
+        "piece_types": {
+            "right": piece("circle", 26, "#9adec5", "#19352f"),
+            "wrong": piece("circle", 26, "#ffc2aa", "#4e3030"),
+        },
         "strings": english,
         "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
     }
