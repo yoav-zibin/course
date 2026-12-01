@@ -113,6 +113,13 @@ const gameUI = {
       const names = [7, 8].filter(gate => canDeploy & (1 << (gate - 7))).map(reserveName);
       label('reserves', text('chess_reserves', {pieces: names.join(' · ')}), 22, height - 40, 17);
     }
+    if (mode === 'kamisado' && active && view.required >= 0) {
+      const color = ['brown','green','red','yellow','pink','purple','blue','orange'][view.required];
+      label('dictated', text('dictated_hint', {colour: text('colour_' + color)}), 22, height - 37, 17);
+    }
+    if (mode === 'bagh_bandi') label('captured', text('goats_captured', {count: view.captured || 0}), 22, height - 37, 17);
+    if (mode === 'fox_and_geese') label('captured', text('score_fox', {name: state.players?.[0]?.name, count: view.captured || 0}),
+      22, height - 37, 17);
     if (BOARD.placement) {
       const reserve = view.reserve || view.hand || [];
       reserve.forEach((count, i) => label('reserve_' + i, text('reserve_count', {name: state.players?.[i]?.name, count}),
@@ -149,6 +156,15 @@ const gameUI = {
             Number(field[(row - 1) * (columns - 2) + col - 1]);
         });
       }
+      if (mode === 'kamisado' && view.grid) {
+        boardState = view.grid.map(() => null);
+        view.towers?.forEach((towers, player) => towers.forEach((point, color) => {
+          boardState[point] = {player, color};
+        }));
+      }
+      if (mode === 'bagh_bandi' && view.goats) {
+        boardState = view.goats.map((count, point) => view.tigers.includes(point) ? -1 : count);
+      }
       const selectedBoard = boardIndex === local.board;
       if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);
       for (let col = 0; !geometry && col < columns; col++) {
@@ -158,6 +174,14 @@ const gameUI = {
       for (let row = 0; !geometry && row < rows; row++) {
         label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),
           table.y + row * unit + unit / 2 - 7, 14);
+      }
+      if (BOARD.links) {
+        for (const [i, [from, to]] of BOARD.links.entries()) {
+          scene.paths.push({id: 'board_link_' + i, color: '#735e4c', width: 3, points: [from, to].map(point => {
+            const pos = position(point);
+            return {x: table.x + pos.x, y: table.y + pos.y};
+          })});
+        }
       }
       if (mode === 'lattice') {
         const line = (from, to) => {
@@ -184,7 +208,7 @@ const gameUI = {
         const choosingCapture = mode === 'yote' && local.path.length === 2;
         const moving = aiming || choosingCapture;
         const jumped = choosingCapture ? (local.path[0] + local.path[1]) / 2 : -1;
-        const value = mode === 'phalanx' ? original + 1 :
+        const value = (mode === 'phalanx' || mode === 'fox_and_geese') ? original + 1 :
           moving && (point === local.path[0] || point === jumped) ? 0 :
           moving && point === local.path[1] ? boardState[local.path[0]] : original;
         if (geometry && value === '#') continue;
@@ -198,6 +222,7 @@ const gameUI = {
             (point + Math.floor(point / 4)) % 2;
           piece(`surface_${point}`, mode === 'agon' && point === 60 ? 'throne' : 'surface_' + tone, board, pos);
         }
+        if (mode === 'kamisado') piece(`tile_${point}`, 'tower_tile_' + view.grid[point], board, pos);
         if (mode === 'focus') {
           const [r, c] = BOARD.locations[point];
           piece(`surface_${point}`, (r + c) % 2 ? 'focus_dark' : 'focus_light', board, pos);
@@ -227,6 +252,14 @@ const gameUI = {
           if (mode === 'tower') {
             piece(`man_${point}`, value[0].toLowerCase() === 'a' ? 'light_man' : 'dark_man', board, pos,
               {text: (value[0] === value[0].toUpperCase() ? '◆' : '') + (value.length > 1 ? value.length : '')});
+          } else if (mode === 'kamisado') {
+            piece(`tower_${point}`, value.player === 0 ? 'dark_man' : 'light_man', board, pos);
+            piece(`tower_color_${point}`, 'tower_dot_' + value.color, board, pos, {text: String(value.color + 1)});
+          } else if (mode === 'bagh_bandi') {
+            piece(`man_${point}`, value < 0 ? 'dark_man' : 'light_man', board, pos,
+              {text: value < 0 ? '◆' : value > 1 ? String(value) : ''});
+          } else if (mode === 'fox_and_geese') {
+            piece(`man_${point}`, value === 1 ? 'dark_man' : 'light_man', board, pos, {text: value === 1 ? '◆' : ''});
           } else if (mode === 'ploy') {
             piece(`oriented_${point}`, value.o === 0 ? 'ploy_green' : 'ploy_red', board, pos, {text: value.k});
             for (const base of BOARD.directions[value.k][value.v]) {

@@ -31,6 +31,7 @@ OTHER_BOARDS = {
     "bashni": (8, 8), "halma": (10, 10), "game_of_the_amazons": (10, 10),
     "kharbaga": (5, 5), "terrace": (8, 8), "epaminondas": (14, 12), "gess": (20, 20),
     "focus": (8, 8), "yote": (6, 5), "ploy": (9, 9), "agon": (11, 11),
+    "bagh_bandi": (5, 5), "fox_and_geese": (7, 7), "kamisado": (8, 8),
 }
 DRAW_CONTROLS = {"embassy_chess": "embassy", "los_alamos_chess": "los", "three_check_chess": "three"}
 GEOMETRY = {"circular_chess": "ring", "hexagonal_chess": "hex", "agon": "hex"}
@@ -130,7 +131,7 @@ def rebuild(kind, package, source, assets):
     columns, rows = GAMES[kind]
     mode = ("draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else
             "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
-    if kind in {"gess", "focus", "yote", "ploy", "agon"}:
+    if kind in {"gess", "focus", "yote", "ploy", "agon", "bagh_bandi", "fox_and_geese", "kamisado"}:
         mode = kind
     elif kind == "epaminondas":
         mode = "phalanx"
@@ -146,7 +147,7 @@ def rebuild(kind, package, source, assets):
     tables = [{"x": 25, "y": 95}]
     if kind == "alice_chess":
         tables.append({"x": 25, "y": 95 + rows * unit + 57})
-    height = tables[-1]["y"] + board_height + (80 if kind in {"seirawan_chess", "focus", "yote", "agon"} else 56)
+    height = tables[-1]["y"] + board_height + (80 if kind in {"seirawan_chess", "focus", "yote", "agon", "kamisado", "bagh_bandi", "fox_and_geese"} else 56)
     colors = ("#e1be91", "#73515b") if mode == "draughts" else ("#dbc6a4", "#526c6b")
     if mode == "ploy":
         colors = ("#d8c8a1", "#7d826a")
@@ -157,10 +158,10 @@ def rebuild(kind, package, source, assets):
     boards = [
         {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
          "color": "#26313b", "line_color": "#26313b"},
-        *({"id": f"board_{i}", "kind": "free" if geometry or mode in {"lattice", "terrace", "focus"} else "grid", **table,
+        *({"id": f"board_{i}", "kind": "free" if geometry or mode in {"lattice", "terrace", "focus", "fox_and_geese", "bagh_bandi"} else "grid", **table,
            "width": board_width, "height": board_height,
            **({"color": "#26313b", "line_color": "#26313b"} if geometry or mode in {"terrace", "focus"} else
-              {"color": "#c6ab83", "line_color": "#735e54"} if mode == "lattice" else
+              {"color": "#c6ab83", "line_color": "#735e54"} if mode in {"lattice", "fox_and_geese", "bagh_bandi"} else
               {"rows": rows, "columns": columns, "color": colors[0], "alternate_color": colors[1],
                "line_color": "#405150"})} for i, table in enumerate(tables)),
     ]
@@ -175,6 +176,11 @@ def rebuild(kind, package, source, assets):
         "black_fairy": piece("circle", unit * 0.72, "#2d3042", "#f8e3b2"),
         "chess_piece": {"shape": "image", "width": unit * 0.92, "height": unit * 0.92},
     }
+    if mode == "kamisado":
+        colors = ("#a18168", "#81956a", "#b96a69", "#d2b870", "#c78f9b", "#977aaf", "#7296b6", "#bf9368")
+        types.update({f"tower_tile_{i}": piece("rect", unit, color) for i, color in enumerate(colors)})
+        types.update({f"tower_dot_{i}": piece("circle", unit * .38, color, "#efe4cc")
+                      for i, color in enumerate(colors)})
     if mode == "agon":
         types["throne"] = piece("hex", unit, "#d8a967", "#775f57")
     if mode == "ploy":
@@ -194,7 +200,7 @@ def rebuild(kind, package, source, assets):
             types.update({f"{prefix}_{size}": piece("circle", unit * (0.30 + size * 0.12), color, outline)
                           for size in range(1, 5)})
     selector = package["declarative_ui"]["strings"]
-    retained = sorted(key for key in selector if kind in DRAW_CONTROLS or kind == "ploy" or key.startswith("server_") or key == "title")
+    retained = sorted(key for key in selector if kind in DRAW_CONTROLS or kind in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese"} or key.startswith("server_") or key == "title")
     instructions = DRAUGHTS_INSTRUCTIONS if mode in {"draughts", "tower", "runners"} else CHESS_INSTRUCTIONS
     if mode == "amazons":
         instructions = AMAZON_INSTRUCTIONS
@@ -220,9 +226,9 @@ def rebuild(kind, package, source, assets):
             source_strings = strings
         else:
             package["translations"][loc]["client_strings"] = strings
-            if mode != "ploy":
+            if mode not in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese"}:
                 package["translations"][loc]["game_ui_rules"] = instructions[i]
-    if mode != "ploy":
+    if mode not in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese"}:
         package["ui_instructions"] = instructions[0]
     settings = {"mode": mode, "columns": columns, "rows": rows, "unit": unit,
                 "reverseRanks": mode in {"letters", "ploy"}, "tables": tables, "height": height}
@@ -232,6 +238,21 @@ def rebuild(kind, package, source, assets):
             "C": [[0, 2, 4, 6]], "L": [[0, 1, 7], [0, 2, 6], [1, 4, 7]],
             "P": [[0, 1], [1, 7], [0, 4]], "S": [[0]],
         }
+    if mode == "fox_and_geese":
+        points = re.search(r"^const POINTS = (\[.*?^\]);", package["server_code"], re.MULTILINE | re.DOTALL)[1]
+        settings["locations"] = json.loads(re.sub(r",\s*]", "]", points))
+    if mode in {"fox_and_geese", "bagh_bandi"}:
+        coords = settings.get("locations", [(r, c) for r in range(rows) for c in range(columns)])
+        links = []
+        for a, (r, c) in enumerate(coords):
+            for b in range(a + 1, len(coords)):
+                t, f = coords[b]
+                orthogonal = abs(t - r) + abs(f - c) == 1
+                diagonal = abs(t - r) == abs(f - c) == 1
+                diagonal_links = (r + c) % 2 == 0 if mode == "bagh_bandi" else all(2 <= x <= 4 for x in (r, c, t, f))
+                if orthogonal or diagonal and diagonal_links:
+                    links.append((a, b))
+        settings["links"] = links
     if mode == "focus":
         settings["locations"] = json.loads(re.search(r"^const SQ_RC = (\[.*?^\]);",
                                                          package["server_code"], re.MULTILINE | re.DOTALL)[1])
