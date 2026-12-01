@@ -4,7 +4,7 @@ import json
 
 from build_archived_abstract_games import PACKAGES, piece
 
-GAMES = {"nard": 24, "tabula": 24, "trictrac": 24, "duodecim_scripta": 36}
+GAMES = {"acey_deucey": 24, "nard": 24, "sugoroku": 24, "tabula": 24, "trictrac": 24, "duodecim_scripta": 36}
 
 
 def rebuild(kind, package, source):
@@ -12,6 +12,8 @@ def rebuild(kind, package, source):
     bottom = 180 + 96 * (points // 12)
     height = bottom + 99
     settings = {"points": points, "bottom": bottom}
+    if kind == "sugoroku":
+        settings["absolute"] = True
     english = package["declarative_ui"]["strings"]
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,

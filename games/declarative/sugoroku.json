@@ -1,0 +1,1548 @@
+{
+  "name": "Sugoroku",
+  "description": "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": true,
+  "alternative_names": [],
+  "rules": "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.",
+  "ui_instructions": "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.</p>",
+    "text": "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            -5,
+            1,
+            -3,
+            0,
+            0,
+            0,
+            5,
+            -5,
+            0,
+            0,
+            0,
+            3,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            -2
+          ],
+          "dice": [
+            4
+          ],
+          "over": false,
+          "round": 0,
+          "seat": 0,
+          "winners": []
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            -5,
+            1,
+            -3,
+            0,
+            0,
+            0,
+            5,
+            -5,
+            0,
+            0,
+            0,
+            3,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            -2
+          ],
+          "dice": [
+            4
+          ],
+          "legal": [
+            {
+              "die": 4,
+              "from": 0,
+              "to": 4
+            },
+            {
+              "die": 4,
+              "from": 6,
+              "to": 10
+            },
+            {
+              "die": 4,
+              "from": 11,
+              "to": 15
+            },
+            {
+              "die": 4,
+              "from": 16,
+              "to": 20
+            },
+            {
+              "die": 4,
+              "from": 18,
+              "to": 22
+            }
+          ],
+          "over": false,
+          "round": 0,
+          "seat": 0,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            -5,
+            1,
+            -3,
+            0,
+            0,
+            0,
+            5,
+            -5,
+            0,
+            0,
+            0,
+            3,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            -2
+          ],
+          "dice": [
+            4
+          ],
+          "legal": [],
+          "over": false,
+          "round": 0,
+          "seat": 0,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "die": 6,
+          "from": 0,
+          "to": 6
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            -5,
+            0,
+            -3,
+            0,
+            0,
+            0,
+            5,
+            -5,
+            0,
+            0,
+            0,
+            3,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            -2
+          ],
+          "dice": [
+            4,
+            6
+          ],
+          "over": false,
+          "round": 0,
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            -5,
+            0,
+            -3,
+            0,
+            0,
+            0,
+            5,
+            -5,
+            0,
+            0,
+            0,
+            3,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            -2
+          ],
+          "dice": [
+            4,
+            6
+          ],
+          "legal": [
+            {
+              "die": 4,
+              "from": 0,
+              "to": 4
+            },
+            {
+              "die": 4,
+              "from": 11,
+              "to": 15
+            },
+            {
+              "die": 4,
+              "from": 16,
+              "to": 20
+            },
+            {
+              "die": 4,
+              "from": 18,
+              "to": 22
+            },
+            {
+              "die": 6,
+              "from": 0,
+              "to": 6
+            },
+            {
+              "die": 6,
+              "from": 11,
+              "to": 17
+            },
+            {
+              "die": 6,
+              "from": 16,
+              "to": 22
+            }
+          ],
+          "over": false,
+          "round": 0,
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            -5,
+            0,
+            -3,
+            0,
+            0,
+            0,
+            5,
+            -5,
+            0,
+            0,
+            0,
+            3,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            -2
+          ],
+          "dice": [
+            4,
+            6
+          ],
+          "legal": [],
+          "over": false,
+          "round": 0,
+          "seat": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 75,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            -2,
+            -2,
+            -3,
+            0,
+            0,
+            0,
+            1,
+            -1,
+            1,
+            2,
+            0,
+            5,
+            -3,
+            0,
+            0,
+            0,
+            2,
+            1,
+            -2,
+            -2,
+            1,
+            0,
+            2,
+            0
+          ],
+          "dice": [
+            5
+          ],
+          "over": false,
+          "round": 39,
+          "seat": 1,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            -2,
+            -2,
+            -3,
+            0,
+            0,
+            0,
+            1,
+            -1,
+            1,
+            2,
+            0,
+            5,
+            -3,
+            0,
+            0,
+            0,
+            2,
+            1,
+            -2,
+            -2,
+            1,
+            0,
+            2,
+            0
+          ],
+          "dice": [
+            5
+          ],
+          "legal": [
+            {
+              "die": 5,
+              "from": 7,
+              "to": 2
+            },
+            {
+              "die": 5,
+              "from": 12,
+              "to": 7
+            },
+            {
+              "die": 5,
+              "from": 18,
+              "to": 13
+            },
+            {
+              "die": 5,
+              "from": 19,
+              "to": 14
+            }
+          ],
+          "over": false,
+          "round": 39,
+          "seat": 1,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            -2,
+            -2,
+            -3,
+            0,
+            0,
+            0,
+            1,
+            -1,
+            1,
+            2,
+            0,
+            5,
+            -3,
+            0,
+            0,
+            0,
+            2,
+            1,
+            -2,
+            -2,
+            1,
+            0,
+            2,
+            0
+          ],
+          "dice": [
+            5
+          ],
+          "legal": [],
+          "over": false,
+          "round": 39,
+          "seat": 1,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "die": 5,
+          "from": 12,
+          "to": 7
+        },
+        "name": "intermediate move",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            -2,
+            -2,
+            -3,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            2,
+            0,
+            5,
+            -4,
+            0,
+            0,
+            0,
+            2,
+            1,
+            -2,
+            -2,
+            1,
+            0,
+            2,
+            0
+          ],
+          "dice": [
+            5,
+            5
+          ],
+          "over": false,
+          "round": 39,
+          "seat": 1,
+          "winners": []
+        },
+        "view_of_mover": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            -2,
+            -2,
+            -3,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            2,
+            0,
+            5,
+            -4,
+            0,
+            0,
+            0,
+            2,
+            1,
+            -2,
+            -2,
+            1,
+            0,
+            2,
+            0
+          ],
+          "dice": [
+            5,
+            5
+          ],
+          "legal": [
+            {
+              "die": 5,
+              "from": 12,
+              "to": 7
+            },
+            {
+              "die": 5,
+              "from": 18,
+              "to": 13
+            },
+            {
+              "die": 5,
+              "from": 19,
+              "to": 14
+            }
+          ],
+          "over": false,
+          "round": 39,
+          "seat": 1,
+          "winners": []
+        },
+        "view_of_other": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            -2,
+            -2,
+            -3,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            2,
+            0,
+            5,
+            -4,
+            0,
+            0,
+            0,
+            2,
+            1,
+            -2,
+            -2,
+            1,
+            0,
+            2,
+            0
+          ],
+          "dice": [
+            5,
+            5
+          ],
+          "legal": [],
+          "over": false,
+          "round": 39,
+          "seat": 1,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 150,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u2": 0
+        },
+        "expected_state": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            -5,
+            -5,
+            -4,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            4,
+            2,
+            2
+          ],
+          "dice": [],
+          "over": true,
+          "round": 77,
+          "seat": 1,
+          "winners": [
+            1
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            -5,
+            -5,
+            -4,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            4,
+            2,
+            2
+          ],
+          "dice": [],
+          "legal": [],
+          "over": true,
+          "round": 77,
+          "seat": 1,
+          "winners": [
+            1
+          ]
+        },
+        "expected_view_of_other": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            -5,
+            -5,
+            -4,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            4,
+            2,
+            2
+          ],
+          "dice": [],
+          "legal": [],
+          "over": true,
+          "round": 77,
+          "seat": 1,
+          "winners": [
+            1
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "die": 2,
+          "from": 6,
+          "to": 4
+        },
+        "name": "terminal move",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            -5,
+            -5,
+            -4,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            4,
+            2,
+            2
+          ],
+          "dice": [
+            2
+          ],
+          "over": false,
+          "round": 77,
+          "seat": 1,
+          "winners": []
+        },
+        "view_of_mover": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            -5,
+            -5,
+            -4,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            4,
+            2,
+            2
+          ],
+          "dice": [
+            2
+          ],
+          "legal": [
+            {
+              "die": 2,
+              "from": 2,
+              "to": 0
+            },
+            {
+              "die": 2,
+              "from": 6,
+              "to": 4
+            }
+          ],
+          "over": false,
+          "round": 77,
+          "seat": 1,
+          "winners": []
+        },
+        "view_of_other": {
+          "bar": [
+            0,
+            0
+          ],
+          "board": [
+            -5,
+            -5,
+            -4,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            4,
+            2,
+            2
+          ],
+          "dice": [
+            2
+          ],
+          "legal": [],
+          "over": false,
+          "round": 77,
+          "seat": 1,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u2"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "die": {
+              "maximum": 6,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "from": {
+              "maximum": 23,
+              "minimum": -1,
+              "type": "integer"
+            },
+            "to": {
+              "maximum": 23,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "die"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "pass": {
+              "const": true
+            }
+          },
+          "required": [
+            "pass"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bar": {
+          "items": {
+            "maximum": 15,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "board": {
+          "items": {
+            "maximum": 15,
+            "minimum": -15,
+            "type": "integer"
+          },
+          "maxItems": 24,
+          "type": "array"
+        },
+        "dice": {
+          "items": {
+            "maximum": 6,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "round": {
+          "maximum": 199,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "board",
+        "bar",
+        "seat",
+        "dice",
+        "round",
+        "winners",
+        "over"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bar": {
+          "items": {
+            "maximum": 15,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "board": {
+          "items": {
+            "maximum": 15,
+            "minimum": -15,
+            "type": "integer"
+          },
+          "maxItems": 24,
+          "type": "array"
+        },
+        "dice": {
+          "items": {
+            "maximum": 6,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "legal": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "die": {
+                "maximum": 6,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "from": {
+                "maximum": 23,
+                "minimum": -1,
+                "type": "integer"
+              },
+              "to": {
+                "maximum": 23,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "die"
+            ],
+            "type": "object"
+          },
+          "maxItems": 30,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "round": {
+          "maximum": 199,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "board",
+        "bar",
+        "seat",
+        "dice",
+        "round",
+        "winners",
+        "over",
+        "legal"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "function steps(s,dice){\n  const i=s.seat, sign=i===0?1:-1, start=i===0?-1:24;\n  const moves=[];\n  for(const die of new Set(dice)){\n    for(let from=-1;from<24;from++){\n      if(s.bar[i]?from!==-1:from<0||s.board[from]*sign<=0)continue;\n      const to=(from<0?start:from)+die*sign;\n      if(to>=0&&to<24&&s.board[to]*sign>=-1)moves.push({from,to,die});\n    }\n  }\n  return moves;\n}\nfunction after(s,m){\n  const board=[...s.board],bar=[...s.bar],sign=s.seat===0?1:-1;\n  if(m.from<0)bar[s.seat]--;\n  else board[m.from]-=sign;\n  if(board[m.to]===-sign){board[m.to]=0;bar[1-s.seat]++;}\n  board[m.to]+=sign;\n  const dice=[...s.dice];dice.splice(dice.indexOf(m.die),1);\n  return {...s,board,bar,dice};\n}\nfunction legal(s){\n  const options=steps(s,s.dice);\n  if(s.dice.length<2)return options;\n  const both=options.filter(m=>{const n=after(s,m);return steps(n,n.dice).length>0;});\n  if(both.length)return both;\n  const high=Math.max(0,...options.map(m=>m.die));\n  return options.filter(m=>m.die===high);\n}\nfunction won(s){\n  const sign=s.seat===0?1:-1, own=s.seat===0?s.board.slice(18):s.board.slice(0,6);\n  if(own.reduce((n,c)=>n+Math.max(0,c*sign),0)===15)return true;\n  return s.bar[1-s.seat]>0&&s.board.some((_,index)=>index<=18&&\n    s.board.slice(index,index+6).every(c=>c*sign>=2));\n}\nfunction roll(s, ctx) {\n  s.dice = Array.from({length: 2}, () => 1 + Math.floor(ctx.random() * 6));\n}\nfunction finish(state,ctx){\n  state.over=true;\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n  const paid=winners.length?winners:humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n    Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n  newMatch(ctx){\n    const board=Array(24).fill(0);\n    for(const [i,count] of [[0,2],[11,5],[16,3],[18,5]]){board[i]=count;board[23-i]=-count;}\n    const state={board,bar:[0,0],seat:0,dice:[],round:0,winners:[],over:false};\n    roll(state,ctx);\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n    if(!m||s.over||ctx.players[s.seat].id!==id)fail();\n    const options=legal(s);\n    let state={...s};\n    if(m.pass===true&&Object.keys(m).length===1&&!options.length){\n      state.dice=[];\n    }else{\n      if(Object.keys(m).length!==3||!options.some(move=>move.from===m.from&&move.to===m.to&&move.die===m.die))fail();\n      state=after(s,m);\n      if(won(state)){state.winners=[s.seat];return finish(state,ctx);}\n    }\n    if(!state.dice.length){\n      if(state.round===199)return finish(state,ctx);\n      state.round++;\n      state.seat=1-s.seat;\n      roll(state,ctx);\n    }\n    return {state,turn:[ctx.players[state.seat].id]};\n  },\n  viewFor(s,id,ctx){\n    const visible=s;\n    return {...visible,legal:!s.over&&ctx.players[s.seat].id===id?legal(s):[]};\n  },\n  computerMove(s){\n    const options=legal(s);\n    const sign=s.seat===0?1:-1;\n    const score=m=>Number(won(after(s,m)))*1000+m.die+\n      (s.board[m.to]===-sign?9:s.board[m.to]===sign?4:0)+\n      (m.from<0?15:0)+(s.board[m.from]===sign?3:0);\n    return options.sort((a,b)=>score(b)-score(a))[0]??{pass:true};\n  },\n  randomMove(s,id,ctx){\n    const options=legal(s);\n    return options[Math.floor(ctx.random()*options.length)]??{pass:true};\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Sugoroku",
+      "short_description": "بان سوغوروكو. استخدم كل نرد مرة حتى عند التساوي. أرسل قطعة الخصم المنفردة إلى الحاجز وأعد قطعك منه أولاً. تفوز بإيصال خمس عشرة قطعة إلى البيت أو إغلاق ست نقاط متتالية وقطعة للخصم على الحاجز. تعادل بعد 200 دور.",
+      "game_logic_rules": "بان سوغوروكو. استخدم كل نرد مرة حتى عند التساوي. أرسل قطعة الخصم المنفردة إلى الحاجز وأعد قطعك منه أولاً. تفوز بإيصال خمس عشرة قطعة إلى البيت أو إغلاق ست نقاط متتالية وقطعة للخصم على الحاجز. تعادل بعد 200 دور.",
+      "game_ui_rules": "بان سوغوروكو. استخدم كل نرد مرة حتى عند التساوي. أرسل قطعة الخصم المنفردة إلى الحاجز وأعد قطعك منه أولاً. تفوز بإيصال خمس عشرة قطعة إلى البيت أو إغلاق ست نقاط متتالية وقطعة للخصم على الحاجز. تعادل بعد 200 دور.",
+      "tutorial_strings": {
+        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "بان سوغوروكو. استخدم كل نرد مرة حتى عند التساوي. أرسل قطعة الخصم المنفردة إلى الحاجز وأعد قطعك منه أولاً. تفوز بإيصال خمس عشرة قطعة إلى البيت أو إغلاق ست نقاط متتالية وقطعة للخصم على الحاجز. تعادل بعد 200 دور."
+      },
+      "client_strings": {
+        "cards": "البطاقات: {cards}",
+        "pass": "مرر",
+        "pile": "الكومة: {cards}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "tie": "تعادل",
+        "title": "Sugoroku",
+        "turn": "دور {name}",
+        "winners": "الفائز: {names}",
+        "your_move": "دورك.",
+        "waiting_for": "في انتظار {name}.",
+        "bar_word": "الحاجز",
+        "off_word": "خارج",
+        "bonus_label": "مكافأة {n}×4",
+        "move_label": "{from}→{to} [{die}]",
+        "pass_word": "مرر",
+        "draw": "تعادل",
+        "wins": "الفائز: {name}"
+      }
+    },
+    "de": {
+      "display_name": "Sugoroku",
+      "short_description": "Ban-Sugoroku. Nutze jeden Würfel einmal, auch beim Pasch. Schlage einzelne gegnerische Steine auf die Bar und setze eigene Steine von dort zuerst ein. Bringe alle fünfzehn heim oder sperre sechs Punkte in Folge bei einem Gegner auf der Bar. Remis nach 200 Zügen.",
+      "game_logic_rules": "Ban-Sugoroku. Nutze jeden Würfel einmal, auch beim Pasch. Schlage einzelne gegnerische Steine auf die Bar und setze eigene Steine von dort zuerst ein. Bringe alle fünfzehn heim oder sperre sechs Punkte in Folge bei einem Gegner auf der Bar. Remis nach 200 Zügen.",
+      "game_ui_rules": "Ban-Sugoroku. Nutze jeden Würfel einmal, auch beim Pasch. Schlage einzelne gegnerische Steine auf die Bar und setze eigene Steine von dort zuerst ein. Bringe alle fünfzehn heim oder sperre sechs Punkte in Folge bei einem Gegner auf der Bar. Remis nach 200 Zügen.",
+      "tutorial_strings": {
+        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "Ban-Sugoroku. Nutze jeden Würfel einmal, auch beim Pasch. Schlage einzelne gegnerische Steine auf die Bar und setze eigene Steine von dort zuerst ein. Bringe alle fünfzehn heim oder sperre sechs Punkte in Folge bei einem Gegner auf der Bar. Remis nach 200 Zügen."
+      },
+      "client_strings": {
+        "cards": "Karten: {cards}",
+        "pass": "Passen",
+        "pile": "Stapel: {cards}",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "tie": "Unentschieden",
+        "title": "Sugoroku",
+        "turn": "{name} ist am Zug",
+        "winners": "Gewonnen: {names}",
+        "your_move": "Du bist dran.",
+        "waiting_for": "Warten auf {name}.",
+        "bar_word": "Bar",
+        "off_word": "raus",
+        "bonus_label": "Bonus {n}×4",
+        "move_label": "{from}→{to} [{die}]",
+        "pass_word": "Passen",
+        "draw": "Unentschieden",
+        "wins": "Gewonnen: {name}"
+      }
+    },
+    "es": {
+      "display_name": "Sugoroku",
+      "short_description": "Ban-sugoroku. Mueve tus fichas usando cada dado una vez, incluso dobles. Envía a la barra una ficha rival solitaria y reincorpora primero tus fichas de la barra. Gana llevando quince a casa o cerrando seis puntos seguidos con un rival en la barra. Tablas tras 200 turnos.",
+      "game_logic_rules": "Ban-sugoroku. Mueve tus fichas usando cada dado una vez, incluso dobles. Envía a la barra una ficha rival solitaria y reincorpora primero tus fichas de la barra. Gana llevando quince a casa o cerrando seis puntos seguidos con un rival en la barra. Tablas tras 200 turnos.",
+      "game_ui_rules": "Ban-sugoroku. Mueve tus fichas usando cada dado una vez, incluso dobles. Envía a la barra una ficha rival solitaria y reincorpora primero tus fichas de la barra. Gana llevando quince a casa o cerrando seis puntos seguidos con un rival en la barra. Tablas tras 200 turnos.",
+      "tutorial_strings": {
+        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "Ban-sugoroku. Mueve tus fichas usando cada dado una vez, incluso dobles. Envía a la barra una ficha rival solitaria y reincorpora primero tus fichas de la barra. Gana llevando quince a casa o cerrando seis puntos seguidos con un rival en la barra. Tablas tras 200 turnos."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "pass": "Pasar",
+        "pile": "Pila: {cards}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "tie": "Empate",
+        "title": "Sugoroku",
+        "turn": "Turno de {name}",
+        "winners": "Gana: {names}",
+        "your_move": "Tu turno.",
+        "waiting_for": "Esperando a {name}.",
+        "bar_word": "barra",
+        "off_word": "fuera",
+        "bonus_label": "bono {n}×4",
+        "move_label": "{from}→{to} [{die}]",
+        "pass_word": "Pasar",
+        "draw": "Empate",
+        "wins": "Gana: {name}"
+      }
+    },
+    "fr": {
+      "display_name": "Sugoroku",
+      "short_description": "Ban-sugoroku. Utilisez chaque dé une seule fois, même les doubles. Envoyez un pion adverse isolé sur la barre et rentrez vos pions barrés en priorité. Gagnez en ramenant les quinze pions ou en bloquant six points consécutifs avec un adversaire sur la barre. Nulle après 200 tours.",
+      "game_logic_rules": "Ban-sugoroku. Utilisez chaque dé une seule fois, même les doubles. Envoyez un pion adverse isolé sur la barre et rentrez vos pions barrés en priorité. Gagnez en ramenant les quinze pions ou en bloquant six points consécutifs avec un adversaire sur la barre. Nulle après 200 tours.",
+      "game_ui_rules": "Ban-sugoroku. Utilisez chaque dé une seule fois, même les doubles. Envoyez un pion adverse isolé sur la barre et rentrez vos pions barrés en priorité. Gagnez en ramenant les quinze pions ou en bloquant six points consécutifs avec un adversaire sur la barre. Nulle après 200 tours.",
+      "tutorial_strings": {
+        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "Ban-sugoroku. Utilisez chaque dé une seule fois, même les doubles. Envoyez un pion adverse isolé sur la barre et rentrez vos pions barrés en priorité. Gagnez en ramenant les quinze pions ou en bloquant six points consécutifs avec un adversaire sur la barre. Nulle après 200 tours."
+      },
+      "client_strings": {
+        "cards": "Cartes : {cards}",
+        "pass": "Passer",
+        "pile": "Pile : {cards}",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "tie": "Égalité",
+        "title": "Sugoroku",
+        "turn": "Tour de {name}",
+        "winners": "Victoire : {names}",
+        "your_move": "À vous de jouer.",
+        "waiting_for": "En attente de {name}.",
+        "bar_word": "barre",
+        "off_word": "dehors",
+        "bonus_label": "bonus {n}×4",
+        "move_label": "{from}→{to} [{die}]",
+        "pass_word": "Passer",
+        "draw": "Égalité",
+        "wins": "Victoire : {name}"
+      }
+    },
+    "hi": {
+      "display_name": "Sugoroku",
+      "short_description": "बान सुगोरोकू। हर पासे का एक बार उपयोग करें, समान अंक होने पर भी। अकेले विरोधी मोहरे को बार पर भेजें और अपने बार वाले मोहरे पहले लौटाएँ। सभी पंद्रह मोहरे घर पहुँचाएँ या विरोधी के बार पर रहते छह लगातार स्थान रोकें। 200 दौर के बाद बराबरी।",
+      "game_logic_rules": "बान सुगोरोकू। हर पासे का एक बार उपयोग करें, समान अंक होने पर भी। अकेले विरोधी मोहरे को बार पर भेजें और अपने बार वाले मोहरे पहले लौटाएँ। सभी पंद्रह मोहरे घर पहुँचाएँ या विरोधी के बार पर रहते छह लगातार स्थान रोकें। 200 दौर के बाद बराबरी।",
+      "game_ui_rules": "बान सुगोरोकू। हर पासे का एक बार उपयोग करें, समान अंक होने पर भी। अकेले विरोधी मोहरे को बार पर भेजें और अपने बार वाले मोहरे पहले लौटाएँ। सभी पंद्रह मोहरे घर पहुँचाएँ या विरोधी के बार पर रहते छह लगातार स्थान रोकें। 200 दौर के बाद बराबरी।",
+      "tutorial_strings": {
+        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "बान सुगोरोकू। हर पासे का एक बार उपयोग करें, समान अंक होने पर भी। अकेले विरोधी मोहरे को बार पर भेजें और अपने बार वाले मोहरे पहले लौटाएँ। सभी पंद्रह मोहरे घर पहुँचाएँ या विरोधी के बार पर रहते छह लगातार स्थान रोकें। 200 दौर के बाद बराबरी।"
+      },
+      "client_strings": {
+        "cards": "पत्ते: {cards}",
+        "pass": "पास",
+        "pile": "ढेर: {cards}",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "tie": "बराबरी",
+        "title": "Sugoroku",
+        "turn": "{name} की बारी",
+        "winners": "विजेता: {names}",
+        "your_move": "आपकी बारी।",
+        "waiting_for": "{name} की प्रतीक्षा है।",
+        "bar_word": "बार",
+        "off_word": "बाहर",
+        "bonus_label": "बोनस {n}×4",
+        "move_label": "{from}→{to} [{die}]",
+        "pass_word": "पास",
+        "draw": "बराबरी",
+        "wins": "विजेता: {name}"
+      }
+    },
+    "pt": {
+      "display_name": "Sugoroku",
+      "short_description": "Ban-sugoroku. Usa cada dado uma vez, mesmo em duplos. Manda uma peça adversária isolada para a barra e reentra primeiro com as peças da barra. Vence ao levar quinze peças para casa ou bloquear seis pontos seguidos com um rival na barra. Empate após 200 turnos.",
+      "game_logic_rules": "Ban-sugoroku. Usa cada dado uma vez, mesmo em duplos. Manda uma peça adversária isolada para a barra e reentra primeiro com as peças da barra. Vence ao levar quinze peças para casa ou bloquear seis pontos seguidos com um rival na barra. Empate após 200 turnos.",
+      "game_ui_rules": "Ban-sugoroku. Usa cada dado uma vez, mesmo em duplos. Manda uma peça adversária isolada para a barra e reentra primeiro com as peças da barra. Vence ao levar quinze peças para casa ou bloquear seis pontos seguidos com um rival na barra. Empate após 200 turnos.",
+      "tutorial_strings": {
+        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "Ban-sugoroku. Usa cada dado uma vez, mesmo em duplos. Manda uma peça adversária isolada para a barra e reentra primeiro com as peças da barra. Vence ao levar quinze peças para casa ou bloquear seis pontos seguidos com um rival na barra. Empate após 200 turnos."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "pass": "Passar",
+        "pile": "Pilha: {cards}",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "tie": "Empate",
+        "title": "Sugoroku",
+        "turn": "Vez de {name}",
+        "winners": "Vitória: {names}",
+        "your_move": "Sua vez.",
+        "waiting_for": "Aguardando {name}.",
+        "bar_word": "barra",
+        "off_word": "fora",
+        "bonus_label": "bónus {n}×4",
+        "move_label": "{from}→{to} [{die}]",
+        "pass_word": "Passar",
+        "draw": "Empate",
+        "wins": "Vitória: {name}"
+      }
+    },
+    "zh": {
+      "display_name": "Sugoroku",
+      "short_description": "盘双六。每枚骰子只用一次，即使掷出对子。落在对手单枚棋子处会把它打到栏上。栏上的棋子优先入场。十五枚棋子全到家，或对手在栏上时封住连续六格，即获胜。200 回合后和局。",
+      "game_logic_rules": "盘双六。每枚骰子只用一次，即使掷出对子。落在对手单枚棋子处会把它打到栏上。栏上的棋子优先入场。十五枚棋子全到家，或对手在栏上时封住连续六格，即获胜。200 回合后和局。",
+      "game_ui_rules": "盘双六。每枚骰子只用一次，即使掷出对子。落在对手单枚棋子处会把它打到栏上。栏上的棋子优先入场。十五枚棋子全到家，或对手在栏上时封住连续六格，即获胜。200 回合后和局。",
+      "tutorial_strings": {
+        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "盘双六。每枚骰子只用一次，即使掷出对子。落在对手单枚棋子处会把它打到栏上。栏上的棋子优先入场。十五枚棋子全到家，或对手在栏上时封住连续六格，即获胜。200 回合后和局。"
+      },
+      "client_strings": {
+        "cards": "手牌：{cards}",
+        "pass": "退出竞拍",
+        "pile": "牌堆：{cards}",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "tie": "平局",
+        "title": "Sugoroku",
+        "turn": "轮到 {name}",
+        "winners": "获胜：{names}",
+        "your_move": "轮到你了。",
+        "waiting_for": "等待{name}。",
+        "bar_word": "栏",
+        "off_word": "出",
+        "bonus_label": "奖励 {n}×4",
+        "move_label": "{from}→{to} [{die}]",
+        "pass_word": "退出竞拍",
+        "draw": "平局",
+        "wins": "获胜：{name}"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 626,
+      "height": 471
+    },
+    "boards": [
+      {
+        "id": "frame",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 626,
+        "height": 471,
+        "color": "#39262a",
+        "line_color": "#39262a"
+      },
+      {
+        "id": "inlay",
+        "kind": "zone",
+        "x": 19,
+        "y": 162,
+        "width": 587,
+        "height": 196,
+        "color": "#5e3b37",
+        "line_color": "#ad7856"
+      }
+    ],
+    "piece_types": {
+      "checker_0": {
+        "shape": "circle",
+        "width": 34,
+        "height": 34,
+        "color": "#ffe1ab",
+        "font_size": 20,
+        "text_color": "#402526"
+      },
+      "checker_1": {
+        "shape": "circle",
+        "width": 34,
+        "height": 34,
+        "color": "#7cc5bd",
+        "font_size": 20,
+        "text_color": "#182c33"
+      },
+      "felt_dark": {
+        "shape": "rect",
+        "width": 45,
+        "height": 79,
+        "color": "#6b4843",
+        "font_size": 27,
+        "text_color": "#231f27"
+      },
+      "felt_light": {
+        "shape": "rect",
+        "width": 45,
+        "height": 79,
+        "color": "#80584b",
+        "font_size": 27,
+        "text_color": "#231f27"
+      },
+      "well": {
+        "shape": "rect",
+        "width": 42,
+        "height": 42,
+        "color": "#664840",
+        "font_size": 25,
+        "text_color": "#fff5de"
+      },
+      "die": {
+        "shape": "dice",
+        "width": 39,
+        "height": 39,
+        "color": "#fff0d1"
+      }
+    },
+    "strings": {
+      "title": "Sugoroku",
+      "pass": "Pass",
+      "cards": "Cards: {cards}",
+      "pile": "Pile: {cards}",
+      "turn": "Player {name}'s turn",
+      "tie": "Draw",
+      "winners": "{names} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "your_move": "Your move.",
+      "waiting_for": "Waiting for {name}.",
+      "bar_word": "bar",
+      "off_word": "off",
+      "bonus_label": "bonus {n}×4",
+      "move_label": "{from}→{to} [{die}]",
+      "pass_word": "Pass",
+      "draw": "Draw",
+      "wins": "{name} wins"
+    },
+    "ui_code": "const BOARD = {\"points\": 24, \"bottom\": 372, \"absolute\": true};\nconst WORDS = {\"title\": \"Sugoroku\", \"pass\": \"Pass\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"tie\": \"Draw\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"bar_word\": \"bar\", \"off_word\": \"off\", \"bonus_label\": \"bonus {n}×4\", \"move_label\": \"{from}→{to} [{die}]\", \"pass_word\": \"Pass\", \"draw\": \"Draw\", \"wins\": \"{name} wins\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg] ?? ''));\n    const active = state.status === 'ongoing' && state.acting_for_player_index === view.seat && !state.replay;\n    const options = active ? view.options ?? (view.legal.length ? view.legal : [{pass: true}]) : [];\n    const key = (state.move_count ?? view.plies_left) + ':' + view.seat;\n    let selected = active && previous?.key === key ? previous.origin : null;\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const moves = new Map();\n    const origins = new Set(options.filter(option => option.from !== undefined).map(option => option.from));\n    const toPoint = (seat, progress) => progress < 0 ? BOARD.points + seat :\n      progress === BOARD.points ? BOARD.points + 2 + seat :\n      BOARD.absolute || seat === 0 ? progress : BOARD.points - 1 - progress;\n    const at = point => {\n      const track = Math.floor(point / 12);\n      const lane = point % 12;\n      return {x: 49 + 48 * (track % 2 ? 11 - lane : lane), y: 214 + 96 * track};\n    };\n    const originName = point => point === -2 ? t('reserve_word') : point === -1 ? t('bar_word') :\n      String(toPoint(view.seat, point) + 1);\n    const destName = point => point === BOARD.points ? t('off_word') : originName(point);\n    const names = [0, 1].map(seat => Array.from(state.players[seat]?.name || String(seat + 1)).slice(0, 15).join(''));\n    const label = (id, text, x, y, font_size, color = '#fff5de') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, position, text) =>\n      scene.pieces.push({id, type, board: 'frame', position, text, actions: []});\n    const control = (id, label, move) => {\n      scene.controls.push({id, kind: 'button', label});\n      moves.set(id, move);\n    };\n    if (event?.type === 'tap' && event.id.startsWith('race_from_')) {\n      const origin = Number(event.id.slice('race_from_'.length));\n      if (origins.has(origin)) selected = selected === origin ? null : origin;\n    }\n    const highlights = (id, position, aria_label) => scene.targets.push({\n      id, board: 'frame', position, aria_label, color: '#f1c783',\n      hit_area: {x: -20, y: -28, width: 40, height: 56},\n    });\n    label('title', t('title'), 24, 18, 28);\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    label('status', view.over ? view.draw || winner == null ? t('draw') :\n      t('wins', {name: names[winner], score: view.score}) : active ? t('your_move') :\n      t('waiting_for', {name: names[view.seat]}), 24, 56, 19, '#aedbce');\n    [0, 1].forEach(seat => {\n      const start = seat * 306;\n      piece('seat_' + seat, 'checker_' + seat, {x: 40 + start, y: 114});\n      label('name_' + seat, names[seat], 67 + start, 104, 19);\n      if (view.reserve) {\n        const position = {x: 258 + start, y: 114};\n        piece('reserve_' + seat, 'well', position, String(view.reserve[seat]));\n        label('reserve_label_' + seat, t('reserve_word'), position.x - 26, 137, 14);\n      }\n    });\n    for (let point = 0; point < BOARD.points; point++) {\n      const position = at(point);\n      piece('point_' + point, point % 2 ? 'felt_light' : 'felt_dark', position);\n      label('point_no_' + point, String(point + 1), position.x - (point >= 9 ? 10 : 5), position.y - 38, 15);\n      [0, 1].forEach(seat => {\n        const count = BOARD.absolute ? Math.max(0, view.board[point] * (seat ? -1 : 1)) :\n          view.pos[seat][seat ? BOARD.points - 1 - point : point];\n        if (count) {\n          const top = Math.min(count, 3);\n          for (let i = 0; i < top; i++) piece('checker_' + seat + '_' + point + '_' + i, 'checker_' + seat,\n            {x: position.x, y: position.y + 14 - i * 9}, i === top - 1 && count > 1 ? String(count) : undefined);\n        }\n      });\n    }\n    const barAt = seat => ({x: 69 + 406 * seat, y: BOARD.bottom + 36});\n    const offAt = seat => ({x: 138 + 408 * seat, y: BOARD.bottom + 36});\n    const originAt = origin => origin === -2 ? {x: 258 + 306 * view.seat, y: 114} :\n      origin === -1 ? barAt(view.seat) : at(toPoint(view.seat, origin));\n    [0, 1].forEach(seat => {\n      piece('bar_' + seat, 'well', barAt(seat), String(view.bar[seat]));\n      label('bar_label_' + seat, t('bar_word'), barAt(seat).x - 17, BOARD.bottom + 62, 15);\n      if (view.off) {\n        piece('off_' + seat, 'well', offAt(seat), String(view.off[seat]));\n        label('off_label_' + seat, t('off_word'), offAt(seat).x - 16, BOARD.bottom + 62, 15);\n      }\n    });\n    view.dice.forEach((value, i) => scene.pieces.push({\n      id: 'die_' + i, type: 'die', board: 'frame', position: {x: 222 + 53 * i, y: BOARD.bottom + 40},\n      die_value: value, actions: [],\n    }));\n    const destinations = new Set(options.filter(move => move.from === selected).map(move => move.to));\n    for (const origin of origins) {\n      if (!destinations.has(origin)) highlights('race_from_' + origin,\n        originAt(origin), originName(origin));\n    }\n    if (view.opening?.some(die => die !== null) && view.phase !== 'play') {\n      label('opening', t('opening_result', {a: view.opening[0] ?? '—', b: view.opening[1] ?? '—'}),\n        205, BOARD.bottom + 35, 16);\n    }\n    for (const move of options) {\n      if (move.pass) control('pass', t('pass_word'), move);\n      else if (move.prepare) control('prepare', t('prepare'), move);\n      else if (move.roll) control('roll', t('roll'), move);\n      else if (move.bonus) control('bonus_' + move.bonus, t('bonus_label', {n: move.bonus}), move);\n      else if (move.from === selected) {\n        const id = 'race_to_' + move.to + '_' + move.die;\n        const label = t('move_label', {from: originName(move.from), to: destName(move.to), die: move.die});\n        const ambiguous = options.some(other => other.from === move.from && other.to === move.to && other.die !== move.die);\n        if (ambiguous) control(id, label, move);\n        else {\n          highlights(id, move.to === BOARD.points ? offAt(view.seat) : at(toPoint(view.seat, move.to)), label);\n          moves.set(id, move);\n        }\n      }\n    }\n    const move = active && event?.type === 'tap' ? moves.get(event.id) : null;\n    if (selected !== null && !move) {\n      const position = originAt(selected);\n      scene.paths = [{id: 'selected', points: [{x: position.x - 15, y: position.y + 28},\n        {x: position.x + 15, y: position.y + 28}], width: 4, color: '#f1c783'}];\n    }\n    return {scene, local_state: {key, origin: selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "motion": {
+      "move_ms": 200,
+      "turn_pause_ms": 0
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-sugoroku"
+}
