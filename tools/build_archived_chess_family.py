@@ -30,10 +30,10 @@ NUMERIC_CHESS = {
 OTHER_BOARDS = {
     "bashni": (8, 8), "halma": (10, 10), "game_of_the_amazons": (10, 10),
     "kharbaga": (5, 5), "terrace": (8, 8), "epaminondas": (14, 12), "gess": (20, 20),
-    "focus": (8, 8), "yote": (6, 5),
+    "focus": (8, 8), "yote": (6, 5), "ploy": (9, 9), "agon": (11, 11),
 }
 DRAW_CONTROLS = {"embassy_chess": "embassy", "los_alamos_chess": "los", "three_check_chess": "three"}
-GEOMETRY = {"circular_chess": "ring", "hexagonal_chess": "hex"}
+GEOMETRY = {"circular_chess": "ring", "hexagonal_chess": "hex", "agon": "hex"}
 GAMES = {**DRAUGHTS, **LETTER_CHESS, **NUMERIC_CHESS, **OTHER_BOARDS}
 TEXT = {
     **{key: BOARD_STRINGS[key] for key in ("board_turn", "board_wait", "board_wins", "board_draw", "board_finished")},
@@ -66,6 +66,23 @@ SEIRAWAN_TEXT = {
                    "Posicionar {piece}", "部署{piece}", "{piece} उतारें", "انشر {piece}"),
     "chess_reserves": ("Reserves · {pieces}", "Reserva · {pieces}", "Réserve · {pieces}", "Reserve · {pieces}",
                        "Reserva · {pieces}", "后备 · {pieces}", "आरक्षित मोहरे · {pieces}", "الاحتياط · {pieces}"),
+}
+AGON_TEXT = {
+    "enter_guard": ("Return a guard", "Volver con un guardia", "Rentrer un garde", "Wache einsetzen",
+                    "Voltar com um guarda", "放回卫兵", "रक्षक वापस रखें", "أعد حارسًا"),
+    "enter_queen": ("Return the queen", "Volver con la reina", "Rentrer la reine", "Dame einsetzen",
+                    "Voltar com a rainha", "放回女王", "रानी वापस रखें", "أعد الملكة"),
+    "removed_agon": ("{name} · Guards {guards} · Queen {queen}", "{name} · Guardias {guards} · Reina {queen}",
+                      "{name} · Gardes {guards} · Reine {queen}", "{name} · Wachen {guards} · Dame {queen}",
+                      "{name} · Guardas {guards} · Rainha {queen}", "{name} · 卫兵 {guards} · 女王 {queen}",
+                      "{name} · रक्षक {guards} · रानी {queen}", "{name} · الحراس {guards} · الملكة {queen}"),
+}
+ROTATION_TEXT = {
+    "ploy_turn": ("Rotate {degrees}°", "Girar {degrees}°", "Tourner de {degrees}°", "Um {degrees}° drehen",
+                  "Girar {degrees}°", "旋转 {degrees}°", "{degrees}° घुमाएँ", "أدر {degrees}°"),
+    "ploy_move_turn": ("Move and rotate {degrees}°", "Mover y girar {degrees}°", "Déplacer et tourner de {degrees}°",
+                       "Ziehen und um {degrees}° drehen", "Mover e girar {degrees}°", "移动并旋转 {degrees}°",
+                       "चलें और {degrees}° घुमाएँ", "حرّك وأدر {degrees}°"),
 }
 PLACEMENT_TEXT = {
     "reserve_count": ("{name} · Reserve {count}", "{name} · Reserva {count}", "{name} · Réserve {count}",
@@ -113,7 +130,7 @@ def rebuild(kind, package, source, assets):
     columns, rows = GAMES[kind]
     mode = ("draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else
             "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
-    if kind in {"gess", "focus", "yote"}:
+    if kind in {"gess", "focus", "yote", "ploy", "agon"}:
         mode = kind
     elif kind == "epaminondas":
         mode = "phalanx"
@@ -129,8 +146,10 @@ def rebuild(kind, package, source, assets):
     tables = [{"x": 25, "y": 95}]
     if kind == "alice_chess":
         tables.append({"x": 25, "y": 95 + rows * unit + 57})
-    height = tables[-1]["y"] + board_height + (80 if kind in {"seirawan_chess", "focus", "yote"} else 56)
+    height = tables[-1]["y"] + board_height + (80 if kind in {"seirawan_chess", "focus", "yote", "agon"} else 56)
     colors = ("#e1be91", "#73515b") if mode == "draughts" else ("#dbc6a4", "#526c6b")
+    if mode == "ploy":
+        colors = ("#d8c8a1", "#7d826a")
     if mode == "amazons":
         colors = ("#dccaa2", "#527767")
     if kind == "monochromatic_chess":
@@ -156,6 +175,12 @@ def rebuild(kind, package, source, assets):
         "black_fairy": piece("circle", unit * 0.72, "#2d3042", "#f8e3b2"),
         "chess_piece": {"shape": "image", "width": unit * 0.92, "height": unit * 0.92},
     }
+    if mode == "agon":
+        types["throne"] = piece("hex", unit, "#d8a967", "#775f57")
+    if mode == "ploy":
+        types.update({"ploy_green": piece("circle", unit * .73, "#366f5b", "#e8d7a7"),
+                      "ploy_red": piece("circle", unit * .73, "#a45154", "#f5d7ab"),
+                      "ploy_needle": piece("circle", unit * .11, "#f9dc9b", "#3b5148")})
     if mode == "gess":
         types.update({
             "footprint": piece("rect", unit - 1, "#c4ce96"),
@@ -169,7 +194,7 @@ def rebuild(kind, package, source, assets):
             types.update({f"{prefix}_{size}": piece("circle", unit * (0.30 + size * 0.12), color, outline)
                           for size in range(1, 5)})
     selector = package["declarative_ui"]["strings"]
-    retained = sorted(key for key in selector if kind in DRAW_CONTROLS or key.startswith("server_") or key == "title")
+    retained = sorted(key for key in selector if kind in DRAW_CONTROLS or kind == "ploy" or key.startswith("server_") or key == "title")
     instructions = DRAUGHTS_INSTRUCTIONS if mode in {"draughts", "tower", "runners"} else CHESS_INSTRUCTIONS
     if mode == "amazons":
         instructions = AMAZON_INSTRUCTIONS
@@ -181,7 +206,11 @@ def rebuild(kind, package, source, assets):
             strings["chess_resign_confirm"] = RESIGN[i]
         if mode == "amazons":
             strings.update(arrow_target=ARROW_LABEL[i], arrow_prompt=ARROW_PROMPT[i])
-        if mode in {"focus", "yote"}:
+        if mode == "ploy":
+            strings.update({key: words[i] for key, words in ROTATION_TEXT.items()})
+        if mode == "agon":
+            strings.update({key: words[i] for key, words in AGON_TEXT.items()})
+        if mode in {"focus", "yote", "agon"}:
             strings.update({key: words[i] for key, words in PLACEMENT_TEXT.items()})
         if mode == "phalanx":
             strings["phalanx_size"] = PHALANX_SIZE[i]
@@ -191,14 +220,22 @@ def rebuild(kind, package, source, assets):
             source_strings = strings
         else:
             package["translations"][loc]["client_strings"] = strings
-            package["translations"][loc]["game_ui_rules"] = instructions[i]
-    package["ui_instructions"] = instructions[0]
+            if mode != "ploy":
+                package["translations"][loc]["game_ui_rules"] = instructions[i]
+    if mode != "ploy":
+        package["ui_instructions"] = instructions[0]
     settings = {"mode": mode, "columns": columns, "rows": rows, "unit": unit,
-                "reverseRanks": mode == "letters", "tables": tables, "height": height}
+                "reverseRanks": mode in {"letters", "ploy"}, "tables": tables, "height": height}
+    if mode == "ploy":
+        settings["rotations"] = True
+        settings["directions"] = {
+            "C": [[0, 2, 4, 6]], "L": [[0, 1, 7], [0, 2, 6], [1, 4, 7]],
+            "P": [[0, 1], [1, 7], [0, 4]], "S": [[0]],
+        }
     if mode == "focus":
         settings["locations"] = json.loads(re.search(r"^const SQ_RC = (\[.*?^\]);",
                                                          package["server_code"], re.MULTILINE | re.DOTALL)[1])
-    if mode in {"focus", "yote"}:
+    if mode in {"focus", "yote", "agon"}:
         settings["placement"] = True
     if kind == "seirawan_chess":
         settings["reserves"] = True

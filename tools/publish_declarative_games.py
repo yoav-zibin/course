@@ -196,11 +196,11 @@ def _board_route_event(ui, message, frame, move):
     """Follow a multi-stage board move, including captures and arrow shots."""
     if not isinstance(move, dict):
         return None
-    route = move.get("path") or [move.get("from"), move.get("to")]
+    route = move.get("path") or ([move["rotate"]] if "rotate" in move else [move.get("from"), move.get("to")])
     for followup in ("arrow", "remove"):
         if followup in move:
             route = [*route, move[followup]]
-    if not isinstance(route, list) or len(route) < 2 or not all(type(point) is int for point in route):
+    if not isinstance(route, list) or not route or not all(type(point) is int for point in route):
         return None
     board = move.get("board", 0)
     origin, *destinations = route

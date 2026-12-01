@@ -11,16 +11,21 @@ const gameUI = {
     const strings = {...WORDS, ...state.strings};
     const text = (key, args = {}) => strings[key].replace(/\{(\w+)\}/g, (token, name) => args[name] ?? token);
     const moves = active ? (view.options || view.legal || view.moves || []) : [];
-    const pathFor = move => move.path || (mode === 'amazons' ? [move.from, move.to, move.arrow] :
+    const pathFor = move => move.path || (BOARD.rotations && move.rotate !== undefined ? [move.rotate] :
+      mode === 'amazons' ? [move.from, move.to, move.arrow] :
       mode === 'yote' && move.remove !== undefined ? [move.from, move.to, move.remove] : [move.from, move.to]);
     const boardFor = move => move.board ?? 0;
     const boardMoves = moves.filter(move => Number.isInteger(pathFor(move)[0]));
     const same = (prefix, path) => prefix.every((point, i) => point === path[i]);
     const matching = (board, prefix) => boardMoves.filter(move => boardFor(move) === board && same(prefix, pathFor(move)));
     const current = previous?.count === state.move_count && previous?.seat === seat;
-    const placements = moves.filter(move => move.place !== undefined);
+    const placementPoint = move => move.place ?? move.enter;
+    const placements = moves.filter(move => placementPoint(move) !== undefined);
+    const canEnterQueen = mode === 'agon' && placements.some(move => move.queen);
+    const canEnterGuard = mode === 'agon' && placements.some(move => !move.queen);
     const local = {count: state.move_count, seat, board: 0, path: [],
       ...(BOARD.placement ? {placing: placements.length > 0 && (!boardMoves.length || current && previous?.placing)} : {}),
+      ...(mode === 'agon' ? {queen: canEnterQueen && (!canEnterGuard || current && previous?.queen === true)} : {}),
       ...(BOARD.drawControls ? {offer: current && previous?.offer === true, resign: current && previous?.resign === true} : {})};
     if (previous?.count === local.count && previous?.seat === seat && previous.path?.length &&
         matching(previous.board, previous.path).length) {
@@ -30,14 +35,16 @@ const gameUI = {
 
     const event = active && message.event?.type === 'tap' ? message.event.id : '';
     const targeted = /^(from|to)_(\d+)_(\d+)$/.exec(event);
-    const place = /^place_(\d+)$/.exec(event);
+    const place = /^(?:place|enter)_(\d+)$/.exec(event);
     const promotion = /^choose_(\d+)$/.exec(event);
     let makeMove;
     if (BOARD.placement && event === 'choose_placement' && placements.length) {
       local.path = [];
       local.placing = !local.placing;
+    } else if (mode === 'agon' && ['enter_guard', 'enter_queen'].includes(event)) {
+      local.queen = event === 'enter_queen';
     } else if (place && local.placing) {
-      makeMove = placements.find(move => move.place === Number(place[1]));
+      makeMove = placements.find(move => placementPoint(move) === Number(place[1]) && move.queen === local.queen);
     } else if (targeted) {
       const board = Number(targeted[2]), point = Number(targeted[3]);
       if (targeted[1] === 'from' && matching(board, [point]).length) {
@@ -57,7 +64,7 @@ const gameUI = {
       local.offer = !local.offer;
     } else if (BOARD.drawControls && event === 'confirm_resign') {
       local.resign = !local.resign;
-    } else if (promotion && local.path.length > 1) {
+    } else if (promotion && local.path.length >= (BOARD.rotations ? 1 : 2)) {
       makeMove = matching(local.board, local.path)
         .filter(move => pathFor(move).length === local.path.length)[Number(promotion[1])];
     }
@@ -110,11 +117,21 @@ const gameUI = {
       const reserve = view.reserve || view.hand || [];
       reserve.forEach((count, i) => label('reserve_' + i, text('reserve_count', {name: state.players?.[i]?.name, count}),
         22 + 270 * i, height - 39, 17));
+      if (mode === 'agon') {
+        (view.off || []).forEach(([guards, queen], i) => {
+          if (guards || queen) label('return_' + i, text('removed_agon', {name: state.players?.[i]?.name, guards, queen}),
+            22 + 270 * i, height - 39, 16);
+        });
+        if (local.placing && canEnterGuard && canEnterQueen) {
+          control(local.queen ? 'enter_guard' : 'enter_queen', text(local.queen ? 'enter_guard' : 'enter_queen'));
+        }
+      }
       if (active && placements.length && boardMoves.length) {
         control('choose_placement', text(local.placing ? 'chess_reset' : 'place_reserve'));
       }
     }
-    const placeByCell = new Map(local.placing ? placements.map(move => [move.place, move]) : []);
+    const placeByCell = new Map(local.placing ? placements.filter(move => move.queen === local.queen)
+      .map(move => [placementPoint(move), move]) : []);
     const sourceCells = tables.map((_, board) => new Set(boardMoves.filter(move => boardFor(move) === board)
       .map(move => pathFor(move)[0])));
     const routes = local.path.length ? matching(local.board, local.path) : [];
@@ -171,11 +188,15 @@ const gameUI = {
           moving && (point === local.path[0] || point === jumped) ? 0 :
           moving && point === local.path[1] ? boardState[local.path[0]] : original;
         if (geometry && value === '#') continue;
+        if (mode === 'agon') {
+          const q = point % columns - 5, r = Math.floor(point / columns) - 5;
+          if (Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) > 5) continue;
+        }
         const pos = position(point);
         if (geometry) {
           const tone = geometry === 'hex' ? (point % columns + 2 * Math.floor(point / columns)) % 3 :
             (point + Math.floor(point / 4)) % 2;
-          piece(`surface_${point}`, 'surface_' + tone, board, pos);
+          piece(`surface_${point}`, mode === 'agon' && point === 60 ? 'throne' : 'surface_' + tone, board, pos);
         }
         if (mode === 'focus') {
           const [r, c] = BOARD.locations[point];
@@ -206,6 +227,14 @@ const gameUI = {
           if (mode === 'tower') {
             piece(`man_${point}`, value[0].toLowerCase() === 'a' ? 'light_man' : 'dark_man', board, pos,
               {text: (value[0] === value[0].toUpperCase() ? '◆' : '') + (value.length > 1 ? value.length : '')});
+          } else if (mode === 'ploy') {
+            piece(`oriented_${point}`, value.o === 0 ? 'ploy_green' : 'ploy_red', board, pos, {text: value.k});
+            for (const base of BOARD.directions[value.k][value.v]) {
+              const angle = (value.f + base) * Math.PI / 4;
+              piece(`needle_${point}_${base}`, 'ploy_needle', board, {
+                x: pos.x + unit * .29 * Math.sin(angle), y: pos.y - unit * .29 * Math.cos(angle),
+              });
+            }
           } else if (mode === 'focus') {
             const color = value[value.length - 1] === 'R' ? 'dark_man' : 'light_man';
             piece(`stack_${point}`, color, board, pos, {text: String(value.length)});
@@ -219,7 +248,7 @@ const gameUI = {
             const royal = value % 10 === 5;
             piece(`man_${point}`, (value < 20 ? 'ivory_' : 'slate_') + (royal ? 1 : value % 10),
               board, pos, royal ? {text: 'T'} : {});
-          } else if (mode === 'draughts' || mode === 'lattice') {
+          } else if (['draughts', 'lattice', 'agon'].includes(mode)) {
             piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,
               value % 2 === 0 ? {text: '◆'} : {});
           } else {
@@ -232,7 +261,7 @@ const gameUI = {
           }
         }
         if (placeTarget) {
-          scene.targets.push({id: 'place_' + point, board, position: pos, color: '#00000000',
+          scene.targets.push({id: (mode === 'agon' ? 'enter_' : 'place_') + point, board, position: pos, color: '#00000000',
             hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},
             aria_label: text('place_at', {square: coordinate(point)})});
         }
@@ -245,21 +274,24 @@ const gameUI = {
     }
 
     const table = tables[local.board];
-    if (local.path.length > 1) {
-      scene.paths.push({id: 'route', color: '#ffda7c', width: 5, points: local.path.map(point => {
-        const pos = position(point);
-        return {x: table.x + pos.x, y: table.y + pos.y};
-      })});
+    if (local.path.length > 1) scene.paths.push({id: 'route', color: '#ffda7c', width: 5, points: local.path.map(point => {
+      const pos = position(point);
+      return {x: table.x + pos.x, y: table.y + pos.y};
+    })});
+    if (local.path.length >= (BOARD.rotations ? 1 : 2)) {
       const complete = routes.filter(move => pathFor(move).length === local.path.length);
       for (const [i, move] of complete.entries()) {
         const code = move.promo || (typeof move.promote === 'string' ? move.promote :
           move.promote ? '.PNBRQKCA'[move.promote] : '');
-        const choice = move.gate ? text('chess_gate', {piece: reserveName(move.gate)}) :
+        const rotation = move.steps ?? move.rot;
+        const choice = rotation && BOARD.rotations ? text(move.rot ? 'ploy_move_turn' : 'ploy_turn',
+          {degrees: rotation <= 4 ? rotation * 45 : (rotation - 8) * 45}) :
+          move.gate ? text('chess_gate', {piece: reserveName(move.gate)}) :
           code ? text('chess_promote', {piece: code}) :
             mode === 'phalanx' ? text('phalanx_size', {count: move.count}) : text('chess_play');
         control(`choose_${i}`, choice);
       }
-      if (destinationCells.size) label('continue', text(mode === 'amazons' ? 'arrow_prompt' :
+      if (destinationCells.size && (mode !== 'ploy' || local.path.length > 1)) label('continue', text(mode === 'amazons' ? 'arrow_prompt' :
         mode === 'yote' ? 'remove_prompt' : 'chess_continue'), 22, height - (mode === 'yote' ? 63 : 29), 18);
     }
     if (local.path.length) control('reset', text('chess_reset'));
