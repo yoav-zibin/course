@@ -1695,6 +1695,7 @@ def console() -> FileResponse:
 
 
 @debug_router.get("/portal")
+@debug_router.get("/auth/app-login", include_in_schema=False)
 def portal() -> FileResponse:
     return FileResponse(_STATIC_DIR / "app/index.html")
 
@@ -2140,7 +2141,12 @@ def _is_html_navigation(request: Request) -> bool:
 # Operational routes that people open in a browser on purpose (a health check, the API
 # description, the admin tools): they keep their raw replies, errors included, instead of
 # being redirected to the portal or dressed up as a page.
-_RAW_PATHS: Final = frozenset({"/health", "/openapi.json"})
+_RAW_PATHS: Final = frozenset({
+    "/health",
+    "/openapi.json",
+    "/.well-known/apple-app-site-association",
+    "/.well-known/assetlinks.json",
+})
 
 
 def _wants_raw_reply(request: Request) -> bool:

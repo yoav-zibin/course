@@ -6,6 +6,7 @@ if (iosGoogleClientId && !/^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(i
   throw new Error('IOS_GOOGLE_CLIENT_ID must be an iOS OAuth client ID.');
 }
 const iosPushEnabled = Boolean(projectId && process.env.BUILDPLAY_IOS_PUSH_ENABLED === '1');
+const appLinkHosts = ['buildplay.fun', 'www.buildplay.fun'];
 const androidVersionCodeValue = process.env.BUILDPLAY_ANDROID_VERSION_CODE ?? '2';
 const androidVersionCode = Number(androidVersionCodeValue);
 if (!/^[1-9]\d*$/.test(androidVersionCodeValue) || !Number.isSafeInteger(androidVersionCode) || androidVersionCode > 2100000000) {
@@ -15,7 +16,7 @@ const config: ExpoConfig = {
   name: 'BuildPlay', slug: 'buildplay', version: '2.0.0', scheme: 'buildplay',
   orientation: 'default', userInterfaceStyle: 'dark', icon: './assets/icon.png',
   ios: { bundleIdentifier: process.env.IOS_PORTAL_BUNDLE_ID || 'edu.columbia.gameportal.starter', supportsTablet: true,
-    associatedDomains: ['applinks:buildplay.fun'],
+    associatedDomains: appLinkHosts.map(host => `applinks:${host}`),
     ...(iosGoogleClientId ? {scheme: iosGoogleClientId.split('.').reverse().join('.')} : {}),
     buildNumber: process.env.GITHUB_RUN_NUMBER ? `${process.env.GITHUB_RUN_NUMBER}.${process.env.GITHUB_RUN_ATTEMPT || '1'}` : '1',
     infoPlist: { ...(iosGoogleClientId ? {GIDClientID: iosGoogleClientId} : {}), ITSAppUsesNonExemptEncryption: false, FIREBASE_ANALYTICS_COLLECTION_ENABLED: false,
@@ -24,7 +25,10 @@ const config: ExpoConfig = {
   android: { package: process.env.BUILDPLAY_VARIANT === 'debug' ? 'fun.buildplay.debug' : 'fun.buildplay',
     intentFilters: [{action: 'VIEW', autoVerify: true,
       category: ['BROWSABLE', 'DEFAULT'],
-      data: [{scheme: 'https', host: 'buildplay.fun', pathPrefix: '/invite/'}]}],
+      data: appLinkHosts.flatMap(host => [
+        ...['', '/', '/portal', '/portal/', '/static/portal.html'].map(path => ({scheme: 'https', host, path})),
+        {scheme: 'https', host, pathPrefix: '/invite/'},
+      ])}],
     ...(googleServicesFile ? {googleServicesFile} : {}),
     adaptiveIcon: { foregroundImage: './assets/icon.png', backgroundColor: '#10141f' }, allowBackup: false, versionCode: androidVersionCode },
   web: { bundler: 'metro', output: 'single', favicon: './assets/icon.png', name: 'BuildPlay' },

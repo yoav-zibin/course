@@ -91,11 +91,12 @@ def make_router(platform_dependency, caller_dependency) -> APIRouter:
     sessions = AppSessions()
 
     @router.post("", status_code=201)
-    def start(body: StartSession, request: Request, response: Response):
+    def start(body: StartSession, request: Request, response: Response, browser_only: bool = False):
         token = sessions.start(body.challenge)
         base = request.app.state.public_base_url or str(request.base_url).rstrip("/")
         response.headers["Cache-Control"] = "no-store"
-        return {"session_id": token, "login_url": f"{base}/portal#app-login={token}", "expires_in_seconds": 300}
+        path = "/auth/app-login" if browser_only else "/portal"
+        return {"session_id": token, "login_url": f"{base}{path}#app-login={token}", "expires_in_seconds": 300}
 
     @router.post("/{token}/complete")
     def complete(token: str, response: Response, caller_id=Depends(caller_dependency)):

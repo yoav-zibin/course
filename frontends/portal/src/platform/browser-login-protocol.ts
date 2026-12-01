@@ -3,7 +3,7 @@ function parseUrl(value: string): URL { try { return new URL(value); } catch { t
 export function loginSession(baseUrl: string, response: any): { sessionId: string; loginUrl: string } {
   if (typeof response?.session_id !== 'string' || !opaque.test(response.session_id) || typeof response?.login_url !== 'string') throw new Error('The sign-in service returned an invalid session.');
   const base = parseUrl(baseUrl), target = parseUrl(response.login_url);
-  if (!['https:', 'http:'].includes(base.protocol) || target.origin !== base.origin || target.username || target.password || target.pathname !== '/portal' || target.search || target.hash !== `#app-login=${response.session_id}`) throw new Error('The sign-in page does not match this server.');
+  if (!['https:', 'http:'].includes(base.protocol) || target.origin !== base.origin || target.username || target.password || !['/auth/app-login', '/portal'].includes(target.pathname) || target.search || target.hash !== `#app-login=${response.session_id}`) throw new Error('The sign-in page does not match this server.');
   return { sessionId: response.session_id, loginUrl: target.href };
 }
 export function callbackCode(sessionId: string, url: string): string {

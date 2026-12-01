@@ -101,9 +101,10 @@ test('switching saved accounts requires logout and explicit signed-out state sur
 test('app login confirms the selected account and leaves a direct return link', async ({page, request}) => {
   const verifier = randomBytes(32).toString('hex');
   const challenge = createHash('sha256').update(verifier).digest('hex');
-  const started = await request.post('/auth/app-sessions', {data: {challenge}});
+  const started = await request.post('/auth/app-sessions?browser_only=1', {data: {challenge}});
   expect(started.status()).toBe(201);
   const {session_id: session, login_url: loginUrl} = await started.json();
+  expect(new URL(loginUrl).pathname).toBe('/auth/app-login');
   const user = await createUser(request, 'App login fixture');
   await verifiedSignInFixtures(page, [user]);
   let confirmations = 0;

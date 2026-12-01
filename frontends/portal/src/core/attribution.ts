@@ -1,6 +1,6 @@
 import * as deviceStorage from '../platform/storage';
 import type { Account } from './types';
-import {playerLink} from './links';
+import {playerLink, trustedPlayerUrl} from './links';
 import {CAMPAIGN_KEY} from '../platform/request-storage-keys';
 const LEGACY_INVITER_KEY='game-platform.invited-by.v1';
 export {CAMPAIGN_KEY};
@@ -13,18 +13,15 @@ const identifierPattern=/^[A-Za-z0-9_-]{1,128}$/;
 const validIdentifier=(value:string|null):value is string=>!!value&&identifierPattern.test(value);
 export const validCampaign=(value:unknown):value is string=>typeof value==='string'&&campaignPattern.test(value);
 const knownCredential=(value:string,accounts:readonly Account[])=>accounts.some(account=>account.password===value);
-function trustedUrl(raw:string,base:string):URL|null {
-  try {const origin=new URL(base),url=new URL(raw,origin);if(url.username||url.password)return null;if(url.protocol==='buildplay:')return url;return ['https:','http:'].includes(url.protocol)&&url.origin===origin.origin?url:null;} catch{return null;}
-}
 export async function purgePersonalAttribution(storage:AttributionStorage=deviceStorage):Promise<void>{try{await storage.removeItem(LEGACY_INVITER_KEY);}catch{}}
 export async function rememberUrlAttribution(raw:string,base:string,accounts:readonly Account[]=[],storage:AttributionStorage=deviceStorage):Promise<void> {
   await purgePersonalAttribution(storage);
-  const url=trustedUrl(raw,base);if(!url)return;
+  const url=trustedPlayerUrl(raw,base);if(!url)return;
   const hash=new URLSearchParams(url.hash.slice(1)),query=url.searchParams;
   const campaign=query.get('campaign')||hash.get('campaign');
   let target=playerLink(raw,base);
   if(!target||!['invite','match'].includes(target.kind)){
-    const next=query.get('next'),nextUrl=next?trustedUrl(next,base):null;
+    const next=query.get('next'),nextUrl=next?trustedPlayerUrl(next,base):null;
     if(nextUrl)target=playerLink(nextUrl.href,base);
   }
   const remember=async()=>{

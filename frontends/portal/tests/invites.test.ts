@@ -8,9 +8,13 @@ import {notificationData} from '../src/platform/notifications-shared';
 
 const base='https://buildplay.fun';
 test('canonical invite URLs work for browser history, universal links and custom scheme events',()=>{
-  for(const raw of [`${base}/invite/abcd`,`${base}/invite/abcd/`,'buildplay://invite/abcd','buildplay:///invite/abcd'])assert.deepEqual(playerLink(raw,base),{kind:'invite',id:'abcd'},raw);
+  for(const raw of [`${base}/invite/abcd`,`${base}/invite/abcd/`,'https://www.buildplay.fun/invite/abcd','buildplay://invite/abcd','buildplay:///invite/abcd'])assert.deepEqual(playerLink(raw,base),{kind:'invite',id:'abcd'},raw);
   assert.equal(matchInviteUrl('abcd',base),`${base}/invite/abcd`);
   assert.deepEqual(playerLink(`${base}/portal#match=match-id`,base),{kind:'match',id:'match-id'});
+  assert.deepEqual(playerLink('https://www.buildplay.fun/portal/#game=tictactoe',base),{kind:'game',id:'tictactoe'});
+  assert.deepEqual(playerLink(`${base}/static/portal.html#match=match-id`,'https://www.buildplay.fun'),{kind:'match',id:'match-id'});
+  assert.equal(playerLink('https://www.buildplay.fun/portal#game=tictactoe','https://local.test'),null);
+  assert.equal(playerLink('https://www.buildplay.fun:444/portal#game=tictactoe',base),null);
   for(const raw of [`${base}/invite/ABCd`,`${base}/invite/abc`,`${base}/invite/abcde`,`${base}/invite/abcd/extra`,'https://other.test/invite/abcd','https://user:password@buildplay.fun/invite/abcd','javascript:alert(1)'])assert.equal(playerLink(raw,base),null,raw);
   assert.equal(matchInviteUrl('Abcd',base),null);
   assert.deepEqual(playerLink(`${base}/i/legacy-token`,base),{kind:'invite',id:'legacy-token'});
@@ -27,7 +31,7 @@ test('retired Portal fragments return to games without overriding cold resume or
 
 test('short invite attribution survives navigation and supports notification taps',async()=>{
   const values=new Map<string,string>(),storage={async getItem(key:string){return values.get(key)??null;},async setItem(key:string,value:string){values.set(key,value);},async removeItem(key:string){values.delete(key);}};
-  await rememberUrlAttribution(`${base}/invite/abcd`,base,[],storage);
+  await rememberUrlAttribution('https://www.buildplay.fun/invite/abcd',base,[],storage);
   await rememberUrlAttribution(`${base}/portal#games`,base,[],storage);
   assert.deepEqual(await newAccountAttribution([],storage),{invite_token:'abcd'});
   assert.deepEqual(notificationTarget('/invite/abcd',base),{kind:'invite',id:'abcd'});

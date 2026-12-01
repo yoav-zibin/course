@@ -21,14 +21,21 @@ def test_invite_management_and_qr_pages_are_removed(api: Api):
 
 
 def test_domain_associations_are_public_json_with_current_signed_apps(api: Api):
-    apple = api.request("GET", "/.well-known/apple-app-site-association")
-    android = api.request("GET", "/.well-known/assetlinks.json")
+    headers = {"Accept": "text/html"}
+    apple = api.request("GET", "/.well-known/apple-app-site-association", headers=headers)
+    android = api.request("GET", "/.well-known/assetlinks.json", headers=headers)
     for response in (apple, android):
         assert response.status_code == 200
         assert response.headers["content-type"].startswith("application/json")
         assert response.history == []
     details = apple.json()["applinks"]["details"]
-    assert details == [{"appID": "3B24UCE5E7.fun.buildplay.sample", "paths": ["/invite/????"]}]
+    assert len(details) == 1
+    assert details[0]["appIDs"] == ["3B24UCE5E7.fun.buildplay.sample"]
+    exclusion, *routes = details[0]["components"]
+    assert exclusion == {"#": "app-login=*", "exclude": True}
+    assert {route["/"] for route in routes} == {
+        "/", "/portal", "/portal/", "/static/portal.html", "/invite/????", "/invite/????/",
+    }
     assert {entry["target"]["package_name"] for entry in android.json()} == {"fun.buildplay", "fun.buildplay.debug"}
     for entry in android.json():
         assert entry["relation"] == ["delegate_permission/common.handle_all_urls"]

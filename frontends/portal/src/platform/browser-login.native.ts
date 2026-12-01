@@ -6,7 +6,7 @@ export async function browserLogin(baseUrl: string): Promise<any> {
   const verifier = Array.from(await Crypto.getRandomBytesAsync(32)).map(byte => byte.toString(16).padStart(2, '0')).join('');
   const challenge = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, verifier);
   const api = new PortalApi(baseUrl);
-  const session = loginSession(baseUrl, await api.request('POST', '/auth/app-sessions', { challenge }));
+  const session = loginSession(baseUrl, await api.request('POST', '/auth/app-sessions?browser_only=1', { challenge }));
   const result = await WebBrowser.openAuthSessionAsync(session.loginUrl, 'buildplay://auth');
   if (result.type !== 'success') throw new Error('Browser sign-in was cancelled.');
   const code = callbackCode(session.sessionId, result.url);

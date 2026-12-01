@@ -176,7 +176,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     if(Platform.OS!=='web'){
       const {url,matchId,bootstrap}=await nativeLaunch();
       if(matchId){setScreen('matches');setOpeningLink(true);}
-      else if(url)setLaunchLink({url,attributed:true});
+      else if(url)setLaunchLink(current=>current??{url,attributed:true});
       try {await bootstrap;} finally {if(matchId)setOpeningLink(false);}
     }else{
       const url=window.location.href;
@@ -191,7 +191,10 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     void run(()=>receiveLink(launchLink.url,launchLink.attributed));
   },[p.ready,launchLink]);
   useEffect(() => {
-    const subscription = Linking.addEventListener('url', ({url}) => {void run(()=>receiveLink(url));});
+    const subscription = Linking.addEventListener('url', ({url}) => {
+      if (Platform.OS === 'web') void run(()=>receiveLink(url));
+      else setLaunchLink({url,attributed:false});
+    });
     const resume = AppState.addEventListener('change', state => {
       if(state==='active')void run(()=>p.actions.refresh());
       if(state==='background')void p.actions.flushDeviceTurns().catch(()=>{});

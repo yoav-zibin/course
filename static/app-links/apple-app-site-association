@@ -1,10 +1,17 @@
 {
   "applinks": {
-    "apps": [],
     "details": [
       {
-        "appID": "3B24UCE5E7.fun.buildplay.sample",
-        "paths": ["/invite/????"]
+        "appIDs": ["3B24UCE5E7.fun.buildplay.sample"],
+        "components": [
+          {"#": "app-login=*", "exclude": true},
+          {"/": "/"},
+          {"/": "/portal"},
+          {"/": "/portal/"},
+          {"/": "/static/portal.html"},
+          {"/": "/invite/????"},
+          {"/": "/invite/????/"}
+        ]
       }
     ]
   }
