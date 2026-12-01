@@ -1,0 +1,1375 @@
+{
+  "name": "Macau",
+  "description": "Match suit or rank or play an ace and choose a suit. Twos and threes add draw penalties, which can be stacked. Draw if you cannot play. Empty your hand to win. After 200 turns, fewest cards wins.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Match suit or rank or play an ace and choose a suit. Twos and threes add draw penalties, which can be stacked. Draw if you cannot play. Empty your hand to win. After 200 turns, fewest cards wins.",
+  "ui_instructions": "Match suit or rank or play an ace and choose a suit. Twos and threes add draw penalties, which can be stacked. Draw if you cannot play. Empty your hand to win. After 200 turns, fewest cards wins.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Match suit or rank or play an ace and choose a suit. Twos and threes add draw penalties, which can be stacked. Draw if you cannot play. Empty your hand to win. After 200 turns, fewest cards wins.</p>",
+    "text": "Match suit or rank or play an ace and choose a suit. Twos and threes add draw penalties, which can be stacked. Draw if you cannot play. Empty your hand to win. After 200 turns, fewest cards wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "debt": 0,
+          "hands": [
+            [
+              36,
+              4,
+              33,
+              8
+            ],
+            [
+              25,
+              6,
+              34,
+              14,
+              7
+            ]
+          ],
+          "pile": [
+            42,
+            44
+          ],
+          "seat": 1,
+          "stock": [
+            31,
+            28,
+            21,
+            46,
+            24,
+            32,
+            40,
+            20,
+            45,
+            26,
+            9,
+            0,
+            47,
+            43,
+            30,
+            12,
+            27,
+            38,
+            29,
+            5,
+            35,
+            16,
+            13,
+            15,
+            19,
+            10,
+            17,
+            2,
+            11,
+            48,
+            49,
+            22,
+            23,
+            1,
+            41,
+            50,
+            51,
+            37,
+            39,
+            18,
+            3
+          ],
+          "suit": 3,
+          "turns": 1,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "counts": [
+            4,
+            5
+          ],
+          "debt": 0,
+          "hand": [
+            36,
+            4,
+            33,
+            8
+          ],
+          "legal": [],
+          "seat": 1,
+          "suit": 3,
+          "top": 44,
+          "turns": 1,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "counts": [
+            4,
+            5
+          ],
+          "debt": 0,
+          "hand": [
+            25,
+            6,
+            34,
+            14,
+            7
+          ],
+          "legal": [
+            25
+          ],
+          "seat": 1,
+          "suit": 3,
+          "top": 44,
+          "turns": 1,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "card": 44
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "debt": 0,
+          "hands": [
+            [
+              36,
+              4,
+              44,
+              33,
+              8
+            ],
+            [
+              25,
+              6,
+              34,
+              14,
+              7
+            ]
+          ],
+          "pile": [
+            42
+          ],
+          "seat": 0,
+          "stock": [
+            31,
+            28,
+            21,
+            46,
+            24,
+            32,
+            40,
+            20,
+            45,
+            26,
+            9,
+            0,
+            47,
+            43,
+            30,
+            12,
+            27,
+            38,
+            29,
+            5,
+            35,
+            16,
+            13,
+            15,
+            19,
+            10,
+            17,
+            2,
+            11,
+            48,
+            49,
+            22,
+            23,
+            1,
+            41,
+            50,
+            51,
+            37,
+            39,
+            18,
+            3
+          ],
+          "suit": 3,
+          "turns": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "counts": [
+            5,
+            5
+          ],
+          "debt": 0,
+          "hand": [
+            36,
+            4,
+            44,
+            33,
+            8
+          ],
+          "legal": [
+            44
+          ],
+          "seat": 0,
+          "suit": 3,
+          "top": 42,
+          "turns": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "counts": [
+            5,
+            5
+          ],
+          "debt": 0,
+          "hand": [
+            25,
+            6,
+            34,
+            14,
+            7
+          ],
+          "legal": [],
+          "seat": 0,
+          "suit": 3,
+          "top": 42,
+          "turns": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 4,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "debt": 0,
+          "hands": [
+            [
+              36,
+              33
+            ],
+            [
+              34,
+              14,
+              7
+            ]
+          ],
+          "pile": [
+            42,
+            44,
+            25,
+            4,
+            6,
+            8
+          ],
+          "seat": 1,
+          "stock": [
+            31,
+            28,
+            21,
+            46,
+            24,
+            32,
+            40,
+            20,
+            45,
+            26,
+            9,
+            0,
+            47,
+            43,
+            30,
+            12,
+            27,
+            38,
+            29,
+            5,
+            35,
+            16,
+            13,
+            15,
+            19,
+            10,
+            17,
+            2,
+            11,
+            48,
+            49,
+            22,
+            23,
+            1,
+            41,
+            50,
+            51,
+            37,
+            39,
+            18,
+            3
+          ],
+          "suit": 0,
+          "turns": 5,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "counts": [
+            2,
+            3
+          ],
+          "debt": 0,
+          "hand": [
+            36,
+            33
+          ],
+          "legal": [],
+          "seat": 1,
+          "suit": 0,
+          "top": 8,
+          "turns": 5,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "counts": [
+            2,
+            3
+          ],
+          "debt": 0,
+          "hand": [
+            34,
+            14,
+            7
+          ],
+          "legal": [
+            34,
+            7
+          ],
+          "seat": 1,
+          "suit": 0,
+          "top": 8,
+          "turns": 5,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "card": 8
+        },
+        "name": "intermediate move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "debt": 0,
+          "hands": [
+            [
+              36,
+              33,
+              8
+            ],
+            [
+              34,
+              14,
+              7
+            ]
+          ],
+          "pile": [
+            42,
+            44,
+            25,
+            4,
+            6
+          ],
+          "seat": 0,
+          "stock": [
+            31,
+            28,
+            21,
+            46,
+            24,
+            32,
+            40,
+            20,
+            45,
+            26,
+            9,
+            0,
+            47,
+            43,
+            30,
+            12,
+            27,
+            38,
+            29,
+            5,
+            35,
+            16,
+            13,
+            15,
+            19,
+            10,
+            17,
+            2,
+            11,
+            48,
+            49,
+            22,
+            23,
+            1,
+            41,
+            50,
+            51,
+            37,
+            39,
+            18,
+            3
+          ],
+          "suit": 0,
+          "turns": 4,
+          "winners": []
+        },
+        "view_of_mover": {
+          "counts": [
+            3,
+            3
+          ],
+          "debt": 0,
+          "hand": [
+            36,
+            33,
+            8
+          ],
+          "legal": [
+            8
+          ],
+          "seat": 0,
+          "suit": 0,
+          "top": 6,
+          "turns": 4,
+          "winners": []
+        },
+        "view_of_other": {
+          "counts": [
+            3,
+            3
+          ],
+          "debt": 0,
+          "hand": [
+            34,
+            14,
+            7
+          ],
+          "legal": [],
+          "seat": 0,
+          "suit": 0,
+          "top": 6,
+          "turns": 4,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 8,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u1": 0
+        },
+        "expected_state": {
+          "debt": 0,
+          "hands": [
+            [],
+            [
+              14,
+              7,
+              31
+            ]
+          ],
+          "pile": [
+            42,
+            44,
+            25,
+            4,
+            6,
+            8,
+            34,
+            36,
+            33
+          ],
+          "seat": 1,
+          "stock": [
+            28,
+            21,
+            46,
+            24,
+            32,
+            40,
+            20,
+            45,
+            26,
+            9,
+            0,
+            47,
+            43,
+            30,
+            12,
+            27,
+            38,
+            29,
+            5,
+            35,
+            16,
+            13,
+            15,
+            19,
+            10,
+            17,
+            2,
+            11,
+            48,
+            49,
+            22,
+            23,
+            1,
+            41,
+            50,
+            51,
+            37,
+            39,
+            18,
+            3
+          ],
+          "suit": 2,
+          "turns": 9,
+          "winners": [
+            0
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "counts": [
+            0,
+            3
+          ],
+          "debt": 0,
+          "hand": [],
+          "legal": [],
+          "seat": 1,
+          "suit": 2,
+          "top": 33,
+          "turns": 9,
+          "winners": [
+            0
+          ]
+        },
+        "expected_view_of_other": {
+          "counts": [
+            0,
+            3
+          ],
+          "debt": 0,
+          "hand": [
+            14,
+            7,
+            31
+          ],
+          "legal": [],
+          "seat": 1,
+          "suit": 2,
+          "top": 33,
+          "turns": 9,
+          "winners": [
+            0
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "card": 33
+        },
+        "name": "terminal move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "debt": 0,
+          "hands": [
+            [
+              33
+            ],
+            [
+              14,
+              7,
+              31
+            ]
+          ],
+          "pile": [
+            42,
+            44,
+            25,
+            4,
+            6,
+            8,
+            34,
+            36
+          ],
+          "seat": 0,
+          "stock": [
+            28,
+            21,
+            46,
+            24,
+            32,
+            40,
+            20,
+            45,
+            26,
+            9,
+            0,
+            47,
+            43,
+            30,
+            12,
+            27,
+            38,
+            29,
+            5,
+            35,
+            16,
+            13,
+            15,
+            19,
+            10,
+            17,
+            2,
+            11,
+            48,
+            49,
+            22,
+            23,
+            1,
+            41,
+            50,
+            51,
+            37,
+            39,
+            18,
+            3
+          ],
+          "suit": 2,
+          "turns": 8,
+          "winners": []
+        },
+        "view_of_mover": {
+          "counts": [
+            1,
+            3
+          ],
+          "debt": 0,
+          "hand": [
+            33
+          ],
+          "legal": [
+            33
+          ],
+          "seat": 0,
+          "suit": 2,
+          "top": 36,
+          "turns": 8,
+          "winners": []
+        },
+        "view_of_other": {
+          "counts": [
+            1,
+            3
+          ],
+          "debt": 0,
+          "hand": [
+            14,
+            7,
+            31
+          ],
+          "legal": [],
+          "seat": 0,
+          "suit": 2,
+          "top": 36,
+          "turns": 8,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "draw": {
+              "const": true
+            }
+          },
+          "required": [
+            "draw"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "card": {
+              "maximum": 51,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "card"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "card": {
+              "maximum": 51,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "suit": {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "card",
+            "suit"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "debt": {
+          "maximum": 40,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hands": {
+          "items": {
+            "items": {
+              "maximum": 51,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 52,
+            "type": "array"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "pile": {
+          "items": {
+            "maximum": 51,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 52,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stock": {
+          "items": {
+            "maximum": 51,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 52,
+          "type": "array"
+        },
+        "suit": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "turns": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "suit",
+        "debt",
+        "turns",
+        "winners",
+        "hands",
+        "stock",
+        "pile"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "counts": {
+          "items": {
+            "maximum": 52,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "debt": {
+          "maximum": 40,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hand": {
+          "items": {
+            "maximum": 51,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 52,
+          "type": "array"
+        },
+        "legal": {
+          "items": {
+            "maximum": 51,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 52,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "suit": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "top": {
+          "maximum": 51,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "turns": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "suit",
+        "debt",
+        "turns",
+        "winners",
+        "hand",
+        "legal",
+        "counts",
+        "top"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "const mode = \"macau\";\nconst rank = card => card % 13;\nconst suit = card => Math.floor(card / 13) % 4;\nconst isMacau = mode === \"macau\";\nconst penalty = card => rank(card) === 0 ? 2 : rank(card) === (isMacau ? 1 : 3) ? (isMacau ? 3 : 5) : 0;\nfunction legal(s) {\n  const top = s.pile[s.pile.length-1];\n  const hand = s.hands[s.seat];\n  return hand.filter(card => {\n    if (s.debt) return penalty(card) && (isMacau || rank(card) === rank(top));\n    return rank(card) === 12 || rank(card) === rank(top) || suit(card) === s.suit;\n  });\n}\nfunction shuffle(deck, random) {\n  for (let index = deck.length - 1; index > 0; index--) {\n    const other = Math.floor(random() * (index + 1));\n    [deck[index], deck[other]] = [deck[other], deck[index]];\n  }\n  return deck;\n}\nconst game = {\n  newMatch(ctx) {\n    const stock = shuffle(Array.from({length:52}, (_, i) => i), () => ctx.random());\n    const hands = ctx.players.map(() => stock.splice(0, isMacau ? 5 : 7));\n    const top = stock.splice(stock.findIndex(card => !penalty(card) && ![8,12].includes(rank(card))),1)[0];\n    return {state:{stock,hands,pile:[top],suit:suit(top),seat:0,debt:0,turns:0,winners:[]},turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx) {\n    if (!m || typeof m !== \"object\" || s.winners.length || s.turns >= 200 || ctx.players[s.seat].id !== id)\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const hands=s.hands.map(hand=>[...hand]), stock=[...s.stock];\n    const pile=[...s.pile], hand=hands[s.seat], turns=s.turns+1;\n    let chosen=s.suit, debt=s.debt, skip=1;\n    if (m.draw === true && Object.keys(m).length === 1) {\n      for (let i=0;i<(s.debt||1);i++) {\n        if (!stock.length && pile.length>1) stock.push(...shuffle(pile.splice(0,pile.length-1), () => ctx.random()));\n        if (stock.length) hand.push(stock.shift());\n      }\n      debt=0;\n    } else {\n      const ace=Number.isInteger(m.card)&&rank(m.card)===12;\n      if (!legal(s).includes(m.card) || Object.keys(m).length !== (ace ? 2 : 1) ||\n          (ace && (!Number.isInteger(m.suit)||m.suit<0||m.suit>3)))\n        throw new InvalidMove(\"Choose a legal move on your turn.\");\n      hand.splice(hand.indexOf(m.card),1);\n      pile.push(m.card);\n      chosen=ace?m.suit:suit(m.card);\n      debt+=penalty(m.card);\n      if (!isMacau && rank(m.card)===8) skip=2;\n    }\n    const best=Math.min(...hands.map(cards=>cards.length));\n    const winners=!hand.length?[s.seat]:turns===200?hands.flatMap((cards,i)=>cards.length===best?[i]:[]):[];\n    const seat=(s.seat+skip)%hands.length;\n    const state={stock,hands,pile,suit:chosen,seat,debt,turns,winners};\n    if (!winners.length) return {state,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const winning=humans.filter(p=>winners.includes(ctx.players.indexOf(p)));\n    const paid=winning.length?winning:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(s,id,ctx) {\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {hand:s.hands[seat]??[],counts:s.hands.map(h=>h.length),top:s.pile[s.pile.length-1],suit:s.suit,\n      legal:seat===s.seat&&!s.winners.length?legal(s):[],seat:s.seat,debt:s.debt,turns:s.turns,winners:s.winners};\n  },\n  computerMove(s) {\n    const card=legal(s)[0];\n    return card===undefined?{draw:true}:rank(card)===12?{card,suit:suit(s.hands[s.seat].find(c=>c!==card)??card)}:{card};\n  },\n  randomMove(s) {return this.computerMove(s);}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Macau",
+      "short_description": "طابق النوع أو الرتبة أو العب آساً واختر النوع. تتراكم عقوبات سحب الاثنين والثلاثة. اسحب إن لم تستطع اللعب. يفوز أول من يفرغ يده أو من لديه أقل بطاقات بعد 200 دور.",
+      "game_logic_rules": "طابق النوع أو الرتبة أو العب آساً واختر النوع. تتراكم عقوبات سحب الاثنين والثلاثة. اسحب إن لم تستطع اللعب. يفوز أول من يفرغ يده أو من لديه أقل بطاقات بعد 200 دور.",
+      "game_ui_rules": "طابق النوع أو الرتبة أو العب آساً واختر النوع. تتراكم عقوبات سحب الاثنين والثلاثة. اسحب إن لم تستطع اللعب. يفوز أول من يفرغ يده أو من لديه أقل بطاقات بعد 200 دور.",
+      "tutorial_strings": {
+        "Match suit or rank or play an ace and choose a suit. Twos and threes add draw penalties, which can be stacked. Draw if you cannot play. Empty your hand to win. After 200 turns, fewest cards wins.": "طابق النوع أو الرتبة أو العب آساً واختر النوع. تتراكم عقوبات سحب الاثنين والثلاثة. اسحب إن لم تستطع اللعب. يفوز أول من يفرغ يده أو من لديه أقل بطاقات بعد 200 دور."
+      },
+      "client_strings": {
+        "cards": "البطاقات: {cards}",
+        "draw": "اسحب {number}",
+        "pile": "الكومة: {cards}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "title": "Macau",
+        "turn": "دور {name}",
+        "winners": "الفائز: {names}",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_draw": "تعادل",
+        "board_wins": "فاز {name}",
+        "pile_play": "العب {card}",
+        "pile_hand": "أوراقك",
+        "pile_table": "الأوراق على الطاولة",
+        "pile_discard": "كومة الأوراق المستبعدة",
+        "pile_matching": "طابق {symbol}",
+        "pile_choose": "اختر {symbol}",
+        "pile_cancel": "ألغِ التحديد",
+        "pile_cards_prev": "الأوراق السابقة",
+        "pile_cards_next": "أوراق أخرى",
+        "pile_table_prev": "أوراق الطاولة السابقة",
+        "pile_table_next": "المزيد من أوراق الطاولة"
+      }
+    },
+    "de": {
+      "display_name": "Macau",
+      "short_description": "Bediene Farbe oder Rang oder spiele ein Ass und wähle die Farbe. Zweien und Dreien stapeln Ziehstrafen. Ziehe bei Bedarf. Die leere Hand gewinnt, nach 200 Zügen die kleinste.",
+      "game_logic_rules": "Bediene Farbe oder Rang oder spiele ein Ass und wähle die Farbe. Zweien und Dreien stapeln Ziehstrafen. Ziehe bei Bedarf. Die leere Hand gewinnt, nach 200 Zügen die kleinste.",
+      "game_ui_rules": "Bediene Farbe oder Rang oder spiele ein Ass und wähle die Farbe. Zweien und Dreien stapeln Ziehstrafen. Ziehe bei Bedarf. Die leere Hand gewinnt, nach 200 Zügen die kleinste.",
+      "tutorial_strings": {
+        "Match suit or rank or play an ace and choose a suit. Twos and threes add draw penalties, which can be stacked. Draw if you cannot play. Empty your hand to win. After 200 turns, fewest cards wins.": "Bediene Farbe oder Rang oder spiele ein Ass und wähle die Farbe. Zweien und Dreien stapeln Ziehstrafen. Ziehe bei Bedarf. Die leere Hand gewinnt, nach 200 Zügen die kleinste."
+      },
+      "client_strings": {
+        "cards": "Karten: {cards}",
+        "draw": "Ziehe {number}",
+        "pile": "Stapel: {cards}",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "title": "Macau",
+        "turn": "{name} ist am Zug",
+        "winners": "Gewonnen: {names}",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_draw": "Unentschieden",
+        "board_wins": "{name} gewinnt",
+        "pile_play": "{card} spielen",
+        "pile_hand": "Deine Hand",
+        "pile_table": "Karten auf dem Tisch",
+        "pile_discard": "Ablagestapel",
+        "pile_matching": "{symbol} passend spielen",
+        "pile_choose": "{symbol} wählen",
+        "pile_cancel": "Auswahl abbrechen",
+        "pile_cards_prev": "Vorherige Karten",
+        "pile_cards_next": "Weitere Karten",
+        "pile_table_prev": "Frühere Tischkarten",
+        "pile_table_next": "Weitere Tischkarten"
+      }
+    },
+    "es": {
+      "display_name": "Macau",
+      "short_description": "Iguala el palo o valor, o juega un as y elige palo. Los doses y treses acumulan penalizaciones. Roba si no puedes jugar. Gana quien se queda sin cartas, o quien tiene menos tras 200 turnos.",
+      "game_logic_rules": "Iguala el palo o valor, o juega un as y elige palo. Los doses y treses acumulan penalizaciones. Roba si no puedes jugar. Gana quien se queda sin cartas, o quien tiene menos tras 200 turnos.",
+      "game_ui_rules": "Iguala el palo o valor, o juega un as y elige palo. Los doses y treses acumulan penalizaciones. Roba si no puedes jugar. Gana quien se queda sin cartas, o quien tiene menos tras 200 turnos.",
+      "tutorial_strings": {
+        "Match suit or rank or play an ace and choose a suit. Twos and threes add draw penalties, which can be stacked. Draw if you cannot play. Empty your hand to win. After 200 turns, fewest cards wins.": "Iguala el palo o valor, o juega un as y elige palo. Los doses y treses acumulan penalizaciones. Roba si no puedes jugar. Gana quien se queda sin cartas, o quien tiene menos tras 200 turnos."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "draw": "Robar {number}",
+        "pile": "Pila: {cards}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "title": "Macau",
+        "turn": "Turno de {name}",
+        "winners": "Gana: {names}",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_draw": "Empate",
+        "board_wins": "Gana {name}",
+        "pile_play": "Jugar {card}",
+        "pile_hand": "Tu mano",
+        "pile_table": "Cartas en la mesa",
+        "pile_discard": "Pila de descartes",
+        "pile_matching": "Coincide con {symbol}",
+        "pile_choose": "Elegir {symbol}",
+        "pile_cancel": "Cancelar selección",
+        "pile_cards_prev": "Cartas anteriores",
+        "pile_cards_next": "Más cartas",
+        "pile_table_prev": "Cartas anteriores de la mesa",
+        "pile_table_next": "Más cartas de la mesa"
+      }
+    },
+    "fr": {
+      "display_name": "Macau",
+      "short_description": "Suivez la couleur ou le rang, ou jouez un as et choisissez la couleur. Les deux et trois cumulent les pénalités. Piochez si nécessaire. La première main vide gagne, ou la plus petite après 200 tours.",
+      "game_logic_rules": "Suivez la couleur ou le rang, ou jouez un as et choisissez la couleur. Les deux et trois cumulent les pénalités. Piochez si nécessaire. La première main vide gagne, ou la plus petite après 200 tours.",
+      "game_ui_rules": "Suivez la couleur ou le rang, ou jouez un as et choisissez la couleur. Les deux et trois cumulent les pénalités. Piochez si nécessaire. La première main vide gagne, ou la plus petite après 200 tours.",
+      "tutorial_strings": {
+        "Match suit or rank or play an ace and choose a suit. Twos and threes add draw penalties, which can be stacked. Draw if you cannot play. Empty your hand to win. After 200 turns, fewest cards wins.": "Suivez la couleur ou le rang, ou jouez un as et choisissez la couleur. Les deux et trois cumulent les pénalités. Piochez si nécessaire. La première main vide gagne, ou la plus petite après 200 tours."
+      },
+      "client_strings": {
+        "cards": "Cartes : {cards}",
+        "draw": "Piocher {number}",
+        "pile": "Pile : {cards}",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "title": "Macau",
+        "turn": "Tour de {name}",
+        "winners": "Victoire : {names}",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_draw": "Match nul",
+        "board_wins": "{name} gagne",
+        "pile_play": "Jouer {card}",
+        "pile_hand": "Votre main",
+        "pile_table": "Cartes sur la table",
+        "pile_discard": "Défausse",
+        "pile_matching": "Correspond à {symbol}",
+        "pile_choose": "Choisir {symbol}",
+        "pile_cancel": "Annuler la sélection",
+        "pile_cards_prev": "Cartes précédentes",
+        "pile_cards_next": "Plus de cartes",
+        "pile_table_prev": "Cartes précédentes de la table",
+        "pile_table_next": "Autres cartes de la table"
+      }
+    },
+    "hi": {
+      "display_name": "Macau",
+      "short_description": "सूट या अंक मिलाएँ, या इक्का खेलकर सूट चुनें। दो और तीन की खींचने की सजा जुड़ती है। न खेल सकें तो पत्ता लें। पहले हाथ खाली करने वाला जीतता है, या 200 बारियों के बाद सबसे छोटा हाथ।",
+      "game_logic_rules": "सूट या अंक मिलाएँ, या इक्का खेलकर सूट चुनें। दो और तीन की खींचने की सजा जुड़ती है। न खेल सकें तो पत्ता लें। पहले हाथ खाली करने वाला जीतता है, या 200 बारियों के बाद सबसे छोटा हाथ।",
+      "game_ui_rules": "सूट या अंक मिलाएँ, या इक्का खेलकर सूट चुनें। दो और तीन की खींचने की सजा जुड़ती है। न खेल सकें तो पत्ता लें। पहले हाथ खाली करने वाला जीतता है, या 200 बारियों के बाद सबसे छोटा हाथ।",
+      "tutorial_strings": {
+        "Match suit or rank or play an ace and choose a suit. Twos and threes add draw penalties, which can be stacked. Draw if you cannot play. Empty your hand to win. After 200 turns, fewest cards wins.": "सूट या अंक मिलाएँ, या इक्का खेलकर सूट चुनें। दो और तीन की खींचने की सजा जुड़ती है। न खेल सकें तो पत्ता लें। पहले हाथ खाली करने वाला जीतता है, या 200 बारियों के बाद सबसे छोटा हाथ।"
+      },
+      "client_strings": {
+        "cards": "पत्ते: {cards}",
+        "draw": "खींचें {number}",
+        "pile": "ढेर: {cards}",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "title": "Macau",
+        "turn": "{name} की बारी",
+        "winners": "विजेता: {names}",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_draw": "बराबरी",
+        "board_wins": "{name} की जीत",
+        "pile_play": "{card} खेलें",
+        "pile_hand": "आपके पत्ते",
+        "pile_table": "मेज़ पर पत्ते",
+        "pile_discard": "छोड़े हुए पत्ते",
+        "pile_matching": "{symbol} से मिलाएँ",
+        "pile_choose": "{symbol} चुनें",
+        "pile_cancel": "चयन रद्द करें",
+        "pile_cards_prev": "पिछले पत्ते",
+        "pile_cards_next": "और पत्ते",
+        "pile_table_prev": "मेज़ के पिछले पत्ते",
+        "pile_table_next": "मेज़ के और पत्ते"
+      }
+    },
+    "pt": {
+      "display_name": "Macau",
+      "short_description": "Segue o naipe ou valor, ou joga um ás e escolhe o naipe. Dois e três acumulam penalizações. Compra se necessário. Vence quem ficar sem cartas ou tiver menos após 200 turnos.",
+      "game_logic_rules": "Segue o naipe ou valor, ou joga um ás e escolhe o naipe. Dois e três acumulam penalizações. Compra se necessário. Vence quem ficar sem cartas ou tiver menos após 200 turnos.",
+      "game_ui_rules": "Segue o naipe ou valor, ou joga um ás e escolhe o naipe. Dois e três acumulam penalizações. Compra se necessário. Vence quem ficar sem cartas ou tiver menos após 200 turnos.",
+      "tutorial_strings": {
+        "Match suit or rank or play an ace and choose a suit. Twos and threes add draw penalties, which can be stacked. Draw if you cannot play. Empty your hand to win. After 200 turns, fewest cards wins.": "Segue o naipe ou valor, ou joga um ás e escolhe o naipe. Dois e três acumulam penalizações. Compra se necessário. Vence quem ficar sem cartas ou tiver menos após 200 turnos."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "draw": "Comprar {number}",
+        "pile": "Pilha: {cards}",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "title": "Macau",
+        "turn": "Vez de {name}",
+        "winners": "Vitória: {names}",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_draw": "Empate",
+        "board_wins": "{name} venceu",
+        "pile_play": "Jogar {card}",
+        "pile_hand": "Sua mão",
+        "pile_table": "Cartas na mesa",
+        "pile_discard": "Pilha de descarte",
+        "pile_matching": "Combine com {symbol}",
+        "pile_choose": "Escolher {symbol}",
+        "pile_cancel": "Cancelar seleção",
+        "pile_cards_prev": "Cartas anteriores",
+        "pile_cards_next": "Mais cartas",
+        "pile_table_prev": "Cartas anteriores na mesa",
+        "pile_table_next": "Mais cartas na mesa"
+      }
+    },
+    "zh": {
+      "display_name": "Macau",
+      "short_description": "跟花色或点数，或打出 A 并指定花色。2 和 3 的罚抽可以累加。不能出牌就抽牌。先出完牌获胜，200 回合后牌最少者获胜。",
+      "game_logic_rules": "跟花色或点数，或打出 A 并指定花色。2 和 3 的罚抽可以累加。不能出牌就抽牌。先出完牌获胜，200 回合后牌最少者获胜。",
+      "game_ui_rules": "跟花色或点数，或打出 A 并指定花色。2 和 3 的罚抽可以累加。不能出牌就抽牌。先出完牌获胜，200 回合后牌最少者获胜。",
+      "tutorial_strings": {
+        "Match suit or rank or play an ace and choose a suit. Twos and threes add draw penalties, which can be stacked. Draw if you cannot play. Empty your hand to win. After 200 turns, fewest cards wins.": "跟花色或点数，或打出 A 并指定花色。2 和 3 的罚抽可以累加。不能出牌就抽牌。先出完牌获胜，200 回合后牌最少者获胜。"
+      },
+      "client_strings": {
+        "cards": "手牌：{cards}",
+        "draw": "抽第 {number} 张",
+        "pile": "牌堆：{cards}",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "title": "Macau",
+        "turn": "轮到 {name}",
+        "winners": "获胜：{names}",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_draw": "平局",
+        "board_wins": "{name} 获胜",
+        "pile_play": "打出 {card}",
+        "pile_hand": "你的手牌",
+        "pile_table": "桌面牌",
+        "pile_discard": "弃牌堆",
+        "pile_matching": "匹配 {symbol}",
+        "pile_choose": "选择 {symbol}",
+        "pile_cancel": "取消选择",
+        "pile_cards_prev": "上一组牌",
+        "pile_cards_next": "更多牌",
+        "pile_table_prev": "上组桌面牌",
+        "pile_table_next": "更多桌面牌"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 491
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 491,
+        "color": "#243b41",
+        "line_color": "#243b41"
+      },
+      {
+        "id": "felt",
+        "kind": "zone",
+        "x": 17,
+        "y": 138,
+        "width": 586,
+        "height": 128,
+        "color": "#36565a",
+        "line_color": "#867758"
+      }
+    ],
+    "piece_types": {
+      "red": {
+        "shape": "card",
+        "width": 65,
+        "height": 70,
+        "font_size": 24,
+        "color": "#fff1d6",
+        "text_color": "#963941"
+      },
+      "dark": {
+        "shape": "card",
+        "width": 65,
+        "height": 70,
+        "font_size": 24,
+        "color": "#fff1d6",
+        "text_color": "#21333e"
+      },
+      "highlight": {
+        "shape": "rect",
+        "width": 73,
+        "height": 78,
+        "color": "#f1cd80"
+      }
+    },
+    "strings": {
+      "title": "Macau",
+      "draw": "Draw {number}",
+      "cards": "Cards: {cards}",
+      "pile": "Pile: {cards}",
+      "turn": "Player {name}'s turn",
+      "winners": "{names} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_draw": "Draw",
+      "board_wins": "{name} wins",
+      "pile_play": "Play {card}",
+      "pile_hand": "Your hand",
+      "pile_table": "Cards on the table",
+      "pile_discard": "Discard pile",
+      "pile_matching": "Match {symbol}",
+      "pile_choose": "Choose {symbol}",
+      "pile_cancel": "Cancel selection",
+      "pile_cards_prev": "Previous cards",
+      "pile_cards_next": "More cards",
+      "pile_table_prev": "Earlier table cards",
+      "pile_table_next": "More table cards"
+    },
+    "ui_code": "const TABLE = {\"kind\": \"shed\", \"wild\": 12};\nconst WORDS = {\"title\": \"Macau\", \"draw\": \"Draw {number}\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_draw\": \"Draw\", \"board_wins\": \"{name} wins\", \"pile_play\": \"Play {card}\", \"pile_hand\": \"Your hand\", \"pile_table\": \"Cards on the table\", \"pile_discard\": \"Discard pile\", \"pile_matching\": \"Match {symbol}\", \"pile_choose\": \"Choose {symbol}\", \"pile_cancel\": \"Cancel selection\", \"pile_cards_prev\": \"Previous cards\", \"pile_cards_next\": \"More cards\", \"pile_table_prev\": \"Earlier table cards\", \"pile_table_next\": \"More table cards\"};\n\nconst SUITS = '♣♦♥♠';\nconst SHAPES = '●△✚□★';\n\nfunction face(card) {\n  if (TABLE.kind === 'whot') return card >= 100 ? '20✦' : String(card % 20) + SHAPES[Math.floor(card / 20)];\n  const rank = '23456789TJQKA'[card % 13];\n  return (rank === 'T' ? '10' : rank) + SUITS[Math.floor(card / 13) % 4];\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(args[name] ?? ''));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const whot = TABLE.kind === 'whot';\n    const capture = TABLE.kind === 'capture';\n    const symbols = whot ? SHAPES : SUITS;\n    const over = state.status === 'over' || v.winners.length > 0;\n    const active = !over && state.status === 'ongoing' && state.acting_for_player_index === v.seat && !state.replay;\n    const key = state.move_count + ':' + v.seat;\n    const local = previous?.key === key ? previous : {key, hand: 0, table: 0, wild: null};\n    let hand = local.hand;\n    let table = local.table;\n    let wild = active ? local.wild : null;\n    const available = new Set(active ? capture ? v.hand : v.legal : []);\n    const maxHand = Math.max(0, Math.ceil(v.hand.length / 14) - 1);\n    const maxTable = Math.max(0, Math.ceil((v.table?.length || 0) / 14) - 1);\n    const commands = new Map();\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#fff1d8') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const control = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (move) commands.set(id, move);\n    };\n    const piece = (id, type, position, text) => scene.pieces.push({id, type, position,\n      board: 'main', text, actions: []});\n    const card = (id, value, x, y, enabled) => {\n      const position = {x, y};\n      const shown = face(value);\n      if (enabled) piece('highlight_' + id, 'highlight', position);\n      piece('face_' + id, shown.endsWith('♦') || shown.endsWith('♥') ? 'red' : 'dark', position, shown);\n      if (enabled) {\n        scene.targets.push({id, board: 'main', position, color: '#00000000', aria_label: t('pile_play', {card: shown}),\n          hit_area: {x: 0, y: 0, width: 75, height: 76}});\n      }\n    };\n    const isWild = value => whot ? value >= 100 : value % 13 === TABLE.wild;\n    let move;\n    if (event?.type === 'tap') {\n      if (event.id === 'hand_next') hand = Math.min(hand + 1, maxHand);\n      if (event.id === 'hand_prev') hand = Math.max(hand - 1, 0);\n      if (event.id === 'table_next') table = Math.min(table + 1, maxTable);\n      if (event.id === 'table_prev') table = Math.max(table - 1, 0);\n      if (event.id === 'wild_cancel') wild = null;\n      const hit = /^card_(\\d+)$/.exec(event.id);\n      if (hit) {\n        const value = Number(hit[1]);\n        if (available.has(value)) {\n          if (!capture && isWild(value)) wild = value;\n          else move = {card: value};\n        }\n      }\n    }\n    label('title', t('title'), 25, 17, 30);\n    const status = over ? v.winners.length === 1 ? t('board_wins', {name: names[v.winners[0]]}) : t('board_draw') :\n      active ? t('board_turn') : t('board_wait', {name: names[v.seat]});\n    label('status', status, 25, 56, 19, '#beded4');\n    v.counts.forEach((count, i) => label('count_' + i, names[i] + ' · ' + count,\n      25 + i % 3 * 195, 94 + Math.floor(i / 3) * 23, 15));\n    if (capture) {\n      label('table', t('pile_table'), 25, 146, 20, '#f0cc88');\n      v.table.slice(table * 14, (table + 1) * 14).forEach((value, i) =>\n        card('table_' + value, value, 61 + (i % 7) * 83, 220 + Math.floor(i / 7) * 86, false));\n      if (table > 0) control('table_prev', t('pile_table_prev'));\n      if (table < maxTable) control('table_next', t('pile_table_next'));\n    } else {\n      label('table', t('pile_discard'), 25, 146, 20, '#f0cc88');\n      if (v.top != null) {\n        card('top', v.top, 308, 219, false);\n        label('suit', t('pile_matching', {symbol: symbols[whot ? v.shape : v.suit]}), 385, 205, 17);\n      }\n      if (active) control('draw', t('draw', {number: v.debt || 1}), {draw: true});\n    }\n    const handTop = capture ? 357 : 282;\n    if (v.hand.length) label('hand', t('pile_hand'), 25, handTop, 20, '#beded4');\n    v.hand.slice(hand * 14, (hand + 1) * 14).forEach((value, i) =>\n      card('card_' + value, value, 61 + (i % 7) * 83, handTop + 64 + Math.floor(i / 7) * 86,\n        available.has(value)));\n    if (hand > 0) control('hand_prev', t('pile_cards_prev'));\n    if (hand < maxHand) control('hand_next', t('pile_cards_next'));\n    if (wild != null && available.has(wild)) {\n      Array.from(symbols).forEach((symbol, i) => control('wild_' + i, t('pile_choose', {symbol}),\n        {card: wild, [whot ? 'shape' : 'suit']: i}));\n      control('wild_cancel', t('pile_cancel'));\n    }\n    if (!move && active && event?.type === 'tap') move = commands.get(event.id);\n    return {scene, local_state: {key, hand, table, wild}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-macau"
+}
