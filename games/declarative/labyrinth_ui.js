@@ -97,7 +97,7 @@ const gameUI = {
           point(offset, -.88), point(6.88, offset), point(offset, 6.88), point(-.88, offset),
         ][side];
         const id = 'push_' + move.entry;
-        piece(id, 'entrance', position, ARROWS[side]);
+        piece('arrow_' + move.entry, 'entrance', position, ARROWS[side]);
         const edge = t(ENTRANCE_WORDS[side], {n: offset + 1});
         target(id, position, t('push_action', {edge, angle: rotation * 90}), 43);
         if (event === id) makeMove = move;

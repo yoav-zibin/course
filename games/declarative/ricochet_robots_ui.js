@@ -54,7 +54,7 @@ const gameUI = {
     robots.forEach((cell, index) => {
       const position = point(cell);
       if (robot === index) piece('selected', 'selected', position);
-      piece('robot_' + index, 'robot_' + index, position, String(index + 1));
+      piece('body_' + index, 'robot_' + index, position, String(index + 1));
       if (active) target('robot_' + index, position, t('cell_robot', {
         row: Math.floor(cell / SIZE) + 1, column: cell % SIZE + 1, color: robotName(index),
       }));
@@ -66,8 +66,8 @@ const gameUI = {
         if (destination === robots[robot]) continue;
         const id = 'slide_' + dir;
         const to = point(destination);
-        scene.paths.push({id, points: [absolute(point(robots[robot])), absolute(to)], color: '#90d9b6', width: 4});
-        piece(id, 'landing', to);
+        scene.paths.push({id: 'beam_' + dir, points: [absolute(point(robots[robot])), absolute(to)], color: '#90d9b6', width: 4});
+        piece('landing_' + dir, 'landing', to);
         target(id, to, t('dir_' + name));
         if (event === id) makeMove = {robot, dir};
       }

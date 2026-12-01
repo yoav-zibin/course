@@ -86,7 +86,7 @@ const gameUI = {
       BOARD.edges.forEach(([ax, ay, bx, by], edge) => {
         const owner = edge < 49 ? 0 : 1;
         const placed = (owner ? view.blue : view.red)?.[edge % 49] === '1';
-        if (placed || legal.includes(edge)) path('edge_' + edge, point(ax, ay), point(bx, by),
+        if (placed || legal.includes(edge)) path('bridge_' + edge, point(ax, ay), point(bx, by),
           placed ? colors[owner] : owner ? '#506b7c' : '#795953', placed ? 8 : 3);
         if (legal.includes(edge)) {
           const id = 'edge_' + edge;

@@ -38,7 +38,7 @@ const gameUI = {
           const x = 48 + i % 11 * 50, y = 322 + Math.floor(i / 11) * 58;
           const used = guessed.includes(letter);
           const id = 'guess_' + letter;
-          piece(id, used ? 'used_key' : 'key', x, y, letter.toUpperCase());
+          piece('key_' + letter, used ? 'used_key' : 'key', x, y, letter.toUpperCase());
           if (active && !used) {
             tap(id, x, y, t('guess_letter', {letter: letter.toUpperCase()}), 46);
             if (action === id) makeMove = {guessLetter: letter};
