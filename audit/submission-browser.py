@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
@@ -110,22 +111,39 @@ def main():
             raise SystemExit("The checked-in browser audit smoke candidate failed")
         print(f'Processed {len(report["runs"])} smoke browser runs')
         return
+    drain_queue()
+
+
+def drain_queue():
     failures = 0
-    for submission_id in call("/queue")["submissions"]:
-        path = "/jobs/" + quote(submission_id, safe="")
-        stage = "fetch candidate"
-        try:
-            candidate = call(path)
-            stage = "run browser checks"
-            report = browser_report(candidate)
-            stage = "record result"
-            call(path, payload=report)
-            print(f'Recorded {len(report["runs"])} private browser runs', flush=True)
-        except (OSError, ValueError, StopIteration, KeyError, subprocess.SubprocessError) as error:
-            # Public workflow logs must never include a draft, report or test output.
-            reason = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
-            print(f"Browser audit could not {stage} ({reason})", flush=True)
-            failures += 1
+    attempted = set()
+    # Reuse the installed browser across several pages. Leave time for a
+    # complete candidate and for workflow setup within the 35-minute job.
+    deadline = time.monotonic() + 18 * 60
+    for _ in range(3):
+        queued = [job for job in call("/queue")["submissions"] if job not in attempted]
+        if not queued:
+            break
+        for submission_id in queued:
+            if time.monotonic() >= deadline:
+                break
+            attempted.add(submission_id)
+            path = "/jobs/" + quote(submission_id, safe="")
+            stage = "fetch candidate"
+            try:
+                candidate = call(path)
+                stage = "run browser checks"
+                report = browser_report(candidate)
+                stage = "record result"
+                call(path, payload=report)
+                print(f'Recorded {len(report["runs"])} private browser runs', flush=True)
+            except (OSError, ValueError, StopIteration, KeyError, subprocess.SubprocessError) as error:
+                # Public workflow logs must never include a draft, report or test output.
+                reason = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+                print(f"Browser audit could not {stage} ({reason})", flush=True)
+                failures += 1
+        if time.monotonic() >= deadline:
+            break
     if failures:
         raise SystemExit(f"{failures} browser audit jobs could not be completed and remain queued")
 
