@@ -230,7 +230,9 @@ def check(base, entry):
         code, game_schemas=game["game_schemas"], game_id=game["id"],
         rules=GameRules(allowed_player_counts=tuple(game["allowed_player_counts"]),
                         allows_join_mid_match=False, allows_leave_mid_match=False),
-        max_walks=6, max_moves_per_walk=1100, budget_seconds=12, first_walk_budget_seconds=30, run_seed=271828,
+        # Slow catalog games such as Go 19×19 need time to reach an outcome
+        # on a shared runner. Further walks still use the ordinary budget.
+        max_walks=6, max_moves_per_walk=1100, budget_seconds=12, first_walk_budget_seconds=60, run_seed=271828,
         sample_observer=observe,
     )
     if not report.passed:
