@@ -12,6 +12,8 @@ const gameUI = {
     const strings = {...WORDS, ...state.strings};
     const t = (key, args = {}) => strings[key].replace(/\{(\w+)\}/g, (token, name) => args[name] ?? token);
     const kind = TABLE.kind;
+    const indexed = kind === 'indexed';
+    const staying = kind === 'stay';
     const draw = kind === 'five_card_draw' && view.phase === 'draw';
     const event = active && message.event?.type === 'tap' ? message.event.id : '';
     const key = state.move_count + ':' + seat;
@@ -35,11 +37,18 @@ const gameUI = {
     const displayCard = value => {
       if (value == null) return '';
       if (typeof value === 'object') return rankText(value.rank) + SUITS[value.suit];
-      return kind === 'faro' ? rankText(value % 13 + 2) + SUITS[Math.floor(value / 13)] : rankText(value);
+      if (indexed) {
+        const rank = value % 20 + 1;
+        return (rank === 1 ? 'A' : rankText(rank)) + ['♣','♦','♥','♠'][Math.floor(value / 20)];
+      }
+      if (kind === 'faro') return rankText(value % 13 + 2) + SUITS[Math.floor(value / 13)];
+      if (staying) return rankText(value % 13 + 2) + ['♣','♦','♥','♠'][Math.floor(value / 13)];
+      return rankText(value);
     };
     const row = (id, values, y, selectable = false) => {
+      const spacing = Math.min(70, 531 / Math.max(1, values.length - 1));
       values.forEach((value, i) => {
-        const position = {x: 310 + (i - (values.length - 1) / 2) * 70, y};
+        const position = {x: 310 + (i - (values.length - 1) / 2) * spacing, y};
         const face = displayCard(value);
         if (selectable && picked.includes(i)) piece('halo_' + i, 'halo', position);
         const style = !face ? 'back' : /[♥♦]/.test(face) ? 'red' : 'dark';
@@ -50,7 +59,9 @@ const gameUI = {
     };
     const winners = view.winners || (view.winner != null ? [view.winner] : []);
     const winner = winners.length === 1 ? name(winners[0]) : null;
-    let status = active ? t('your_move', {name: name(turn)}) : turn !== undefined ? t('waiting_for', {names: name(turn)}) : '';
+    const customStatus = staying || indexed;
+    let status = active ? t(customStatus ? 'board_turn' : 'your_move', {name: name(turn)}) :
+      turn !== undefined ? t(customStatus ? 'board_wait' : 'waiting_for', {name: name(turn), names: name(turn)}) : '';
     if (state.status === 'over') {
       if (kind === 'baccarat') {
         const {playerTotal: ptotal, bankerTotal: btotal} = view;
@@ -61,7 +72,9 @@ const gameUI = {
         const category = ['high','pair','flush','run','running_flush','prial'][hand];
         status = winner ? view.folded != null ? t('fold_win',{name: winner, loser: name(view.folded)}) :
           t('showdown_win', {name: winner, hand: category ? t('cat_' + category) : ''}) : t('draw');
-      } else status = winner ? t('wins', {name: winner}) : t(kind === 'war' ? 'draw' : 'tie');
+      } else if (customStatus) status = winner ? t('board_wins', {name: winner}) :
+        winners.length ? t('winners', {names: winners.map(name).join(' · ')}) : t('board_draw');
+      else status = winner ? t('wins', {name: winner}) : t(kind === 'war' ? 'draw' : 'tie');
     }
     label('title', t('title'), 24, 15, 32);
     if (status) label('status', status, 25, 60, 21);
@@ -103,6 +116,42 @@ const gameUI = {
       if (active) {
         control('call', 'call_button', {action: 'call'});
         control('fold', 'fold_button', {action: 'fold'});
+      }
+    } else if (staying) {
+      if (view.hand?.length) row('hand', view.hand, 267);
+      if (seat != null) label('you', name(seat), 25, 151, 21);
+      if (view.stayed?.length) label('stayed', view.stayed.map(name).join(' · '), 25, 382, 17);
+      if (active) for (const stay of [true,false]) control(stay ? 'stay' : 'fold', stay ? 'stay' : 'fold', {stay});
+    } else if (indexed) {
+      for (const [i, score] of (view.scores || []).entries()) {
+        label('score_' + i, `${name(i)} · ${score}`, 25 + 192 * (i % 3), 107 + 25 * Math.floor(i / 3), 16);
+      }
+      if (view.hand?.length) {
+        label('hand', t('hand'), 25, 166, 20);
+        row('hand', view.hand, 263);
+      }
+      if (TABLE.game === 'trente_et_quarante') {
+        for (const [i, cards] of (view.layout || []).slice(0,2).entries()) {
+          if (!cards.length) continue;
+          label('row_' + i, String(view.totals?.[i] ?? ''), 25, 171 + i * 135, 19);
+          row('table_' + i, cards, 239 + 135 * i);
+        }
+      } else if (TABLE.game === 'red_dog' && view.last_reveal?.length) {
+        label('revealed_cards', t('red_dog_revealed'), 25, 168, 20);
+        row('reveal', view.last_reveal, 246);
+        if (!view.over && view.table?.length) {
+          label('table_cards', t('table'), 25, 331, 20);
+          row('table', view.table, 410);
+        }
+      } else if (view.table?.length) {
+        label('table_cards', t('table'), 25, 331, 20);
+        row('table', view.table, 410);
+      }
+      if (active) for (const move of view.legal || []) {
+        const label = TABLE.game === 'trente_et_quarante' ?
+          ['bet_red','bet_black','bet_colour','bet_inverse'][move.value] : move.action;
+        const id = move.action + (move.value == null ? '' : '_' + move.value);
+        control(id, label, move, {amount: move.value});
       }
     } else {
       label('phase', t(draw ? 'phase_draw' : view.phase === 'showdown' ? 'phase_showdown' : 'phase_betting'),

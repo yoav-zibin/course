@@ -2,22 +2,33 @@
 import argparse
 import json
 
-from build_archived_abstract_games import LOCALES, PACKAGES, piece
+from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 
 GAMES = {
     "casino_war_duel": "war", "three_card_brag": "three_card_brag",
-    "faro": "faro", "baccarat": "baccarat", "five_card_draw": "five_card_draw",
+    "faro": "faro", "brag": "stay", "guts": "stay", "sette_e_mezzo_single_deal": "indexed",
+    "red_dog": "indexed", "trente_et_quarante": "indexed", "baccarat": "baccarat", "five_card_draw": "five_card_draw",
 }
 DISCARD = ("Mark {card}", "Marcar {card}", "Marquer {card}", "{card} markieren",
            "Marcar {card}", "标记 {card}", "{card} चिह्नित करें", "حدّد {card}")
 
 
+LAST_REVEAL = ("Last reveal", "Última revelación", "Dernier tirage", "Letzte Aufdeckung", "Última revelação",
+               "上次翻牌", "पिछला खुलासा", "آخر كشف")
+
+
 def rebuild(kind, package, source):
     english = package["declarative_ui"]["strings"]
-    if kind == "five_card_draw":
+    if GAMES[kind] in {"five_card_draw", "stay", "indexed"}:
         for i, locale in enumerate(LOCALES):
             words = english if locale == "en" else package["translations"][locale]["client_strings"]
-            words["draw_card"] = DISCARD[i]
+            if kind == "five_card_draw":
+                words["draw_card"] = DISCARD[i]
+            else:
+                if kind == "red_dog":
+                    words["red_dog_revealed"] = LAST_REVEAL[i]
+                for key in ("board_turn", "board_wait", "board_wins", "board_draw", "board_finished"):
+                    words[key] = STRINGS[key][i]
     height = 488
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
@@ -35,7 +46,7 @@ def rebuild(kind, package, source):
             "halo": {**piece("rect", 65, "#efc678"), "height": 84},
         },
         "strings": english,
-        "ui_code": f"const TABLE = {json.dumps({'kind': GAMES[kind]})};\n"
+        "ui_code": f"const TABLE = {json.dumps({'kind': GAMES[kind], 'game': kind})};\n"
                    f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
         "motion": {"move_ms": 180},
     }

@@ -1,0 +1,2629 @@
+{
+  "name": "Red Dog",
+  "description": "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.",
+  "ui_instructions": "A felt card table with private hand, public trick, player counts and scores. Only server-listed legal moves are enabled. Responsive on phones and tablets; replay and spectators are read only.",
+  "tutorial": {
+    "html": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{font:18px system-ui;max-width:700px;margin:auto;padding:24px;background:#103e36;color:#fff7df;line-height:1.65}</style></head><body><h1>How to play</h1><p>Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.</p></body></html>",
+    "text": "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"120\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\" stroke=\"#d6b66c\" stroke-width=\"3\"/><circle cx=\"162\" cy=\"388\" r=\"15\" fill=\"#173c34\"/><rect x=\"220\" y=\"310\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\" stroke=\"#d6b66c\" stroke-width=\"3\"/><circle cx=\"262\" cy=\"368\" r=\"15\" fill=\"#ae2736\"/><rect x=\"320\" y=\"290\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\" stroke=\"#d6b66c\" stroke-width=\"3\"/><circle cx=\"362\" cy=\"348\" r=\"15\" fill=\"#ae2736\"/><rect x=\"420\" y=\"310\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\" stroke=\"#d6b66c\" stroke-width=\"3\"/><circle cx=\"462\" cy=\"368\" r=\"15\" fill=\"#173c34\"/><rect x=\"520\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\" stroke=\"#d6b66c\" stroke-width=\"3\"/><circle cx=\"562\" cy=\"388\" r=\"15\" fill=\"#173c34\"/></svg>"
+    },
+    {
+      "caption": "Opening hand",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">2♣</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">8♣</text></svg>"
+    },
+    {
+      "caption": "Follow suit",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">3♣</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">7♣</text></svg>"
+    },
+    {
+      "caption": "Winning the last trick",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">3♣</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">7♣</text><rect x=\"510\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"520\" y=\"366\" font-size=\"27\" fill=\"#122c27\">1♦</text></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Opening choice preserves private hands",
+        "expected_state": {
+          "active": [
+            true,
+            true
+          ],
+          "aux": [
+            0
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "counts": [
+            0,
+            0
+          ],
+          "discard": [],
+          "flags": [
+            0,
+            0
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "last": -1,
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "leader": 0,
+          "over": false,
+          "phase": "bet",
+          "reserve": [],
+          "round": 0,
+          "scores": [
+            -1,
+            0
+          ],
+          "stock": [
+            20,
+            70,
+            69,
+            11,
+            26,
+            9,
+            41,
+            32,
+            0,
+            42,
+            30,
+            60,
+            48,
+            28,
+            66,
+            43,
+            21,
+            67,
+            45,
+            22,
+            6,
+            10,
+            68,
+            63,
+            62,
+            52,
+            12,
+            47,
+            50,
+            51,
+            4,
+            44,
+            72,
+            5,
+            64,
+            71,
+            2,
+            24,
+            27,
+            61,
+            8,
+            31,
+            65,
+            40,
+            25,
+            49,
+            23
+          ],
+          "table": [
+            46,
+            3
+          ],
+          "trick": [],
+          "trump": -1,
+          "turn": 1,
+          "winners": [],
+          "won": [
+            [],
+            []
+          ],
+          "last_reveal": [
+            1,
+            7,
+            29
+          ]
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "last_reveal": [
+            1,
+            7,
+            29
+          ],
+          "hand": [],
+          "counts": [
+            0,
+            0
+          ],
+          "scores": [
+            -1,
+            0
+          ],
+          "round": 1,
+          "trump": -1,
+          "phase": "bet",
+          "turn": 1,
+          "over": false,
+          "winners": [],
+          "table": [
+            46,
+            3
+          ],
+          "trick": [],
+          "discard": [],
+          "stock_count": 47,
+          "legal": [],
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "public_cards": [],
+          "active": [
+            true,
+            true
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "tricks": [
+            0,
+            0
+          ]
+        },
+        "expected_view_of_other": {
+          "last_reveal": [
+            1,
+            7,
+            29
+          ],
+          "hand": [],
+          "counts": [
+            0,
+            0
+          ],
+          "scores": [
+            -1,
+            0
+          ],
+          "round": 1,
+          "trump": -1,
+          "phase": "bet",
+          "turn": 1,
+          "over": false,
+          "winners": [],
+          "table": [
+            46,
+            3
+          ],
+          "trick": [],
+          "discard": [],
+          "stock_count": 47,
+          "legal": [
+            {
+              "action": "bet",
+              "value": 1
+            },
+            {
+              "action": "bet",
+              "value": 2
+            }
+          ],
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "public_cards": [],
+          "active": [
+            true,
+            true
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "tricks": [
+            0,
+            0
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">2♣</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">8♣</text></svg>"
+          },
+          {
+            "caption": "Before: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">2♣</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">8♣</text></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">4♣</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">1♦</text></svg>"
+          },
+          {
+            "caption": "After: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">4♣</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">1♦</text></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "action": "bet",
+          "value": 1
+        },
+        "name": "Opening choice preserves private hands",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "active": [
+            true,
+            true
+          ],
+          "aux": [
+            0
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "counts": [
+            0,
+            0
+          ],
+          "discard": [],
+          "flags": [
+            0,
+            0
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "last": -1,
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "leader": 0,
+          "over": false,
+          "phase": "bet",
+          "reserve": [],
+          "round": 0,
+          "scores": [
+            0,
+            0
+          ],
+          "stock": [
+            29,
+            46,
+            3,
+            20,
+            70,
+            69,
+            11,
+            26,
+            9,
+            41,
+            32,
+            0,
+            42,
+            30,
+            60,
+            48,
+            28,
+            66,
+            43,
+            21,
+            67,
+            45,
+            22,
+            6,
+            10,
+            68,
+            63,
+            62,
+            52,
+            12,
+            47,
+            50,
+            51,
+            4,
+            44,
+            72,
+            5,
+            64,
+            71,
+            2,
+            24,
+            27,
+            61,
+            8,
+            31,
+            65,
+            40,
+            25,
+            49,
+            23
+          ],
+          "table": [
+            1,
+            7
+          ],
+          "trick": [],
+          "trump": -1,
+          "turn": 0,
+          "winners": [],
+          "won": [
+            [],
+            []
+          ]
+        },
+        "view_of_mover": {
+          "active": [
+            true,
+            true
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "counts": [
+            0,
+            0
+          ],
+          "discard": [],
+          "hand": [],
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "legal": [
+            {
+              "action": "bet",
+              "value": 1
+            },
+            {
+              "action": "bet",
+              "value": 2
+            }
+          ],
+          "over": false,
+          "phase": "bet",
+          "public_cards": [],
+          "round": 1,
+          "scores": [
+            0,
+            0
+          ],
+          "stock_count": 50,
+          "table": [
+            1,
+            7
+          ],
+          "trick": [],
+          "tricks": [
+            0,
+            0
+          ],
+          "trump": -1,
+          "turn": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "active": [
+            true,
+            true
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "counts": [
+            0,
+            0
+          ],
+          "discard": [],
+          "hand": [],
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "legal": [],
+          "over": false,
+          "phase": "bet",
+          "public_cards": [],
+          "round": 1,
+          "scores": [
+            0,
+            0
+          ],
+          "stock_count": 50,
+          "table": [
+            1,
+            7
+          ],
+          "trick": [],
+          "tricks": [
+            0,
+            0
+          ],
+          "trump": -1,
+          "turn": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 4,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Rules-derived intermediate choice",
+        "expected_state": {
+          "active": [
+            true,
+            true
+          ],
+          "aux": [
+            0
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "counts": [
+            0,
+            0
+          ],
+          "discard": [],
+          "flags": [
+            0,
+            0
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "last": -1,
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "leader": 0,
+          "over": false,
+          "phase": "bet",
+          "reserve": [],
+          "round": 0,
+          "scores": [
+            4,
+            0
+          ],
+          "stock": [
+            21,
+            22
+          ],
+          "table": [
+            12,
+            20
+          ],
+          "trick": [],
+          "trump": -1,
+          "turn": 1,
+          "winners": [],
+          "won": [
+            [],
+            []
+          ],
+          "last_reveal": [
+            2,
+            6,
+            4
+          ]
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "last_reveal": [
+            2,
+            6,
+            4
+          ],
+          "hand": [],
+          "counts": [
+            0,
+            0
+          ],
+          "scores": [
+            4,
+            0
+          ],
+          "round": 1,
+          "trump": -1,
+          "phase": "bet",
+          "turn": 1,
+          "over": false,
+          "winners": [],
+          "table": [
+            12,
+            20
+          ],
+          "trick": [],
+          "discard": [],
+          "stock_count": 2,
+          "legal": [],
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "public_cards": [],
+          "active": [
+            true,
+            true
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "tricks": [
+            0,
+            0
+          ]
+        },
+        "expected_view_of_other": {
+          "last_reveal": [
+            2,
+            6,
+            4
+          ],
+          "hand": [],
+          "counts": [
+            0,
+            0
+          ],
+          "scores": [
+            4,
+            0
+          ],
+          "round": 1,
+          "trump": -1,
+          "phase": "bet",
+          "turn": 1,
+          "over": false,
+          "winners": [],
+          "table": [
+            12,
+            20
+          ],
+          "trick": [],
+          "discard": [],
+          "stock_count": 2,
+          "legal": [
+            {
+              "action": "bet",
+              "value": 1
+            },
+            {
+              "action": "bet",
+              "value": 2
+            }
+          ],
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "public_cards": [],
+          "active": [
+            true,
+            true
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "tricks": [
+            0,
+            0
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">3♣</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">7♣</text></svg>"
+          },
+          {
+            "caption": "Before: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">3♣</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">7♣</text></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">1♦</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">2♦</text></svg>"
+          },
+          {
+            "caption": "After: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">1♦</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">2♦</text></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "action": "bet",
+          "value": 2
+        },
+        "name": "Rules-derived intermediate choice",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "active": [
+            true,
+            true
+          ],
+          "aux": [
+            0
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "counts": [
+            0,
+            0
+          ],
+          "discard": [],
+          "flags": [
+            0,
+            0
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "last": -1,
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "leader": 0,
+          "over": false,
+          "phase": "bet",
+          "reserve": [],
+          "round": 0,
+          "scores": [
+            0,
+            0
+          ],
+          "stock": [
+            4,
+            12,
+            20,
+            21,
+            22
+          ],
+          "table": [
+            2,
+            6
+          ],
+          "trick": [],
+          "trump": -1,
+          "turn": 0,
+          "winners": [],
+          "won": [
+            [],
+            []
+          ]
+        },
+        "view_of_mover": {
+          "active": [
+            true,
+            true
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "counts": [
+            0,
+            0
+          ],
+          "discard": [],
+          "hand": [],
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "legal": [
+            {
+              "action": "bet",
+              "value": 1
+            },
+            {
+              "action": "bet",
+              "value": 2
+            }
+          ],
+          "over": false,
+          "phase": "bet",
+          "public_cards": [],
+          "round": 1,
+          "scores": [
+            0,
+            0
+          ],
+          "stock_count": 5,
+          "table": [
+            2,
+            6
+          ],
+          "trick": [],
+          "tricks": [
+            0,
+            0
+          ],
+          "trump": -1,
+          "turn": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "active": [
+            true,
+            true
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "counts": [
+            0,
+            0
+          ],
+          "discard": [],
+          "hand": [],
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "legal": [],
+          "over": false,
+          "phase": "bet",
+          "public_cards": [],
+          "round": 1,
+          "scores": [
+            0,
+            0
+          ],
+          "stock_count": 5,
+          "table": [
+            2,
+            6
+          ],
+          "trick": [],
+          "tricks": [
+            0,
+            0
+          ],
+          "trump": -1,
+          "turn": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 20,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Terminal rule settles the winners",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "active": [
+            true,
+            true
+          ],
+          "aux": [
+            0
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "counts": [
+            0,
+            0
+          ],
+          "discard": [],
+          "flags": [
+            0,
+            0
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "last": -1,
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "leader": 0,
+          "over": true,
+          "phase": "over",
+          "reserve": [],
+          "round": 0,
+          "scores": [
+            5,
+            -1
+          ],
+          "stock": [
+            20
+          ],
+          "table": [
+            2,
+            6,
+            12
+          ],
+          "trick": [],
+          "trump": -1,
+          "turn": 0,
+          "winners": [
+            0
+          ],
+          "won": [
+            [],
+            []
+          ],
+          "last_reveal": [
+            2,
+            6,
+            12
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "last_reveal": [
+            2,
+            6,
+            12
+          ],
+          "hand": [],
+          "counts": [
+            0,
+            0
+          ],
+          "scores": [
+            5,
+            -1
+          ],
+          "round": 1,
+          "trump": -1,
+          "phase": "over",
+          "turn": 0,
+          "over": true,
+          "winners": [
+            0
+          ],
+          "table": [
+            2,
+            6,
+            12
+          ],
+          "trick": [],
+          "discard": [],
+          "stock_count": 1,
+          "legal": [],
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "public_cards": [],
+          "active": [
+            true,
+            true
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "tricks": [
+            0,
+            0
+          ]
+        },
+        "expected_view_of_other": {
+          "last_reveal": [
+            2,
+            6,
+            12
+          ],
+          "hand": [],
+          "counts": [
+            0,
+            0
+          ],
+          "scores": [
+            5,
+            -1
+          ],
+          "round": 1,
+          "trump": -1,
+          "phase": "over",
+          "turn": 0,
+          "over": true,
+          "winners": [
+            0
+          ],
+          "table": [
+            2,
+            6,
+            12
+          ],
+          "trick": [],
+          "discard": [],
+          "stock_count": 1,
+          "legal": [],
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "public_cards": [],
+          "active": [
+            true,
+            true
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "tricks": [
+            0,
+            0
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">3♣</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">7♣</text></svg>"
+          },
+          {
+            "caption": "Before: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">3♣</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">7♣</text></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">3♣</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">7♣</text><rect x=\"510\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"520\" y=\"366\" font-size=\"27\" fill=\"#122c27\">1♦</text></svg>"
+          },
+          {
+            "caption": "After: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" rx=\"48\" fill=\"#103e36\"/><ellipse cx=\"800\" cy=\"480\" rx=\"590\" ry=\"280\" fill=\"#1c5a47\" stroke=\"#7fac83\" stroke-width=\"12\"/><rect x=\"300\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"310\" y=\"366\" font-size=\"27\" fill=\"#122c27\">3♣</text><rect x=\"405\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"415\" y=\"366\" font-size=\"27\" fill=\"#122c27\">7♣</text><rect x=\"510\" y=\"330\" width=\"84\" height=\"122\" rx=\"9\" fill=\"#fff7df\"/><text x=\"520\" y=\"366\" font-size=\"27\" fill=\"#122c27\">1♦</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "action": "bet",
+          "value": 1
+        },
+        "name": "Terminal rule settles the winners",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "active": [
+            true,
+            true
+          ],
+          "aux": [
+            0
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "counts": [
+            0,
+            0
+          ],
+          "discard": [],
+          "flags": [
+            0,
+            0
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "last": -1,
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "leader": 0,
+          "over": false,
+          "phase": "bet",
+          "reserve": [],
+          "round": 0,
+          "scores": [
+            5,
+            0
+          ],
+          "stock": [
+            12,
+            20
+          ],
+          "table": [
+            2,
+            6
+          ],
+          "trick": [],
+          "trump": -1,
+          "turn": 1,
+          "winners": [],
+          "won": [
+            [],
+            []
+          ]
+        },
+        "view_of_mover": {
+          "active": [
+            true,
+            true
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "counts": [
+            0,
+            0
+          ],
+          "discard": [],
+          "hand": [],
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "legal": [
+            {
+              "action": "bet",
+              "value": 1
+            },
+            {
+              "action": "bet",
+              "value": 2
+            }
+          ],
+          "over": false,
+          "phase": "bet",
+          "public_cards": [],
+          "round": 1,
+          "scores": [
+            5,
+            0
+          ],
+          "stock_count": 2,
+          "table": [
+            2,
+            6
+          ],
+          "trick": [],
+          "tricks": [
+            0,
+            0
+          ],
+          "trump": -1,
+          "turn": 1,
+          "winners": []
+        },
+        "view_of_other": {
+          "active": [
+            true,
+            true
+          ],
+          "bids": [
+            -1,
+            -1
+          ],
+          "counts": [
+            0,
+            0
+          ],
+          "discard": [],
+          "hand": [],
+          "layout": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "legal": [],
+          "over": false,
+          "phase": "bet",
+          "public_cards": [],
+          "round": 1,
+          "scores": [
+            5,
+            0
+          ],
+          "stock_count": 2,
+          "table": [
+            2,
+            6
+          ],
+          "trick": [],
+          "tricks": [
+            0,
+            0
+          ],
+          "trump": -1,
+          "turn": 1,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "play",
+            "trump",
+            "bid",
+            "bidcards",
+            "pain",
+            "choose",
+            "keep",
+            "swap",
+            "stand",
+            "hit",
+            "bet",
+            "flip",
+            "ask",
+            "draw",
+            "take",
+            "discard",
+            "knock",
+            "shed",
+            "yaniv",
+            "place",
+            "transfer",
+            "end",
+            "pass",
+            "pickup",
+            "capture",
+            "stop",
+            "more"
+          ]
+        },
+        "cards": {
+          "items": {
+            "maximum": 119,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 30,
+          "minItems": 0,
+          "type": "array"
+        },
+        "index": {
+          "maximum": 119,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "target": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "value": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 10,
+          "minItems": 2,
+          "type": "array"
+        },
+        "aux": {
+          "items": {
+            "maximum": 1000,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 30,
+          "minItems": 0,
+          "type": "array"
+        },
+        "bids": {
+          "items": {
+            "maximum": 100,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 2,
+          "type": "array"
+        },
+        "counts": {
+          "items": {
+            "maximum": 10000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 2,
+          "type": "array"
+        },
+        "discard": {
+          "items": {
+            "maximum": 119,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 120,
+          "minItems": 0,
+          "type": "array"
+        },
+        "flags": {
+          "items": {
+            "maximum": 10000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 2,
+          "type": "array"
+        },
+        "hands": {
+          "items": {
+            "items": {
+              "maximum": 119,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 120,
+            "minItems": 0,
+            "type": "array"
+          },
+          "maxItems": 10,
+          "minItems": 2,
+          "type": "array"
+        },
+        "last": {
+          "maximum": 9,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "layout": {
+          "items": {
+            "items": {
+              "maximum": 119,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 120,
+            "minItems": 0,
+            "type": "array"
+          },
+          "maxItems": 8,
+          "minItems": 8,
+          "type": "array"
+        },
+        "leader": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "phase": {
+          "enum": [
+            "play",
+            "over",
+            "trump",
+            "bid",
+            "bidcards",
+            "pain",
+            "choose",
+            "swap",
+            "draw",
+            "bet",
+            "flip",
+            "ask",
+            "build",
+            "sequence"
+          ]
+        },
+        "reserve": {
+          "items": {
+            "maximum": 119,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 120,
+          "minItems": 0,
+          "type": "array"
+        },
+        "round": {
+          "maximum": 10000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scores": {
+          "items": {
+            "maximum": 10000,
+            "minimum": -10000,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 2,
+          "type": "array"
+        },
+        "stock": {
+          "items": {
+            "maximum": 119,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 120,
+          "minItems": 0,
+          "type": "array"
+        },
+        "table": {
+          "items": {
+            "maximum": 119,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 120,
+          "minItems": 0,
+          "type": "array"
+        },
+        "trick": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "card": {
+                "maximum": 119,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "seat": {
+                "maximum": 9,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat",
+              "card"
+            ],
+            "type": "object"
+          },
+          "maxItems": 120,
+          "minItems": 0,
+          "type": "array"
+        },
+        "trump": {
+          "maximum": 5,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "turn": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 0,
+          "type": "array"
+        },
+        "won": {
+          "items": {
+            "items": {
+              "maximum": 119,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 120,
+            "minItems": 0,
+            "type": "array"
+          },
+          "maxItems": 10,
+          "minItems": 2,
+          "type": "array"
+        },
+        "last_reveal": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 119
+          }
+        }
+      },
+      "required": [
+        "hands",
+        "stock",
+        "discard",
+        "table",
+        "won",
+        "scores",
+        "turn",
+        "phase",
+        "trump",
+        "round",
+        "leader",
+        "trick",
+        "counts",
+        "bids",
+        "reserve",
+        "layout",
+        "flags",
+        "active",
+        "over",
+        "winners",
+        "aux",
+        "last"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 10,
+          "minItems": 2,
+          "type": "array"
+        },
+        "bids": {
+          "items": {
+            "maximum": 100,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 2,
+          "type": "array"
+        },
+        "counts": {
+          "items": {
+            "maximum": 10000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 2,
+          "type": "array"
+        },
+        "discard": {
+          "items": {
+            "maximum": 119,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 120,
+          "minItems": 0,
+          "type": "array"
+        },
+        "hand": {
+          "items": {
+            "maximum": 119,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 120,
+          "minItems": 0,
+          "type": "array"
+        },
+        "layout": {
+          "items": {
+            "items": {
+              "maximum": 119,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 120,
+            "minItems": 0,
+            "type": "array"
+          },
+          "maxItems": 8,
+          "minItems": 8,
+          "type": "array"
+        },
+        "legal": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "play",
+                  "trump",
+                  "bid",
+                  "bidcards",
+                  "pain",
+                  "choose",
+                  "keep",
+                  "swap",
+                  "stand",
+                  "hit",
+                  "bet",
+                  "flip",
+                  "ask",
+                  "draw",
+                  "take",
+                  "discard",
+                  "knock",
+                  "shed",
+                  "yaniv",
+                  "place",
+                  "transfer",
+                  "end",
+                  "pass",
+                  "pickup",
+                  "capture",
+                  "stop",
+                  "more"
+                ]
+              },
+              "cards": {
+                "items": {
+                  "maximum": 119,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 30,
+                "minItems": 0,
+                "type": "array"
+              },
+              "index": {
+                "maximum": 119,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "target": {
+                "maximum": 9,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "value": {
+                "maximum": 100,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "maxItems": 3000,
+          "minItems": 0,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "phase": {
+          "enum": [
+            "play",
+            "over",
+            "trump",
+            "bid",
+            "bidcards",
+            "pain",
+            "choose",
+            "swap",
+            "draw",
+            "bet",
+            "flip",
+            "ask",
+            "build",
+            "sequence"
+          ]
+        },
+        "public_cards": {
+          "items": {
+            "maximum": 119,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 120,
+          "minItems": 0,
+          "type": "array"
+        },
+        "round": {
+          "maximum": 10000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scores": {
+          "items": {
+            "maximum": 10000,
+            "minimum": -10000,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 2,
+          "type": "array"
+        },
+        "stock_count": {
+          "maximum": 10000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "table": {
+          "items": {
+            "maximum": 119,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 120,
+          "minItems": 0,
+          "type": "array"
+        },
+        "trick": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "card": {
+                "maximum": 119,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "seat": {
+                "maximum": 9,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat",
+              "card"
+            ],
+            "type": "object"
+          },
+          "maxItems": 120,
+          "minItems": 0,
+          "type": "array"
+        },
+        "tricks": {
+          "items": {
+            "maximum": 10000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 2,
+          "type": "array"
+        },
+        "trump": {
+          "maximum": 5,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "turn": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 0,
+          "type": "array"
+        },
+        "last_reveal": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 119
+          }
+        }
+      },
+      "required": [
+        "hand",
+        "counts",
+        "scores",
+        "round",
+        "trump",
+        "phase",
+        "turn",
+        "over",
+        "winners",
+        "table",
+        "trick",
+        "discard",
+        "stock_count",
+        "legal",
+        "layout",
+        "public_cards",
+        "active",
+        "bids",
+        "tricks"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "const CFG={\"kind\":\"red\",\"direction\":1,\"ranks\":[1,2,3,4,5,6,7,8,9,10,11,12,13],\"hand\":0,\"trump\":\"none\",\"counts\":[2,3,4,5]};\n'use strict';\n// Each package prefixes this file with its declarative, documented rule configuration.\nconst suits='CDHS';\nconst rank=c=>c%20+1, suit=c=>Math.floor(c/20);\nconst copy=x=>JSON.parse(JSON.stringify(x));\nfunction deckFor(){let a=[];for(let s=0;s<4;s++)for(const r of CFG.ranks)a.push(s*20+r-1);return a.filter(c=>!(CFG.kind==='agram'&&c===60));}\nfunction shuffled(ctx,round){const a=deckFor();for(let i=a.length-1;i>0;i--){const j = Math.floor(ctx.random() * (i + 1));[a[i],a[j]]=[a[j],a[i]];}return a;}\nfunction payout(s,ctx){let h=ctx.players.filter(p=>p.kind==='human'&&p.active!==false);let w=h.filter(p=>s.winners.includes(ctx.players.findIndex(q=>q.id===p.id)));if(!w.length)w=h;const out={};h.forEach(p=>out[p.id]=0);w.forEach((p,i)=>out[p.id]=Math.floor(ctx.pot/w.length)+(i<ctx.pot%w.length?1:0));return out;}\nfunction next(s,i){let j=i;do{j=(j+(CFG.kind==='one'&&s.aux[1]?-CFG.direction:CFG.direction)+s.hands.length)%s.hands.length;}while(!s.active[j]);return j;}\nfunction finish(s,w){s.over=true;s.winners=w;s.phase='over';}\nfunction best(s,values,low=false){let a=values.filter((_,i)=>s.active[i]);const v=low?Math.min(...a):Math.max(...a);return values.flatMap((x,i)=>x===v&&s.active[i]?[i]:[]);}\nfunction base(ctx){let n=ctx.players.length;return {hands:Array.from({length:n},()=>[]),stock:[],discard:[],table:[],won:Array.from({length:n},()=>[]),scores:Array(n).fill(0),turn:0,phase:'play',trump:-1,round:0,leader:0,trick:[],counts:Array(n).fill(0),bids:Array(n).fill(-1),reserve:[],layout:Array.from({length:8},()=>[]),flags:Array(n).fill(0),active:Array(n).fill(true),over:false,winners:[],aux:[],last:-1};}\nfunction deal(s,ctx){const n=s.hands.length;s.hands=Array.from({length:n},()=>[]);s.stock=shuffled(ctx,s.round);s.discard=[];s.table=[];s.trick=[];s.won=Array.from({length:n},()=>[]);s.counts=Array(n).fill(0);s.bids=Array(n).fill(-1);s.reserve=[];s.last=-1;s.turn=s.round%n;s.leader=s.turn;s.phase='play';s.trump=-1;if(CFG.kind!=='chase')s.aux=[];let k=CFG.hand===undefined?Math.floor(s.stock.length/n):CFG.hand;if(CFG.kind==='knockout')k=Math.max(1,7-s.round);if(CFG.kind==='trekort')k=3;\n for(let i=0;i<k;i++)for(let p=0;p<n;p++)if(s.active[p])s.hands[p].push(s.stock.shift());\n if(CFG.trump==='turned')s.trump=s.stock.length?suit(s.stock[0]):suit(s.hands[n-1][s.hands[n-1].length-1]);if(CFG.trump==='spades')s.trump=3;if(CFG.trump==='jacks')s.trump=3;\n if(CFG.kind==='court'){s.reserve=s.hands.flatMap(h=>h.splice(5));}if(CFG.kind==='german')s.trump=suit(s.stock[0]);if(CFG.kind==='brisca')s.trump=suit(s.stock[s.stock.length-1]);\n if(['court','sergeant','knockout'].includes(CFG.kind)&&(CFG.kind!=='knockout'||s.round>0)){s.phase='trump';s.turn=CFG.kind==='knockout'?s.leader:s.round%n;}\n if(['callbridge','ninety','swedish'].includes(CFG.kind))s.phase=CFG.kind==='callbridge'?'bid':CFG.kind==='ninety'?'bidcards':CFG.kind==='sticheln'?'pain':'choose';\n if(CFG.kind==='mau'||CFG.kind==='one'){while(rank(s.stock[0])===(CFG.kind==='mau'?11:7))s.stock.push(s.stock.shift());s.discard=[s.stock.shift()];s.trump=suit(s.discard[0]);s.aux=[0,0];}\n if(CFG.kind==='elfer'){s.layout=Array.from({length:8},()=>[]);let p=s.hands.findIndex(h=>h.includes(50));if(p<0)p=s.hands.findIndex(h=>h.some(c=>rank(c)===11));s.turn=p<0?0:p;}\n if(['escoba','casino'].includes(CFG.kind))s.table=s.stock.splice(0,4);\n if(CFG.kind==='yaniv'){s.discard=[s.stock.shift()];s.aux=[-1];}\n if(CFG.kind==='thirty'){s.discard=[s.stock.shift()];s.aux=[-1,-1];}\n if(CFG.kind==='red'){s.phase='bet';s.table=s.stock.splice(0,2);s.aux=[0];}\n if(CFG.kind==='sette'){s.phase='draw';s.aux=s.hands.map(h=>h.reduce((a,c)=>a+(rank(c)>7?1:rank(c)*2),0));}\n if(CFG.kind==='chase'){s.phase='swap';if(!s.aux.length)s.aux=Array(n).fill(3);}\n if(CFG.kind==='beggar'){s.phase='flip';s.aux=[0,-1];}\n if(CFG.kind==='authors'){book(s);s.phase='ask';}\n if(CFG.kind==='kings'){s.table=s.stock.splice(0,4);s.layout=Array.from({length:8},(_,i)=>i<4?[s.table[i]]:[]);s.table=[];s.phase='build';s.aux=[0];}\n if(CFG.kind==='comet'){s.phase='sequence';s.aux=[0];}\n if(CFG.kind==='cuarenta')s.table=[];\n}\nfunction power(c,s){const r=rank(c);if(CFG.kind==='polignac')return [7,8,9,10,1,11,12,13].indexOf(r);if(CFG.kind==='sueca')return [2,3,4,5,6,12,11,13,7,1].indexOf(r);if(['brisca','julepe'].includes(CFG.kind))return [2,4,5,6,7,10,11,12,3,1].indexOf(r);if(['ramsch','bauern'].includes(CFG.kind)&&r===11)return 100+(3-suit(c));if(['ramsch','bauern'].includes(CFG.kind))return [7,8,9,12,13,10,1].indexOf(r);if(CFG.kind==='catch'&&r===11&&suit(c)===s.trump)return 100;return r===1?14:r;}\nfunction value(c){const r=rank(c);if(['brisca','sueca','bauern','ramsch'].includes(CFG.kind)){if(r===1)return 11;if(r===(CFG.kind==='sueca'?7:CFG.kind==='brisca'?3:10))return 10;return r===13||CFG.kind==='brisca'&&r===12?4:r===11?(CFG.kind==='sueca'?3:CFG.kind==='brisca'?3:2):r===12?(CFG.kind==='sueca'?2:3):r===10&&CFG.kind==='brisca'?2:0;}if(CFG.kind==='catch')return r===11?3:r===1?4:r===10?10:0;if(CFG.kind==='black')return suit(c)===2?1:c===60?7:c===72?10:c===71?13:0;if(CFG.kind==='polignac')return r===11?(suit(c)===3?2:1):0;return 1;}\nfunction trumps(c,s){return suit(c)===s.trump||(['ramsch','bauern'].includes(CFG.kind)&&rank(c)===11);}\nfunction effectiveSuit(c,s){return ['ramsch','bauern'].includes(CFG.kind)&&rank(c)===11?4:suit(c);}\nfunction trickWinnerIndex(s){const seat=trickWinner(s);return s.trick.findIndex(x=>x.seat===seat);}\nfunction trickWinner(s){let b=0;const lead=effectiveSuit(s.trick[0].card,s);for(let i=1;i<s.trick.length;i++){const c=s.trick[i].card,d=s.trick[b].card;if(CFG.kind==='sedma'){if(rank(c)===7||rank(c)===rank(s.trick[0].card))b=i;}else if(CFG.kind==='cucumber'){if(power(c,s)>=power(d,s))b=i;}else if(false){}else if(trumps(c,s)&&!trumps(d,s)||trumps(c,s)===trumps(d,s)&&effectiveSuit(c,s)===effectiveSuit(d,s)&&power(c,s)>power(d,s)||!trumps(d,s)&&!trumps(c,s)&&effectiveSuit(c,s)===lead&&effectiveSuit(d,s)!==lead)b=i;}return s.trick[b].seat;}\nfunction options(s,seat){if(s.over||seat!==s.turn||!s.active[seat])return [];const h=s.hands[seat],out=[];const add=(action,x={})=>out.push({action,...x});\n if(s.phase==='trump'){for(let value=0;value<4;value++)add('trump',{value});return out;}\n if(s.phase==='bid'){for(let value=2;value<=13;value++)add('bid',{value});return out;}\n if(s.phase==='bidcards'){for(let a=0;a<h.length;a++)for(let b=a+1;b<h.length;b++)for(let c=b+1;c<h.length;c++)add('bidcards',{cards:[a,b,c]});return out;}\n if(s.phase==='pain'){h.forEach((_,index)=>add('pain',{index}));return out;}\n if(s.phase==='choose'){add('choose',{value:0});add('choose',{value:1});return out;}\n if(s.phase==='swap'){add('keep');add('swap');return out;}\n if(s.phase==='draw'){add('stand');if(s.stock.length&&s.aux[seat]<15)add('hit');return out;}\n if(s.phase==='bet'){add('bet',{value:1});add('bet',{value:2});return out;}\n if(s.phase==='flip'){add('flip');return out;}\n if(s.phase==='ask'){const groups=[...new Set(h.map(rank))];for(let target=0;target<h.length*0+s.hands.length;target++)if(target!==seat&&s.hands[target].length)for(const value of groups)add('ask',{target,value});if(!out.length)add('draw');return out;}\n if(CFG.kind==='elfer'){h.forEach((c,index)=>{const l=s.layout[suit(c)];if(!s.layout.some(a=>a.length)&&h.includes(50)&&c!==50)return;if(rank(c)===11&&!l.length||l.length&&(rank(c)===rank(l[0])-1||rank(c)===rank(l[l.length-1])+1))add('play',{index});});if(!out.length)add('draw');return out;}\n if(CFG.kind==='comet'){h.forEach((c,index)=>{if(!s.table.length||suit(c)===suit(s.table[s.table.length-1])&&rank(c)===rank(s.table[s.table.length-1])+1||c===68)add('play',{index});});if(!out.length)add('pass');return out;}\n if(CFG.kind==='kings'){if(!s.aux[0])return [{action:'draw'}];h.forEach((c,index)=>s.layout.forEach((l,target)=>{if(l.length?(red(c)!==red(l[l.length-1])&&rank(c)===rank(l[l.length-1])-1):(target<4||rank(c)===13))add('place',{index,target});}));s.layout.forEach((l,index)=>{if(!l.length)return;s.layout.forEach((k,target)=>{if(index===target)return;if(k.length?red(l[0])!==red(k[k.length-1])&&rank(l[0])===rank(k[k.length-1])-1:(target<4||rank(l[0])===13))add('transfer',{index,target});});});add(s.aux[0]?'end':'draw');return out;}\n if(CFG.kind==='thirty'){if(s.aux[1]>=0){h.forEach((_,index)=>add('discard',{index}));return out;}add('draw');add('take');if(s.aux[0]===-1)add('knock');return out;}\n if(CFG.kind==='yaniv'){h.forEach((_,index)=>{add('shed',{cards:[index],value:0});if(s.discard.length)add('shed',{cards:[index],value:1});});for(let a=0;a<h.length;a++)for(let b=a+1;b<h.length;b++)if(rank(h[a])===rank(h[b])){add('shed',{cards:[a,b],value:0});if(s.discard.length)add('shed',{cards:[a,b],value:1});}for(let a=0;a<h.length;a++)for(let b=a+1;b<h.length;b++)for(let c=b+1;c<h.length;c++){const x=[a,b,c].sort((i,j)=>rank(h[i])-rank(h[j]));if(rank(h[a])===rank(h[b])&&rank(h[b])===rank(h[c])||suit(h[x[0]])===suit(h[x[1]])&&suit(h[x[1]])===suit(h[x[2]])&&rank(h[x[0]])+1===rank(h[x[1]])&&rank(h[x[1]])+1===rank(h[x[2]])){add('shed',{cards:[a,b,c],value:0});if(s.discard.length)add('shed',{cards:[a,b,c],value:1});}}if(handTotal(h)<=7)add('yaniv');return out;}\n if(CFG.kind==='mau'||CFG.kind==='one'){h.forEach((c,index)=>{const r=rank(c),top=s.discard[s.discard.length-1],debt=s.aux[0];if(debt&&!(CFG.kind==='mau'?r===7:r===2||r===1))return;if(!debt&&(r===(CFG.kind==='mau'?11:7)||suit(c)===s.trump||r===rank(top))){if(r===(CFG.kind==='mau'?11:7)){for(let value=0;value<4;value++)add('play',{index,value});}else add('play',{index});}else if(debt)add('play',{index});});add('draw');return out;}\n if(CFG.kind==='paska'){const top=s.discard.length?rank(s.discard[s.discard.length-1]):0;h.forEach((c,index)=>{const r=rank(c);if(!top||r===2||r===10&&top<10||top!==2&&r>=top&&(r<11||top>=7))add('play',{index});});if(s.discard.length)add('pickup');return out.length?out:[{action:'draw'}];}\n if(['escoba','cuarenta','casino'].includes(CFG.kind)){h.forEach((c,index)=>{const sets=captures(c,s.table);if(sets.length)sets.forEach(cards=>add('capture',{index,cards}));else add('play',{index});});return out;}\n if(['callbridge','sticheln','julepe'].includes(CFG.kind)&&s.trick.length){const follow=effectiveSuit(s.trick[0].card,s),same=h.filter(c=>effectiveSuit(c,s)===follow),pool=same.length?same:h.filter(c=>trumps(c,s)),can=pool.length?pool:h;const old=s.trick[trickWinnerIndex(s)].card;let higher=can.filter(c=>trumps(c,s)&&!trumps(old,s)||trumps(c,s)===trumps(old,s)&&effectiveSuit(c,s)===effectiveSuit(old,s)&&power(c,s)>power(old,s));const cards=higher.length?higher:can;h.forEach((c,index)=>{if(cards.includes(c))add('play',{index});});return out;}\n const follow=s.trick.length?effectiveSuit(s.trick[0].card,s):-1;const have=h.some(c=>effectiveSuit(c,s)===follow);const highest=s.trick.length?Math.max(...s.trick.map(t=>power(t.card,s))):-1;const lowest=Math.min(...h.map(c=>power(c,s)));\n h.forEach((c,index)=>{if(CFG.kind==='cucumber'){if(!s.trick.length||power(c,s)>=highest||power(c,s)===lowest)add('play',{index});}else if(CFG.kind==='sedma'||CFG.kind==='brisca'||follow<0||!have||effectiveSuit(c,s)===follow)add('play',{index});});return out;\n}\nfunction red(c){return suit(c)===1||suit(c)===2;}\nfunction handTotal(h){return h.reduce((a,c)=>a+(rank(c)===1?1:Math.min(rank(c),10)),0);}\nfunction score31(h){return Math.max(...[0,1,2,3].map(s=>h.filter(c=>suit(c)===s).reduce((a,c)=>a+(rank(c)===1?11:Math.min(rank(c),10)),0)));}\nfunction captures(c,table){const out=[];if(CFG.kind==='cuarenta'){for(let i=0;i<table.length;i++)if(rank(table[i])===rank(c)){let a=[i],v=rank(c)+1;while(true){const j=table.findIndex((x,k)=>!a.includes(k)&&rank(x)===v);if(j<0)break;a.push(j);v++;}out.push(a);}return out;}\n const v=x=>CFG.kind==='escoba'?(rank(x)>7?rank(x)-3:rank(x)):rank(x);const target=CFG.kind==='escoba'?15-v(c):v(c);if(CFG.kind==='casino'&&rank(c)>10){table.forEach((x,i)=>{if(rank(x)===rank(c))out.push([i]);});return out;}\n function walk(start,left,a){if(left===0){out.push(a);return;}if(out.length>=256)return;for(let i=start;i<table.length;i++)if(v(table[i])<=left)walk(i+1,left-v(table[i]),a.concat(i));}walk(0,target,[]);return out;}\nfunction book(s){for(let p=0;p<s.hands.length;p++){for(let r=1;r<=13;r++)if(s.hands[p].filter(c=>rank(c)===r).length===4){s.hands[p]=s.hands[p].filter(c=>rank(c)!==r);s.scores[p]++;}}}\nfunction endRound(s,ctx,lastWinner){const n=s.hands.length,k=CFG.kind;\n if(k==='german'||k==='agram'){finish(s,k==='agram'?[lastWinner]:best(s,s.scores));return;}\n if(k==='ramsch'||k==='bauern'){s.scores=s.won.map(h=>h.reduce((a,c)=>a+value(c),0));if(k==='ramsch'){s.scores[lastWinner]+=s.stock.reduce((a,c)=>a+value(c),0);const zero=s.scores.filter(x=>x===0).length;const sweep=s.counts.findIndex(x=>x===10);if(sweep>=0)finish(s,[sweep]);else finish(s,best(s,s.scores,true));}else finish(s,best(s,s.scores));return;}\n if(k==='brisca'||k==='catch'||k==='black'||k==='polignac'){s.scores=s.won.map(h=>h.reduce((a,c)=>a+value(c),0));finish(s,best(s,s.scores,['black','polignac'].includes(k)));return;}\n if(k==='sueca'||k==='court'||k==='swedish'||k==='sedma'){let points=s.won.map(h=>h.reduce((a,c)=>a+(k==='sedma'?(rank(c)===1||rank(c)===10?10:0):k==='sueca'?value(c):1),0));if(k==='sedma')points[lastWinner]+=10;const teams=[points[0]+points[2],points[1]+points[3]];let t=teams[0]===teams[1]?-1:(k==='swedish'&&s.aux[0]===0?teams[0]<teams[1]:teams[0]>teams[1])?0:1;s.scores=points;finish(s,t<0?[0,1,2,3]:[t,t+2]);return;}\n if(k==='callbridge'){for(let i=0;i<n;i++)s.scores[i]+=s.counts[i]>=s.bids[i]&&s.counts[i]<=s.bids[i]+1?(s.bids[i]>=8?13:s.bids[i]):-s.bids[i];if(s.round>=3){finish(s,best(s,s.scores));return;}s.round++;deal(s,ctx);return;}\n if(k==='ninety'){let success=s.counts.map((x,i)=>x===s.bids[i]),num=success.filter(Boolean).length;for(let i=0;i<n;i++)s.scores[i]+=s.counts[i]+(success[i]?40-10*num:0);if(Math.max(...s.scores)>=100){finish(s,best(s,s.scores));return;}s.round++;const trump=num===3?0:num===2?2:num===1?3:1;deal(s,ctx);s.trump=trump;return;}\n if(k==='trekort'||k==='knockout'||k==='julepe'){if(k==='julepe'){s.scores=s.counts.map(x=>x>=2?x: -5);finish(s,best(s,s.scores));return;}s.active=s.active.map((a,i)=>a&&s.counts[i]>0);const rem=s.active.flatMap((a,i)=>a?[i]:[]);if(rem.length<=1||k==='knockout'&&s.round>=6){finish(s,rem.length?rem:[lastWinner]);return;}s.round++;const lead=best(s,s.counts)[0];deal(s,ctx);s.leader=lead;s.turn=lead;s.phase='trump';return;}\n if(k==='cucumber'){const penalty=rank(s.trick[s.trick.length-1]?.card||0);s.scores[lastWinner]+=s.aux[0]||penalty;if(s.scores.some(x=>x>=21)){finish(s,best(s,s.scores,true));return;}s.round++;deal(s,ctx);return;}\n if(k==='sticheln'){s.scores=s.won.map((h,i)=>h.reduce((a,c)=>a+(suit(c)===s.bids[i]?-rank(c):1),0));finish(s,best(s,s.scores));return;}\n finish(s,best(s,s.counts));\n}\nfunction step(s,id,m,ctx){const seat=ctx.players.findIndex(p=>p.id===id);if(!m||typeof m!=='object'||Array.isArray(m)||s.over||seat!==s.turn||!options(s,seat).some(x=>Object.keys(x).length===Object.keys(m).length&&Object.keys(x).every(k=>JSON.stringify(x[k])===JSON.stringify(m[k]))))throw new InvalidMove('illegal move');s=copy(s);const n=s.hands.length,k=CFG.kind,h=s.hands[seat];const moveNext=()=>{s.turn=next(s,seat);};const remove=i=>h.splice(i,1)[0];\n if(m.action==='trump'){s.trump=m.value;if(k==='court'){for(let i=0;i<n;i++)s.hands[i].push(...s.reserve.splice(0,8));}s.phase='play';s.turn=s.leader;return result(s,ctx);}\n if(m.action==='bid'){s.bids[seat]=m.value;moveNext();if(s.bids.every(x=>x>=0)){s.phase='play';s.turn=s.leader;}return result(s,ctx);}\n if(m.action==='bidcards'){const a=m.cards.map(i=>h[i]);s.bids[seat]=a.reduce((v,c)=>v+[3,0,2,1][suit(c)],0);m.cards.slice().sort((a,b)=>b-a).forEach(i=>remove(i));s.reserve.push(...a);moveNext();if(s.bids.every(x=>x>=0)){s.phase='play';s.turn=s.leader;}return result(s,ctx);}\n if(m.action==='pain'){s.bids[seat]=suit(h[m.index]);moveNext();if(s.bids.every(x=>x>=0)){s.phase='play';s.turn=s.leader;}return result(s,ctx);}\n if(m.action==='choose'){s.bids[seat]=m.value;moveNext();if(s.bids.every(x=>x>=0)){s.aux=[s.bids.some(x=>x===1)?1:0];s.phase='play';s.turn=s.leader;}return result(s,ctx);}\n if(m.action==='keep'||m.action==='swap'){if(m.action==='swap'){const t=next(s,seat);if(t!==s.leader){if(rank(s.hands[t][0])!==13)[h[0],s.hands[t][0]]=[s.hands[t][0],h[0]];}else if(s.stock.length&&rank(s.stock[0])!==13){h[0]=s.stock.shift();}}moveNext();if(s.turn===s.leader){const values=s.hands.map(h=>h.length?rank(h[0]):100);const low=Math.min(...values.filter((_,i)=>s.active[i]));values.forEach((v,i)=>{if(s.active[i]&&v===low)s.aux[i]--;});s.active=s.active.map((x,i)=>x&&s.aux[i]>0);const alive=s.active.flatMap((x,i)=>x?[i]:[]);if(alive.length<=1)finish(s,alive);else{s.round++;deal(s,ctx);while(!s.active[s.turn])s.turn=next(s,s.turn);s.leader=s.turn;}}return result(s,ctx);}\n if(m.action==='hit'||m.action==='stand'){if(m.action==='hit'){h.push(s.stock.shift());s.aux[seat]=h.reduce((a,c)=>a+(rank(c)>7?1:rank(c)*2),0);}if(m.action==='stand'||s.aux[seat]>=15){moveNext();if(s.turn===s.leader){s.scores=s.aux.map(x=>x<=15?x:-1);const bank=n-1,bv=s.scores[bank];const winners=s.scores.flatMap((v,i)=>i!==bank&&v>=0&&(bv<0||v>bv)?[i]:[]);finish(s,winners.length?winners:[bank]);}}return result(s,ctx);}\n if(m.action==='bet'){const drawn = s.stock.shift(); const a=power(s.table[0],s),b=power(s.table[1],s),c=power(drawn,s),spread=Math.abs(a-b)-1;let gain=0;if(a===b){gain=c===a?11*m.value:0;}else if(spread>0){gain=c>Math.min(a,b)&&c<Math.max(a,b)?m.value*(spread===1?5:spread===2?4:spread===3?2:1):-m.value;}s.scores[seat]+=gain;s.table.push(drawn);s.last_reveal=s.table.slice();moveNext();if(s.turn===s.leader)finish(s,best(s,s.scores));else{s.table=s.stock.splice(0,2);}return result(s,ctx);}\n if(m.action==='flip'){const c=h.shift();s.table.push(c);const r=rank(c),demand=r===1?4:r===13?3:r===12?2:r===11?1:0;if(demand){s.aux=[demand,seat];moveNext();}else if(s.aux[0]){s.aux[0]--;if(s.aux[0]===0){const w=s.aux[1];s.hands[w].push(...s.table);s.table=[];s.turn=w;s.aux=[0,-1];}}else moveNext();s.active=s.hands.map(a=>a.length>0);const active=s.active.flatMap((a,i)=>a?[i]:[]);if(active.length<2){finish(s,active);return result(s,ctx);}if(!s.hands[s.turn].length)s.turn=next(s,s.turn);return result(s,ctx);}\n if(m.action==='ask'){let got=s.hands[m.target].filter(c=>rank(c)===m.value);s.hands[m.target]=s.hands[m.target].filter(c=>rank(c)!==m.value);h.push(...got);if(!got.length){if(s.stock.length)h.push(s.stock.shift());moveNext();}book(s);if(s.hands.every(a=>!a.length)&&!s.stock.length)finish(s,best(s,s.scores));else if(!s.hands[s.turn].length){if(s.stock.length)s.hands[s.turn].push(s.stock.shift());else{s.active=s.hands.map(a=>a.length>0);s.turn=next(s,s.turn);}}return result(s,ctx);}\n if(k==='thirty'){if(m.action==='knock'){s.aux[0]=seat;moveNext();}else if(m.action==='draw'||m.action==='take'){h.push(m.action==='draw'?s.stock.shift():s.discard.pop());s.aux[1]=seat;}else{const c=remove(m.index);s.discard.push(c);s.aux[1]=-1;if(score31(h)===31){s.scores=s.hands.map(score31);finish(s,[seat]);}else{moveNext();if(s.turn===s.aux[0]){s.scores=s.hands.map(score31);finish(s,best(s,s.scores));}}}if(!s.stock.length&&s.discard.length>1)s.stock=s.discard.splice(0,s.discard.length-1).reverse();return result(s,ctx);}\n if(k==='yaniv'){if(m.action==='yaniv'){const v=s.hands.map(handTotal),caller=v[seat],assaf=v.flatMap((x,i)=>i!==seat&&x<=caller?[i]:[]);s.scores=v;finish(s,assaf.length?assaf:[seat]);}else{const a=m.cards.map(i=>h[i]);m.cards.slice().sort((a,b)=>b-a).forEach(remove);const drawn=m.value===1?s.discard[s.discard.length-1]:s.stock.shift();s.discard=a;h.push(drawn);if(!s.stock.length)s.stock=s.won.flat().length?s.won.flat():shuffled(ctx,++s.round).filter(c=>!s.hands.flat().includes(c)&&!s.discard.includes(c));moveNext();}return result(s,ctx);}\n if(k==='kings'){if(m.action==='place'){s.layout[m.target].push(remove(m.index));if(!h.length)finish(s,[seat]);}else if(m.action==='transfer'){s.layout[m.target].push(...s.layout[m.index]);s.layout[m.index]=[];}else if(m.action==='draw'){if(s.stock.length)h.push(s.stock.shift());s.aux[0]=1;}else{s.aux[0]=0;moveNext();}return result(s,ctx);}\n if(k==='elfer'){if(m.action==='play'){const c=remove(m.index),l=s.layout[suit(c)];l.push(c);l.sort((a,b)=>rank(a)-rank(b));if(!h.length)finish(s,[seat]);else moveNext();}else{for(let i=0;i<3&&s.stock.length;i++){const c=s.stock.shift();h.push(c);const l=s.layout[suit(c)];if(rank(c)===11&&!l.length||l.length&&(rank(c)===rank(l[0])-1||rank(c)===rank(l[l.length-1])+1)){h.pop();l.push(c);l.sort((a,b)=>rank(a)-rank(b));break;}}moveNext();}return result(s,ctx);}\n if(k==='comet'){if(m.action==='pass'){s.aux[0]++;if(s.aux[0]>=n){s.table=[];s.aux[0]=0;}}else{const c=remove(m.index);s.table.push(c);s.aux[0]=0;if(!h.length)finish(s,[seat]);}moveNext();return result(s,ctx);}\n if(k==='mau'||k==='one'){if(m.action==='draw'){const amount=s.aux[0]||1;for(let i=0;i<amount;i++){recycle(s);if(s.stock.length)h.push(s.stock.shift());}s.aux[0]=0;moveNext();}else{const c=remove(m.index),r=rank(c);s.discard.push(c);s.trump=m.value===undefined?suit(c):m.value;if(k==='one'&&r===11)s.aux[1]=s.aux[1]?0:1;if(r===(k==='mau'?7:2))s.aux[0]+=2;if(k==='one'&&r===1)s.aux[0]+=3;moveNext();if(r===(k==='mau'?8:12))s.turn=next(s,s.turn);if(k==='one'&&r===13)s.turn=seat;if(!h.length)finish(s,[seat]);}return result(s,ctx);}\n if(k==='paska'){if(m.action==='pickup'){h.push(...s.discard);s.discard=[];moveNext();}else if(m.action==='draw'){if(s.stock.length)h.push(s.stock.shift());moveNext();}else{const c=remove(m.index);s.discard.push(c);while(h.length<5&&s.stock.length)h.push(s.stock.shift());const r=rank(c),four=s.discard.slice(-4).length===4&&s.discard.slice(-4).every(c=>rank(c)===r);if(r===10||four)s.discard=[];else moveNext();if(!h.length&&!s.stock.length)finish(s,[seat]);}return result(s,ctx);}\n if(['escoba','casino','cuarenta'].includes(k)){const c=remove(m.index);if(m.action==='capture'){const a=m.cards.map(i=>s.table[i]);m.cards.slice().sort((a,b)=>b-a).forEach(i=>s.table.splice(i,1));s.won[seat].push(c,...a);s.last=seat;if(!s.table.length)s.scores[seat]++;if(k==='cuarenta'&&s.discard.length&&rank(s.discard[s.discard.length-1])===rank(c))s.scores[seat]+=2;}else s.table.push(c);s.discard=[c];moveNext();if(s.hands.every(a=>!a.length)){if(s.stock.length){for(let i=0;i<CFG.hand;i++)for(let p=0;p<n;p++)if(s.stock.length)s.hands[p].push(s.stock.shift());}else{if(s.last>=0){s.won[s.last].push(...s.table);s.table=[];}if(k==='escoba'){for(let i=0;i<n;i++)s.scores[i]+=s.won[i].includes(26)?1:0;for(const f of [h=>h.length,h=>h.filter(c=>suit(c)===1).length,h=>h.filter(c=>rank(c)===7).length]){const v=s.won.map(f),b=best(s,v);if(b.length===1)s.scores[b[0]]++;}}else if(k==='cuarenta'){for(let i=0;i<n;i++)s.scores[i]+=Math.max(0,s.won[i].length-19);}else{for(let i=0;i<n;i++)s.scores[i]+=s.won[i].filter(c=>rank(c)===1).length+(s.won[i].includes(29)?2:0)+(s.won[i].includes(61)?1:0);for(const f of [h=>h.length,h=>h.filter(c=>suit(c)===3).length]){const b=best(s,s.won.map(f));if(b.length===1)s.scores[b[0]]++;}}finish(s,best(s,s.scores));}}return result(s,ctx);}\n const c=remove(m.index);s.trick.push({seat,card:c});let needed=s.active.filter(Boolean).length;if(s.trick.length<needed){moveNext();return result(s,ctx);}const w=trickWinner(s);const cards=s.trick.map(x=>x.card);s.won[w].push(...cards);s.counts[w]++;s.last=w;\n if(k==='german'){if(s.stock.length){s.hands[w].push(s.stock.shift());s.hands[1-w].push(s.stock.shift());}else s.scores[w]++;}\n if(k==='brisca'||k==='sedma'){for(let i=0,p=w;i<n;i++,p=next(s,p))if(s.stock.length)s.hands[p].push(s.stock.shift());}\n if(k==='cucumber')s.aux=[Math.max(...cards.map(c=>power(c,s)))];s.trick=[];s.turn=w;s.leader=w;\n if(k==='court'&&Math.max(s.counts[0]+s.counts[2],s.counts[1]+s.counts[3])>=7){endRound(s,ctx,w);return result(s,ctx);}\n if(s.hands.filter((_,i)=>s.active[i]).every(a=>a.length===0))endRound(s,ctx,w);return result(s,ctx);\n}\nfunction recycle(s){if(!s.stock.length&&s.discard.length>1)s.stock=s.discard.splice(0,s.discard.length-1).reverse();}\nfunction result(s,ctx){return {state:s,turn:s.over?null:[ctx.players[s.turn].id],...(s.over?{payouts:payout(s,ctx)}:{})};}\nfunction visible(s,id,ctx){const seat=ctx.players.findIndex(p=>p.id===id);const legal=seat>=0?options(s,seat):[];return {...(s.last_reveal ? {last_reveal:s.last_reveal} : {}),hand:seat<0?[]:s.hands[seat],counts:s.hands.map(a=>a.length),scores:s.scores,round:s.round+1,trump:s.trump,phase:s.phase,turn:s.turn,over:s.over,winners:s.winners,table:s.table,trick:s.trick,discard:s.discard.slice(-1),stock_count:s.stock.length,legal,layout:s.layout,public_cards:CFG.kind==='german'?s.stock.slice(0,1):CFG.kind==='brisca'?s.stock.slice(-1):[],active:s.active,bids:s.bids.map((x,i)=>CFG.kind==='ninety'&&i!==seat&&!s.over?-1:x),tricks:s.counts};}\nconst game={newMatch(ctx){const s=base(ctx);deal(s,ctx);if(CFG.kind==='sticheln')s.scores[s.hands.length-1]=-8;return result(s,ctx);},applyMove:step,viewFor:visible,randomMove(s,id,ctx){const seat=ctx.players.findIndex(p=>p.id===id),a=options(s,seat);if(!a.length)throw new InvalidMove('illegal move');return a[Math.floor(ctx.random()*a.length)];},computerMove(s,id,ctx){const seat=ctx.players.findIndex(p=>p.id===id),a=options(s,seat);if(!a.length)throw new InvalidMove('illegal move');const call=a.find(m=>m.action==='yaniv'||m.action==='knock'&&score31(s.hands[seat])>=27);if(call)return call;const plays=a.filter(m=>m.action==='play'||m.action==='capture'||m.action==='place');if(plays.length){plays.sort((x,y)=>(y.cards?.length||0)-(x.cards?.length||0)||power(s.hands[seat][x.index],s)-power(s.hands[seat][y.index],s));return plays[0];}const end=a.find(m=>m.action==='end');if(end)return end;return a[Math.floor(ctx.random()*a.length)];}};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Red Dog",
+      "short_description": "قواعد Red Dog للكازينو،52 ورقة. لكل لاعب رهان مستقل مرة واحدة برقاقة أو رقاقتين افتراضيتين. ورقتان مكشوفتان تحددان الفجوة؛اسحب ثالثة تقع بينهما تماما لتفوز. فجوات1،2،3،4+ تدفع5:1،4:1،2:1،1:1. الرتبتان المتتاليتان تعادل. المتساويتان تدفعان11:1 فقط إن طابقت الثالثة وإلا تعادل. الخسارة تكلف الرهان. أعلى ربح افتراضي صاف بعد الجميع يفوز.",
+      "game_logic_rules": "قواعد Red Dog للكازينو،52 ورقة. لكل لاعب رهان مستقل مرة واحدة برقاقة أو رقاقتين افتراضيتين. ورقتان مكشوفتان تحددان الفجوة؛اسحب ثالثة تقع بينهما تماما لتفوز. فجوات1،2،3،4+ تدفع5:1،4:1،2:1،1:1. الرتبتان المتتاليتان تعادل. المتساويتان تدفعان11:1 فقط إن طابقت الثالثة وإلا تعادل. الخسارة تكلف الرهان. أعلى ربح افتراضي صاف بعد الجميع يفوز.",
+      "game_ui_rules": "طاولة أوراق بيد خاصة ولمة علنية وأعداد الأوراق والنقاط. تتاح الحركات القانونية التي يحددها الخادم فقط. تصميم متجاوب؛ المشاهدة والإعادة للقراءة فقط.",
+      "tutorial_strings": {
+        "How to play": "طريقة اللعب",
+        "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.": "قواعد Red Dog للكازينو،52 ورقة. لكل لاعب رهان مستقل مرة واحدة برقاقة أو رقاقتين افتراضيتين. ورقتان مكشوفتان تحددان الفجوة؛اسحب ثالثة تقع بينهما تماما لتفوز. فجوات1،2،3،4+ تدفع5:1،4:1،2:1،1:1. الرتبتان المتتاليتان تعادل. المتساويتان تدفعان11:1 فقط إن طابقت الثالثة وإلا تعادل. الخسارة تكلف الرهان. أعلى ربح افتراضي صاف بعد الجميع يفوز."
+      },
+      "client_strings": {
+        "ask": "اطلب من {person} الرتبة {amount}",
+        "bet": "راهن {amount}",
+        "bid": "زايد {amount}",
+        "bidcards": "زايد بالأوراق {cards}",
+        "capture": "التقط {cards} بواسطة {card}",
+        "discard": "ارمِ {cards}",
+        "draw": "اسحب",
+        "end": "أنه الدور",
+        "finished": "انتهت المباراة",
+        "flip": "اكشف ورقة",
+        "grand": "اربح اللمات",
+        "hand": "أوراقك",
+        "help": "قواعد Red Dog للكازينو،52 ورقة. لكل لاعب رهان مستقل مرة واحدة برقاقة أو رقاقتين افتراضيتين. ورقتان مكشوفتان تحددان الفجوة؛اسحب ثالثة تقع بينهما تماما لتفوز. فجوات1،2،3،4+ تدفع5:1،4:1،2:1،1:1. الرتبتان المتتاليتان تعادل. المتساويتان تدفعان11:1 فقط إن طابقت الثالثة وإلا تعادل. الخسارة تكلف الرهان. أعلى ربح افتراضي صاف بعد الجميع يفوز.",
+        "help_heading": "طريقة اللعب",
+        "hit": "اسحب ورقة",
+        "keep": "احتفظ بالورقة",
+        "knock": "اطرق",
+        "meta": "الجولة {round} · الرزمة {count} · الحكم {trump}",
+        "more": "تابع بالأوراق {cards}",
+        "moves": "الحركات القانونية",
+        "null": "تجنب اللمات",
+        "pain": "نوع العقوبة من {cards}",
+        "pass": "مرر",
+        "phase_ask": "اطلب ورقة",
+        "phase_bet": "اختر رهانك",
+        "phase_bid": "زايد على اللمات",
+        "phase_bidcards": "ضع ثلاث أوراق للمزايدة",
+        "phase_build": "ابنِ الأكوام",
+        "phase_choose": "اختر العقد",
+        "phase_draw": "اسحب أو توقف",
+        "phase_flip": "اكشف ورقة",
+        "phase_over": "انتهى",
+        "phase_pain": "اختر نوع العقوبة",
+        "phase_play": "العب ورقة",
+        "phase_sequence": "أكمل التسلسل",
+        "phase_swap": "احتفظ أو بادل",
+        "phase_trump": "اختر الحكم",
+        "pickup": "خذ الكومة",
+        "place": "ضع {cards} على الكومة {pile}",
+        "play": "العب {cards}",
+        "player": "{name} · {count} أوراق · {score} نقاط · {tricks} لمات · مزايدة {bid}",
+        "replay": "الحركة {index} من {total} · للقراءة فقط",
+        "server_illegal_move": "حركة غير قانونية",
+        "shed_draw": "ارمِ {cards}؛ اسحب",
+        "shed_take": "ارمِ {cards}؛ خذ الورقة المرمية",
+        "stand": "توقف",
+        "status": "{name} · {phase}",
+        "stop": "اجمع اللمة",
+        "swap": "بادل الورقة",
+        "table": "الطاولة",
+        "take": "خذ الورقة المرمية",
+        "title": "Red Dog",
+        "transfer": "انقل الكومة {from} إلى {to}",
+        "trump": "الحكم {suit}",
+        "waiting": "بانتظار الدور التالي…",
+        "winners": "الفائز: {names}",
+        "yaniv": "نادِ Yaniv",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
+        "red_dog_revealed": "آخر كشف"
+      }
+    },
+    "de": {
+      "display_name": "Red Dog",
+      "short_description": "Red-Dog-Casinoregeln,52 Karten. Jeder setzt einmal unabhängig ein oder zwei virtuelle Chips. Zwei offene Karten bilden eine Lücke:eine dritte strikt dazwischen gewinnt. Lücken von1,2,3,4+ Rängen zahlen5:1,4:1,2:1,1:1. Nachbarränge sind unentschieden. Gleiche Karten zahlen11:1 nur bei passender dritter,sonst unentschieden. Verlust kostet Einsatz. Höchster Nettogewinn nach allen Spielern gewinnt.",
+      "game_logic_rules": "Red-Dog-Casinoregeln,52 Karten. Jeder setzt einmal unabhängig ein oder zwei virtuelle Chips. Zwei offene Karten bilden eine Lücke:eine dritte strikt dazwischen gewinnt. Lücken von1,2,3,4+ Rängen zahlen5:1,4:1,2:1,1:1. Nachbarränge sind unentschieden. Gleiche Karten zahlen11:1 nur bei passender dritter,sonst unentschieden. Verlust kostet Einsatz. Höchster Nettogewinn nach allen Spielern gewinnt.",
+      "game_ui_rules": "Kartentisch mit privater Hand, öffentlichem Stich, Kartenanzahl und Punkten. Nur vom Server erlaubte Züge sind aktiv. Anpassbar an Mobilgeräte; Zuschauer und Wiederholungen sind schreibgeschützt.",
+      "tutorial_strings": {
+        "How to play": "Spielanleitung",
+        "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.": "Red-Dog-Casinoregeln,52 Karten. Jeder setzt einmal unabhängig ein oder zwei virtuelle Chips. Zwei offene Karten bilden eine Lücke:eine dritte strikt dazwischen gewinnt. Lücken von1,2,3,4+ Rängen zahlen5:1,4:1,2:1,1:1. Nachbarränge sind unentschieden. Gleiche Karten zahlen11:1 nur bei passender dritter,sonst unentschieden. Verlust kostet Einsatz. Höchster Nettogewinn nach allen Spielern gewinnt."
+      },
+      "client_strings": {
+        "ask": "{person} nach Rang {amount} fragen",
+        "bet": "{amount} setzen",
+        "bid": "{amount} ansagen",
+        "bidcards": "Mit {cards} bieten",
+        "capture": "{cards} mit {card} fangen",
+        "discard": "{cards} abwerfen",
+        "draw": "Ziehen",
+        "end": "Zug beenden",
+        "finished": "Spiel beendet",
+        "flip": "Eine Karte aufdecken",
+        "grand": "Stiche gewinnen",
+        "hand": "Deine Karten",
+        "help": "Red-Dog-Casinoregeln,52 Karten. Jeder setzt einmal unabhängig ein oder zwei virtuelle Chips. Zwei offene Karten bilden eine Lücke:eine dritte strikt dazwischen gewinnt. Lücken von1,2,3,4+ Rängen zahlen5:1,4:1,2:1,1:1. Nachbarränge sind unentschieden. Gleiche Karten zahlen11:1 nur bei passender dritter,sonst unentschieden. Verlust kostet Einsatz. Höchster Nettogewinn nach allen Spielern gewinnt.",
+        "help_heading": "Spielanleitung",
+        "hit": "Eine Karte ziehen",
+        "keep": "Karte behalten",
+        "knock": "Klopfen",
+        "meta": "Runde {round} · Stapel {count} · Trumpf {trump}",
+        "more": "Mit {cards} fortsetzen",
+        "moves": "Erlaubte Züge",
+        "null": "Stiche vermeiden",
+        "pain": "Straffarbe von {cards}",
+        "pass": "Passen",
+        "phase_ask": "frage nach einer Karte",
+        "phase_bet": "wähle deinen Einsatz",
+        "phase_bid": "sage Stiche an",
+        "phase_bidcards": "lege drei Gebotskarten ab",
+        "phase_build": "baue die Stapel",
+        "phase_choose": "wähle den Vertrag",
+        "phase_draw": "ziehe oder passe",
+        "phase_flip": "decke eine Karte auf",
+        "phase_over": "beendet",
+        "phase_pain": "wähle deine Strafarbe",
+        "phase_play": "spiele eine Karte",
+        "phase_sequence": "verlängere die Folge",
+        "phase_swap": "behalte oder tausche",
+        "phase_trump": "wähle Trumpf",
+        "pickup": "Stapel aufnehmen",
+        "place": "{cards} auf Stapel {pile} legen",
+        "play": "{cards} spielen",
+        "player": "{name} · {count} Karten · {score} Punkte · {tricks} Stiche · Gebot {bid}",
+        "replay": "Zug {index} von {total} · schreibgeschützt",
+        "server_illegal_move": "unerlaubter Zug",
+        "shed_draw": "{cards} abwerfen; ziehen",
+        "shed_take": "{cards} abwerfen; Ablage nehmen",
+        "stand": "Halten",
+        "status": "{name} · {phase}",
+        "stop": "Stich einsammeln",
+        "swap": "Karte tauschen",
+        "table": "Tisch",
+        "take": "Ablage nehmen",
+        "title": "Red Dog",
+        "transfer": "Stapel {from} auf {to} bewegen",
+        "trump": "Trumpf {suit}",
+        "waiting": "Warten auf den nächsten Zug…",
+        "winners": "Gewinner: {names}",
+        "yaniv": "Yaniv rufen",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
+        "red_dog_revealed": "Letzte Aufdeckung"
+      }
+    },
+    "es": {
+      "display_name": "Red Dog",
+      "short_description": "Reglas de Red Dog con52 cartas. Cada jugador hace una apuesta independiente de una o dos fichas virtuales. Dos cartas visibles fijan el intervalo:una tercera estrictamente entre ellas gana. Intervalos de1,2,3,4+ valores pagan5:1,4:1,2:1,1:1. Consecutivas empatan. Iguales pagan11:1 solo si la tercera coincide;si no,empate. Perder cuesta la apuesta. Gana la mayor ganancia neta tras jugar todos.",
+      "game_logic_rules": "Reglas de Red Dog con52 cartas. Cada jugador hace una apuesta independiente de una o dos fichas virtuales. Dos cartas visibles fijan el intervalo:una tercera estrictamente entre ellas gana. Intervalos de1,2,3,4+ valores pagan5:1,4:1,2:1,1:1. Consecutivas empatan. Iguales pagan11:1 solo si la tercera coincide;si no,empate. Perder cuesta la apuesta. Gana la mayor ganancia neta tras jugar todos.",
+      "game_ui_rules": "Mesa de cartas con mano privada, baza pública, recuentos y puntos. Solo se habilitan jugadas legales del servidor. Diseño adaptable; espectadores y repeticiones son de solo lectura.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.": "Reglas de Red Dog con52 cartas. Cada jugador hace una apuesta independiente de una o dos fichas virtuales. Dos cartas visibles fijan el intervalo:una tercera estrictamente entre ellas gana. Intervalos de1,2,3,4+ valores pagan5:1,4:1,2:1,1:1. Consecutivas empatan. Iguales pagan11:1 solo si la tercera coincide;si no,empate. Perder cuesta la apuesta. Gana la mayor ganancia neta tras jugar todos."
+      },
+      "client_strings": {
+        "ask": "Pedir a {person} el valor {amount}",
+        "bet": "Apostar {amount}",
+        "bid": "Apostar {amount}",
+        "bidcards": "Apostar con {cards}",
+        "capture": "Capturar {cards} con {card}",
+        "discard": "Descartar {cards}",
+        "draw": "Robar",
+        "end": "Terminar turno",
+        "finished": "Partida terminada",
+        "flip": "Descubrir una carta",
+        "grand": "Ganar bazas",
+        "hand": "Tus cartas",
+        "help": "Reglas de Red Dog con52 cartas. Cada jugador hace una apuesta independiente de una o dos fichas virtuales. Dos cartas visibles fijan el intervalo:una tercera estrictamente entre ellas gana. Intervalos de1,2,3,4+ valores pagan5:1,4:1,2:1,1:1. Consecutivas empatan. Iguales pagan11:1 solo si la tercera coincide;si no,empate. Perder cuesta la apuesta. Gana la mayor ganancia neta tras jugar todos.",
+        "help_heading": "Cómo jugar",
+        "hit": "Robar una carta",
+        "keep": "Conservar carta",
+        "knock": "Tocar",
+        "meta": "Reparto {round} · mazo {count} · triunfo {trump}",
+        "more": "Continuar con {cards}",
+        "moves": "Jugadas legales",
+        "null": "Evitar bazas",
+        "pain": "Palo de penalización de {cards}",
+        "pass": "Pasar",
+        "phase_ask": "pide una carta",
+        "phase_bet": "elige tu apuesta",
+        "phase_bid": "apuesta bazas",
+        "phase_bidcards": "separa tres cartas de apuesta",
+        "phase_build": "construye las pilas",
+        "phase_choose": "elige el contrato",
+        "phase_draw": "roba o plántate",
+        "phase_flip": "descubre una carta",
+        "phase_over": "terminado",
+        "phase_pain": "elige tu palo de penalización",
+        "phase_play": "juega una carta",
+        "phase_sequence": "amplía la secuencia",
+        "phase_swap": "conserva o cambia",
+        "phase_trump": "elige triunfo",
+        "pickup": "Recoger la pila",
+        "place": "Poner {cards} en la pila {pile}",
+        "play": "Jugar {cards}",
+        "player": "{name} · {count} cartas · {score} puntos · {tricks} bazas · apuesta {bid}",
+        "replay": "Jugada {index} de {total} · solo lectura",
+        "server_illegal_move": "jugada ilegal",
+        "shed_draw": "Descartar {cards}; robar",
+        "shed_take": "Descartar {cards}; tomar el descarte",
+        "stand": "Plantarse",
+        "status": "{name} · {phase}",
+        "stop": "Recoger la baza",
+        "swap": "Cambiar carta",
+        "table": "Mesa",
+        "take": "Tomar el descarte",
+        "title": "Red Dog",
+        "transfer": "Mover la pila {from} sobre {to}",
+        "trump": "Triunfo {suit}",
+        "waiting": "Esperando el siguiente turno…",
+        "winners": "Ganador: {names}",
+        "yaniv": "Cantar Yaniv",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
+        "red_dog_revealed": "Última revelación"
+      }
+    },
+    "fr": {
+      "display_name": "Red Dog",
+      "short_description": "Red Dog casino,52 cartes. Chaque joueur mise une fois,une ou deux jetons virtuels. Deux cartes visibles définissent l’écart :une troisième strictement entre les deux gagne. Écarts1,2,3,4+ paient5:1,4:1,2:1,1:1. Consécutives :nul. Cartes égales :11:1 si la troisième est identique,sinon nul. Perdre coûte la mise. Meilleur gain net après tous les joueurs gagne.",
+      "game_logic_rules": "Red Dog casino,52 cartes. Chaque joueur mise une fois,une ou deux jetons virtuels. Deux cartes visibles définissent l’écart :une troisième strictement entre les deux gagne. Écarts1,2,3,4+ paient5:1,4:1,2:1,1:1. Consécutives :nul. Cartes égales :11:1 si la troisième est identique,sinon nul. Perdre coûte la mise. Meilleur gain net après tous les joueurs gagne.",
+      "game_ui_rules": "Table de cartes avec main privée, pli public, décomptes et scores. Seuls les coups légaux du serveur sont activés. Interface adaptative ; spectateurs et relectures en lecture seule.",
+      "tutorial_strings": {
+        "How to play": "Comment jouer",
+        "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.": "Red Dog casino,52 cartes. Chaque joueur mise une fois,une ou deux jetons virtuels. Deux cartes visibles définissent l’écart :une troisième strictement entre les deux gagne. Écarts1,2,3,4+ paient5:1,4:1,2:1,1:1. Consécutives :nul. Cartes égales :11:1 si la troisième est identique,sinon nul. Perdre coûte la mise. Meilleur gain net après tous les joueurs gagne."
+      },
+      "client_strings": {
+        "ask": "Demander à {person} le rang {amount}",
+        "bet": "Miser {amount}",
+        "bid": "Annoncer {amount}",
+        "bidcards": "Annoncer avec {cards}",
+        "capture": "Capturer {cards} avec {card}",
+        "discard": "Défausser {cards}",
+        "draw": "Piocher",
+        "end": "Finir le tour",
+        "finished": "Partie terminée",
+        "flip": "Retourner une carte",
+        "grand": "Gagner des plis",
+        "hand": "Vos cartes",
+        "help": "Red Dog casino,52 cartes. Chaque joueur mise une fois,une ou deux jetons virtuels. Deux cartes visibles définissent l’écart :une troisième strictement entre les deux gagne. Écarts1,2,3,4+ paient5:1,4:1,2:1,1:1. Consécutives :nul. Cartes égales :11:1 si la troisième est identique,sinon nul. Perdre coûte la mise. Meilleur gain net après tous les joueurs gagne.",
+        "help_heading": "Comment jouer",
+        "hit": "Piocher une carte",
+        "keep": "Garder la carte",
+        "knock": "Frapper",
+        "meta": "Donne {round} · pioche {count} · atout {trump}",
+        "more": "Continuer avec {cards}",
+        "moves": "Coups légaux",
+        "null": "Éviter les plis",
+        "pain": "Couleur de pénalité de {cards}",
+        "pass": "Passer",
+        "phase_ask": "demandez une carte",
+        "phase_bet": "choisissez votre mise",
+        "phase_bid": "annoncez des plis",
+        "phase_bidcards": "écartez trois cartes d’annonce",
+        "phase_build": "construisez les piles",
+        "phase_choose": "choisissez le contrat",
+        "phase_draw": "piochez ou restez",
+        "phase_flip": "retournez une carte",
+        "phase_over": "terminé",
+        "phase_pain": "choisissez votre couleur de pénalité",
+        "phase_play": "jouez une carte",
+        "phase_sequence": "prolongez la suite",
+        "phase_swap": "gardez ou échangez",
+        "phase_trump": "choisissez l’atout",
+        "pickup": "Ramasser la pile",
+        "place": "Poser {cards} sur la pile {pile}",
+        "play": "Jouer {cards}",
+        "player": "{name} · {count} cartes · {score} points · {tricks} plis · annonce {bid}",
+        "replay": "Coup {index} sur {total} · lecture seule",
+        "server_illegal_move": "coup illégal",
+        "shed_draw": "Défausser {cards} ; piocher",
+        "shed_take": "Défausser {cards} ; prendre la défausse",
+        "stand": "Rester",
+        "status": "{name} · {phase}",
+        "stop": "Ramasser le pli",
+        "swap": "Échanger la carte",
+        "table": "Table",
+        "take": "Prendre la défausse",
+        "title": "Red Dog",
+        "transfer": "Déplacer la pile {from} sur {to}",
+        "trump": "Atout {suit}",
+        "waiting": "En attente du prochain tour…",
+        "winners": "Gagnant : {names}",
+        "yaniv": "Annoncer Yaniv",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
+        "red_dog_revealed": "Dernier tirage"
+      }
+    },
+    "hi": {
+      "display_name": "Red Dog",
+      "short_description": "Red Dog कैसीनो नियम,52 पत्ते। प्रत्येक खिलाड़ी एक या दो आभासी चिप का एक स्वतंत्र दाँव लगाए। दो खुले पत्तों के बीच तीसरा पत्ता सख्ती से बीच में हो तो जीत।1,2,3,4+ अंकों के अंतर पर5:1,4:1,2:1,1:1 मिलता है। लगातार अंक पर दाँव लौटता है। समान पत्तों पर तीसरा समान हो तो11:1,नहीं तो वापसी। हार पर दाँव कटता है। सबके बाद अधिक शुद्ध आभासी लाभ जीतता है।",
+      "game_logic_rules": "Red Dog कैसीनो नियम,52 पत्ते। प्रत्येक खिलाड़ी एक या दो आभासी चिप का एक स्वतंत्र दाँव लगाए। दो खुले पत्तों के बीच तीसरा पत्ता सख्ती से बीच में हो तो जीत।1,2,3,4+ अंकों के अंतर पर5:1,4:1,2:1,1:1 मिलता है। लगातार अंक पर दाँव लौटता है। समान पत्तों पर तीसरा समान हो तो11:1,नहीं तो वापसी। हार पर दाँव कटता है। सबके बाद अधिक शुद्ध आभासी लाभ जीतता है।",
+      "game_ui_rules": "निजी हाथ, खुले पत्ते, पत्तों की संख्या और अंक वाला मेज़। केवल सर्वर की वैध चालें उपलब्ध हैं। मोबाइल के अनुकूल; दर्शक और रीप्ले केवल देख सकते हैं।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.": "Red Dog कैसीनो नियम,52 पत्ते। प्रत्येक खिलाड़ी एक या दो आभासी चिप का एक स्वतंत्र दाँव लगाए। दो खुले पत्तों के बीच तीसरा पत्ता सख्ती से बीच में हो तो जीत।1,2,3,4+ अंकों के अंतर पर5:1,4:1,2:1,1:1 मिलता है। लगातार अंक पर दाँव लौटता है। समान पत्तों पर तीसरा समान हो तो11:1,नहीं तो वापसी। हार पर दाँव कटता है। सबके बाद अधिक शुद्ध आभासी लाभ जीतता है।"
+      },
+      "client_strings": {
+        "ask": "{person} से {amount} अंक का पत्ता माँगें",
+        "bet": "दाँव {amount}",
+        "bid": "{amount} की बोली",
+        "bidcards": "{cards} से बोली",
+        "capture": "{card} से {cards} पकड़ें",
+        "discard": "{cards} फेंकें",
+        "draw": "पत्ता लें",
+        "end": "बारी समाप्त करें",
+        "finished": "खेल समाप्त",
+        "flip": "एक पत्ता खोलें",
+        "grand": "बाज़ियाँ जीतें",
+        "hand": "आपके पत्ते",
+        "help": "Red Dog कैसीनो नियम,52 पत्ते। प्रत्येक खिलाड़ी एक या दो आभासी चिप का एक स्वतंत्र दाँव लगाए। दो खुले पत्तों के बीच तीसरा पत्ता सख्ती से बीच में हो तो जीत।1,2,3,4+ अंकों के अंतर पर5:1,4:1,2:1,1:1 मिलता है। लगातार अंक पर दाँव लौटता है। समान पत्तों पर तीसरा समान हो तो11:1,नहीं तो वापसी। हार पर दाँव कटता है। सबके बाद अधिक शुद्ध आभासी लाभ जीतता है।",
+        "help_heading": "कैसे खेलें",
+        "hit": "एक पत्ता लें",
+        "keep": "पत्ता रखें",
+        "knock": "खटखटाएँ",
+        "meta": "बाज़ी {round} · गड्डी {count} · तुरुप {trump}",
+        "more": "{cards} से जारी रखें",
+        "moves": "वैध चालें",
+        "null": "बाज़ियाँ लेने से बचें",
+        "pain": "{cards} से दंड का रंग",
+        "pass": "पास",
+        "phase_ask": "एक पत्ता माँगें",
+        "phase_bet": "दाँव चुनें",
+        "phase_bid": "बाज़ियों की बोली लगाएँ",
+        "phase_bidcards": "तीन बोली के पत्ते अलग रखें",
+        "phase_build": "ढेर बनाएँ",
+        "phase_choose": "अनुबंध चुनें",
+        "phase_draw": "पत्ता लें या रुकें",
+        "phase_flip": "एक पत्ता खोलें",
+        "phase_over": "समाप्त",
+        "phase_pain": "दंड का रंग चुनें",
+        "phase_play": "एक पत्ता चलें",
+        "phase_sequence": "क्रम बढ़ाएँ",
+        "phase_swap": "रखें या बदलें",
+        "phase_trump": "तुरुप चुनें",
+        "pickup": "ढेर उठाएँ",
+        "place": "{cards} को ढेर {pile} पर रखें",
+        "play": "{cards} चलें",
+        "player": "{name} · {count} पत्ते · {score} अंक · {tricks} बाज़ियाँ · बोली {bid}",
+        "replay": "चाल {index}, कुल {total} · केवल पढ़ें",
+        "server_illegal_move": "अवैध चाल",
+        "shed_draw": "{cards} फेंकें; नया पत्ता लें",
+        "shed_take": "{cards} फेंकें; फेंका पत्ता लें",
+        "stand": "रुकें",
+        "status": "{name} · {phase}",
+        "stop": "बाज़ी के पत्ते लें",
+        "swap": "पत्ता बदलें",
+        "table": "मेज़",
+        "take": "फेंका पत्ता लें",
+        "title": "Red Dog",
+        "transfer": "ढेर {from} को {to} पर ले जाएँ",
+        "trump": "तुरुप {suit}",
+        "waiting": "अगली बारी की प्रतीक्षा…",
+        "winners": "विजेता: {names}",
+        "yaniv": "Yaniv बोलें",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
+        "red_dog_revealed": "पिछला खुलासा"
+      }
+    },
+    "pt": {
+      "display_name": "Red Dog",
+      "short_description": "Red Dog de cassino,52 cartas. Cada jogador aposta uma vez,uma ou duas fichas virtuais. Duas cartas abertas definem o intervalo:terceira estritamente entre elas ganha. Intervalos1,2,3,4+ pagam5:1,4:1,2:1,1:1. Consecutivas empatam. Iguais pagam11:1 só se a terceira igualar;senão empatam. Perda custa a aposta. Maior lucro líquido após todos jogarem vence.",
+      "game_logic_rules": "Red Dog de cassino,52 cartas. Cada jogador aposta uma vez,uma ou duas fichas virtuais. Duas cartas abertas definem o intervalo:terceira estritamente entre elas ganha. Intervalos1,2,3,4+ pagam5:1,4:1,2:1,1:1. Consecutivas empatam. Iguais pagam11:1 só se a terceira igualar;senão empatam. Perda custa a aposta. Maior lucro líquido após todos jogarem vence.",
+      "game_ui_rules": "Mesa com mão privada, vaza pública, contagens e pontos. Apenas jogadas legais do servidor ficam ativas. Layout responsivo; espectadores e repetições só podem observar.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.": "Red Dog de cassino,52 cartas. Cada jogador aposta uma vez,uma ou duas fichas virtuais. Duas cartas abertas definem o intervalo:terceira estritamente entre elas ganha. Intervalos1,2,3,4+ pagam5:1,4:1,2:1,1:1. Consecutivas empatam. Iguais pagam11:1 só se a terceira igualar;senão empatam. Perda custa a aposta. Maior lucro líquido após todos jogarem vence."
+      },
+      "client_strings": {
+        "ask": "Pedir a {person} o valor {amount}",
+        "bet": "Apostar {amount}",
+        "bid": "Anunciar {amount}",
+        "bidcards": "Anunciar com {cards}",
+        "capture": "Capturar {cards} com {card}",
+        "discard": "Descartar {cards}",
+        "draw": "Comprar",
+        "end": "Encerrar a vez",
+        "finished": "Partida encerrada",
+        "flip": "Virar uma carta",
+        "grand": "Ganhar vazas",
+        "hand": "Suas cartas",
+        "help": "Red Dog de cassino,52 cartas. Cada jogador aposta uma vez,uma ou duas fichas virtuais. Duas cartas abertas definem o intervalo:terceira estritamente entre elas ganha. Intervalos1,2,3,4+ pagam5:1,4:1,2:1,1:1. Consecutivas empatam. Iguais pagam11:1 só se a terceira igualar;senão empatam. Perda custa a aposta. Maior lucro líquido após todos jogarem vence.",
+        "help_heading": "Como jogar",
+        "hit": "Comprar uma carta",
+        "keep": "Guardar carta",
+        "knock": "Bater",
+        "meta": "Mão {round} · monte {count} · trunfo {trump}",
+        "more": "Continuar com {cards}",
+        "moves": "Jogadas permitidas",
+        "null": "Evitar vazas",
+        "pain": "Naipe de penalidade de {cards}",
+        "pass": "Passar",
+        "phase_ask": "peça uma carta",
+        "phase_bet": "escolha sua aposta",
+        "phase_bid": "anuncie vazas",
+        "phase_bidcards": "separe três cartas de lance",
+        "phase_build": "construa as pilhas",
+        "phase_choose": "escolha o contrato",
+        "phase_draw": "compre ou pare",
+        "phase_flip": "vire uma carta",
+        "phase_over": "encerrado",
+        "phase_pain": "escolha seu naipe de penalidade",
+        "phase_play": "jogue uma carta",
+        "phase_sequence": "prolongue a sequência",
+        "phase_swap": "guarde ou troque",
+        "phase_trump": "escolha o trunfo",
+        "pickup": "Pegar a pilha",
+        "place": "Colocar {cards} na pilha {pile}",
+        "play": "Jogar {cards}",
+        "player": "{name} · {count} cartas · {score} pontos · {tricks} vazas · lance {bid}",
+        "replay": "Jogada {index} de {total} · só leitura",
+        "server_illegal_move": "jogada inválida",
+        "shed_draw": "Descartar {cards}; comprar",
+        "shed_take": "Descartar {cards}; pegar o descarte",
+        "stand": "Parar",
+        "status": "{name} · {phase}",
+        "stop": "Recolher a vaza",
+        "swap": "Trocar carta",
+        "table": "Mesa",
+        "take": "Pegar o descarte",
+        "title": "Red Dog",
+        "transfer": "Mover a pilha {from} sobre {to}",
+        "trump": "Trunfo {suit}",
+        "waiting": "Esperando a próxima vez…",
+        "winners": "Vencedor: {names}",
+        "yaniv": "Anunciar Yaniv",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
+        "red_dog_revealed": "Última revelação"
+      }
+    },
+    "zh": {
+      "display_name": "Red Dog",
+      "short_description": "Red Dog赌场间隔规则，52张牌。每人独立下注一次，选择一或两枚虚拟筹码。两张公开牌确定间隔，抽得第三张严格处于两者之间则赢。间隔含1、2、3、4个以上点数时分别赔5:1、4:1、2:1、1:1。相邻点数平局；两牌同点时仅第三张也同点才赔11:1，否则平局。输则扣下注额。全部行动后虚拟净收益最多者胜。",
+      "game_logic_rules": "Red Dog赌场间隔规则，52张牌。每人独立下注一次，选择一或两枚虚拟筹码。两张公开牌确定间隔，抽得第三张严格处于两者之间则赢。间隔含1、2、3、4个以上点数时分别赔5:1、4:1、2:1、1:1。相邻点数平局；两牌同点时仅第三张也同点才赔11:1，否则平局。输则扣下注额。全部行动后虚拟净收益最多者胜。",
+      "game_ui_rules": "牌桌显示自己的隐藏手牌、公开牌墩、手牌数量及分数。仅启用服务器给出的合法操作。适配手机和平板；旁观及回放为只读。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.": "Red Dog赌场间隔规则，52张牌。每人独立下注一次，选择一或两枚虚拟筹码。两张公开牌确定间隔，抽得第三张严格处于两者之间则赢。间隔含1、2、3、4个以上点数时分别赔5:1、4:1、2:1、1:1。相邻点数平局；两牌同点时仅第三张也同点才赔11:1，否则平局。输则扣下注额。全部行动后虚拟净收益最多者胜。"
+      },
+      "client_strings": {
+        "ask": "向 {person} 索要点数 {amount}",
+        "bet": "下注 {amount}",
+        "bid": "叫 {amount}",
+        "bidcards": "用 {cards} 叫牌",
+        "capture": "用 {card} 收取 {cards}",
+        "discard": "弃掉 {cards}",
+        "draw": "抽牌",
+        "end": "结束回合",
+        "finished": "对局结束",
+        "flip": "翻开一张牌",
+        "grand": "赢墩",
+        "hand": "你的手牌",
+        "help": "Red Dog赌场间隔规则，52张牌。每人独立下注一次，选择一或两枚虚拟筹码。两张公开牌确定间隔，抽得第三张严格处于两者之间则赢。间隔含1、2、3、4个以上点数时分别赔5:1、4:1、2:1、1:1。相邻点数平局；两牌同点时仅第三张也同点才赔11:1，否则平局。输则扣下注额。全部行动后虚拟净收益最多者胜。",
+        "help_heading": "玩法",
+        "hit": "抽一张牌",
+        "keep": "保留牌",
+        "knock": "敲桌",
+        "meta": "第 {round} 局 · 牌堆 {count} · 将牌 {trump}",
+        "more": "用 {cards} 继续",
+        "moves": "合法操作",
+        "null": "避墩",
+        "pain": "用 {cards} 选择罚分花色",
+        "pass": "跳过",
+        "phase_ask": "索要一张牌",
+        "phase_bet": "选择下注额",
+        "phase_bid": "叫墩数",
+        "phase_bidcards": "放下三张叫牌",
+        "phase_build": "构建牌堆",
+        "phase_choose": "选择合约",
+        "phase_draw": "抽牌或停牌",
+        "phase_flip": "翻开一张牌",
+        "phase_over": "结束",
+        "phase_pain": "选择罚分花色",
+        "phase_play": "出一张牌",
+        "phase_sequence": "延长序列",
+        "phase_swap": "保留或交换",
+        "phase_trump": "选择将牌",
+        "pickup": "拿起牌堆",
+        "place": "将 {cards} 放到第 {pile} 堆",
+        "play": "打出 {cards}",
+        "player": "{name} · {count} 张 · {score} 分 · {tricks} 墩 · 叫 {bid}",
+        "replay": "第 {index} 步，共 {total} 步 · 只读",
+        "server_illegal_move": "非法操作",
+        "shed_draw": "弃掉 {cards}；抽牌",
+        "shed_take": "弃掉 {cards}；拿弃牌",
+        "stand": "停牌",
+        "status": "{name} · {phase}",
+        "stop": "收取本墩",
+        "swap": "交换牌",
+        "table": "桌面",
+        "take": "拿弃牌",
+        "title": "Red Dog",
+        "transfer": "将第 {from} 堆移到第 {to} 堆",
+        "trump": "将牌 {suit}",
+        "waiting": "等待下一回合…",
+        "winners": "获胜者：{names}",
+        "yaniv": "叫 Yaniv",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
+        "red_dog_revealed": "上次翻牌"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 488
+    },
+    "boards": [
+      {
+        "id": "table",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 488,
+        "color": "#273d48",
+        "line_color": "#273d48"
+      },
+      {
+        "id": "felt",
+        "kind": "zone",
+        "x": 16,
+        "y": 151,
+        "width": 588,
+        "height": 320,
+        "color": "#3b564e",
+        "line_color": "#97826a"
+      }
+    ],
+    "piece_types": {
+      "back": {
+        "shape": "card",
+        "width": 60,
+        "height": 78,
+        "color": "#68637b",
+        "font_size": 20,
+        "text_color": "#d9c9a6"
+      },
+      "red": {
+        "shape": "card",
+        "width": 60,
+        "height": 78,
+        "color": "#faefd6",
+        "font_size": 25,
+        "text_color": "#a44a53"
+      },
+      "dark": {
+        "shape": "card",
+        "width": 60,
+        "height": 78,
+        "color": "#faefd6",
+        "font_size": 25,
+        "text_color": "#283a47"
+      },
+      "halo": {
+        "shape": "rect",
+        "width": 65,
+        "height": 84,
+        "color": "#efc678",
+        "font_size": 38,
+        "text_color": "#231f27"
+      }
+    },
+    "strings": {
+      "title": "Red Dog",
+      "meta": "Deal {round} · stock {count} · trump {trump}",
+      "replay": "Move {index} of {total} · read only",
+      "winners": "Winner: {names}",
+      "status": "{name} · {phase}",
+      "table": "Table",
+      "hand": "Your cards",
+      "moves": "Legal moves",
+      "help_heading": "How to play",
+      "help": "Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.",
+      "player": "{name} · {count} cards · {score} points · {tricks} tricks · bid {bid}",
+      "waiting": "Waiting for the next turn…",
+      "finished": "Match complete",
+      "phase_play": "play a card",
+      "phase_over": "finished",
+      "phase_trump": "choose trumps",
+      "phase_bid": "bid tricks",
+      "phase_bidcards": "set aside three bid cards",
+      "phase_pain": "choose your penalty suit",
+      "phase_choose": "choose the contract",
+      "phase_swap": "keep or exchange",
+      "phase_draw": "draw or stand",
+      "phase_bet": "choose your stake",
+      "phase_flip": "turn over a card",
+      "phase_ask": "ask for a card",
+      "phase_build": "build the piles",
+      "phase_sequence": "extend the sequence",
+      "play": "Play {cards}",
+      "trump": "Trump {suit}",
+      "bid": "Bid {amount}",
+      "bidcards": "Bid with {cards}",
+      "pain": "Penalty suit from {cards}",
+      "grand": "Win tricks",
+      "null": "Avoid tricks",
+      "keep": "Keep card",
+      "swap": "Exchange card",
+      "stand": "Stand",
+      "hit": "Draw a card",
+      "bet": "Stake {amount}",
+      "flip": "Turn over a card",
+      "ask": "Ask {person} for rank {amount}",
+      "draw": "Draw",
+      "take": "Take the discard",
+      "discard": "Discard {cards}",
+      "knock": "Knock",
+      "shed_take": "Discard {cards}; take the discard",
+      "shed_draw": "Discard {cards}; draw",
+      "yaniv": "Call Yaniv",
+      "place": "Place {cards} on pile {pile}",
+      "transfer": "Move pile {from} onto {to}",
+      "end": "End turn",
+      "pass": "Pass",
+      "pickup": "Pick up the pile",
+      "capture": "Capture {cards} with {card}",
+      "stop": "Collect the trick",
+      "more": "Continue with {cards}",
+      "server_illegal_move": "illegal move",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "red_dog_revealed": "Last reveal"
+    },
+    "ui_code": "const TABLE = {\"kind\": \"indexed\", \"game\": \"red_dog\"};\nconst WORDS = {\"title\": \"Red Dog\", \"meta\": \"Deal {round} · stock {count} · trump {trump}\", \"replay\": \"Move {index} of {total} · read only\", \"winners\": \"Winner: {names}\", \"status\": \"{name} · {phase}\", \"table\": \"Table\", \"hand\": \"Your cards\", \"moves\": \"Legal moves\", \"help_heading\": \"How to play\", \"help\": \"Red Dog casino spread rules,52 cards. Each player has one independent wager in this round,choosing one or two virtual chips. Two exposed cards define the gap:draw a third strictly between them to win. Gaps of1,2,3,4+ ranks pay5:1,4:1,2:1,1:1. Consecutive cards push. Equal cards pay11:1 only for a matching third;otherwise push. A loss costs the stake. Most net virtual chips after everyone has played wins.\", \"player\": \"{name} · {count} cards · {score} points · {tricks} tricks · bid {bid}\", \"waiting\": \"Waiting for the next turn…\", \"finished\": \"Match complete\", \"phase_play\": \"play a card\", \"phase_over\": \"finished\", \"phase_trump\": \"choose trumps\", \"phase_bid\": \"bid tricks\", \"phase_bidcards\": \"set aside three bid cards\", \"phase_pain\": \"choose your penalty suit\", \"phase_choose\": \"choose the contract\", \"phase_swap\": \"keep or exchange\", \"phase_draw\": \"draw or stand\", \"phase_bet\": \"choose your stake\", \"phase_flip\": \"turn over a card\", \"phase_ask\": \"ask for a card\", \"phase_build\": \"build the piles\", \"phase_sequence\": \"extend the sequence\", \"play\": \"Play {cards}\", \"trump\": \"Trump {suit}\", \"bid\": \"Bid {amount}\", \"bidcards\": \"Bid with {cards}\", \"pain\": \"Penalty suit from {cards}\", \"grand\": \"Win tricks\", \"null\": \"Avoid tricks\", \"keep\": \"Keep card\", \"swap\": \"Exchange card\", \"stand\": \"Stand\", \"hit\": \"Draw a card\", \"bet\": \"Stake {amount}\", \"flip\": \"Turn over a card\", \"ask\": \"Ask {person} for rank {amount}\", \"draw\": \"Draw\", \"take\": \"Take the discard\", \"discard\": \"Discard {cards}\", \"knock\": \"Knock\", \"shed_take\": \"Discard {cards}; take the discard\", \"shed_draw\": \"Discard {cards}; draw\", \"yaniv\": \"Call Yaniv\", \"place\": \"Place {cards} on pile {pile}\", \"transfer\": \"Move pile {from} onto {to}\", \"end\": \"End turn\", \"pass\": \"Pass\", \"pickup\": \"Pick up the pile\", \"capture\": \"Capture {cards} with {card}\", \"stop\": \"Collect the trick\", \"more\": \"Continue with {cards}\", \"server_illegal_move\": \"illegal move\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"red_dog_revealed\": \"Last reveal\"};\n\nconst FACES = {11: 'J', 12: 'Q', 13: 'K', 14: 'A'};\nconst SUITS = ['♠', '♥', '♦', '♣'];\nconst rankText = rank => FACES[rank] || String(rank);\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const kind = TABLE.kind;\n    const indexed = kind === 'indexed';\n    const staying = kind === 'stay';\n    const draw = kind === 'five_card_draw' && view.phase === 'draw';\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const key = state.move_count + ':' + seat;\n    let picked = active && draw && previous?.key === key ? previous.picked : [];\n    const cardTap = /^discard_(\\d+)$/.exec(event);\n    if (draw && cardTap) {\n      const i = Number(cardTap[1]);\n      if (view.hand?.[i] !== undefined && picked.includes(i)) picked = picked.filter(j => i !== j);\n      else if (view.hand?.[i] !== undefined) picked = [...picked, i].sort((a,b) => a - b);\n    }\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#f8ebd7') => scene.labels.push({id,text,x,y,font_size,color});\n    const piece = (id, type, position, text) => scene.pieces.push({id, type, position, board: 'table',\n      ...(text === undefined ? {} : {text})});\n    const name = i => state.players?.[i]?.name;\n    let makeMove;\n    const control = (id, key, move, args) => {\n      scene.controls.push({id, label: t(key, args), kind: 'button'});\n      if (event === id) makeMove = move;\n    };\n    const displayCard = value => {\n      if (value == null) return '';\n      if (typeof value === 'object') return rankText(value.rank) + SUITS[value.suit];\n      if (indexed) {\n        const rank = value % 20 + 1;\n        return (rank === 1 ? 'A' : rankText(rank)) + ['♣','♦','♥','♠'][Math.floor(value / 20)];\n      }\n      if (kind === 'faro') return rankText(value % 13 + 2) + SUITS[Math.floor(value / 13)];\n      if (staying) return rankText(value % 13 + 2) + ['♣','♦','♥','♠'][Math.floor(value / 13)];\n      return rankText(value);\n    };\n    const row = (id, values, y, selectable = false) => {\n      const spacing = Math.min(70, 531 / Math.max(1, values.length - 1));\n      values.forEach((value, i) => {\n        const position = {x: 310 + (i - (values.length - 1) / 2) * spacing, y};\n        const face = displayCard(value);\n        if (selectable && picked.includes(i)) piece('halo_' + i, 'halo', position);\n        const style = !face ? 'back' : /[♥♦]/.test(face) ? 'red' : 'dark';\n        piece(`card_${id}_${i}`, style, position, face || '◆');\n        if (selectable) scene.targets.push({id: 'discard_' + i, position, board: 'table', color: '#00000000',\n          aria_label: t('draw_card', {card: face}), hit_area: {x: 0, y: 0, width: 65, height: 81}});\n      });\n    };\n    const winners = view.winners || (view.winner != null ? [view.winner] : []);\n    const winner = winners.length === 1 ? name(winners[0]) : null;\n    const customStatus = staying || indexed;\n    let status = active ? t(customStatus ? 'board_turn' : 'your_move', {name: name(turn)}) :\n      turn !== undefined ? t(customStatus ? 'board_wait' : 'waiting_for', {name: name(turn), names: name(turn)}) : '';\n    if (state.status === 'over') {\n      if (kind === 'baccarat') {\n        const {playerTotal: ptotal, bankerTotal: btotal} = view;\n        const key = view.outcome === 'player' ? 'player_wins_coup' : view.outcome === 'banker' ? 'banker_wins_coup' : 'tie_coup';\n        status = t(key, {ptotal, btotal, total: ptotal});\n      } else if (kind === 'three_card_brag') {\n        const hand = view.handRanks?.[winners[0]];\n        const category = ['high','pair','flush','run','running_flush','prial'][hand];\n        status = winner ? view.folded != null ? t('fold_win',{name: winner, loser: name(view.folded)}) :\n          t('showdown_win', {name: winner, hand: category ? t('cat_' + category) : ''}) : t('draw');\n      } else if (customStatus) status = winner ? t('board_wins', {name: winner}) :\n        winners.length ? t('winners', {names: winners.map(name).join(' · ')}) : t('board_draw');\n      else status = winner ? t('wins', {name: winner}) : t(kind === 'war' ? 'draw' : 'tie');\n    }\n    label('title', t('title'), 24, 15, 32);\n    if (status) label('status', status, 25, 60, 21);\n    if (kind === 'war') {\n      const last = view.lastResult;\n      if (last) label('last', last === 'war' ? t('war_declared') : t('collects', {name: name(last === 'p0' ? 0 : 1)}),\n        25, 102, 18, '#edce93');\n      (view.counts || []).forEach((count, i) => {\n        label('player_' + i, name(i), 25 + i * 282, 152, 21);\n        label('deck_' + i, t('cards', {count}), 25 + i * 282, 187, 18);\n        label('won_' + i, t('won_cards', {count: view.wonCounts?.[i]}), 25 + i * 282, 218, 17);\n      });\n      row('battle', view.battle || [null, null], 328);\n      label('spoils', t('pile', {count: view.spoils || 0}), 25, 420, 21, '#e9cf9c');\n      if (active) control('flip', 'flip', {type: 'flip'});\n    } else if (kind === 'faro') {\n      if (view.round != null) label('round', t('round_label', {round: Math.min(view.round + 1, 13), total: 13}), 25, 103, 18);\n      (view.chips || []).forEach((score, i) => label('score_' + i, t('score', {name: name(i), count: score}),\n        25 + 285 * (i % 2), 146 + 29 * Math.floor(i / 2), 18));\n      label('revealed', t('revealed_label'), 25, 231, 20, '#e9cf9c');\n      row('revealed', (view.revealed || []).slice(-8), 324);\n      if (active) for (let i = 0; i < 13; i++) control('rank_' + i, 'rank_button', {rank: i}, {rank: rankText(i + 2)});\n    } else if (kind === 'baccarat') {\n      (view.bets || []).forEach((bet, i) => label('bet_' + i, t(bet ? 'placed_bet' : 'no_bet_yet',\n        {name: name(i), side: bet ? t('side_' + bet) : ''}), 25, 106 + 29 * i, 18, '#e8cf9e'));\n      for (const [i, [role, hand, total]] of [\n        ['player',view.playerHand,view.playerTotal], ['banker',view.bankerHand,view.bankerTotal],\n      ].entries()) {\n        label(role, t(role + '_hand_label') + (total == null ? '' : ' · ' + total), 25, 168 + 157 * i, 20);\n        row(role, hand || [null,null], 250 + 157 * i);\n      }\n      if (active) for (const role of ['player','banker','tie']) control('bet_' + role, 'bet_on_' + role, {bet: role});\n    } else if (kind === 'three_card_brag') {\n      (view.hands || [null,null]).forEach((hand, i) => {\n        if (name(i)) label('player_' + i, name(i), 25, 125 + 167 * i, 22);\n        if (view.called?.[i]) label('called_' + i, t('called_badge'), 455, 125 + 167 * i, 18, '#e3cf9e');\n        row('hand_' + i, hand || [null,null,null], 215 + 167 * i);\n      });\n      if (active) {\n        control('call', 'call_button', {action: 'call'});\n        control('fold', 'fold_button', {action: 'fold'});\n      }\n    } else if (staying) {\n      if (view.hand?.length) row('hand', view.hand, 267);\n      if (seat != null) label('you', name(seat), 25, 151, 21);\n      if (view.stayed?.length) label('stayed', view.stayed.map(name).join(' · '), 25, 382, 17);\n      if (active) for (const stay of [true,false]) control(stay ? 'stay' : 'fold', stay ? 'stay' : 'fold', {stay});\n    } else if (indexed) {\n      for (const [i, score] of (view.scores || []).entries()) {\n        label('score_' + i, `${name(i)} · ${score}`, 25 + 192 * (i % 3), 107 + 25 * Math.floor(i / 3), 16);\n      }\n      if (view.hand?.length) {\n        label('hand', t('hand'), 25, 166, 20);\n        row('hand', view.hand, 263);\n      }\n      if (TABLE.game === 'trente_et_quarante') {\n        for (const [i, cards] of (view.layout || []).slice(0,2).entries()) {\n          if (!cards.length) continue;\n          label('row_' + i, String(view.totals?.[i] ?? ''), 25, 171 + i * 135, 19);\n          row('table_' + i, cards, 239 + 135 * i);\n        }\n      } else if (TABLE.game === 'red_dog' && view.last_reveal?.length) {\n        label('revealed_cards', t('red_dog_revealed'), 25, 168, 20);\n        row('reveal', view.last_reveal, 246);\n        if (!view.over && view.table?.length) {\n          label('table_cards', t('table'), 25, 331, 20);\n          row('table', view.table, 410);\n        }\n      } else if (view.table?.length) {\n        label('table_cards', t('table'), 25, 331, 20);\n        row('table', view.table, 410);\n      }\n      if (active) for (const move of view.legal || []) {\n        const label = TABLE.game === 'trente_et_quarante' ?\n          ['bet_red','bet_black','bet_colour','bet_inverse'][move.value] : move.action;\n        const id = move.action + (move.value == null ? '' : '_' + move.value);\n        control(id, label, move, {amount: move.value});\n      }\n    } else {\n      label('phase', t(draw ? 'phase_draw' : view.phase === 'showdown' ? 'phase_showdown' : 'phase_betting'),\n        25, 104, 18, '#edd196');\n      if (view.showdown) {\n        view.showdown.hands.forEach((hand, i) => {\n          label('player_' + i, name(i), 25, 153 + 164 * i, 20);\n          row('showdown_' + i, hand, 236 + 164 * i);\n        });\n      } else if (view.hand) {\n        if (view.you != null) label('you', name(view.you), 25, 191, 21);\n        row('hand', view.hand, 283, active && draw);\n      }\n      if (active && draw) {\n        label('selection', t('selected_count', {count: picked.length}), 25, 401, 20);\n        control('draw', 'draw_button', {discard: picked.slice()});\n      } else if (active) {\n        for (const action of view.bet ? ['call','fold'] : ['check','bet']) control(action, action + '_button', {action});\n      }\n    }\n    return {scene, ...(draw ? {local_state: {key, picked}} : {}), ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "motion": {
+      "move_ms": 180
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-red_dog"
+}
