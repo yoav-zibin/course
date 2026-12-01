@@ -1,0 +1,51 @@
+"""Rebuild declarative presentations for archived shedding games."""
+import argparse
+import json
+
+from build_archived_abstract_games import PACKAGES
+
+GAMES = ("crazy_eights_two_player", "paskahousu", "makao", "vandtia", "daifugo")
+
+
+def card_type(width, height, color, **text):
+    return {"shape": "rect", "width": width, "height": height, "color": color, **text}
+
+
+def rebuild(package, kind, source):
+    height = 611 if kind in {"vandtia", "daifugo"} else 528
+    field_height = 263 if kind == "vandtia" else 155
+    strings = package["declarative_ui"]["strings"]
+    package["declarative_ui"] = {
+        "format": "buildplay-ui",
+        "version": 1,
+        "viewport": {"width": 624, "height": height},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 624, "height": height,
+             "color": "#203c3b", "line_color": "#355c58"},
+            {"id": "field", "kind": "zone", "x": 12, "y": 148, "width": 600, "height": field_height,
+             "color": "#294b47", "line_color": "#41655c"},
+        ],
+        "piece_types": {
+            "quiet": card_type(68, 72, "#54736b"),
+            "available": card_type(68, 72, "#9adacd"),
+            "selected": card_type(68, 72, "#ffca6d"),
+            "red": card_type(61, 65, "#f5ead7", font_size=25, text_color="#ab394a"),
+            "dark": card_type(61, 65, "#f5ead7", font_size=25, text_color="#253d43"),
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games", nargs="*", default=GAMES)
+    args = parser.parse_args()
+    reducer = (PACKAGES / "archived_shedding_ui.js").read_text(encoding="utf-8")
+    for kind in args.games:
+        if kind not in GAMES:
+            parser.error(f"Unknown game: {kind}")
+        path = PACKAGES / f"{kind}.json"
+        package = json.loads(path.read_text(encoding="utf-8"))
+        rebuild(package, kind, reducer)
+        path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

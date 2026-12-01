@@ -334,6 +334,38 @@ def _segment_event(ui, message, frame, move):
     return frame if frame.get("make_move") == move else None
 
 
+def _shedding_event(ui, message, frame, move):
+    """Reach a multi-card selection through the displayed hand pages."""
+    hand = message["view"]["hand"]
+
+    def tap(current, identifier):
+        event = {"type": "tap", "id": identifier}
+        if event not in offered_events(current["scene"]):
+            return None
+        return ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                         current.get("local_state"))
+
+    if frame["local_state"].get("picked"):
+        frame = tap(frame, "shed_reset")
+        if frame is None:
+            return None
+    for card in move["cards"]:
+        if card not in hand:
+            return None
+        index = hand.index(card)
+        current = frame["local_state"]["page"]
+        wanted = index // 14
+        for _ in range(abs(wanted - current)):
+            frame = tap(frame, "shed_next" if wanted > current else "shed_previous")
+            if frame is None:
+                return None
+        frame = tap(frame, f"shed_hand_{index}")
+        if frame is None:
+            return None
+    result = tap(frame, "shed_play")
+    return result if result is not None and result.get("make_move") == move else None
+
+
 def _marked_items_event(ui, message, frame, move):
     """Select the actual board targets in order and press the visible submit button."""
     available = offered_events(frame["scene"])
@@ -364,6 +396,11 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     best-first search over distinct local states. Events whose IDs mention the
     move's values are tried first; the reducer must still emit the exact move.
     """
+    if (isinstance(move, dict) and isinstance(move.get("cards"), list)
+            and any(target["id"].startswith("shed_hand_") for target in frame["scene"].get("targets", ()))):
+        result = _shedding_event(ui, message, frame, move)
+        if result is not None:
+            return result
     if isinstance(move, dict) and any(isinstance(move.get(key), list) for key in ("recall", "guess", "cards")):
         result = _marked_items_event(ui, message, frame, move)
         if result is not None:

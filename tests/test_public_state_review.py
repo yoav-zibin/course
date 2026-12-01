@@ -45,6 +45,7 @@ HIDDEN_FIXTURES.update({
     "comet", "keltis", "pit", "qin",
     "acquire", "biblios", "modern_art_painting_auction", "ra",
     "codenames_four_players", "mafia", "spyfall", "the_resistance",
+    "crazy_eights_two_player", "daifugo", "makao", "paskahousu", "vandtia",
     "anagrams", "categories_elimination", "categories_two_player", "geography", "shiritori",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",
