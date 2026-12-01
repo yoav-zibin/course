@@ -276,7 +276,8 @@ def test_endcap_without_a_roll_does_not_invent_faces_or_consume_randomness(body)
     canonical = (ROOT / 'games/declarative/backgammon.server.js').read_text()
     ordinary = apply_with_counted_random(canonical, state, ctx, {'action': 'roll'})
     assert recorded['count'] == ordinary['count'] == 0
-    assert without_roll_metadata(recorded['result']) == ordinary['result']
+    outcome = {'kind': 'win', 'winner_ids': ['a']}
+    assert without_roll_metadata(recorded['result']) == {**ordinary['result'], 'outcome': outcome}
     assert recorded['result']['state']['last_roll'] == state['last_roll']
 
 
@@ -426,7 +427,9 @@ def test_same_full_match_through_regular_rules_and_declarative_events(body, seed
             assert result['state']['off'][seat] + result['state']['bar'][seat] + sum(
                 count for owner, count in zip(result['state']['owner'], result['state']['cnt']) if owner == seat) == 15
         if result['turn'] is None:
-            assert without_roll_metadata(result) == regular and sum(result['payouts'].values()) == 10
+            winner_id = ctx['players'][regular['state']['winner']]['id']
+            assert without_roll_metadata(result) == {**regular, 'outcome': {'kind': 'win', 'winner_ids': [winner_id]}}
+            assert sum(result['payouts'].values()) == 10
             final = ui.reduce(message(rules, result, {**ctx, 'move_count': step + 1}, viewer), local)
             assert not final['scene']['targets'] and not final['scene']['controls']
             assert all(piece['actions'] == [] for piece in final['scene']['pieces'])

@@ -152,7 +152,8 @@ def test_shortcuts_cannot_cross_the_end_of_a_turn_or_continue_after_winning(rule
     state = setup_board(combined, ctx, {0: 1}, {23: 15}, [1, 1, 1, 1])
     assert not offered(combined, state, ctx)
     result = combined.call('applyMove', state, 'a', {'action': 'move', 'from': 0, 'to': 'off'}, ctx=ctx, seed=13)
-    assert result == canonical.call('applyMove', state, 'a', {'action': 'move', 'from': 0, 'to': 'off'}, ctx=ctx, seed=13)
+    expected = canonical.call('applyMove', state, 'a', {'action': 'move', 'from': 0, 'to': 'off'}, ctx=ctx, seed=13)
+    assert result == {**expected, 'outcome': {'kind': 'win', 'winner_ids': ['a']}}
     assert result['turn'] is None and len(result['state']['moves']) == 3
 
 
@@ -165,9 +166,11 @@ def test_compound_uses_the_real_command_count_and_preserves_canonical_endcaps(ru
     assert result['state']['cnt'][5] == 1 and result['state']['winner'] is None
     state['n'] = 120
     ended = combined.call('applyMove', state, 'a', {'action': 'move', 'from': 9, 'to': 5}, ctx=ctx, seed=13)
-    assert ended == walk(canonical, state, ctx, [9, 8, 7, 6, 5])
+    outcome = {'kind': 'win', 'winner_ids': ['a']}
+    assert ended == {**walk(canonical, state, ctx, [9, 8, 7, 6, 5]), 'outcome': outcome}
     assert ended['state']['cnt'][5] == 1 and ended['turn'] is None
     capped = {**ctx, 'move_count': 301}
     assert not offered(combined, state, capped)
-    assert combined.call('applyMove', state, 'a', {'action': 'move', 'from': 9, 'to': 5}, ctx=capped, seed=13) == \
-        canonical.call('applyMove', state, 'a', {'action': 'move', 'from': 9, 'to': 5}, ctx=capped, seed=13)
+    move = {'action': 'move', 'from': 9, 'to': 5}
+    expected = canonical.call('applyMove', state, 'a', move, ctx=capped, seed=13)
+    assert combined.call('applyMove', state, 'a', move, ctx=capped, seed=13) == {**expected, 'outcome': outcome}
