@@ -2624,7 +2624,7 @@
       },
       {
         "ctx": {
-          "move_count": 0,
+          "move_count": 1,
           "players": [
             {
               "display_name": "Alice",
@@ -2904,7 +2904,7 @@
           "turnSeat": null
         },
         "expected_view_of_other": {
-          "you": 1,
+          "you": 0,
           "playerHand": [
             {
               "rank": 9,
@@ -2956,12 +2956,12 @@
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"60\" y=\"60\" width=\"90\" height=\"126\" rx=\"8\" fill=\"#7a1f1f\" stroke=\"#2b2b2b\" stroke-width=\"2\"/><rect x=\"250\" y=\"60\" width=\"90\" height=\"126\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"295\" y=\"133\" font-size=\"30\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">9♦</text></svg>"
           }
         ],
-        "kind": "initial",
+        "kind": "terminal",
         "move": {
           "stand": true
         },
         "name": "Dealer confirms the reveal",
-        "other_player_id": "u2",
+        "other_player_id": "u1",
         "player_id": "u2",
         "state": {
           "dealer": [
@@ -3211,7 +3211,7 @@
           "turnSeat": 1
         },
         "view_of_other": {
-          "you": 1,
+          "you": 0,
           "playerHand": [
             {
               "rank": 9,

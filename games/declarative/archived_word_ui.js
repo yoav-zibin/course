@@ -3,6 +3,7 @@ const gameUI = {
     const event = message.type === 'ui_event' ? message.event : null;
     const state = event ? message.state_changed : message;
     const categories = BOARD.mode === 'categories';
+    const inputId = categories ? 'text' : 'word';
     const original = state.view;
     const view = categories ? {...original, used: original.data.used, over: original.done} : original;
     const s = {...WORDS, ...state.strings};
@@ -14,7 +15,7 @@ const gameUI = {
     const key = (state.move_count ?? 0) + ':' + view.seat;
     let draft = active && previous?.key === key ? previous.draft : '';
     let group = active && previous?.key === key ? previous.group : 0;
-    if (active && event?.type === 'change' && event.id === 'word' && typeof event.value === 'string') {
+    if (active && event?.type === 'change' && event.id === inputId && typeof event.value === 'string') {
       draft = Array.from(event.value.trim()).slice(0, 60).join('');
       group = 0;
     }
@@ -67,7 +68,7 @@ const gameUI = {
       const count = Math.max(1, Math.ceil(shown.length / 8));
       if (event?.type === 'tap' && event.id === 'word_prev') group = Math.max(0, group - 1);
       if (event?.type === 'tap' && event.id === 'word_next') group = Math.min(count - 1, group + 1);
-      scene.controls.push({id: 'word', kind: 'text', label: t('word_input'), value: draft});
+      scene.controls.push({id: inputId, kind: 'text', label: t('word_input'), value: draft});
       if (categories && draft) button('word_submit', t('submit'), {a: 'word', text: draft});
       else if (entered || (BOARD.mode === 'anagrams' && draft)) {
         button('word_submit', t('word_submit'), {word: entered ?? draft.toUpperCase()});
