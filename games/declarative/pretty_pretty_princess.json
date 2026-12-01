@@ -1,0 +1,1307 @@
+{
+  "name": "Pretty Pretty Princess",
+  "description": "Pretty Pretty Princess: spin for a ring, two earrings, a necklace, a bracelet and the crown — and never be caught holding the black ring.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": true,
+  "alternative_names": [],
+  "rules": "Each player dresses up from the shared jewellery box. On your turn, spin: the spinner offers a ring, an earring, a necklace, a bracelet or the crown, and you take that piece if you do not already have it — two earrings complete the pair. Two spaces are trouble and luck: the black ring must be taken when it comes up, and while you wear it you cannot win, until the put-it-back space lets you return it; the sparkle space hands you whichever needed piece comes first in the order ring, earring, necklace, bracelet, crown. The first player wearing the whole set — ring, both earrings, necklace, bracelet and crown — without the black ring wins. If 400 spins pass with no winner, the game is drawn.",
+  "ui_instructions": "The board line counts the jewellery pieces each player wears out of six (the crown counts once; the black ring is never counted). One button spins and takes what the spinner offers.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>The crown is useless while the black ring is on your finger.</p>",
+    "text": "The crown is useless while the black ring is on your finger."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#fdf6ec\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#2b2118\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#c77dbb\" opacity=\"0.55\"/><rect x=\"770\" y=\"480\" width=\"60\" height=\"300\"/><path d=\"M800 180 C 900 300 880 380 800 470 C 720 380 700 300 800 180 Z\" opacity=\"0.85\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#c77dbb\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#c77dbb\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The first spin into the jewellery box.",
+        "expected_state": {
+          "budget": 400,
+          "draw": false,
+          "kits": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "over": false,
+          "plies": 1,
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "board": [
+            1,
+            0
+          ],
+          "draw": false,
+          "kits": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 399,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0,
+          "last_result": null
+        },
+        "expected_view_of_other": {
+          "board": [
+            1,
+            0
+          ],
+          "draw": false,
+          "kits": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 399,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1,
+          "last_result": null
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "go": true
+        },
+        "name": "First spin",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "budget": 400,
+          "draw": false,
+          "kits": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "over": false,
+          "plies": 0,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "board": [
+            0,
+            0
+          ],
+          "draw": false,
+          "kits": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 400,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0,
+          "last_result": null
+        },
+        "view_of_other": {
+          "board": [
+            0,
+            0
+          ],
+          "draw": false,
+          "kits": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 400,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1,
+          "last_result": null
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 3,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The spinner lands on the black ring, and it must be taken.",
+        "expected_state": {
+          "budget": 400,
+          "draw": false,
+          "kits": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          "over": false,
+          "plies": 4,
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "board": [
+            2,
+            3
+          ],
+          "draw": false,
+          "kits": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 396,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0,
+          "last_result": null
+        },
+        "expected_view_of_other": {
+          "board": [
+            2,
+            3
+          ],
+          "draw": false,
+          "kits": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 396,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1,
+          "last_result": null
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "go": true
+        },
+        "name": "The black ring",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "budget": 400,
+          "draw": false,
+          "kits": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          "over": false,
+          "plies": 3,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "board": [
+            2,
+            3
+          ],
+          "draw": false,
+          "kits": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 397,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0,
+          "last_result": null
+        },
+        "view_of_other": {
+          "board": [
+            2,
+            3
+          ],
+          "draw": false,
+          "kits": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 397,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1,
+          "last_result": null
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 4,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "One piece short of the full set, the spinner offers the crown.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "budget": 400,
+          "draw": false,
+          "kits": [
+            [
+              1,
+              2,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "over": true,
+          "plies": 5,
+          "seat": 1,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "board": [
+            6,
+            3
+          ],
+          "draw": false,
+          "kits": [
+            [
+              1,
+              2,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "options": [],
+          "over": true,
+          "plies_left": 395,
+          "seat": 1,
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 0,
+          "last_result": null
+        },
+        "expected_view_of_other": {
+          "board": [
+            6,
+            3
+          ],
+          "draw": false,
+          "kits": [
+            [
+              1,
+              2,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "options": [],
+          "over": true,
+          "plies_left": 395,
+          "seat": 1,
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 1,
+          "last_result": null
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c77dbb\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "go": true
+        },
+        "name": "The crown",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "budget": 400,
+          "draw": false,
+          "kits": [
+            [
+              1,
+              2,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "over": false,
+          "plies": 4,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "board": [
+            5,
+            3
+          ],
+          "draw": false,
+          "kits": [
+            [
+              1,
+              2,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 396,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0,
+          "last_result": null
+        },
+        "view_of_other": {
+          "board": [
+            5,
+            3
+          ],
+          "draw": false,
+          "kits": [
+            [
+              1,
+              2,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 396,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1,
+          "last_result": null
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "go": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "go"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "budget": {
+          "type": "integer"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "kits": {
+          "items": {
+            "items": {
+              "maximum": 6,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 6,
+            "minItems": 6,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies": {
+          "maximum": 400,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "last_result": {
+          "type": "object",
+          "required": [
+            "seat",
+            "value"
+          ],
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "value": {
+              "type": "integer",
+              "minimum": -99,
+              "maximum": 7
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kits",
+        "seat",
+        "winner",
+        "over",
+        "draw",
+        "plies",
+        "budget"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "board": {
+          "items": {
+            "maximum": 6,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "kits": {
+          "items": {
+            "items": {
+              "maximum": 6,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 6,
+            "minItems": 6,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "go": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "go"
+            ],
+            "type": "object"
+          },
+          "maxItems": 1,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies_left": {
+          "maximum": 400,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "last_result": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "seat",
+                "value"
+              ],
+              "properties": {
+                "seat": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "value": {
+                  "type": "integer",
+                  "minimum": -99,
+                  "maximum": 7
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "board",
+        "kits",
+        "seat",
+        "your_seat",
+        "winner",
+        "winner_name",
+        "over",
+        "draw",
+        "plies_left",
+        "options",
+        "last_result"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "\nconst BUDGET = 400;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction spinNow(ctx) { return Math.floor(ctx.random() * MOD); }\nconst MOD = 8;\n\nconst CAPS = [1, 2, 1, 1, 1, 1];\nfunction boardOf(kit) { return kit.slice(0, 5).reduce((a, b) => a + b, 0); }\nfunction isComplete(kit) {\n  return kit[0] === 1 && kit[1] === 2 && kit[2] === 1 && kit[3] === 1 && kit[4] === 1 && kit[5] === 0;\n}\nfunction takeTurn(st, state, seat, ctx) {\n  const kit = st.kits[seat];\n  const outcome = spinNow(ctx);\n  st.last_result = {seat, value: outcome};\n  if (outcome <= 4) { if (kit[outcome] < CAPS[outcome]) kit[outcome] += 1; }\n  else if (outcome === 5) kit[5] = 1;\n  else if (outcome === 6) { if (kit[5] === 1) kit[5] = 0; }\n  else {\n    for (let i = 0; i < 5; i++) {\n      if (kit[i] < CAPS[i]) { kit[i] += 1; break; }\n    }\n  }\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { kits: ctx.players.map(() => [0, 0, 0, 0, 0, 0]), seat: 0, winner: null, over: false, draw: false, plies: 0, budget: BUDGET }, turn: [ctx.players[0].id] };\n  },\n\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.kits.map(boardOf), kits: state.kits, seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      last_result: state.last_result ?? null, plies_left: state.budget - state.plies, options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => m.go === move.go)) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    takeTurn(st, state, seat, ctx);\n    st.seat = (seat + 1) % ctx.players.length;\n    if (isComplete(st.kits[seat])) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= st.budget) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) { return { go: true }; },\n  randomMove(state, playerId, ctx) { return { go: true }; }\n};\nfunction legalMoves(state) { return state.over ? [] : [{ go: true }]; }\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "الأميرة الجميلة",
+      "short_description": "الأميرة الجميلة: أدِر من أجل خاتم وقرطين وقلادة وسوار والتاج — ولا تُمسك أبداً وأنت تحمل الخاتم الأسود.",
+      "game_logic_rules": "يتزيّن كل لاعب من صندوق المجوهرات المشترك. في دورك، أدِر: يعرض الدوّار خاتماً أو قرطاً أو قلادة أو سواراً أو التاج، فتأخذ تلك القطعة إن لم تكن لديك — وقرطان يكملان الزوج. وخانتان هما المتاعب والحظ: الخاتم الأسود يجب أخذه حين يظهر، وما دمت ترتديه لا تستطيع الفوز، حتى تتيح لك خانة الإرجاع ردّه؛ وخانة البريق تمنحك القطعة اللازمة الأولى في الترتيب خاتم، قرط، قلادة، سوار، تاج. وأول لاعب يرتدي الطقم كاملاً — خاتماً وقرطين وقلادة وسواراً وتاجاً — دون الخاتم الأسود يفوز. وإن مرّت 400 دورة دون فائز، تعادلت المباراة.",
+      "game_ui_rules": "يعدّ سطر اللوحة قطع المجوهرات التي يرتديها كل لاعب من ست (التاج يُحسب واحداً؛ والخاتم الأسود لا يُحسب أبداً). وزر واحد يدير ويأخذ ما يعرضه الدوّار.",
+      "tutorial_strings": {
+        "How to play": "كيفية اللعب",
+        "The crown is useless while the black ring is on your finger.": "التاج لا ينفع ما دام الخاتم الأسود في إصبعك."
+      },
+      "client_strings": {
+        "draw": "إنه تعادل.",
+        "go_word": "أدِر",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "title": "الأميرة الجميلة",
+        "waiting_for": "في انتظار {name}.",
+        "wins": "{name} يفوز!",
+        "your_move": "دورك.",
+        "collection_last": "آخر نتيجة · {name}",
+        "collection_part_0": "الخاتم",
+        "collection_part_1": "الأقراط",
+        "collection_part_2": "العقد",
+        "collection_part_3": "السوار",
+        "collection_part_4": "التاج",
+        "collection_part_5": "الخاتم الأسود"
+      }
+    },
+    "de": {
+      "display_name": "Pretty Pretty Princess",
+      "short_description": "Pretty Pretty Princess: Drehe für einen Ring, zwei Ohrringe, eine Kette, ein Armband und die Krone — und lass dich nie mit dem schwarzen Ring erwischen.",
+      "game_logic_rules": "Jeder Spieler schmückt sich aus der gemeinsamen Schmuckschatulle. Drehe in deinem Zug: Das Rad bietet einen Ring, einen Ohrring, eine Kette, ein Armband oder die Krone, und du nimmst dieses Stück, wenn du es nicht schon hast — zwei Ohrringe vollenden das Paar. Zwei Felder sind Unglück und Glück: Der schwarze Ring muss genommen werden, wenn er kommt, und solange du ihn trägst, kannst du nicht gewinnen, bis dich das Zurücklegen-Feld ihn zurückgeben lässt; das Glitzerfeld gibt dir, welches benötigte Stück in der Reihenfolge Ring, Ohrring, Kette, Armband, Krone zuerst kommt. Der erste Spieler, der das ganze Set trägt — Ring, beide Ohrringe, Kette, Armband und Krone — ohne den schwarzen Ring, gewinnt. Vergehen 400 Drehungen ohne Sieger, ist die Partie unentschieden.",
+      "game_ui_rules": "Die Brettzeile zählt die Schmuckstücke, die jeder Spieler trägt, von sechs (die Krone zählt einmal; der schwarze Ring zählt nie). Ein Knopf dreht und nimmt, was das Rad anbietet.",
+      "tutorial_strings": {
+        "How to play": "So wird gespielt",
+        "The crown is useless while the black ring is on your finger.": "Die Krone nützt nichts, solange der schwarze Ring an deinem Finger steckt."
+      },
+      "client_strings": {
+        "draw": "Unentschieden.",
+        "go_word": "Drehen",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "title": "Pretty Pretty Princess",
+        "waiting_for": "Warten auf {name}.",
+        "wins": "{name} gewinnt!",
+        "your_move": "Du bist dran.",
+        "collection_last": "Letztes Ergebnis · {name}",
+        "collection_part_0": "Ring",
+        "collection_part_1": "Ohrringe",
+        "collection_part_2": "Kette",
+        "collection_part_3": "Armband",
+        "collection_part_4": "Krone",
+        "collection_part_5": "Schwarzer Ring"
+      }
+    },
+    "es": {
+      "display_name": "Pretty Pretty Princess",
+      "short_description": "Pretty Pretty Princess: gira por un anillo, dos pendientes, un collar, una pulsera y la corona — y que nunca te pillen con el anillo negro.",
+      "game_logic_rules": "Cada jugador se viste desde la caja de joyas compartida. En tu turno, gira: la ruleta ofrece un anillo, un pendiente, un collar, una pulsera o la corona, y tomas esa pieza si aún no la tienes — dos pendientes completan el par. Dos casillas son problema y suerte: el anillo negro debe tomarse cuando sale, y mientras lo lleves no puedes ganar, hasta que la casilla de devolverlo te deja retornarlo; la casilla de brillo te entrega la pieza necesaria que venga primero en el orden anillo, pendiente, collar, pulsera, corona. El primer jugador que lleve el conjunto completo — anillo, ambos pendientes, collar, pulsera y corona — sin el anillo negro gana. Si pasan 400 giros sin ganador, la partida es tablas.",
+      "game_ui_rules": "La línea del tablero cuenta las joyas que lleva cada jugador sobre seis (la corona cuenta una; el anillo negro nunca cuenta). Un botón gira y toma lo que la ruleta ofrece.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "The crown is useless while the black ring is on your finger.": "La corona no sirve de nada mientras el anillo negro esté en tu dedo."
+      },
+      "client_strings": {
+        "draw": "Es un empate.",
+        "go_word": "Girar",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "title": "Pretty Pretty Princess",
+        "waiting_for": "Esperando a {name}.",
+        "wins": "¡{name} gana!",
+        "your_move": "Tu turno.",
+        "collection_last": "Último resultado · {name}",
+        "collection_part_0": "Anillo",
+        "collection_part_1": "Pendientes",
+        "collection_part_2": "Collar",
+        "collection_part_3": "Pulsera",
+        "collection_part_4": "Corona",
+        "collection_part_5": "Anillo negro"
+      }
+    },
+    "fr": {
+      "display_name": "Pretty Pretty Princess",
+      "short_description": "Pretty Pretty Princess : tournez pour une bague, deux boucles d'oreilles, un collier, un bracelet et la couronne — et ne soyez jamais prise avec la bague noire.",
+      "game_logic_rules": "Chaque joueur se pare depuis la boîte à bijoux partagée. À votre tour, tournez : la roulette offre une bague, une boucle d'oreille, un collier, un bracelet ou la couronne, et vous prenez cette pièce si vous ne l'avez pas déjà — deux boucles complètent la paire. Deux cases sont le malheur et la chance : la bague noire doit être prise quand elle sort, et tant que vous la portez vous ne pouvez pas gagner, jusqu'à ce que la case remettez-la vous laisse la rendre ; la case étincelle vous remet la pièce nécessaire qui vient la première dans l'ordre bague, boucle, collier, bracelet, couronne. Le premier joueur portant l'ensemble complet — bague, les deux boucles, collier, bracelet et couronne — sans la bague noire gagne. Si 400 tours passent sans vainqueur, la partie est nulle.",
+      "game_ui_rules": "La ligne du plateau compte les bijoux que chaque joueur porte sur six (la couronne compte pour un ; la bague noire ne compte jamais). Un bouton tourne et prend ce que la roulette offre.",
+      "tutorial_strings": {
+        "How to play": "Comment jouer",
+        "The crown is useless while the black ring is on your finger.": "La couronne ne sert à rien tant que la bague noire est à votre doigt."
+      },
+      "client_strings": {
+        "draw": "Match nul.",
+        "go_word": "Tourner",
+        "pos_label": "{name} : {n}",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "title": "Pretty Pretty Princess",
+        "waiting_for": "En attente de {name}.",
+        "wins": "{name} gagne !",
+        "your_move": "À vous de jouer.",
+        "collection_last": "Dernier résultat · {name}",
+        "collection_part_0": "Bague",
+        "collection_part_1": "Boucles",
+        "collection_part_2": "Collier",
+        "collection_part_3": "Bracelet",
+        "collection_part_4": "Couronne",
+        "collection_part_5": "Bague noire"
+      }
+    },
+    "hi": {
+      "display_name": "प्रिटी प्रिटी प्रिंसेस",
+      "short_description": "प्रिटी प्रिटी प्रिंसेस: एक अंगूठी, दो झुमके, एक हार, एक कंगन और ताज के लिए घुमाएँ — और काली अंगूठी पकड़े कभी न जाएँ।",
+      "game_logic_rules": "हर खिलाड़ी साझा आभूषण पेटी से सजता है। अपनी बारी पर घुमाएँ: चरखा एक अंगूठी, एक झुमका, एक हार, एक कंगन या ताज पेश करता है, और यदि वह आपके पास नहीं है तो आप वह टुकड़ा लेते हैं — दो झुमके जोड़ी पूरी करते हैं। दो खाने मुसीबत और भाग्य हैं: काली अंगूठी आने पर लेनी ही होगी, और जब तक आप उसे पहने हैं आप जीत नहीं सकते, जब तक वापस-रखने वाला खाना उसे लौटाने न दे; चमक वाला खाना आपको वह ज़रूरी टुकड़ा देता है जो क्रम अंगूठी, झुमका, हार, कंगन, ताज में पहले आता है। जो खिलाड़ी काली अंगूठी के बिना पूरा सेट — अंगूठी, दोनों झुमके, हार, कंगन और ताज — पहने, वह जीतता है। यदि 400 घुमावों में विजेता न मिले, तो खेल ड्रॉ होता है।",
+      "game_ui_rules": "बोर्ड पंक्ति हर खिलाड़ी के पहने आभूषण छह में से गिनती है (ताज एक गिना जाता है; काली अंगूठी कभी नहीं गिनी जाती)। एक बटन घुमाकर चरखा जो पेश करे वह लेता है।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "The crown is useless while the black ring is on your finger.": "जब तक काली अंगूठी आपकी उँगली पर है, ताज बेकार है।"
+      },
+      "client_strings": {
+        "draw": "यह बराबरी है।",
+        "go_word": "घुमाएँ",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "title": "प्रिटी प्रिटी प्रिंसेस",
+        "waiting_for": "{name} की प्रतीक्षा है।",
+        "wins": "{name} जीता!",
+        "your_move": "आपकी बारी।",
+        "collection_last": "पिछला नतीजा · {name}",
+        "collection_part_0": "अंगूठी",
+        "collection_part_1": "बालियाँ",
+        "collection_part_2": "हार",
+        "collection_part_3": "कंगन",
+        "collection_part_4": "मुकुट",
+        "collection_part_5": "काली अंगूठी"
+      }
+    },
+    "pt": {
+      "display_name": "Pretty Pretty Princess",
+      "short_description": "Pretty Pretty Princess: gire por um anel, dois brincos, um colar, uma pulseira e a coroa — e nunca seja apanhada com o anel preto.",
+      "game_logic_rules": "Cada jogador veste-se a partir da caixa de joias partilhada. Na sua vez, gire: a roleta oferece um anel, um brinco, um colar, uma pulseira ou a coroa, e pega nessa peça se ainda não a tiver — dois brincos completam o par. Duas casas são azar e sorte: o anel preto tem de ser pego quando sai, e enquanto o usar não pode vencer, até a casa de devolver o deixar retornar; a casa de brilho entrega-lhe a peça necessária que vier primeiro na ordem anel, brinco, colar, pulseira, coroa. O primeiro jogador a usar o conjunto completo — anel, ambos os brincos, colar, pulseira e coroa — sem o anel preto vence. Se passarem 400 giros sem vencedor, o jogo é empate.",
+      "game_ui_rules": "A linha do tabuleiro conta as joias que cada jogador usa em seis (a coroa conta uma; o anel preto nunca conta). Um botão gira e pega no que a roleta oferece.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "The crown is useless while the black ring is on your finger.": "A coroa não serve de nada enquanto o anel preto estiver no seu dedo."
+      },
+      "client_strings": {
+        "draw": "É um empate.",
+        "go_word": "Girar",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "title": "Pretty Pretty Princess",
+        "waiting_for": "Aguardando {name}.",
+        "wins": "{name} vence!",
+        "your_move": "Sua vez.",
+        "collection_last": "Último resultado · {name}",
+        "collection_part_0": "Anel",
+        "collection_part_1": "Brincos",
+        "collection_part_2": "Colar",
+        "collection_part_3": "Pulseira",
+        "collection_part_4": "Coroa",
+        "collection_part_5": "Anel preto"
+      }
+    },
+    "zh": {
+      "display_name": "美丽公主",
+      "short_description": "美丽公主：转动转盘赢取戒指、两只耳环、项链、手链和皇冠——千万别被黑戒指套住。",
+      "game_logic_rules": "每位玩家从共享的首饰盒中装扮自己。轮到你时转动转盘：转盘会给出戒指、耳环、项链、手链或皇冠，若你还没有该件就取走它——两只耳环凑成一对。有两个格子是麻烦与幸运：黑戒指出现时必须取走，戴着它就不能获胜，直到“放回”格让你把它放回去；闪光格会按戒指、耳环、项链、手链、皇冠的顺序把你缺少的第一件给你。先集齐全套——戒指、两只耳环、项链、手链和皇冠——且没有黑戒指的玩家获胜。若 400 次转动无人获胜，则平局。",
+      "game_ui_rules": "棋盘行统计每位玩家六件首饰中已戴的数量（皇冠算一件；黑戒指从不计数）。一个按钮转动转盘并取走转盘给出的首饰。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "The crown is useless while the black ring is on your finger.": "手指上戴着黑戒指时，皇冠毫无用处。"
+      },
+      "client_strings": {
+        "draw": "平局。",
+        "go_word": "转盘",
+        "pos_label": "{name}：{n}",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "title": "美丽公主",
+        "waiting_for": "等待{name}。",
+        "wins": "{name}获胜！",
+        "your_move": "轮到你了。",
+        "collection_last": "上次结果 · {name}",
+        "collection_part_0": "戒指",
+        "collection_part_1": "耳环",
+        "collection_part_2": "项链",
+        "collection_part_3": "手链",
+        "collection_part_4": "王冠",
+        "collection_part_5": "黑戒指"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 577
+    },
+    "boards": [
+      {
+        "id": "table",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 577,
+        "color": "#30374d",
+        "line_color": "#30374d"
+      }
+    ],
+    "piece_types": {
+      "panel": {
+        "shape": "rect",
+        "width": 272,
+        "height": 197,
+        "color": "#44536a",
+        "font_size": 160,
+        "text_color": "#231f27",
+        "border_color": "#7c879a"
+      },
+      "filled": {
+        "shape": "circle",
+        "width": 40,
+        "height": 40,
+        "color": "#f2cc81",
+        "font_size": 15,
+        "text_color": "#352e42"
+      },
+      "partial": {
+        "shape": "circle",
+        "width": 40,
+        "height": 40,
+        "color": "#8fd1b7",
+        "font_size": 15,
+        "text_color": "#203c3b"
+      },
+      "blank": {
+        "shape": "circle",
+        "width": 40,
+        "height": 40,
+        "color": "#606b84",
+        "font_size": 15,
+        "text_color": "#f2e9d5"
+      },
+      "blocked": {
+        "shape": "circle",
+        "width": 40,
+        "height": 40,
+        "color": "#231f2f",
+        "font_size": 19,
+        "text_color": "#f5a9ac"
+      },
+      "rolled": {
+        "shape": "rect",
+        "width": 43,
+        "height": 43,
+        "color": "#efd199",
+        "font_size": 22,
+        "text_color": "#322c40"
+      }
+    },
+    "strings": {
+      "title": "Pretty Pretty Princess",
+      "your_move": "Your move.",
+      "waiting_for": "Waiting for {name}.",
+      "wins": "{name} wins!",
+      "go_word": "Spin",
+      "pos_label": "{name}: {n}",
+      "draw": "It's a draw.",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "collection_last": "Last result · {name}",
+      "collection_part_0": "Ring",
+      "collection_part_1": "Earrings",
+      "collection_part_2": "Necklace",
+      "collection_part_3": "Bracelet",
+      "collection_part_4": "Crown",
+      "collection_part_5": "Black ring"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"princess\", \"caps\": [1, 2, 1, 1, 1, 1]};\nconst WORDS = {\"title\": \"Pretty Pretty Princess\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"go_word\": \"Spin\", \"pos_label\": \"{name}: {n}\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"collection_last\": \"Last result · {name}\", \"collection_part_0\": \"Ring\", \"collection_part_1\": \"Earrings\", \"collection_part_2\": \"Necklace\", \"collection_part_3\": \"Bracelet\", \"collection_part_4\": \"Crown\", \"collection_part_5\": \"Black ring\"};\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(args[arg] ?? ''));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index === view.seat;\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, font_size = 18, color = '#fff6e2') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, aria_label) =>\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, text, aria_label, actions: []});\n    label('title', t('title'), 23, 18, 30);\n    const status = over ? view.winner == null ? t('draw') : t('wins', {name: names[view.winner]}) :\n      active ? t('your_move') : t('waiting_for', {name: names[view.seat]});\n    label('status', status, 23, 58, 19, '#b9e4d7');\n    if (view.last_result) {\n      const {seat, value} = view.last_result;\n      const face = BOARD.kind === 'cherries' ? value === -99 ? '↺' : value > 0 ? '+' + value : String(value) :\n        BOARD.kind === 'cootie' ? String(value) : ['◇', '◈', '◯', '◎', '♛', '●', '↺', '✦'][value];\n      piece('roll', 'rolled', 41, 115, face);\n      label('last', t('collection_last', {name: names[seat]}), 70, 104, 16, '#edd2a8');\n    }\n    view.board.forEach((count, seat) => {\n      const x = 24 + (seat % 2) * 296;\n      const top = 153 + Math.floor(seat / 2) * 210;\n      piece('card_' + seat, 'panel', x + 136, top + 100);\n      label('name_' + seat, names[seat], x + 17, top + 17, 21, seat === view.seat && !over ? '#f6d78b' : '#fff6e2');\n      if (!view.kits) {\n        for (let slot = 0; slot < 10; slot++) {\n          piece('cherry_' + seat + '_' + slot, slot < count ? 'filled' : 'blank',\n            x + 36 + (slot % 5) * 49, top + 75 + Math.floor(slot / 5) * 48, slot < count ? '●' : '·');\n        }\n        label('score_' + seat, count + ' / 10', x + 18, top + 157, 20);\n        return;\n      }\n      view.kits[seat].forEach((quantity, part) => {\n        const col = part % 3;\n        const row = Math.floor(part / 3);\n        const posX = x + 47 + 88 * col;\n        const posY = top + 66 + 68 * row;\n        const cap = BOARD.caps[part];\n        const text = t('collection_part_' + part);\n        const penalty = BOARD.kind === 'princess' && part === 5;\n        const type = penalty && quantity ? 'blocked' : !quantity ? 'blank' : quantity >= cap ? 'filled' : 'partial';\n        const number = penalty ? quantity ? '×' : '—' : quantity + '/' + cap;\n        piece('part_' + seat + '_' + part, type, posX, posY, number, text + ' ' + number);\n        label('part_name_' + seat + '_' + part, text, posX - 35, posY + 22, 13);\n      });\n    });\n    const move = active && view.options.some(option => option.go === true) ? {go: true} : null;\n    if (move) scene.controls.push({id: 'go', kind: 'button', label: t('go_word')});\n    return {scene, ...(move && event?.type === 'tap' && event.id === 'go' ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-pretty_pretty_princess"
+}
