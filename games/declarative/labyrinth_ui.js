@@ -33,12 +33,12 @@ const gameUI = {
     const piece = (id, type, position, text) => scene.pieces.push({id, type, position, board: 'background',
       ...(text === undefined ? {} : {text})});
     const target = (id, position, aria_label, size) => scene.targets.push({id, position, aria_label, board: 'background',
-      color: '#00000000', hit_area: {x: 0, y: 0, width: size, height: size}});
+      color: '#00000000', hit_area: {x: -size / 2, y: -size / 2, width: size, height: size}});
     const corridor = (id, mask, center, color) => {
       const points = [];
       for (const [i, [x,y]] of [[0,-1],[1,0],[0,1],[-1,0]].entries()) {
         if (mask & (1 << i)) {
-          const radius = id === 'spare' ? 29 : UNIT / 2;
+          const radius = id === 'spare_hall' ? 29 : UNIT / 2;
           points.push({x: center.x + x * radius, y: center.y + y * radius}, center);
         }
       }
@@ -84,7 +84,7 @@ const gameUI = {
       const position = {x: 493, y: 720};
       label('spare', t('spare'), 451, 661, 18);
       piece('spare_tile', 'tile', position);
-      corridor('spare', turned(view.spare.m, rotation), position, '#e0c8a3');
+      corridor('spare_hall', turned(view.spare.m, rotation), position, '#e0c8a3');
       if (view.spare.t >= 0) piece('spare_treasure', 'treasure', position, String(view.spare.t + 1));
     }
     if (active && pushing) {

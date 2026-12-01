@@ -25,7 +25,7 @@ const gameUI = {
     const piece = (id, type, position, text) => scene.pieces.push({id, type, position, board: 'floor',
       ...(text === undefined ? {} : {text})});
     const target = (id, position, aria_label) => scene.targets.push({id, position, aria_label, color: '#00000000',
-      board: 'floor', hit_area: {x: 0, y: 0, width: UNIT - 1, height: UNIT - 1}});
+      board: 'floor', hit_area: {x: -(UNIT - 1) / 2, y: -(UNIT - 1) / 2, width: UNIT - 1, height: UNIT - 1}});
     const player = index => state.players?.[index]?.name;
     const robotName = index => t('robot_' + COLORS[index]);
     label('title', t('title'), 25, 15, 32);
@@ -37,7 +37,7 @@ const gameUI = {
     if (view.targetCell != null) {
       const row = Math.floor(view.targetCell / SIZE) + 1, column = view.targetCell % SIZE + 1;
       label('goal', t('target_line', {color: robotName(view.targetRobot), row, column}), 25, 92, 17, '#f0cf91');
-      piece('goal', 'goal_' + view.targetRobot, point(view.targetCell), '◆');
+      piece('goal_marker', 'goal_' + view.targetRobot, point(view.targetCell), '◆');
     }
     if (view.moves !== undefined) label('moves_left', t('moves_left', {count: 8 - view.moves}), 385, 92, 17, '#badbd1');
     for (const name of Object.keys(WALLS)) {
