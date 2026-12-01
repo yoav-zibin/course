@@ -6,7 +6,8 @@ import re
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_STRINGS
 
 INDEXED_GAMES = {"doppelkopf", "jass", "klaberjass", "schafkopf", "tarneeb"}
-STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "funfzehnern", "polignac"}
+STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "calabresella", "chicago",
+                  "funfzehnern", "karnoffel", "knuffeln", "polignac", "ramsch", "reversis", "ristikontra"}
 AUCTION_GAMES = {"boston", "coinche", "dreierles", "dreiertarock", "five_hundred", "preference", "quadrille", "vint", "zwikken"}
 TAROT_GAMES = {"dreierles", "dreiertarock"}
 GAMES = INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "cucumber", "german_whist", "knockout_whist", "sedma", "sueca"}
@@ -25,6 +26,10 @@ TEXT = {
 AUCTION_TEXT = {
     "table_discard": ("Discard {card}", "Descartar {card}", "Écarter {card}", "{card} abwerfen", "Descartar {card}", "弃掉 {card}", "{card} छोड़ें", "استبعد {card}"),
     "table_no_trump": ("No trump", "Sin triunfo", "Sans atout", "Ohne Trumpf", "Sem trunfo", "无主", "बिना तुरुप", "بلا حكم"),
+}
+EXCHANGE_TEXT = {
+    "table_discard_selection": ("Keep hand / exchange {n}", "Conservar mano / cambiar {n}", "Garder la main / échanger {n}", "Hand behalten / {n} tauschen", "Manter mão / trocar {n}", "保留手牌 / 交换 {n} 张", "पत्ते रखें / {n} बदलें", "احتفظ بالأوراق / بدّل {n}"),
+    "table_dark": ("Play a face-down draw", "Jugar una carta robada boca abajo", "Jouer une carte piochée face cachée", "Eine verdeckt gezogene Karte spielen", "Jogar uma carta comprada virada para baixo", "从牌堆暗抽一张打出", "ढका हुआ पत्ता खींचकर खेलें", "العب ورقة مسحوبة مقلوبة"),
 }
 INSTRUCTIONS = (
     "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
@@ -54,18 +59,24 @@ def rebuild(kind, package, source):
     if kind == "five_hundred":
         suits += "J"
         deck.append((4, ""))
-    height = 690 if kind in {"black_maria", "preference", "five_hundred"} | TAROT_GAMES else 590
+    height = 690 if kind in {"black_maria", "preference", "five_hundred", "reversis", "calabresella"} | TAROT_GAMES else 590
     settings = {"suits": suits, "deck": deck, "team": kind in TEAM_GAMES}
     if kind in AUCTION_GAMES:
         settings.update(auction=True, uses_points=kind in TAROT_GAMES | {"coinche"})
+    if kind == "chicago":
+        settings["multi_discard"] = True
+    if kind in {"calabresella", "karnoffel", "knuffeln", "ramsch", "ristikontra"}:
+        settings["shared_outcome"] = True
     selector = package["declarative_ui"]["strings"]
     retained = sorted(key for key in selector if key.startswith("server_") or key == "title")
     for index, locale in enumerate(LOCALES):
         previous = selector if locale == "en" else package["translations"][locale]["client_strings"]
         strings = {key: previous[key] for key in retained}
         strings.update({key: words[index] for key, words in TEXT.items()})
-        if kind in AUCTION_GAMES:
+        if kind in AUCTION_GAMES | {"calabresella", "reversis", "chicago"}:
             strings.update({key: words[index] for key, words in AUCTION_TEXT.items()})
+        if kind in {"chicago", "ristikontra"}:
+            strings.update({key: words[index] for key, words in EXCHANGE_TEXT.items()})
         if locale == "en":
             source_strings = strings
         else:

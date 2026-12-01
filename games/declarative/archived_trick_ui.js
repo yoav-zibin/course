@@ -1,6 +1,6 @@
 // The reducer only sees the viewer's hand and server-authorized actions.
 const gameUI = {
-  reduce(message) {
+  reduce(message, previous) {
     const state = message.state_changed || message;
     const view = state.view || state.state || {};
     const seat = state.acting_for_player_index;
@@ -10,6 +10,9 @@ const gameUI = {
       view.legal?.map(card => ({card})) || []) : [];
     const cards = view.hand || view.your_hand || [];
     const strings = {...WORDS, ...state.strings};
+    const selecting = active && TABLE.multi_discard && view.phase < 3;
+    const key = state.move_count + ':' + seat + ':' + view.phase;
+    let picked = selecting && previous?.key === key ? previous.picked : [];
     const text = (key, args = {}) => strings[key].replace(/\{(\w+)\}/g, (token, name) => args[name] ?? token);
     const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★'};
     const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];
@@ -40,8 +43,8 @@ const gameUI = {
         const target = 'play_' + id;
         scene.targets.push({id: target, board: 'table', position,
           hit_area: {x: 0, y: 0, width: 76, height: 91}, color: '#00000000',
-          aria_label: text(permitted.get(value).discard === undefined ? 'table_play' : 'table_discard', {card: face})});
-        playable.set(target, permitted.get(value));
+          aria_label: text(selecting || permitted.get(value).discard !== undefined ? 'table_discard' : 'table_play', {card: face})});
+        playable.set(target, selecting ? {select: value} : permitted.get(value));
       }
     };
     const control = (id, content, move) => {
@@ -54,7 +57,7 @@ const gameUI = {
     const winners = view.winners || (view.winner >= 0 && view.winner !== null ? [view.winner] : []);
     if (state.status === 'over') {
       const winning = TABLE.team ? [] : winners;
-      const tied = TABLE.auction ? winners.length === state.players.length : winners.length > 1;
+      const tied = TABLE.shared_outcome || TABLE.auction ? winners.length === state.players.length : winners.length > 1;
       const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})
         : view.draw || view.winner === -1 || tied ? text('board_draw') : text('board_finished');
       label('status', outcome, 24, 55);
@@ -76,6 +79,10 @@ const gameUI = {
     if (view.bid > 0) label('bid', text('table_bid', {n: view.bid}), 244, 146, 18, '#f3d183');
     if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),
       24, 190, 18);
+    if (Array.isArray(view.shown)) view.shown.forEach((value, index) => {
+      const [rank, symbol] = cardFace(value);
+      label('shown_' + index, String(rank) + symbol, 336 + index * 64, 146, 21, '#f3d183');
+    });
 
     const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || view.table || [];
     const previous = view.last_trick || view.lastTrick || [];
@@ -87,22 +94,30 @@ const gameUI = {
       if (Number.isInteger(player)) label(`played_${i}`, shortName(player), position.x - 34, 314, 14);
     });
     if (cards.length) label('hand', text('table_hand'), 24, 351, 20, '#c7e3d6');
+    const selectionId = selecting && message.event?.type === 'tap' ? /^play_hand_(\d+)$/.exec(message.event.id) : null;
+    if (selectionId) {
+      const value = cards[Number(selectionId[1])];
+      if (value !== undefined) picked = picked.includes(value) ? picked.filter(card => card !== value) : [...picked, value];
+    }
     cards.forEach((value, i) => {
       const row = Math.floor(i / 7);
       const count = Math.min(7, cards.length - row * 7);
       const position = {x: 310 + ((i % 7) - (count - 1) / 2) * 84, y: 422 + row * 100};
-      if (permitted.has(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});
-      card('hand_' + i, value, position, permitted.has(value));
+      if (permitted.has(value) || picked.includes(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});
+      card('hand_' + i, value, position, selecting || permitted.has(value));
     });
+    if (selecting) control('discard_selection', text('table_discard_selection', {n: picked.length}),
+      {discard: cards.filter(value => picked.includes(value))});
     for (const [index, move] of options.entries()) {
       if (move.card !== undefined || move.discard !== undefined) continue;
       const label = move.trump !== undefined ? move.trump === 4 && TABLE.auction ? text('table_no_trump') :
         text('table_trump', {suit: suit(move.trump)}) :
-        move.accept === true ? text('table_accept') :
+        move.accept === true ? text('table_accept') : move.dark ? text('table_dark') :
         move.bid > 0 ? text('table_bid', {n: move.bid}) : text('table_pass');
       control('option_' + index, label, move);
     }
     const move = active && message.event?.type === 'tap' ? playable.get(message.event.id) : null;
-    return {scene, ...(move ? {make_move: move} : {})};
+    return {scene, ...(TABLE.multi_discard ? {local_state: {key, picked}} : {}),
+      ...(move && move.select === undefined ? {make_move: move} : {})};
   }
 };
