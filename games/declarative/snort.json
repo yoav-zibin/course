@@ -1,0 +1,1201 @@
+{
+  "name": "Snort",
+  "description": "A two-player territory puzzle on a 5×5 grid. Place pieces without touching the opposing color; leave your rival with no legal move to win.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": true,
+  "alternative_names": [],
+  "rules": "Two players alternate on a 5×5 grid. Blue starts. Place one permanent piece in an empty cell that has no orthogonal neighbor of the opposite color. Diagonals do not count. Your own pieces may touch. If the next player has no legal move, you win immediately. There is no passing or draw. Everything is public. Platform tokens go to the human winner, or return to the humans if a computer wins.",
+  "ui_instructions": "Show a5×5graph as a large grid of buttons, blue circles and red triangles, player names and an explanation. Only legal complete placements are enabled; spectators and replays are read-only. Responsive phone stack and desktop two columns; all text uses locale tables.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><h1>How to play</h1><p>Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.</p>",
+    "text": "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed."
+  },
+  "images": [
+    {
+      "caption": "Snort cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#eef2f4\"/><rect x=\"120\" y=\"210\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"164.5\" cy=\"254.5\" r=\"25\" fill=\"#17618c\"/><rect x=\"215\" y=\"210\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"310\" y=\"210\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"405\" y=\"210\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"500\" y=\"210\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"120\" y=\"305\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"215\" y=\"305\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"310\" y=\"305\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"405\" y=\"305\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"500\" y=\"305\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"120\" y=\"400\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"215\" y=\"400\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"310\" y=\"400\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"405\" y=\"400\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"500\" y=\"400\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"120\" y=\"495\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"215\" y=\"495\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"310\" y=\"495\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"405\" y=\"495\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"500\" y=\"495\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"120\" y=\"590\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"215\" y=\"590\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"310\" y=\"590\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"405\" y=\"590\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"500\" y=\"590\" width=\"89\" height=\"89\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M544.5,605 L577,667 L512,667Z\" fill=\"#a83740\"/><circle cx=\"1010\" cy=\"300\" r=\"125\" fill=\"#17618c\"/><circle cx=\"1220\" cy=\"530\" r=\"125\" fill=\"#a83740\"/></svg>"
+    },
+    {
+      "caption": "The empty board",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">The empty board</text></svg>"
+    },
+    {
+      "caption": "Friendly neighbors",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"164.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,412 L457,467 L399,467Z\" fill=\"#a83740\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">Friendly neighbors</text></svg>"
+    },
+    {
+      "caption": "Red blocks every blue move",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"164.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"252.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"340.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"428.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"164.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"252.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"340.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"428.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M76.0,324 L105,379 L47,379Z\" fill=\"#a83740\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M164.0,324 L193,379 L135,379Z\" fill=\"#a83740\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M252.0,324 L281,379 L223,379Z\" fill=\"#a83740\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M340.0,324 L369,379 L311,379Z\" fill=\"#a83740\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,324 L457,379 L399,379Z\" fill=\"#a83740\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M76.0,412 L105,467 L47,467Z\" fill=\"#a83740\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M164.0,412 L193,467 L135,467Z\" fill=\"#a83740\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M252.0,412 L281,467 L223,467Z\" fill=\"#a83740\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M340.0,412 L369,467 L311,467Z\" fill=\"#a83740\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,412 L457,467 L399,467Z\" fill=\"#a83740\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">Red blocks every blue move</text></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Blue",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 5,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Red",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 5,
+              "picture_url": ""
+            }
+          ],
+          "pot": 10,
+          "seed": 1
+        },
+        "description": "First corner placement",
+        "expected_state": {
+          "board": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "seat": 1,
+          "winner": -1
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "board": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "legal": [],
+          "seat": 1,
+          "winner": -1
+        },
+        "expected_view_of_other": {
+          "board": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "legal": [],
+          "seat": 1,
+          "winner": -1
+        },
+        "images": [
+          {
+            "caption": "Before: player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">Before: player</text></svg>"
+          },
+          {
+            "caption": "Before: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">Before: spectator</text></svg>"
+          },
+          {
+            "caption": "After: player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">After: player</text></svg>"
+          },
+          {
+            "caption": "After: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">After: spectator</text></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "cell": 0
+        },
+        "name": "First corner placement",
+        "other_player_id": null,
+        "player_id": "u1",
+        "state": {
+          "board": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "seat": 0,
+          "winner": -1
+        },
+        "view_of_mover": {
+          "board": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "legal": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "seat": 0,
+          "winner": -1
+        },
+        "view_of_other": {
+          "board": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "legal": [],
+          "seat": 0,
+          "winner": -1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 2,
+          "players": [
+            {
+              "display_name": "Blue",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 5,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Red",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 5,
+              "picture_url": ""
+            }
+          ],
+          "pot": 10,
+          "seed": 1
+        },
+        "description": "Own-color neighbors are legal",
+        "expected_state": {
+          "board": [
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "seat": 1,
+          "winner": -1
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "board": [
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "legal": [],
+          "seat": 1,
+          "winner": -1
+        },
+        "expected_view_of_other": {
+          "board": [
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "legal": [],
+          "seat": 1,
+          "winner": -1
+        },
+        "images": [
+          {
+            "caption": "Before: player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,412 L457,467 L399,467Z\" fill=\"#a83740\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">Before: player</text></svg>"
+          },
+          {
+            "caption": "Before: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,412 L457,467 L399,467Z\" fill=\"#a83740\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">Before: spectator</text></svg>"
+          },
+          {
+            "caption": "After: player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"164.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,412 L457,467 L399,467Z\" fill=\"#a83740\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">After: player</text></svg>"
+          },
+          {
+            "caption": "After: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"164.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,412 L457,467 L399,467Z\" fill=\"#a83740\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">After: spectator</text></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "cell": 1
+        },
+        "name": "Own-color neighbors are legal",
+        "other_player_id": null,
+        "player_id": "u1",
+        "state": {
+          "board": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "seat": 0,
+          "winner": -1
+        },
+        "view_of_mover": {
+          "board": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "legal": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            20,
+            21,
+            22
+          ],
+          "seat": 0,
+          "winner": -1
+        },
+        "view_of_other": {
+          "board": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "legal": [],
+          "seat": 0,
+          "winner": -1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 19,
+          "players": [
+            {
+              "display_name": "Blue",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 5,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Red",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 5,
+              "picture_url": ""
+            }
+          ],
+          "pot": 10,
+          "seed": 1
+        },
+        "description": "Block the last blue opening",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 10
+        },
+        "expected_state": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "seat": 1,
+          "winner": 1
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "legal": [],
+          "seat": 1,
+          "winner": 1
+        },
+        "expected_view_of_other": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "legal": [],
+          "seat": 1,
+          "winner": 1
+        },
+        "images": [
+          {
+            "caption": "Before: player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"164.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"252.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"340.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"428.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"164.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"252.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"340.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"428.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M164.0,324 L193,379 L135,379Z\" fill=\"#a83740\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M252.0,324 L281,379 L223,379Z\" fill=\"#a83740\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M340.0,324 L369,379 L311,379Z\" fill=\"#a83740\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,324 L457,379 L399,379Z\" fill=\"#a83740\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M76.0,412 L105,467 L47,467Z\" fill=\"#a83740\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M164.0,412 L193,467 L135,467Z\" fill=\"#a83740\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M252.0,412 L281,467 L223,467Z\" fill=\"#a83740\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M340.0,412 L369,467 L311,467Z\" fill=\"#a83740\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,412 L457,467 L399,467Z\" fill=\"#a83740\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">Before: player</text></svg>"
+          },
+          {
+            "caption": "Before: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"164.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"252.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"340.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"428.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"164.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"252.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"340.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"428.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M164.0,324 L193,379 L135,379Z\" fill=\"#a83740\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M252.0,324 L281,379 L223,379Z\" fill=\"#a83740\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M340.0,324 L369,379 L311,379Z\" fill=\"#a83740\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,324 L457,379 L399,379Z\" fill=\"#a83740\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M76.0,412 L105,467 L47,467Z\" fill=\"#a83740\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M164.0,412 L193,467 L135,467Z\" fill=\"#a83740\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M252.0,412 L281,467 L223,467Z\" fill=\"#a83740\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M340.0,412 L369,467 L311,467Z\" fill=\"#a83740\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,412 L457,467 L399,467Z\" fill=\"#a83740\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">Before: spectator</text></svg>"
+          },
+          {
+            "caption": "After: player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"164.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"252.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"340.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"428.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"164.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"252.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"340.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"428.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M76.0,324 L105,379 L47,379Z\" fill=\"#a83740\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M164.0,324 L193,379 L135,379Z\" fill=\"#a83740\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M252.0,324 L281,379 L223,379Z\" fill=\"#a83740\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M340.0,324 L369,379 L311,379Z\" fill=\"#a83740\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,324 L457,379 L399,379Z\" fill=\"#a83740\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M76.0,412 L105,467 L47,467Z\" fill=\"#a83740\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M164.0,412 L193,467 L135,467Z\" fill=\"#a83740\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M252.0,412 L281,467 L223,467Z\" fill=\"#a83740\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M340.0,412 L369,467 L311,467Z\" fill=\"#a83740\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,412 L457,467 L399,467Z\" fill=\"#a83740\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">After: player</text></svg>"
+          },
+          {
+            "caption": "After: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 600\"><rect width=\"700\" height=\"600\" fill=\"#eef2f4\"/><rect x=\"35\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"164.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"211\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"252.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"299\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"340.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"387\" y=\"45\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"428.0\" cy=\"86.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"35\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"76.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"123\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"164.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"211\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"252.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"299\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"340.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"387\" y=\"133\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><circle cx=\"428.0\" cy=\"174.0\" r=\"25\" fill=\"#17618c\"/><rect x=\"35\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"123\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"211\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"299\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"387\" y=\"221\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><rect x=\"35\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M76.0,324 L105,379 L47,379Z\" fill=\"#a83740\"/><rect x=\"123\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M164.0,324 L193,379 L135,379Z\" fill=\"#a83740\"/><rect x=\"211\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M252.0,324 L281,379 L223,379Z\" fill=\"#a83740\"/><rect x=\"299\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M340.0,324 L369,379 L311,379Z\" fill=\"#a83740\"/><rect x=\"387\" y=\"309\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,324 L457,379 L399,379Z\" fill=\"#a83740\"/><rect x=\"35\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M76.0,412 L105,467 L47,467Z\" fill=\"#a83740\"/><rect x=\"123\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M164.0,412 L193,467 L135,467Z\" fill=\"#a83740\"/><rect x=\"211\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M252.0,412 L281,467 L223,467Z\" fill=\"#a83740\"/><rect x=\"299\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M340.0,412 L369,467 L311,467Z\" fill=\"#a83740\"/><rect x=\"387\" y=\"397\" width=\"82\" height=\"82\" rx=\"12\" stroke=\"#8593a0\" fill=\"white\"/><path d=\"M428.0,412 L457,467 L399,467Z\" fill=\"#a83740\"/><text x=\"40\" y=\"550\" font-size=\"22\" fill=\"#152c3d\">After: spectator</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "cell": 15
+        },
+        "name": "Block the last blue opening",
+        "other_player_id": null,
+        "player_id": "u2",
+        "state": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "seat": 1,
+          "winner": -1
+        },
+        "view_of_mover": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "legal": [
+            15
+          ],
+          "seat": 1,
+          "winner": -1
+        },
+        "view_of_other": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "legal": [],
+          "seat": 1,
+          "winner": -1
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u2"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "cell": {
+          "maximum": 24,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cell"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "board": {
+          "items": {
+            "maximum": 1,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 25,
+          "minItems": 25,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "board",
+        "seat",
+        "winner"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "board": {
+          "items": {
+            "maximum": 1,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 25,
+          "minItems": 25,
+          "type": "array"
+        },
+        "legal": {
+          "items": {
+            "maximum": 24,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 25,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "board",
+        "seat",
+        "winner",
+        "legal"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "'use strict';\nfunction neighbors(i){const r=Math.floor(i/5),c=i%5;return [r>0?i-5:-1,r<4?i+5:-1,c>0?i-1:-1,c<4?i+1:-1].filter(j=>j>=0);}\nfunction legal(board,seat){return board.flatMap((x,i)=>x===-1&&neighbors(i).every(j=>board[j]!==1-seat)?[i]:[]);}\nfunction settlement(winner,ctx){const humans=ctx.players.filter(p=>p.kind==='human'&&p.active!==false),win=ctx.players[winner],receivers=win.kind==='human'&&win.active!==false?[win]:humans,out={};humans.forEach(p=>out[p.id]=0);receivers.forEach((p,i)=>out[p.id]=Math.floor(ctx.pot/receivers.length)+(i<ctx.pot%receivers.length?1:0));return out;}\nconst game={\n newMatch(ctx){return {state:{board:Array(25).fill(-1),seat:0,winner:-1},turn:[ctx.players[0].id]};},\n applyMove(s,id,m,ctx){\n  if(s.winner>=0)throw new InvalidMove('The game has ended.');\n  if(ctx.players[s.seat].id!==id)throw new InvalidMove('Wait for your turn.');\n  if(!m||typeof m!=='object'||Array.isArray(m)||Object.keys(m).length!==1||!Number.isInteger(m.cell)||m.cell<0||m.cell>=25)throw new InvalidMove('Choose a board cell.');\n  if(!legal(s.board,s.seat).includes(m.cell))throw new InvalidMove('That cell is not available.');\n  const board=s.board.slice();board[m.cell]=s.seat;const over=legal(board,1-s.seat).length===0;const state={board,seat:over?s.seat:1-s.seat,winner:over?s.seat:-1};\n  return {state,turn:over?null:[ctx.players[state.seat].id],...(over?{payouts:settlement(s.seat,ctx)}:{})};\n },\n viewFor(s,id,ctx){return {...s,board:s.board.slice(),legal:s.winner<0&&id===ctx.players[s.seat].id?legal(s.board,s.seat):[]};},\n randomMove(s,id,ctx){const a=legal(s.board,s.seat);return {cell:a[Math.floor(ctx.random()*a.length)]};},\n computerMove(s,id,ctx){const moves=legal(s.board,s.seat);let best=moves[0],score=-Infinity;for(const cell of moves){const b=s.board.slice();b[cell]=s.seat;const mine=legal(b,s.seat).length,theirs=legal(b,1-s.seat).length;const v=theirs===0?1000:mine-theirs+neighbors(cell).filter(i=>b[i]===-1).length*.1;if(v>score){score=v;best=cell;}}return {cell:best};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 466,
+      "height": 571
+    },
+    "boards": [
+      {
+        "id": "board",
+        "kind": "free",
+        "width": 466,
+        "height": 571,
+        "x": 0,
+        "y": 0,
+        "color": "#243047",
+        "line_color": "#243047"
+      },
+      {
+        "id": "panel",
+        "kind": "zone",
+        "width": 426,
+        "height": 426,
+        "x": 20.0,
+        "y": 83.0,
+        "color": "#303e59",
+        "line_color": "#303e59"
+      }
+    ],
+    "piece_types": {
+      "empty": {
+        "shape": "rect",
+        "width": 66,
+        "height": 66,
+        "color": "#243047",
+        "font_size": 39,
+        "text_color": "#231f27"
+      },
+      "recess": {
+        "shape": "rect",
+        "width": 66,
+        "height": 66,
+        "color": "#2d2023",
+        "font_size": 39,
+        "text_color": "#231f27"
+      },
+      "first": {
+        "shape": "circle",
+        "width": 66,
+        "height": 66,
+        "color": "#a4ccff",
+        "font_size": 39,
+        "text_color": "#231f27"
+      },
+      "second": {
+        "shape": "circle",
+        "width": 66,
+        "height": 66,
+        "color": "#ffb3a5",
+        "font_size": 39,
+        "text_color": "#231f27"
+      },
+      "socket": {
+        "shape": "circle",
+        "width": 13,
+        "height": 13,
+        "color": "#ffb3a5",
+        "font_size": 8,
+        "text_color": "#231f27"
+      },
+      "poison": {
+        "shape": "rect",
+        "width": 66,
+        "height": 66,
+        "color": "#803f55",
+        "font_size": 39,
+        "text_color": "#fff0db"
+      },
+      "legal": {
+        "shape": "rect",
+        "width": 75,
+        "height": 75,
+        "color": "#a0b99e",
+        "font_size": 44,
+        "text_color": "#231f27"
+      },
+      "selected": {
+        "shape": "rect",
+        "width": 75,
+        "height": 75,
+        "color": "#fff1ad",
+        "font_size": 44,
+        "text_color": "#231f27"
+      }
+    },
+    "strings": {
+      "server_cell": "Choose a board cell.",
+      "server_illegal": "That cell is not available.",
+      "server_over": "The game has ended.",
+      "server_turn": "Wait for your turn.",
+      "title": "Snort",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "board_position": "Play at position {n}",
+      "board_select": "Select position {n}"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"snort\", \"columns\": 5, \"rows\": 5, \"unit\": 82, \"left\": 69.0, \"top\": 132.0, \"height\": 571, \"line\": \"#ffb3a5\"};\nconst WORDS = {\"server_cell\": \"Choose a board cell.\", \"server_illegal\": \"That cell is not available.\", \"server_over\": \"The game has ended.\", \"server_turn\": \"Wait for your turn.\", \"title\": \"Snort\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\"};\n\n// Shared board interactions for the archived abstract games.\nfunction boardActions(view, active) {\n  const {kind} = BOARD;\n  if (!active) return [];\n  if (kind === 'tic_tac_toe_4x4') {\n    return (view.board || []).flatMap((mark, cell) => mark === '' ? [{point: cell, move: {cell}}] : []);\n  }\n  if (kind === 'snort') return (view.legal || []).map(cell => ({point: cell, move: {cell}}));\n  if (kind === 'cram') {\n    return (view.actions || []).flatMap(move => [\n      {from: move.a, point: move.b, move}, {from: move.b, point: move.a, move}\n    ]);\n  }\n  if (kind === 'hexapawn' || kind === 'toads_and_frogs') {\n    return (view.actions || []).map(move => ({from: move.a, point: move.b, move}));\n  }\n  if (kind === 'achi') {\n    return (view.options || []).map(move => ({from: move.from, point: move.place ?? move.to, move}));\n  }\n  if (kind === 'wythoff') {\n    return (view.options || []).map(move => {\n      const a = view.a - (move.pile !== 1 ? move.take : 0);\n      const b = view.b - (move.pile !== 0 ? move.take : 0);\n      return {point: a + BOARD.columns * b, move};\n    });\n  }\n  return (view.options || []).map(move => ({point: move.cell, move}));\n}\n\nfunction marker(view, index) {\n  const value = (view.board || view.cells || [])[index];\n  switch (BOARD.kind) {\n    case 'tic_tac_toe_4x4': return value === 'X' ? ['first', '×'] : value === 'O' ? ['second', '○'] : ['empty', ''];\n    case 'snort': return value === 0 ? ['first', '●'] : value === 1 ? ['second', '▲'] : ['empty', ''];\n    case 'achi': return value === 1 ? ['first', '●'] : value === 2 ? ['second', '◆'] : ['socket', ''];\n    case 'hexapawn': return value === 1 ? ['first', '♟'] : value === 2 ? ['second', '♟'] : ['empty', ''];\n    case 'toads_and_frogs': return value === 1 ? ['first', '›'] : value === 2 ? ['second', '‹'] : ['empty', ''];\n    case 'cram': return value === 1 ? ['first', '●'] : value === 2 ? ['second', '◆'] : ['empty', ''];\n    case 'treblecross': return value === 1 ? ['first', '×'] : ['empty', ''];\n    case 'chomp': return index === 0 ? ['poison', '×'] : value === 1 ? ['first', '▪'] : ['recess', ''];\n    case 'wythoff': {\n      const {columns} = BOARD;\n      if (index === view.a + columns * view.b) return ['first', '◆'];\n      return index === 0 ? ['second', '○'] : ['socket', ''];\n    }\n  }\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {kind, columns, rows, unit, left, top, height} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const actions = boardActions(view, active);\n    const sources = new Set(actions.flatMap(action => action.from === undefined ? [] : [action.from]));\n    const position = point => {\n      const column = point % columns, row = Math.floor(point / columns);\n      const foldedColumn = kind === 'treblecross' && row % 2 ? columns - 1 - column : column;\n      const visualRow = kind === 'wythoff' ? rows - 1 - row : row;\n      return {x: left + unit * foldedColumn, y: top + unit * visualRow};\n    };\n    const strings = {...WORDS, ...state.strings};\n    const translate = (key, parts = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, word) => parts[word] ?? token);\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const local = {move_count: state.move_count, seat, source: null};\n    if (previous?.move_count === local.move_count && previous?.seat === seat &&\n        sources.has(previous.source)) local.source = previous.source;\n\n    let move;\n    const offered = point => actions.find(action => action.point === point &&\n      (action.from === undefined || action.from === local.source));\n    if (active && message.event?.type === 'tap') {\n      const clicked = /^(point|select)_(\\d+)$/.exec(message.event.id);\n      if (clicked) {\n        const point = Number(clicked[2]);\n        if (clicked[1] === 'point') {\n          move = offered(point)?.move;\n        } else if (sources.has(point) && !offered(point)) {\n          local.source = local.source === point ? null : point;\n        }\n      }\n    }\n\n    const winner = kind === 'tic_tac_toe_4x4'\n      ? ['X', 'O'].indexOf(view.winner) : view.winner;\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const turnName = state.players?.[turn]?.name;\n    const status = state.status === 'over'\n      ? (winnerName ? translate('board_wins', {name: winnerName}) : translate(view.draw || (kind === 'tic_tac_toe_4x4' && view.moves === 16) ? 'board_draw' : 'board_finished'))\n      : active ? translate('board_turn')\n      : turnName ? translate('board_wait', {name: turnName}) : '';\n    const label = (id, text, x, y, font_size, color = '#f8f2e8') => {\n      if (text) scene.labels.push({id, text, x, y, font_size, color});\n    };\n    label('title', translate('title'), 24, 17, 30);\n    label('status', status, 25, 56, 20, '#dbebdc');\n\n    const link = (a, b, id, color = BOARD.line, lineWidth = 3) => {\n      scene.paths.push({id, points: [position(a), position(b)], color, width: lineWidth});\n    };\n    if (kind === 'achi') {\n      for (const [a, b] of [[0,2],[3,5],[6,8],[0,6],[1,7],[2,8],[0,8],[2,6]]) {\n        link(a, b, `line_${a}_${b}`);\n      }\n    }\n    if (kind === 'treblecross') {\n      for (let i = 1; i < columns * rows; i++) link(i - 1, i, `strip_${i}`);\n    }\n    if (kind === 'wythoff') {\n      for (let col = 0; col < columns; col++) link(col, col + columns * (rows - 1), `column_${col}`, BOARD.line, 1);\n      for (let row = 0; row < rows; row++) link(row * columns, row * columns + columns - 1, `row_${row}`, BOARD.line, 1);\n    }\n\n    for (let point = 0; point < columns * rows; point++) {\n      const [type, text] = marker(view, point);\n      const destination = offered(point);\n      const source = sources.has(point);\n      const selected = point === local.source;\n      const pos = position(point);\n      if (destination || source || selected) {\n        scene.pieces.push({id: `halo_${point}`, type: selected ? 'selected' : 'legal', board: 'board', position: pos});\n      }\n      scene.pieces.push({id: `mark_${point}`, type, board: 'board', position: pos, text});\n      if (kind === 'treblecross') {\n        label(`number_${point}`, String(point + 1), pos.x - (point < 9 ? 4 : 8), pos.y + unit / 2, 14);\n      }\n      if (!destination && !source) continue;\n      const tip = kind === 'wythoff'\n        ? translate(['take_a', 'take_b', 'take_both'][destination.move.pile], {n: destination.move.take})\n        : translate(destination ? 'board_position' : 'board_select', {n: point + 1});\n      scene.targets.push({\n        id: `${destination ? 'point' : 'select'}_${point}`, board: 'board', position: pos,\n        hit_area: {x: 0, y: 0, width: unit - 2, height: unit - 2}, aria_label: tip,\n        color: '#00000000'\n      });\n    }\n    if (kind === 'wythoff') {\n      for (let col = 0; col < columns; col++) {\n        label(`axis_a_${col}`, String(col), position(col).x - 4, position(col).y + 20, 14);\n      }\n      for (let row = 0; row < rows; row++) {\n        const point = position(row * columns);\n        label(`axis_b_${row}`, String(row), point.x - 32, point.y - 8, 14);\n      }\n      label('counts', `A  ${view.a ?? '–'}     B  ${view.b ?? '–'}`, 25, height - 35, 22);\n    } else if (kind === 'chomp') {\n      label('poison', translate('board_poison'), 25, height - 32, 18, '#ffdac8');\n    }\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "motion": {
+      "move_ms": 220,
+      "turn_pause_ms": 0
+    }
+  },
+  "translations": {
+    "ar": {
+      "display_name": "سنورت",
+      "short_description": "منافسة على شبكة5×5. ضع دون مجاورة لون الخصم واتركه بلا تحرك قانوني.",
+      "game_logic_rules": "يتناوب لاعبان على شبكة 5×5 ويبدأ الأزرق. ضع قطعة دائمة في خانة فارغة ليس لها جار متعامد بلون الخصم. الأقطار لا تحتسب ويمكن لقطعك أن تتجاور. إن لم يبقَ للاعب التالي تحرك قانوني تفوز فورًا. لا تمرير ولا تعادل. كل المعلومات عامة. تذهب الرموز للفائز البشري أو تعاد للبشر إن فاز الحاسوب.",
+      "game_ui_rules": "افسح المجال للونك. اختر خانة فارغة لا تشارك حافة مع لون الخصم. يجوز تجاور لونك.",
+      "tutorial_strings": {
+        "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "اختر خانة فارغة لا تشارك حافة مع لون الخصم. يجوز تجاور لونك.",
+        "How to play": "كيفية اللعب"
+      },
+      "client_strings": {
+        "server_cell": "اختر خانة.",
+        "server_illegal": "هذه الخانة غير متاحة.",
+        "server_over": "انتهت اللعبة.",
+        "server_turn": "انتظر دورك.",
+        "title": "سنورت",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
+        "board_position": "العب في الموضع {n}",
+        "board_select": "حدد الموضع {n}"
+      }
+    },
+    "de": {
+      "display_name": "Snort",
+      "short_description": "Ein Duell auf einem5×5-Brett. Setze ohne Kontakt zur Gegenfarbe und lasse keinen gegnerischen Zug übrig.",
+      "game_logic_rules": "Zwei Spieler wechseln sich auf einem 5×5-Brett ab. Blau beginnt. Setze einen dauerhaften Stein auf ein leeres Feld ohne orthogonalen Nachbarn der gegnerischen Farbe. Diagonalen zählen nicht. Eigene Steine dürfen sich berühren. Hat der nächste Spieler keinen legalen Zug, gewinnst du sofort. Kein Passen oder Remis. Alles ist öffentlich. Jetons gehen an den menschlichen Sieger oder bei Computersieg an die Menschen zurück.",
+      "game_ui_rules": "Schaffe Platz für deine Farbe. Wähle ein leeres Feld ohne Kante zur gegnerischen Farbe. Eigene Farben dürfen benachbart sein.",
+      "tutorial_strings": {
+        "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "Wähle ein leeres Feld ohne Kante zur gegnerischen Farbe. Eigene Farben dürfen benachbart sein.",
+        "How to play": "Spielanleitung"
+      },
+      "client_strings": {
+        "server_cell": "Wähle ein Feld.",
+        "server_illegal": "Dieses Feld ist nicht verfügbar.",
+        "server_over": "Das Spiel ist beendet.",
+        "server_turn": "Warte auf deinen Zug.",
+        "title": "Snort",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
+        "board_position": "Auf Feld {n} spielen",
+        "board_select": "Feld {n} auswählen"
+      }
+    },
+    "es": {
+      "display_name": "Snort",
+      "short_description": "Un duelo territorial en una cuadrícula5×5. Coloca piezas sin tocar el color rival y déjalo sin movimientos.",
+      "game_logic_rules": "Dos jugadores se alternan en una cuadrícula de 5×5. Empieza azul. Coloca una pieza permanente en una casilla vacía sin vecinos ortogonales del color contrario. Las diagonales no cuentan. Tus piezas pueden tocarse. Si el siguiente jugador no puede mover, ganas inmediatamente. No hay pases ni empates. Todo es público. Las fichas van al ganador humano o se devuelven a los humanos si gana la computadora.",
+      "game_ui_rules": "Haz espacio para tu color. Elige una celda vacía sin compartir borde con el color rival. Sí puedes tocar tu propio color.",
+      "tutorial_strings": {
+        "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "Elige una celda vacía sin compartir borde con el color rival. Sí puedes tocar tu propio color.",
+        "How to play": "Cómo jugar"
+      },
+      "client_strings": {
+        "server_cell": "Elige una celda.",
+        "server_illegal": "Esa celda no está disponible.",
+        "server_over": "La partida terminó.",
+        "server_turn": "Espera tu turno.",
+        "title": "Snort",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
+        "board_position": "Juega en la posición {n}",
+        "board_select": "Selecciona la posición {n}"
+      }
+    },
+    "fr": {
+      "display_name": "Snort",
+      "short_description": "Un duel territorial sur une grille5×5. Pose sans toucher la couleur adverse et prive ton rival de coups.",
+      "game_logic_rules": "Deux joueurs alternent sur une grille 5×5. Bleu commence. Pose une pièce permanente sur une case vide sans voisin orthogonal de couleur adverse. Les diagonales ne comptent pas. Tes pièces peuvent se toucher. Si le suivant ne peut plus jouer, tu gagnes immédiatement. Ni passe ni match nul. Tout est public. Les jetons vont au gagnant humain ou reviennent aux humains si un ordinateur gagne.",
+      "game_ui_rules": "Fais de la place à ta couleur. Choisis une case vide sans bord commun avec la couleur adverse. Ta propre couleur peut être voisine.",
+      "tutorial_strings": {
+        "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "Choisis une case vide sans bord commun avec la couleur adverse. Ta propre couleur peut être voisine.",
+        "How to play": "Comment jouer"
+      },
+      "client_strings": {
+        "server_cell": "Choisis une case.",
+        "server_illegal": "Cette case est indisponible.",
+        "server_over": "La partie est terminée.",
+        "server_turn": "Attends ton tour.",
+        "title": "Snort",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
+        "board_position": "Jouer en position {n}",
+        "board_select": "Choisir la position {n}"
+      }
+    },
+    "hi": {
+      "display_name": "स्नॉर्ट",
+      "short_description": "5×5बोर्ड पर दो खिलाड़ियों का क्षेत्रीय मुकाबला। विरोधी रंग से किनारा साझा किए बिना मोहरा रखें और उसकी चालें रोकें।",
+      "game_logic_rules": "दो खिलाड़ी 5×5 बोर्ड पर बारी-बारी खेलते हैं। नीला पहले चलता है। खाली खाने में स्थायी मोहरा रखें जिसका कोई सीधा पड़ोसी विरोधी रंग का न हो। विकर्ण नहीं गिने जाते। अपने मोहरे छू सकते हैं। अगले खिलाड़ी की कोई वैध चाल न हो तो आप तुरंत जीतते हैं। पास या बराबरी नहीं। सब कुछ सार्वजनिक है। टोकन मानव विजेता को मिलते हैं या कंप्यूटर की जीत पर मनुष्यों को लौटते हैं।",
+      "game_ui_rules": "अपने रंग के लिए जगह बनाएँ। खाली खाना चुनें। विरोधी रंग के साथ किनारा साझा न करें। अपने रंग के पड़ोसी मान्य हैं।",
+      "tutorial_strings": {
+        "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "खाली खाना चुनें। विरोधी रंग के साथ किनारा साझा न करें। अपने रंग के पड़ोसी मान्य हैं।",
+        "How to play": "कैसे खेलें"
+      },
+      "client_strings": {
+        "server_cell": "बोर्ड का खाना चुनें।",
+        "server_illegal": "वह खाना उपलब्ध नहीं है।",
+        "server_over": "खेल समाप्त।",
+        "server_turn": "अपनी बारी की प्रतीक्षा करें।",
+        "title": "स्नॉर्ट",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
+        "board_position": "स्थान {n} पर खेलें",
+        "board_select": "स्थान {n} चुनें"
+      }
+    },
+    "pt": {
+      "display_name": "Snort",
+      "short_description": "Um duelo territorial numa grade5×5. Coloque sem tocar a cor rival e deixe o oponente sem jogadas.",
+      "game_logic_rules": "Dois jogadores se alternam numa grade 5×5. Azul começa. Coloque uma peça permanente numa casa vazia sem vizinho ortogonal da cor rival. Diagonais não contam. Suas peças podem se tocar. Se o próximo jogador não puder jogar, você vence imediatamente. Não há passe nem empate. Tudo é público. Fichas vão ao vencedor humano ou voltam aos humanos se o computador vencer.",
+      "game_ui_rules": "Abra espaço para sua cor. Escolha uma casa vazia sem borda com a cor rival. Sua própria cor pode ser vizinha.",
+      "tutorial_strings": {
+        "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "Escolha uma casa vazia sem borda com a cor rival. Sua própria cor pode ser vizinha.",
+        "How to play": "Como jogar"
+      },
+      "client_strings": {
+        "server_cell": "Escolha uma casa.",
+        "server_illegal": "Essa casa não está disponível.",
+        "server_over": "O jogo terminou.",
+        "server_turn": "Espere sua vez.",
+        "title": "Snort",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
+        "board_position": "Jogar na posição {n}",
+        "board_select": "Selecionar a posição {n}"
+      }
+    },
+    "zh": {
+      "display_name": "斯诺特",
+      "short_description": "两人在5×5棋盘争夺空间。放子时不可与对手颜色共边，让对手无棋可下即可获胜。",
+      "game_logic_rules": "两人在5×5棋盘轮流下棋，蓝方先行。在没有对方颜色正交相邻的空格放一枚永久棋子。斜线不算相邻。己方棋子可以相邻。下一位玩家无合法走法时，你立即获胜。不可跳过回合，也无平局。所有信息公开。平台代币交给人类胜者；若电脑获胜则退还人类。",
+      "game_ui_rules": "为你的颜色留出空间。 选择空格，不可与对手颜色共边；可以与自己的颜色相邻。",
+      "tutorial_strings": {
+        "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "选择空格，不可与对手颜色共边；可以与自己的颜色相邻。",
+        "How to play": "玩法"
+      },
+      "client_strings": {
+        "server_cell": "请选择棋盘格。",
+        "server_illegal": "此格不可用。",
+        "server_over": "游戏已结束。",
+        "server_turn": "请等待你的回合。",
+        "title": "斯诺特",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
+        "board_position": "在位置 {n} 落子",
+        "board_select": "选择位置 {n}"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-snort"
+}

@@ -1,0 +1,2089 @@
+{
+  "name": "Chomp",
+  "description": "Chomp: bite rectangles out of a chocolate bar — whoever leaves only the poisoned square wins.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": true,
+  "alternative_names": [],
+  "rules": "The bar is a 5 by 7 grid of chocolate squares, and the top-left square is poisoned. On your turn, choose any remaining square except the poisoned one and bite: that square and every square below it or to its right is eaten. The poisoned square itself can never be chosen, so the game ends when only it remains — and whoever made that last bite wins, because the opponent would be forced to eat the poison.",
+  "ui_instructions": "The bar of chocolate is drawn as shaded squares, with the poisoned square marked by a skull at the top left. On your turn, tap the square of chocolate you want to bite from; that square and every square below and to the right of it are eaten. The status line names whose turn it is or who won. Keep it readable on phones, tablets and laptops, in both orientations.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Leave the last safe bite for them to refuse.</p>",
+    "text": "Leave the last safe bite for them to refuse."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#f7efe2\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#3a2415\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#8c5a18\" opacity=\"0.55\"/><path d=\"M0 620 Q 200 540 400 620 T 800 620 T 1200 620 T 1600 620 V 900 H 0 Z\" opacity=\"0.5\"/><path d=\"M0 720 Q 200 650 400 720 T 800 720 T 1200 720 T 1600 720 V 900 H 0 Z\" opacity=\"0.35\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#8c5a18\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#8c5a18\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The first bite takes the far corner square alone.",
+        "expected_state": {
+          "cells": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 1,
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "cells": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "draw": false,
+          "options": [
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 8
+            },
+            {
+              "cell": 9
+            },
+            {
+              "cell": 10
+            },
+            {
+              "cell": 11
+            },
+            {
+              "cell": 12
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 18
+            },
+            {
+              "cell": 19
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 23
+            },
+            {
+              "cell": 24
+            },
+            {
+              "cell": 25
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            },
+            {
+              "cell": 32
+            },
+            {
+              "cell": 33
+            }
+          ],
+          "over": false,
+          "plies_left": 33,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "cells": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "draw": false,
+          "options": [
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 8
+            },
+            {
+              "cell": 9
+            },
+            {
+              "cell": 10
+            },
+            {
+              "cell": 11
+            },
+            {
+              "cell": 12
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 18
+            },
+            {
+              "cell": 19
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 23
+            },
+            {
+              "cell": 24
+            },
+            {
+              "cell": 25
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            },
+            {
+              "cell": 32
+            },
+            {
+              "cell": 33
+            }
+          ],
+          "over": false,
+          "plies_left": 33,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "cell": 34
+        },
+        "name": "The corner bite",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cells": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 0,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cells": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "draw": false,
+          "options": [
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 8
+            },
+            {
+              "cell": 9
+            },
+            {
+              "cell": 10
+            },
+            {
+              "cell": 11
+            },
+            {
+              "cell": 12
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 18
+            },
+            {
+              "cell": 19
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 23
+            },
+            {
+              "cell": 24
+            },
+            {
+              "cell": 25
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            },
+            {
+              "cell": 32
+            },
+            {
+              "cell": 33
+            },
+            {
+              "cell": 34
+            }
+          ],
+          "over": false,
+          "plies_left": 34,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "cells": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "draw": false,
+          "options": [
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 8
+            },
+            {
+              "cell": 9
+            },
+            {
+              "cell": 10
+            },
+            {
+              "cell": 11
+            },
+            {
+              "cell": 12
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 18
+            },
+            {
+              "cell": 19
+            },
+            {
+              "cell": 20
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 23
+            },
+            {
+              "cell": 24
+            },
+            {
+              "cell": 25
+            },
+            {
+              "cell": 26
+            },
+            {
+              "cell": 27
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            },
+            {
+              "cell": 32
+            },
+            {
+              "cell": 33
+            },
+            {
+              "cell": 34
+            }
+          ],
+          "over": false,
+          "plies_left": 34,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 1,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Biting at row 1, column 1 clears everything below and right of it.",
+        "expected_state": {
+          "cells": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 2,
+          "seat": 0,
+          "winner": null
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "cells": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "options": [
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 28
+            }
+          ],
+          "over": false,
+          "plies_left": 32,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "expected_view_of_other": {
+          "cells": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "options": [
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 28
+            }
+          ],
+          "over": false,
+          "plies_left": 32,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "cell": 8
+        },
+        "name": "A broad bite",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "cells": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 1,
+          "seat": 1,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cells": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "options": [
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 8
+            },
+            {
+              "cell": 9
+            },
+            {
+              "cell": 10
+            },
+            {
+              "cell": 11
+            },
+            {
+              "cell": 12
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 23
+            },
+            {
+              "cell": 24
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            }
+          ],
+          "over": false,
+          "plies_left": 33,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "view_of_other": {
+          "cells": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "options": [
+            {
+              "cell": 1
+            },
+            {
+              "cell": 2
+            },
+            {
+              "cell": 3
+            },
+            {
+              "cell": 4
+            },
+            {
+              "cell": 5
+            },
+            {
+              "cell": 6
+            },
+            {
+              "cell": 7
+            },
+            {
+              "cell": 8
+            },
+            {
+              "cell": 9
+            },
+            {
+              "cell": 10
+            },
+            {
+              "cell": 11
+            },
+            {
+              "cell": 12
+            },
+            {
+              "cell": 13
+            },
+            {
+              "cell": 14
+            },
+            {
+              "cell": 15
+            },
+            {
+              "cell": 16
+            },
+            {
+              "cell": 17
+            },
+            {
+              "cell": 21
+            },
+            {
+              "cell": 22
+            },
+            {
+              "cell": 23
+            },
+            {
+              "cell": 24
+            },
+            {
+              "cell": 28
+            },
+            {
+              "cell": 29
+            },
+            {
+              "cell": 30
+            },
+            {
+              "cell": 31
+            }
+          ],
+          "over": false,
+          "plies_left": 33,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 33,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The last safe square is eaten; the opponent faces the poison.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "cells": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "over": true,
+          "plies": 34,
+          "seat": 1,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "cells": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "options": [],
+          "over": true,
+          "plies_left": 0,
+          "seat": 1,
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "cells": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "options": [],
+          "over": true,
+          "plies_left": 0,
+          "seat": 1,
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7efe2\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#8c5a18\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "cell": 1
+        },
+        "name": "Only the poison remains",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cells": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "over": false,
+          "plies": 33,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cells": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "options": [
+            {
+              "cell": 1
+            }
+          ],
+          "over": false,
+          "plies_left": 1,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "cells": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "options": [
+            {
+              "cell": 1
+            }
+          ],
+          "over": false,
+          "plies_left": 1,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cell": {
+          "maximum": 34,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cell"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cells": {
+          "items": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 35,
+          "minItems": 35,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies": {
+          "maximum": 34,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "cells",
+        "seat",
+        "winner",
+        "over",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cells": {
+          "items": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 35,
+          "minItems": 35,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "cell": {
+                "maximum": 34,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "cell"
+            ],
+            "type": "object"
+          },
+          "maxItems": 35,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies_left": {
+          "maximum": 34,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cells",
+        "seat",
+        "your_seat",
+        "winner",
+        "winner_name",
+        "over",
+        "draw",
+        "plies_left",
+        "options"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "\nconst R = 5, C = 7, N = R * C, BUDGET = N - 1;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const moves = [];\n  state.cells.forEach((v, i) => { if (v === 1 && i !== 0) moves.push({ cell: i }); });\n  return moves;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { cells: Array(N).fill(1), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      cells: state.cells, seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies, options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => m.cell === move.cell)) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    const r = Math.floor(move.cell / C), c = move.cell % C;\n    for (let rr = r; rr < R; rr++) for (let cc = c; cc < C; cc++) st.cells[rr * C + cc] = 0;\n    st.seat = 1 - seat;\n    const left = st.cells.reduce((a, b) => a + b, 0);\n    if (left === 1 || st.plies >= BUDGET) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    for (const o of opts) {\n      const cells = state.cells.slice();\n      const r = Math.floor(o.cell / C), c = o.cell % C;\n      for (let rr = r; rr < R; rr++) for (let cc = c; cc < C; cc++) cells[rr * C + cc] = 0;\n      if (cells.reduce((a, b) => a + b, 0) === 1) return o;\n    }\n    return opts[opts.length - 1];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 532,
+      "height": 501
+    },
+    "boards": [
+      {
+        "id": "board",
+        "kind": "free",
+        "width": 532,
+        "height": 501,
+        "x": 0,
+        "y": 0,
+        "color": "#392628",
+        "line_color": "#392628"
+      },
+      {
+        "id": "panel",
+        "kind": "zone",
+        "width": 492,
+        "height": 356,
+        "x": 20.0,
+        "y": 83.0,
+        "color": "#4b3335",
+        "line_color": "#4b3335"
+      }
+    ],
+    "piece_types": {
+      "empty": {
+        "shape": "rect",
+        "width": 52,
+        "height": 52,
+        "color": "#392628",
+        "font_size": 31,
+        "text_color": "#231f27"
+      },
+      "recess": {
+        "shape": "rect",
+        "width": 52,
+        "height": 52,
+        "color": "#2d2023",
+        "font_size": 31,
+        "text_color": "#231f27"
+      },
+      "first": {
+        "shape": "rect",
+        "width": 52,
+        "height": 52,
+        "color": "#af6740",
+        "font_size": 31,
+        "text_color": "#f9ebdf"
+      },
+      "second": {
+        "shape": "circle",
+        "width": 52,
+        "height": 52,
+        "color": "#e7bc8c",
+        "font_size": 31,
+        "text_color": "#231f27"
+      },
+      "socket": {
+        "shape": "circle",
+        "width": 13,
+        "height": 13,
+        "color": "#e7bc8c",
+        "font_size": 8,
+        "text_color": "#231f27"
+      },
+      "poison": {
+        "shape": "rect",
+        "width": 52,
+        "height": 52,
+        "color": "#803f55",
+        "font_size": 31,
+        "text_color": "#fff0db"
+      },
+      "legal": {
+        "shape": "rect",
+        "width": 61,
+        "height": 61,
+        "color": "#a0b99e",
+        "font_size": 36,
+        "text_color": "#231f27"
+      },
+      "selected": {
+        "shape": "rect",
+        "width": 61,
+        "height": 61,
+        "color": "#fff1ad",
+        "font_size": 36,
+        "text_color": "#231f27"
+      }
+    },
+    "strings": {
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "server_the_game_is_over": "the game is over",
+      "title": "Chomp",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "board_position": "Play at position {n}",
+      "board_select": "Select position {n}",
+      "board_poison": "×  Poison square"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"chomp\", \"columns\": 7, \"rows\": 5, \"unit\": 68, \"left\": 62.0, \"top\": 125.0, \"height\": 501, \"line\": \"#e7bc8c\"};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Chomp\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\", \"board_poison\": \"×  Poison square\"};\n\n// Shared board interactions for the archived abstract games.\nfunction boardActions(view, active) {\n  const {kind} = BOARD;\n  if (!active) return [];\n  if (kind === 'tic_tac_toe_4x4') {\n    return (view.board || []).flatMap((mark, cell) => mark === '' ? [{point: cell, move: {cell}}] : []);\n  }\n  if (kind === 'snort') return (view.legal || []).map(cell => ({point: cell, move: {cell}}));\n  if (kind === 'cram') {\n    return (view.actions || []).flatMap(move => [\n      {from: move.a, point: move.b, move}, {from: move.b, point: move.a, move}\n    ]);\n  }\n  if (kind === 'hexapawn' || kind === 'toads_and_frogs') {\n    return (view.actions || []).map(move => ({from: move.a, point: move.b, move}));\n  }\n  if (kind === 'achi') {\n    return (view.options || []).map(move => ({from: move.from, point: move.place ?? move.to, move}));\n  }\n  if (kind === 'wythoff') {\n    return (view.options || []).map(move => {\n      const a = view.a - (move.pile !== 1 ? move.take : 0);\n      const b = view.b - (move.pile !== 0 ? move.take : 0);\n      return {point: a + BOARD.columns * b, move};\n    });\n  }\n  return (view.options || []).map(move => ({point: move.cell, move}));\n}\n\nfunction marker(view, index) {\n  const value = (view.board || view.cells || [])[index];\n  switch (BOARD.kind) {\n    case 'tic_tac_toe_4x4': return value === 'X' ? ['first', '×'] : value === 'O' ? ['second', '○'] : ['empty', ''];\n    case 'snort': return value === 0 ? ['first', '●'] : value === 1 ? ['second', '▲'] : ['empty', ''];\n    case 'achi': return value === 1 ? ['first', '●'] : value === 2 ? ['second', '◆'] : ['socket', ''];\n    case 'hexapawn': return value === 1 ? ['first', '♟'] : value === 2 ? ['second', '♟'] : ['empty', ''];\n    case 'toads_and_frogs': return value === 1 ? ['first', '›'] : value === 2 ? ['second', '‹'] : ['empty', ''];\n    case 'cram': return value === 1 ? ['first', '●'] : value === 2 ? ['second', '◆'] : ['empty', ''];\n    case 'treblecross': return value === 1 ? ['first', '×'] : ['empty', ''];\n    case 'chomp': return index === 0 ? ['poison', '×'] : value === 1 ? ['first', '▪'] : ['recess', ''];\n    case 'wythoff': {\n      const {columns} = BOARD;\n      if (index === view.a + columns * view.b) return ['first', '◆'];\n      return index === 0 ? ['second', '○'] : ['socket', ''];\n    }\n  }\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {kind, columns, rows, unit, left, top, height} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const actions = boardActions(view, active);\n    const sources = new Set(actions.flatMap(action => action.from === undefined ? [] : [action.from]));\n    const position = point => {\n      const column = point % columns, row = Math.floor(point / columns);\n      const foldedColumn = kind === 'treblecross' && row % 2 ? columns - 1 - column : column;\n      const visualRow = kind === 'wythoff' ? rows - 1 - row : row;\n      return {x: left + unit * foldedColumn, y: top + unit * visualRow};\n    };\n    const strings = {...WORDS, ...state.strings};\n    const translate = (key, parts = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, word) => parts[word] ?? token);\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const local = {move_count: state.move_count, seat, source: null};\n    if (previous?.move_count === local.move_count && previous?.seat === seat &&\n        sources.has(previous.source)) local.source = previous.source;\n\n    let move;\n    const offered = point => actions.find(action => action.point === point &&\n      (action.from === undefined || action.from === local.source));\n    if (active && message.event?.type === 'tap') {\n      const clicked = /^(point|select)_(\\d+)$/.exec(message.event.id);\n      if (clicked) {\n        const point = Number(clicked[2]);\n        if (clicked[1] === 'point') {\n          move = offered(point)?.move;\n        } else if (sources.has(point) && !offered(point)) {\n          local.source = local.source === point ? null : point;\n        }\n      }\n    }\n\n    const winner = kind === 'tic_tac_toe_4x4'\n      ? ['X', 'O'].indexOf(view.winner) : view.winner;\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const turnName = state.players?.[turn]?.name;\n    const status = state.status === 'over'\n      ? (winnerName ? translate('board_wins', {name: winnerName}) : translate(view.draw || (kind === 'tic_tac_toe_4x4' && view.moves === 16) ? 'board_draw' : 'board_finished'))\n      : active ? translate('board_turn')\n      : turnName ? translate('board_wait', {name: turnName}) : '';\n    const label = (id, text, x, y, font_size, color = '#f8f2e8') => {\n      if (text) scene.labels.push({id, text, x, y, font_size, color});\n    };\n    label('title', translate('title'), 24, 17, 30);\n    label('status', status, 25, 56, 20, '#dbebdc');\n\n    const link = (a, b, id, color = BOARD.line, lineWidth = 3) => {\n      scene.paths.push({id, points: [position(a), position(b)], color, width: lineWidth});\n    };\n    if (kind === 'achi') {\n      for (const [a, b] of [[0,2],[3,5],[6,8],[0,6],[1,7],[2,8],[0,8],[2,6]]) {\n        link(a, b, `line_${a}_${b}`);\n      }\n    }\n    if (kind === 'treblecross') {\n      for (let i = 1; i < columns * rows; i++) link(i - 1, i, `strip_${i}`);\n    }\n    if (kind === 'wythoff') {\n      for (let col = 0; col < columns; col++) link(col, col + columns * (rows - 1), `column_${col}`, BOARD.line, 1);\n      for (let row = 0; row < rows; row++) link(row * columns, row * columns + columns - 1, `row_${row}`, BOARD.line, 1);\n    }\n\n    for (let point = 0; point < columns * rows; point++) {\n      const [type, text] = marker(view, point);\n      const destination = offered(point);\n      const source = sources.has(point);\n      const selected = point === local.source;\n      const pos = position(point);\n      if (destination || source || selected) {\n        scene.pieces.push({id: `halo_${point}`, type: selected ? 'selected' : 'legal', board: 'board', position: pos});\n      }\n      scene.pieces.push({id: `mark_${point}`, type, board: 'board', position: pos, text});\n      if (kind === 'treblecross') {\n        label(`number_${point}`, String(point + 1), pos.x - (point < 9 ? 4 : 8), pos.y + unit / 2, 14);\n      }\n      if (!destination && !source) continue;\n      const tip = kind === 'wythoff'\n        ? translate(['take_a', 'take_b', 'take_both'][destination.move.pile], {n: destination.move.take})\n        : translate(destination ? 'board_position' : 'board_select', {n: point + 1});\n      scene.targets.push({\n        id: `${destination ? 'point' : 'select'}_${point}`, board: 'board', position: pos,\n        hit_area: {x: 0, y: 0, width: unit - 2, height: unit - 2}, aria_label: tip,\n        color: '#00000000'\n      });\n    }\n    if (kind === 'wythoff') {\n      for (let col = 0; col < columns; col++) {\n        label(`axis_a_${col}`, String(col), position(col).x - 4, position(col).y + 20, 14);\n      }\n      for (let row = 0; row < rows; row++) {\n        const point = position(row * columns);\n        label(`axis_b_${row}`, String(row), point.x - 32, point.y - 8, 14);\n      }\n      label('counts', `A  ${view.a ?? '–'}     B  ${view.b ?? '–'}`, 25, height - 35, 22);\n    } else if (kind === 'chomp') {\n      label('poison', translate('board_poison'), 25, height - 32, 18, '#ffdac8');\n    }\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "motion": {
+      "move_ms": 220,
+      "turn_pause_ms": 0
+    }
+  },
+  "translations": {
+    "ar": {
+      "display_name": "تشومب",
+      "short_description": "تشومب: اقضم مستطيلات من لوح شوكولاتة — من يترك المربع المسموم وحده يفوز.",
+      "game_logic_rules": "اللوح شبكة 5 في 7 من مربعات الشوكولاتة، والمربع العلوي الأيسر مسموم. في دورك، اختر أي مربع متبقٍّ عدا المسموم واقضم: يُؤكل ذلك المربع وكل مربع أسفله أو إلى يمينه. والمربع المسموم نفسه لا يمكن اختياره أبداً، لذا تنتهي المباراة حين لا يبقى سواه — ومن قام بتلك القضمة الأخيرة يفوز، لأن الخصم سيُجبَر على أكل السم.",
+      "game_ui_rules": "يُرسم لوح الشوكولاتة كمربعات مظللة، والخانة المسمومة موسومة بجمجمة في الأعلى إلى اليسار. في دورك، المس خانة الشوكولاتة التي تريد القضم منها؛ فتؤكل تلك الخانة وكل الخانات أسفلها وإلى يمينها. يذكر سطر الحالة صاحب الدور أو الفائز. اجعله مقروءًا على الهواتف والأجهزة اللوحية والمحمولة في كلا الاتجاهين.",
+      "tutorial_strings": {
+        "How to play": "كيفية اللعب",
+        "Leave the last safe bite for them to refuse.": "اترك القضمة الآمنة الأخيرة ليرفضوها."
+      },
+      "client_strings": {
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "title": "تشومب",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
+        "board_position": "العب في الموضع {n}",
+        "board_select": "حدد الموضع {n}",
+        "board_poison": "×  خانة مسمومة"
+      }
+    },
+    "de": {
+      "display_name": "Chomp",
+      "short_description": "Chomp: Beiße Rechtecke aus einer Schokoladentafel — wer nur das vergiftete Feld übrig lässt, gewinnt.",
+      "game_logic_rules": "Die Tafel ist ein Gitter von 5 mal 7 Schokoladenfeldern, und das Feld oben links ist vergiftet. Wähle in deinem Zug ein beliebiges verbliebenes Feld außer dem vergifteten und beiße zu: Dieses Feld und alle Felder darunter oder rechts davon werden gegessen. Das vergiftete Feld selbst kann nie gewählt werden, also endet die Partie, wenn nur es übrig ist — und wer den letzten Biss tat, gewinnt, weil der Gegner das Gift essen müsste.",
+      "game_ui_rules": "Die Schokoladentafel ist als schattierte Felder gezeichnet, das vergiftete Feld oben links mit einem Totenkopf markiert. Tippe in deinem Zug auf das Feld, von dem du abbeißen willst; dieses Feld und alle Felder darunter und rechts davon werden gegessen. Die Statuszeile nennt, wer dran ist oder gewonnen hat. Auf Telefonen, Tablets und Laptops in beiden Ausrichtungen gut lesbar.",
+      "tutorial_strings": {
+        "How to play": "So wird gespielt",
+        "Leave the last safe bite for them to refuse.": "Lass den letzten sicheren Bissen für ihre Ablehnung."
+      },
+      "client_strings": {
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "title": "Chomp",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
+        "board_position": "Auf Feld {n} spielen",
+        "board_select": "Feld {n} auswählen",
+        "board_poison": "×  Giftfeld"
+      }
+    },
+    "es": {
+      "display_name": "Chomp",
+      "short_description": "Chomp: muerde rectángulos de una tableta de chocolate — quien deje solo el cuadrado envenenado gana.",
+      "game_logic_rules": "La tableta es una cuadrícula de 5 por 7 cuadrados de chocolate, y el cuadrado superior izquierdo está envenenado. En tu turno, elige cualquier cuadrado restante excepto el envenenado y muerde: ese cuadrado y todos los que estén debajo o a su derecha se comen. El cuadrado envenenado nunca puede elegirse, así que la partida termina cuando solo queda él — y quien dio ese último mordisco gana, porque el rival se vería obligado a comer el veneno.",
+      "game_ui_rules": "La tableta de chocolate se dibuja con casillas sombreadas, con la casilla envenenada marcada por una calavera arriba a la izquierda. En tu turno, toca la casilla de chocolate desde la que quieres morder; esa casilla y todas las de abajo y a la derecha se comen. La línea de estado indica de quién es el turno o quién ganó. Debe leerse bien en teléfonos, tabletas y portátiles, en ambas orientaciones.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "Leave the last safe bite for them to refuse.": "Deja el último bocado seguro para que ellos lo rechacen."
+      },
+      "client_strings": {
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "title": "Chomp",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
+        "board_position": "Juega en la posición {n}",
+        "board_select": "Selecciona la posición {n}",
+        "board_poison": "×  Casilla envenenada"
+      }
+    },
+    "fr": {
+      "display_name": "Chomp",
+      "short_description": "Chomp : mordez des rectangles dans une tablette de chocolat — qui ne laisse que le carré empoisonné gagne.",
+      "game_logic_rules": "La tablette est une grille de 5 sur 7 carrés de chocolat, et le carré en haut à gauche est empoisonné. À votre tour, choisissez n'importe quel carré restant sauf l'empoisonné et mordez : ce carré et tous ceux en dessous ou à sa droite sont mangés. Le carré empoisonné ne peut jamais être choisi, donc la partie se termine quand il ne reste que lui — et l'auteur de cette dernière bouchée gagne, car l'adversaire serait forcé de manger le poison.",
+      "game_ui_rules": "La tablette de chocolat est dessinée en cases ombrées, avec la case empoisonnée marquée d'un crâne en haut à gauche. À votre tour, touchez la case de chocolat à partir de laquelle vous voulez mordre ; cette case et toutes celles en dessous et à droite sont mangées. La ligne de statut indique à qui le tour ou qui a gagné. Restez lisible sur téléphones, tablettes et portables, dans les deux orientations.",
+      "tutorial_strings": {
+        "How to play": "Comment jouer",
+        "Leave the last safe bite for them to refuse.": "Laissez la dernière bouchée sûre à leur refus."
+      },
+      "client_strings": {
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "title": "Chomp",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
+        "board_position": "Jouer en position {n}",
+        "board_select": "Choisir la position {n}",
+        "board_poison": "×  Case empoisonnée"
+      }
+    },
+    "hi": {
+      "display_name": "चॉम्प",
+      "short_description": "चॉम्प: चॉकलेट बार से आयत काटें — जो केवल ज़हरीला खाना छोड़े, वह जीते।",
+      "game_logic_rules": "बार 5 गुणा 7 चॉकलेट खानों की ग्रिड है, और ऊपर-बाएँ वाला खाना ज़हरीला है। अपनी बारी पर, ज़हरीले के सिवा कोई भी बचा खाना चुनकर काटें: वह खाना और उसके नीचे या दाईं ओर के सभी खाने खाए जाते हैं। ज़हरीला खाना कभी चुना नहीं जा सकता, इसलिए खेल तब समाप्त होता है जब केवल वही बचे — और वह आखिरी काटने वाला जीतता है, क्योंकि प्रतिद्वंद्वी को ज़हर खाना पड़ेगा।",
+      "game_ui_rules": "चॉकलेट की पट्टी छायांकित घरों के रूप में बनी है, ऊपर बाईं ओर ज़हरीला घर खोपड़ी से चिह्नित है। अपनी बारी में, उस चॉकलेट घर को छूएँ जहाँ से आप काटना चाहते हैं; वह घर और उसके नीचे तथा दाईं ओर के सभी घर खा लिए जाते हैं। स्थिति पंक्ति बताती है कि किसकी बारी है या कौन जीता। फ़ोन, टैबलेट और लैपटॉप पर, दोनों दिशाओं में, पढ़ने योग्य रखें।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "Leave the last safe bite for them to refuse.": "आखिरी सुरक्षित काट उन्हें इनकार के लिए छोड़ें।"
+      },
+      "client_strings": {
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "title": "चॉम्प",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
+        "board_position": "स्थान {n} पर खेलें",
+        "board_select": "स्थान {n} चुनें",
+        "board_poison": "×  ज़हरीला खाना"
+      }
+    },
+    "pt": {
+      "display_name": "Chomp",
+      "short_description": "Chomp: morda retângulos de uma barra de chocolate — quem deixar apenas o quadrado envenenado vence.",
+      "game_logic_rules": "A barra é uma grelha de 5 por 7 quadrados de chocolate, e o quadrado do canto superior esquerdo está envenenado. Na sua vez, escolha qualquer quadrado restante exceto o envenenado e morda: esse quadrado e todos os abaixo ou à sua direita são comidos. O quadrado envenenado nunca pode ser escolhido, por isso o jogo termina quando só ele resta — e quem deu essa última dentada vence, porque o adversário seria forçado a comer o veneno.",
+      "game_ui_rules": "A barra de chocolate é desenhada com casas sombreadas, com a casa envenenada marcada por uma caveira no canto superior esquerdo. Na sua vez, toque na casa de chocolate a partir da qual quer morder; essa casa e todas as abaixo e à direita dela são comidas. A linha de status indica de quem é a vez ou quem venceu. Legível em telefones, tablets e laptops, nas duas orientações.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "Leave the last safe bite for them to refuse.": "Deixe a última dentada segura para eles recusarem."
+      },
+      "client_strings": {
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "title": "Chomp",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
+        "board_position": "Jogar na posição {n}",
+        "board_select": "Selecionar a posição {n}",
+        "board_poison": "×  Casa envenenada"
+      }
+    },
+    "zh": {
+      "display_name": "咬巧克力",
+      "short_description": "咬巧克力：从巧克力板上咬出矩形——谁只留下那块有毒的方格，谁就赢。",
+      "game_logic_rules": "巧克力板是 5×7 的方格，左上角那一格有毒。轮到你时，选除有毒格外的任意剩余格咬下：该格以及它下方和右方的所有格子都被吃掉。有毒格本身永远不能选，所以当只剩它时游戏结束——咬下最后一口的人获胜，因为对方将被迫吃下毒药。",
+      "game_ui_rules": "巧克力板画成阴影格子,左上角的毒格标有骷髅。轮到你时,点击你想咬下的巧克力格;该格及其下方和右方的所有格子都会被吃掉。状态行显示轮到谁或谁获胜。在手机、平板和笔记本上、两种方向都要清晰可读。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "Leave the last safe bite for them to refuse.": "把最后一口安全的巧克力留到无可拒绝。"
+      },
+      "client_strings": {
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "title": "咬巧克力",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
+        "board_position": "在位置 {n} 落子",
+        "board_select": "选择位置 {n}",
+        "board_poison": "×  毒块"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-chomp"
+}

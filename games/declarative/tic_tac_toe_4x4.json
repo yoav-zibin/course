@@ -1,0 +1,1156 @@
+{
+  "name": "Tic-tac-toe 4x4",
+  "description": "Classic tic-tac-toe on a 4x4 board: get four of your marks in a row, column, or diagonal.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": true,
+  "alternative_names": [],
+  "rules": "Two players take turns placing their mark on a 4x4 board: the first player is X, the second is O. A move picks one empty cell. The first player to fill a whole row, column, or diagonal with four of their marks wins the pot. If all 16 cells fill with no line of four, the game is a draw and the pot is split between the human players. No leaving or joining mid-match.",
+  "ui_instructions": "The client shows the 4x4 board as a grid of buttons with a title and a status line (whose turn it is, who won, or a draw). A player taps one of their empty cells on their turn to place their mark; cells are disabled when it is not the viewer's turn or the cell is taken. The board is fully visible to both players. Warm paper background, dark text, large tap targets for phones.",
+  "tutorial": {
+    "text": "Take turns placing your mark. Get four in a row to win.",
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><h1>How to play</h1><p>Place your mark on an empty cell. Four in a row wins.</p>"
+  },
+  "images": [
+    {
+      "caption": "Cover: an opening position",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" fill=\"#fdf6ec\"/><g transform=\"translate(175,0)\"><rect width=\"450\" height=\"450\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"450\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"450\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"112\" y1=\"0\" x2=\"112\" y2=\"450\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"112\" x2=\"450\" y2=\"112\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"224\" y1=\"0\" x2=\"224\" y2=\"450\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"224\" x2=\"450\" y2=\"224\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"336\" y1=\"0\" x2=\"336\" y2=\"450\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"336\" x2=\"450\" y2=\"336\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"448\" y1=\"0\" x2=\"448\" y2=\"450\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"448\" x2=\"450\" y2=\"448\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"28\" y1=\"28\" x2=\"84\" y2=\"84\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"84\" y1=\"28\" x2=\"28\" y2=\"84\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"392\" cy=\"56\" r=\"28\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"140\" y1=\"140\" x2=\"196\" y2=\"196\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"196\" y1=\"140\" x2=\"140\" y2=\"196\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"252\" y1=\"252\" x2=\"308\" y2=\"308\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"308\" y1=\"252\" x2=\"252\" y2=\"308\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"56\" cy=\"392\" r=\"28\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/></g></svg>"
+    },
+    {
+      "caption": "An empty board",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/></svg>"
+    },
+    {
+      "caption": "X completes the top row",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"25\" x2=\"25\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"125\" y1=\"25\" x2=\"175\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"25\" x2=\"125\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"225\" y1=\"25\" x2=\"275\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"25\" x2=\"225\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"325\" y1=\"25\" x2=\"375\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"375\" y1=\"25\" x2=\"325\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/></svg>"
+    },
+    {
+      "caption": "A full drawn board",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"25\" x2=\"25\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"50\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"225\" y1=\"25\" x2=\"275\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"25\" x2=\"225\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"350\" cy=\"50\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"125\" y1=\"125\" x2=\"175\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"125\" x2=\"125\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"250\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"325\" y1=\"125\" x2=\"375\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"375\" y1=\"125\" x2=\"325\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"25\" y1=\"225\" x2=\"75\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"225\" x2=\"25\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"125\" y1=\"225\" x2=\"175\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"225\" x2=\"125\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"250\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"350\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"350\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"350\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"225\" y1=\"325\" x2=\"275\" y2=\"375\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"325\" x2=\"225\" y2=\"375\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"350\" cy=\"350\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "state_schema": {
+      "type": "object",
+      "required": [
+        "board",
+        "moves"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "board": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "",
+              "X",
+              "O"
+            ]
+          },
+          "minItems": 16,
+          "maxItems": 16
+        },
+        "moves": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        }
+      }
+    },
+    "view_schema": {
+      "type": "object",
+      "required": [
+        "board",
+        "moves",
+        "winner"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "board": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "",
+              "X",
+              "O"
+            ]
+          },
+          "minItems": 16,
+          "maxItems": 16
+        },
+        "moves": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "winner": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "X",
+            "O",
+            null
+          ]
+        }
+      }
+    },
+    "move_schema": {
+      "type": "object",
+      "required": [
+        "cell"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cell": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        }
+      }
+    },
+    "cases": [
+      {
+        "name": "First move in the center",
+        "description": "X opens in a center cell.",
+        "kind": "initial",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Alice",
+              "picture_url": "",
+              "max_loss": 0
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Bob",
+              "picture_url": "",
+              "max_loss": 0
+            }
+          ],
+          "pot": 0,
+          "move_count": 0,
+          "seed": 1
+        },
+        "state": {
+          "board": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 0
+        },
+        "view_of_mover": {
+          "board": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 0,
+          "winner": null
+        },
+        "view_of_other": {
+          "board": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 0,
+          "winner": null
+        },
+        "player_id": "u1",
+        "other_player_id": "u2",
+        "move": {
+          "cell": 5
+        },
+        "expected_state": {
+          "board": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "X",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 1
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "board": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "X",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 1,
+          "winner": null
+        },
+        "expected_view_of_other": {
+          "board": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "X",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 1,
+          "winner": null
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/></svg>"
+          },
+          {
+            "caption": "Before: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"125\" y1=\"125\" x2=\"175\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"125\" x2=\"125\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/></svg>"
+          },
+          {
+            "caption": "After: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"125\" y1=\"125\" x2=\"175\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"125\" x2=\"125\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/></svg>"
+          }
+        ]
+      },
+      {
+        "name": "Building a row",
+        "description": "X extends the top row.",
+        "kind": "intermediate",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Alice",
+              "picture_url": "",
+              "max_loss": 0
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Bob",
+              "picture_url": "",
+              "max_loss": 0
+            }
+          ],
+          "pot": 0,
+          "move_count": 4,
+          "seed": 1
+        },
+        "state": {
+          "board": [
+            "X",
+            "X",
+            "",
+            "",
+            "O",
+            "O",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 4
+        },
+        "view_of_mover": {
+          "board": [
+            "X",
+            "X",
+            "",
+            "",
+            "O",
+            "O",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 4,
+          "winner": null
+        },
+        "view_of_other": {
+          "board": [
+            "X",
+            "X",
+            "",
+            "",
+            "O",
+            "O",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 4,
+          "winner": null
+        },
+        "player_id": "u1",
+        "other_player_id": "u2",
+        "move": {
+          "cell": 2
+        },
+        "expected_state": {
+          "board": [
+            "X",
+            "X",
+            "X",
+            "",
+            "O",
+            "O",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 5
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "board": [
+            "X",
+            "X",
+            "X",
+            "",
+            "O",
+            "O",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 5,
+          "winner": null
+        },
+        "expected_view_of_other": {
+          "board": [
+            "X",
+            "X",
+            "X",
+            "",
+            "O",
+            "O",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 5,
+          "winner": null
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"25\" x2=\"25\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"125\" y1=\"25\" x2=\"175\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"25\" x2=\"125\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/></svg>"
+          },
+          {
+            "caption": "Before: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"25\" x2=\"25\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"125\" y1=\"25\" x2=\"175\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"25\" x2=\"125\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"25\" x2=\"25\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"125\" y1=\"25\" x2=\"175\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"25\" x2=\"125\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"225\" y1=\"25\" x2=\"275\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"25\" x2=\"225\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/></svg>"
+          },
+          {
+            "caption": "After: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"25\" x2=\"25\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"125\" y1=\"25\" x2=\"175\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"25\" x2=\"125\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"225\" y1=\"25\" x2=\"275\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"25\" x2=\"225\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/></svg>"
+          }
+        ]
+      },
+      {
+        "name": "Completing the row wins",
+        "description": "X completes the top row and wins.",
+        "kind": "terminal",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Alice",
+              "picture_url": "",
+              "max_loss": 0
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Bob",
+              "picture_url": "",
+              "max_loss": 0
+            }
+          ],
+          "pot": 0,
+          "move_count": 6,
+          "seed": 1
+        },
+        "state": {
+          "board": [
+            "X",
+            "X",
+            "X",
+            "",
+            "O",
+            "O",
+            "",
+            "",
+            "",
+            "O",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 6
+        },
+        "view_of_mover": {
+          "board": [
+            "X",
+            "X",
+            "X",
+            "",
+            "O",
+            "O",
+            "",
+            "",
+            "",
+            "O",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 6,
+          "winner": null
+        },
+        "view_of_other": {
+          "board": [
+            "X",
+            "X",
+            "X",
+            "",
+            "O",
+            "O",
+            "",
+            "",
+            "",
+            "O",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 6,
+          "winner": null
+        },
+        "player_id": "u1",
+        "other_player_id": "u2",
+        "move": {
+          "cell": 3
+        },
+        "expected_state": {
+          "board": [
+            "X",
+            "X",
+            "X",
+            "X",
+            "O",
+            "O",
+            "",
+            "",
+            "",
+            "O",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 7
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "board": [
+            "X",
+            "X",
+            "X",
+            "X",
+            "O",
+            "O",
+            "",
+            "",
+            "",
+            "O",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 7,
+          "winner": "X"
+        },
+        "expected_view_of_other": {
+          "board": [
+            "X",
+            "X",
+            "X",
+            "X",
+            "O",
+            "O",
+            "",
+            "",
+            "",
+            "O",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "moves": 7,
+          "winner": "X"
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"25\" x2=\"25\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"125\" y1=\"25\" x2=\"175\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"25\" x2=\"125\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"225\" y1=\"25\" x2=\"275\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"25\" x2=\"225\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/></svg>"
+          },
+          {
+            "caption": "Before: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"25\" x2=\"25\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"125\" y1=\"25\" x2=\"175\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"25\" x2=\"125\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"225\" y1=\"25\" x2=\"275\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"25\" x2=\"225\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"25\" x2=\"25\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"125\" y1=\"25\" x2=\"175\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"25\" x2=\"125\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"225\" y1=\"25\" x2=\"275\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"25\" x2=\"225\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"325\" y1=\"25\" x2=\"375\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"375\" y1=\"25\" x2=\"325\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/></svg>"
+          },
+          {
+            "caption": "After: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"25\" x2=\"25\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"125\" y1=\"25\" x2=\"175\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"25\" x2=\"125\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"225\" y1=\"25\" x2=\"275\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"25\" x2=\"225\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"325\" y1=\"25\" x2=\"375\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"375\" y1=\"25\" x2=\"325\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/></svg>"
+          }
+        ],
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      },
+      {
+        "name": "Last cell draws",
+        "description": "O fills the last cell; nobody has four in a row.",
+        "kind": "terminal",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Alice",
+              "picture_url": "",
+              "max_loss": 0
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Bob",
+              "picture_url": "",
+              "max_loss": 0
+            }
+          ],
+          "pot": 0,
+          "move_count": 15,
+          "seed": 1
+        },
+        "state": {
+          "board": [
+            "X",
+            "O",
+            "X",
+            "O",
+            "O",
+            "X",
+            "O",
+            "X",
+            "X",
+            "X",
+            "O",
+            "O",
+            "O",
+            "O",
+            "X",
+            ""
+          ],
+          "moves": 15
+        },
+        "view_of_mover": {
+          "board": [
+            "X",
+            "O",
+            "X",
+            "O",
+            "O",
+            "X",
+            "O",
+            "X",
+            "X",
+            "X",
+            "O",
+            "O",
+            "O",
+            "O",
+            "X",
+            ""
+          ],
+          "moves": 15,
+          "winner": null
+        },
+        "view_of_other": {
+          "board": [
+            "X",
+            "O",
+            "X",
+            "O",
+            "O",
+            "X",
+            "O",
+            "X",
+            "X",
+            "X",
+            "O",
+            "O",
+            "O",
+            "O",
+            "X",
+            ""
+          ],
+          "moves": 15,
+          "winner": null
+        },
+        "player_id": "u2",
+        "other_player_id": "u1",
+        "move": {
+          "cell": 15
+        },
+        "expected_state": {
+          "board": [
+            "X",
+            "O",
+            "X",
+            "O",
+            "O",
+            "X",
+            "O",
+            "X",
+            "X",
+            "X",
+            "O",
+            "O",
+            "O",
+            "O",
+            "X",
+            "O"
+          ],
+          "moves": 16
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "board": [
+            "X",
+            "O",
+            "X",
+            "O",
+            "O",
+            "X",
+            "O",
+            "X",
+            "X",
+            "X",
+            "O",
+            "O",
+            "O",
+            "O",
+            "X",
+            "O"
+          ],
+          "moves": 16,
+          "winner": null
+        },
+        "expected_view_of_other": {
+          "board": [
+            "X",
+            "O",
+            "X",
+            "O",
+            "O",
+            "X",
+            "O",
+            "X",
+            "X",
+            "X",
+            "O",
+            "O",
+            "O",
+            "O",
+            "X",
+            "O"
+          ],
+          "moves": 16,
+          "winner": null
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"25\" x2=\"25\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"50\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"225\" y1=\"25\" x2=\"275\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"25\" x2=\"225\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"350\" cy=\"50\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"125\" y1=\"125\" x2=\"175\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"125\" x2=\"125\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"250\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"325\" y1=\"125\" x2=\"375\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"375\" y1=\"125\" x2=\"325\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"25\" y1=\"225\" x2=\"75\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"225\" x2=\"25\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"125\" y1=\"225\" x2=\"175\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"225\" x2=\"125\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"250\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"350\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"350\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"350\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"225\" y1=\"325\" x2=\"275\" y2=\"375\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"325\" x2=\"225\" y2=\"375\" stroke=\"#c0392b\" stroke-width=\"8\"/></svg>"
+          },
+          {
+            "caption": "Before: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"25\" x2=\"25\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"50\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"225\" y1=\"25\" x2=\"275\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"25\" x2=\"225\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"350\" cy=\"50\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"125\" y1=\"125\" x2=\"175\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"125\" x2=\"125\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"250\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"325\" y1=\"125\" x2=\"375\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"375\" y1=\"125\" x2=\"325\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"25\" y1=\"225\" x2=\"75\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"225\" x2=\"25\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"125\" y1=\"225\" x2=\"175\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"225\" x2=\"125\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"250\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"350\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"350\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"350\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"225\" y1=\"325\" x2=\"275\" y2=\"375\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"325\" x2=\"225\" y2=\"375\" stroke=\"#c0392b\" stroke-width=\"8\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"25\" x2=\"25\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"50\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"225\" y1=\"25\" x2=\"275\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"25\" x2=\"225\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"350\" cy=\"50\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"125\" y1=\"125\" x2=\"175\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"125\" x2=\"125\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"250\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"325\" y1=\"125\" x2=\"375\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"375\" y1=\"125\" x2=\"325\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"25\" y1=\"225\" x2=\"75\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"225\" x2=\"25\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"125\" y1=\"225\" x2=\"175\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"225\" x2=\"125\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"250\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"350\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"350\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"350\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"225\" y1=\"325\" x2=\"275\" y2=\"375\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"325\" x2=\"225\" y2=\"375\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"350\" cy=\"350\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/></svg>"
+          },
+          {
+            "caption": "After: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"0\" x2=\"400\" y2=\"0\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"400\" y1=\"0\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"0\" y1=\"400\" x2=\"400\" y2=\"400\" stroke=\"#b9a888\" stroke-width=\"3\"/><line x1=\"25\" y1=\"25\" x2=\"75\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"25\" x2=\"25\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"50\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"225\" y1=\"25\" x2=\"275\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"25\" x2=\"225\" y2=\"75\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"350\" cy=\"50\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"125\" y1=\"125\" x2=\"175\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"125\" x2=\"125\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"250\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"325\" y1=\"125\" x2=\"375\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"375\" y1=\"125\" x2=\"325\" y2=\"175\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"25\" y1=\"225\" x2=\"75\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"75\" y1=\"225\" x2=\"25\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"125\" y1=\"225\" x2=\"175\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"175\" y1=\"225\" x2=\"125\" y2=\"275\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"250\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"350\" cy=\"250\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"50\" cy=\"350\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><circle cx=\"150\" cy=\"350\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/><line x1=\"225\" y1=\"325\" x2=\"275\" y2=\"375\" stroke=\"#c0392b\" stroke-width=\"8\"/><line x1=\"275\" y1=\"325\" x2=\"225\" y2=\"375\" stroke=\"#c0392b\" stroke-width=\"8\"/><circle cx=\"350\" cy=\"350\" r=\"25\" fill=\"none\" stroke=\"#2460c0\" stroke-width=\"8\"/></svg>"
+          }
+        ],
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_outcome": {
+          "kind": "draw"
+        }
+      }
+    ]
+  },
+  "server_code": "const LINES = [[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];\nfunction winnerOf(board) {\n  for (const line of LINES) {\n    const v = board[line[0]];\n    if (v && line.every((i) => board[i] === v)) return v;\n  }\n  return null;\n}\nfunction terminalPayouts(ctx, winnerId) {\n  const pot = ctx.pot;\n  const humans = ctx.players.filter((p) => p.kind === 'human' && p.active !== false).map((p) => p.id);\n  const out = {};\n  if (!humans.length) return out;\n  if (winnerId && humans.includes(winnerId)) {\n    for (const id of humans) out[id] = id === winnerId ? pot : 0;\n    return out;\n  }\n  const share = Math.floor(pot / humans.length);\n  let extra = pot - share * humans.length;\n  for (const id of humans) { out[id] = share + (extra > 0 ? 1 : 0); if (extra > 0) extra--; }\n  return out;\n}\nfunction bestCell(board, mark, other) {\n  for (const line of LINES) {\n    const cells = line.map((i) => board[i]);\n    if (cells.filter((v) => v === mark).length === 3 && cells.includes('')) return line[cells.indexOf('')];\n  }\n  for (const line of LINES) {\n    const cells = line.map((i) => board[i]);\n    if (cells.filter((v) => v === other).length === 3 && cells.includes('')) return line[cells.indexOf('')];\n  }\n  for (const i of [5, 6, 9, 10, 0, 3, 12, 15, 1, 2, 4, 7, 8, 11, 13, 14]) {\n    if (board[i] === '') return i;\n  }\n  return -1;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { board: Array(16).fill(''), moves: 0 }, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (winnerOf(state.board) || state.moves === 16) throw new InvalidMove('The game has ended.');\n    if (seat < 0) throw new InvalidMove('Not a player');\n    if (!move || !Number.isInteger(move.cell) || move.cell < 0 || move.cell > 15) throw new InvalidMove('Pick a cell');\n    if (state.moves % 2 !== seat) throw new InvalidMove('Not your turn');\n    if (state.board[move.cell] !== '') throw new InvalidMove('Cell is taken');\n    const board = state.board.slice();\n    board[move.cell] = seat === 0 ? 'X' : 'O';\n    const next = { board, moves: state.moves + 1 };\n    if (winnerOf(board)) return { state: next, turn: null, payouts: terminalPayouts(ctx, playerId) };\n    if (next.moves === 16) return { state: next, turn: null, payouts: terminalPayouts(ctx, null) };\n    return { state: next, turn: [ctx.players[1 - seat].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    return { board: state.board, moves: state.moves, winner: winnerOf(state.board) };\n  },\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const mark = seat === 0 ? 'X' : 'O';\n    return { cell: bestCell(state.board, mark, mark === 'X' ? 'O' : 'X') };\n  },\n  randomMove(state, playerId, ctx) {\n    const empty = [];\n    state.board.forEach((v, i) => { if (v === '') empty.push(i); });\n    return { cell: empty[Math.floor(ctx.random() * empty.length)] };\n  },\n};\ngame.winnerSeat = state => ['X', 'O'].indexOf(winnerOf(state.board));\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(game.winnerSeat(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 460,
+      "height": 553
+    },
+    "boards": [
+      {
+        "id": "board",
+        "kind": "free",
+        "width": 460,
+        "height": 553,
+        "x": 0,
+        "y": 0,
+        "color": "#302542",
+        "line_color": "#302542"
+      },
+      {
+        "id": "panel",
+        "kind": "zone",
+        "width": 408,
+        "height": 408,
+        "x": 26.0,
+        "y": 83.0,
+        "color": "#493750",
+        "line_color": "#493750"
+      }
+    ],
+    "piece_types": {
+      "empty": {
+        "shape": "rect",
+        "width": 82,
+        "height": 82,
+        "color": "#302542",
+        "font_size": 48,
+        "text_color": "#231f27"
+      },
+      "recess": {
+        "shape": "rect",
+        "width": 82,
+        "height": 82,
+        "color": "#2d2023",
+        "font_size": 48,
+        "text_color": "#231f27"
+      },
+      "first": {
+        "shape": "circle",
+        "width": 82,
+        "height": 82,
+        "color": "#ffd5a2",
+        "font_size": 48,
+        "text_color": "#231f27"
+      },
+      "second": {
+        "shape": "circle",
+        "width": 82,
+        "height": 82,
+        "color": "#a6e2d9",
+        "font_size": 48,
+        "text_color": "#231f27"
+      },
+      "socket": {
+        "shape": "circle",
+        "width": 13,
+        "height": 13,
+        "color": "#a6e2d9",
+        "font_size": 8,
+        "text_color": "#231f27"
+      },
+      "poison": {
+        "shape": "rect",
+        "width": 82,
+        "height": 82,
+        "color": "#803f55",
+        "font_size": 48,
+        "text_color": "#fff0db"
+      },
+      "legal": {
+        "shape": "rect",
+        "width": 91,
+        "height": 91,
+        "color": "#a0b99e",
+        "font_size": 54,
+        "text_color": "#231f27"
+      },
+      "selected": {
+        "shape": "rect",
+        "width": 91,
+        "height": 91,
+        "color": "#fff1ad",
+        "font_size": 54,
+        "text_color": "#231f27"
+      }
+    },
+    "strings": {
+      "server_cell_is_taken": "Cell is taken",
+      "server_not_a_player": "Not a player",
+      "server_not_your_turn": "Not your turn",
+      "server_over": "The game has ended.",
+      "server_pick_a_cell": "Pick a cell",
+      "title": "Tic-tac-toe 4x4",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "board_position": "Play at position {n}",
+      "board_select": "Select position {n}"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"tic_tac_toe_4x4\", \"columns\": 4, \"rows\": 4, \"unit\": 98, \"left\": 83.0, \"top\": 140.0, \"height\": 553, \"line\": \"#a6e2d9\"};\nconst WORDS = {\"server_cell_is_taken\": \"Cell is taken\", \"server_not_a_player\": \"Not a player\", \"server_not_your_turn\": \"Not your turn\", \"server_over\": \"The game has ended.\", \"server_pick_a_cell\": \"Pick a cell\", \"title\": \"Tic-tac-toe 4x4\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\"};\n\n// Shared board interactions for the archived abstract games.\nfunction boardActions(view, active) {\n  const {kind} = BOARD;\n  if (!active) return [];\n  if (kind === 'tic_tac_toe_4x4') {\n    return (view.board || []).flatMap((mark, cell) => mark === '' ? [{point: cell, move: {cell}}] : []);\n  }\n  if (kind === 'snort') return (view.legal || []).map(cell => ({point: cell, move: {cell}}));\n  if (kind === 'cram') {\n    return (view.actions || []).flatMap(move => [\n      {from: move.a, point: move.b, move}, {from: move.b, point: move.a, move}\n    ]);\n  }\n  if (kind === 'hexapawn' || kind === 'toads_and_frogs') {\n    return (view.actions || []).map(move => ({from: move.a, point: move.b, move}));\n  }\n  if (kind === 'achi') {\n    return (view.options || []).map(move => ({from: move.from, point: move.place ?? move.to, move}));\n  }\n  if (kind === 'wythoff') {\n    return (view.options || []).map(move => {\n      const a = view.a - (move.pile !== 1 ? move.take : 0);\n      const b = view.b - (move.pile !== 0 ? move.take : 0);\n      return {point: a + BOARD.columns * b, move};\n    });\n  }\n  return (view.options || []).map(move => ({point: move.cell, move}));\n}\n\nfunction marker(view, index) {\n  const value = (view.board || view.cells || [])[index];\n  switch (BOARD.kind) {\n    case 'tic_tac_toe_4x4': return value === 'X' ? ['first', '×'] : value === 'O' ? ['second', '○'] : ['empty', ''];\n    case 'snort': return value === 0 ? ['first', '●'] : value === 1 ? ['second', '▲'] : ['empty', ''];\n    case 'achi': return value === 1 ? ['first', '●'] : value === 2 ? ['second', '◆'] : ['socket', ''];\n    case 'hexapawn': return value === 1 ? ['first', '♟'] : value === 2 ? ['second', '♟'] : ['empty', ''];\n    case 'toads_and_frogs': return value === 1 ? ['first', '›'] : value === 2 ? ['second', '‹'] : ['empty', ''];\n    case 'cram': return value === 1 ? ['first', '●'] : value === 2 ? ['second', '◆'] : ['empty', ''];\n    case 'treblecross': return value === 1 ? ['first', '×'] : ['empty', ''];\n    case 'chomp': return index === 0 ? ['poison', '×'] : value === 1 ? ['first', '▪'] : ['recess', ''];\n    case 'wythoff': {\n      const {columns} = BOARD;\n      if (index === view.a + columns * view.b) return ['first', '◆'];\n      return index === 0 ? ['second', '○'] : ['socket', ''];\n    }\n  }\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {kind, columns, rows, unit, left, top, height} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const actions = boardActions(view, active);\n    const sources = new Set(actions.flatMap(action => action.from === undefined ? [] : [action.from]));\n    const position = point => {\n      const column = point % columns, row = Math.floor(point / columns);\n      const foldedColumn = kind === 'treblecross' && row % 2 ? columns - 1 - column : column;\n      const visualRow = kind === 'wythoff' ? rows - 1 - row : row;\n      return {x: left + unit * foldedColumn, y: top + unit * visualRow};\n    };\n    const strings = {...WORDS, ...state.strings};\n    const translate = (key, parts = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, word) => parts[word] ?? token);\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const local = {move_count: state.move_count, seat, source: null};\n    if (previous?.move_count === local.move_count && previous?.seat === seat &&\n        sources.has(previous.source)) local.source = previous.source;\n\n    let move;\n    const offered = point => actions.find(action => action.point === point &&\n      (action.from === undefined || action.from === local.source));\n    if (active && message.event?.type === 'tap') {\n      const clicked = /^(point|select)_(\\d+)$/.exec(message.event.id);\n      if (clicked) {\n        const point = Number(clicked[2]);\n        if (clicked[1] === 'point') {\n          move = offered(point)?.move;\n        } else if (sources.has(point) && !offered(point)) {\n          local.source = local.source === point ? null : point;\n        }\n      }\n    }\n\n    const winner = kind === 'tic_tac_toe_4x4'\n      ? ['X', 'O'].indexOf(view.winner) : view.winner;\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const turnName = state.players?.[turn]?.name;\n    const status = state.status === 'over'\n      ? (winnerName ? translate('board_wins', {name: winnerName}) : translate(view.draw || (kind === 'tic_tac_toe_4x4' && view.moves === 16) ? 'board_draw' : 'board_finished'))\n      : active ? translate('board_turn')\n      : turnName ? translate('board_wait', {name: turnName}) : '';\n    const label = (id, text, x, y, font_size, color = '#f8f2e8') => {\n      if (text) scene.labels.push({id, text, x, y, font_size, color});\n    };\n    label('title', translate('title'), 24, 17, 30);\n    label('status', status, 25, 56, 20, '#dbebdc');\n\n    const link = (a, b, id, color = BOARD.line, lineWidth = 3) => {\n      scene.paths.push({id, points: [position(a), position(b)], color, width: lineWidth});\n    };\n    if (kind === 'achi') {\n      for (const [a, b] of [[0,2],[3,5],[6,8],[0,6],[1,7],[2,8],[0,8],[2,6]]) {\n        link(a, b, `line_${a}_${b}`);\n      }\n    }\n    if (kind === 'treblecross') {\n      for (let i = 1; i < columns * rows; i++) link(i - 1, i, `strip_${i}`);\n    }\n    if (kind === 'wythoff') {\n      for (let col = 0; col < columns; col++) link(col, col + columns * (rows - 1), `column_${col}`, BOARD.line, 1);\n      for (let row = 0; row < rows; row++) link(row * columns, row * columns + columns - 1, `row_${row}`, BOARD.line, 1);\n    }\n\n    for (let point = 0; point < columns * rows; point++) {\n      const [type, text] = marker(view, point);\n      const destination = offered(point);\n      const source = sources.has(point);\n      const selected = point === local.source;\n      const pos = position(point);\n      if (destination || source || selected) {\n        scene.pieces.push({id: `halo_${point}`, type: selected ? 'selected' : 'legal', board: 'board', position: pos});\n      }\n      scene.pieces.push({id: `mark_${point}`, type, board: 'board', position: pos, text});\n      if (kind === 'treblecross') {\n        label(`number_${point}`, String(point + 1), pos.x - (point < 9 ? 4 : 8), pos.y + unit / 2, 14);\n      }\n      if (!destination && !source) continue;\n      const tip = kind === 'wythoff'\n        ? translate(['take_a', 'take_b', 'take_both'][destination.move.pile], {n: destination.move.take})\n        : translate(destination ? 'board_position' : 'board_select', {n: point + 1});\n      scene.targets.push({\n        id: `${destination ? 'point' : 'select'}_${point}`, board: 'board', position: pos,\n        hit_area: {x: 0, y: 0, width: unit - 2, height: unit - 2}, aria_label: tip,\n        color: '#00000000'\n      });\n    }\n    if (kind === 'wythoff') {\n      for (let col = 0; col < columns; col++) {\n        label(`axis_a_${col}`, String(col), position(col).x - 4, position(col).y + 20, 14);\n      }\n      for (let row = 0; row < rows; row++) {\n        const point = position(row * columns);\n        label(`axis_b_${row}`, String(row), point.x - 32, point.y - 8, 14);\n      }\n      label('counts', `A  ${view.a ?? '–'}     B  ${view.b ?? '–'}`, 25, height - 35, 22);\n    } else if (kind === 'chomp') {\n      label('poison', translate('board_poison'), 25, height - 32, 18, '#ffdac8');\n    }\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "motion": {
+      "move_ms": 220,
+      "turn_pause_ms": 0
+    }
+  },
+  "translations": {
+    "es": {
+      "display_name": "Tres en raya 4x4",
+      "short_description": "El clásico tres en raya en un tablero 4x4: consigue cuatro marcas en línea, columna o diagonal.",
+      "game_logic_rules": "Dos jugadores colocan su marca por turnos en un tablero 4x4: el primero es X y el segundo es O. Un movimiento elige una casilla vacía. El primero que complete una fila, columna o diagonal con cuatro de sus marcas gana el bote. Si las 16 casillas se llenan sin línea de cuatro, es empate y el bote se reparte entre los jugadores humanos. No se puede salir ni entrar a mitad de partida.",
+      "game_ui_rules": "El cliente muestra el tablero 4x4 como una cuadrícula de botones con un título y una línea de estado (de quién es el turno, quién ganó o empate). El jugador toca una de sus casillas vacías en su turno para colocar su marca; las casillas se desactivan cuando no es el turno del espectador o la casilla está ocupada. El tablero es totalmente visible para ambos jugadores. Fondo cálido de papel, texto oscuro, botones grandes para teléfonos.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "Place your mark on an empty cell. Four in a row wins.": "Coloca tu marca en una casilla vacía. Cuatro en línea gana."
+      },
+      "client_strings": {
+        "server_cell_is_taken": "Cell is taken",
+        "server_not_a_player": "Not a player",
+        "server_not_your_turn": "Not your turn",
+        "server_over": "La partida terminó.",
+        "server_pick_a_cell": "Pick a cell",
+        "title": "Tres en raya 4x4",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
+        "board_position": "Juega en la posición {n}",
+        "board_select": "Selecciona la posición {n}"
+      }
+    },
+    "fr": {
+      "display_name": "Morpion 4x4",
+      "short_description": "Le morpion classique sur un plateau 4x4 : alignez quatre de vos marques en ligne, colonne ou diagonale.",
+      "game_logic_rules": "Deux joueurs placent leur marque à tour de rôle sur un plateau 4x4 : le premier joue X, le second O. Un coup choisit une case vide. Le premier qui remplit une ligne, une colonne ou une diagonale avec quatre de ses marques remporte le pot. Si les 16 cases se remplissent sans ligne de quatre, la partie est nulle et le pot est partagé entre les joueurs humains. Ni départ ni arrivée en cours de partie.",
+      "game_ui_rules": "Le client affiche le plateau 4x4 comme une grille de boutons avec un titre et une ligne d'état (à qui le tour, qui a gagné, ou match nul). Le joueur touche une de ses cases vides à son tour pour placer sa marque ; les cases sont désactivées quand ce n'est pas le tour du spectateur ou que la case est prise. Le plateau est entièrement visible par les deux joueurs. Fond papier chaud, texte sombre, grandes cibles tactiles pour téléphones.",
+      "tutorial_strings": {
+        "How to play": "Comment jouer",
+        "Place your mark on an empty cell. Four in a row wins.": "Placez votre marque sur une case vide. Quatre en ligne gagne."
+      },
+      "client_strings": {
+        "server_cell_is_taken": "Cell is taken",
+        "server_not_a_player": "Not a player",
+        "server_not_your_turn": "Not your turn",
+        "server_over": "La partie est terminée.",
+        "server_pick_a_cell": "Pick a cell",
+        "title": "Morpion 4x4",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
+        "board_position": "Jouer en position {n}",
+        "board_select": "Choisir la position {n}"
+      }
+    },
+    "de": {
+      "display_name": "Vier gewinnt Reihe 4x4",
+      "short_description": "Klassisches Tic-Tac-Toe auf einem 4x4-Brett: vier eigene Zeichen in einer Reihe, Spalte oder Diagonale.",
+      "game_logic_rules": "Zwei Spieler setzen abwechselnd ihr Zeichen auf ein 4x4-Brett: der erste ist X, der zweite O. Ein Zug wählt eine leere Zelle. Wer zuerst eine Reihe, Spalte oder Diagonale mit vier eigenen Zeichen füllt, gewinnt den Pot. Sind alle 16 Zellen voll ohne Viererlinie, ist es ein Unentschieden und der Pot wird zwischen den menschlichen Spielern geteilt. Kein Verlassen oder Beitreten während des Spiels.",
+      "game_ui_rules": "Der Client zeigt das 4x4-Brett als Schaltflächenraster mit Titel und Statuszeile (wer am Zug ist, wer gewonnen hat oder Unentschieden). Ein Spieler tippt in seinem Zug auf eine leere Zelle, um sein Zeichen zu setzen; Zellen sind deaktiviert, wenn der Zuschauer nicht am Zug ist oder die Zelle belegt ist. Das Brett ist für beide Spieler vollständig sichtbar. Warmer Papierhintergrund, dunkler Text, große Tippziele für Telefone.",
+      "tutorial_strings": {
+        "How to play": "So wird gespielt",
+        "Place your mark on an empty cell. Four in a row wins.": "Setze dein Zeichen auf eine leere Zelle. Vier in einer Reihe gewinnt."
+      },
+      "client_strings": {
+        "server_cell_is_taken": "Cell is taken",
+        "server_not_a_player": "Not a player",
+        "server_not_your_turn": "Not your turn",
+        "server_over": "Das Spiel ist beendet.",
+        "server_pick_a_cell": "Pick a cell",
+        "title": "Vier gewinnt Reihe 4x4",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
+        "board_position": "Auf Feld {n} spielen",
+        "board_select": "Feld {n} auswählen"
+      }
+    },
+    "zh": {
+      "display_name": "4x4 井字棋",
+      "short_description": "经典井字棋，4x4 棋盘：让自己的四个标记连成一行、一列或一条对角线。",
+      "game_logic_rules": "两名玩家轮流在 4x4 棋盘上放置标记：先手为 X，后手为 O。一步选择一个空格。先用自己的四个标记填满整行、整列或对角线的玩家赢得奖池。如果 16 个格子填满仍无人连成四子，则为平局，奖池由人类玩家平分。比赛中途不可离开或加入。",
+      "game_ui_rules": "客户端将 4x4 棋盘显示为按钮网格，带有标题和状态行（轮到谁、谁赢了或平局）。玩家在自己的回合点击一个空格放置标记；不是观看者回合或格子已被占用时，格子不可点击。棋盘对双方完全可见。暖色纸面背景、深色文字、适合手机的大点击区域。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "Place your mark on an empty cell. Four in a row wins.": "在空格放置你的标记。连成四子获胜。"
+      },
+      "client_strings": {
+        "server_cell_is_taken": "Cell is taken",
+        "server_not_a_player": "Not a player",
+        "server_not_your_turn": "Not your turn",
+        "server_over": "游戏已结束。",
+        "server_pick_a_cell": "Pick a cell",
+        "title": "4x4 井字棋",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
+        "board_position": "在位置 {n} 落子",
+        "board_select": "选择位置 {n}"
+      }
+    },
+    "hi": {
+      "display_name": "टिक-टैक-टो 4x4",
+      "short_description": "4x4 बोर्ड पर क्लासिक टिक-टैक-टो: अपनी चार निशानियाँ एक पंक्ति, स्तंभ या विकर्ण में लगाएँ।",
+      "game_logic_rules": "दो खिलाड़ी 4x4 बोर्ड पर बारी-बारी से अपनी निशानी रखते हैं: पहला X है, दूसरा O। एक चाल एक खाली कोष्ठ चुनती है। जो पहले अपनी चार निशानियों से पूरी पंक्ति, स्तंभ या विकर्ण भरता है वह पॉट जीतता है। यदि सभी 16 कोष्ठ भर जाएँ और कोई चार की पंक्ति न बने, तो खेल ड्रॉ है और पॉट मानव खिलाड़ियों में बँटता है। मैच के बीच में छोड़ना या जुड़ना नहीं है।",
+      "game_ui_rules": "क्लाइंट 4x4 बोर्ड को शीर्षक और स्थिति पंक्ति (किसकी बारी है, कौन जीता, या ड्रॉ) के साथ बटनों के ग्रिड के रूप में दिखाता है। खिलाड़ी अपनी बारी में खाली कोष्ठ पर टैप करके अपनी निशानी रखता है; जब दर्शक की बारी न हो या कोष्ठ भरा हो तो कोष्ठ अक्षम रहते हैं। बोर्ड दोनों खिलाड़ियों को पूरी तरह दिखता है। गर्म कागज़ी पृष्ठभूमि, गहरा पाठ, फ़ोन के लिए बड़े टैप लक्ष्य।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "Place your mark on an empty cell. Four in a row wins.": "खाली कोष्ठ पर अपनी निशानी रखें। चार की पंक्ति जीतती है।"
+      },
+      "client_strings": {
+        "server_cell_is_taken": "Cell is taken",
+        "server_not_a_player": "Not a player",
+        "server_not_your_turn": "Not your turn",
+        "server_over": "खेल समाप्त।",
+        "server_pick_a_cell": "Pick a cell",
+        "title": "टिक-टैक-टो 4x4",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
+        "board_position": "स्थान {n} पर खेलें",
+        "board_select": "स्थान {n} चुनें"
+      }
+    },
+    "pt": {
+      "display_name": "Jogo da velha 4x4",
+      "short_description": "O clássico jogo da velha num tabuleiro 4x4: faça quatro das suas marcas numa linha, coluna ou diagonal.",
+      "game_logic_rules": "Dois jogadores colocam a sua marca à vez num tabuleiro 4x4: o primeiro é X, o segundo é O. Uma jogada escolhe uma casa vazia. O primeiro a preencher uma linha, coluna ou diagonal inteira com quatro das suas marcas ganha o pote. Se as 16 casas encherem sem linha de quatro, é empate e o pote é dividido entre os jogadores humanos. Sem sair nem entrar a meio da partida.",
+      "game_ui_rules": "O cliente mostra o tabuleiro 4x4 como uma grelha de botões com um título e uma linha de estado (de quem é a vez, quem ganhou, ou empate). O jogador toca numa das suas casas vazias na sua vez para colocar a marca; as casas ficam desativadas quando não é a vez do espetador ou a casa está ocupada. O tabuleiro é totalmente visível para ambos os jogadores. Fundo de papel quente, texto escuro, alvos de toque grandes para telemóveis.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "Place your mark on an empty cell. Four in a row wins.": "Coloque a sua marca numa casa vazia. Quatro em linha vence."
+      },
+      "client_strings": {
+        "server_cell_is_taken": "Cell is taken",
+        "server_not_a_player": "Not a player",
+        "server_not_your_turn": "Not your turn",
+        "server_over": "O jogo terminou.",
+        "server_pick_a_cell": "Pick a cell",
+        "title": "Jogo da velha 4x4",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
+        "board_position": "Jogar na posição {n}",
+        "board_select": "Selecionar a posição {n}"
+      }
+    },
+    "ar": {
+      "display_name": "إكس أو 4x4",
+      "short_description": "لعبة إكس أو الكلاسيكية على لوحة 4x4: ضع أربعًا من علاماتك في صف أو عمود أو قطر.",
+      "game_logic_rules": "يتناوب لاعبان على وضع علامتهما على لوحة 4x4: الأول X والثاني O. تختار الحركة خلية فارغة. أول من يملأ صفًا أو عمودًا أو قطرًا كاملًا بأربع من علاماته يفوز بالجائزة. إذا امتلأت الخلايا الست عشرة دون خط من أربع، فالنتيجة تعادل وتُقسم الجائزة بين اللاعبين البشريين. لا مغادرة ولا انضمام في منتصف المباراة.",
+      "game_ui_rules": "يعرض العميل لوحة 4x4 كشبكة من الأزرار مع عنوان وسطر حالة (دور من، من فاز، أو تعادل). ينقر اللاعب على إحدى خلاياه الفارغة في دوره لوضع علامته؛ تُعطَّل الخلايا عندما لا يكون دور المشاهد أو عندما تكون الخلية مشغولة. اللوحة مرئية بالكامل لكلا اللاعبين. خلفية ورقية دافئة ونص داكن وأهداف نقر كبيرة للهواتف.",
+      "tutorial_strings": {
+        "How to play": "طريقة اللعب",
+        "Place your mark on an empty cell. Four in a row wins.": "ضع علامتك على خلية فارغة. أربع في صف يفوز."
+      },
+      "client_strings": {
+        "server_cell_is_taken": "Cell is taken",
+        "server_not_a_player": "Not a player",
+        "server_not_your_turn": "Not your turn",
+        "server_over": "انتهت اللعبة.",
+        "server_pick_a_cell": "Pick a cell",
+        "title": "إكس أو 4x4",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
+        "board_position": "العب في الموضع {n}",
+        "board_select": "حدد الموضع {n}"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-tic_tac_toe_4x4"
+}

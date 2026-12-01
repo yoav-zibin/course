@@ -1,0 +1,1165 @@
+{
+  "name": "Toads and Frogs",
+  "description": "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": true,
+  "alternative_names": [],
+  "rules": "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.",
+  "ui_instructions": "Select a piece, then its destination, or use a legal move below.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><main><h1>How to play</h1><p>Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.</p></main>",
+    "text": "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses."
+  },
+  "images": [
+    {
+      "caption": "Toads and Frogs cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"74\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"134\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"194\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"374\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"434\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"494\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/></svg>"
+    },
+    {
+      "caption": "Opening move",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"74\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"134\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"254\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"374\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"434\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"494\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Opening move</text></svg>"
+    },
+    {
+      "caption": "A tactical position",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"134\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"194\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"314\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"434\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">A tactical position</text></svg>"
+    },
+    {
+      "caption": "Game result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"74\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"314\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Game result</text></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "alice",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "bob",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "A toad moves right into the first gap.",
+        "expected_state": {
+          "aux": [],
+          "board": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            2,
+            2,
+            2
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 1,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "bob"
+        ],
+        "expected_view_of_mover": {
+          "actions": [],
+          "aux": [],
+          "board": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            2,
+            2,
+            2
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 1,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": null
+        },
+        "expected_view_of_other": {
+          "actions": [
+            {
+              "a": 5,
+              "b": 4,
+              "c": 0
+            }
+          ],
+          "aux": [],
+          "board": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            2,
+            2,
+            2
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 1,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": null
+        },
+        "images": [
+          {
+            "caption": "Before: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"74\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"134\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"194\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"374\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"434\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"494\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Before: Alice</text></svg>"
+          },
+          {
+            "caption": "Before: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"74\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"134\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"194\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"374\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"434\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"494\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Before: Bob</text></svg>"
+          },
+          {
+            "caption": "After: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"74\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"134\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"254\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"374\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"434\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"494\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">After: Alice</text></svg>"
+          },
+          {
+            "caption": "After: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"74\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"134\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"254\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"374\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"434\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"494\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">After: Bob</text></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "a": 2,
+          "b": 3,
+          "c": 0
+        },
+        "name": "toad-forward",
+        "other_player_id": "bob",
+        "player_id": "alice",
+        "state": {
+          "aux": [],
+          "board": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            2,
+            2,
+            2
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 0,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "actions": [
+            {
+              "a": 2,
+              "b": 3,
+              "c": 0
+            }
+          ],
+          "aux": [],
+          "board": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            2,
+            2,
+            2
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 0,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        },
+        "view_of_other": {
+          "actions": [],
+          "aux": [],
+          "board": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            2,
+            2,
+            2
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 0,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 4,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "alice",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "bob",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Hop over one frog; no piece is captured.",
+        "expected_state": {
+          "aux": [],
+          "board": [
+            0,
+            0,
+            2,
+            1,
+            1,
+            0,
+            2,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 5,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "bob"
+        ],
+        "expected_view_of_mover": {
+          "actions": [],
+          "aux": [],
+          "board": [
+            0,
+            0,
+            2,
+            1,
+            1,
+            0,
+            2,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 5,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": null
+        },
+        "expected_view_of_other": {
+          "actions": [
+            {
+              "a": 2,
+              "b": 1,
+              "c": 0
+            },
+            {
+              "a": 6,
+              "b": 5,
+              "c": 0
+            }
+          ],
+          "aux": [],
+          "board": [
+            0,
+            0,
+            2,
+            1,
+            1,
+            0,
+            2,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 5,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": null
+        },
+        "images": [
+          {
+            "caption": "Before: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"134\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"194\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"314\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"434\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Before: Alice</text></svg>"
+          },
+          {
+            "caption": "Before: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"134\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"194\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"314\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"434\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Before: Bob</text></svg>"
+          },
+          {
+            "caption": "After: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"194\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"254\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"314\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"434\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">After: Alice</text></svg>"
+          },
+          {
+            "caption": "After: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"194\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"254\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"314\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"434\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">After: Bob</text></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "a": 1,
+          "b": 3,
+          "c": 0
+        },
+        "name": "hop-a-frog",
+        "other_player_id": "bob",
+        "player_id": "alice",
+        "state": {
+          "aux": [],
+          "board": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 4,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "actions": [
+            {
+              "a": 1,
+              "b": 3,
+              "c": 0
+            },
+            {
+              "a": 4,
+              "b": 5,
+              "c": 0
+            }
+          ],
+          "aux": [],
+          "board": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 4,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        },
+        "view_of_other": {
+          "actions": [],
+          "aux": [],
+          "board": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 4,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 8,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "alice",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "bob",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The frog has reached the left boundary; after this red move it has no move.",
+        "expected_payouts": {},
+        "expected_state": {
+          "aux": [],
+          "board": [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 9,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "actions": [],
+          "aux": [],
+          "board": [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 9,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": 0
+        },
+        "expected_view_of_other": {
+          "actions": [],
+          "aux": [],
+          "board": [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 9,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 1,
+          "winner": 0
+        },
+        "images": [
+          {
+            "caption": "Before: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"74\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"254\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Before: Alice</text></svg>"
+          },
+          {
+            "caption": "Before: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"74\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"254\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">Before: Bob</text></svg>"
+          },
+          {
+            "caption": "After: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"74\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"314\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">After: Alice</text></svg>"
+          },
+          {
+            "caption": "After: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><rect width=\"800\" height=\"450\" rx=\"24\" fill=\"#101a28\"/><circle cx=\"700\" cy=\"40\" r=\"210\" fill=\"#1f4857\"/><rect x=\"55\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#2b83d5\" stroke=\"#93b3cc\"/><circle cx=\"74\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"115\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"175\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"235\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"295\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#be4e42\" stroke=\"#93b3cc\"/><circle cx=\"314\" cy=\"63\" r=\"10\" fill=\"#f7e7ac\"/><rect x=\"355\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"415\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><rect x=\"475\" y=\"45\" width=\"38\" height=\"36\" rx=\"7\" fill=\"#294159\" stroke=\"#93b3cc\"/><text x=\"40\" y=\"425\" font-size=\"18\" fill=\"#f4f8ff\">After: Bob</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "a": 3,
+          "b": 4,
+          "c": 0
+        },
+        "name": "last-step",
+        "other_player_id": "bob",
+        "player_id": "alice",
+        "state": {
+          "aux": [],
+          "board": [
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 8,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "actions": [
+            {
+              "a": 3,
+              "b": 4,
+              "c": 0
+            }
+          ],
+          "aux": [],
+          "board": [
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 8,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        },
+        "view_of_other": {
+          "actions": [],
+          "aux": [],
+          "board": [
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "history": [],
+          "phase": 0,
+          "ply": 8,
+          "reserve": [
+            0,
+            0
+          ],
+          "turn": 0,
+          "winner": null
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "alice"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "maximum": 500,
+          "minimum": -3,
+          "type": "integer"
+        },
+        "b": {
+          "maximum": 500,
+          "minimum": -2,
+          "type": "integer"
+        },
+        "c": {
+          "maximum": 500,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "c"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aux": {
+          "items": {
+            "maximum": 200,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "board": {
+          "items": {
+            "maximum": 200,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "minItems": 8,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "history": {
+          "items": {
+            "maxLength": 8000,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "phase": {
+          "maximum": 100,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "ply": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reserve": {
+          "items": {
+            "maximum": 30,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "turn": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "board",
+        "turn",
+        "reserve",
+        "phase",
+        "aux",
+        "ply",
+        "winner",
+        "draw",
+        "history"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "a": {
+                "maximum": 500,
+                "minimum": -3,
+                "type": "integer"
+              },
+              "b": {
+                "maximum": 500,
+                "minimum": -2,
+                "type": "integer"
+              },
+              "c": {
+                "maximum": 500,
+                "minimum": -1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "a",
+              "b",
+              "c"
+            ],
+            "type": "object"
+          },
+          "maxItems": 5000,
+          "type": "array"
+        },
+        "aux": {
+          "items": {
+            "maximum": 200,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 500,
+          "type": "array"
+        },
+        "board": {
+          "items": {
+            "maximum": 200,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "minItems": 8,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "history": {
+          "items": {
+            "maxLength": 8000,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "phase": {
+          "maximum": 100,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "ply": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reserve": {
+          "items": {
+            "maximum": 30,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "turn": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "board",
+        "turn",
+        "reserve",
+        "phase",
+        "aux",
+        "ply",
+        "winner",
+        "draw",
+        "history",
+        "actions"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "const CFG={\"type\":\"toads\",\"width\":8,\"height\":1,\"initial\":{\"board\":[1,1,1,0,0,2,2,2],\"turn\":0,\"reserve\":[0,0],\"phase\":0,\"aux\":[],\"ply\":0,\"winner\":null,\"draw\":false,\"history\":[]},\"edges\":[]};\n\"use strict\";\n// CFG is a per-game immutable rule specification, supplied by build.py.\nfunction clone(x) { return JSON.parse(JSON.stringify(x)); }\nfunction act(a,b,c) { return {a:a,b:b,c:c||0}; }\nfunction neighbors(i) { return CFG.edges.filter(e=>e[0]===i||e[1]===i).map(e=>e[0]===i?e[1]:e[0]); }\nfunction count(s,p) { return s.board.filter(v=>v===p+1).length; }\nfunction linesWin(b,p,lines) { return lines.some(l=>l.every(i=>b[i]===p+1)); }\nfunction key(s) { return JSON.stringify([s.board,s.turn,s.reserve,s.aux,s.phase]); }\nfunction payout(s,ctx) {\n  const humans=ctx.players.filter(p=>p.kind==='human'&&p.active!==false);\n  if(!ctx.pot||!humans.length)return {};\n  const win=s.winner===null?null:ctx.players[s.winner];\n  if(win&&win.kind==='human'&&win.active!==false)return {[win.id]:ctx.pot};\n  const base=Math.floor(ctx.pot/humans.length),rem=ctx.pot%humans.length;\n  return Object.fromEntries(humans.map((p,i)=>[p.id,base+(i<rem?1:0)]));\n}\nfunction allowed(s,p) {\n  const b=s.board,out=[],n=b.length,w=CFG.width;\n  const add=(a,z,c)=>out.push(act(a,z,c));\n  switch(CFG.type) {\n  case 'kayles':\n    for(let i=0;i<n;i++)if(b[i]){add(-1,i,1);if(i+1<n&&b[i+1])add(-1,i,2);}break;\n  case 'col':case 'snort':\n    for(let i=0;i<n;i++)if(!b[i]&&!neighbors(i).some(j=>b[j]===(CFG.type==='col'?p+1:2-p)))add(-1,i);break;\n  case 'domino':\n    for(let i=0;i<n;i++)if(!b[i])for(const d of CFG.partisan?(p===0?[w]:[1]):[1,w]) {\n      const j=i+d;if(j<n&&!b[j]&&(d!==1||Math.floor(i/w)===Math.floor(j/w)))add(i,j);\n    }break;\n  case 'sim':for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;\n  case 'pawn': {\n    const cap=[],step=[];for(let i=0;i<n;i++)if(b[i]===p+1){const r=Math.floor(i/w),c=i%w,rr=r+(p===0?-1:1);if(rr<0||rr>=3)continue;\n      if(!b[rr*w+c])step.push(act(i,rr*w+c));for(const dc of [-1,1])if(c+dc>=0&&c+dc<w&&b[rr*w+c+dc]===2-p)cap.push(act(i,rr*w+c+dc));\n    }return CFG.mandatory&&cap.length?cap:cap.concat(step);\n  }\n  case 'line':\n    for(let i=0;i<n;i++)if(!b[i]&&(!CFG.gravity||i<16||b[i-16]))add(-1,i);break;\n  case 'connect6':for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;\n  case 'ultimate': {\n    for(let i=0;i<n;i++){const g=Math.floor(i/9);if(!b[i]&&s.aux[g]===0&&(s.phase<0||s.phase===g))add(-1,i);}break;\n  }\n  case 'align': {\n    if(s.reserve[p]){for(let i=0;i<n;i++)if(!b[i]&&!(CFG.centerDelay&&i===CFG.center&&s.ply<2))add(-1,i);}\n    else if(s.reserve[1-p]===0)for(let i=0;i<n;i++)if(b[i]===p+1){\n      for(const j of neighbors(i))if(!b[j])add(i,j);\n      if(CFG.jump)for(const t of CFG.triples||[])if((t[0]===i||t[2]===i)&&b[t[1]]&& !b[t[0]===i?t[2]:t[0]])add(i,t[0]===i?t[2]:t[0]);\n      if(CFG.free)for(let j=0;j<n;j++)if(!b[j])add(i,j);\n    }break;\n  }\n  case 'pong':for(let i=0;i<n;i++)if(b[i]===p+1)for(const j of neighbors(i))if(!b[j])add(i,j);break;\n  case 'toads':for(let i=0;i<n;i++)if(b[i]===p+1){const d=p===0?1:-1;if(b[i+d]===0)add(i,i+d);if(b[i+d]===2-p&&b[i+2*d]===0)add(i,i+2*d);}break;\n  case 'hacken':for(let i=0;i<n;i++)if(b[i]&&(CFG.colors[i]===0||CFG.colors[i]===p+1))add(-1,i);break;\n  case 'custodian':\n    for(let i=0;i<n;i++)if(b[i]===p+1)for(const [dr,dc]of [[1,0],[-1,0],[0,1],[0,-1]]){\n      let r=Math.floor(i/w)+dr,c=i%w+dc;while(r>=0&&r<CFG.height&&c>=0&&c<w&&!b[r*w+c]){add(i,r*w+c);r+=dr;c+=dc;}\n    }break;\n  case 'gonnect':for(let i=0;i<n;i++)if(!b[i]&&goBoard(s,p,i)!==null)add(-1,i);if(s.ply===1&&p===1)add(-3,-2);break;\n  case 'hunt': {\n    const pred=p===CFG.predator;\n    if(!pred&&s.reserve[p]){for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;}\n    for(let i=0;i<n;i++)if(pred?b[i]===p+1:(b[i]>0&&b[i]!==CFG.predator+1)){\n      for(const j of neighbors(i))if(!b[j])add(i,j);\n      if(pred)for(const t of CFG.triples)if(t[0]===i||t[2]===i){const z=t[0]===i?t[2]:t[0];if(!b[z]&&b[t[1]]>0&&b[t[1]]!==p+1)add(i,z,t[1]+1);}\n    }break;\n  }\n  case 'felli':for(let i=0;i<n;i++)if(b[i]===p+1){for(const j of neighbors(i))if(!b[j])add(i,j);for(const t of CFG.triples)if(t[0]===i||t[2]===i){let z=t[0]===i?t[2]:t[0];if(!b[z]&&b[t[1]]===2-p)add(i,z,t[1]+1);}}break;\n  case 'morris': {\n    if(s.phase===1){const targets=[];for(let i=0;i<n;i++)if(b[i]===2-p&&!CFG.lines.some(l=>l.includes(i)&&l.every(j=>b[j]===2-p)))targets.push(i);\n      for(let i=0;i<n;i++)if(b[i]===2-p&&(CFG.shax||!targets.length||targets.includes(i)))add(-2,i);break;}\n    if(s.reserve[p])for(let i=0;i<n;i++)if(!b[i])add(-1,i);\n    if(CFG.mixing||!s.reserve[0]&&!s.reserve[1])for(let i=0;i<n;i++)if(b[i]===p+1){\n      const dest=CFG.flying&&!s.reserve[p]&&count(s,p)===3?b.map((_,j)=>j):neighbors(i);for(const j of dest)if(!b[j])add(i,j);\n    }\n    if(CFG.shax&&s.aux[2])return out.filter(m=>{const a=b.slice();a[m.a]=0;a[m.b]=p+1;return a.some((v,i)=>v===2-p&&neighbors(i).some(j=>!a[j]));});\n    break;\n  }\n  case 'bridgit':for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;\n  case 'kamisado': {\n    for(let i=0;i<n;i++)if(b[i]&&Math.floor((b[i]-1)/8)===p&&(s.phase===-1||(b[i]-1)%8===s.phase)){\n      for(const dc of [-1,0,1]){let r=Math.floor(i/8)+(p===0?-1:1),c=i%8+dc;while(r>=0&&r<8&&c>=0&&c<8&&!b[r*8+c]){add(i,r*8+c);r+=p===0?-1:1;c+=dc;}}\n    }if(!out.length)add(-3,-1);break;\n  }\n  case 'dakon':for(let i=p===0?0:8;i<(p===0?7:15);i++)if(b[i])add(-1,i);break;\n  case 'gobblet': {\n    const tops=Array.from({length:16},(_,i)=>top(s,i));const threat=new Set();\n    for(const l of CFG.lines)if(l.filter(i=>tops[i]&&owner(tops[i])===1-p).length===3)for(const i of l)if(tops[i]&&owner(tops[i])===1-p)threat.add(i);\n    for(let stack=0;stack<3;stack++){const size=s.reserve[p*3+stack];if(size)for(let j=0;j<16;j++)if(!tops[j]||(size>pieceSize(tops[j])&&threat.has(j)))add(-1-stack,j,size);}\n    for(let i=0;i<16;i++)if(tops[i]&&owner(tops[i])===p)for(let j=0;j<16;j++)if(i!==j&&(!tops[j]||pieceSize(tops[i])>pieceSize(tops[j])))add(i,j,tops[i]);\n    break;\n  }\n  }\n  return out;\n}\nfunction top(s,i){for(let z=3;z>=0;z--)if(s.board[i*4+z])return s.board[i*4+z];return 0;}\nfunction owner(v){return Math.floor((v-1)/4);}\nfunction pieceSize(v){return (v-1)%4+1;}\nfunction goGroup(b,i){const color=b[i],set=new Set([i]),q=[i];let liberty=false;while(q.length)for(const j of neighbors(q.pop())){if(!b[j])liberty=true;else if(b[j]===color&&!set.has(j)){set.add(j);q.push(j);}}return {cells:[...set],liberty};}\nfunction goBoard(s,p,i){const b=s.board.slice();b[i]=p+1;for(const j of neighbors(i))if(b[j]===2-p){const g=goGroup(b,j);if(!g.liberty)for(const k of g.cells)b[k]=0;}if(!goGroup(b,i).liberty)return null;if(s.aux.length&&JSON.stringify(b)===JSON.stringify(s.aux))return null;return b;}\nfunction connected(b,p,edges,starts,ends){const seen=new Set(starts.filter(i=>b[i]===p+1)),q=[...seen],goal=new Set(ends);while(q.length){const i=q.pop();if(goal.has(i))return true;for(const e of edges){const j=e[0]===i?e[1]:e[1]===i?e[0]:-1;if(j>=0&&b[j]===p+1&&!seen.has(j)){seen.add(j);q.push(j);}}}return false;}\nfunction step(s,p,m){\n  const b=s.board,other=1-p,oldCount=b.filter(Boolean).length,oldReserve=s.reserve.join(',');let next=other;\n  switch(CFG.type){\n  case 'kayles':for(let i=0;i<m.c;i++)b[m.b+i]=0;break;\n  case 'col':case 'snort':b[m.b]=p+1;break;\n  case 'domino':b[m.a]=b[m.b]=p+1;break;\n  case 'sim':b[m.b]=p+1;for(const l of CFG.lines)if(l.every(i=>b[i]===p+1))s.winner=other;break;\n  case 'pawn':b[m.a]=0;b[m.b]=p+1;if(!CFG.mandatory&&Math.floor(m.b/CFG.width)===(p===0?0:2))s.winner=p;break;\n  case 'line':b[m.b]=p+1;if(linesWin(b,p,CFG.lines))s.winner=p;else if(b.every(Boolean))s.draw=true;break;\n  case 'connect6':b[m.b]=p+1;if(CFG.lines.some(l=>l.every(i=>b[i]===p+1)))s.winner=p;if(!s.ply||s.phase===1){s.phase=2;next=other;}else{s.phase=1;next=p;}if(b.every(Boolean)&&s.winner===null)s.draw=true;break;\n  case 'ultimate':{\n    b[m.b]=p+1;const g=Math.floor(m.b/9),local=b.slice(g*9,g*9+9);if(linesWin(local,p,CFG.lines))s.aux[g]=p+1;else if(local.every(Boolean))s.aux[g]=3;\n    if(linesWin(s.aux,p,CFG.lines))s.winner=p;else if(s.aux.every(Boolean))s.draw=true;const dest=m.b%9;s.phase=s.aux[dest]? -1:dest;break;\n  }\n  case 'align':if(m.a<0)s.reserve[p]--;else b[m.a]=0;b[m.b]=p+1;if(linesWin(b,p,CFG.lines))s.winner=p;break;\n  case 'pong':case 'toads':b[m.a]=0;b[m.b]=p+1;break;\n  case 'hacken':{\n    b[m.b]=0;const seen=new Set(CFG.ground),q=[...seen];while(q.length){const v=q.pop();CFG.graph.forEach((e,i)=>{if(b[i]&&(e[0]===v||e[1]===v)){const j=e[0]===v?e[1]:e[0];if(!seen.has(j)){seen.add(j);q.push(j);}}});}CFG.graph.forEach((e,i)=>{if(!seen.has(e[0])||!seen.has(e[1]))b[i]=0;});break;\n  }\n  case 'custodian':{\n    b[m.a]=0;b[m.b]=p+1;const w=CFG.width,h=CFG.height;\n    for(const [dr,dc]of [[1,0],[-1,0],[0,1],[0,-1]]){let r=Math.floor(m.b/w)+dr,c=m.b%w+dc,chain=[];while(r>=0&&r<h&&c>=0&&c<w&&b[r*w+c]===other+1){chain.push(r*w+c);r+=dr;c+=dc;}if(chain.length&&(!CFG.singleCapture||chain.length===1)&&r>=0&&r<h&&c>=0&&c<w&&b[r*w+c]===p+1)for(const i of chain)b[i]=0;}\n    if(CFG.corners)for(const i of [0,w-1,w*(h-1),w*h-1])if(b[i]===other+1&&neighbors(i).every(j=>b[j]===p+1))b[i]=0;\n    if(count(s,other)<=CFG.remaining)s.winner=p;break;\n  }\n  case 'gonnect':{const placed=m.a===-3?b.map(v=>v?3-v:0):goBoard(s,p,m.b);s.aux=b.slice();s.board=placed;const a=s.board,w=CFG.width;const lr=connected(a,p,CFG.edges,Array.from({length:w},(_,i)=>i*w),Array.from({length:w},(_,i)=>i*w+w-1));const tb=connected(a,p,CFG.edges,Array.from({length:w},(_,i)=>i),Array.from({length:w},(_,i)=>w*(w-1)+i));if(lr||tb)s.winner=p;}break;\n  case 'hunt':{\n    if(m.a<0){s.reserve[p]--;b[m.b]=p+1;}else{if(p!==CFG.predator&&b[m.a]>100)b[m.a]=b[m.a]===101?0:b[m.a]-1;else b[m.a]=0;b[m.b]=p+1;}\n    if(m.c){const i=m.c-1;if(b[i]>101)b[i]--;else if(b[i]===101)b[i]=0;else b[i]=0;s.aux[0]++;}if(s.aux[0]>=CFG.target)s.winner=CFG.predator;\n    break;\n  }\n  case 'felli':b[m.a]=0;b[m.b]=p+1;if(m.c)b[m.c-1]=0;if(!count(s,other))s.winner=p;break;\n  case 'morris':{\n    if(s.phase===1){b[m.b]=0;s.phase=0;if(!s.reserve[other]&&count(s,other)<3)s.winner=p;\n      if(CFG.shax&&s.aux[1]){s.aux[1]--;if(s.aux[1])s.phase=1;else next=s.aux[0];}break;}\n    if(m.a<0)s.reserve[p]--;else b[m.a]=0;b[m.b]=p+1;\n    const mill=CFG.lines.some(l=>l.includes(m.b)&&l.every(i=>b[i]===p+1));\n    if(CFG.shax&&m.a<0){if(mill&&s.aux[0]===-1)s.aux[0]=p;if(!s.reserve[0]&&!s.reserve[1]){if(s.aux[0]<0)s.draw=true;else{s.phase=1;s.aux[1]=2;next=s.aux[0];}}}\n    else if(CFG.shax&&s.aux[2])s.aux[2]=0;\n    else if(mill&&count(s,other)>0){s.phase=1;next=p;}break;\n  }\n  case 'bridgit':{\n    b[m.b]=p+1;const graph=CFG.bridges[p],seen=new Set(CFG.starts[p]),q=[...seen];while(q.length){const x=q.pop();if(CFG.ends[p].includes(x)){s.winner=p;break;}for(let i=0;i<graph.length;i++)if(b[i]===p+1){const e=graph[i],z=e[0]===x?e[1]:e[1]===x?e[0]:-1;if(z>=0&&!seen.has(z)){seen.add(z);q.push(z);}}}break;\n  }\n  case 'kamisado':if(m.a===-3){const token=p*8+s.phase;if(s.aux.slice(1).includes(token))s.winner=1-s.aux[0];else s.aux.push(token);const i=b.findIndex(v=>v&&Math.floor((v-1)/8)===p&&(v-1)%8===s.phase);s.phase=CFG.colors[i];}else{b[m.b]=b[m.a];b[m.a]=0;s.phase=CFG.colors[m.b];s.aux=[p];if(Math.floor(m.b/8)===(p===0?0:7))s.winner=p;}break;\n  case 'dakon':{\n    let i=m.b,seeds=b[i];b[i]=0;const store=p===0?7:15,skip=p===0?15:7;let done=false;\n    while(!done){while(seeds){i=(i+1)%16;if(i===skip)continue;b[i]++;seeds--;}\n      if(i===store){next=p;done=true;}else if(b[i]>1){seeds=b[i];b[i]=0;}else{const own=p===0?i<7:i>7&&i<15;if(own&&b[14-i]){b[store]+=b[14-i]+1;b[i]=b[14-i]=0;}done=true;}}\n    if(!b.slice(0,7).some(Boolean)||!b.slice(8,15).some(Boolean)){b[7]+=b.slice(0,7).reduce((a,z)=>a+z,0);b[15]+=b.slice(8,15).reduce((a,z)=>a+z,0);for(let z=0;z<16;z++)if(z!==7&&z!==15)b[z]=0;s.winner=b[7]===b[15]?null:b[7]>b[15]?0:1;s.draw=b[7]===b[15];}break;\n  }\n  case 'gobblet':{\n    let piece;if(m.a<0){let slot=p*3+(-m.a-1);piece=p*4+s.reserve[slot];s.reserve[slot]--;}else{piece=top(s,m.a);b[m.a*4+pieceSize(piece)-1]=0;}\n    b[m.b*4+pieceSize(piece)-1]=piece;\n    const tops=Array.from({length:16},(_,i)=>{const v=top(s,i);return v?owner(v)+1:0;});\n    if(linesWin(tops,other,CFG.lines))s.winner=other;else if(linesWin(tops,p,CFG.lines))s.winner=p;break;\n  }\n  }\n  s.turn=next;s.ply++;\n  if(s.winner===null&&!s.draw){\n    if(CFG.type==='hunt'&&!allowed(s,CFG.predator).length)s.winner=1-CFG.predator;\n    else if(CFG.type==='hunt'&&!allowed(s,next).length)s.winner=CFG.predator;\n    else if(CFG.shax&&!s.reserve[0]&&!s.reserve[1]&&s.phase===0&&!allowed(s,next).length){s.aux[2]=1;s.turn=p;if(!allowed(s,p).length)s.winner=p;}\n    else if(CFG.type!=='hunt'&&CFG.type!=='kamisado'&&!allowed(s,next).length)s.winner=p;\n  }\n  if(CFG.repetition&&s.winner===null&&!s.draw){if(s.board.filter(Boolean).length!==oldCount||s.reserve.join(',')!==oldReserve)s.history=[];const k=key(s);s.history.push(k);if(s.history.filter(v=>v===k).length>=3)s.draw=true;}\n  return s;\n}\nconst game={\n  newMatch(ctx){const s=clone(CFG.initial);return {state:s,turn:[ctx.players[s.turn].id]};},\n  applyMove(state,id,move,ctx){\n    if(state.winner!==null||state.draw)throw new InvalidMove('The game is over');\n    if(!ctx.players[state.turn]||ctx.players[state.turn].id!==id)throw new InvalidMove('It is not your turn');\n    if(!move||typeof move!=='object'||Array.isArray(move)||Object.keys(move).length!==3||!Number.isInteger(move.a)||!Number.isInteger(move.b)||!Number.isInteger(move.c))throw new InvalidMove('Choose a legal move');\n    const legal=allowed(state,state.turn).some(m=>m.a===move.a&&m.b===move.b&&m.c===move.c);if(!legal)throw new InvalidMove('Choose a legal move');\n    const s=step(clone(state),state.turn,move),over=s.winner!==null||s.draw;\n    return {state:s,turn:over?null:[ctx.players[s.turn].id],...(over?{payouts:payout(s,ctx)}:{})};\n  },\n  viewFor(state,id,ctx){const p=ctx.players.findIndex(x=>x.id===id),over=state.winner!==null||state.draw,v=clone(state);v.history=[];if(CFG.type==='gobblet')for(let i=0;i<16;i++){const piece=top(state,i);for(let z=0;z<4;z++)v.board[i*4+z]=piece&&z===pieceSize(piece)-1?piece:0;}const actions=!over&&p===state.turn?allowed(state,p):[];return {...v,actions:CFG.type==='connect6'?actions.map(m=>m.b):actions};},\n  randomMove(state,id,ctx){const a=allowed(state,state.turn);return a[Math.floor(ctx.random()*a.length)];},\n  computerMove(state,id,ctx){const a=allowed(state,state.turn),p=state.turn;\n    if(CFG.type==='connect6'){let best=a[0],score=-1;const available=new Set(a.map(m=>m.b));for(const l of CFG.lines){let mine=0,theirs=0;for(const i of l){if(state.board[i]===p+1)mine++;else if(state.board[i]===2-p)theirs++;}const value=theirs===0?mine*mine+1:mine===0&&theirs>=4?theirs*theirs:0;if(value>score){const i=l.find(i=>available.has(i));if(i!==undefined){score=value;best=act(-1,i);}}}return best;}\n    if(CFG.type==='hunt'&&p===CFG.predator){const captures=a.filter(m=>m.c);if(captures.length)return captures[Math.floor(ctx.random()*captures.length)];let best=a[0],d=10000;for(const m of a){const near=Math.min(...state.board.map((v,i)=>v&&v!==p+1?Math.abs(CFG.positions[m.b][0]-CFG.positions[i][0])+Math.abs(CFG.positions[m.b][1]-CFG.positions[i][1]):10000));if(near<d){d=near;best=m;}}return best;}\n    if(CFG.type==='custodian'){let best=a[0],score=-1e9;const w=CFG.width,h=CFG.height;for(const m of a){const b=state.board.slice();b[m.a]=0;b[m.b]=p+1;let captures=0;for(const [dr,dc]of [[1,0],[-1,0],[0,1],[0,-1]]){let r=Math.floor(m.b/w)+dr,c=m.b%w+dc,chain=0;while(r>=0&&r<h&&c>=0&&c<w&&b[r*w+c]===2-p){chain++;r+=dr;c+=dc;}if(chain&&(!CFG.singleCapture||chain===1)&&r>=0&&r<h&&c>=0&&c<w&&b[r*w+c]===p+1)captures+=chain;}let distance=10000;for(let i=0;i<b.length;i++)if(b[i]===2-p)distance=Math.min(distance,Math.abs(m.b%w-i%w)+Math.abs(Math.floor(m.b/w)-Math.floor(i/w)));const value=captures*1000-distance;if(value>score){score=value;best=m;}}return best;}\n    if(CFG.type==='morris'&&state.phase!==1){let best=a[0],score=-1;for(const m of a){const b=state.board.slice();if(m.a>=0)b[m.a]=0;b[m.b]=p+1;let value=0;for(const l of CFG.lines){const mine=l.filter(i=>b[i]===p+1).length,enemy=l.filter(i=>b[i]===2-p).length;if(!enemy)value+=mine===3?1000:mine*mine;}if(value>score){score=value;best=m;}}return best;}\n    if(CFG.type==='gonnect'){let best=a[0],score=-1e9;for(const m of a){if(m.a===-3)continue;const own=neighbors(m.b).filter(i=>state.board[i]===p+1).length,enemy=neighbors(m.b).filter(i=>state.board[i]===2-p).length;const value=own*20-enemy+Math.abs(Math.floor(m.b/CFG.width)-(CFG.width-1)/2);if(value>score){score=value;best=m;}}return best;}\n    if(a.length<100)for(const m of a.slice(0,20)){const projected={...state,board:state.board.slice(),reserve:state.reserve.slice(),aux:state.aux.slice(),history:[]};const s=step(projected,p,m);if(s.winner===p)return m;}return a[Math.floor(ctx.random()*a.length)];}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 536,
+      "height": 221
+    },
+    "boards": [
+      {
+        "id": "board",
+        "kind": "free",
+        "width": 536,
+        "height": 221,
+        "x": 0,
+        "y": 0,
+        "color": "#213b35",
+        "line_color": "#213b35"
+      },
+      {
+        "id": "panel",
+        "kind": "zone",
+        "width": 496,
+        "height": 76,
+        "x": 20.0,
+        "y": 83.0,
+        "color": "#305346",
+        "line_color": "#305346"
+      }
+    ],
+    "piece_types": {
+      "empty": {
+        "shape": "rect",
+        "width": 44,
+        "height": 44,
+        "color": "#213b35",
+        "font_size": 26,
+        "text_color": "#231f27"
+      },
+      "recess": {
+        "shape": "rect",
+        "width": 44,
+        "height": 44,
+        "color": "#2d2023",
+        "font_size": 26,
+        "text_color": "#231f27"
+      },
+      "first": {
+        "shape": "circle",
+        "width": 44,
+        "height": 44,
+        "color": "#bce08a",
+        "font_size": 26,
+        "text_color": "#231f27"
+      },
+      "second": {
+        "shape": "circle",
+        "width": 44,
+        "height": 44,
+        "color": "#eec18c",
+        "font_size": 26,
+        "text_color": "#231f27"
+      },
+      "socket": {
+        "shape": "circle",
+        "width": 13,
+        "height": 13,
+        "color": "#eec18c",
+        "font_size": 8,
+        "text_color": "#231f27"
+      },
+      "poison": {
+        "shape": "rect",
+        "width": 44,
+        "height": 44,
+        "color": "#803f55",
+        "font_size": 26,
+        "text_color": "#fff0db"
+      },
+      "legal": {
+        "shape": "rect",
+        "width": 53,
+        "height": 53,
+        "color": "#a0b99e",
+        "font_size": 31,
+        "text_color": "#231f27"
+      },
+      "selected": {
+        "shape": "rect",
+        "width": 53,
+        "height": 53,
+        "color": "#fff1ad",
+        "font_size": 31,
+        "text_color": "#231f27"
+      }
+    },
+    "strings": {
+      "server_legal": "Choose a legal move",
+      "server_over": "The game is over",
+      "server_turn": "It is not your turn",
+      "title": "Toads and Frogs",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "board_position": "Play at position {n}",
+      "board_select": "Select position {n}"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"toads_and_frogs\", \"columns\": 8, \"rows\": 1, \"unit\": 60, \"left\": 58.0, \"top\": 121.0, \"height\": 221, \"line\": \"#eec18c\"};\nconst WORDS = {\"server_legal\": \"Choose a legal move\", \"server_over\": \"The game is over\", \"server_turn\": \"It is not your turn\", \"title\": \"Toads and Frogs\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\"};\n\n// Shared board interactions for the archived abstract games.\nfunction boardActions(view, active) {\n  const {kind} = BOARD;\n  if (!active) return [];\n  if (kind === 'tic_tac_toe_4x4') {\n    return (view.board || []).flatMap((mark, cell) => mark === '' ? [{point: cell, move: {cell}}] : []);\n  }\n  if (kind === 'snort') return (view.legal || []).map(cell => ({point: cell, move: {cell}}));\n  if (kind === 'cram') {\n    return (view.actions || []).flatMap(move => [\n      {from: move.a, point: move.b, move}, {from: move.b, point: move.a, move}\n    ]);\n  }\n  if (kind === 'hexapawn' || kind === 'toads_and_frogs') {\n    return (view.actions || []).map(move => ({from: move.a, point: move.b, move}));\n  }\n  if (kind === 'achi') {\n    return (view.options || []).map(move => ({from: move.from, point: move.place ?? move.to, move}));\n  }\n  if (kind === 'wythoff') {\n    return (view.options || []).map(move => {\n      const a = view.a - (move.pile !== 1 ? move.take : 0);\n      const b = view.b - (move.pile !== 0 ? move.take : 0);\n      return {point: a + BOARD.columns * b, move};\n    });\n  }\n  return (view.options || []).map(move => ({point: move.cell, move}));\n}\n\nfunction marker(view, index) {\n  const value = (view.board || view.cells || [])[index];\n  switch (BOARD.kind) {\n    case 'tic_tac_toe_4x4': return value === 'X' ? ['first', '×'] : value === 'O' ? ['second', '○'] : ['empty', ''];\n    case 'snort': return value === 0 ? ['first', '●'] : value === 1 ? ['second', '▲'] : ['empty', ''];\n    case 'achi': return value === 1 ? ['first', '●'] : value === 2 ? ['second', '◆'] : ['socket', ''];\n    case 'hexapawn': return value === 1 ? ['first', '♟'] : value === 2 ? ['second', '♟'] : ['empty', ''];\n    case 'toads_and_frogs': return value === 1 ? ['first', '›'] : value === 2 ? ['second', '‹'] : ['empty', ''];\n    case 'cram': return value === 1 ? ['first', '●'] : value === 2 ? ['second', '◆'] : ['empty', ''];\n    case 'treblecross': return value === 1 ? ['first', '×'] : ['empty', ''];\n    case 'chomp': return index === 0 ? ['poison', '×'] : value === 1 ? ['first', '▪'] : ['recess', ''];\n    case 'wythoff': {\n      const {columns} = BOARD;\n      if (index === view.a + columns * view.b) return ['first', '◆'];\n      return index === 0 ? ['second', '○'] : ['socket', ''];\n    }\n  }\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {kind, columns, rows, unit, left, top, height} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const actions = boardActions(view, active);\n    const sources = new Set(actions.flatMap(action => action.from === undefined ? [] : [action.from]));\n    const position = point => {\n      const column = point % columns, row = Math.floor(point / columns);\n      const foldedColumn = kind === 'treblecross' && row % 2 ? columns - 1 - column : column;\n      const visualRow = kind === 'wythoff' ? rows - 1 - row : row;\n      return {x: left + unit * foldedColumn, y: top + unit * visualRow};\n    };\n    const strings = {...WORDS, ...state.strings};\n    const translate = (key, parts = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, word) => parts[word] ?? token);\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const local = {move_count: state.move_count, seat, source: null};\n    if (previous?.move_count === local.move_count && previous?.seat === seat &&\n        sources.has(previous.source)) local.source = previous.source;\n\n    let move;\n    const offered = point => actions.find(action => action.point === point &&\n      (action.from === undefined || action.from === local.source));\n    if (active && message.event?.type === 'tap') {\n      const clicked = /^(point|select)_(\\d+)$/.exec(message.event.id);\n      if (clicked) {\n        const point = Number(clicked[2]);\n        if (clicked[1] === 'point') {\n          move = offered(point)?.move;\n        } else if (sources.has(point) && !offered(point)) {\n          local.source = local.source === point ? null : point;\n        }\n      }\n    }\n\n    const winner = kind === 'tic_tac_toe_4x4'\n      ? ['X', 'O'].indexOf(view.winner) : view.winner;\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const turnName = state.players?.[turn]?.name;\n    const status = state.status === 'over'\n      ? (winnerName ? translate('board_wins', {name: winnerName}) : translate(view.draw || (kind === 'tic_tac_toe_4x4' && view.moves === 16) ? 'board_draw' : 'board_finished'))\n      : active ? translate('board_turn')\n      : turnName ? translate('board_wait', {name: turnName}) : '';\n    const label = (id, text, x, y, font_size, color = '#f8f2e8') => {\n      if (text) scene.labels.push({id, text, x, y, font_size, color});\n    };\n    label('title', translate('title'), 24, 17, 30);\n    label('status', status, 25, 56, 20, '#dbebdc');\n\n    const link = (a, b, id, color = BOARD.line, lineWidth = 3) => {\n      scene.paths.push({id, points: [position(a), position(b)], color, width: lineWidth});\n    };\n    if (kind === 'achi') {\n      for (const [a, b] of [[0,2],[3,5],[6,8],[0,6],[1,7],[2,8],[0,8],[2,6]]) {\n        link(a, b, `line_${a}_${b}`);\n      }\n    }\n    if (kind === 'treblecross') {\n      for (let i = 1; i < columns * rows; i++) link(i - 1, i, `strip_${i}`);\n    }\n    if (kind === 'wythoff') {\n      for (let col = 0; col < columns; col++) link(col, col + columns * (rows - 1), `column_${col}`, BOARD.line, 1);\n      for (let row = 0; row < rows; row++) link(row * columns, row * columns + columns - 1, `row_${row}`, BOARD.line, 1);\n    }\n\n    for (let point = 0; point < columns * rows; point++) {\n      const [type, text] = marker(view, point);\n      const destination = offered(point);\n      const source = sources.has(point);\n      const selected = point === local.source;\n      const pos = position(point);\n      if (destination || source || selected) {\n        scene.pieces.push({id: `halo_${point}`, type: selected ? 'selected' : 'legal', board: 'board', position: pos});\n      }\n      scene.pieces.push({id: `mark_${point}`, type, board: 'board', position: pos, text});\n      if (kind === 'treblecross') {\n        label(`number_${point}`, String(point + 1), pos.x - (point < 9 ? 4 : 8), pos.y + unit / 2, 14);\n      }\n      if (!destination && !source) continue;\n      const tip = kind === 'wythoff'\n        ? translate(['take_a', 'take_b', 'take_both'][destination.move.pile], {n: destination.move.take})\n        : translate(destination ? 'board_position' : 'board_select', {n: point + 1});\n      scene.targets.push({\n        id: `${destination ? 'point' : 'select'}_${point}`, board: 'board', position: pos,\n        hit_area: {x: 0, y: 0, width: unit - 2, height: unit - 2}, aria_label: tip,\n        color: '#00000000'\n      });\n    }\n    if (kind === 'wythoff') {\n      for (let col = 0; col < columns; col++) {\n        label(`axis_a_${col}`, String(col), position(col).x - 4, position(col).y + 20, 14);\n      }\n      for (let row = 0; row < rows; row++) {\n        const point = position(row * columns);\n        label(`axis_b_${row}`, String(row), point.x - 32, point.y - 8, 14);\n      }\n      label('counts', `A  ${view.a ?? '–'}     B  ${view.b ?? '–'}`, 25, height - 35, 22);\n    } else if (kind === 'chomp') {\n      label('poison', translate('board_poison'), 25, height - 32, 18, '#ffdac8');\n    }\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "motion": {
+      "move_ms": 220,
+      "turn_pause_ms": 0
+    }
+  },
+  "translations": {
+    "ar": {
+      "display_name": "Toads and Frogs",
+      "short_description": "ثلاث علجوم تتحرك يمينًا وثلاث ضفادع يسارًا على ثماني خانات. تقدم خانة فارغة أو اقفز فوق خصم واحد إلى الفراغ خلفه مباشرة. لا قفز فوق قطعة لك ولا تراجع ولا التقاط. أول عاجز عن الحركة يخسر.",
+      "game_logic_rules": "ثلاث علجوم تتحرك يمينًا وثلاث ضفادع يسارًا على ثماني خانات. تقدم خانة فارغة أو اقفز فوق خصم واحد إلى الفراغ خلفه مباشرة. لا قفز فوق قطعة لك ولا تراجع ولا التقاط. أول عاجز عن الحركة يخسر.",
+      "game_ui_rules": "اختر قطعة ثم وجهتها، أو حركة قانونية أدناه.",
+      "tutorial_strings": {
+        "How to play": "كيفية اللعب",
+        "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.": "ثلاث علجوم تتحرك يمينًا وثلاث ضفادع يسارًا على ثماني خانات. تقدم خانة فارغة أو اقفز فوق خصم واحد إلى الفراغ خلفه مباشرة. لا قفز فوق قطعة لك ولا تراجع ولا التقاط. أول عاجز عن الحركة يخسر."
+      },
+      "client_strings": {
+        "server_legal": "اختر حركة قانونية",
+        "server_over": "انتهت اللعبة",
+        "server_turn": "ليس دورك",
+        "title": "Toads and Frogs",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
+        "board_position": "العب في الموضع {n}",
+        "board_select": "حدد الموضع {n}"
+      }
+    },
+    "de": {
+      "display_name": "Toads and Frogs",
+      "short_description": "Drei Kröten ziehen nur rechts, drei Frösche nur links auf acht Feldern. Ein freies Feld vorwärts ziehen oder genau einen Gegner auf das freie Feld dahinter überspringen. Keine eigenen Tiere überspringen, nicht rückwärts ziehen, kein Schlagen. Ohne Zug verlierst du.",
+      "game_logic_rules": "Drei Kröten ziehen nur rechts, drei Frösche nur links auf acht Feldern. Ein freies Feld vorwärts ziehen oder genau einen Gegner auf das freie Feld dahinter überspringen. Keine eigenen Tiere überspringen, nicht rückwärts ziehen, kein Schlagen. Ohne Zug verlierst du.",
+      "game_ui_rules": "Wähle eine Figur und ihr Ziel oder unten einen erlaubten Zug.",
+      "tutorial_strings": {
+        "How to play": "Spielregeln",
+        "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.": "Drei Kröten ziehen nur rechts, drei Frösche nur links auf acht Feldern. Ein freies Feld vorwärts ziehen oder genau einen Gegner auf das freie Feld dahinter überspringen. Keine eigenen Tiere überspringen, nicht rückwärts ziehen, kein Schlagen. Ohne Zug verlierst du."
+      },
+      "client_strings": {
+        "server_legal": "Wähle einen erlaubten Zug",
+        "server_over": "Das Spiel ist vorbei",
+        "server_turn": "Du bist nicht am Zug",
+        "title": "Toads and Frogs",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
+        "board_position": "Auf Feld {n} spielen",
+        "board_select": "Feld {n} auswählen"
+      }
+    },
+    "es": {
+      "display_name": "Toads and Frogs",
+      "short_description": "Tres sapos van solo a la derecha y tres ranas a la izquierda en ocho casillas. Avanza un animal a un hueco vecino o salta exactamente un rival al hueco de detrás. No puedes saltar uno propio ni retroceder. No hay capturas. Sin jugada, pierdes.",
+      "game_logic_rules": "Tres sapos van solo a la derecha y tres ranas a la izquierda en ocho casillas. Avanza un animal a un hueco vecino o salta exactamente un rival al hueco de detrás. No puedes saltar uno propio ni retroceder. No hay capturas. Sin jugada, pierdes.",
+      "game_ui_rules": "Selecciona una pieza y su destino, o usa una jugada legal de abajo.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.": "Tres sapos van solo a la derecha y tres ranas a la izquierda en ocho casillas. Avanza un animal a un hueco vecino o salta exactamente un rival al hueco de detrás. No puedes saltar uno propio ni retroceder. No hay capturas. Sin jugada, pierdes."
+      },
+      "client_strings": {
+        "server_legal": "Elige una jugada legal",
+        "server_over": "La partida ha terminado",
+        "server_turn": "No es tu turno",
+        "title": "Toads and Frogs",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
+        "board_position": "Juega en la posición {n}",
+        "board_select": "Selecciona la posición {n}"
+      }
+    },
+    "fr": {
+      "display_name": "Toads and Frogs",
+      "short_description": "Trois crapauds vont à droite, trois grenouilles à gauche sur huit cases. Avancez d’une case vide ou sautez exactement un adversaire vers la case vide juste derrière. Ni saut d’un ami ni recul. Aucune capture. Sans coup, vous perdez.",
+      "game_logic_rules": "Trois crapauds vont à droite, trois grenouilles à gauche sur huit cases. Avancez d’une case vide ou sautez exactement un adversaire vers la case vide juste derrière. Ni saut d’un ami ni recul. Aucune capture. Sans coup, vous perdez.",
+      "game_ui_rules": "Sélectionnez une pièce puis sa destination, ou un coup légal ci-dessous.",
+      "tutorial_strings": {
+        "How to play": "Règles du jeu",
+        "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.": "Trois crapauds vont à droite, trois grenouilles à gauche sur huit cases. Avancez d’une case vide ou sautez exactement un adversaire vers la case vide juste derrière. Ni saut d’un ami ni recul. Aucune capture. Sans coup, vous perdez."
+      },
+      "client_strings": {
+        "server_legal": "Choisissez un coup légal",
+        "server_over": "La partie est terminée",
+        "server_turn": "Ce n’est pas votre tour",
+        "title": "Toads and Frogs",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
+        "board_position": "Jouer en position {n}",
+        "board_select": "Choisir la position {n}"
+      }
+    },
+    "hi": {
+      "display_name": "Toads and Frogs",
+      "short_description": "आठ खानों में तीन टोड केवल दाएँ और तीन मेंढक केवल बाएँ चलते हैं। एक खाली घर आगे बढ़ें या ठीक एक विरोधी के ऊपर अगले खाली घर में कूदें। अपने ऊपर नहीं कूद सकते, पीछे नहीं जा सकते, मार नहीं होती। पहले चालहीन होने वाला हारे।",
+      "game_logic_rules": "आठ खानों में तीन टोड केवल दाएँ और तीन मेंढक केवल बाएँ चलते हैं। एक खाली घर आगे बढ़ें या ठीक एक विरोधी के ऊपर अगले खाली घर में कूदें। अपने ऊपर नहीं कूद सकते, पीछे नहीं जा सकते, मार नहीं होती। पहले चालहीन होने वाला हारे।",
+      "game_ui_rules": "मोहरा और फिर गंतव्य चुनें, या नीचे वैध चाल चुनें।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.": "आठ खानों में तीन टोड केवल दाएँ और तीन मेंढक केवल बाएँ चलते हैं। एक खाली घर आगे बढ़ें या ठीक एक विरोधी के ऊपर अगले खाली घर में कूदें। अपने ऊपर नहीं कूद सकते, पीछे नहीं जा सकते, मार नहीं होती। पहले चालहीन होने वाला हारे।"
+      },
+      "client_strings": {
+        "server_legal": "वैध चाल चुनें",
+        "server_over": "खेल समाप्त है",
+        "server_turn": "आपकी बारी नहीं है",
+        "title": "Toads and Frogs",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
+        "board_position": "स्थान {n} पर खेलें",
+        "board_select": "स्थान {n} चुनें"
+      }
+    },
+    "pt": {
+      "display_name": "Toads and Frogs",
+      "short_description": "Três sapos vão só à direita e três rãs à esquerda em oito casas. Avance um animal a uma casa vazia ou salte exatamente um adversário para a casa vazia seguinte. Sem saltar amigo nem recuar. Sem capturas. Sem jogada, perde.",
+      "game_logic_rules": "Três sapos vão só à direita e três rãs à esquerda em oito casas. Avance um animal a uma casa vazia ou salte exatamente um adversário para a casa vazia seguinte. Sem saltar amigo nem recuar. Sem capturas. Sem jogada, perde.",
+      "game_ui_rules": "Selecione uma peça e o destino, ou uma jogada válida abaixo.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.": "Três sapos vão só à direita e três rãs à esquerda em oito casas. Avance um animal a uma casa vazia ou salte exatamente um adversário para a casa vazia seguinte. Sem saltar amigo nem recuar. Sem capturas. Sem jogada, perde."
+      },
+      "client_strings": {
+        "server_legal": "Escolha uma jogada válida",
+        "server_over": "A partida terminou",
+        "server_turn": "Não é sua vez",
+        "title": "Toads and Frogs",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
+        "board_position": "Jogar na posição {n}",
+        "board_select": "Selecionar a posição {n}"
+      }
+    },
+    "zh": {
+      "display_name": "Toads and Frogs",
+      "short_description": "八格长条上三只蟾蜍只向右，三只青蛙只向左。每回合前进到相邻空格，或跳过恰好一枚对方棋子落到其后空格。不可跳己方，不可后退，不吃子。先无合法走法的一方输。",
+      "game_logic_rules": "八格长条上三只蟾蜍只向右，三只青蛙只向左。每回合前进到相邻空格，或跳过恰好一枚对方棋子落到其后空格。不可跳己方，不可后退，不吃子。先无合法走法的一方输。",
+      "game_ui_rules": "先选棋子再选目标，或使用下方的合法走法。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.": "八格长条上三只蟾蜍只向右，三只青蛙只向左。每回合前进到相邻空格，或跳过恰好一枚对方棋子落到其后空格。不可跳己方，不可后退，不吃子。先无合法走法的一方输。"
+      },
+      "client_strings": {
+        "server_legal": "请选择合法走法",
+        "server_over": "游戏已结束",
+        "server_turn": "还没轮到你",
+        "title": "Toads and Frogs",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
+        "board_position": "在位置 {n} 落子",
+        "board_select": "选择位置 {n}"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-toads_and_frogs"
+}

@@ -16,7 +16,8 @@ from game_platform.tools.publish_declarative_games import scene_event
 
 EXAMPLES = Path(__file__).resolve().parents[1] / 'games' / 'declarative'
 ARCHIVED_HTML_KINDS = ('mau_mau','dos','kisolo','thirty_one','gobblet','chutes_ladders',
-                       'six_mens_morris')
+                       'six_mens_morris', 'achi', 'chomp', 'cram', 'hexapawn', 'snort',
+                       'tic_tac_toe_4x4', 'toads_and_frogs', 'treblecross', 'wythoff')
 
 
 def load(kind):
