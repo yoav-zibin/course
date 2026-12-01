@@ -94,6 +94,9 @@ match winner.
 | Cee-lo | 6 | `d5abb712-1eff-464a-9d1c-2dc4e9d1c15a` |
 | Aurora Stations | 5 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Aurora Stations | 6 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
+| Chaturaji | 6 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
+| Junqi | 5 | `f39c5a1c-99cd-4e45-abf0-2c396dd18972` |
+| Senet | 6 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
