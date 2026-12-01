@@ -21,7 +21,8 @@ ARCHIVED_HTML_KINDS = ('mau_mau','dos','kisolo','thirty_one','gobblet','chutes_l
                        'adugo', 'col', 'felli', 'hare_and_hounds', 'hasami_shogi',
                        'nine_holes', 'petteia', 'picaria', 'pong_hau_ki', 'teeko',
                        'tsoro_yematatu', 'ultimate_tic_tac_toe', 'aadu_puli_attam',
-                       'bagh_chal', 'breakthrough', 'dawsons_chess', 'gonu', 'lines_of_action')
+                       'bagh_chal', 'breakthrough', 'dawsons_chess', 'gonu', 'lines_of_action',
+                       'alemungula', 'endodoi', 'igisoro', 'katro', 'lamlameta')
 
 
 def load(kind):
@@ -114,6 +115,21 @@ def test_four_by_four_tic_tac_toe_rejects_a_move_after_a_win():
     with pytest.raises(InvalidMoveError, match='The game has ended'):
         logic.call('applyMove', state, won['ctx']['players'][seat]['id'], move,
                    ctx=won['ctx'], seed=11)
+
+
+@pytest.mark.parametrize('kind', ['alemungula', 'igisoro', 'katro'])
+def test_relay_limit_does_not_discard_seeds(kind):
+    body = load(kind)
+    # Force the guard on the first sow so the test reaches the cap with seeds in hand.
+    limited_code = body.server_code.replace('MAXSOW = 600', 'MAXSOW = 0')
+    assert limited_code != body.server_code
+    logic = GameLogic(limited_code, game_schemas=body.game_schemas())
+    case = body.unit_tests['cases'][0]
+    before = case['state']
+    result = logic.call('applyMove', before, case['player_id'], case['move'],
+                        ctx=case['ctx'], seed=11)
+    after = result['state']
+    assert sum(after['pits']) + sum(after['stores']) == sum(before['pits']) + sum(before['stores'])
 
 
 def test_morris_capture_choices_are_selected_on_the_board():

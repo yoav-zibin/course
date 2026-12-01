@@ -1,0 +1,91 @@
+"""Rebuild the portable boards for the archived two- and four-row sowing games."""
+import argparse
+import json
+
+from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_STRINGS, piece
+
+GAMES = {
+    "alemungula": (5, 2, 76, "#4e302b", "#633f35"),
+    "endodoi": (6, 1, 72, "#452e36", "#623e48"),
+    "igisoro": (8, 2, 61, "#333e37", "#465a4e"),
+    "katro": (6, 2, 72, "#493536", "#644947"),
+    "lamlameta": (12, 1, 49, "#3a342e", "#5b4e40"),
+}
+STRINGS = {
+    **{key: BOARD_STRINGS[key] for key in ("board_turn", "board_wait", "board_wins", "board_draw", "board_finished")},
+    "pit_player": ("Player {n}", "Jugador {n}", "Joueur {n}", "Spieler {n}", "Jogador {n}", "玩家 {n}", "खिलाड़ी {n}", "اللاعب {n}"),
+    "pit_score": ("{name} · {count} seeds scored", "{name} · {count} semillas ganadas",
+                  "{name} · {count} graines marquées", "{name} · {count} erzielte Samen",
+                  "{name} · {count} sementes ganhas", "{name} · 得分种子 {count}",
+                  "{name} · जीते हुए बीज {count}", "{name} · {count} بذور محتسبة"),
+    "pit_sow": ("Sow pit {n} with {count} seeds", "Siembra {count} semillas del hoyo {n}",
+                "Semez les {count} graines de la case {n}", "Säe {count} Samen aus Mulde {n}",
+                "Semeie {count} sementes da casa {n}", "播下坑 {n} 中的 {count} 粒种子",
+                "गड्ढे {n} के {count} बीज बोएँ", "ازرع {count} بذور من الحفرة {n}"),
+}
+INSTRUCTIONS = ("Tap one of your highlighted pits to sow its seeds. Each pit shows its current seed count.",
+                "Toca uno de tus hoyos resaltados para sembrar sus semillas. Cada hoyo indica cuántas contiene.",
+                "Touchez une de vos cases en surbrillance pour semer ses graines. Chaque case indique son nombre de graines.",
+                "Tippe auf eine deiner markierten Mulden, um ihre Samen zu säen. Jede Mulde zeigt die Anzahl ihrer Samen.",
+                "Toque numa das suas casas destacadas para semear. Cada casa mostra a quantidade atual de sementes.",
+                "点击属于你的高亮种子坑进行播种。每个坑显示当前的种子数量。",
+                "बीज बोने के लिए अपने किसी चमकते गड्ढे पर टैप करें। हर गड्ढा बीजों की मौजूदा गिनती दिखाता है।",
+                "اضغط على إحدى حفرك المميزة لزرع بذورها. تعرض كل حفرة عدد البذور فيها.")
+
+
+def rebuild(kind, package, source):
+    columns, rows, unit, background, frame = GAMES[kind]
+    width, height = max(460, columns * unit + 42), round(182 + (2 * rows - 0.5) * unit)
+    settings = {"columns": columns, "rowsPerSeat": rows, "unit": unit, "width": width, "height": height}
+    selector = package["declarative_ui"]["strings"]
+    retained = sorted(key for key in selector if key.startswith("server_") or key == "title")
+    for i, loc in enumerate(LOCALES):
+        previous = selector if loc == "en" else package["translations"][loc]["client_strings"]
+        strings = {key: previous[key] for key in retained}
+        strings.update({key: variants[i] for key, variants in STRINGS.items()})
+        if loc == "en":
+            source_strings = strings
+        else:
+            package["translations"][loc]["client_strings"] = strings
+            package["translations"][loc]["game_ui_rules"] = INSTRUCTIONS[i]
+    package["ui_instructions"] = INSTRUCTIONS[0]
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": columns > 8},
+        "boards": [
+            {"id": "board", "kind": "free", "width": width, "height": height,
+             "x": 0, "y": 0, "color": background, "line_color": background},
+            {"id": "frame", "kind": "zone", "width": columns * unit + 12, "height": rows * 2 * unit + 24,
+             "x": (width - columns * unit - 12) / 2, "y": 126 - unit / 2,
+             "color": frame, "line_color": "#9a7759"},
+        ],
+        "piece_types": {
+            "available": piece("circle", unit - 4, "#dfc074"),
+            "rim_0": piece("circle", unit - 6, "#73948b"),
+            "rim_1": piece("circle", unit - 6, "#a7836e"),
+            "pit": piece("circle", unit - 14, "#35282b", "#fff0cf"),
+            "empty": piece("circle", unit - 14, "#412f32", "#b5a5a0"),
+        },
+        "strings": source_strings,
+        "ui_code": f"const BOARD = {json.dumps(settings)};\n"
+                   f"const WORDS = {json.dumps(source_strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 220, "turn_pause_ms": 0},
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games", nargs="*", default=list(GAMES))
+    args = parser.parse_args()
+    source = (PACKAGES / "archived_mancala_ui.js").read_text()
+    for kind in args.games:
+        if kind not in GAMES:
+            parser.error(f"Unknown game: {kind}")
+        path = PACKAGES / f"{kind}.json"
+        package = json.loads(path.read_text())
+        rebuild(kind, package, source)
+        path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()
