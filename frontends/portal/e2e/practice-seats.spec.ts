@@ -28,9 +28,9 @@ const fixture={id:'practice-seat-fixture',version:1,name:'Practice seat fixture'
   server_code:`const game={
     newMatch(ctx){return {state:{turn:0,winner:-1,done:false},turn:[ctx.players[0].id]};},
     applyMove(s,id,m,ctx){if(id!==ctx.players[s.turn].id||m.go!==true)throw new InvalidMove('Wrong player');s.turn++;s.done=s.turn===ctx.players.length;if(s.done)s.winner=ctx.players.length-1;return {state:s,turn:s.done?null:[ctx.players[s.turn].id]};},
-    viewFor(s,id,ctx){return {...s,private_for:id};},computerMove(){return {go:true};}
+    viewFor(s,id,ctx){return {...s,private_for:id,handoff_notice:s.turn?{key:'handoff_move',values:{turn:s.turn}}:null};},computerMove(){return {go:true};}
   };`,
-  declarative_ui:{format:'buildplay-ui',version:1,viewport:{width:400,height:300},boards:[{id:'board',kind:'zone',x:0,y:0,width:400,height:300}],piece_types:{token:{shape:'circle',width:64,height:64}},
+  declarative_ui:{format:'buildplay-ui',version:1,viewport:{width:400,height:300},boards:[{id:'board',kind:'zone',x:0,y:0,width:400,height:300}],piece_types:{token:{shape:'circle',width:64,height:64}},strings:{handoff_move:'Finished turn {turn}.'},
     ui_code:`const gameUI={reduce(message){const m=message.type==='ui_event'?message.state_changed:message;const active=m.status==='ongoing'&&!m.replay&&m.acting_for_player_index!==null;return {scene:{labels:[{id:'viewer',x:20,y:30,text:'Your seat '+(m.my_player_index+1),font_size:20},{id:'private',x:20,y:65,text:'Hand belongs to '+m.state.private_for,font_size:16}],controls:active?[{id:'advance',kind:'button',label:'Advance'}]:[]},...(message.type==='ui_event'&&active?{make_move:{go:true}}:{})};}};`}};
 
 async function savedMatch(page:Page,id:string){
@@ -133,6 +133,8 @@ test('pass-and-play replay keeps each private hand attributed to its frame viewe
     if(seat){
       await expect(page.getByRole('button',{name:'I’m ready',exact:true})).toBeVisible();await expect(page.getByTestId('game-stage')).toHaveCount(0);
       if(seat===1){await reloadMatch(page,id);await expect(page.getByRole('button',{name:'I’m ready',exact:true})).toBeVisible();await expect(page.getByTestId('game-stage')).toHaveCount(0);}
+      await expect(page.getByText(`Finished turn ${seat}.`,{exact:true})).toBeVisible();
+      await expect(page.getByText(/^Hand belongs to/)).toHaveCount(0);
       await page.getByRole('button',{name:'I’m ready',exact:true}).click();
     }
     await expect(page.getByText(`Your seat ${seat+1}`,{exact:true})).toBeVisible();

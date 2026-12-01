@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import type {Game} from '../src/core/types';
-import {matchGameName} from '../src/ui/match-game';
+import {matchGameName,matchHandoffNotice} from '../src/ui/match-game';
 
 const game = (id: string, name: string, version = 1): Game => ({id, name, version, description: '', allowed_player_counts: [2]});
 const match = {game_id: '5f5293c3-2a3a-4eec-b631-9debf59be0ca', game_version: 1};
@@ -38,4 +38,13 @@ test('missing or invalid metadata never turns an internal ID into a game name', 
 test('bundled local matches have a readable translated title before any download', () => {
   assert.equal(matchGameName({game_id: 'bundled-tictactoe', game_version: 1}, empty()), 'Tic-tac-toe');
   assert.equal(matchGameName({game_id: 'bundled-tictactoe', game_version: 1}, empty(), 'Morpion'), 'Morpion');
+});
+
+test('handoff notice uses only the game-authored public outcome', () => {
+  const players = [{player_index: 1, name: 'Robin'}, {player_index: 0, name: 'Lee'}];
+  const strings = {draw: '{from} asked {to} for {rank} and drew a card.'};
+  const result = {key: 'draw', values: {from: 0, to: 1, rank: '4', hand: ['7♣']}};
+  assert.equal(matchHandoffNotice(result, strings, players), 'Lee asked Robin for 4 and drew a card.');
+  assert.equal(matchHandoffNotice({key: 'draw', values: {from: 0, to: 1}}, strings, players), undefined);
+  assert.equal(matchHandoffNotice({...result, key: 'toString'}, strings, players), undefined);
 });

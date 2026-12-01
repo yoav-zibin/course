@@ -68,6 +68,9 @@ changed source for games whose full packages are maintained in the catalog.
 | Metro | 3 | `661b2b16-acb2-4923-aaf8-abd3f58c558e` |
 | Karuba | 3 | `6c7f8716-06ca-42d2-9691-061e81fa14bd` |
 | Twelve Men's Morris | 5 | `f8845bc0-a552-491f-b2ef-abbd7582246a` |
+| Go Fish (Declarative) | 2 | `6d9d0269-1e83-4d38-9529-6735e6eb1919` |
+| Block Dominoes | 4 | `2ffcbf31-e894-4cf7-a59e-8d49924c53fb` |
+| Brazilian Draughts | 3 | `2d9e678c-9315-4263-b1c6-02db2658b758` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to

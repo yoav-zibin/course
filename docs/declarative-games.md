@@ -283,6 +283,13 @@ size, while consumers enforce this temporal relationship. Fold them only into
 presentation memory, such as the original dice pair, without emitting moves or
 changing the current message's permissions. Omitting history remains valid.
 
+For a private pass-and-play game, `viewFor` may include a public
+`handoff_notice: {key, values}`. The host displays the game's translated
+string for `key` on the device handoff screen while keeping the next board
+covered. Values are public strings or numbers. Numeric `from` and `to` values
+identify player indices. The notice must be identical for every viewer and
+must exclude private cards and other hidden information.
+
 The reducer always returns a **complete scene snapshot**. Optional
 `local_state` is JSON interaction state, such as a selected piece ID or an
 unfinished bid. It is passed back on the next call; if omitted, the browser

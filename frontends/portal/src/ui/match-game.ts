@@ -19,3 +19,24 @@ export function matchGameName(match: Pick<Match, 'game_id' | 'game_version'>, so
   const game = exact || candidates.find(named);
   return game?.name || (match.game_id === 'bundled-tictactoe' ? bundledName : undefined);
 }
+
+/** Format only the public notice explicitly provided by the pinned game. */
+export function matchHandoffNotice(
+  notice: {key: string; values: Record<string, unknown>} | undefined,
+  strings: Record<string, string>,
+  players: readonly {player_index: number; name: string}[],
+): string | undefined {
+  if (!notice || typeof notice.key !== 'string' || !Object.hasOwn(strings, notice.key)) return;
+  const template = strings[notice.key];
+  if (typeof template !== 'string' || !notice.values || typeof notice.values !== 'object') return;
+  let complete = true;
+  const summary = template.replace(/\{(\w+)\}/g, (_, key: string) => {
+    const value = Object.hasOwn(notice.values, key) ? notice.values[key] : undefined;
+    const display = (key === 'from' || key === 'to') && typeof value === 'number'
+      ? players.find(player => player.player_index === value)?.name : value;
+    if (typeof display === 'string' || typeof display === 'number') return String(display);
+    complete = false;
+    return '';
+  });
+  return complete ? summary : undefined;
+}
