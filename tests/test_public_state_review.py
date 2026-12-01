@@ -28,6 +28,7 @@ HIDDEN_FIXTURES.update({
     "carrot_dash",
     "cuarenta", "escoba",
     "parques",
+    "hangman", "lingo",
     "anagrams", "categories_elimination", "geography", "shiritori",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",
