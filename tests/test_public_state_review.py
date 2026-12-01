@@ -31,7 +31,7 @@ HIDDEN_FIXTURES.update({
     "cuarenta", "escoba",
     "basra", "tablanet",
     "parques",
-    "bulls_and_cows_notebook", "hangman", "lingo", "mastermind_shared_code",
+    "bulls_and_cows_bulgarian", "bulls_and_cows_notebook", "hangman", "lingo", "mastermind_shared_code",
     "labyrinth", "rock_paper_scissors", "tombola",
     "baccarat", "casino_war_duel", "faro", "five_card_draw", "three_card_brag",
     "brag", "guts", "red_dog", "sette_e_mezzo_single_deal", "trente_et_quarante",
