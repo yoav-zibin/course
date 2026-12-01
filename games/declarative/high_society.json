@@ -1,0 +1,1676 @@
+{
+  "name": "High Society",
+  "description": "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.",
+  "language": "en",
+  "allowed_player_counts": [
+    3,
+    4,
+    5
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.",
+  "ui_instructions": "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "card": 3,
+          "cash": [
+            2047,
+            2047,
+            2047
+          ],
+          "deck": [
+            15,
+            5,
+            9,
+            1,
+            12,
+            2,
+            16,
+            10,
+            6,
+            7,
+            8,
+            13,
+            14,
+            11,
+            4
+          ],
+          "faux": false,
+          "green": 0,
+          "offers": [
+            1,
+            0,
+            0
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "seat": 1,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "bid": 1,
+          "card": 3,
+          "cash": [],
+          "faux": false,
+          "hand": [
+            2,
+            3,
+            4,
+            6,
+            8,
+            10,
+            12,
+            15,
+            20,
+            25
+          ],
+          "high": 1,
+          "offers": [
+            1,
+            0,
+            0
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "seat": 1,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "bid": 0,
+          "card": 3,
+          "cash": [],
+          "faux": false,
+          "hand": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            8,
+            10,
+            12,
+            15,
+            20,
+            25
+          ],
+          "high": 1,
+          "offers": [
+            1,
+            0,
+            0
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "seat": 1,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "bid": 1
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "card": 3,
+          "cash": [
+            2047,
+            2047,
+            2047
+          ],
+          "deck": [
+            15,
+            5,
+            9,
+            1,
+            12,
+            2,
+            16,
+            10,
+            6,
+            7,
+            8,
+            13,
+            14,
+            11,
+            4
+          ],
+          "faux": false,
+          "green": 0,
+          "offers": [
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "bid": 0,
+          "card": 3,
+          "cash": [],
+          "faux": false,
+          "hand": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            8,
+            10,
+            12,
+            15,
+            20,
+            25
+          ],
+          "high": 0,
+          "offers": [
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "bid": 0,
+          "card": 3,
+          "cash": [],
+          "faux": false,
+          "hand": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            8,
+            10,
+            12,
+            15,
+            20,
+            25
+          ],
+          "high": 0,
+          "offers": [
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "seat": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 32,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "card": 2,
+          "cash": [
+            2036,
+            2031,
+            1792
+          ],
+          "deck": [
+            16,
+            10,
+            6,
+            7,
+            8,
+            13,
+            14,
+            11,
+            4
+          ],
+          "faux": false,
+          "green": 1,
+          "offers": [
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              1
+            ],
+            [],
+            [
+              3,
+              15,
+              5,
+              9,
+              12
+            ]
+          ],
+          "passed": [
+            false,
+            false,
+            true
+          ],
+          "seat": 0,
+          "winners": []
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "bid": 0,
+          "card": 2,
+          "cash": [],
+          "faux": false,
+          "hand": [
+            15,
+            20,
+            25
+          ],
+          "high": 0,
+          "offers": [
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              1
+            ],
+            [],
+            [
+              3,
+              15,
+              5,
+              9,
+              12
+            ]
+          ],
+          "seat": 0,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "bid": 0,
+          "card": 2,
+          "cash": [],
+          "faux": false,
+          "hand": [
+            3,
+            6,
+            8,
+            10,
+            12,
+            15,
+            20,
+            25
+          ],
+          "high": 0,
+          "offers": [
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              1
+            ],
+            [],
+            [
+              3,
+              15,
+              5,
+              9,
+              12
+            ]
+          ],
+          "seat": 0,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "pass": true
+        },
+        "name": "intermediate move",
+        "other_player_id": "u1",
+        "player_id": "u3",
+        "state": {
+          "card": 2,
+          "cash": [
+            2036,
+            2031,
+            1792
+          ],
+          "deck": [
+            16,
+            10,
+            6,
+            7,
+            8,
+            13,
+            14,
+            11,
+            4
+          ],
+          "faux": false,
+          "green": 1,
+          "offers": [
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              1
+            ],
+            [],
+            [
+              3,
+              15,
+              5,
+              9,
+              12
+            ]
+          ],
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "seat": 2,
+          "winners": []
+        },
+        "view_of_mover": {
+          "bid": 0,
+          "card": 2,
+          "cash": [],
+          "faux": false,
+          "hand": [
+            15,
+            20,
+            25
+          ],
+          "high": 0,
+          "offers": [
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              1
+            ],
+            [],
+            [
+              3,
+              15,
+              5,
+              9,
+              12
+            ]
+          ],
+          "seat": 2,
+          "winners": []
+        },
+        "view_of_other": {
+          "bid": 0,
+          "card": 2,
+          "cash": [],
+          "faux": false,
+          "hand": [
+            3,
+            6,
+            8,
+            10,
+            12,
+            15,
+            20,
+            25
+          ],
+          "high": 0,
+          "offers": [
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              1
+            ],
+            [],
+            [
+              3,
+              15,
+              5,
+              9,
+              12
+            ]
+          ],
+          "seat": 2,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 63,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u1": 0
+        },
+        "expected_state": {
+          "card": 11,
+          "cash": [
+            2016,
+            1536,
+            1536
+          ],
+          "deck": [
+            4
+          ],
+          "faux": false,
+          "green": 4,
+          "offers": [
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              10,
+              7,
+              13
+            ],
+            [
+              15,
+              5,
+              9,
+              12,
+              8,
+              14
+            ]
+          ],
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "seat": 2,
+          "winners": [
+            0
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "bid": 0,
+          "card": 11,
+          "cash": [
+            90,
+            45,
+            45
+          ],
+          "faux": false,
+          "hand": [
+            20,
+            25
+          ],
+          "high": 0,
+          "offers": [
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              10,
+              7,
+              13
+            ],
+            [
+              15,
+              5,
+              9,
+              12,
+              8,
+              14
+            ]
+          ],
+          "seat": 2,
+          "winners": [
+            0
+          ]
+        },
+        "expected_view_of_other": {
+          "bid": 0,
+          "card": 11,
+          "cash": [
+            90,
+            45,
+            45
+          ],
+          "faux": false,
+          "hand": [
+            8,
+            10,
+            12,
+            15,
+            20,
+            25
+          ],
+          "high": 0,
+          "offers": [
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              10,
+              7,
+              13
+            ],
+            [
+              15,
+              5,
+              9,
+              12,
+              8,
+              14
+            ]
+          ],
+          "seat": 2,
+          "winners": [
+            0
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "pass": true
+        },
+        "name": "terminal move",
+        "other_player_id": "u1",
+        "player_id": "u3",
+        "state": {
+          "card": 14,
+          "cash": [
+            2016,
+            1568,
+            1536
+          ],
+          "deck": [
+            11,
+            4
+          ],
+          "faux": false,
+          "green": 3,
+          "offers": [
+            0,
+            32,
+            0
+          ],
+          "owned": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              10,
+              7,
+              13
+            ],
+            [
+              15,
+              5,
+              9,
+              12,
+              8
+            ]
+          ],
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "seat": 2,
+          "winners": []
+        },
+        "view_of_mover": {
+          "bid": 0,
+          "card": 14,
+          "cash": [],
+          "faux": false,
+          "hand": [
+            20,
+            25
+          ],
+          "high": 8,
+          "offers": [
+            0,
+            8,
+            0
+          ],
+          "owned": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              10,
+              7,
+              13
+            ],
+            [
+              15,
+              5,
+              9,
+              12,
+              8
+            ]
+          ],
+          "seat": 2,
+          "winners": []
+        },
+        "view_of_other": {
+          "bid": 0,
+          "card": 14,
+          "cash": [],
+          "faux": false,
+          "hand": [
+            8,
+            10,
+            12,
+            15,
+            20,
+            25
+          ],
+          "high": 8,
+          "offers": [
+            0,
+            8,
+            0
+          ],
+          "owned": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              10,
+              7,
+              13
+            ],
+            [
+              15,
+              5,
+              9,
+              12,
+              8
+            ]
+          ],
+          "seat": 2,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bid": {
+              "maximum": 2047,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "bid"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "pass": {
+              "const": true
+            }
+          },
+          "required": [
+            "pass"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "discard": {
+              "maximum": 10,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "discard"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "card": {
+          "maximum": 16,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "cash": {
+          "items": {
+            "maximum": 2047,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "deck": {
+          "items": {
+            "maximum": 16,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 16,
+          "type": "array"
+        },
+        "faux": {
+          "type": "boolean"
+        },
+        "green": {
+          "maximum": 4,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offers": {
+          "items": {
+            "maximum": 2047,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "owned": {
+          "items": {
+            "items": {
+              "maximum": 16,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 16,
+            "type": "array"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "passed": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "card",
+        "owned",
+        "faux",
+        "winners",
+        "deck",
+        "green",
+        "offers",
+        "passed",
+        "cash"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bid": {
+          "maximum": 106,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "card": {
+          "maximum": 16,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "cash": {
+          "items": {
+            "maximum": 106,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "faux": {
+          "type": "boolean"
+        },
+        "hand": {
+          "items": {
+            "maximum": 106,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 11,
+          "type": "array"
+        },
+        "high": {
+          "maximum": 106,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offers": {
+          "items": {
+            "maximum": 106,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "owned": {
+          "items": {
+            "items": {
+              "maximum": 16,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 16,
+            "type": "array"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "card",
+        "owned",
+        "faux",
+        "winners",
+        "offers",
+        "cash",
+        "hand",
+        "high",
+        "bid"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.</p>",
+    "text": "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "server_code": "const cash = [1,2,3,4,6,8,10,12,15,20,25];\nconst total = values => values.reduce((sum,value)=>sum+value,0);\nconst luxury = card => card>=1 && card<=10;\nconst green = card => card>=11 && card<=14;\nconst bad = card => card>=14;\nfunction money(mask) {\n  return total(cash.filter((_,index)=>mask & (1<<index)));\n}\nfunction status(cards) {\n  return (total(cards.filter(luxury))-5*Number(cards.includes(15))) *\n    2**cards.filter(card=>card>=11&&card<=13).length / (cards.includes(14)?2:1);\n}\nfunction complete(state,ctx) {\n  const balances=state.cash.map(money);\n  const poorest=Math.min(...balances);\n  const eligible=ctx.players.map((_,index)=>index).filter(index=>balances[index]>poorest);\n  const compare=(a,b)=>status(state.owned[b])-status(state.owned[a])||\n    balances[b]-balances[a]||Math.max(0,...state.owned[b].filter(luxury))-Math.max(0,...state.owned[a].filter(luxury));\n  eligible.sort(compare);\n  state.winners=eligible.filter(index=>compare(index,eligible[0])===0);\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n  const paid=winners.length?winners:humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,index)=>[p.id,\n    Math.floor(ctx.pot/paid.length)+Number(index<ctx.pot%paid.length)]))};\n}\nfunction advance(state,ctx) {\n  state.card=state.deck.shift();\n  state.green+=Number(green(state.card));\n  state.offers.fill(0);\n  state.passed.fill(false);\n  return state.green===4?complete(state,ctx):{state,turn:[ctx.players[state.seat].id]};\n}\nfunction legal(state) {\n  const i=state.seat;\n  if(state.faux)return state.owned[i].filter(luxury).map(discard=>({discard}));\n  const left=state.cash[i]&~state.offers[i];\n  const high=Math.max(...state.offers.map(money));\n  const options=[{pass:true}];\n  for(let bits=left;bits;bits=(bits-1)&left)\n    if(money(bits|state.offers[i])>high)options.push({bid:bits});\n  return options;\n}\nconst game={\n  newMatch(ctx) {\n    const n=ctx.players.length;\n    const deck=Array.from({length:16},(_,i)=>i+1);\n    for(let i=deck.length-1;i>0;i--){\n      const j=Math.floor(ctx.random()*(i+1));\n      [deck[i],deck[j]]=[deck[j],deck[i]];\n    }\n    return advance({deck,seat:0,card:0,green:0,offers:Array(n).fill(0),\n      passed:Array(n).fill(false),cash:Array(n).fill(2047),\n      owned:Array.from({length:n},()=>[]),faux:false,winners:[]},ctx);\n  },\n  applyMove(s,id,m,ctx) {\n    const i=s.seat,n=ctx.players.length;\n    const high=Math.max(...s.offers.map(money));\n    if(!m||Object.keys(m).length!==1||s.green===4||ctx.players[i].id!==id||\n      (s.faux?!(luxury(m.discard)&&s.owned[i].includes(m.discard)):\n      !(m.pass===true||(Number.isInteger(m.bid)&&m.bid>0&&m.bid<=2047&&\n        (m.bid&(s.cash[i]&~s.offers[i]))===m.bid&&money(m.bid|s.offers[i])>high))))\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const next={...s,deck:[...s.deck],offers:[...s.offers],passed:[...s.passed],\n      cash:[...s.cash],owned:s.owned.map(cards=>[...cards])};\n    if(s.faux){\n      next.owned[i]=next.owned[i].filter(card=>card!==m.discard);\n      next.faux=false;\n      return advance(next,ctx);\n    }\n    if(m.bid)next.offers[i]|=m.bid;\n    else {\n      next.passed[i]=true;\n      next.offers[i]=0;\n      let winner=bad(s.card)?i:next.passed.indexOf(false);\n      if(bad(s.card)||next.passed.filter(passed=>!passed).length===1){\n        next.seat=winner;\n        for(let j=0;j<n;j++)next.cash[j]&=~next.offers[j];\n        const owned=next.owned[winner];\n        if(s.card===16&&owned.some(luxury)){\n          next.faux=true;\n          next.offers.fill(0);\n          return {state:next,turn:[ctx.players[winner].id]};\n        }\n        if(luxury(s.card)&&owned.includes(16))next.owned[winner]=owned.filter(card=>card!==16);\n        else owned.push(s.card);\n        return advance(next,ctx);\n      }\n    }\n    do {next.seat=(next.seat+1)%n;} while(next.passed[next.seat]);\n    return {state:next,turn:[ctx.players[next.seat].id]};\n  },\n  viewFor(s,id,ctx) {\n    const i=ctx.players.findIndex(p=>p.id===id);\n    return {seat:s.seat,card:s.card,owned:s.owned,offers:s.offers.map(money),\n      cash:s.green===4?s.cash.map(money):[],hand:cash.filter((_,index)=>s.cash[i] & ~s.offers[i] & (1<<index)),\n      high:Math.max(...s.offers.map(money)),bid:s.offers[i]?money(s.offers[i]):0,faux:s.faux,winners:s.winners};\n  },\n  computerMove(s) {\n    const moves=legal(s);\n    if(s.faux)return {discard:Math.min(...s.owned[s.seat].filter(luxury))};\n    const budget=bad(s.card)?8:luxury(s.card)?s.card*2:12;\n    return moves.filter(m=>m.bid&&money(m.bid|s.offers[s.seat])<=budget)\n      .sort((a,b)=>money(a.bid)-money(b.bid))[0]??{pass:true};\n  },\n  randomMove(s,id,ctx) {\n    const moves=legal(s);\n    return moves[Math.floor(ctx.random()*moves.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "High Society",
+      "short_description": "زايد ببطاقات المال للحصول على الرفاهية والمكانة أو لتجنب العار. تنتهي اللعبة بالبطاقة الخضراء الرابعة. يُستبعد الأفقر ويفوز من تبقى وله أعلى مكانة.",
+      "game_logic_rules": "زايد ببطاقات المال للحصول على الرفاهية والمكانة أو لتجنب العار. تنتهي اللعبة بالبطاقة الخضراء الرابعة. يُستبعد الأفقر ويفوز من تبقى وله أعلى مكانة.",
+      "game_ui_rules": "زايد ببطاقات المال للحصول على الرفاهية والمكانة أو لتجنب العار. تنتهي اللعبة بالبطاقة الخضراء الرابعة. يُستبعد الأفقر ويفوز من تبقى وله أعلى مكانة.",
+      "tutorial_strings": {
+        "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.": "زايد ببطاقات المال للحصول على الرفاهية والمكانة أو لتجنب العار. تنتهي اللعبة بالبطاقة الخضراء الرابعة. يُستبعد الأفقر ويفوز من تبقى وله أعلى مكانة."
+      },
+      "client_strings": {
+        "bid": "زايد بمبلغ {number}",
+        "cards": "البطاقات: {cards}",
+        "pass": "مرر",
+        "pile": "الكومة: {cards}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "title": "High Society",
+        "turn": "دور {name}",
+        "winners": "الفائز: {names}",
+        "board_draw": "تعادل",
+        "activity_turn": "دور {name}",
+        "chips": "الرقائق {n}",
+        "points": "النقاط {n}",
+        "balance": "الرصيد {n}",
+        "offer_amount": "المزايدة {n}",
+        "choose_bid": "اختر مبلغ المزايدة",
+        "minimum_bid": "أقل زيادة · {n}",
+        "choose_note": "اختر ورقة النقد {n}",
+        "chips_on_card": "الرقائق على البطاقة · {n}",
+        "deck_left": "المتبقي · {n}",
+        "row_label": "الصف {n}",
+        "final_round": "الجولة الأخيرة",
+        "property_sale": "العقارات المعروضة في المزاد",
+        "property_checks": "الشيكات المتاحة",
+        "own_cards": "أوراقك",
+        "discard_luxury": "اختر بطاقة رفاهية للتخلص منها",
+        "discard_card": "تخلص من البطاقة {n}",
+        "day": "الجولة {n}",
+        "offer_art": "اعرض اللوحة {card}"
+      }
+    },
+    "de": {
+      "display_name": "High Society",
+      "short_description": "Biete mit Geldkarten auf Luxus und Prestige oder um eine Schande zu vermeiden. Die vierte grüne Karte beendet das Spiel. Die Ärmsten scheiden aus. Der höchste verbleibende Status gewinnt.",
+      "game_logic_rules": "Biete mit Geldkarten auf Luxus und Prestige oder um eine Schande zu vermeiden. Die vierte grüne Karte beendet das Spiel. Die Ärmsten scheiden aus. Der höchste verbleibende Status gewinnt.",
+      "game_ui_rules": "Biete mit Geldkarten auf Luxus und Prestige oder um eine Schande zu vermeiden. Die vierte grüne Karte beendet das Spiel. Die Ärmsten scheiden aus. Der höchste verbleibende Status gewinnt.",
+      "tutorial_strings": {
+        "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.": "Biete mit Geldkarten auf Luxus und Prestige oder um eine Schande zu vermeiden. Die vierte grüne Karte beendet das Spiel. Die Ärmsten scheiden aus. Der höchste verbleibende Status gewinnt."
+      },
+      "client_strings": {
+        "bid": "{number} bieten",
+        "cards": "Karten: {cards}",
+        "pass": "Passen",
+        "pile": "Stapel: {cards}",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "title": "High Society",
+        "turn": "{name} ist am Zug",
+        "winners": "Gewonnen: {names}",
+        "board_draw": "Unentschieden",
+        "activity_turn": "{name} ist am Zug",
+        "chips": "Chips {n}",
+        "points": "Punkte {n}",
+        "balance": "Guthaben {n}",
+        "offer_amount": "Gebot {n}",
+        "choose_bid": "Wähle die Gebotshöhe",
+        "minimum_bid": "Mindesterhöhung · {n}",
+        "choose_note": "Schein {n} wählen",
+        "chips_on_card": "Chips auf der Karte · {n}",
+        "deck_left": "Übrig · {n}",
+        "row_label": "Reihe {n}",
+        "final_round": "Letzte Runde",
+        "property_sale": "Immobilien zur Auktion",
+        "property_checks": "Ausliegende Schecks",
+        "own_cards": "Deine Karten",
+        "discard_luxury": "Wähle einen Luxus zum Ablegen",
+        "discard_card": "Karte {n} ablegen",
+        "day": "Runde {n}",
+        "offer_art": "Gemälde {card} anbieten"
+      }
+    },
+    "es": {
+      "display_name": "High Society",
+      "short_description": "Puja con cartas de dinero por lujo y prestigio o para evitar la desgracia. La cuarta carta verde termina la partida. Se elimina a los más pobres. Gana el mayor estatus entre los demás.",
+      "game_logic_rules": "Puja con cartas de dinero por lujo y prestigio o para evitar la desgracia. La cuarta carta verde termina la partida. Se elimina a los más pobres. Gana el mayor estatus entre los demás.",
+      "game_ui_rules": "Puja con cartas de dinero por lujo y prestigio o para evitar la desgracia. La cuarta carta verde termina la partida. Se elimina a los más pobres. Gana el mayor estatus entre los demás.",
+      "tutorial_strings": {
+        "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.": "Puja con cartas de dinero por lujo y prestigio o para evitar la desgracia. La cuarta carta verde termina la partida. Se elimina a los más pobres. Gana el mayor estatus entre los demás."
+      },
+      "client_strings": {
+        "bid": "Pujar {number}",
+        "cards": "Cartas: {cards}",
+        "pass": "Pasar",
+        "pile": "Pila: {cards}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "title": "High Society",
+        "turn": "Turno de {name}",
+        "winners": "Gana: {names}",
+        "board_draw": "Empate",
+        "activity_turn": "Turno de {name}",
+        "chips": "Fichas {n}",
+        "points": "Puntos {n}",
+        "balance": "Saldo {n}",
+        "offer_amount": "Puja {n}",
+        "choose_bid": "Elige el importe de la puja",
+        "minimum_bid": "Subida mínima · {n}",
+        "choose_note": "Seleccionar billete {n}",
+        "chips_on_card": "Fichas en la carta · {n}",
+        "deck_left": "Restantes · {n}",
+        "row_label": "Fila {n}",
+        "final_round": "Última ronda",
+        "property_sale": "Propiedades en subasta",
+        "property_checks": "Cheques en juego",
+        "own_cards": "Tus cartas",
+        "discard_luxury": "Elige un lujo para descartar",
+        "discard_card": "Descartar carta {n}",
+        "day": "Ronda {n}",
+        "offer_art": "Ofrecer cuadro {card}"
+      }
+    },
+    "fr": {
+      "display_name": "High Society",
+      "short_description": "Enchérissez avec vos cartes d’argent pour le luxe et le prestige ou pour éviter la disgrâce. La quatrième carte verte met fin à la partie. Les plus pauvres sont éliminés. Le meilleur statut restant gagne.",
+      "game_logic_rules": "Enchérissez avec vos cartes d’argent pour le luxe et le prestige ou pour éviter la disgrâce. La quatrième carte verte met fin à la partie. Les plus pauvres sont éliminés. Le meilleur statut restant gagne.",
+      "game_ui_rules": "Enchérissez avec vos cartes d’argent pour le luxe et le prestige ou pour éviter la disgrâce. La quatrième carte verte met fin à la partie. Les plus pauvres sont éliminés. Le meilleur statut restant gagne.",
+      "tutorial_strings": {
+        "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.": "Enchérissez avec vos cartes d’argent pour le luxe et le prestige ou pour éviter la disgrâce. La quatrième carte verte met fin à la partie. Les plus pauvres sont éliminés. Le meilleur statut restant gagne."
+      },
+      "client_strings": {
+        "bid": "Offrir {number}",
+        "cards": "Cartes : {cards}",
+        "pass": "Passer",
+        "pile": "Pile : {cards}",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "title": "High Society",
+        "turn": "Tour de {name}",
+        "winners": "Victoire : {names}",
+        "board_draw": "Match nul",
+        "activity_turn": "À {name} de jouer",
+        "chips": "Jetons {n}",
+        "points": "Points {n}",
+        "balance": "Solde {n}",
+        "offer_amount": "Offre {n}",
+        "choose_bid": "Choisissez le montant de l’offre",
+        "minimum_bid": "Relance minimale · {n}",
+        "choose_note": "Sélectionner le billet {n}",
+        "chips_on_card": "Jetons sur la carte · {n}",
+        "deck_left": "Restants · {n}",
+        "row_label": "Rangée {n}",
+        "final_round": "Dernière manche",
+        "property_sale": "Biens aux enchères",
+        "property_checks": "Chèques à gagner",
+        "own_cards": "Vos cartes",
+        "discard_luxury": "Choisissez un luxe à défausser",
+        "discard_card": "Défausser la carte {n}",
+        "day": "Manche {n}",
+        "offer_art": "Mettre en vente le tableau {card}"
+      }
+    },
+    "hi": {
+      "display_name": "High Society",
+      "short_description": "विलास और प्रतिष्ठा के लिए धन के पत्तों से बोली लगाएँ या अपमान से बचें। चौथे हरे पत्ते पर खेल समाप्त होता है। सबसे कम धन वाले बाहर होते हैं। बाकी में सर्वोच्च प्रतिष्ठा जीतती है।",
+      "game_logic_rules": "विलास और प्रतिष्ठा के लिए धन के पत्तों से बोली लगाएँ या अपमान से बचें। चौथे हरे पत्ते पर खेल समाप्त होता है। सबसे कम धन वाले बाहर होते हैं। बाकी में सर्वोच्च प्रतिष्ठा जीतती है।",
+      "game_ui_rules": "विलास और प्रतिष्ठा के लिए धन के पत्तों से बोली लगाएँ या अपमान से बचें। चौथे हरे पत्ते पर खेल समाप्त होता है। सबसे कम धन वाले बाहर होते हैं। बाकी में सर्वोच्च प्रतिष्ठा जीतती है।",
+      "tutorial_strings": {
+        "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.": "विलास और प्रतिष्ठा के लिए धन के पत्तों से बोली लगाएँ या अपमान से बचें। चौथे हरे पत्ते पर खेल समाप्त होता है। सबसे कम धन वाले बाहर होते हैं। बाकी में सर्वोच्च प्रतिष्ठा जीतती है।"
+      },
+      "client_strings": {
+        "bid": "{number} की बोली",
+        "cards": "पत्ते: {cards}",
+        "pass": "पास",
+        "pile": "ढेर: {cards}",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "title": "High Society",
+        "turn": "{name} की बारी",
+        "winners": "विजेता: {names}",
+        "board_draw": "बराबरी",
+        "activity_turn": "{name} की बारी",
+        "chips": "चिप {n}",
+        "points": "अंक {n}",
+        "balance": "शेष {n}",
+        "offer_amount": "बोली {n}",
+        "choose_bid": "बोली की राशि चुनें",
+        "minimum_bid": "न्यूनतम बढ़ोतरी · {n}",
+        "choose_note": "{n} का नोट चुनें",
+        "chips_on_card": "पत्ते पर चिप · {n}",
+        "deck_left": "शेष · {n}",
+        "row_label": "पंक्ति {n}",
+        "final_round": "अंतिम दौर",
+        "property_sale": "नीलामी में संपत्तियाँ",
+        "property_checks": "उपलब्ध चेक",
+        "own_cards": "आपके पत्ते",
+        "discard_luxury": "त्यागने के लिए विलासिता चुनें",
+        "discard_card": "पत्ता {n} त्यागें",
+        "day": "दौर {n}",
+        "offer_art": "चित्र {card} पेश करें"
+      }
+    },
+    "pt": {
+      "display_name": "High Society",
+      "short_description": "Licita com cartas de dinheiro por luxo e prestígio ou para evitar desgraças. A quarta carta verde termina o jogo. Os mais pobres são eliminados. Vence quem tiver mais prestígio entre os restantes.",
+      "game_logic_rules": "Licita com cartas de dinheiro por luxo e prestígio ou para evitar desgraças. A quarta carta verde termina o jogo. Os mais pobres são eliminados. Vence quem tiver mais prestígio entre os restantes.",
+      "game_ui_rules": "Licita com cartas de dinheiro por luxo e prestígio ou para evitar desgraças. A quarta carta verde termina o jogo. Os mais pobres são eliminados. Vence quem tiver mais prestígio entre os restantes.",
+      "tutorial_strings": {
+        "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.": "Licita com cartas de dinheiro por luxo e prestígio ou para evitar desgraças. A quarta carta verde termina o jogo. Os mais pobres são eliminados. Vence quem tiver mais prestígio entre os restantes."
+      },
+      "client_strings": {
+        "bid": "Oferecer {number}",
+        "cards": "Cartas: {cards}",
+        "pass": "Passar",
+        "pile": "Pilha: {cards}",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "title": "High Society",
+        "turn": "Vez de {name}",
+        "winners": "Vitória: {names}",
+        "board_draw": "Empate",
+        "activity_turn": "Vez de {name}",
+        "chips": "Fichas {n}",
+        "points": "Pontos {n}",
+        "balance": "Saldo {n}",
+        "offer_amount": "Lance {n}",
+        "choose_bid": "Escolha o valor do lance",
+        "minimum_bid": "Aumento mínimo · {n}",
+        "choose_note": "Selecionar nota {n}",
+        "chips_on_card": "Fichas na carta · {n}",
+        "deck_left": "Restantes · {n}",
+        "row_label": "Fila {n}",
+        "final_round": "Última rodada",
+        "property_sale": "Imóveis em leilão",
+        "property_checks": "Cheques em jogo",
+        "own_cards": "Suas cartas",
+        "discard_luxury": "Escolha um luxo para descartar",
+        "discard_card": "Descartar carta {n}",
+        "day": "Rodada {n}",
+        "offer_art": "Oferecer quadro {card}"
+      }
+    },
+    "zh": {
+      "display_name": "High Society",
+      "short_description": "用金钱牌竞拍奢侈品和声望，或出价躲避耻辱牌。第四张绿牌出现时结束。剩余金钱最少者淘汰，其余人中地位最高者获胜。",
+      "game_logic_rules": "用金钱牌竞拍奢侈品和声望，或出价躲避耻辱牌。第四张绿牌出现时结束。剩余金钱最少者淘汰，其余人中地位最高者获胜。",
+      "game_ui_rules": "用金钱牌竞拍奢侈品和声望，或出价躲避耻辱牌。第四张绿牌出现时结束。剩余金钱最少者淘汰，其余人中地位最高者获胜。",
+      "tutorial_strings": {
+        "Bid with money cards for luxuries and prestige, or bid to avoid disgrace. The fourth green card ends play. The poorest players are eliminated. Highest status among the remaining players wins.": "用金钱牌竞拍奢侈品和声望，或出价躲避耻辱牌。第四张绿牌出现时结束。剩余金钱最少者淘汰，其余人中地位最高者获胜。"
+      },
+      "client_strings": {
+        "bid": "出价 {number}",
+        "cards": "手牌：{cards}",
+        "pass": "退出竞拍",
+        "pile": "牌堆：{cards}",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "title": "High Society",
+        "turn": "轮到 {name}",
+        "winners": "获胜：{names}",
+        "board_draw": "平局",
+        "activity_turn": "轮到 {name}",
+        "chips": "筹码 {n}",
+        "points": "分数 {n}",
+        "balance": "余额 {n}",
+        "offer_amount": "出价 {n}",
+        "choose_bid": "选择出价金额",
+        "minimum_bid": "最低加价 · {n}",
+        "choose_note": "选择面额 {n}",
+        "chips_on_card": "牌上筹码 · {n}",
+        "deck_left": "剩余 · {n}",
+        "row_label": "第 {n} 行",
+        "final_round": "最后一轮",
+        "property_sale": "待拍卖房产",
+        "property_checks": "待争夺支票",
+        "own_cards": "你的手牌",
+        "discard_luxury": "选择要弃掉的奢侈品",
+        "discard_card": "弃掉第 {n} 张牌",
+        "day": "第 {n} 轮",
+        "offer_art": "拍卖画作 {card}"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-high_society",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 650,
+      "height": 542
+    },
+    "boards": [
+      {
+        "id": "table",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 650,
+        "height": 542,
+        "color": "#213e39",
+        "line_color": "#436d5f"
+      },
+      {
+        "id": "scoreboard",
+        "kind": "zone",
+        "x": 13,
+        "y": 98,
+        "width": 624,
+        "height": 154,
+        "color": "#2d5147",
+        "line_color": "#446f61"
+      }
+    ],
+    "piece_types": {
+      "color_0": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#e4b881",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_1": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#a2d5c9",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_2": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#eda2a0",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_3": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#c5aff2",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_4": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#88cce4",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_5": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#e6db8e",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_6": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#b7d290",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_7": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#e8cbe0",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_8": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#eff4eb",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "small_color_0": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#e4b881",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_1": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#a2d5c9",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_2": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#eda2a0",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_3": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#c5aff2",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_4": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#88cce4",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_5": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#e6db8e",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_6": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#b7d290",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_7": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#e8cbe0",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_8": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#eff4eb",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "card": {
+        "shape": "rect",
+        "width": 48,
+        "height": 55,
+        "color": "#f2d9af",
+        "font_size": 28,
+        "text_color": "#231f27"
+      },
+      "note": {
+        "shape": "rect",
+        "width": 47,
+        "height": 46,
+        "color": "#c6dec0",
+        "font_size": 28,
+        "text_color": "#231f27"
+      },
+      "lot_card": {
+        "shape": "rect",
+        "width": 102,
+        "height": 126,
+        "color": "#f2d09a",
+        "font_size": 60,
+        "text_color": "#231f27"
+      }
+    },
+    "strings": {
+      "title": "High Society",
+      "bid": "Bid {number}",
+      "pass": "Pass",
+      "cards": "Cards: {cards}",
+      "pile": "Pile: {cards}",
+      "turn": "Player {name}'s turn",
+      "winners": "{names} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "board_draw": "Draw",
+      "activity_turn": "{name} to act",
+      "chips": "Chips {n}",
+      "points": "Points {n}",
+      "balance": "Balance {n}",
+      "offer_amount": "Bid {n}",
+      "choose_bid": "Choose bid amount",
+      "minimum_bid": "Minimum raise · {n}",
+      "choose_note": "Select note {n}",
+      "chips_on_card": "Chips on card · {n}",
+      "deck_left": "Remaining · {n}",
+      "row_label": "Row {n}",
+      "final_round": "Final round",
+      "property_sale": "Properties up for auction",
+      "property_checks": "Checks up for grabs",
+      "own_cards": "Your cards",
+      "discard_luxury": "Choose a luxury to discard",
+      "discard_card": "Discard card {n}",
+      "day": "Round {n}",
+      "offer_art": "Offer painting {card}"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"society\", \"notes\": [1, 2, 3, 4, 6, 8, 10, 12, 15, 20, 25], \"symbols\": [\"◆\", \"●\", \"▲\", \"■\", \"✦\", \"⬟\", \"✚\", \"+2\", \"★\"]};\nconst WORDS = {\"title\": \"High Society\", \"bid\": \"Bid {number}\", \"pass\": \"Pass\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_draw\": \"Draw\", \"activity_turn\": \"{name} to act\", \"chips\": \"Chips {n}\", \"points\": \"Points {n}\", \"balance\": \"Balance {n}\", \"offer_amount\": \"Bid {n}\", \"choose_bid\": \"Choose bid amount\", \"minimum_bid\": \"Minimum raise · {n}\", \"choose_note\": \"Select note {n}\", \"chips_on_card\": \"Chips on card · {n}\", \"deck_left\": \"Remaining · {n}\", \"row_label\": \"Row {n}\", \"final_round\": \"Final round\", \"property_sale\": \"Properties up for auction\", \"property_checks\": \"Checks up for grabs\", \"own_cards\": \"Your cards\", \"discard_luxury\": \"Choose a luxury to discard\", \"discard_card\": \"Discard card {n}\", \"day\": \"Round {n}\", \"offer_art\": \"Offer painting {card}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event;\n    const tap = event?.type === 'tap' ? event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const noThanks = mode === 'thanks';\n    const color = mode === 'colors';\n    const property = mode === 'property';\n    const society = mode === 'society';\n    const cargo = mode === 'cargo';\n    const art = mode === 'art';\n    const over = state.status === 'over' || view.winners.length > 0;\n    const active = !over && !state.replay && state.status === 'ongoing' && state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat;\n    let selection = key === previous?.key ? previous.selection : 0;\n    let bid = key === previous?.key ? previous.bid : null;\n    if (event?.type === 'change' && event.id === 'bid') bid = Number(event.value);\n    if (active && society && /^note_\\d+$/.test(tap)) selection ^= 1 << Number(tap.slice(5));\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color = '#f7ead5') =>\n      scene.labels.push({id,text,x,y,font_size,color});\n    const tile = (id,type,x,y,text,selected = false) =>\n      scene.pieces.push({id,type,board:'table',position:{x,y},text,selected});\n    const control = (id,label,move,disabled = false) => {\n      scene.controls.push({id,kind:'button',label,disabled});\n      if (move && !disabled) moves.set(id,move);\n    };\n    const cardTarget = (id,x,y,aria_label,move,width = 45) => {\n      scene.targets.push({id,board:'table',position:{x,y},color:'#fde6a364',aria_label,\n        hit_area:{x:-width/2,y:-28,width,height:56}});\n      if (move) moves.set(id,move);\n    };\n    const winnerNames = view.winners.map(i => names[i]).join(' · ');\n    label('heading',t('title'),25,17,33);\n    label('turn_status',over ? (winnerNames ? t(noThanks ? 'winner' : 'winners',{names:winnerNames}) : t('board_draw')) :\n      t('activity_turn',{name:names[view.seat]}),25,62,19,'#bce0c9');\n    const totals = noThanks ? view.chips : color ? view.scores : property ? view.coins : view.cash;\n    names.forEach((name,i) => {\n      const x = 25 + (i%3)*210, y = 110 + Math.floor(i/3)*51;\n      const total = totals[i];\n      const extra = view.offers?.[i] ?? 0;\n      label('player_' + i,name,x,y,16,i === view.seat && !over ? '#ffd58e' : '#e8deca');\n      const balance = total == null || total < 0 ? '' : t(noThanks ? 'chips' : color ? 'points' : 'balance',{n:total});\n      label('total_' + i,[balance,extra ? t('offer_amount',{n:extra}) : ''].filter(Boolean).join(' · '),x,y+20,14,'#bce0c9');\n    });\n    const cards = (items,id,y,format,start = 64,step = 60) => items.forEach((card,i) => {\n      const style = format(card);\n      tile(id + '_' + i,style.type ?? 'card',start+(i%9)*step,y+Math.floor(i/9)*58,style.text);\n    });\n    const numericBid = (min,max) => {\n      if (!active || min > max) return;\n      const offer = Number.isInteger(bid) && bid >= min && bid <= max ? bid : min;\n      scene.controls.push({id:'bid',kind:'number',min,max,step:1,label:t('choose_bid'),value:offer});\n      control('submit_bid',t('bid',{number:offer}),{bid:offer});\n    };\n\n    if (noThanks) {\n      const amount = view.card;\n      if (amount) {\n        tile('lot','lot_card',311,360,String(amount));\n        label('lot_offer',t('chips_on_card',{n:view.offer}),25,288,18,'#ffe0a3');\n        label('reserve',t('deck_left',{n:view.left}),25,321,16,'#bce0c9');\n      }\n      view.cards.forEach((group,i) => {\n        const values = group.slice().sort((a,b)=>a-b).join(', ');\n        label('collection_' + i,names[i]+' · '+(values || '—'),25,483+i*23,15);\n      });\n      if (active) {\n        control('take',t('take'),{choice:'take'});\n        control('pass',t('skip'),{choice:'pass'},view.chips[view.seat] <= 0);\n      }\n    } else if (color) {\n      if (view.pending !== null) tile('picked','color_' + view.pending,576,278,BOARD.symbols[view.pending]);\n      label('reserve',t('deck_left',{n:view.remaining}),25,276,17,'#bce0c9');\n      if (view.final && !over) label('final',t('final_round'),264,276,16,'#ffd58e');\n      view.rows.forEach((row,i) => {\n        const y = 337+i*59;\n        label('row_' + i,t('row_label',{n:i+1}),26,y-11,16);\n        if (row === null) return;\n        cards(row,'row_card_'+i,y,card => ({type:'color_'+card,text:BOARD.symbols[card]}),230,62);\n        const option = active && view.choices.find(move => move.place === i || move.take === i);\n        if (option) control('row_action_' + i,t('place' in option ? 'placeCard':'takeRow',{number:i+1}),option);\n      });\n      if (active && view.choices.some(move => move.draw)) control('draw',t('drawCard'),{draw:true});\n    } else if (property) {\n      label('lot_heading',t(view.phase === 0 ? 'property_sale' : 'property_checks'),25,286,20,'#ffe0a3');\n      cards(view.market,'market',354,card=>({text:String(card)}));\n      if (view.hand.length) {\n        label('own_heading',t('own_cards'),25,417,19,'#ffe0a3');\n        cards(view.hand,'own',476,card=>({text:String(card)}));\n      }\n      if (view.phase === 0) {\n        numericBid(Math.max(...view.offers)+1,view.coins[view.seat]);\n        if (active) control('pass',t('pass'),{pass:true});\n      } else if (active) view.hand.forEach((card,i) =>\n        cardTarget('sell_'+card,64+i%9*60,476+Math.floor(i/9)*58,t('sell',{number:card}),{sell:card}));\n    } else if (society) {\n      if (view.faux) label('discard_label',t('discard_luxury'),25,276,18,'#ffe0a3');\n      else {\n        const luxury = view.card <= 10 ? String(view.card) : ['×2','×2','×2','÷2','−5','×'][view.card-11];\n        tile('lot','lot_card',319,341,luxury ?? '·');\n        label('high',t('offer_amount',{n:view.high}),25,281,18,'#ffe0a3');\n      }\n      const show = view.faux ? view.owned[view.seat].filter(card => card >= 1 && card <= 10) : view.hand;\n      show.forEach((card,i) => {\n        const index = BOARD.notes.indexOf(card);\n        const x = 43 + i*53, y = 477;\n        const id = view.faux ? 'discard_' + card : 'note_' + index;\n        tile('held_' + i,'note',x,y,String(card),!!(selection & (1<<index)) && !view.faux);\n        if (active) cardTarget(id,x,y,t(view.faux ? 'discard_card' : 'choose_note',{n:card}),\n          view.faux ? {discard:card} : null,46);\n      });\n      if (active && !view.faux) {\n        const sum = bits => BOARD.notes.reduce((total,n,i)=>bits & (1<<i) ? total+n : total,0);\n        const total = view.bid + sum(selection);\n        const available = view.hand.reduce((mask,n)=>mask | 1<<BOARD.notes.indexOf(n),0);\n        let best = null;\n        for (let bits = available; bits; bits = (bits-1)&available) {\n          const offer = view.bid + sum(bits);\n          if (offer > view.high && (best === null || offer < best.offer)) best = {bits,offer};\n        }\n        control('submit_notes',t('bid',{number:total}),{bid:selection},total <= view.high);\n        if (best !== null) control('minimum_bid',t('minimum_bid',{n:best.offer}),{bid:best.bits});\n        control('pass',t('pass'),{pass:true});\n      }\n    } else if (cargo) {\n      const format = card => ({type:'color_'+Math.floor(card/7),text:card === 35 ? '10' : String(Math.min(5,card%7))});\n      label('day',t('day',{n:view.day+1}),25,238,18,'#ffe0a3');\n      label('reserve',t('deck_left',{n:view.remaining}),194,238,16,'#bce0c9');\n      cards(view.lot,'lot',319,format);\n      view.ships.forEach((ship,i) => {\n        const y = 390+i*39;\n        label('ship_name_'+i,names[i],25,y-10,15);\n        ship.forEach((card,j) => tile('ship_'+i+'_'+j,'small_'+format(card).type,220+j*57,y,format(card).text));\n      });\n      if (view.phase === 0 && active) {\n        if (view.remaining && view.lot.length < view.maxLot) control('draw',t('drawCargo'),{draw:true});\n        if (view.lot.length) control('auction',t('auctionCargo'),{sell:true});\n      } else if (active) {\n        if (view.ships[view.seat].length+view.lot.length<=5) numericBid(view.bid+1,view.cash[view.seat]);\n        control('pass',t('pass'),{pass:true});\n      }\n    } else if (art) {\n      const format = card => ({type:'color_'+card%5,text:BOARD.symbols[card%5]+(1+Math.floor(card/5)%3)});\n      label('round',t('day',{n:view.round+1}),25,239,18,'#ffe0a3');\n      if (view.lot >= 0 && view.phase === 2) cards([view.lot],'lot',315,format);\n      view.pop.forEach((n,i) => label('artist_'+i,BOARD.symbols[i]+' '+n+' · '+view.market[i],28+i*120,366,17));\n      if (view.hand.length) cards(view.hand,'hand',461,format);\n      if (active) for (const option of view.choices) {\n        if (option.card !== undefined) {\n          const i = view.hand.indexOf(option.card);\n          if (i >= 0) cardTarget('card_'+option.card,64+i*60,461,t('offer_art',{card:format(option.card).text}),option);\n        } else if (option.bid !== undefined) control('bid_'+option.bid,t('bid',{number:option.bid}),option);\n        else if (option.pass) control('pass',t('pass'),option);\n      }\n    }\n    const move = active ? moves.get(tap) : null;\n    return {scene,local_state:{key,bid,selection},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}

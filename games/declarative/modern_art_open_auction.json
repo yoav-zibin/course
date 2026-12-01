@@ -1,0 +1,2529 @@
+{
+  "name": "Modern Art (Open Auction)",
+  "description": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+  "language": "en",
+  "allowed_player_counts": [
+    3,
+    4,
+    5
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+  "ui_instructions": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "bid": 0,
+          "cash": [
+            100,
+            100,
+            100
+          ],
+          "deck": [
+            43,
+            53,
+            16,
+            67,
+            39,
+            58,
+            34,
+            41,
+            12,
+            23,
+            0,
+            25,
+            45,
+            61,
+            30,
+            56,
+            2,
+            63,
+            55,
+            37,
+            40,
+            15,
+            27,
+            52,
+            11,
+            7,
+            36,
+            29,
+            1,
+            5,
+            50,
+            9,
+            42,
+            35,
+            47,
+            21,
+            46,
+            33,
+            69,
+            17,
+            20,
+            31,
+            68,
+            57,
+            10,
+            59
+          ],
+          "display": [],
+          "hands": [
+            [
+              26,
+              3,
+              60,
+              44,
+              64,
+              18,
+              22
+            ],
+            [
+              62,
+              48,
+              66,
+              19,
+              8,
+              14,
+              13,
+              51
+            ],
+            [
+              6,
+              49,
+              4,
+              28,
+              24,
+              54,
+              32,
+              65
+            ]
+          ],
+          "leader": -1,
+          "lot": 38,
+          "market": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "phase": 2,
+          "pop": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "queue": [],
+          "round": 0,
+          "seat": 1,
+          "seller": 0,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "bid": 0,
+          "cash": [
+            100,
+            100,
+            100
+          ],
+          "choices": [],
+          "display": [],
+          "hand": [
+            26,
+            3,
+            60,
+            44,
+            64,
+            18,
+            22
+          ],
+          "leader": -1,
+          "lot": 38,
+          "market": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "phase": 2,
+          "pop": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "round": 0,
+          "seat": 1,
+          "seller": 0,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "bid": 0,
+          "cash": [
+            100,
+            100,
+            100
+          ],
+          "choices": [
+            {
+              "pass": true
+            },
+            {
+              "bid": 1
+            },
+            {
+              "bid": 2
+            },
+            {
+              "bid": 3
+            },
+            {
+              "bid": 4
+            },
+            {
+              "bid": 5
+            },
+            {
+              "bid": 6
+            },
+            {
+              "bid": 7
+            },
+            {
+              "bid": 8
+            }
+          ],
+          "display": [],
+          "hand": [
+            62,
+            48,
+            66,
+            19,
+            8,
+            14,
+            13,
+            51
+          ],
+          "leader": -1,
+          "lot": 38,
+          "market": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "phase": 2,
+          "pop": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "round": 0,
+          "seat": 1,
+          "seller": 0,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "card": 38
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "bid": 0,
+          "cash": [
+            100,
+            100,
+            100
+          ],
+          "deck": [
+            43,
+            53,
+            16,
+            67,
+            39,
+            58,
+            34,
+            41,
+            12,
+            23,
+            0,
+            25,
+            45,
+            61,
+            30,
+            56,
+            2,
+            63,
+            55,
+            37,
+            40,
+            15,
+            27,
+            52,
+            11,
+            7,
+            36,
+            29,
+            1,
+            5,
+            50,
+            9,
+            42,
+            35,
+            47,
+            21,
+            46,
+            33,
+            69,
+            17,
+            20,
+            31,
+            68,
+            57,
+            10,
+            59
+          ],
+          "display": [],
+          "hands": [
+            [
+              38,
+              26,
+              3,
+              60,
+              44,
+              64,
+              18,
+              22
+            ],
+            [
+              62,
+              48,
+              66,
+              19,
+              8,
+              14,
+              13,
+              51
+            ],
+            [
+              6,
+              49,
+              4,
+              28,
+              24,
+              54,
+              32,
+              65
+            ]
+          ],
+          "leader": -1,
+          "lot": -1,
+          "market": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "phase": 0,
+          "pop": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "queue": [],
+          "round": 0,
+          "seat": 0,
+          "seller": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "bid": 0,
+          "cash": [
+            100,
+            100,
+            100
+          ],
+          "choices": [
+            {
+              "card": 38
+            },
+            {
+              "card": 26
+            },
+            {
+              "card": 3
+            },
+            {
+              "card": 60
+            },
+            {
+              "card": 44
+            },
+            {
+              "card": 64
+            },
+            {
+              "card": 18
+            },
+            {
+              "card": 22
+            }
+          ],
+          "display": [],
+          "hand": [
+            38,
+            26,
+            3,
+            60,
+            44,
+            64,
+            18,
+            22
+          ],
+          "leader": -1,
+          "lot": -1,
+          "market": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "phase": 0,
+          "pop": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 0,
+          "seat": 0,
+          "seller": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "bid": 0,
+          "cash": [
+            100,
+            100,
+            100
+          ],
+          "choices": [],
+          "display": [],
+          "hand": [
+            62,
+            48,
+            66,
+            19,
+            8,
+            14,
+            13,
+            51
+          ],
+          "leader": -1,
+          "lot": -1,
+          "market": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "phase": 0,
+          "pop": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 0,
+          "seat": 0,
+          "seller": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 23,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "bid": 0,
+          "cash": [
+            94,
+            94,
+            94
+          ],
+          "deck": [
+            43,
+            53,
+            16,
+            67,
+            39,
+            58,
+            34,
+            41,
+            12,
+            23,
+            0,
+            25,
+            45,
+            61,
+            30,
+            56,
+            2,
+            63,
+            55,
+            37,
+            40,
+            15,
+            27,
+            52,
+            11,
+            7,
+            36,
+            29,
+            1,
+            5,
+            50,
+            9,
+            42,
+            35,
+            47,
+            21,
+            46,
+            33,
+            69,
+            17,
+            20,
+            31,
+            68,
+            57,
+            10,
+            59
+          ],
+          "display": [],
+          "hands": [
+            [
+              3,
+              60,
+              44,
+              64,
+              18,
+              22
+            ],
+            [
+              66,
+              19,
+              8,
+              14,
+              13,
+              51
+            ],
+            [
+              4,
+              28,
+              24,
+              54,
+              32,
+              65
+            ]
+          ],
+          "leader": -1,
+          "lot": -1,
+          "market": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              38,
+              26
+            ],
+            [
+              62,
+              48
+            ],
+            [
+              6,
+              49
+            ]
+          ],
+          "phase": 0,
+          "pop": [
+            0,
+            2,
+            1,
+            2,
+            1
+          ],
+          "queue": [],
+          "round": 0,
+          "seat": 0,
+          "seller": 2,
+          "winners": []
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "bid": 0,
+          "cash": [
+            94,
+            94,
+            94
+          ],
+          "choices": [],
+          "display": [],
+          "hand": [
+            4,
+            28,
+            24,
+            54,
+            32,
+            65
+          ],
+          "leader": -1,
+          "lot": -1,
+          "market": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              38,
+              26
+            ],
+            [
+              62,
+              48
+            ],
+            [
+              6,
+              49
+            ]
+          ],
+          "phase": 0,
+          "pop": [
+            0,
+            2,
+            1,
+            2,
+            1
+          ],
+          "round": 0,
+          "seat": 0,
+          "seller": 2,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "bid": 0,
+          "cash": [
+            94,
+            94,
+            94
+          ],
+          "choices": [
+            {
+              "card": 3
+            },
+            {
+              "card": 60
+            },
+            {
+              "card": 44
+            },
+            {
+              "card": 64
+            },
+            {
+              "card": 18
+            },
+            {
+              "card": 22
+            }
+          ],
+          "display": [],
+          "hand": [
+            3,
+            60,
+            44,
+            64,
+            18,
+            22
+          ],
+          "leader": -1,
+          "lot": -1,
+          "market": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              38,
+              26
+            ],
+            [
+              62,
+              48
+            ],
+            [
+              6,
+              49
+            ]
+          ],
+          "phase": 0,
+          "pop": [
+            0,
+            2,
+            1,
+            2,
+            1
+          ],
+          "round": 0,
+          "seat": 0,
+          "seller": 2,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "bid": 3
+        },
+        "name": "intermediate move",
+        "other_player_id": "u1",
+        "player_id": "u3",
+        "state": {
+          "bid": 2,
+          "cash": [
+            94,
+            94,
+            97
+          ],
+          "deck": [
+            43,
+            53,
+            16,
+            67,
+            39,
+            58,
+            34,
+            41,
+            12,
+            23,
+            0,
+            25,
+            45,
+            61,
+            30,
+            56,
+            2,
+            63,
+            55,
+            37,
+            40,
+            15,
+            27,
+            52,
+            11,
+            7,
+            36,
+            29,
+            1,
+            5,
+            50,
+            9,
+            42,
+            35,
+            47,
+            21,
+            46,
+            33,
+            69,
+            17,
+            20,
+            31,
+            68,
+            57,
+            10,
+            59
+          ],
+          "display": [],
+          "hands": [
+            [
+              3,
+              60,
+              44,
+              64,
+              18,
+              22
+            ],
+            [
+              66,
+              19,
+              8,
+              14,
+              13,
+              51
+            ],
+            [
+              4,
+              28,
+              24,
+              54,
+              32,
+              65
+            ]
+          ],
+          "leader": 1,
+          "lot": 49,
+          "market": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              38,
+              26
+            ],
+            [
+              62,
+              48
+            ],
+            [
+              6
+            ]
+          ],
+          "phase": 2,
+          "pop": [
+            0,
+            2,
+            1,
+            2,
+            1
+          ],
+          "queue": [],
+          "round": 0,
+          "seat": 2,
+          "seller": 2,
+          "winners": []
+        },
+        "view_of_mover": {
+          "bid": 2,
+          "cash": [
+            94,
+            94,
+            97
+          ],
+          "choices": [
+            {
+              "pass": true
+            },
+            {
+              "bid": 3
+            },
+            {
+              "bid": 4
+            },
+            {
+              "bid": 5
+            },
+            {
+              "bid": 6
+            },
+            {
+              "bid": 7
+            },
+            {
+              "bid": 8
+            },
+            {
+              "bid": 9
+            },
+            {
+              "bid": 10
+            }
+          ],
+          "display": [],
+          "hand": [
+            4,
+            28,
+            24,
+            54,
+            32,
+            65
+          ],
+          "leader": 1,
+          "lot": 49,
+          "market": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              38,
+              26
+            ],
+            [
+              62,
+              48
+            ],
+            [
+              6
+            ]
+          ],
+          "phase": 2,
+          "pop": [
+            0,
+            2,
+            1,
+            2,
+            1
+          ],
+          "round": 0,
+          "seat": 2,
+          "seller": 2,
+          "winners": []
+        },
+        "view_of_other": {
+          "bid": 2,
+          "cash": [
+            94,
+            94,
+            97
+          ],
+          "choices": [],
+          "display": [],
+          "hand": [
+            3,
+            60,
+            44,
+            64,
+            18,
+            22
+          ],
+          "leader": 1,
+          "lot": 49,
+          "market": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "owned": [
+            [
+              38,
+              26
+            ],
+            [
+              62,
+              48
+            ],
+            [
+              6
+            ]
+          ],
+          "phase": 2,
+          "pop": [
+            0,
+            2,
+            1,
+            2,
+            1
+          ],
+          "round": 0,
+          "seat": 2,
+          "seller": 2,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 45,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u2": 0
+        },
+        "expected_state": {
+          "bid": 0,
+          "cash": [
+            161,
+            188,
+            138
+          ],
+          "deck": [
+            23,
+            0,
+            25,
+            45,
+            61,
+            30,
+            56,
+            2,
+            63,
+            55,
+            37,
+            40,
+            15,
+            27,
+            52,
+            11,
+            7,
+            36,
+            29,
+            1,
+            5,
+            50,
+            9,
+            42,
+            35,
+            47,
+            21,
+            46,
+            33,
+            69,
+            17,
+            20,
+            31,
+            68,
+            57,
+            10,
+            59
+          ],
+          "display": [],
+          "hands": [
+            [
+              64,
+              18,
+              22,
+              43,
+              53,
+              16
+            ],
+            [
+              8,
+              14,
+              13,
+              51,
+              67,
+              39,
+              58
+            ],
+            [
+              24,
+              54,
+              32,
+              65,
+              34,
+              41,
+              12
+            ]
+          ],
+          "leader": -1,
+          "lot": -1,
+          "market": [
+            20,
+            30,
+            10,
+            30,
+            30
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "phase": 0,
+          "pop": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "queue": [],
+          "round": 2,
+          "seat": 1,
+          "seller": 0,
+          "winners": [
+            1
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "bid": 0,
+          "cash": [
+            161,
+            188,
+            138
+          ],
+          "choices": [],
+          "display": [],
+          "hand": [
+            64,
+            18,
+            22,
+            43,
+            53,
+            16
+          ],
+          "leader": -1,
+          "lot": -1,
+          "market": [
+            20,
+            30,
+            10,
+            30,
+            30
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "phase": 0,
+          "pop": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 2,
+          "seat": 1,
+          "seller": 0,
+          "winners": [
+            1
+          ]
+        },
+        "expected_view_of_other": {
+          "bid": 0,
+          "cash": [
+            161,
+            188,
+            138
+          ],
+          "choices": [
+            {
+              "card": 8
+            },
+            {
+              "card": 14
+            },
+            {
+              "card": 13
+            },
+            {
+              "card": 51
+            },
+            {
+              "card": 67
+            },
+            {
+              "card": 39
+            },
+            {
+              "card": 58
+            }
+          ],
+          "display": [],
+          "hand": [
+            8,
+            14,
+            13,
+            51,
+            67,
+            39,
+            58
+          ],
+          "leader": -1,
+          "lot": -1,
+          "market": [
+            20,
+            30,
+            10,
+            30,
+            30
+          ],
+          "owned": [
+            [],
+            [],
+            []
+          ],
+          "phase": 0,
+          "pop": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 2,
+          "seat": 1,
+          "seller": 0,
+          "winners": [
+            1
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "card": 44
+        },
+        "name": "terminal move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "bid": 0,
+          "cash": [
+            141,
+            128,
+            108
+          ],
+          "deck": [
+            23,
+            0,
+            25,
+            45,
+            61,
+            30,
+            56,
+            2,
+            63,
+            55,
+            37,
+            40,
+            15,
+            27,
+            52,
+            11,
+            7,
+            36,
+            29,
+            1,
+            5,
+            50,
+            9,
+            42,
+            35,
+            47,
+            21,
+            46,
+            33,
+            69,
+            17,
+            20,
+            31,
+            68,
+            57,
+            10,
+            59
+          ],
+          "display": [],
+          "hands": [
+            [
+              44,
+              64,
+              18,
+              22,
+              43,
+              53,
+              16
+            ],
+            [
+              8,
+              14,
+              13,
+              51,
+              67,
+              39,
+              58
+            ],
+            [
+              24,
+              54,
+              32,
+              65,
+              34,
+              41,
+              12
+            ]
+          ],
+          "leader": -1,
+          "lot": -1,
+          "market": [
+            0,
+            20,
+            10,
+            30,
+            0
+          ],
+          "owned": [
+            [
+              60
+            ],
+            [
+              66,
+              19
+            ],
+            [
+              4,
+              28
+            ]
+          ],
+          "phase": 0,
+          "pop": [
+            1,
+            1,
+            0,
+            1,
+            2
+          ],
+          "queue": [],
+          "round": 1,
+          "seat": 0,
+          "seller": 2,
+          "winners": []
+        },
+        "view_of_mover": {
+          "bid": 0,
+          "cash": [
+            141,
+            128,
+            108
+          ],
+          "choices": [
+            {
+              "card": 44
+            },
+            {
+              "card": 64
+            },
+            {
+              "card": 18
+            },
+            {
+              "card": 22
+            },
+            {
+              "card": 43
+            },
+            {
+              "card": 53
+            },
+            {
+              "card": 16
+            }
+          ],
+          "display": [],
+          "hand": [
+            44,
+            64,
+            18,
+            22,
+            43,
+            53,
+            16
+          ],
+          "leader": -1,
+          "lot": -1,
+          "market": [
+            0,
+            20,
+            10,
+            30,
+            0
+          ],
+          "owned": [
+            [
+              60
+            ],
+            [
+              66,
+              19
+            ],
+            [
+              4,
+              28
+            ]
+          ],
+          "phase": 0,
+          "pop": [
+            1,
+            1,
+            0,
+            1,
+            2
+          ],
+          "round": 1,
+          "seat": 0,
+          "seller": 2,
+          "winners": []
+        },
+        "view_of_other": {
+          "bid": 0,
+          "cash": [
+            141,
+            128,
+            108
+          ],
+          "choices": [],
+          "display": [],
+          "hand": [
+            8,
+            14,
+            13,
+            51,
+            67,
+            39,
+            58
+          ],
+          "leader": -1,
+          "lot": -1,
+          "market": [
+            0,
+            20,
+            10,
+            30,
+            0
+          ],
+          "owned": [
+            [
+              60
+            ],
+            [
+              66,
+              19
+            ],
+            [
+              4,
+              28
+            ]
+          ],
+          "phase": 0,
+          "pop": [
+            1,
+            1,
+            0,
+            1,
+            2
+          ],
+          "round": 1,
+          "seat": 0,
+          "seller": 2,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u2"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "card": {
+              "maximum": 69,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "card"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bid": {
+              "maximum": 5000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "bid"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "pass": {
+              "const": true
+            }
+          },
+          "required": [
+            "pass"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bid": {
+          "maximum": 5000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cash": {
+          "items": {
+            "maximum": 5000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "deck": {
+          "items": {
+            "maximum": 69,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 70,
+          "type": "array"
+        },
+        "display": {
+          "items": {
+            "maximum": 69,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "hands": {
+          "items": {
+            "items": {
+              "maximum": 69,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 70,
+            "type": "array"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "leader": {
+          "maximum": 4,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "lot": {
+          "maximum": 69,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "market": {
+          "items": {
+            "maximum": 120,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "owned": {
+          "items": {
+            "items": {
+              "maximum": 69,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 70,
+            "type": "array"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "phase": {
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pop": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "queue": {
+          "items": {
+            "maximum": 69,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "round": {
+          "maximum": 4,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seller": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "winners",
+        "owned",
+        "cash",
+        "market",
+        "pop",
+        "display",
+        "round",
+        "seller",
+        "bid",
+        "leader",
+        "lot",
+        "phase",
+        "hands",
+        "deck",
+        "queue"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bid": {
+          "maximum": 5000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cash": {
+          "items": {
+            "maximum": 5000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "choices": {
+          "items": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 69,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "card"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "bid": {
+                    "maximum": 5000,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "bid"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "pass": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "pass"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 70,
+          "type": "array"
+        },
+        "display": {
+          "items": {
+            "maximum": 69,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "hand": {
+          "items": {
+            "maximum": 69,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 70,
+          "type": "array"
+        },
+        "leader": {
+          "maximum": 4,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "lot": {
+          "maximum": 69,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "market": {
+          "items": {
+            "maximum": 120,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "owned": {
+          "items": {
+            "items": {
+              "maximum": 69,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 70,
+            "type": "array"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "phase": {
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pop": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "round": {
+          "maximum": 4,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seller": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "winners",
+        "owned",
+        "cash",
+        "market",
+        "pop",
+        "display",
+        "round",
+        "seller",
+        "bid",
+        "leader",
+        "lot",
+        "phase",
+        "hand",
+        "choices"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.</p>",
+    "text": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "server_code": "const art=\"modern-art\"===\"modern-art\";\nconst category=c=>c%5;\nconst value=c=>1+Math.floor(c/5)%3;\nfunction finish(s,ctx){\n const n=s.cash.length;\n let scores=s.cash;\n if(!art){\n scores=Array(n).fill(0);\n for(let k=0;k<5;k++){\n const vals=s.owned.map(h=>h.filter(c=>category(c)===k).reduce((a,c)=>a+value(c),0));\n const best=Math.max(...vals);\n if(best)scores[vals.indexOf(best)]+=s.market[k];\n }\n }\n s.winners=scores.flatMap((v,i)=>v===Math.max(...scores)?[i]:[]);\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false),w=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p))),paid=w.length?w:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nfunction closeRound(s,ctx){\n const top=[0,1,2,3,4].filter(k=>s.pop[k]).sort((a,b)=>s.pop[b]-s.pop[a]||a-b).slice(0,3);\n top.forEach((k,i)=>s.market[k]+=30-i*10);\n s.owned.forEach((cards,i)=>{s.cash[i]+=cards.reduce((sum,c)=>sum+(top.includes(category(c))?s.market[category(c)]:0),0);});\n s.round++;s.pop.fill(0);s.owned=s.owned.map(()=>[]);\n if(s.round===2)return finish(s,ctx);\n const n=s.cash.length;\n s.hands=s.hands.map(h=>[...h,...s.deck.splice(0,Math.min(3,Math.floor(s.deck.length/n)))]);\n if(s.hands.every(h=>!h.length))return finish(s,ctx);\n return null;\n}\nfunction legal(s){\n const i=s.seat;\n if(s.phase===0)return s.hands[i].map(card=>({card}));\n if(s.phase===1)return s.display.map(card=>({card}));\n const out=[{pass:true}];\n for(let bid=s.bid+1;bid<=Math.min(s.cash[i],s.bid+8);bid++)out.push({bid});\n return out;\n}\nconst game={\n newMatch(ctx){\n const n=ctx.players.length;\n const deck=Array.from({length:art?70:60},(_,i)=>i);\n for(let i=deck.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n const state={deck,hands:ctx.players.map(()=>art?deck.splice(0,8):[]),owned:ctx.players.map(()=>[]),cash:Array(n).fill(art?100:8),market:Array(5).fill(art?0:3),pop:Array(5).fill(0),display:art?[]:deck.splice(0,n+1),queue:[],round:0,seat:0,seller:0,bid:0,leader:-1,lot:-1,phase:art?0:1,winners:[]};\n return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n if(!m||s.winners.length||ctx.players[s.seat].id!==id||!legal(s).some(o=>Object.keys(m).length===1&&Object.keys(o).every(k=>m[k]===o[k])))throw new InvalidMove(\"Choose a legal move on your turn.\");\n const n=s.cash.length,i=s.seat;\n const state={...s,deck:[...s.deck],hands:s.hands.map(h=>[...h]),owned:s.owned.map(h=>[...h]),cash:[...s.cash],market:[...s.market],pop:[...s.pop],display:[...s.display],queue:[...s.queue],seat:(i+1)%n};\n if(s.phase===0){\n state.seller=i;state.hands[i]=s.hands[i].filter(c=>c!==m.card);\n state.pop[category(m.card)]++;\n if(state.pop[category(m.card)]===3){\n const end=closeRound(state,ctx);if(end)return end;\n while(!state.hands[state.seat].length)state.seat=(state.seat+1)%n;\n }else{state.lot=m.card;state.phase=2;state.bid=0;state.leader=-1;}\n }else if(s.phase===1){\n state.display=state.display.filter(c=>c!==m.card);\n state.owned[i].push(m.card);state.cash[i]+=value(m.card);\n if(state.display.length===1){\n state.queue.push(state.display.pop());\n state.round++;\n if(state.round===4){state.phase=2;state.seller=i;state.lot=state.queue.shift();}\n else state.display=state.deck.splice(0,n+1);\n }\n }else{\n if(m.bid!==undefined){state.bid=m.bid;state.leader=i;}\n if(i===s.seller){\n const buyer=state.leader;\n if(buyer>=0){\n state.cash[buyer]-=state.bid;state.owned[buyer].push(s.lot);\n if(art&&buyer!==s.seller)state.cash[s.seller]+=state.bid;\n }\n state.bid=0;state.leader=-1;state.lot=-1;\n if(art){\n state.phase=0;\n if(state.hands.every(h=>!h.length)){const end=closeRound(state,ctx);if(end)return end;}\n while(!state.hands[state.seat].length)state.seat=(state.seat+1)%n;\n }else{\n if(!state.queue.length)return finish(state,ctx);\n state.lot=state.queue.shift();state.seller=i;\n }\n }\n }\n return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){const {deck,hands,queue,owned,...pub}=s,i=ctx.players.findIndex(p=>p.id===id);return {...pub,hand:hands[i]??[],owned:art?owned:(i>=0?[owned[i]]:[]),choices:i===s.seat?legal(s):[]};},\n computerMove(s){const opts=legal(s);if(s.phase!==2)return opts[0];return opts.find(m=>m.bid===s.bid+1&&m.bid<=(art?12:5))??opts[0];},\n randomMove(s){return s.phase===2?{pass:true}:this.computerMove(s); }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "الفن الحديث (مزاد مفتوح)",
+      "short_description": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "game_logic_rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "game_ui_rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "tutorial_strings": {
+        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+      },
+      "client_strings": {
+        "bid": "زايد بمبلغ {number}",
+        "cards": "البطاقات: {cards}",
+        "pass": "مرر",
+        "pile": "الكومة: {cards}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "title": "الفن الحديث (مزاد مفتوح)",
+        "turn": "دور {name}",
+        "winners": "الفائز: {names}",
+        "board_draw": "تعادل",
+        "activity_turn": "دور {name}",
+        "chips": "الرقائق {n}",
+        "points": "النقاط {n}",
+        "balance": "الرصيد {n}",
+        "offer_amount": "المزايدة {n}",
+        "choose_bid": "اختر مبلغ المزايدة",
+        "minimum_bid": "أقل زيادة · {n}",
+        "choose_note": "اختر ورقة النقد {n}",
+        "chips_on_card": "الرقائق على البطاقة · {n}",
+        "deck_left": "المتبقي · {n}",
+        "row_label": "الصف {n}",
+        "final_round": "الجولة الأخيرة",
+        "property_sale": "العقارات المعروضة في المزاد",
+        "property_checks": "الشيكات المتاحة",
+        "own_cards": "أوراقك",
+        "discard_luxury": "اختر بطاقة رفاهية للتخلص منها",
+        "discard_card": "تخلص من البطاقة {n}",
+        "day": "الجولة {n}",
+        "offer_art": "اعرض اللوحة {card}"
+      }
+    },
+    "de": {
+      "display_name": "Moderne Kunst (Offene Auktion)",
+      "short_description": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "game_logic_rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "game_ui_rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "tutorial_strings": {
+        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+      },
+      "client_strings": {
+        "bid": "{number} bieten",
+        "cards": "Karten: {cards}",
+        "pass": "Passen",
+        "pile": "Stapel: {cards}",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "title": "Moderne Kunst (Offene Auktion)",
+        "turn": "{name} ist am Zug",
+        "winners": "Gewonnen: {names}",
+        "board_draw": "Unentschieden",
+        "activity_turn": "{name} ist am Zug",
+        "chips": "Chips {n}",
+        "points": "Punkte {n}",
+        "balance": "Guthaben {n}",
+        "offer_amount": "Gebot {n}",
+        "choose_bid": "Wähle die Gebotshöhe",
+        "minimum_bid": "Mindesterhöhung · {n}",
+        "choose_note": "Schein {n} wählen",
+        "chips_on_card": "Chips auf der Karte · {n}",
+        "deck_left": "Übrig · {n}",
+        "row_label": "Reihe {n}",
+        "final_round": "Letzte Runde",
+        "property_sale": "Immobilien zur Auktion",
+        "property_checks": "Ausliegende Schecks",
+        "own_cards": "Deine Karten",
+        "discard_luxury": "Wähle einen Luxus zum Ablegen",
+        "discard_card": "Karte {n} ablegen",
+        "day": "Runde {n}",
+        "offer_art": "Gemälde {card} anbieten"
+      }
+    },
+    "es": {
+      "display_name": "Arte moderno (Subasta abierta)",
+      "short_description": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "game_logic_rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "game_ui_rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "tutorial_strings": {
+        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+      },
+      "client_strings": {
+        "bid": "Pujar {number}",
+        "cards": "Cartas: {cards}",
+        "pass": "Pasar",
+        "pile": "Pila: {cards}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "title": "Arte moderno (Subasta abierta)",
+        "turn": "Turno de {name}",
+        "winners": "Gana: {names}",
+        "board_draw": "Empate",
+        "activity_turn": "Turno de {name}",
+        "chips": "Fichas {n}",
+        "points": "Puntos {n}",
+        "balance": "Saldo {n}",
+        "offer_amount": "Puja {n}",
+        "choose_bid": "Elige el importe de la puja",
+        "minimum_bid": "Subida mínima · {n}",
+        "choose_note": "Seleccionar billete {n}",
+        "chips_on_card": "Fichas en la carta · {n}",
+        "deck_left": "Restantes · {n}",
+        "row_label": "Fila {n}",
+        "final_round": "Última ronda",
+        "property_sale": "Propiedades en subasta",
+        "property_checks": "Cheques en juego",
+        "own_cards": "Tus cartas",
+        "discard_luxury": "Elige un lujo para descartar",
+        "discard_card": "Descartar carta {n}",
+        "day": "Ronda {n}",
+        "offer_art": "Ofrecer cuadro {card}"
+      }
+    },
+    "fr": {
+      "display_name": "Art moderne (Enchères ouvertes)",
+      "short_description": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "game_logic_rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "game_ui_rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "tutorial_strings": {
+        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+      },
+      "client_strings": {
+        "bid": "Offrir {number}",
+        "cards": "Cartes : {cards}",
+        "pass": "Passer",
+        "pile": "Pile : {cards}",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "title": "Art moderne (Enchères ouvertes)",
+        "turn": "Tour de {name}",
+        "winners": "Victoire : {names}",
+        "board_draw": "Match nul",
+        "activity_turn": "À {name} de jouer",
+        "chips": "Jetons {n}",
+        "points": "Points {n}",
+        "balance": "Solde {n}",
+        "offer_amount": "Offre {n}",
+        "choose_bid": "Choisissez le montant de l’offre",
+        "minimum_bid": "Relance minimale · {n}",
+        "choose_note": "Sélectionner le billet {n}",
+        "chips_on_card": "Jetons sur la carte · {n}",
+        "deck_left": "Restants · {n}",
+        "row_label": "Rangée {n}",
+        "final_round": "Dernière manche",
+        "property_sale": "Biens aux enchères",
+        "property_checks": "Chèques à gagner",
+        "own_cards": "Vos cartes",
+        "discard_luxury": "Choisissez un luxe à défausser",
+        "discard_card": "Défausser la carte {n}",
+        "day": "Manche {n}",
+        "offer_art": "Mettre en vente le tableau {card}"
+      }
+    },
+    "hi": {
+      "display_name": "आधुनिक कला (खुली नीलामी)",
+      "short_description": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "game_logic_rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "game_ui_rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "tutorial_strings": {
+        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+      },
+      "client_strings": {
+        "bid": "{number} की बोली",
+        "cards": "पत्ते: {cards}",
+        "pass": "पास",
+        "pile": "ढेर: {cards}",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "title": "आधुनिक कला (खुली नीलामी)",
+        "turn": "{name} की बारी",
+        "winners": "विजेता: {names}",
+        "board_draw": "बराबरी",
+        "activity_turn": "{name} की बारी",
+        "chips": "चिप {n}",
+        "points": "अंक {n}",
+        "balance": "शेष {n}",
+        "offer_amount": "बोली {n}",
+        "choose_bid": "बोली की राशि चुनें",
+        "minimum_bid": "न्यूनतम बढ़ोतरी · {n}",
+        "choose_note": "{n} का नोट चुनें",
+        "chips_on_card": "पत्ते पर चिप · {n}",
+        "deck_left": "शेष · {n}",
+        "row_label": "पंक्ति {n}",
+        "final_round": "अंतिम दौर",
+        "property_sale": "नीलामी में संपत्तियाँ",
+        "property_checks": "उपलब्ध चेक",
+        "own_cards": "आपके पत्ते",
+        "discard_luxury": "त्यागने के लिए विलासिता चुनें",
+        "discard_card": "पत्ता {n} त्यागें",
+        "day": "दौर {n}",
+        "offer_art": "चित्र {card} पेश करें"
+      }
+    },
+    "pt": {
+      "display_name": "Arte moderna (Leilão aberto)",
+      "short_description": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "game_logic_rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "game_ui_rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "tutorial_strings": {
+        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+      },
+      "client_strings": {
+        "bid": "Oferecer {number}",
+        "cards": "Cartas: {cards}",
+        "pass": "Passar",
+        "pile": "Pilha: {cards}",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "title": "Arte moderna (Leilão aberto)",
+        "turn": "Vez de {name}",
+        "winners": "Vitória: {names}",
+        "board_draw": "Empate",
+        "activity_turn": "Vez de {name}",
+        "chips": "Fichas {n}",
+        "points": "Pontos {n}",
+        "balance": "Saldo {n}",
+        "offer_amount": "Lance {n}",
+        "choose_bid": "Escolha o valor do lance",
+        "minimum_bid": "Aumento mínimo · {n}",
+        "choose_note": "Selecionar nota {n}",
+        "chips_on_card": "Fichas na carta · {n}",
+        "deck_left": "Restantes · {n}",
+        "row_label": "Fila {n}",
+        "final_round": "Última rodada",
+        "property_sale": "Imóveis em leilão",
+        "property_checks": "Cheques em jogo",
+        "own_cards": "Suas cartas",
+        "discard_luxury": "Escolha um luxo para descartar",
+        "discard_card": "Descartar carta {n}",
+        "day": "Rodada {n}",
+        "offer_art": "Oferecer quadro {card}"
+      }
+    },
+    "zh": {
+      "display_name": "现代艺术（公开拍卖）",
+      "short_description": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "game_logic_rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "game_ui_rules": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+      "tutorial_strings": {
+        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+      },
+      "client_strings": {
+        "bid": "出价 {number}",
+        "cards": "手牌：{cards}",
+        "pass": "退出竞拍",
+        "pile": "牌堆：{cards}",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "title": "现代艺术（公开拍卖）",
+        "turn": "轮到 {name}",
+        "winners": "获胜：{names}",
+        "board_draw": "平局",
+        "activity_turn": "轮到 {name}",
+        "chips": "筹码 {n}",
+        "points": "分数 {n}",
+        "balance": "余额 {n}",
+        "offer_amount": "出价 {n}",
+        "choose_bid": "选择出价金额",
+        "minimum_bid": "最低加价 · {n}",
+        "choose_note": "选择面额 {n}",
+        "chips_on_card": "牌上筹码 · {n}",
+        "deck_left": "剩余 · {n}",
+        "row_label": "第 {n} 行",
+        "final_round": "最后一轮",
+        "property_sale": "待拍卖房产",
+        "property_checks": "待争夺支票",
+        "own_cards": "你的手牌",
+        "discard_luxury": "选择要弃掉的奢侈品",
+        "discard_card": "弃掉第 {n} 张牌",
+        "day": "第 {n} 轮",
+        "offer_art": "拍卖画作 {card}"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-modern_art_open_auction",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 650,
+      "height": 530
+    },
+    "boards": [
+      {
+        "id": "table",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 650,
+        "height": 530,
+        "color": "#213e39",
+        "line_color": "#436d5f"
+      },
+      {
+        "id": "scoreboard",
+        "kind": "zone",
+        "x": 13,
+        "y": 98,
+        "width": 624,
+        "height": 154,
+        "color": "#2d5147",
+        "line_color": "#446f61"
+      }
+    ],
+    "piece_types": {
+      "color_0": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#e4b881",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_1": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#a2d5c9",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_2": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#eda2a0",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_3": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#c5aff2",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_4": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#88cce4",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_5": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#e6db8e",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_6": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#b7d290",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_7": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#e8cbe0",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "color_8": {
+        "shape": "rect",
+        "width": 46,
+        "height": 52,
+        "color": "#eff4eb",
+        "font_size": 17,
+        "text_color": "#231f27"
+      },
+      "small_color_0": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#e4b881",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_1": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#a2d5c9",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_2": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#eda2a0",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_3": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#c5aff2",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_4": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#88cce4",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_5": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#e6db8e",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_6": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#b7d290",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_7": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#e8cbe0",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "small_color_8": {
+        "shape": "rect",
+        "width": 32,
+        "height": 33,
+        "color": "#eff4eb",
+        "font_size": 14,
+        "text_color": "#231f27"
+      },
+      "card": {
+        "shape": "rect",
+        "width": 48,
+        "height": 55,
+        "color": "#f2d9af",
+        "font_size": 28,
+        "text_color": "#231f27"
+      },
+      "note": {
+        "shape": "rect",
+        "width": 47,
+        "height": 46,
+        "color": "#c6dec0",
+        "font_size": 28,
+        "text_color": "#231f27"
+      },
+      "lot_card": {
+        "shape": "rect",
+        "width": 102,
+        "height": 126,
+        "color": "#f2d09a",
+        "font_size": 60,
+        "text_color": "#231f27"
+      }
+    },
+    "strings": {
+      "title": "Modern Art (Open Auction)",
+      "bid": "Bid {number}",
+      "pass": "Pass",
+      "cards": "Cards: {cards}",
+      "pile": "Pile: {cards}",
+      "turn": "Player {name}'s turn",
+      "winners": "{names} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "board_draw": "Draw",
+      "activity_turn": "{name} to act",
+      "chips": "Chips {n}",
+      "points": "Points {n}",
+      "balance": "Balance {n}",
+      "offer_amount": "Bid {n}",
+      "choose_bid": "Choose bid amount",
+      "minimum_bid": "Minimum raise · {n}",
+      "choose_note": "Select note {n}",
+      "chips_on_card": "Chips on card · {n}",
+      "deck_left": "Remaining · {n}",
+      "row_label": "Row {n}",
+      "final_round": "Final round",
+      "property_sale": "Properties up for auction",
+      "property_checks": "Checks up for grabs",
+      "own_cards": "Your cards",
+      "discard_luxury": "Choose a luxury to discard",
+      "discard_card": "Discard card {n}",
+      "day": "Round {n}",
+      "offer_art": "Offer painting {card}"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"art\", \"notes\": [1, 2, 3, 4, 6, 8, 10, 12, 15, 20, 25], \"symbols\": [\"◆\", \"●\", \"▲\", \"■\", \"✦\", \"⬟\", \"✚\", \"+2\", \"★\"]};\nconst WORDS = {\"title\": \"Modern Art (Open Auction)\", \"bid\": \"Bid {number}\", \"pass\": \"Pass\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_draw\": \"Draw\", \"activity_turn\": \"{name} to act\", \"chips\": \"Chips {n}\", \"points\": \"Points {n}\", \"balance\": \"Balance {n}\", \"offer_amount\": \"Bid {n}\", \"choose_bid\": \"Choose bid amount\", \"minimum_bid\": \"Minimum raise · {n}\", \"choose_note\": \"Select note {n}\", \"chips_on_card\": \"Chips on card · {n}\", \"deck_left\": \"Remaining · {n}\", \"row_label\": \"Row {n}\", \"final_round\": \"Final round\", \"property_sale\": \"Properties up for auction\", \"property_checks\": \"Checks up for grabs\", \"own_cards\": \"Your cards\", \"discard_luxury\": \"Choose a luxury to discard\", \"discard_card\": \"Discard card {n}\", \"day\": \"Round {n}\", \"offer_art\": \"Offer painting {card}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event;\n    const tap = event?.type === 'tap' ? event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const noThanks = mode === 'thanks';\n    const color = mode === 'colors';\n    const property = mode === 'property';\n    const society = mode === 'society';\n    const cargo = mode === 'cargo';\n    const art = mode === 'art';\n    const over = state.status === 'over' || view.winners.length > 0;\n    const active = !over && !state.replay && state.status === 'ongoing' && state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat;\n    let selection = key === previous?.key ? previous.selection : 0;\n    let bid = key === previous?.key ? previous.bid : null;\n    if (event?.type === 'change' && event.id === 'bid') bid = Number(event.value);\n    if (active && society && /^note_\\d+$/.test(tap)) selection ^= 1 << Number(tap.slice(5));\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color = '#f7ead5') =>\n      scene.labels.push({id,text,x,y,font_size,color});\n    const tile = (id,type,x,y,text,selected = false) =>\n      scene.pieces.push({id,type,board:'table',position:{x,y},text,selected});\n    const control = (id,label,move,disabled = false) => {\n      scene.controls.push({id,kind:'button',label,disabled});\n      if (move && !disabled) moves.set(id,move);\n    };\n    const cardTarget = (id,x,y,aria_label,move,width = 45) => {\n      scene.targets.push({id,board:'table',position:{x,y},color:'#fde6a364',aria_label,\n        hit_area:{x:-width/2,y:-28,width,height:56}});\n      if (move) moves.set(id,move);\n    };\n    const winnerNames = view.winners.map(i => names[i]).join(' · ');\n    label('heading',t('title'),25,17,33);\n    label('turn_status',over ? (winnerNames ? t(noThanks ? 'winner' : 'winners',{names:winnerNames}) : t('board_draw')) :\n      t('activity_turn',{name:names[view.seat]}),25,62,19,'#bce0c9');\n    const totals = noThanks ? view.chips : color ? view.scores : property ? view.coins : view.cash;\n    names.forEach((name,i) => {\n      const x = 25 + (i%3)*210, y = 110 + Math.floor(i/3)*51;\n      const total = totals[i];\n      const extra = view.offers?.[i] ?? 0;\n      label('player_' + i,name,x,y,16,i === view.seat && !over ? '#ffd58e' : '#e8deca');\n      const balance = total == null || total < 0 ? '' : t(noThanks ? 'chips' : color ? 'points' : 'balance',{n:total});\n      label('total_' + i,[balance,extra ? t('offer_amount',{n:extra}) : ''].filter(Boolean).join(' · '),x,y+20,14,'#bce0c9');\n    });\n    const cards = (items,id,y,format,start = 64,step = 60) => items.forEach((card,i) => {\n      const style = format(card);\n      tile(id + '_' + i,style.type ?? 'card',start+(i%9)*step,y+Math.floor(i/9)*58,style.text);\n    });\n    const numericBid = (min,max) => {\n      if (!active || min > max) return;\n      const offer = Number.isInteger(bid) && bid >= min && bid <= max ? bid : min;\n      scene.controls.push({id:'bid',kind:'number',min,max,step:1,label:t('choose_bid'),value:offer});\n      control('submit_bid',t('bid',{number:offer}),{bid:offer});\n    };\n\n    if (noThanks) {\n      const amount = view.card;\n      if (amount) {\n        tile('lot','lot_card',311,360,String(amount));\n        label('lot_offer',t('chips_on_card',{n:view.offer}),25,288,18,'#ffe0a3');\n        label('reserve',t('deck_left',{n:view.left}),25,321,16,'#bce0c9');\n      }\n      view.cards.forEach((group,i) => {\n        const values = group.slice().sort((a,b)=>a-b).join(', ');\n        label('collection_' + i,names[i]+' · '+(values || '—'),25,483+i*23,15);\n      });\n      if (active) {\n        control('take',t('take'),{choice:'take'});\n        control('pass',t('skip'),{choice:'pass'},view.chips[view.seat] <= 0);\n      }\n    } else if (color) {\n      if (view.pending !== null) tile('picked','color_' + view.pending,576,278,BOARD.symbols[view.pending]);\n      label('reserve',t('deck_left',{n:view.remaining}),25,276,17,'#bce0c9');\n      if (view.final && !over) label('final',t('final_round'),264,276,16,'#ffd58e');\n      view.rows.forEach((row,i) => {\n        const y = 337+i*59;\n        label('row_' + i,t('row_label',{n:i+1}),26,y-11,16);\n        if (row === null) return;\n        cards(row,'row_card_'+i,y,card => ({type:'color_'+card,text:BOARD.symbols[card]}),230,62);\n        const option = active && view.choices.find(move => move.place === i || move.take === i);\n        if (option) control('row_action_' + i,t('place' in option ? 'placeCard':'takeRow',{number:i+1}),option);\n      });\n      if (active && view.choices.some(move => move.draw)) control('draw',t('drawCard'),{draw:true});\n    } else if (property) {\n      label('lot_heading',t(view.phase === 0 ? 'property_sale' : 'property_checks'),25,286,20,'#ffe0a3');\n      cards(view.market,'market',354,card=>({text:String(card)}));\n      if (view.hand.length) {\n        label('own_heading',t('own_cards'),25,417,19,'#ffe0a3');\n        cards(view.hand,'own',476,card=>({text:String(card)}));\n      }\n      if (view.phase === 0) {\n        numericBid(Math.max(...view.offers)+1,view.coins[view.seat]);\n        if (active) control('pass',t('pass'),{pass:true});\n      } else if (active) view.hand.forEach((card,i) =>\n        cardTarget('sell_'+card,64+i%9*60,476+Math.floor(i/9)*58,t('sell',{number:card}),{sell:card}));\n    } else if (society) {\n      if (view.faux) label('discard_label',t('discard_luxury'),25,276,18,'#ffe0a3');\n      else {\n        const luxury = view.card <= 10 ? String(view.card) : ['×2','×2','×2','÷2','−5','×'][view.card-11];\n        tile('lot','lot_card',319,341,luxury ?? '·');\n        label('high',t('offer_amount',{n:view.high}),25,281,18,'#ffe0a3');\n      }\n      const show = view.faux ? view.owned[view.seat].filter(card => card >= 1 && card <= 10) : view.hand;\n      show.forEach((card,i) => {\n        const index = BOARD.notes.indexOf(card);\n        const x = 43 + i*53, y = 477;\n        const id = view.faux ? 'discard_' + card : 'note_' + index;\n        tile('held_' + i,'note',x,y,String(card),!!(selection & (1<<index)) && !view.faux);\n        if (active) cardTarget(id,x,y,t(view.faux ? 'discard_card' : 'choose_note',{n:card}),\n          view.faux ? {discard:card} : null,46);\n      });\n      if (active && !view.faux) {\n        const sum = bits => BOARD.notes.reduce((total,n,i)=>bits & (1<<i) ? total+n : total,0);\n        const total = view.bid + sum(selection);\n        const available = view.hand.reduce((mask,n)=>mask | 1<<BOARD.notes.indexOf(n),0);\n        let best = null;\n        for (let bits = available; bits; bits = (bits-1)&available) {\n          const offer = view.bid + sum(bits);\n          if (offer > view.high && (best === null || offer < best.offer)) best = {bits,offer};\n        }\n        control('submit_notes',t('bid',{number:total}),{bid:selection},total <= view.high);\n        if (best !== null) control('minimum_bid',t('minimum_bid',{n:best.offer}),{bid:best.bits});\n        control('pass',t('pass'),{pass:true});\n      }\n    } else if (cargo) {\n      const format = card => ({type:'color_'+Math.floor(card/7),text:card === 35 ? '10' : String(Math.min(5,card%7))});\n      label('day',t('day',{n:view.day+1}),25,238,18,'#ffe0a3');\n      label('reserve',t('deck_left',{n:view.remaining}),194,238,16,'#bce0c9');\n      cards(view.lot,'lot',319,format);\n      view.ships.forEach((ship,i) => {\n        const y = 390+i*39;\n        label('ship_name_'+i,names[i],25,y-10,15);\n        ship.forEach((card,j) => tile('ship_'+i+'_'+j,'small_'+format(card).type,220+j*57,y,format(card).text));\n      });\n      if (view.phase === 0 && active) {\n        if (view.remaining && view.lot.length < view.maxLot) control('draw',t('drawCargo'),{draw:true});\n        if (view.lot.length) control('auction',t('auctionCargo'),{sell:true});\n      } else if (active) {\n        if (view.ships[view.seat].length+view.lot.length<=5) numericBid(view.bid+1,view.cash[view.seat]);\n        control('pass',t('pass'),{pass:true});\n      }\n    } else if (art) {\n      const format = card => ({type:'color_'+card%5,text:BOARD.symbols[card%5]+(1+Math.floor(card/5)%3)});\n      label('round',t('day',{n:view.round+1}),25,239,18,'#ffe0a3');\n      if (view.lot >= 0 && view.phase === 2) cards([view.lot],'lot',315,format);\n      view.pop.forEach((n,i) => label('artist_'+i,BOARD.symbols[i]+' '+n+' · '+view.market[i],28+i*120,366,17));\n      if (view.hand.length) cards(view.hand,'hand',461,format);\n      if (active) for (const option of view.choices) {\n        if (option.card !== undefined) {\n          const i = view.hand.indexOf(option.card);\n          if (i >= 0) cardTarget('card_'+option.card,64+i*60,461,t('offer_art',{card:format(option.card).text}),option);\n        } else if (option.bid !== undefined) control('bid_'+option.bid,t('bid',{number:option.bid}),option);\n        else if (option.pass) control('pass',t('pass'),option);\n      }\n    }\n    const move = active ? moves.get(tap) : null;\n    return {scene,local_state:{key,bid,selection},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}
