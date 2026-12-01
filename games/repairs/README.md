@@ -97,6 +97,7 @@ match winner.
 | Chaturaji | 6 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
 | Junqi | 5 | `f39c5a1c-99cd-4e45-abf0-2c396dd18972` |
 | Senet | 6 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
+| Crownfields | 3 | `3aa17272-bb44-48a2-8396-f59b3fe66304` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
