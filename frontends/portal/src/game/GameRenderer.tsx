@@ -716,7 +716,9 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     ...visibleTargets.map(target=><TargetGraphic key={`target:${target.id}`} target={target} spec={spec}
       enabled={active&&(!targetSource?.move_targets?.length||targetSource.move_targets.includes(target.id))}
       selected={preview===target.id||drag?.target===target.id} onPress={pressTarget}/>),
-    ...(display.scene.labels||[]).map(label=><SvgText key={`label:${label.id}`} x={label.x} y={label.y} textAnchor="start" fill={label.color||'#e4edf4'} fontSize={label.font_size||18} alignmentBaseline="hanging">{playerText(label.text)}</SvgText>),
+    ...(display.scene.labels||[]).map(label=>!display.replay&&label.clock_deadline_ms!=null
+      ? <CountdownLabel key={`label:${label.id}`} label={label} deadline={label.clock_deadline_ms}/>
+      : sceneLabel(label,playerText(label.text))),
     ...pieceLayers.upper,
     ...(drag?display.scene.pieces?.filter(piece=>!piece.hidden && (piece.parent??piece.id)===drag.id)||[]:[]).map(piece=><PieceGraphic key={`drag:${piece.id}`} piece={{...piece,hand:undefined,position:draggedPosition(piece)}} spec={spec} animate={false} serial={display.serial} enabled={false} selected={true} dragged/>),
   ];
@@ -908,6 +910,29 @@ function SceneControl({control,enabled,dispatch}:{control:Control;enabled:boolea
       <TextInput accessibilityLabel={playerText(control.label)} editable={enabled} value={draft} maxLength={control.kind==='number'?undefined:8000} keyboardType={control.kind==='number'?'numeric':'default'} onChangeText={value=>{setInvalid(false);setDraft(control.kind==='text'?Array.from(value).slice(0,4000).join(''):value);}} onEndEditing={submit} onSubmitEditing={submit} style={[styles.input,!enabled&&styles.disabled]}/>}
     {invalid&&enabled&&<Text accessibilityRole="alert" style={styles.inputError}>{invalidLabel}</Text>}
   </View>;
+}
+
+type SceneLabel = NonNullable<Scene['labels']>[number];
+
+function sceneLabel(label: SceneLabel, value: string) {
+  return <SvgText key={`label:${label.id}`} x={label.x} y={label.y} textAnchor="start" fill={label.color||'#e4edf4'}
+    fontSize={label.font_size||18} alignmentBaseline="hanging">{value}</SvgText>;
+}
+
+function CountdownLabel({label,deadline}: {label:SceneLabel;deadline:number}) {
+  const [now,setNow] = useState(Date.now);
+  useEffect(() => {
+    setNow(Date.now());
+    if (deadline <= Date.now()) return;
+    const timer = setInterval(() => {
+      const current = Date.now();
+      setNow(current);
+      if (deadline <= current) clearInterval(timer);
+    }, 250);
+    return () => clearInterval(timer);
+  }, [deadline]);
+  const seconds = Math.max(0,Math.ceil((deadline-now)/1000));
+  return sceneLabel(label,`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`);
 }
 
 const styles=StyleSheet.create({

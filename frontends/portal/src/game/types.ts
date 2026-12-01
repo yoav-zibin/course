@@ -50,7 +50,7 @@ export type Control = {
 };
 export type Scene = {
   pieces?: Piece[]; targets?: Target[]; controls?: Control[];
-  labels?: (Point & { id: string; text: string; color?: string; font_size?: number })[];
+  labels?: (Point & { id: string; text: string; color?: string; font_size?: number; clock_deadline_ms?: number })[];
   paths?: { id: string; points: Point[]; color?: string; width?: number }[];
 };
 export type MoveAnimationPoint = { board: string; position: Position };

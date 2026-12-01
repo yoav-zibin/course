@@ -1040,6 +1040,11 @@
           "type": "string",
           "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
         },
+        "clock_deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
         "font_size": {
           "type": "number",
           "exclusiveMinimum": 0,

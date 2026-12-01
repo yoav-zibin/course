@@ -1,6 +1,7 @@
 """Portable conversions retain every legal choice, translated copy and rule boundary."""
 import copy
 import base64
+import datetime as dt
 import json
 from pathlib import Path
 import re
@@ -25,6 +26,38 @@ KINDS = ('battleship', 'checkers', 'chess', 'four_player_chess', 'quoridor',
 
 def package(kind):
     return json.loads((DIRECTORY / (kind + '.json')).read_text())
+
+
+def test_three_minute_chess_countdown_matches_the_authoritative_clock():
+    body = GameImport.model_validate(package('three_minute_chess'))
+    logic = GameLogic(body.server_code, game_schemas=body.game_schemas())
+    ui = DeclarativeLogic(body.declarative_ui)
+    ctx = body.unit_tests['cases'][0]['ctx']
+    players = ctx['players']
+    start = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
+    white = players[0]['id']
+    opening = logic.call('newMatch', ctx=ctx, seed=1, now=start)
+    view = logic.call('viewFor', opening['state'], white, ctx=ctx, seed=1, now=start)
+    message = {'type': 'state_changed', 'status': 'ongoing', 'move_count': 0,
+               'view': view, 'acting_for_player_index': 0, 'turn_of_player_indices': [0],
+               'players': [{'name': p['display_name']} for p in players]}
+    labels = {label['id']: label for label in ui.reduce(message)['scene']['labels']}
+    deadline = int((start + dt.timedelta(minutes=3)).timestamp() * 1000)
+    assert labels['clock_time_0']['clock_deadline_ms'] == deadline
+    assert 'clock_deadline_ms' not in labels['clock_time_1']
+    replay = ui.reduce({**message, 'replay': {'move_number': 0}})
+    assert all('clock_deadline_ms' not in label for label in replay['scene']['labels'])
+
+    with pytest.raises(InvalidMoveError, match='no flag'):
+        logic.call('applyMove', opening['state'], white, {'timeout': True},
+                   ctx=ctx, seed=1, now=start + dt.timedelta(seconds=179))
+    expired = logic.call('applyMove', opening['state'], white, {'timeout': True},
+                         ctx=ctx, seed=1, now=start + dt.timedelta(minutes=3))
+    assert expired['turn'] is None
+    assert expired['state']['wMs'] == 0
+    assert expired['state']['bMs'] == 180000
+    assert expired['outcome'] == {'kind': 'win', 'winner_ids': [players[1]['id']]}
+
 
 @pytest.mark.parametrize('kind', ['pass', 'elim'])
 def test_four_player_chess_retains_an_army_that_has_legal_moves(kind):

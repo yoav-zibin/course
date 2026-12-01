@@ -21,7 +21,7 @@ LETTER_CHESS = {
     "marseillais_chess": (8, 8), "monochromatic_chess": (8, 8),
     "progressive_chess": (8, 8), "racing_kings": (8, 8),
     "circular_chess": (8, 8), "embassy_chess": (10, 8), "hexagonal_chess": (11, 11),
-    "kriegspiel": (8, 8), "los_alamos_chess": (6, 6), "omega_chess": (12, 12), "three_check_chess": (8, 8),
+    "kriegspiel": (8, 8), "three_minute_chess": (8, 8), "los_alamos_chess": (6, 6), "omega_chess": (12, 12), "three_check_chess": (8, 8),
 }
 NUMERIC_CHESS = {
     "chancellor_chess": (9, 9), "circe_chess": (8, 8), "dunsanys_chess": (8, 8),
@@ -280,7 +280,7 @@ def rebuild(kind, package, source, assets):
             types.update({f"{prefix}_{size}": piece("circle", unit * (0.30 + size * 0.12), color, outline)
                           for size in range(1, 5)})
     selector = package["declarative_ui"]["strings"]
-    retained = sorted(key for key in selector if kind in DRAW_CONTROLS or mode in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo", "khet"} or key.startswith("server_") or key == "title")
+    retained = sorted(key for key in selector if kind in DRAW_CONTROLS or kind == "three_minute_chess" or mode in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo", "khet"} or key.startswith("server_") or key == "title")
     instructions = DRAUGHTS_INSTRUCTIONS if mode in {"draughts", "tower", "runners"} else CHESS_INSTRUCTIONS
     if mode == "amazons":
         instructions = AMAZON_INSTRUCTIONS
@@ -316,6 +316,8 @@ def rebuild(kind, package, source, assets):
                 "reverseRanks": mode in {"letters", "ploy"}, "tables": tables, "height": height}
     if kind == "kriegspiel":
         settings["referee"] = True
+    if kind == "three_minute_chess":
+        settings["clock"] = True
     if mode == "khet":
         settings["rotations"] = True
     if mode == "ploy":

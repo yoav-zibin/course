@@ -113,6 +113,27 @@ const gameUI = {
       label('status', status, 22, 54);
     }
 
+    if (BOARD.clock) {
+      const colorKeys = ['clock_white','clock_black'];
+      const times = [view.wMs,view.bMs];
+      for (const [i,ms] of times.entries()) {
+        const seconds = Math.max(0,Math.ceil(ms/1000));
+        const clock = Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+        const x = 382+i*106;
+        label('clock_name_'+i,text(colorKeys[i]),x,16,15,'#bfd7cf');
+        label('clock_time_'+i,clock,x,40,27,i===turn?'#ffdc90':'#eeeada');
+        if (i===turn && state.status==='ongoing' && !state.replay && view.stamp > 0) {
+          scene.labels.at(-1).clock_deadline_ms = view.stamp+ms;
+        }
+      }
+      if (active) {
+        control('flag',text('clock_flag'));
+        control('resign',text('clock_resign'));
+        if (event==='flag') makeMove={timeout:true};
+        if (event==='resign') makeMove={resign:true};
+      }
+    }
+
     if (BOARD.reserves && canDeploy) {
       const names = [7, 8].filter(gate => canDeploy & (1 << (gate - 7))).map(reserveName);
       label('reserves', text('chess_reserves', {pieces: names.join(' · ')}), 22, height - 40, 17);
@@ -341,7 +362,8 @@ const gameUI = {
         }
         if (!destination && !source) continue;
         scene.targets.push({id: `${destination ? 'to' : 'from'}_${boardIndex}_${point}`,
-          board, position: pos, hit_area: {x: 0, y: 0, width: BOARD.hit || unit - 1, height: BOARD.hit || unit - 1},
+          board, position: pos, hit_area: {x: -(BOARD.hit || unit-1)/2, y: -(BOARD.hit || unit-1)/2,
+            width: BOARD.hit || unit-1, height: BOARD.hit || unit-1},
           color: '#00000000', aria_label: text(destination ? (aiming ? 'arrow_target' : choosingCapture ? 'remove_at' : 'chess_destination') : 'chess_origin',
             {square: (tables.length > 1 ? ['A ', 'B '][boardIndex] : '') + coordinate(point)})});
       }
