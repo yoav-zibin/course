@@ -118,6 +118,12 @@ def build(kind, package, source):
 
 
 GRAPH_GAMES = {
+    "aadu_puli_attam": (12, 6, 43, "#392841", "#544057", "#ebc1a0", "#b4d7b2"),
+    "bagh_chal": (5, 5, 82, "#342d44", "#4b3f58", "#f0cc99", "#cbd6e4"),
+    "breakthrough": (8, 8, 62, "#263944", "#39505b", "#f5ce93", "#afd6e6"),
+    "dawsons_chess": (8, 3, 62, "#422d39", "#543e4d", "#f4bbae", "#b5cce8"),
+    "gonu": (3, 3, 116, "#313c34", "#414e3e", "#e6cb90", "#b9ded0"),
+    "lines_of_action": (8, 8, 62, "#33364b", "#494d60", "#f2d3aa", "#b6dfda"),
     "adugo": (5, 7, 78, "#382d25", "#503c2c", "#ffd58d", "#c6d9b0"),
     "col": (5, 5, 82, "#223a41", "#304f56", "#a9d2fa", "#f7bc93"),
     "felli": (5, 5, 86, "#3a2d32", "#543c40", "#faddb0", "#bad6d7"),
@@ -196,6 +202,18 @@ def joined(lines):
     return sorted({tuple(sorted((a, b))) for line in lines for a, b in zip(line, line[1:])})
 
 
+def alquerque_edges(columns, rows):
+    for y in range(rows):
+        for x in range(columns):
+            i = y * columns + x
+            steps = [(0, 1), (1, 0)]
+            if (x + y) % 2 == 0:
+                steps.extend(((-1, 1), (1, 1)))
+            for dx, dy in steps:
+                if 0 <= x + dx < columns and y + dy < rows:
+                    yield (i, (y + dy) * columns + x + dx)
+
+
 def graph_geometry(kind, package, columns, rows):
     if kind in {"col", "nine_holes", "pong_hau_ki", "teeko", "tsoro_yematatu"}:
         line = package["server_code"].splitlines()[0]
@@ -220,14 +238,7 @@ def graph_geometry(kind, package, columns, rows):
         return positions, joined(lines)
     if kind == "adugo":
         positions = grid_positions(5, 5) + [(1, 5), (2, 5), (3, 5), (0, 6), (2, 6), (4, 6)]
-        edges = []
-        for i, (x, y) in enumerate(positions[:25]):
-            steps = [(0, 1), (1, 0)]
-            if (x + y) % 2 == 0:
-                steps.extend(((-1, 1), (1, 1)))
-            for dx, dy in steps:
-                if 0 <= x + dx < 5 and y + dy < 5:
-                    edges.append((i, (y + dy) * 5 + x + dx))
+        edges = list(alquerque_edges(5, 5))
         edges.extend(joined([[22, 25, 28], [22, 26, 29], [22, 27, 30],
                              [25, 26, 27], [28, 29, 30]]))
         return positions, edges
@@ -235,13 +246,30 @@ def graph_geometry(kind, package, columns, rows):
         offsets = (0, 3.5, 7)
         return [(gx + x, gy + y) for gy in offsets for gx in offsets
                 for y in range(3) for x in range(3)], []
-    return grid_positions(columns, rows, flip=True), []
+    if kind == "bagh_chal":
+        return grid_positions(5, 5), list(alquerque_edges(5, 5))
+    if kind == "gonu":
+        positions = [(0, 0), (2, 0), (1, 1), (0, 2), (2, 2)]
+        return positions, joined([[0, 1], [0, 3], [3, 4], [0, 2, 4], [1, 2, 3]])
+    if kind == "aadu_puli_attam":
+        # A fan joins the apex to the bottom row across three wider crossbars.
+        xs = [[170], [10, 122, 153, 187, 218, 330], [10, 90, 142, 198, 250, 330],
+              [10, 58, 131, 209, 282, 330], [10, 114, 226, 330]]
+        ys = [10, 94, 150, 206, 290]
+        positions = [((x - 10) / 31 + 0.34, (y - 10) / 56) for row, y in zip(xs, ys) for x in row]
+        lines = [[0, 2, 8, 14, 19], [0, 3, 9, 15, 20], [0, 4, 10, 16, 21], [0, 5, 11, 17, 22],
+                 [1, 2, 3, 4, 5, 6], [7, 8, 9, 10, 11, 12], [13, 14, 15, 16, 17, 18],
+                 [19, 20, 21, 22], [1, 7, 13], [6, 12, 18]]
+        return positions, joined(lines)
+    return grid_positions(columns, rows, flip=kind in {"hasami_shogi", "petteia"}), []
 
 
 def build_graph(kind, package, source):
     columns, rows, unit, background, board, first, second = GRAPH_GAMES[kind]
     positions, edges = graph_geometry(kind, package, columns, rows)
-    marks = {"adugo": ["", "◆", "●"], "hare_and_hounds": ["", "●", "○"],
+    marks = {"aadu_puli_attam": ["", "▲", "●"], "bagh_chal": ["", "▲", "●"],
+             "breakthrough": ["", "♟", "♟"], "dawsons_chess": ["", "♟", "♟"],
+             "adugo": ["", "◆", "●"], "hare_and_hounds": ["", "●", "○"],
              "ultimate_tic_tac_toe": ["", "×", "○"]}.get(kind, ["", "●", "◆"])
     width, height = max(460, columns * unit + 56), rows * unit + 151
     left, top = (width - (columns - 1) * unit) / 2, 87 + unit / 2
@@ -257,7 +285,10 @@ def build_graph(kind, package, source):
     if kind in {"nine_holes", "picaria", "teeko", "tsoro_yematatu"}:
         extra["board_reserve"] = GRAPH_STRINGS["board_reserve"]
         instructions = GRAPH_ALIGN_INSTRUCTIONS
-    elif kind in {"hare_and_hounds", "hasami_shogi", "petteia", "pong_hau_ki"}:
+    elif kind in {"aadu_puli_attam", "bagh_chal"}:
+        instructions = GRAPH_ALIGN_INSTRUCTIONS
+    elif kind in {"breakthrough", "dawsons_chess", "gonu", "hare_and_hounds", "hasami_shogi",
+                  "lines_of_action", "petteia", "pong_hau_ki"}:
         instructions = GRAPH_MOVE_INSTRUCTIONS
     else:
         instructions = {"adugo": GRAPH_CHAIN_INSTRUCTIONS, "col": GRAPH_PLACE_INSTRUCTIONS,

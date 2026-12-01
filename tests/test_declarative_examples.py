@@ -20,7 +20,8 @@ ARCHIVED_HTML_KINDS = ('mau_mau','dos','kisolo','thirty_one','gobblet','chutes_l
                        'tic_tac_toe_4x4', 'toads_and_frogs', 'treblecross', 'wythoff',
                        'adugo', 'col', 'felli', 'hare_and_hounds', 'hasami_shogi',
                        'nine_holes', 'petteia', 'picaria', 'pong_hau_ki', 'teeko',
-                       'tsoro_yematatu', 'ultimate_tic_tac_toe')
+                       'tsoro_yematatu', 'ultimate_tic_tac_toe', 'aadu_puli_attam',
+                       'bagh_chal', 'breakthrough', 'dawsons_chess', 'gonu', 'lines_of_action')
 
 
 def load(kind):
