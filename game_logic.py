@@ -1062,6 +1062,20 @@ class GameLogic:
                 raise GameLogicError(
                     f"game.{function} returned a turn naming non-players: {unknown}"
                 )
+        if "outcome" in result:
+            outcome = result["outcome"]
+            kind = outcome.get("kind") if isinstance(outcome, dict) else None
+            if "turn" not in result or result["turn"] is not None:
+                raise GameLogicError(f"game.{function} can report an outcome only when the match ends")
+            if kind == "win":
+                winners = outcome.get("winner_ids")
+                valid = (outcome.keys() == {"kind", "winner_ids"} and isinstance(winners, list)
+                         and bool(winners) and all(isinstance(pid, str) and pid in player_ids for pid in winners)
+                         and len(set(winners)) == len(winners))
+            else:
+                valid = kind in ("draw", "loss", "finished") and outcome.keys() == {"kind"}
+            if not valid:
+                raise GameLogicError(f"game.{function} returned an invalid outcome")
         payouts = result.get("payouts")
         if (function in ("newMatch", "applyMove", "playerJoined", "playerLeft") and result.get("turn") is None
                 and pot and payouts is None):

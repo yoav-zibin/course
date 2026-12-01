@@ -115,6 +115,14 @@ def validate_save(value, owner, game):
     turn(value.get("turn_of_player_indices"))
     if (status == "over") != (value.get("turn_of_player_indices") is None):
         raise ValueError("match status and current turn disagree")
+    outcome = value.get("outcome")
+    if outcome is not None:
+        if status != "over" or not isinstance(outcome, dict):
+            raise ValueError("only finished matches can have an outcome")
+        if outcome.get("kind") == "win" and outcome.keys() == {"kind", "winner_indices"}:
+            turn(outcome["winner_indices"], nullable=False)
+        elif outcome.get("kind") not in ("draw", "loss", "finished") or outcome.keys() != {"kind"}:
+            raise ValueError("invalid match outcome")
     turn(value.get("initialTurn"))
     history = value.get("moves")
     if (not isinstance(history, list) or len(history) > 10_000

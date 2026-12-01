@@ -99,6 +99,7 @@ The client snapshot includes `game_id`, `game_version`, `owner_user_id`,
 `match_kind`, `players`, `status`, `state` (the displayed view), `logicState`
 (full rules state), `practiceSeed`, `initialState`, `initialTurn`, `moves`,
 `move_count`, `turn_of_player_indices`, `created_at` and the device handoff flag.
+Finished snapshots can also include the game-reported `outcome`.
 Only the owner seat carries the account ID; other pass-and-play seats have stable
 local player IDs. These private snapshots have no competitive or token authority.
 

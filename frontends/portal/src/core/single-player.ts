@@ -17,7 +17,7 @@ export function savedMatchBranch(match: Match): unknown {
   // An upload can start after the dialog opens without changing the player's
   // branch. Compare game/revision data, not cloud_inflight transport metadata.
   const fields = ['id','game_id','game_version','owner_user_id','localMode','players','state','logicState','practiceSeed',
-    'moves','initialState','initialTurn','turn_of_player_indices','move_count','status','cloud_revision','synced_local_revision'];
+    'moves','initialState','initialTurn','turn_of_player_indices','move_count','status','outcome','cloud_revision','synced_local_revision'];
   return {...Object.fromEntries(fields.map(key => [key,match[key]])),
     match_kind: singlePlayerKind(match), local_revision: localRevision(match as LocalMatch),
     pending:match.pending || 0, conflict:match.conflict || null};
@@ -53,6 +53,7 @@ export function singlePlayerSnapshot(match: LocalMatch, owner: string): LocalMat
     turn_of_player_indices: match.turn_of_player_indices, move_count: match.move_count,
     created_at: match.created_at,
     ...(match.end_reason ? {end_reason: match.end_reason} : {}),
+    ...(match.outcome ? {outcome: match.outcome} : {}),
     ...(match.last_move_player_index !== undefined ? {last_move_player_index: match.last_move_player_index} : {}),
     awaitingHandoff: match.awaitingHandoff === true,
   };

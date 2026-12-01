@@ -441,6 +441,8 @@ class Match:
     bet_per_player: int = 0
     token_pot: int = 0
     token_payouts: dict[int, int] | None = None
+    # Rules-reported outcome with stable seat indices for winners.
+    outcome: dict[str, JsonValue] | None = None
     # Speed matches: the seconds each human seat with the turn has to move (60, 180
     # or 600); None for a regular match, which has no clock. Defaults so older data
     # files load.

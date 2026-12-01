@@ -2895,6 +2895,7 @@ class GamePlatform:
                 turn_of_player_indices=(None if snapshot["turn_of_player_indices"] is None else
                                          frozenset(snapshot["turn_of_player_indices"])),
                 end_reason="finished" if snapshot["status"] == "over" else None,
+                outcome=snapshot.get("outcome"),
                 moves=save_moves(snapshot, caller_id, created),
                 hidden_for_user_ids=frozenset(), created_at=created, updated_at=self._clock(),
             )
@@ -2956,6 +2957,7 @@ class GamePlatform:
             "turn_of_player_indices": (None if match.turn_of_player_indices is None else
                                         sorted(match.turn_of_player_indices)),
             "move_count": len(match.moves), "status": match.status,
+            "outcome": match.outcome, "end_reason": match.end_reason,
             "created_at": match.created_at.isoformat(), "awaitingHandoff": False,
         }
 
@@ -3085,6 +3087,7 @@ class GamePlatform:
                         turn_of_player_indices=turn,
                         status="ongoing" if turn is not None else "over",
                         end_reason=None if turn is not None else "finished",
+                        outcome=self._logic_outcome(saved, result),
                         token_pot=pot,
                         token_payouts=payouts,
                         turn_started_at=self._clock() if turn is not None and saved.turn_seconds else None,
@@ -3670,12 +3673,25 @@ class GamePlatform:
                     None if turn_indices is not None
                     else "player_left" if leaving else "finished"
                 ),
+                outcome=self._logic_outcome(match, result),
                 token_pot=pot,
                 token_payouts=payouts_by_index,
                 pending_leave=None,
                 turn_started_at=now if turn_indices is not None and match.turn_seconds else None,
             )
         )
+
+    @staticmethod
+    def _logic_outcome(match: Match, result: dict[str, Any]) -> dict[str, JsonValue] | None:
+        outcome = result.get("outcome")
+        if outcome is None:
+            return None
+        if outcome["kind"] == "win":
+            return {"kind": "win", "winner_indices": [
+                match.seat_of_player_id(player_id).player_index
+                for player_id in outcome["winner_ids"]
+            ]}
+        return {"kind": outcome["kind"]}
 
     def _pay_logic_result(
         self, match: Match, result: dict[str, Any], *,
@@ -3772,6 +3788,7 @@ class GamePlatform:
                 match,
                 status="ongoing" if turn_indices is not None else "over",
                 end_reason=None if turn_indices is not None else "finished",
+                outcome=self._logic_outcome(match, result),
                 state=result.get("state"),
                 initial_state=result.get("state"),
                 initial_turn_player_indices=turn_indices,
@@ -4217,6 +4234,7 @@ class GamePlatform:
             "payouts": result.get("payouts") or {},
             "state": result.get("state"),
             "turn": result.get("turn"),
+            **({"outcome": result["outcome"]} if "outcome" in result else {}),
             "move_count": len(match.moves),
         }
 
@@ -4229,6 +4247,8 @@ class GamePlatform:
         result = {"state": match.state if preview.get("end") else preview.get("state"),
                   "turn": preview.get("turn"),
                   "payouts": preview.get("payouts", {})}
+        if "outcome" in preview:
+            result["outcome"] = preview["outcome"]
         if "payouts" not in preview:
             # A preview persisted before this release used the legacy contract.
             GameLogic._validate_result("legacyPlayerLeft", {"payout": preview.get("payout", 0)}, self._game_ctx(match))

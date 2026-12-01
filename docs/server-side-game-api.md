@@ -41,8 +41,8 @@ const game = {
   newMatch(ctx) { return { state, turn }; },
 
   // For every move, human or computer. Throws InvalidMove for an illegal move.
-  // When the match ends, turn is null and payouts splits the whole pot.
-  applyMove(state, playerId, move, ctx) { return { state, turn, payouts }; },
+  // When the match ends, turn is null, payouts splits the pot and outcome can report the result.
+  applyMove(state, playerId, move, ctx) { return { state, turn, payouts, outcome }; },
 
   // A good move for a computer player. applyMove must accept it.
   computerMove(state, playerId, ctx) { return move; },
@@ -91,6 +91,23 @@ const game = {
   game**: the call fails with 500, the error and its inputs are recorded on
   the game version, and the match is left unchanged.
 
+### Match outcomes
+
+Include an optional `outcome` on a result with `turn: null`.
+
+- `{kind: "win", winner_ids: [playerId]}` names the winner using their
+  `ctx.players` ID. Include each winner once for a team or shared win.
+  Computer players can win.
+- `{kind: "draw"}` reports a tie under the game's rules.
+- `{kind: "loss"}` reports a solo or cooperative defeat.
+- `{kind: "finished"}` reports completion without a competitive result.
+
+The outcome is public to anyone who can view the match. The match detail
+and list APIs expose it as `outcome`, with seat numbers in `winner_indices`
+for wins. It works with a zero-token pot and in offline single-player
+matches. Payouts are separate and still follow the token rules below.
+Older game versions may omit the field.
+
 ### Tokens
 
 - The match creator sets `max_loss`, the most tokens each human can lose.
@@ -100,7 +117,7 @@ const game = {
   back.
 - Leaving before the match starts refunds `max_loss`. Deleting a waiting
   match refunds everyone.
-- `playerLeft` returns the same `{state, turn, payouts?}` result as `applyMove`.
+- `playerLeft` returns the same `{state, turn, payouts?, outcome?}` result as `applyMove`.
   With `turn: null`, its complete payout distribution is credited exactly once
   and the match ends with `end_reason: "player_left"`. With an ongoing turn,
   optional payouts are deducted from the pot and recorded cumulatively.

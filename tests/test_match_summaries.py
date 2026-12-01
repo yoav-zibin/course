@@ -125,6 +125,29 @@ def test_server_game_list_ships_no_view_and_detail_keeps_views(api: Api) -> None
     detail = api.ok("GET", f"/matches/{match_id}", as_user=alice)
     assert detail["state"] == {"count": 0, "your_secret": f"secret-of-{alice}"}
 
+@pytest.mark.parametrize("kind", ["win", "draw"])
+def test_game_reports_outcome_with_no_tokens_or_public_winner(api: Api, kind: str) -> None:
+    alice, bob = api.new_user("alice"), api.new_user("bob")
+    outcome = '{kind: "win", winner_ids: [playerId]}' if kind == "win" else '{kind: "draw"}'
+    code = COUNTER_GAME.replace(
+        "if (over) result.payouts = {[playerId]: ctx.pot};",
+        f"if (over) result.outcome = {outcome};",
+    )
+    match_id = _start(api, alice, _create_game(api, alice, code), joiner=bob)
+    match = api.ok("GET", f"/matches/{match_id}", as_user=alice)
+    for _ in range(4):
+        seat = match["turn_of_player_indices"][0]
+        mover = next(player["user_id"] for player in match["players"] if player["player_index"] == seat)
+        match = api.ok("POST", f"/matches/{match_id}/moves", as_user=mover, json={"move": {"add": 3}})
+
+    expected = {"kind": "win", "winner_indices": [seat]} if kind == "win" else {"kind": "draw"}
+    assert match["status"] == "over"
+    assert match["token_pot"] == 0
+    assert match["outcome"] == expected
+    assert "winner" not in match["state"]
+    assert _listed(api, match_id, as_user=bob)["outcome"] == expected
+    assert api.ok("GET", f"/matches/{match_id}", as_user=bob)["outcome"] == expected
+
 
 def test_match_list_never_runs_view_for(api: Api) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")

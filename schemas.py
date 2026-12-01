@@ -718,6 +718,7 @@ class MatchOut(BaseModel):
     status: MatchStatus
     invite_code: str | None = None
     end_reason: EndReason | None
+    outcome: dict[str, JsonValue] | None = None
     players: list[PlayerOut]
     turn_of_player_indices: list[int] | None
     state: JsonValue
@@ -776,6 +777,7 @@ class MatchOut(BaseModel):
             status=match.status,
             invite_code=match.invite_code,
             end_reason=match.end_reason,
+            outcome=match.outcome,
             players=[
                 PlayerOut.of(seat, player_id=match.player_id_of(seat))
                 for seat in match.seats
@@ -855,6 +857,7 @@ class MatchSummaryOut(BaseModel):
     status: MatchStatus
     invite_code: str | None = None
     end_reason: EndReason | None
+    outcome: dict[str, JsonValue] | None = None
     players: list[PlayerOut]
     turn_of_player_indices: list[int] | None
     move_count: int

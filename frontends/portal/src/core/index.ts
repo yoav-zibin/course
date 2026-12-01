@@ -1,5 +1,6 @@
 import {AccountScopeChangedError,visibleErrorMessage} from './account-scope';
 import {deviceTurn} from './device-turns';
+import {resolveRulesOutcome} from './results';
 import {playerLink} from './links';
 import type {InviteShareChannel} from './invite-sharing';
 import {withoutPersonalReferral} from './account-data';
@@ -1071,6 +1072,7 @@ export class PortalStore {
   private async practiceResult(game: Game, match: LocalMatch, result: any, record = true, actor: number | null = null) {
     const ids = match.players.map(p => p.id);
     if (!result || !Object.hasOwn(result, 'state') || !(result.turn === null || Array.isArray(result.turn) && result.turn.length && new Set(result.turn).size === result.turn.length && result.turn.every((id: string) => ids.includes(id)))) throw new Error('Local game returned an invalid state or turn');
+    match.outcome = resolveRulesOutcome(result.outcome, result.turn, match.players);
     match.logicState = result.state; match.turn_of_player_indices = result.turn === null ? null : result.turn.map((id: string) => ids.indexOf(id)); match.status = result.turn === null ? 'over' : 'ongoing'; match.end_reason = result.turn === null ? 'finished' : null;
     if (record) { match.move_count++; match.last_move_player_index = actor; }
     const seat = match.localMode === 'pass' ? match.turn_of_player_indices?.find(i => match.players[i].kind === 'human') ?? localHumanSeat(match) : localHumanSeat(match);
