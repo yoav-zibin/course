@@ -782,6 +782,15 @@
     "hi": "छोड़ चुके",
     "ar": "غادر"
   },
+  "Report saved on this device. It will send when you reconnect.": {
+    "es": "El informe se guardó en este dispositivo. Se enviará cuando vuelvas a conectarte.",
+    "fr": "Le signalement a été enregistré sur cet appareil. Il sera envoyé à la reconnexion.",
+    "de": "Die Meldung wurde auf diesem Gerät gespeichert. Sie wird gesendet, sobald Sie wieder online sind.",
+    "pt": "O relato foi salvo neste dispositivo. Ele será enviado quando você se reconectar.",
+    "zh": "报告已保存在此设备上。重新连接网络后将自动发送。",
+    "hi": "रिपोर्ट इस डिवाइस पर सेव हो गई है। दोबारा इंटरनेट से जुड़ने पर यह अपने आप भेज दी जाएगी।",
+    "ar": "تم حفظ البلاغ على هذا الجهاز. سيُرسل عند استعادة الاتصال."
+  },
   "Report {v0}": {
     "es": "Informe {v0}",
     "fr": "Rapport {v0}",
@@ -2590,6 +2599,15 @@
     "zh": "错误或功能请求",
     "hi": "बग या सुविधा अनुरोध",
     "ar": "خطأ أو طلب ميزة"
+  },
+  "Sending…": {
+    "es": "Enviando…",
+    "fr": "Envoi en cours…",
+    "de": "Wird gesendet…",
+    "pt": "Enviando…",
+    "zh": "正在发送…",
+    "hi": "भेजी जा रही है…",
+    "ar": "جارٍ الإرسال…"
   },
   "Send report": {
     "es": "Enviar informe",
