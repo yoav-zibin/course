@@ -1608,43 +1608,6 @@
           "winner": null
         },
         "view_of_mover": {
-          "bar": [
-            0,
-            0
-          ],
-          "dice": [
-            3,
-            1
-          ],
-          "draw": false,
-          "off": [
-            10,
-            3
-          ],
-          "options": [
-            {
-              "die": 3,
-              "from": 21,
-              "to": 24
-            },
-            {
-              "die": 1,
-              "from": 21,
-              "to": 22
-            },
-            {
-              "die": 3,
-              "from": 23,
-              "to": 24
-            },
-            {
-              "die": 1,
-              "from": 23,
-              "to": 24
-            }
-          ],
-          "over": false,
-          "plies_left": 300,
           "pos": [
             [
               0,
@@ -1699,49 +1662,44 @@
               0
             ]
           ],
+          "bar": [
+            0,
+            0
+          ],
+          "off": [
+            10,
+            3
+          ],
+          "dice": [
+            3,
+            1
+          ],
           "seat": 0,
+          "your_seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "over": false,
+          "draw": false,
+          "plies_left": 300,
+          "options": [
+            {
+              "from": 21,
+              "to": 24,
+              "die": 3
+            },
+            {
+              "from": 21,
+              "to": 22,
+              "die": 1
+            },
+            {
+              "from": 23,
+              "to": 24,
+              "die": 1
+            }
+          ]
         },
         "view_of_other": {
-          "bar": [
-            0,
-            0
-          ],
-          "dice": [
-            3,
-            1
-          ],
-          "draw": false,
-          "off": [
-            10,
-            3
-          ],
-          "options": [
-            {
-              "die": 3,
-              "from": 21,
-              "to": 24
-            },
-            {
-              "die": 1,
-              "from": 21,
-              "to": 22
-            },
-            {
-              "die": 3,
-              "from": 23,
-              "to": 24
-            },
-            {
-              "die": 1,
-              "from": 23,
-              "to": 24
-            }
-          ],
-          "over": false,
-          "plies_left": 300,
           "pos": [
             [
               0,
@@ -1796,10 +1754,42 @@
               0
             ]
           ],
+          "bar": [
+            0,
+            0
+          ],
+          "off": [
+            10,
+            3
+          ],
+          "dice": [
+            3,
+            1
+          ],
           "seat": 0,
+          "your_seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "over": false,
+          "draw": false,
+          "plies_left": 300,
+          "options": [
+            {
+              "from": 21,
+              "to": 24,
+              "die": 3
+            },
+            {
+              "from": 21,
+              "to": 22,
+              "die": 1
+            },
+            {
+              "from": 23,
+              "to": 24,
+              "die": 1
+            }
+          ]
         }
       },
       {

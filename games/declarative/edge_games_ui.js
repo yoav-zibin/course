@@ -53,10 +53,19 @@ const gameUI = {
         lineTarget(keyOf(move), 'main', pos[a], pos[b], t('edge', {a: a + 1, b: b + 1}), 32, SIM_TRIM);
       });
     } else if (KIND === 'dots_boxes') {
-      const ox = 20, oy = 100, gap = 90, start = 30;
+      const {x: ox, y: oy, gap, start, dots} = GEO.dots || {x: 20, y: 100, gap: 90, start: 30, dots: 5};
+      const boxes = dots - 1;
+      const horizontal = dots * boxes;
       const dot = (r, c) => [start + c * gap, start + r * gap];
-      const ends = edge => edge < 20 ? [dot(Math.floor(edge / 4), edge % 4), dot(Math.floor(edge / 4), edge % 4 + 1)]
-        : [dot(Math.floor((edge - 20) / 5), (edge - 20) % 5), dot(Math.floor((edge - 20) / 5) + 1, (edge - 20) % 5)];
+      const ends = edge => {
+        if (edge < horizontal) {
+          const row = Math.floor(edge / boxes), column = edge % boxes;
+          return [dot(row, column), dot(row, column + 1)];
+        }
+        const vertical = edge - horizontal;
+        const row = Math.floor(vertical / dots), column = vertical % dots;
+        return [dot(row, column), dot(row + 1, column)];
+      };
       s.edges.forEach((owner, edge) => {
         const [a, b] = ends(edge);
         paths.push({id: 'line_' + edge, points: [{x: ox + a[0], y: oy + a[1]}, {x: ox + b[0], y: oy + b[1]}],
@@ -64,10 +73,13 @@ const gameUI = {
       });
       s.boxes.forEach((owner, box) => {
         if (owner < 0) return;
-        const [x, y] = dot(Math.floor(box / 4), box % 4);
+        const [x, y] = dot(Math.floor(box / boxes), box % boxes);
         pieces.push({id: 'box_' + box, type: 'box' + owner, board: 'main', position: {x: x + gap / 2, y: y + gap / 2}});
       });
-      for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { const [x, y] = dot(r, c); pieces.push({id: 'dot_' + (r * 5 + c), type: 'dot', board: 'main', position: {x, y}}); }
+      for (let r = 0; r < dots; r++) for (let c = 0; c < dots; c++) {
+        const [x, y] = dot(r, c);
+        pieces.push({id: 'dot_' + (r * dots + c), type: 'dot', board: 'main', position: {x, y}});
+      }
       labels.push({id: 'score', text: t('score', {a: s.boxes.filter(v => v === 0).length, b: s.boxes.filter(v => v === 1).length}), x: 300, y: 46, font_size: 17});
       legal.forEach(move => {
         const [a, b] = ends(move.edge);

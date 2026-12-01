@@ -275,7 +275,7 @@ def points(kind):
     return {'sim': 15, 'paper_soccer': 101, 'hackenbush': 17, 'cartographers': 49, 'dots_boxes': 40}[kind]
 
 
-def specification(kind):
+def specification(kind, *, dots=5, words=None):
     flat = lambda color: {'shape': 'circle', 'color': color, 'text_color': '#102039'}
     if kind == 'sim':
         boards = [{'id': 'main', 'kind': 'free', 'x': 20, 'y': 100, 'width': 420, 'height': 420, 'color': '#172743', 'line_color': '#5c7190'}]
@@ -310,10 +310,15 @@ def specification(kind):
         types['t_mountain'] = {'shape': 'rect', 'color': '#7a7f8c'}
         types['s_mountain'] = {'shape': 'rect', 'color': '#7a7f8c'}
         viewport = {'width': 380, 'height': 620}
-    ui_code = (f'const KIND={json.dumps(kind)};\nconst SOURCE_STRINGS={json.dumps(strings(kind), ensure_ascii=False)};\n'
-               f'const GEO={json.dumps(GEO)};\n' + (DEST / 'edge_games_ui.js').read_text(encoding='utf-8'))
+    presentation = words if words is not None else strings(kind)
+    geometry = GEO
+    if kind == 'dots_boxes' and dots != 5:
+        geometry = {**GEO, 'dots': {'dots': dots, 'x': 20, 'y': 100, 'start': 30,
+                                    'gap': 360 / (dots - 1)}}
+    ui_code = (f'const KIND={json.dumps(kind)};\nconst SOURCE_STRINGS={json.dumps(presentation, ensure_ascii=False)};\n'
+               f'const GEO={json.dumps(geometry)};\n' + (DEST / 'edge_games_ui.js').read_text(encoding='utf-8'))
     return {'format': 'buildplay-ui', 'version': 1, 'viewport': viewport, 'boards': boards, 'piece_types': types,
-            'strings': strings(kind), 'ui_code': ui_code}
+            'strings': presentation, 'ui_code': ui_code}
 
 
 def server_code(kind):
