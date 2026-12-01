@@ -1,0 +1,3397 @@
+{
+  "name": "Yote",
+  "description": "Yote: the West African game of placement, jumps, and the extra capture you choose yourself.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": true,
+  "alternative_names": [],
+  "rules": "Each player has twelve pieces and a 5 by 6 board. On your turn, either place one of your remaining pieces on an empty cell, or move one of your pieces on the board: a step to an empty neighbour (up, down, left or right), or a capture — jump over an adjacent enemy piece into the empty cell just beyond it. The jumped piece is removed, and after any capture you must also remove one other enemy piece of your choice from anywhere on the board, if one remains. A player who cannot move at all on their turn — nothing left to place and no piece able to move — loses. If 300 plies pass without a winner, the game is a draw.",
+  "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Place, step or jump — and after every capture, choose a second enemy piece to remove.</p>",
+    "text": "Place, step or jump — and after every capture, choose a second enemy piece to remove."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#fdf3e3\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#33241a\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#7a4a21\" opacity=\"0.55\"/><rect x=\"350\" y=\"620\" width=\"900\" height=\"70\"/><rect x=\"500\" y=\"480\" width=\"650\" height=\"70\" opacity=\"0.75\"/><rect x=\"640\" y=\"340\" width=\"420\" height=\"70\" opacity=\"0.55\"/><rect x=\"740\" y=\"210\" width=\"240\" height=\"70\" opacity=\"0.4\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The first player places a piece near the centre.",
+        "expected_state": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            12
+          ],
+          "over": false,
+          "plies": 1,
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            12
+          ],
+          "options": [
+            {
+              "place": 0
+            },
+            {
+              "place": 1
+            },
+            {
+              "place": 2
+            },
+            {
+              "place": 3
+            },
+            {
+              "place": 4
+            },
+            {
+              "place": 5
+            },
+            {
+              "place": 6
+            },
+            {
+              "place": 7
+            },
+            {
+              "place": 8
+            },
+            {
+              "place": 9
+            },
+            {
+              "place": 10
+            },
+            {
+              "place": 11
+            },
+            {
+              "place": 12
+            },
+            {
+              "place": 13
+            },
+            {
+              "place": 15
+            },
+            {
+              "place": 16
+            },
+            {
+              "place": 17
+            },
+            {
+              "place": 18
+            },
+            {
+              "place": 19
+            },
+            {
+              "place": 20
+            },
+            {
+              "place": 21
+            },
+            {
+              "place": 22
+            },
+            {
+              "place": 23
+            },
+            {
+              "place": 24
+            },
+            {
+              "place": 25
+            },
+            {
+              "place": 26
+            },
+            {
+              "place": 27
+            },
+            {
+              "place": 28
+            },
+            {
+              "place": 29
+            }
+          ],
+          "over": false,
+          "plies_left": 299,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            12
+          ],
+          "options": [
+            {
+              "place": 0
+            },
+            {
+              "place": 1
+            },
+            {
+              "place": 2
+            },
+            {
+              "place": 3
+            },
+            {
+              "place": 4
+            },
+            {
+              "place": 5
+            },
+            {
+              "place": 6
+            },
+            {
+              "place": 7
+            },
+            {
+              "place": 8
+            },
+            {
+              "place": 9
+            },
+            {
+              "place": 10
+            },
+            {
+              "place": 11
+            },
+            {
+              "place": 12
+            },
+            {
+              "place": 13
+            },
+            {
+              "place": 15
+            },
+            {
+              "place": 16
+            },
+            {
+              "place": 17
+            },
+            {
+              "place": 18
+            },
+            {
+              "place": 19
+            },
+            {
+              "place": 20
+            },
+            {
+              "place": 21
+            },
+            {
+              "place": 22
+            },
+            {
+              "place": 23
+            },
+            {
+              "place": 24
+            },
+            {
+              "place": 25
+            },
+            {
+              "place": 26
+            },
+            {
+              "place": 27
+            },
+            {
+              "place": 28
+            },
+            {
+              "place": 29
+            }
+          ],
+          "over": false,
+          "plies_left": 299,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "place": 14
+        },
+        "name": "First placement",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            12,
+            12
+          ],
+          "over": false,
+          "plies": 0,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            12,
+            12
+          ],
+          "options": [
+            {
+              "place": 0
+            },
+            {
+              "place": 1
+            },
+            {
+              "place": 2
+            },
+            {
+              "place": 3
+            },
+            {
+              "place": 4
+            },
+            {
+              "place": 5
+            },
+            {
+              "place": 6
+            },
+            {
+              "place": 7
+            },
+            {
+              "place": 8
+            },
+            {
+              "place": 9
+            },
+            {
+              "place": 10
+            },
+            {
+              "place": 11
+            },
+            {
+              "place": 12
+            },
+            {
+              "place": 13
+            },
+            {
+              "place": 14
+            },
+            {
+              "place": 15
+            },
+            {
+              "place": 16
+            },
+            {
+              "place": 17
+            },
+            {
+              "place": 18
+            },
+            {
+              "place": 19
+            },
+            {
+              "place": 20
+            },
+            {
+              "place": 21
+            },
+            {
+              "place": 22
+            },
+            {
+              "place": 23
+            },
+            {
+              "place": 24
+            },
+            {
+              "place": 25
+            },
+            {
+              "place": 26
+            },
+            {
+              "place": 27
+            },
+            {
+              "place": 28
+            },
+            {
+              "place": 29
+            }
+          ],
+          "over": false,
+          "plies_left": 300,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            12,
+            12
+          ],
+          "options": [
+            {
+              "place": 0
+            },
+            {
+              "place": 1
+            },
+            {
+              "place": 2
+            },
+            {
+              "place": 3
+            },
+            {
+              "place": 4
+            },
+            {
+              "place": 5
+            },
+            {
+              "place": 6
+            },
+            {
+              "place": 7
+            },
+            {
+              "place": 8
+            },
+            {
+              "place": 9
+            },
+            {
+              "place": 10
+            },
+            {
+              "place": 11
+            },
+            {
+              "place": 12
+            },
+            {
+              "place": 13
+            },
+            {
+              "place": 14
+            },
+            {
+              "place": 15
+            },
+            {
+              "place": 16
+            },
+            {
+              "place": 17
+            },
+            {
+              "place": 18
+            },
+            {
+              "place": 19
+            },
+            {
+              "place": 20
+            },
+            {
+              "place": 21
+            },
+            {
+              "place": 22
+            },
+            {
+              "place": 23
+            },
+            {
+              "place": 24
+            },
+            {
+              "place": 25
+            },
+            {
+              "place": 26
+            },
+            {
+              "place": 27
+            },
+            {
+              "place": 28
+            },
+            {
+              "place": 29
+            }
+          ],
+          "over": false,
+          "plies_left": 300,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 4,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "A piece steps to an empty neighbour instead of placing.",
+        "expected_state": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            11
+          ],
+          "over": false,
+          "plies": 5,
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            11
+          ],
+          "options": [
+            {
+              "place": 0
+            },
+            {
+              "place": 1
+            },
+            {
+              "place": 2
+            },
+            {
+              "place": 3
+            },
+            {
+              "place": 4
+            },
+            {
+              "place": 5
+            },
+            {
+              "place": 6
+            },
+            {
+              "place": 7
+            },
+            {
+              "place": 9
+            },
+            {
+              "place": 10
+            },
+            {
+              "place": 11
+            },
+            {
+              "place": 12
+            },
+            {
+              "place": 13
+            },
+            {
+              "place": 14
+            },
+            {
+              "place": 16
+            },
+            {
+              "place": 17
+            },
+            {
+              "place": 18
+            },
+            {
+              "place": 19
+            },
+            {
+              "place": 20
+            },
+            {
+              "place": 21
+            },
+            {
+              "place": 22
+            },
+            {
+              "place": 23
+            },
+            {
+              "place": 24
+            },
+            {
+              "place": 25
+            },
+            {
+              "place": 26
+            },
+            {
+              "place": 27
+            },
+            {
+              "place": 28
+            },
+            {
+              "place": 29
+            },
+            {
+              "from": 8,
+              "to": 2
+            },
+            {
+              "from": 8,
+              "to": 14
+            },
+            {
+              "from": 8,
+              "to": 7
+            },
+            {
+              "from": 8,
+              "to": 9
+            }
+          ],
+          "over": false,
+          "plies_left": 295,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            11
+          ],
+          "options": [
+            {
+              "place": 0
+            },
+            {
+              "place": 1
+            },
+            {
+              "place": 2
+            },
+            {
+              "place": 3
+            },
+            {
+              "place": 4
+            },
+            {
+              "place": 5
+            },
+            {
+              "place": 6
+            },
+            {
+              "place": 7
+            },
+            {
+              "place": 9
+            },
+            {
+              "place": 10
+            },
+            {
+              "place": 11
+            },
+            {
+              "place": 12
+            },
+            {
+              "place": 13
+            },
+            {
+              "place": 14
+            },
+            {
+              "place": 16
+            },
+            {
+              "place": 17
+            },
+            {
+              "place": 18
+            },
+            {
+              "place": 19
+            },
+            {
+              "place": 20
+            },
+            {
+              "place": 21
+            },
+            {
+              "place": 22
+            },
+            {
+              "place": 23
+            },
+            {
+              "place": 24
+            },
+            {
+              "place": 25
+            },
+            {
+              "place": 26
+            },
+            {
+              "place": 27
+            },
+            {
+              "place": 28
+            },
+            {
+              "place": 29
+            },
+            {
+              "from": 8,
+              "to": 2
+            },
+            {
+              "from": 8,
+              "to": 14
+            },
+            {
+              "from": 8,
+              "to": 7
+            },
+            {
+              "from": 8,
+              "to": 9
+            }
+          ],
+          "over": false,
+          "plies_left": 295,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "from": 14,
+          "to": 15
+        },
+        "name": "A quiet step",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            11
+          ],
+          "over": false,
+          "plies": 4,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            11
+          ],
+          "options": [
+            {
+              "place": 0
+            },
+            {
+              "place": 1
+            },
+            {
+              "place": 2
+            },
+            {
+              "place": 3
+            },
+            {
+              "place": 4
+            },
+            {
+              "place": 5
+            },
+            {
+              "place": 6
+            },
+            {
+              "place": 7
+            },
+            {
+              "place": 9
+            },
+            {
+              "place": 10
+            },
+            {
+              "place": 11
+            },
+            {
+              "place": 12
+            },
+            {
+              "place": 13
+            },
+            {
+              "place": 15
+            },
+            {
+              "place": 16
+            },
+            {
+              "place": 17
+            },
+            {
+              "place": 18
+            },
+            {
+              "place": 19
+            },
+            {
+              "place": 20
+            },
+            {
+              "place": 21
+            },
+            {
+              "place": 22
+            },
+            {
+              "place": 23
+            },
+            {
+              "place": 24
+            },
+            {
+              "place": 25
+            },
+            {
+              "place": 26
+            },
+            {
+              "place": 27
+            },
+            {
+              "place": 28
+            },
+            {
+              "place": 29
+            },
+            {
+              "from": 14,
+              "to": 2
+            },
+            {
+              "from": 14,
+              "to": 20
+            },
+            {
+              "from": 14,
+              "to": 13
+            },
+            {
+              "from": 14,
+              "to": 15
+            }
+          ],
+          "over": false,
+          "plies_left": 296,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            11
+          ],
+          "options": [
+            {
+              "place": 0
+            },
+            {
+              "place": 1
+            },
+            {
+              "place": 2
+            },
+            {
+              "place": 3
+            },
+            {
+              "place": 4
+            },
+            {
+              "place": 5
+            },
+            {
+              "place": 6
+            },
+            {
+              "place": 7
+            },
+            {
+              "place": 9
+            },
+            {
+              "place": 10
+            },
+            {
+              "place": 11
+            },
+            {
+              "place": 12
+            },
+            {
+              "place": 13
+            },
+            {
+              "place": 15
+            },
+            {
+              "place": 16
+            },
+            {
+              "place": 17
+            },
+            {
+              "place": 18
+            },
+            {
+              "place": 19
+            },
+            {
+              "place": 20
+            },
+            {
+              "place": 21
+            },
+            {
+              "place": 22
+            },
+            {
+              "place": 23
+            },
+            {
+              "place": 24
+            },
+            {
+              "place": 25
+            },
+            {
+              "place": 26
+            },
+            {
+              "place": 27
+            },
+            {
+              "place": 28
+            },
+            {
+              "place": 29
+            },
+            {
+              "from": 14,
+              "to": 2
+            },
+            {
+              "from": 14,
+              "to": 20
+            },
+            {
+              "from": 14,
+              "to": 13
+            },
+            {
+              "from": 14,
+              "to": 15
+            }
+          ],
+          "over": false,
+          "plies_left": 296,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 9,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The jump captures one piece, and the far enemy piece is chosen for removal.",
+        "expected_state": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            10
+          ],
+          "over": false,
+          "plies": 10,
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            10
+          ],
+          "options": [
+            {
+              "place": 0
+            },
+            {
+              "place": 1
+            },
+            {
+              "place": 2
+            },
+            {
+              "place": 3
+            },
+            {
+              "place": 4
+            },
+            {
+              "place": 5
+            },
+            {
+              "place": 6
+            },
+            {
+              "place": 7
+            },
+            {
+              "place": 8
+            },
+            {
+              "place": 9
+            },
+            {
+              "place": 10
+            },
+            {
+              "place": 11
+            },
+            {
+              "place": 12
+            },
+            {
+              "place": 13
+            },
+            {
+              "place": 14
+            },
+            {
+              "place": 16
+            },
+            {
+              "place": 17
+            },
+            {
+              "place": 18
+            },
+            {
+              "place": 19
+            },
+            {
+              "place": 20
+            },
+            {
+              "place": 21
+            },
+            {
+              "place": 22
+            },
+            {
+              "place": 23
+            },
+            {
+              "place": 24
+            },
+            {
+              "place": 25
+            },
+            {
+              "place": 26
+            },
+            {
+              "place": 27
+            },
+            {
+              "place": 28
+            },
+            {
+              "place": 29
+            }
+          ],
+          "over": false,
+          "plies_left": 290,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            10
+          ],
+          "options": [
+            {
+              "place": 0
+            },
+            {
+              "place": 1
+            },
+            {
+              "place": 2
+            },
+            {
+              "place": 3
+            },
+            {
+              "place": 4
+            },
+            {
+              "place": 5
+            },
+            {
+              "place": 6
+            },
+            {
+              "place": 7
+            },
+            {
+              "place": 8
+            },
+            {
+              "place": 9
+            },
+            {
+              "place": 10
+            },
+            {
+              "place": 11
+            },
+            {
+              "place": 12
+            },
+            {
+              "place": 13
+            },
+            {
+              "place": 14
+            },
+            {
+              "place": 16
+            },
+            {
+              "place": 17
+            },
+            {
+              "place": 18
+            },
+            {
+              "place": 19
+            },
+            {
+              "place": 20
+            },
+            {
+              "place": 21
+            },
+            {
+              "place": 22
+            },
+            {
+              "place": 23
+            },
+            {
+              "place": 24
+            },
+            {
+              "place": 25
+            },
+            {
+              "place": 26
+            },
+            {
+              "place": 27
+            },
+            {
+              "place": 28
+            },
+            {
+              "place": 29
+            }
+          ],
+          "over": false,
+          "plies_left": 290,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "from": 13,
+          "remove": 27,
+          "to": 15
+        },
+        "name": "Jump and choose",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            10
+          ],
+          "over": false,
+          "plies": 9,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            10
+          ],
+          "options": [
+            {
+              "place": 0
+            },
+            {
+              "place": 1
+            },
+            {
+              "place": 2
+            },
+            {
+              "place": 3
+            },
+            {
+              "place": 4
+            },
+            {
+              "place": 5
+            },
+            {
+              "place": 6
+            },
+            {
+              "place": 7
+            },
+            {
+              "place": 8
+            },
+            {
+              "place": 9
+            },
+            {
+              "place": 10
+            },
+            {
+              "place": 11
+            },
+            {
+              "place": 12
+            },
+            {
+              "place": 15
+            },
+            {
+              "place": 16
+            },
+            {
+              "place": 17
+            },
+            {
+              "place": 18
+            },
+            {
+              "place": 19
+            },
+            {
+              "place": 20
+            },
+            {
+              "place": 21
+            },
+            {
+              "place": 22
+            },
+            {
+              "place": 23
+            },
+            {
+              "place": 24
+            },
+            {
+              "place": 25
+            },
+            {
+              "place": 26
+            },
+            {
+              "place": 28
+            },
+            {
+              "place": 29
+            },
+            {
+              "from": 13,
+              "to": 7
+            },
+            {
+              "from": 13,
+              "to": 19
+            },
+            {
+              "from": 13,
+              "to": 12
+            },
+            {
+              "from": 13,
+              "remove": 27,
+              "to": 15
+            }
+          ],
+          "over": false,
+          "plies_left": 291,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            11,
+            10
+          ],
+          "options": [
+            {
+              "place": 0
+            },
+            {
+              "place": 1
+            },
+            {
+              "place": 2
+            },
+            {
+              "place": 3
+            },
+            {
+              "place": 4
+            },
+            {
+              "place": 5
+            },
+            {
+              "place": 6
+            },
+            {
+              "place": 7
+            },
+            {
+              "place": 8
+            },
+            {
+              "place": 9
+            },
+            {
+              "place": 10
+            },
+            {
+              "place": 11
+            },
+            {
+              "place": 12
+            },
+            {
+              "place": 15
+            },
+            {
+              "place": 16
+            },
+            {
+              "place": 17
+            },
+            {
+              "place": 18
+            },
+            {
+              "place": 19
+            },
+            {
+              "place": 20
+            },
+            {
+              "place": 21
+            },
+            {
+              "place": 22
+            },
+            {
+              "place": 23
+            },
+            {
+              "place": 24
+            },
+            {
+              "place": 25
+            },
+            {
+              "place": 26
+            },
+            {
+              "place": 28
+            },
+            {
+              "place": 29
+            },
+            {
+              "from": 13,
+              "to": 7
+            },
+            {
+              "from": 13,
+              "to": 19
+            },
+            {
+              "from": 13,
+              "to": 12
+            },
+            {
+              "from": 13,
+              "remove": 27,
+              "to": 15
+            }
+          ],
+          "over": false,
+          "plies_left": 291,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 40,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Capturing the only enemy piece leaves the opponent with no move at all.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            0,
+            0
+          ],
+          "over": true,
+          "plies": 41,
+          "seat": 1,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            0,
+            0
+          ],
+          "options": [],
+          "over": true,
+          "plies_left": 259,
+          "seat": 1,
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            0,
+            0
+          ],
+          "options": [],
+          "over": true,
+          "plies_left": 259,
+          "seat": 1,
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "from": 13,
+          "to": 15
+        },
+        "name": "The last enemy falls",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            0,
+            0
+          ],
+          "over": false,
+          "plies": 40,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            0,
+            0
+          ],
+          "options": [
+            {
+              "from": 13,
+              "to": 7
+            },
+            {
+              "from": 13,
+              "to": 19
+            },
+            {
+              "from": 13,
+              "to": 12
+            },
+            {
+              "from": 13,
+              "to": 15
+            }
+          ],
+          "over": false,
+          "plies_left": 260,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "board": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "draw": false,
+          "hand": [
+            0,
+            0
+          ],
+          "options": [
+            {
+              "from": 13,
+              "to": 7
+            },
+            {
+              "from": 13,
+              "to": 19
+            },
+            {
+              "from": 13,
+              "to": 12
+            },
+            {
+              "from": 13,
+              "to": 15
+            }
+          ],
+          "over": false,
+          "plies_left": 260,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 299,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "A quiet step on the last allowed ply ends the game as a draw.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "board": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "draw": true,
+          "hand": [
+            0,
+            0
+          ],
+          "over": true,
+          "plies": 300,
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "board": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "draw": true,
+          "hand": [
+            0,
+            0
+          ],
+          "options": [],
+          "over": true,
+          "plies_left": 0,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "board": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "draw": true,
+          "hand": [
+            0,
+            0
+          ],
+          "options": [],
+          "over": true,
+          "plies_left": 0,
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a21\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "from": 0,
+          "to": 1
+        },
+        "name": "Budget spent",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "board": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "draw": false,
+          "hand": [
+            0,
+            0
+          ],
+          "over": false,
+          "plies": 299,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "board": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "draw": false,
+          "hand": [
+            0,
+            0
+          ],
+          "options": [
+            {
+              "from": 0,
+              "to": 6
+            },
+            {
+              "from": 0,
+              "to": 1
+            }
+          ],
+          "over": false,
+          "plies_left": 1,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "board": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "draw": false,
+          "hand": [
+            0,
+            0
+          ],
+          "options": [
+            {
+              "from": 0,
+              "to": 6
+            },
+            {
+              "from": 0,
+              "to": 1
+            }
+          ],
+          "over": false,
+          "plies_left": 1,
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "expected_outcome": {
+          "kind": "draw"
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "maximum": 29,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "place": {
+          "maximum": 29,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "remove": {
+          "maximum": 29,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "to": {
+          "maximum": 29,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "board": {
+          "items": {
+            "maximum": 2,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 30,
+          "minItems": 30,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "hand": {
+          "items": {
+            "maximum": 12,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "board",
+        "hand",
+        "seat",
+        "winner",
+        "over",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "board": {
+          "items": {
+            "maximum": 2,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 30,
+          "minItems": 30,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "hand": {
+          "items": {
+            "maximum": 12,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "maximum": 29,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "place": {
+                "maximum": 29,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "remove": {
+                "maximum": 29,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "to": {
+                "maximum": 29,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "maxItems": 60,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies_left": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "board",
+        "hand",
+        "seat",
+        "your_seat",
+        "winner",
+        "winner_name",
+        "over",
+        "draw",
+        "plies_left",
+        "options"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "\nconst ROWS = 5, COLS = 6, N = 30, BUDGET = 300;\nconst DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]];\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const seat = state.seat;\n  const mine = seat + 1;\n  const foe = 2 - seat;\n  const board = state.board;\n  const moves = [];\n  if (state.hand[seat] > 0) {\n    for (let cell = 0; cell < N; cell++) if (board[cell] === 0) moves.push({ place: cell });\n  }\n  for (let f = 0; f < N; f++) {\n    if (board[f] !== mine) continue;\n    const r = Math.floor(f / COLS), c = f % COLS;\n    for (const [dr, dc] of DIRS) {\n      const r1 = r + dr, c1 = c + dc;\n      if (r1 < 0 || r1 >= ROWS || c1 < 0 || c1 >= COLS) continue;\n      const mid = r1 * COLS + c1;\n      if (board[mid] === 0) {\n        moves.push({ from: f, to: mid });\n      } else if (board[mid] === foe) {\n        const r2 = r + 2 * dr, c2 = c + 2 * dc;\n        if (r2 < 0 || r2 >= ROWS || c2 < 0 || c2 >= COLS) continue;\n        const to = r2 * COLS + c2;\n        if (board[to] !== 0) continue;\n        const others = [];\n        for (let i = 0; i < N; i++) if (board[i] === foe && i !== mid) others.push(i);\n        if (others.length) for (const rem of others) moves.push({ from: f, to, remove: rem });\n        else moves.push({ from: f, to });\n      }\n    }\n  }\n  return moves;\n}\nfunction sameMove(a, b) {\n  const ka = Object.keys(a).sort();\n  const kb = Object.keys(b).sort();\n  if (ka.length !== kb.length) return false;\n  return ka.every((k) => a[k] === b[k]);\n}\nconst game = {\n  newMatch(ctx) {\n    return {\n      state: { board: Array(N).fill(0), hand: [12, 12], seat: 0, winner: null, over: false, draw: false, plies: 0 },\n      turn: [ctx.players[0].id]\n    };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board,\n      hand: state.hand,\n      seat: state.seat,\n      your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const legal = legalMoves(state);\n    if (!legal.some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    const mine = seat + 1;\n    st.plies = state.plies + 1;\n    if (\"place\" in move) {\n      st.board[move.place] = mine;\n      st.hand[seat] -= 1;\n    } else {\n      const f = move.from, t = move.to;\n      st.board[f] = 0;\n      st.board[t] = mine;\n      const fr = Math.floor(f / COLS), fc = f % COLS;\n      const tr = Math.floor(t / COLS), tc = t % COLS;\n      if (Math.abs(fr - tr) + Math.abs(fc - tc) === 2) {\n        const mid = ((fr + tr) / 2) * COLS + (fc + tc) / 2;\n        st.board[mid] = 0;\n        if (\"remove\" in move) st.board[move.remove] = 0;\n      }\n    }\n    const nxt = 1 - seat;\n    st.seat = nxt;\n    if (!legalMoves(st).length) {\n      st.over = true;\n      st.winner = seat;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[nxt].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    const caps = opts.filter((o) => \"remove\" in o || (\"from\" in o && Math.abs(o.from - o.to) === 2 * COLS || (\"from\" in o && Math.abs(o.from - o.to) === 2)));\n    const pool = caps.length ? caps : opts;\n    return pool[Math.floor(ctx.random() * pool.length)];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "يوتي",
+      "short_description": "يوتي: لعبة غرب أفريقيا في التموضع والقفز والالتقاط الإضافي الذي تختاره بنفسك.",
+      "game_logic_rules": "لكل لاعب اثنتا عشرة قطعة ولوحة 5 في 6. في دورك، إما أن تضع إحدى قطعك المتبقية على خلية فارغة، أو تحرّك قطعة لك على اللوحة: خطوة إلى خلية مجاورة فارغة (أعلى أو أسفل أو يساراً أو يميناً)، أو التقاط — اقفز فوق قطعة عدو مجاورة إلى الخلية الفارغة خلفها مباشرة. تُزال القطعة المقفوز فوقها، وبعد أي التقاط يجب أن تزيل أيضاً قطعة عدو أخرى من اختيارك من أي مكان على اللوحة إن تبقّت واحدة. واللاعب الذي لا يستطيع التحرك إطلاقاً في دوره — لا شيء يضعه ولا قطعة قادرة على الحركة — يخسر. فإذا مرّت 300 نصف حركة دون فائز، كانت اللعبة تعادلاً.",
+      "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
+      "tutorial_strings": {
+        "How to play": "كيفية اللعب",
+        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "ضع أو اخطُ أو اقفز — وبعد كل التقاط اختر قطعة عدو ثانية لإزالتها."
+      },
+      "client_strings": {
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "title": "يوتي",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
+        "chess_origin": "حدد القطعة على {square}",
+        "chess_destination": "انتقل إلى {square}",
+        "chess_promote": "رقِّ إلى {piece}",
+        "chess_play": "العب النقلة",
+        "chess_continue": "اختر مربع الهبوط التالي",
+        "chess_reset": "امسح التحديد",
+        "reserve_count": "{name} · الاحتياط {count}",
+        "place_reserve": "ضع قطعة من الاحتياط",
+        "place_at": "ضع قطعة على {square}",
+        "remove_at": "أزل القطعة على {square}",
+        "remove_prompt": "اختر قطعة أخرى للخصم لتأخذها"
+      }
+    },
+    "de": {
+      "display_name": "Yote",
+      "short_description": "Yote: das westafrikanische Spiel aus Setzen, Springen und dem zusätzlichen Schlagen nach eigener Wahl.",
+      "game_logic_rules": "Jeder Spieler hat zwölf Steine und ein Brett von 5 mal 6. Setze in deinem Zug einen deiner restlichen Steine auf ein leeres Feld oder ziehe einen Stein auf dem Brett: ein Schritt auf ein leeres Nachbarfeld (oben, unten, links oder rechts) oder ein Schlagen — springe über einen angrenzenden gegnerischen Stein in das leere Feld direkt dahinter. Der übersprungene Stein wird entfernt, und nach jedem Schlagen musst du zusätzlich einen weiteren gegnerischen Stein deiner Wahl von irgendwo auf dem Brett entfernen, falls einer übrig ist. Wer in seinem Zug gar nicht ziehen kann — nichts zu setzen und kein Stein beweglich — verliert. Vergehen 300 Halbzüge ohne Sieger, ist die Partie unentschieden.",
+      "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
+      "tutorial_strings": {
+        "How to play": "So wird gespielt",
+        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "Setzen, schreiten oder springen — und nach jedem Schlagen einen zweiten gegnerischen Stein wählen und entfernen."
+      },
+      "client_strings": {
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "title": "Yote",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
+        "chess_origin": "Figur auf {square} auswählen",
+        "chess_destination": "Nach {square} ziehen",
+        "chess_promote": "In {piece} umwandeln",
+        "chess_play": "Zug spielen",
+        "chess_continue": "Wähle das nächste Landefeld",
+        "chess_reset": "Auswahl aufheben",
+        "reserve_count": "{name} · Reserve {count}",
+        "place_reserve": "Reserve einsetzen",
+        "place_at": "Auf {square} setzen",
+        "remove_at": "Stein auf {square} entfernen",
+        "remove_prompt": "Wähle einen weiteren gegnerischen Stein"
+      }
+    },
+    "es": {
+      "display_name": "Yote",
+      "short_description": "Yote: el juego de África occidental de colocación, saltos y la captura extra que eliges tú mismo.",
+      "game_logic_rules": "Cada jugador tiene doce piezas y un tablero de 5 por 6. En tu turno, coloca una de tus piezas restantes en una celda vacía, o mueve una pieza tuya: un paso a una celda vecina vacía (arriba, abajo, izquierda o derecha), o una captura — salta sobre una pieza enemiga adyacente a la celda vacía justo detrás. La pieza saltada se retira, y tras cada captura debes retirar también otra pieza enemiga de tu elección de cualquier parte del tablero, si queda alguna. Quien no pueda mover en su turno — nada que colocar y ninguna pieza capaz de moverse — pierde. Si pasan 300 medias jugadas sin ganador, la partida es empate.",
+      "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "Coloca, avanza o salta — y tras cada captura, elige una segunda pieza enemiga para retirar."
+      },
+      "client_strings": {
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "title": "Yote",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
+        "chess_origin": "Seleccionar pieza en {square}",
+        "chess_destination": "Mover a {square}",
+        "chess_promote": "Coronar a {piece}",
+        "chess_play": "Jugar movimiento",
+        "chess_continue": "Elige la siguiente casilla de llegada",
+        "chess_reset": "Borrar selección",
+        "reserve_count": "{name} · Reserva {count}",
+        "place_reserve": "Colocar de la reserva",
+        "place_at": "Colocar en {square}",
+        "remove_at": "Retirar la ficha de {square}",
+        "remove_prompt": "Elige otra ficha rival para retirar"
+      }
+    },
+    "fr": {
+      "display_name": "Yoté",
+      "short_description": "Yote : le jeu d'Afrique de l'Ouest de placement, de sauts et de la capture supplémentaire que vous choisissez.",
+      "game_logic_rules": "Chaque joueur a douze pièces et un plateau de 5 sur 6. À votre tour, placez une de vos pièces restantes sur une case vide, ou déplacez une de vos pièces : un pas vers une case voisine vide (haut, bas, gauche ou droite), ou une capture — sautez par-dessus une pièce ennemie adjacente dans la case vide juste derrière. La pièce sautée est retirée, et après toute capture vous devez aussi retirer une autre pièce ennemie de votre choix, n'importe où sur le plateau, s'il en reste. Un joueur qui ne peut pas du tout jouer à son tour — rien à placer et aucune pièce mobile — perd. Si 300 demi-coups passent sans vainqueur, la partie est nulle.",
+      "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
+      "tutorial_strings": {
+        "How to play": "Comment jouer",
+        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "Placez, avancez ou sautez — et après chaque capture, choisissez une deuxième pièce ennemie à retirer."
+      },
+      "client_strings": {
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "title": "Yoté",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
+        "chess_origin": "Choisir la pièce en {square}",
+        "chess_destination": "Déplacer en {square}",
+        "chess_promote": "Promouvoir en {piece}",
+        "chess_play": "Jouer le coup",
+        "chess_continue": "Choisissez la prochaine case d’arrivée",
+        "chess_reset": "Effacer la sélection",
+        "reserve_count": "{name} · Réserve {count}",
+        "place_reserve": "Placer une réserve",
+        "place_at": "Placer en {square}",
+        "remove_at": "Retirer la pièce en {square}",
+        "remove_prompt": "Choisissez une autre pièce adverse à prendre"
+      }
+    },
+    "hi": {
+      "display_name": "योटे",
+      "short_description": "योटे: पश्चिम अफ़्रीकी खेल — मोहरे रखें, छलांग लगाएँ, और अतिरिक्त कब्ज़ा स्वयं चुनें।",
+      "game_logic_rules": "हर खिलाड़ी के पास बारह मोहरे और 5 गुणा 6 का बोर्ड होता है। अपनी बारी पर, अपने शेष मोहरों में से एक को खाली खाने में रखें, या बोर्ड पर अपने मोहरे को चलें: खाली पड़ोसी खाने में एक कदम (ऊपर, नीचे, बाएँ या दाएँ), या कब्ज़ा — किसी निकटवर्ती शत्रु मोहरे के ऊपर से छलांग लगाकर ठीक पीछे के खाली खाने में पहुँचें। छलांग वाला मोहरा हटता है, और हर कब्ज़े के बाद आपको बोर्ड पर कहीं से भी अपनी पसंद का एक और शत्रु मोहरा भी हटाना होगा, यदि बचा हो। जो खिलाड़ी अपनी बारी पर बिल्कुल नहीं चल सकता — रखने को कुछ नहीं और कोई मोहरा चलने योग्य नहीं — वह हारता है। यदि 300 अर्ध-चालों के बाद कोई विजेता न हो, तो खेल ड्रॉ होता है।",
+      "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "रखें, चलें या छलांग लगाएँ — और हर कब्ज़े के बाद हटाने के लिए दूसरा शत्रु मोहरा चुनें।"
+      },
+      "client_strings": {
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "title": "योटे",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
+        "chess_origin": "{square} की गोटी चुनें",
+        "chess_destination": "{square} पर चलें",
+        "chess_promote": "{piece} में पदोन्नति",
+        "chess_play": "चाल चलें",
+        "chess_continue": "अगला उतरने का खाना चुनें",
+        "chess_reset": "चयन हटाएँ",
+        "reserve_count": "{name} · भंडार {count}",
+        "place_reserve": "भंडार से रखें",
+        "place_at": "{square} पर रखें",
+        "remove_at": "{square} की गोटी हटाएँ",
+        "remove_prompt": "पकड़ने के लिए विरोधी की एक और गोटी चुनें"
+      }
+    },
+    "pt": {
+      "display_name": "Yote",
+      "short_description": "Yote: o jogo da África Ocidental de colocação, saltos e a captura extra que você mesmo escolhe.",
+      "game_logic_rules": "Cada jogador tem doze peças e um tabuleiro de 5 por 6. Na sua vez, coloque uma das suas peças restantes numa casa vazia, ou mova uma peça sua: um passo para uma casa vizinha vazia (cima, baixo, esquerda ou direita), ou uma captura — salte sobre uma peça inimiga adjacente para a casa vazia logo atrás. A peça saltada é removida e, após cada captura, você também deve remover outra peça inimiga de sua escolha de qualquer lugar do tabuleiro, se restar alguma. Quem não conseguir mover na sua vez — nada para colocar e nenhuma peça capaz de se mover — perde. Se 300 meios-lances passarem sem vencedor, a partida empata.",
+      "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "Coloque, avance ou salte — e após cada captura, escolha uma segunda peça inimiga para remover."
+      },
+      "client_strings": {
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "title": "Yote",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
+        "chess_origin": "Selecionar peça em {square}",
+        "chess_destination": "Mover para {square}",
+        "chess_promote": "Promover a {piece}",
+        "chess_play": "Jogar lance",
+        "chess_continue": "Escolha a próxima casa de chegada",
+        "chess_reset": "Limpar seleção",
+        "reserve_count": "{name} · Reserva {count}",
+        "place_reserve": "Posicionar da reserva",
+        "place_at": "Colocar em {square}",
+        "remove_at": "Retirar a peça em {square}",
+        "remove_prompt": "Escolha mais uma peça adversária"
+      }
+    },
+    "zh": {
+      "display_name": "约特棋",
+      "short_description": "约特棋：西非的放置与跳吃游戏，跳吃之后还能自选再移除对方一子。",
+      "game_logic_rules": "每位玩家有十二枚棋子，棋盘为 5×6。轮到你时，可将一枚剩余棋子放在空格上，或移动棋盘上的一枚棋子：走到相邻空格（上下左右），或吃子——跳过一枚相邻的敌子，落入其后紧邻的空格。被跳过的棋子被移除；每次吃子后，若棋盘上还有其他敌子，你还必须再自选移除一枚。轮到某位玩家完全无法行动时——无子可放且无子可动——该玩家落败。若 300 个半回合过去仍无胜者，则平局。",
+      "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "放置、走步或跳吃——每次吃子后，再选一枚敌子移除。"
+      },
+      "client_strings": {
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "title": "约特棋",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
+        "chess_origin": "选择 {square} 上的棋子",
+        "chess_destination": "移到 {square}",
+        "chess_promote": "升变为 {piece}",
+        "chess_play": "落子",
+        "chess_continue": "选择下一个落点",
+        "chess_reset": "清除选择",
+        "reserve_count": "{name} · 储备 {count}",
+        "place_reserve": "部署储备棋子",
+        "place_at": "在 {square} 落子",
+        "remove_at": "移除 {square} 上的棋子",
+        "remove_prompt": "再选择一枚对方棋子吃掉"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 480,
+      "height": 535,
+      "camera_controls": false
+    },
+    "boards": [
+      {
+        "id": "background",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 535,
+        "color": "#26313b",
+        "line_color": "#26313b"
+      },
+      {
+        "id": "board_0",
+        "kind": "grid",
+        "x": 25,
+        "y": 95,
+        "width": 432,
+        "height": 360,
+        "rows": 5,
+        "columns": 6,
+        "color": "#dbc6a4",
+        "alternate_color": "#526c6b",
+        "line_color": "#405150"
+      }
+    ],
+    "piece_types": {
+      "selected": {
+        "shape": "rect",
+        "width": 70,
+        "height": 70,
+        "color": "#f2ce76",
+        "font_size": 41,
+        "text_color": "#231f27"
+      },
+      "hint": {
+        "shape": "circle",
+        "width": 51.839999999999996,
+        "height": 51.839999999999996,
+        "color": "#adcab8",
+        "font_size": 31,
+        "text_color": "#231f27"
+      },
+      "void": {
+        "shape": "rect",
+        "width": 72,
+        "height": 72,
+        "color": "#26313b",
+        "font_size": 42,
+        "text_color": "#231f27"
+      },
+      "light_man": {
+        "shape": "circle",
+        "width": 52.56,
+        "height": 52.56,
+        "color": "#f7dba2",
+        "font_size": 31,
+        "text_color": "#3d2d2e"
+      },
+      "dark_man": {
+        "shape": "circle",
+        "width": 52.56,
+        "height": 52.56,
+        "color": "#352e42",
+        "font_size": 31,
+        "text_color": "#f7e1ad"
+      },
+      "white_fairy": {
+        "shape": "circle",
+        "width": 51.839999999999996,
+        "height": 51.839999999999996,
+        "color": "#f5e8c8",
+        "font_size": 31,
+        "text_color": "#292b35"
+      },
+      "black_fairy": {
+        "shape": "circle",
+        "width": 51.839999999999996,
+        "height": 51.839999999999996,
+        "color": "#2d3042",
+        "font_size": 31,
+        "text_color": "#f8e3b2"
+      },
+      "chess_piece": {
+        "shape": "image",
+        "width": 66.24000000000001,
+        "height": 66.24000000000001
+      }
+    },
+    "assets": {},
+    "strings": {
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "server_the_game_is_over": "the game is over",
+      "title": "Yote",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "chess_origin": "Select piece on {square}",
+      "chess_destination": "Move to {square}",
+      "chess_promote": "Promote to {piece}",
+      "chess_play": "Play move",
+      "chess_continue": "Choose the next landing square",
+      "chess_reset": "Clear selection",
+      "reserve_count": "{name} · Reserve {count}",
+      "place_reserve": "Place from reserve",
+      "place_at": "Place at {square}",
+      "remove_at": "Remove the piece on {square}",
+      "remove_prompt": "Choose one more opposing piece to take"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"yote\", \"columns\": 6, \"rows\": 5, \"unit\": 72, \"reverseRanks\": false, \"tables\": [{\"x\": 25, \"y\": 95}], \"height\": 535, \"placement\": true};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Yote\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\", \"reserve_count\": \"{name} · Reserve {count}\", \"place_reserve\": \"Place from reserve\", \"place_at\": \"Place at {square}\", \"remove_at\": \"Remove the piece on {square}\", \"remove_prompt\": \"Choose one more opposing piece to take\"};\n\n// The server supplies complete legal moves. The board only builds a choice\n// among those moves and preserves their payloads, including promotion codes.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {mode, columns, rows, unit, reverseRanks, tables, height, geometry} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const moves = active ? (view.options || view.legal || view.moves || []) : [];\n    const pathFor = move => move.path || (mode === 'amazons' ? [move.from, move.to, move.arrow] :\n      mode === 'yote' && move.remove !== undefined ? [move.from, move.to, move.remove] : [move.from, move.to]);\n    const boardFor = move => move.board ?? 0;\n    const boardMoves = moves.filter(move => Number.isInteger(pathFor(move)[0]));\n    const same = (prefix, path) => prefix.every((point, i) => point === path[i]);\n    const matching = (board, prefix) => boardMoves.filter(move => boardFor(move) === board && same(prefix, pathFor(move)));\n    const current = previous?.count === state.move_count && previous?.seat === seat;\n    const placements = moves.filter(move => move.place !== undefined);\n    const local = {count: state.move_count, seat, board: 0, path: [],\n      ...(BOARD.placement ? {placing: placements.length > 0 && (!boardMoves.length || current && previous?.placing)} : {}),\n      ...(BOARD.drawControls ? {offer: current && previous?.offer === true, resign: current && previous?.resign === true} : {})};\n    if (previous?.count === local.count && previous?.seat === seat && previous.path?.length &&\n        matching(previous.board, previous.path).length) {\n      local.board = previous.board;\n      local.path = previous.path.slice();\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const targeted = /^(from|to)_(\\d+)_(\\d+)$/.exec(event);\n    const place = /^place_(\\d+)$/.exec(event);\n    const promotion = /^choose_(\\d+)$/.exec(event);\n    let makeMove;\n    if (BOARD.placement && event === 'choose_placement' && placements.length) {\n      local.path = [];\n      local.placing = !local.placing;\n    } else if (place && local.placing) {\n      makeMove = placements.find(move => move.place === Number(place[1]));\n    } else if (targeted) {\n      const board = Number(targeted[2]), point = Number(targeted[3]);\n      if (targeted[1] === 'from' && matching(board, [point]).length) {\n        local.path = local.board === board && local.path.length === 1 && local.path[0] === point ? [] : [point];\n        local.board = board;\n      } else if (targeted[1] === 'to' && board === local.board && local.path.length) {\n        const path = [...local.path, point];\n        const choices = matching(board, path);\n        if (choices.length) {\n          local.path = path;\n          if (choices.length === 1 && pathFor(choices[0]).length === path.length) makeMove = choices[0];\n        }\n      }\n    } else if (event === 'reset') {\n      local.path = [];\n    } else if (BOARD.drawControls && event === 'offer_draw') {\n      local.offer = !local.offer;\n    } else if (BOARD.drawControls && event === 'confirm_resign') {\n      local.resign = !local.resign;\n    } else if (promotion && local.path.length > 1) {\n      makeMove = matching(local.board, local.path)\n        .filter(move => pathFor(move).length === local.path.length)[Number(promotion[1])];\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 20, color = '#eeeada') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push({id, type, board, position, ...extra});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const position = point => {\n      if (geometry === 'ring') {\n        const angle = -Math.PI / 2 + Math.PI / 8 * Math.floor(point / 4);\n        const radius = 93 + 45 * (point % 4);\n        return {x: 276 + radius * Math.cos(angle), y: 276 + radius * Math.sin(angle)};\n      }\n      const [row, col] = BOARD.locations?.[point] || [Math.floor(point / columns), point % columns];\n      if (geometry === 'hex') {\n        return {x: (0.5 + point % columns + (row - (rows - 1) / 2) / 2) * unit,\n          y: (1 + (rows - 1 - row) * 0.85) * unit};\n      }\n      return {x: (col + 0.5) * unit,\n        y: ((reverseRanks ? rows - 1 - row : row) + 0.5) * unit};\n    };\n    const coordinate = point => {\n      if (geometry === 'ring') return `${String.fromCharCode(97 + Math.floor(point / 4))}${1 + point % 4}`;\n      const [row, col] = BOARD.locations?.[point] || [Math.floor(point / columns), point % columns];\n      return String.fromCharCode(97 + col) + (reverseRanks ? row + 1 : rows - row);\n    };\n    const numericSymbols = BOARD.reserves ? '.PNBRQKEH' : '.PNBRQKCAM';\n    const canDeploy = view.reserves?.[seat];\n    const reserveName = gate => text(gate === 7 ? 'chess_elephant' : 'chess_hawk');\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    label('title', text('title'), 22, 15, 30);\n    if (state.status === 'over') {\n      label('status', winnerName ? text('board_wins', {name: winnerName}) :\n        text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 54);\n    } else if (active || name) {\n      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 54);\n    }\n\n    if (BOARD.reserves && canDeploy) {\n      const names = [7, 8].filter(gate => canDeploy & (1 << (gate - 7))).map(reserveName);\n      label('reserves', text('chess_reserves', {pieces: names.join(' · ')}), 22, height - 40, 17);\n    }\n    if (BOARD.placement) {\n      const reserve = view.reserve || view.hand || [];\n      reserve.forEach((count, i) => label('reserve_' + i, text('reserve_count', {name: state.players?.[i]?.name, count}),\n        22 + 270 * i, height - 39, 17));\n      if (active && placements.length && boardMoves.length) {\n        control('choose_placement', text(local.placing ? 'chess_reset' : 'place_reserve'));\n      }\n    }\n    const placeByCell = new Map(local.placing ? placements.map(move => [move.place, move]) : []);\n    const sourceCells = tables.map((_, board) => new Set(boardMoves.filter(move => boardFor(move) === board)\n      .map(move => pathFor(move)[0])));\n    const routes = local.path.length ? matching(local.board, local.path) : [];\n    const destinationCells = new Set(routes.map(move => pathFor(move)[local.path.length]).filter(Number.isInteger));\n    const boards = view.boards || [view.board || []];\n    for (const [boardIndex, table] of tables.entries()) {\n      const board = `board_${boardIndex}`;\n      const rawBoard = boards[boardIndex] || [];\n      let boardState = typeof rawBoard === 'string' ? rawBoard.split('') : rawBoard;\n      if (mode === 'gess' && rawBoard.length) {\n        const field = boardState;\n        boardState = Array.from({length: rows * columns}, (_, point) => {\n          const row = Math.floor(point / columns), col = point % columns;\n          return row === 0 || col === 0 || row === rows - 1 || col === columns - 1 ? '#' :\n            Number(field[(row - 1) * (columns - 2) + col - 1]);\n        });\n      }\n      const selectedBoard = boardIndex === local.board;\n      if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);\n      for (let col = 0; !geometry && col < columns; col++) {\n        label(`file_${boardIndex}_${col}`, String.fromCharCode(97 + col),\n          table.x + col * unit + unit / 2 - 4, table.y + rows * unit + 5, 14);\n      }\n      for (let row = 0; !geometry && row < rows; row++) {\n        label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),\n          table.y + row * unit + unit / 2 - 7, 14);\n      }\n      if (mode === 'lattice') {\n        const line = (from, to) => {\n          const points = [from, to].map(index => {\n            const pos = position(index);\n            return {x: table.x + pos.x, y: table.y + pos.y};\n          });\n          scene.paths.push({id: `lattice_${from}_${to}`, color: '#705342', width: 2, points});\n        };\n        for (let i = 0; i < rows; i++) {\n          line(i * columns, i * columns + columns - 1);\n          line(i, (rows - 1) * columns + i);\n        }\n        for (let r = 0; r < rows - 1; r++) {\n          for (let c = 0; c < columns - 1; c++) {\n            const from = r * columns + c;\n            line(from, from + columns + 1);\n            line(from + 1, from + columns);\n          }\n        }\n      }\n      for (const [point, original] of boardState.entries()) {\n        const aiming = mode === 'amazons' && local.path.length === 2;\n        const choosingCapture = mode === 'yote' && local.path.length === 2;\n        const moving = aiming || choosingCapture;\n        const jumped = choosingCapture ? (local.path[0] + local.path[1]) / 2 : -1;\n        const value = mode === 'phalanx' ? original + 1 :\n          moving && (point === local.path[0] || point === jumped) ? 0 :\n          moving && point === local.path[1] ? boardState[local.path[0]] : original;\n        if (geometry && value === '#') continue;\n        const pos = position(point);\n        if (geometry) {\n          const tone = geometry === 'hex' ? (point % columns + 2 * Math.floor(point / columns)) % 3 :\n            (point + Math.floor(point / 4)) % 2;\n          piece(`surface_${point}`, 'surface_' + tone, board, pos);\n        }\n        if (mode === 'focus') {\n          const [r, c] = BOARD.locations[point];\n          piece(`surface_${point}`, (r + c) % 2 ? 'focus_dark' : 'focus_light', board, pos);\n        }\n        if (mode === 'gess') {\n          const center = local.path[0];\n          const inFootprint = Math.abs(point % columns - center % columns) <= 1 &&\n            Math.abs(Math.floor(point / columns) - Math.floor(center / columns)) <= 1;\n          if (original === '#') piece(`margin_${point}`, 'margin', board, pos);\n          if (inFootprint) piece(`footprint_${point}`, 'footprint', board, pos);\n        }\n        if (mode === 'terrace') {\n          const row = Math.floor(point / columns), col = point % columns;\n          const level = 7 - Math.min(Math.max(col, 7 - row), Math.max(7 - col, row));\n          piece(`terrace_${point}`, 'terrace_' + level, board, pos);\n          label(`level_${point}`, String(level), table.x + pos.x - unit * .42,\n            table.y + pos.y - unit * .43, 13, '#243038');\n        }\n        const placeTarget = placeByCell.has(point);\n        const destination = selectedBoard && destinationCells.has(point);\n        const source = !local.placing && sourceCells[boardIndex].has(point) && local.path.length < 2;\n        if (selectedBoard && local.path.includes(point)) piece(`selected_${boardIndex}_${point}`, 'selected', board, pos);\n        if (destination || placeTarget) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);\n        if (value === '#' && mode !== 'gess') {\n          piece(`void_${point}`, 'void', board, pos);\n        } else if (value && value !== '#' && value !== '.' && value !== '_') {\n          if (mode === 'tower') {\n            piece(`man_${point}`, value[0].toLowerCase() === 'a' ? 'light_man' : 'dark_man', board, pos,\n              {text: (value[0] === value[0].toUpperCase() ? '◆' : '') + (value.length > 1 ? value.length : '')});\n          } else if (mode === 'focus') {\n            const color = value[value.length - 1] === 'R' ? 'dark_man' : 'light_man';\n            piece(`stack_${point}`, color, board, pos, {text: String(value.length)});\n          } else if (['runners', 'phalanx', 'gess', 'yote'].includes(mode)) {\n            piece(`man_${point}`, value === 1 ? 'light_man' : 'dark_man', board, pos);\n          } else if (mode === 'amazons') {\n            if (value === 3) piece(`block_${point}`, 'arrow_block', board, pos, {text: '×'});\n            else piece(`queen_${aiming && point === local.path[1] ? local.path[0] : point}`,\n              'chess_piece', board, pos, {asset: value === 1 ? 'white_5' : 'black_5'});\n          } else if (mode === 'terrace') {\n            const royal = value % 10 === 5;\n            piece(`man_${point}`, (value < 20 ? 'ivory_' : 'slate_') + (royal ? 1 : value % 10),\n              board, pos, royal ? {text: 'T'} : {});\n          } else if (mode === 'draughts' || mode === 'lattice') {\n            piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,\n              value % 2 === 0 ? {text: '◆'} : {});\n          } else {\n            const token = mode === 'numeric' ? numericSymbols[Math.abs(value)] : value.toUpperCase();\n            const white = mode === 'numeric' ? value > 0 : value === token;\n            const color = white ? 'white' : 'black';\n            const standard = '.PNBRQK'.indexOf(token);\n            piece(`man_${boardIndex}_${point}`, standard > 0 ? 'chess_piece' : `${color}_fairy`, board, pos,\n              standard > 0 ? {asset: `${color}_${standard}`} : {text: token || '?'});\n          }\n        }\n        if (placeTarget) {\n          scene.targets.push({id: 'place_' + point, board, position: pos, color: '#00000000',\n            hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n            aria_label: text('place_at', {square: coordinate(point)})});\n        }\n        if (!destination && !source) continue;\n        scene.targets.push({id: `${destination ? 'to' : 'from'}_${boardIndex}_${point}`,\n          board, position: pos, hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n          color: '#00000000', aria_label: text(destination ? (aiming ? 'arrow_target' : choosingCapture ? 'remove_at' : 'chess_destination') : 'chess_origin',\n            {square: (tables.length > 1 ? ['A ', 'B '][boardIndex] : '') + coordinate(point)})});\n      }\n    }\n\n    const table = tables[local.board];\n    if (local.path.length > 1) {\n      scene.paths.push({id: 'route', color: '#ffda7c', width: 5, points: local.path.map(point => {\n        const pos = position(point);\n        return {x: table.x + pos.x, y: table.y + pos.y};\n      })});\n      const complete = routes.filter(move => pathFor(move).length === local.path.length);\n      for (const [i, move] of complete.entries()) {\n        const code = move.promo || (typeof move.promote === 'string' ? move.promote :\n          move.promote ? '.PNBRQKCA'[move.promote] : '');\n        const choice = move.gate ? text('chess_gate', {piece: reserveName(move.gate)}) :\n          code ? text('chess_promote', {piece: code}) :\n            mode === 'phalanx' ? text('phalanx_size', {count: move.count}) : text('chess_play');\n        control(`choose_${i}`, choice);\n      }\n      if (destinationCells.size) label('continue', text(mode === 'amazons' ? 'arrow_prompt' :\n        mode === 'yote' ? 'remove_prompt' : 'chess_continue'), 22, height - (mode === 'yote' ? 63 : 29), 18);\n    }\n    if (local.path.length) control('reset', text('chess_reset'));\n    if (active && BOARD.drawControls) {\n      const drawActions = [];\n      const variant = BOARD.drawControls;\n      const type = (type, action) => variant === 'three' ? {action} : {type};\n      const described = move => `${coordinate(move.from)} → ${coordinate(move.to)}`;\n      if (variant === 'three') {\n        for (const claim of view.claims) {\n          const key = 'claim_' + (claim.move ? 'intended_' : 'current_') + claim.claim;\n          drawActions.push([text(key, {move: claim.move ? described(claim.move) : ''}), claim]);\n        }\n      } else {\n        if (view.claim_now) drawActions.push([text('claim'), {type: 'claim'}]);\n        for (const entry of view.claim_moves) {\n          const move = variant === 'embassy' ? view.moves[entry] : entry;\n          if (!move) continue;\n          const args = {from: coordinate(move.from), to: coordinate(move.to), promo: move.promo || move.promote || ''};\n          const intent = variant === 'embassy' ? {from: move.from, to: move.to, promote: move.promote} : move;\n          drawActions.push([text('claim_after', args), {type: 'claim', ...intent}]);\n        }\n      }\n      const plies = view.ply ?? 300 - view.plies_left;\n      if ((view.offer ?? view.draw_offer) === 1 - seat && plies >= 2) {\n        drawActions.push([text(variant === 'three' ? 'accept_draw' : 'accept'), type('accept', 'accept_draw')]);\n      }\n      if (local.resign) {\n        drawActions.push([text('chess_resign_confirm'), type('resign', 'resign')]);\n        control('confirm_resign', text('chess_reset'));\n      } else control('confirm_resign', text('resign'));\n      control('offer_draw', (local.offer ? '✓ ' : '') + text(variant === 'los' ? 'offer' : 'offer_draw'));\n      drawActions.forEach(([label, move], index) => {\n        const id = 'draw_action_' + index;\n        control(id, label);\n        if (event === id) makeMove = move;\n      });\n      if (makeMove?.from !== undefined && !makeMove.type && !makeMove.action && local.offer) {\n        makeMove = variant === 'embassy' ? {...makeMove, offer: true} : {...makeMove, offer_draw: true};\n      }\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "motion": {
+      "move_ms": 240,
+      "turn_pause_ms": 0
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-yote"
+}

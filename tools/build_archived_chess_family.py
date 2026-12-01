@@ -1,6 +1,7 @@
 """Rebuild chess and draughts presentations from the checked-in packages."""
 import argparse
 import json
+import re
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_STRINGS, piece
 
@@ -28,7 +29,8 @@ NUMERIC_CHESS = {
 }
 OTHER_BOARDS = {
     "bashni": (8, 8), "halma": (10, 10), "game_of_the_amazons": (10, 10),
-    "kharbaga": (5, 5), "terrace": (8, 8), "epaminondas": (14, 12),
+    "kharbaga": (5, 5), "terrace": (8, 8), "epaminondas": (14, 12), "gess": (20, 20),
+    "focus": (8, 8), "yote": (6, 5),
 }
 DRAW_CONTROLS = {"embassy_chess": "embassy", "los_alamos_chess": "los", "three_check_chess": "three"}
 GEOMETRY = {"circular_chess": "ring", "hexagonal_chess": "hex"}
@@ -65,6 +67,22 @@ SEIRAWAN_TEXT = {
     "chess_reserves": ("Reserves · {pieces}", "Reserva · {pieces}", "Réserve · {pieces}", "Reserve · {pieces}",
                        "Reserva · {pieces}", "后备 · {pieces}", "आरक्षित मोहरे · {pieces}", "الاحتياط · {pieces}"),
 }
+PLACEMENT_TEXT = {
+    "reserve_count": ("{name} · Reserve {count}", "{name} · Reserva {count}", "{name} · Réserve {count}",
+                      "{name} · Reserve {count}", "{name} · Reserva {count}", "{name} · 储备 {count}",
+                      "{name} · भंडार {count}", "{name} · الاحتياط {count}"),
+    "place_reserve": ("Place from reserve", "Colocar de la reserva", "Placer une réserve", "Reserve einsetzen",
+                      "Posicionar da reserva", "部署储备棋子", "भंडार से रखें", "ضع قطعة من الاحتياط"),
+    "place_at": ("Place at {square}", "Colocar en {square}", "Placer en {square}", "Auf {square} setzen",
+                 "Colocar em {square}", "在 {square} 落子", "{square} पर रखें", "ضع قطعة على {square}"),
+    "remove_at": ("Remove the piece on {square}", "Retirar la ficha de {square}", "Retirer la pièce en {square}",
+                  "Stein auf {square} entfernen", "Retirar a peça em {square}", "移除 {square} 上的棋子",
+                  "{square} की गोटी हटाएँ", "أزل القطعة على {square}"),
+    "remove_prompt": ("Choose one more opposing piece to take", "Elige otra ficha rival para retirar",
+                      "Choisissez une autre pièce adverse à prendre", "Wähle einen weiteren gegnerischen Stein",
+                      "Escolha mais uma peça adversária", "再选择一枚对方棋子吃掉",
+                      "पकड़ने के लिए विरोधी की एक और गोटी चुनें", "اختر قطعة أخرى للخصم لتأخذها"),
+}
 PHALANX_SIZE = ("Move {count} stones", "Mover {count} fichas", "Déplacer {count} pions", "{count} Steine ziehen",
                 "Mover {count} peças", "移动 {count} 枚棋子", "{count} गोटियाँ चलाएँ", "حرّك {count} قطع")
 TERRACE_PALETTE = ("#606b65", "#75857c", "#8a9a85", "#a4a889", "#bbba94", "#c6bd9a", "#d6c9a4", "#e2d4ae")
@@ -95,7 +113,9 @@ def rebuild(kind, package, source, assets):
     columns, rows = GAMES[kind]
     mode = ("draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else
             "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
-    if kind == "epaminondas":
+    if kind in {"gess", "focus", "yote"}:
+        mode = kind
+    elif kind == "epaminondas":
         mode = "phalanx"
     elif kind == "kharbaga":
         mode = "lattice"
@@ -109,7 +129,7 @@ def rebuild(kind, package, source, assets):
     tables = [{"x": 25, "y": 95}]
     if kind == "alice_chess":
         tables.append({"x": 25, "y": 95 + rows * unit + 57})
-    height = tables[-1]["y"] + board_height + (80 if kind == "seirawan_chess" else 56)
+    height = tables[-1]["y"] + board_height + (80 if kind in {"seirawan_chess", "focus", "yote"} else 56)
     colors = ("#e1be91", "#73515b") if mode == "draughts" else ("#dbc6a4", "#526c6b")
     if mode == "amazons":
         colors = ("#dccaa2", "#527767")
@@ -118,9 +138,9 @@ def rebuild(kind, package, source, assets):
     boards = [
         {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
          "color": "#26313b", "line_color": "#26313b"},
-        *({"id": f"board_{i}", "kind": "free" if geometry or mode in {"lattice", "terrace"} else "grid", **table,
+        *({"id": f"board_{i}", "kind": "free" if geometry or mode in {"lattice", "terrace", "focus"} else "grid", **table,
            "width": board_width, "height": board_height,
-           **({"color": "#26313b", "line_color": "#26313b"} if geometry or mode == "terrace" else
+           **({"color": "#26313b", "line_color": "#26313b"} if geometry or mode in {"terrace", "focus"} else
               {"color": "#c6ab83", "line_color": "#735e54"} if mode == "lattice" else
               {"rows": rows, "columns": columns, "color": colors[0], "alternate_color": colors[1],
                "line_color": "#405150"})} for i, table in enumerate(tables)),
@@ -136,6 +156,13 @@ def rebuild(kind, package, source, assets):
         "black_fairy": piece("circle", unit * 0.72, "#2d3042", "#f8e3b2"),
         "chess_piece": {"shape": "image", "width": unit * 0.92, "height": unit * 0.92},
     }
+    if mode == "gess":
+        types.update({
+            "footprint": piece("rect", unit - 1, "#c4ce96"),
+            "margin": piece("rect", unit, "#43545a"),
+        })
+    if mode == "focus":
+        types.update({"focus_light": piece("rect", unit, "#d8bf99"), "focus_dark": piece("rect", unit, "#778973")})
     if mode == "terrace":
         types.update({f"terrace_{i}": piece("rect", unit, color) for i, color in enumerate(TERRACE_PALETTE)})
         for prefix, color, outline in (("ivory", "#f9e5b8", "#443b45"), ("slate", "#34434f", "#f3dcaa")):
@@ -154,6 +181,8 @@ def rebuild(kind, package, source, assets):
             strings["chess_resign_confirm"] = RESIGN[i]
         if mode == "amazons":
             strings.update(arrow_target=ARROW_LABEL[i], arrow_prompt=ARROW_PROMPT[i])
+        if mode in {"focus", "yote"}:
+            strings.update({key: words[i] for key, words in PLACEMENT_TEXT.items()})
         if mode == "phalanx":
             strings["phalanx_size"] = PHALANX_SIZE[i]
         if kind == "seirawan_chess":
@@ -166,6 +195,11 @@ def rebuild(kind, package, source, assets):
     package["ui_instructions"] = instructions[0]
     settings = {"mode": mode, "columns": columns, "rows": rows, "unit": unit,
                 "reverseRanks": mode == "letters", "tables": tables, "height": height}
+    if mode == "focus":
+        settings["locations"] = json.loads(re.search(r"^const SQ_RC = (\[.*?^\]);",
+                                                         package["server_code"], re.MULTILINE | re.DOTALL)[1])
+    if mode in {"focus", "yote"}:
+        settings["placement"] = True
     if kind == "seirawan_chess":
         settings["reserves"] = True
     if geometry:

@@ -197,8 +197,9 @@ def _board_route_event(ui, message, frame, move):
     if not isinstance(move, dict):
         return None
     route = move.get("path") or [move.get("from"), move.get("to")]
-    if "arrow" in move:
-        route = [*route, move["arrow"]]
+    for followup in ("arrow", "remove"):
+        if followup in move:
+            route = [*route, move[followup]]
     if not isinstance(route, list) or len(route) < 2 or not all(type(point) is int for point in route):
         return None
     board = move.get("board", 0)
