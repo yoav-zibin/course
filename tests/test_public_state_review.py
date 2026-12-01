@@ -42,6 +42,7 @@ HIDDEN_FIXTURES.update({
     "black_box", "enchanted_forest", "ghost", "kims_game",
     "careers", "clue_jr", "mall_madness", "mystery_date", "pay_day",
     "diamant", "set_game",
+    "comet", "keltis", "pit", "qin",
     "anagrams", "categories_elimination", "categories_two_player", "geography", "shiritori",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",
