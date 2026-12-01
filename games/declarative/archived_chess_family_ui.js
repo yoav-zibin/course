@@ -115,6 +115,20 @@ const gameUI = {
       const names = [7, 8].filter(gate => canDeploy & (1 << (gate - 7))).map(reserveName);
       label('reserves', text('chess_reserves', {pieces: names.join(' · ')}), 22, height - 40, 17);
     }
+    if (mode === 'khet' && view.last) {
+      const shot = view.last;
+      const points = shot.path.map(index => {
+        const pos = position(index);
+        return {x: tables[0].x + pos.x, y: tables[0].y + pos.y};
+      });
+      if (points.length > 1) {
+        scene.paths.push({id: 'beam_glow', points, color: '#e8847082', width: 9},
+          {id: 'beam_core', points, color: '#ffe2a0', width: 3});
+      }
+      const detail = shot.destroyed ? 'last_shot_destroyed' : shot.hit >= 0 ? 'last_shot_hit' : 'last_shot_missed';
+      label('shot', text(detail, {point: shot.hit >= 0 ? coordinate(shot.hit).toUpperCase() : ''}),
+        22, height - 39, 17, '#ecd3a4');
+    }
     if (mode === 'kamisado' && active && view.required >= 0) {
       const color = ['brown','green','red','yellow','pink','purple','blue','orange'][view.required];
       label('dictated', text('dictated_hint', {colour: text('colour_' + color)}), 22, height - 37, 17);
@@ -233,6 +247,12 @@ const gameUI = {
             (point + Math.floor(point / 4)) % 2;
           piece(`surface_${point}`, mode === 'agon' && point === 60 ? 'throne' : 'surface_' + tone, board, pos);
         }
+        if (mode === 'khet') {
+          const red = point % 10 === 0 || point === 8 || point === 78;
+          const silver = point % 10 === 9 || point === 1 || point === 71;
+          if (red || silver) piece(`edge_${point}`, red ? 'red_edge' : 'silver_edge', board, pos);
+          if (view.last?.destroyed && view.last.hit === point) piece('beam_hit', 'hit', board, pos);
+        }
         if (mode === 'kamisado') piece(`tile_${point}`, 'tower_tile_' + view.grid[point], board, pos);
         if (mode === 'focus') {
           const [r, c] = BOARD.locations[point];
@@ -263,6 +283,14 @@ const gameUI = {
           if (mode === 'tower') {
             piece(`man_${point}`, value[0].toLowerCase() === 'a' ? 'light_man' : 'dark_man', board, pos,
               {text: (value[0] === value[0].toUpperCase() ? '◆' : '') + (value.length > 1 ? value.length : '')});
+          } else if (mode === 'khet') {
+            const facing = view.rot[point];
+            const icon = ['','△','◈','⬟','♛','✦'][value % 10];
+            piece(`carved_${point}`, value < 10 ? 'silver_piece' : 'red_piece', board, pos, {text: icon});
+            const angle = facing * Math.PI / 2;
+            piece(`facing_${point}`, 'facing', board,
+              {x: pos.x + unit * .30 * Math.sin(angle), y: pos.y - unit * .30 * Math.cos(angle)},
+              {text: ['↑','→','↓','←'][facing]});
           } else if (mode === 'kamisado') {
             piece(`tower_${point}`, value.player === 0 ? 'dark_man' : 'light_man', board, pos);
             piece(`tower_color_${point}`, 'tower_dot_' + value.color, board, pos, {text: String(value.color + 1)});
@@ -328,14 +356,15 @@ const gameUI = {
         const code = move.promo || (typeof move.promote === 'string' ? move.promote :
           move.promote ? '.PNBRQKCA'[move.promote] : '');
         const rotation = move.steps ?? move.rot;
-        const choice = rotation && BOARD.rotations ? text(move.rot ? 'ploy_move_turn' : 'ploy_turn',
+        const choice = mode === 'khet' && move.rotate !== undefined ? text(move.dir === 1 ? 'rotate_right' : 'rotate_left') :
+          rotation && BOARD.rotations ? text(move.rot ? 'ploy_move_turn' : 'ploy_turn',
           {degrees: rotation <= 4 ? rotation * 45 : (rotation - 8) * 45}) :
           move.gate ? text('chess_gate', {piece: reserveName(move.gate)}) :
           code ? text('chess_promote', {piece: code}) :
             mode === 'phalanx' ? text('phalanx_size', {count: move.count}) : text('chess_play');
         control(`choose_${i}`, choice);
       }
-      if (destinationCells.size && (mode !== 'ploy' || local.path.length > 1)) label('continue', text(mode === 'amazons' ? 'arrow_prompt' :
+      if (destinationCells.size && (!BOARD.rotations || local.path.length > 1)) label('continue', text(mode === 'amazons' ? 'arrow_prompt' :
         mode === 'yote' ? 'remove_prompt' : 'chess_continue'), 22, height - (mode === 'yote' ? 63 : 29), 18);
     }
     if (local.path.length) control('reset', text('chess_reset'));

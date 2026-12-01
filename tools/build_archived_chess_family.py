@@ -32,7 +32,7 @@ OTHER_BOARDS = {
     "bashni": (8, 8), "halma": (10, 10), "game_of_the_amazons": (10, 10),
     "kharbaga": (5, 5), "terrace": (8, 8), "epaminondas": (14, 12), "gess": (20, 20),
     "focus": (8, 8), "yote": (6, 5), "ploy": (9, 9), "agon": (11, 11),
-    "bagh_bandi": (5, 5), "fox_and_geese": (7, 7), "kamisado": (8, 8), "bizingo": (13, 12),
+    "bagh_bandi": (5, 5), "fox_and_geese": (7, 7), "kamisado": (8, 8), "bizingo": (13, 12), "khet": (10, 8),
 }
 DRAW_CONTROLS = {"embassy_chess": "embassy", "los_alamos_chess": "los", "three_check_chess": "three"}
 GEOMETRY = {"circular_chess": "ring", "hexagonal_chess": "hex", "agon": "hex"}
@@ -183,7 +183,7 @@ def rebuild(kind, package, source, assets):
     columns, rows = GAMES[kind]
     mode = ("draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else
             "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
-    if kind in {"gess", "focus", "yote", "ploy", "agon", "bagh_bandi", "fox_and_geese", "kamisado", "bizingo"}:
+    if kind in {"gess", "focus", "yote", "ploy", "agon", "bagh_bandi", "fox_and_geese", "kamisado", "bizingo", "khet"}:
         mode = kind
     elif kind == "epaminondas":
         mode = "phalanx"
@@ -199,7 +199,7 @@ def rebuild(kind, package, source, assets):
     tables = [{"x": 25, "y": 95}]
     if kind == "alice_chess":
         tables.append({"x": 25, "y": 95 + rows * unit + 57})
-    height = tables[-1]["y"] + board_height + (80 if kind in {"seirawan_chess", "focus", "yote", "agon", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo"} else 56)
+    height = tables[-1]["y"] + board_height + (80 if kind in {"seirawan_chess", "focus", "yote", "agon", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo", "khet"} else 56)
     colors = ("#e1be91", "#73515b") if mode == "draughts" else ("#dbc6a4", "#526c6b")
     if mode == "ploy":
         colors = ("#d8c8a1", "#7d826a")
@@ -228,6 +228,14 @@ def rebuild(kind, package, source, assets):
         "black_fairy": piece("circle", unit * 0.72, "#2d3042", "#f8e3b2"),
         "chess_piece": {"shape": "image", "width": unit * 0.92, "height": unit * 0.92},
     }
+    if mode == "khet":
+        types.update({
+            "silver_edge": piece("rect", unit, "#98b3b5"), "red_edge": piece("rect", unit, "#a47471"),
+            "silver_piece": piece("rect", unit * .68, "#ced7cc", "#3b484a"),
+            "red_piece": piece("rect", unit * .68, "#a95355", "#f8dc9f"),
+            "facing": {**piece("circle", unit * .28, "#f2d58f", "#343043"), "font_size": 15},
+            "hit": piece("circle", unit * .45, "#e88b7b", "#ffe5b0"),
+        })
     if mode == "bizingo":
         types.update({
             "light_man": piece("circle", unit * .54, "#eed194", "#342e3a"),
@@ -259,7 +267,7 @@ def rebuild(kind, package, source, assets):
             types.update({f"{prefix}_{size}": piece("circle", unit * (0.30 + size * 0.12), color, outline)
                           for size in range(1, 5)})
     selector = package["declarative_ui"]["strings"]
-    retained = sorted(key for key in selector if kind in DRAW_CONTROLS or kind in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo"} or key.startswith("server_") or key == "title")
+    retained = sorted(key for key in selector if kind in DRAW_CONTROLS or kind in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo", "khet"} or key.startswith("server_") or key == "title")
     instructions = DRAUGHTS_INSTRUCTIONS if mode in {"draughts", "tower", "runners"} else CHESS_INSTRUCTIONS
     if mode == "amazons":
         instructions = AMAZON_INSTRUCTIONS
@@ -285,12 +293,14 @@ def rebuild(kind, package, source, assets):
             source_strings = strings
         else:
             package["translations"][loc]["client_strings"] = strings
-            if mode not in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo"}:
+            if mode not in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo", "khet"}:
                 package["translations"][loc]["game_ui_rules"] = instructions[i]
-    if mode not in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo"}:
+    if mode not in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo", "khet"}:
         package["ui_instructions"] = instructions[0]
     settings = {"mode": mode, "columns": columns, "rows": rows, "unit": unit,
                 "reverseRanks": mode in {"letters", "ploy"}, "tables": tables, "height": height}
+    if mode == "khet":
+        settings["rotations"] = True
     if mode == "ploy":
         settings["rotations"] = True
         settings["directions"] = {
