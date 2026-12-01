@@ -17,7 +17,10 @@ from game_platform.tools.publish_declarative_games import scene_event
 EXAMPLES = Path(__file__).resolve().parents[1] / 'games' / 'declarative'
 ARCHIVED_HTML_KINDS = ('mau_mau','dos','kisolo','thirty_one','gobblet','chutes_ladders',
                        'six_mens_morris', 'achi', 'chomp', 'cram', 'hexapawn', 'snort',
-                       'tic_tac_toe_4x4', 'toads_and_frogs', 'treblecross', 'wythoff')
+                       'tic_tac_toe_4x4', 'toads_and_frogs', 'treblecross', 'wythoff',
+                       'adugo', 'col', 'felli', 'hare_and_hounds', 'hasami_shogi',
+                       'nine_holes', 'petteia', 'picaria', 'pong_hau_ki', 'teeko',
+                       'tsoro_yematatu', 'ultimate_tic_tac_toe')
 
 
 def load(kind):

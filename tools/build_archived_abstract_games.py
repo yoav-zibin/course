@@ -117,17 +117,182 @@ def build(kind, package, source):
     }
 
 
+GRAPH_GAMES = {
+    "adugo": (5, 7, 78, "#382d25", "#503c2c", "#ffd58d", "#c6d9b0"),
+    "col": (5, 5, 82, "#223a41", "#304f56", "#a9d2fa", "#f7bc93"),
+    "felli": (5, 5, 86, "#3a2d32", "#543c40", "#faddb0", "#bad6d7"),
+    "hare_and_hounds": (5, 3, 86, "#284135", "#3a5745", "#ead3a5", "#c8e592"),
+    "hasami_shogi": (9, 9, 54, "#352924", "#554134", "#ffce88", "#e2e6d6"),
+    "nine_holes": (3, 3, 118, "#39334a", "#4e435d", "#e2cbff", "#e2d09a"),
+    "petteia": (8, 8, 59, "#34303b", "#49444e", "#ffdaa3", "#c0d7e8"),
+    "picaria": (3, 3, 118, "#49362c", "#654b36", "#88d4d0", "#f7d8a4"),
+    "pong_hau_ki": (3, 3, 116, "#333e32", "#4c5c43", "#e8d3a2", "#b6e2cd"),
+    "teeko": (5, 5, 82, "#382b43", "#513e57", "#e9c4e6", "#cde7a7"),
+    "tsoro_yematatu": (5, 3, 92, "#3d293a", "#563d50", "#f7d499", "#abcfee"),
+    "ultimate_tic_tac_toe": (10, 10, 51, "#2c3649", "#3a4861", "#e9d49a", "#a6dced"),
+}
+GRAPH_STRINGS = {
+    "board_reserve": ("In reserve  ● {a}   ◆ {b}", "En reserva  ● {a}   ◆ {b}", "En réserve  ● {a}   ◆ {b}", "Vorrat  ● {a}   ◆ {b}", "Na reserva  ● {a}   ◆ {b}", "备用棋子  ● {a}   ◆ {b}", "आरक्षित गोटियाँ  ● {a}   ◆ {b}", "في الاحتياط  ● {a}   ◆ {b}"),
+    "board_sideways": ("Sideways hound moves: {n}/10", "Movimientos laterales: {n}/10", "Déplacements latéraux : {n}/10", "Seitwärtszüge der Hunde: {n}/10", "Movimentos laterais: {n}/10", "猎犬横移次数：{n}/10", "कुत्तों की बगल की चालें: {n}/10", "حركات الكلاب الجانبية: {n}/10"),
+}
+GRAPH_MOVE_INSTRUCTIONS = (
+    "Tap one of your pieces, then tap a highlighted destination.",
+    "Toca una de tus fichas y luego un destino resaltado.",
+    "Touchez un de vos pions, puis une destination en surbrillance.",
+    "Tippe auf eine deiner Figuren und dann auf ein markiertes Zielfeld.",
+    "Toque numa das suas peças e depois num destino destacado.",
+    "点击自己的一枚棋子，再点击高亮的目的地。",
+    "अपनी एक गोटी पर टैप करें, फिर चमकते गंतव्य पर टैप करें।",
+    "اضغط على إحدى قطعك ثم على وجهة مميزة.",
+)
+GRAPH_ALIGN_INSTRUCTIONS = (
+    "Tap a highlighted point to place a piece. To move one, tap the piece and then a highlighted destination.",
+    "Toca un punto resaltado para colocar una ficha. Para moverla, toca la ficha y luego un destino resaltado.",
+    "Touchez un point en surbrillance pour poser un pion. Pour le déplacer, touchez-le puis choisissez une destination en surbrillance.",
+    "Tippe auf einen markierten Punkt, um eine Figur zu setzen. Zum Ziehen tippe auf die Figur und dann auf ein markiertes Ziel.",
+    "Toque num ponto destacado para colocar uma peça. Para movê-la, toque na peça e depois num destino destacado.",
+    "点击高亮点放置棋子。移动时先点击棋子，再点击高亮的目的地。",
+    "गोटी रखने के लिए चमकते बिंदु पर टैप करें। गोटी चलाने के लिए पहले गोटी, फिर चमकते गंतव्य पर टैप करें।",
+    "اضغط على نقطة مميزة لوضع قطعة. لتحريكها اضغط على القطعة ثم على وجهة مميزة.",
+)
+
+
+def grid_positions(columns, rows, *, flip=False):
+    return [(x, rows - 1 - y if flip else y) for y in range(rows) for x in range(columns)]
+
+
+def joined(lines):
+    return sorted({tuple(sorted((a, b))) for line in lines for a, b in zip(line, line[1:])})
+
+
+def graph_geometry(kind, package, columns, rows):
+    if kind in {"col", "nine_holes", "pong_hau_ki", "teeko", "tsoro_yematatu"}:
+        line = package["server_code"].splitlines()[0]
+        cfg = json.loads(line.removeprefix("const CFG=").removesuffix(";"))
+        positions = cfg.get("positions", grid_positions(columns, rows))
+        edges = joined(cfg["lines"]) if kind == "nine_holes" else cfg["edges"]
+        return positions, edges if kind not in {"col", "teeko"} else []
+    if kind == "picaria":
+        lines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7],
+                 [2, 5, 8], [0, 4, 8], [2, 4, 6]]
+        return grid_positions(3, 3), joined(lines)
+    if kind == "hare_and_hounds":
+        positions = [(0, 1), *[(x, y) for x in (1, 2, 3) for y in range(3)], (4, 1)]
+        lines = [[0, 1, 4, 7, 10], [0, 2, 5, 8, 10], [0, 3, 6, 9, 10],
+                 [1, 2, 3], [4, 5, 6], [7, 8, 9], [1, 5, 9], [3, 5, 7]]
+        return positions, joined(lines)
+    if kind == "felli":
+        positions = [(0, 0), (2, 0), (4, 0), (1, 1), (2, 1), (3, 1), (2, 2),
+                     (1, 3), (2, 3), (3, 3), (0, 4), (2, 4), (4, 4)]
+        lines = [[0, 1, 2], [3, 4, 5], [7, 8, 9], [10, 11, 12], [0, 3, 6],
+                 [2, 5, 6], [6, 7, 10], [6, 9, 12], [1, 4, 6, 8, 11]]
+        return positions, joined(lines)
+    if kind == "adugo":
+        positions = grid_positions(5, 5) + [(1, 5), (2, 5), (3, 5), (0, 6), (2, 6), (4, 6)]
+        edges = []
+        for i, (x, y) in enumerate(positions[:25]):
+            steps = [(0, 1), (1, 0)]
+            if (x + y) % 2 == 0:
+                steps.extend(((-1, 1), (1, 1)))
+            for dx, dy in steps:
+                if 0 <= x + dx < 5 and y + dy < 5:
+                    edges.append((i, (y + dy) * 5 + x + dx))
+        edges.extend(joined([[22, 25, 28], [22, 26, 29], [22, 27, 30],
+                             [25, 26, 27], [28, 29, 30]]))
+        return positions, edges
+    if kind == "ultimate_tic_tac_toe":
+        offsets = (0, 3.5, 7)
+        return [(gx + x, gy + y) for gy in offsets for gx in offsets
+                for y in range(3) for x in range(3)], []
+    return grid_positions(columns, rows, flip=True), []
+
+
+def build_graph(kind, package, source):
+    columns, rows, unit, background, board, first, second = GRAPH_GAMES[kind]
+    positions, edges = graph_geometry(kind, package, columns, rows)
+    marks = {"adugo": ["", "◆", "●"], "hare_and_hounds": ["", "●", "○"],
+             "ultimate_tic_tac_toe": ["", "×", "○"]}.get(kind, ["", "●", "◆"])
+    width, height = max(460, columns * unit + 56), rows * unit + 151
+    left, top = (width - (columns - 1) * unit) / 2, 87 + unit / 2
+    active_strings = {"title"} | {k for k in package["declarative_ui"]["strings"] if k.startswith("server_")}
+    active_strings.update({
+        "adugo": {"stop_button", "dogs_captured"},
+        "felli": {"stop_button", "pass_button"},
+        "ultimate_tic_tac_toe": {"forced_hint", "free_hint"},
+    }.get(kind, ()))
+    extra = {k: v for k, v in STRINGS.items() if k != "board_poison"}
+    if kind == "hare_and_hounds":
+        extra["board_sideways"] = GRAPH_STRINGS["board_sideways"]
+    if kind in {"nine_holes", "picaria", "teeko", "tsoro_yematatu"}:
+        extra["board_reserve"] = GRAPH_STRINGS["board_reserve"]
+        instructions = GRAPH_ALIGN_INSTRUCTIONS
+    elif kind in {"hare_and_hounds", "hasami_shogi", "petteia", "pong_hau_ki"}:
+        instructions = GRAPH_MOVE_INSTRUCTIONS
+    else:
+        instructions = None
+    locales = {"en": package["declarative_ui"]["strings"]}
+    locales.update({k: v["client_strings"] for k, v in package["translations"].items()})
+    for i, language in enumerate(LOCALES):
+        strings = {k: locales[language][k] for k in sorted(active_strings)}
+        strings.update({k: values[i] for k, values in extra.items()})
+        locales[language] = strings
+        if language != "en":
+            translation = package["translations"][language]
+            translation["client_strings"] = strings
+            if instructions:
+                translation["game_ui_rules"] = instructions[i]
+    if instructions:
+        package["ui_instructions"] = instructions[0]
+
+    config = dict(kind=kind, columns=columns, positions=positions, edges=edges, unit=unit, left=left,
+                  top=top, height=height, line=second, graph=bool(edges), marks=marks)
+    strings = locales["en"]
+    types = {
+        "empty": piece("rect", unit - 9, background),
+        "alternate": piece("rect", unit - 9, "#74727c" if kind in {"petteia", "hasami_shogi"} else background),
+        "socket": piece("circle", 12, second),
+        "first": piece("circle", unit - 15, first),
+        "second": piece("circle", unit - 15, second),
+        "legal": piece("rect", unit - 3, "#92ad98"),
+        "selected": piece("rect", unit - 3, "#ffe4a2"),
+    }
+    if kind == "ultimate_tic_tac_toe":
+        for key, color in (("subboard", "#495d74"), ("subboard_first", "#8c725a"),
+                           ("subboard_second", "#437687"), ("subboard_draw", "#636672"),
+                           ("subboard_forced", "#be9f66")):
+            types[key] = piece("rect", 3 * unit + 6, color)
+
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "board", "kind": "free", "width": width, "height": height,
+             "x": 0, "y": 0, "color": background, "line_color": background},
+            {"id": "panel", "kind": "zone", "width": columns * unit + 16, "height": rows * unit + 16,
+             "x": left - unit / 2 - 8, "y": top - unit / 2 - 8, "color": board, "line_color": board},
+        ],
+        "piece_types": types,
+        "strings": strings,
+        "ui_code": f"const BOARD = {json.dumps(config)};\n"
+                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 220, "turn_pause_ms": 0},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("games", nargs="*", default=list(GAMES))
+    parser.add_argument("games", nargs="*", default=[*GAMES, *GRAPH_GAMES])
     args = parser.parse_args()
     source = (PACKAGES / "archived_abstract_ui.js").read_text()
+    graph_source = (PACKAGES / "archived_classic_graph_ui.js").read_text()
     for kind in args.games:
-        if kind not in GAMES:
+        if kind not in GAMES and kind not in GRAPH_GAMES:
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text())
-        build(kind, package, source)
+        if kind in GRAPH_GAMES:
+            build_graph(kind, package, graph_source)
+        else:
+            build(kind, package, source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n")
 
 
