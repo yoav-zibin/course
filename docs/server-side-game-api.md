@@ -80,12 +80,10 @@ const game = {
 
 ### Local turn feedback
 
-In an ongoing private pass-and-play match, `applyMove` may return
-`local_turn_feedback` when the move advances to another seat. This is a short
-receipt for the player who just moved. The Portal shows it before that player
-passes the device, then presents the regular privacy screen. The receipt is
-not saved, included in history or rendered to an online player. Supported
-values are:
+When a private pass-and-play move advances to another seat, `applyMove` may
+return a `local_turn_feedback` receipt for the outgoing player. The Portal
+holds it in memory until that player passes, then shows the privacy screen.
+Games can return one of these shapes.
 
 - `{kind: "card_drawn", card: "7♥"}` for a newly drawn card, with rank and suit.
 - `{kind: "question_answered", answer: true}` for a yes/no question.
