@@ -7,7 +7,7 @@ from hmac import compare_digest
 import httpx
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicNumbers
-from fastapi import APIRouter, Depends, Header, HTTPException, Request
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from google.auth import jwt
 from google.auth.exceptions import GoogleAuthError
 from pydantic import BaseModel, Field
@@ -220,9 +220,10 @@ def make_router(platform_dependency):
         return evidence(store, row, game_id=job["game_id"])
 
     @router.get("/queue")
-    def queue(request: Request, platform=Depends(platform_dependency), run_id=Depends(worker_identity)):
+    def queue(request: Request, limit: int = Query(default=4, ge=1, le=48),
+              platform=Depends(platform_dependency), run_id=Depends(worker_identity)):
         store = store_of(request, platform)
-        jobs = store._query(game_traces.TRACE_KIND, (("kind", "==", PENDING),), limit=4)
+        jobs = store._query(game_traces.TRACE_KIND, (("kind", "==", PENDING),), limit=limit)
         return {"submissions": [doc.to_dict()["submission_id"] for doc in jobs]}
 
     @router.get("/jobs/{submission_id}")

@@ -14,6 +14,7 @@ from urllib.request import Request, urlopen
 BASE = "https://buildplay.fun/game-test/browser-audit"
 SEED = 271828
 REPO = Path(__file__).resolve().parents[1]
+QUEUE_PAGE = "/queue?limit=48"
 
 
 class IncompleteBrowserRun(ValueError):
@@ -106,10 +107,14 @@ def smoke_candidate():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["queue", "run", "smoke"])
+    parser.add_argument("--shards", type=int, choices=(1, 4), default=1)
+    parser.add_argument("--shard", type=int, choices=range(4), default=0)
     args = parser.parse_args()
+    if args.shard >= args.shards:
+        parser.error("shard index must be less than the shard count")
     if args.mode == "queue":
         try:
-            queued = call("/queue")["submissions"]
+            queued = call(QUEUE_PAGE)["submissions"]
         except HTTPError as error:
             if error.code != 404:
                 raise
@@ -117,6 +122,8 @@ def main():
             queued = []
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
             output.write(f"pending={'true' if queued else 'false'}\n")
+            shards = 4 if len(queued) >= 8 else 1
+            output.write(f"shards={json.dumps(list(range(shards)))}\n")
         return
     if args.mode == "smoke":
         candidate = smoke_candidate()
@@ -125,17 +132,18 @@ def main():
             raise SystemExit("The checked-in browser audit smoke candidate failed")
         print(f'Processed {len(report["runs"])} smoke browser runs')
         return
-    drain_queue()
+    drain_queue(args.shard, args.shards)
 
 
-def drain_queue():
+def drain_queue(shard, shards):
     failures = 0
     attempted = set()
     # Reuse the installed browser across several pages. Leave time for a
     # complete candidate and for workflow setup within the 35-minute job.
     deadline = time.monotonic() + 18 * 60
     for _ in range(3):
-        queued = [job for job in call("/queue")["submissions"] if job not in attempted]
+        queued = [job for job in call(QUEUE_PAGE)["submissions"]
+                  if job not in attempted and int(job, 16) % shards == shard]
         if not queued:
             break
         for submission_id in queued:

@@ -12,7 +12,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  queue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      pending: ${{ steps.queue.outputs.pending }}
+      shards: ${{ steps.queue.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: queue
+        run: python3 audit/submission-browser.py queue
+
   audit:
+    needs: queue
+    if: needs.queue.outputs.pending == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.queue.outputs.shards) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     defaults:
@@ -23,26 +42,23 @@ jobs:
         with:
           path: game_platform
           persist-credentials: false
-      - id: queue
-        run: python3 audit/submission-browser.py queue
       - uses: actions/setup-python@v5
-        if: steps.queue.outputs.pending == 'true'
         with:
           python-version: '3.14'
           cache: pip
           cache-dependency-path: game_platform/requirements.txt
       - uses: actions/setup-node@v4
-        if: steps.queue.outputs.pending == 'true'
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: game_platform/frontends/portal/package-lock.json
-      - if: steps.queue.outputs.pending == 'true'
-        run: |
+      - run: |
           pip install -r requirements.txt
           npm ci
           npm --prefix frontends/portal ci
           npm run build:portal
           npx playwright install --with-deps chromium
-      - if: steps.queue.outputs.pending == 'true'
-        run: python audit/submission-browser.py run
+      - env:
+          AUDIT_SHARD: ${{ matrix.shard }}
+          AUDIT_SHARDS: ${{ needs.queue.outputs.shards == '[0]' && '1' || '4' }}
+        run: python audit/submission-browser.py run --shard "$AUDIT_SHARD" --shards "$AUDIT_SHARDS"
