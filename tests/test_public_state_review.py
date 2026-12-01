@@ -23,6 +23,7 @@ HIDDEN_FIXTURES = {"battleship", "catan", "crazy_eights", "go_fish", "guess_who"
 # These migrations retain per-viewer projections for hidden hands, codes,
 # server random seeds, fog-of-war boards, and the archived panel engine.
 HIDDEN_FIXTURES.update({
+    "auction_whist", "bid_euchre", "bourre", "oh_hell", "pinochle", "rams",
     "brandeln", "forty_five", "rook", "swedish_whist",
     "maharajah_and_the_sepoys", "seirawan_chess",
     "carrot_dash",

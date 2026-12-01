@@ -5,14 +5,16 @@ import re
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_STRINGS
 
+CHOICE_GAMES = {"auction_whist", "bid_euchre", "oh_hell", "pinochle"}
+EXCHANGE_GAMES = {"bourre", "rams"}
 CONTRACT_GAMES = {"brandeln", "forty_five", "rook", "swedish_whist"}
 INDEXED_GAMES = {"doppelkopf", "jass", "klaberjass", "schafkopf", "tarneeb"}
 STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "calabresella", "chicago",
                   "funfzehnern", "karnoffel", "knuffeln", "polignac", "ramsch", "reversis", "ristikontra"}
 AUCTION_GAMES = {"boston", "coinche", "dreierles", "dreiertarock", "five_hundred", "preference", "quadrille", "vint", "zwikken"}
 TAROT_GAMES = {"dreierles", "dreiertarock"}
-GAMES = CONTRACT_GAMES | INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "cucumber", "german_whist", "knockout_whist", "sedma", "sueca"}
-TEAM_GAMES = CONTRACT_GAMES | {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
+GAMES = CHOICE_GAMES | EXCHANGE_GAMES | CONTRACT_GAMES | INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "cucumber", "german_whist", "knockout_whist", "sedma", "sueca"}
+TEAM_GAMES = (CHOICE_GAMES - {"oh_hell"}) | CONTRACT_GAMES | {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
 TEXT = {
     **{key: BOARD_STRINGS[key] for key in ("board_turn", "board_wait", "board_wins", "board_draw", "board_finished")},
     "table_player": ("Player {n}", "Jugador {n}", "Joueur {n}", "Spieler {n}", "Jogador {n}", "玩家 {n}", "खिलाड़ी {n}", "اللاعب {n}"),
@@ -35,6 +37,7 @@ AUCTION_TEXT = {
     "table_no_trump": ("No trump", "Sin triunfo", "Sans atout", "Ohne Trumpf", "Sem trunfo", "无主", "बिना तुरुप", "بلا حكم"),
 }
 EXCHANGE_TEXT = {
+    "table_fold": ("Fold", "Retirarse", "Se coucher", "Aussteigen", "Desistir", "弃权", "हाथ छोड़ें", "انسحب"),
     "table_discard_selection": ("Keep hand / exchange {n}", "Conservar mano / cambiar {n}", "Garder la main / échanger {n}", "Hand behalten / {n} tauschen", "Manter mão / trocar {n}", "保留手牌 / 交换 {n} 张", "पत्ते रखें / {n} बदलें", "احتفظ بالأوراق / بدّل {n}"),
     "table_dark": ("Play a face-down draw", "Jugar una carta robada boca abajo", "Jouer une carte piochée face cachée", "Eine verdeckt gezogene Karte spielen", "Jogar uma carta comprada virada para baixo", "从牌堆暗抽一张打出", "ढका हुआ पत्ता खींचकर खेलें", "العب ورقة مسحوبة مقلوبة"),
 }
@@ -53,7 +56,7 @@ INSTRUCTIONS = (
 def rebuild(kind, package, source):
     suits = ("CSHD" if kind in {"doppelkopf", "schafkopf"} else
              "CDHST" if kind in TAROT_GAMES else
-             "CDHS" if kind in STANDARD_INDEX | AUCTION_GAMES | CONTRACT_GAMES else "SHDC")
+             "CDHS" if kind in STANDARD_INDEX | AUCTION_GAMES | CONTRACT_GAMES | CHOICE_GAMES | EXCHANGE_GAMES else "SHDC")
     deck = []
     if kind in INDEXED_GAMES:
         match = re.search(r"^const DECK = (.*);$", package["server_code"], re.MULTILINE)
@@ -61,7 +64,11 @@ def rebuild(kind, package, source):
     elif kind in TAROT_GAMES:
         deck = [(suit, rank) for suit in range(4) for rank in ("7", "8", "9", "10", "J", "C", "Q", "K")]
         deck.extend((4, str(rank)) for rank in range(1, 23))
-    elif kind in STANDARD_INDEX | AUCTION_GAMES | CONTRACT_GAMES:
+    elif kind == "bid_euchre":
+        deck = [(suit, rank) for suit in range(4) for rank in range(9, 15)]
+    elif kind == "pinochle":
+        deck = [(suit, rank) for suit in range(4) for rank in ("9", "J", "Q", "K", "10", "A")]
+    elif kind in STANDARD_INDEX | AUCTION_GAMES | CONTRACT_GAMES | CHOICE_GAMES | EXCHANGE_GAMES:
         deck = [(suit, rank) for suit in range(4) for rank in range(2, 15)]
     if kind == "five_hundred":
         suits += "J"
@@ -71,6 +78,10 @@ def rebuild(kind, package, source):
         deck.append((4, ""))
     height = 690 if kind in {"black_maria", "preference", "five_hundred", "reversis", "calabresella"} | TAROT_GAMES else 590
     settings = {"suits": suits, "deck": deck, "team": kind in TEAM_GAMES}
+    if kind in CHOICE_GAMES:
+        settings["choice_table"] = True
+    if kind in EXCHANGE_GAMES:
+        settings["exchange"] = kind
     if kind in CONTRACT_GAMES:
         settings.update(contract=kind, team_scores=kind != "brandeln")
         if kind == "brandeln":
@@ -88,18 +99,20 @@ def rebuild(kind, package, source):
         previous = selector if locale == "en" else package["translations"][locale]["client_strings"]
         strings = {key: previous[key] for key in retained}
         strings.update({key: words[index] for key, words in TEXT.items()})
-        if kind in CONTRACT_GAMES:
+        if kind in CONTRACT_GAMES | CHOICE_GAMES:
             strings.update({key: words[index] for key, words in CONTRACT_TEXT.items()})
-        if kind in AUCTION_GAMES | CONTRACT_GAMES | {"calabresella", "reversis", "chicago"}:
+        if kind in AUCTION_GAMES | CONTRACT_GAMES | EXCHANGE_GAMES | {"calabresella", "reversis", "chicago"}:
             strings.update({key: words[index] for key, words in AUCTION_TEXT.items()})
-        if kind in {"chicago", "ristikontra"}:
+        if kind in EXCHANGE_GAMES | {"chicago", "ristikontra"}:
             strings.update({key: words[index] for key, words in EXCHANGE_TEXT.items()})
         if locale == "en":
             source_strings = strings
         else:
             package["translations"][locale]["client_strings"] = strings
-            package["translations"][locale]["game_ui_rules"] = INSTRUCTIONS[index]
-    package["ui_instructions"] = INSTRUCTIONS[0]
+            if kind not in EXCHANGE_GAMES:
+                package["translations"][locale]["game_ui_rules"] = INSTRUCTIONS[index]
+    if kind not in EXCHANGE_GAMES:
+        package["ui_instructions"] = INSTRUCTIONS[0]
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
         "viewport": {"width": 620, "height": height},
