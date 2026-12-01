@@ -11,7 +11,7 @@ const gameUI = {
     const active = !over && state.status === 'ongoing' && state.acting_for_player_index === turn && !state.replay;
     const names = state.players.map(player => Array.from(player.name).slice(0, 18).join(''));
     const capacity = GAME.total;
-    const count = v.stars ?? v.count ?? v.score ?? v.total;
+    const count = v.stars ?? v.count ?? v.score ?? v.total ?? v.n;
     const rising = v.stars === undefined;
     const scene = {labels: [], pieces: [], controls: []};
     const label = (id, text, x, y, font_size, color = '#fff0d3') =>

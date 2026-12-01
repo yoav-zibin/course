@@ -30,6 +30,7 @@ HIDDEN_FIXTURES.update({
     "basra", "tablanet",
     "parques",
     "hangman", "lingo",
+    "labyrinth", "rock_paper_scissors", "tombola",
     "anagrams", "categories_elimination", "geography", "shiritori",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",

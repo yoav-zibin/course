@@ -1,0 +1,945 @@
+{
+  "name": "Rock Paper Scissors",
+  "description": "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.",
+  "ui_instructions": "A responsive game table with a score strip, current round, visual playing area, and legal move buttons. The server owns all rules and hidden information.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><main style=\"font:18px system-ui;max-width:48rem;margin:auto;padding:24px\"><h1>How to play</h1><p>Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.</p></main>",
+    "text": "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#102332\"/><circle cx=\"1390\" cy=\"100\" r=\"440\" fill=\"#316078\"/><rect x=\"260\" y=\"230\" width=\"260\" height=\"260\" rx=\"48\" fill=\"#69e0d2\" transform=\"rotate(-9 390 360)\"/><circle cx=\"390\" cy=\"360\" r=\"34\" fill=\"#182638\"/><rect x=\"600\" y=\"230\" width=\"260\" height=\"260\" rx=\"48\" fill=\"#ffd69b\" transform=\"rotate(0 730 360)\"/><circle cx=\"730\" cy=\"360\" r=\"34\" fill=\"#182638\"/><rect x=\"940\" y=\"230\" width=\"260\" height=\"260\" rx=\"48\" fill=\"#b7abff\" transform=\"rotate(9 1070 360)\"/><circle cx=\"1070\" cy=\"360\" r=\"34\" fill=\"#182638\"/><path d=\"M240 680h1120\" stroke=\"#69e0d2\" stroke-width=\"14\"/></svg>"
+    },
+    {
+      "caption": "Game table",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#5553a5\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">Best of three wins; tied rounds replay, capped at fifteen.</text></svg>"
+    },
+    {
+      "caption": "Legal move choices",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#a65f37\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">Best of three wins; tied rounds replay, capped at fifteen.</text></svg>"
+    },
+    {
+      "caption": "Score and result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#317964\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">Best of three wins; tied rounds replay, capped at fifteen.</text></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Boris",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "First throw is sealed",
+        "expected_state": {
+          "done": false,
+          "last": [],
+          "pending": 0,
+          "round": 1,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "actions": [],
+          "done": false,
+          "last": [],
+          "own": 0,
+          "pending": true,
+          "round": 1,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "expected_view_of_other": {
+          "actions": [
+            {
+              "a": "rock"
+            },
+            {
+              "a": "paper"
+            },
+            {
+              "a": "scissors"
+            }
+          ],
+          "done": false,
+          "last": [],
+          "own": null,
+          "pending": true,
+          "round": 1,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#5553a5\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">First throw is sealed</text></svg>"
+          },
+          {
+            "caption": "Before: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#a65f37\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">First throw is sealed</text></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#317964\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">First throw is sealed</text></svg>"
+          },
+          {
+            "caption": "After: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#316078\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">First throw is sealed</text></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "a": "rock"
+        },
+        "name": "First throw is sealed",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "done": false,
+          "last": [],
+          "pending": null,
+          "round": 1,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "actions": [
+            {
+              "a": "rock"
+            },
+            {
+              "a": "paper"
+            },
+            {
+              "a": "scissors"
+            }
+          ],
+          "done": false,
+          "last": [],
+          "own": null,
+          "pending": false,
+          "round": 1,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_other": {
+          "actions": [],
+          "done": false,
+          "last": [],
+          "own": null,
+          "pending": false,
+          "round": 1,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "winner": null
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 1,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Boris",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Rock beats scissors",
+        "expected_state": {
+          "done": false,
+          "last": [
+            0,
+            2
+          ],
+          "pending": null,
+          "round": 2,
+          "scores": [
+            1,
+            0
+          ],
+          "seat": 0,
+          "winner": null
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "actions": [],
+          "done": false,
+          "last": [
+            0,
+            2
+          ],
+          "own": null,
+          "pending": false,
+          "round": 2,
+          "scores": [
+            1,
+            0
+          ],
+          "seat": 0,
+          "winner": null
+        },
+        "expected_view_of_other": {
+          "actions": [
+            {
+              "a": "rock"
+            },
+            {
+              "a": "paper"
+            },
+            {
+              "a": "scissors"
+            }
+          ],
+          "done": false,
+          "last": [
+            0,
+            2
+          ],
+          "own": null,
+          "pending": false,
+          "round": 2,
+          "scores": [
+            1,
+            0
+          ],
+          "seat": 0,
+          "winner": null
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#5553a5\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">Rock beats scissors</text></svg>"
+          },
+          {
+            "caption": "Before: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#a65f37\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">Rock beats scissors</text></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#317964\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">Rock beats scissors</text></svg>"
+          },
+          {
+            "caption": "After: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#316078\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">Rock beats scissors</text></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "a": "scissors"
+        },
+        "name": "Rock beats scissors",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "done": false,
+          "last": [],
+          "pending": 0,
+          "round": 1,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "view_of_mover": {
+          "actions": [
+            {
+              "a": "rock"
+            },
+            {
+              "a": "paper"
+            },
+            {
+              "a": "scissors"
+            }
+          ],
+          "done": false,
+          "last": [],
+          "own": null,
+          "pending": true,
+          "round": 1,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "view_of_other": {
+          "actions": [],
+          "done": false,
+          "last": [],
+          "own": 0,
+          "pending": true,
+          "round": 1,
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 1,
+          "winner": null
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 3,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 5,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Boris",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 5,
+              "picture_url": ""
+            }
+          ],
+          "pot": 10,
+          "seed": 1
+        },
+        "description": "Second win settles the match",
+        "expected_payouts": {
+          "u1": 10,
+          "u2": 0
+        },
+        "expected_state": {
+          "done": true,
+          "last": [
+            0,
+            2
+          ],
+          "pending": null,
+          "round": 3,
+          "scores": [
+            2,
+            0
+          ],
+          "seat": 0,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "actions": [],
+          "done": true,
+          "last": [
+            0,
+            2
+          ],
+          "own": null,
+          "pending": false,
+          "round": 3,
+          "scores": [
+            2,
+            0
+          ],
+          "seat": 0,
+          "winner": 0
+        },
+        "expected_view_of_other": {
+          "actions": [],
+          "done": true,
+          "last": [
+            0,
+            2
+          ],
+          "own": null,
+          "pending": false,
+          "round": 3,
+          "scores": [
+            2,
+            0
+          ],
+          "seat": 0,
+          "winner": 0
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#5553a5\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">Second win settles the match</text></svg>"
+          },
+          {
+            "caption": "Before: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#a65f37\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">Second win settles the match</text></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#317964\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">Second win settles the match</text></svg>"
+          },
+          {
+            "caption": "After: other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" rx=\"28\" fill=\"#102332\"/><rect x=\"36\" y=\"36\" width=\"728\" height=\"428\" rx=\"24\" fill=\"#316078\"/><text x=\"70\" y=\"100\" font-size=\"30\" fill=\"white\">Rock Paper Scissors</text><circle cx=\"260\" cy=\"260\" r=\"75\" fill=\"#69e0d2\"/><rect x=\"430\" y=\"185\" width=\"150\" height=\"150\" rx=\"28\" fill=\"#ffd69b\"/><text x=\"75\" y=\"420\" font-size=\"23\" fill=\"white\">Second win settles the match</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "a": "scissors"
+        },
+        "name": "Second win settles the match",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "done": false,
+          "last": [],
+          "pending": 0,
+          "round": 2,
+          "scores": [
+            1,
+            0
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "view_of_mover": {
+          "actions": [
+            {
+              "a": "rock"
+            },
+            {
+              "a": "paper"
+            },
+            {
+              "a": "scissors"
+            }
+          ],
+          "done": false,
+          "last": [],
+          "own": null,
+          "pending": true,
+          "round": 2,
+          "scores": [
+            1,
+            0
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "view_of_other": {
+          "actions": [],
+          "done": false,
+          "last": [],
+          "own": 0,
+          "pending": true,
+          "round": 2,
+          "scores": [
+            1,
+            0
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "enum": [
+            "rock",
+            "paper",
+            "scissors"
+          ]
+        }
+      },
+      "required": [
+        "a"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "done": {
+          "type": "boolean"
+        },
+        "last": {
+          "items": {
+            "maximum": 2,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 0,
+          "type": "array"
+        },
+        "pending": {
+          "maximum": 2,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "round": {
+          "maximum": 16,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "scores": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "seat",
+        "round",
+        "scores",
+        "pending",
+        "last",
+        "done",
+        "winner"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "a": {
+                "enum": [
+                  "rock",
+                  "paper",
+                  "scissors"
+                ]
+              }
+            },
+            "required": [
+              "a"
+            ],
+            "type": "object"
+          },
+          "maxItems": 3,
+          "minItems": 0,
+          "type": "array"
+        },
+        "done": {
+          "type": "boolean"
+        },
+        "last": {
+          "items": {
+            "maximum": 2,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 0,
+          "type": "array"
+        },
+        "own": {
+          "maximum": 2,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "pending": {
+          "type": "boolean"
+        },
+        "round": {
+          "maximum": 16,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "scores": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "seat",
+        "round",
+        "scores",
+        "last",
+        "done",
+        "winner",
+        "pending",
+        "own",
+        "actions"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "\"use strict\";\nfunction settle(s,ctx){const h=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false),win=ctx.players[s.winner];const out={};if(!h.length)return out;if(win&&win.kind===\"human\"&&win.active!==false){h.forEach(p=>out[p.id]=p.id===win.id?ctx.pot:0);return out;}const q=Math.floor(ctx.pot/h.length),r=ctx.pot%h.length;h.forEach((p,i)=>out[p.id]=q+(i<r?1:0));return out;}\nfunction options(s){return s.done?[]:[{a:\"rock\"},{a:\"paper\"},{a:\"scissors\"}];}\nconst game={\n newMatch(ctx){return {state:{seat:0,round:1,scores:[0,0],pending:null,last:[],done:false,winner:null},turn:[ctx.players[0].id]};},\n applyMove(state,id,m,ctx){if(!m||typeof m!==\"object\"||Array.isArray(m)||Object.keys(m).length!==1||![\"rock\",\"paper\",\"scissors\"].includes(m.a)||state.done||ctx.players[state.seat].id!==id)throw new InvalidMove(\"Choose a legal move.\");const s=JSON.parse(JSON.stringify(state)),a=[\"rock\",\"paper\",\"scissors\"].indexOf(m.a);if(s.pending===null){s.pending=a;s.seat=1;}else{const b=s.pending;s.last=[b,a];s.pending=null;if(a!==b)s.scores[(b-a+3)%3===1?0:1]++;s.round++;s.seat=0;if(Math.max(...s.scores)>=2||s.round>15){s.done=true;s.winner=Math.max(...s.scores)<2?null:s.scores[0]>s.scores[1]?0:1;}}return {state:s,turn:s.done?null:[ctx.players[s.seat].id],...(s.done?{payouts:settle(s,ctx)}:{})};},\n viewFor(s,id,ctx){const seat=ctx.players.findIndex(p=>p.id===id);return {seat:s.seat,round:s.round,scores:s.scores,last:s.last,pending:s.pending!==null,own:seat===0?s.pending:null,done:s.done,winner:s.winner,actions:(!s.done&&seat===s.seat)?options(s):[]};},\n randomMove(s,id,ctx){const a=options(s);return a[Math.floor(ctx.random()*a.length)];},\n computerMove(s,id,ctx){return this.randomMove(s,id,ctx);}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Rock Paper Scissors",
+      "short_description": "اختر الحجر أو الورقة أو المقص سرًا. الحجر يهزم المقص والمقص يهزم الورقة والورقة تهزم الحجر. يُكشف الخياران بعد دور اللاعب الثاني. يفوز من يكسب جولتين؛ يعاد التعادل بحد أقصى خمس عشرة جولة.",
+      "game_logic_rules": "اختر الحجر أو الورقة أو المقص سرًا. الحجر يهزم المقص والمقص يهزم الورقة والورقة تهزم الحجر. يُكشف الخياران بعد دور اللاعب الثاني. يفوز من يكسب جولتين؛ يعاد التعادل بحد أقصى خمس عشرة جولة.",
+      "game_ui_rules": "طاولة متجاوبة تعرض النقاط والجولة ومنطقة اللعب وأزرار النقلات القانونية. يدير الخادم القواعد والمعلومات المخفية.",
+      "tutorial_strings": {
+        "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "اختر الحجر أو الورقة أو المقص سرًا. الحجر يهزم المقص والمقص يهزم الورقة والورقة تهزم الحجر. يُكشف الخياران بعد دور اللاعب الثاني. يفوز من يكسب جولتين؛ يعاد التعادل بحد أقصى خمس عشرة جولة.",
+        "How to play": "كيفية اللعب"
+      },
+      "client_strings": {
+        "draw": "تعادل",
+        "last": "آخر كشف",
+        "paper": "ورقة",
+        "replay": "إعادة · للقراءة فقط",
+        "rock": "حجر",
+        "round": "الجولة {n}",
+        "rules": "اختر الحجر أو الورقة أو المقص سرًا. الحجر يهزم المقص والمقص يهزم الورقة والورقة تهزم الحجر. يُكشف الخياران بعد دور اللاعب الثاني. يفوز من يكسب جولتين؛ يعاد التعادل بحد أقصى خمس عشرة جولة.",
+        "rules_heading": "كيفية اللعب",
+        "scissors": "مقص",
+        "score": "{name}: {n}",
+        "sealed": "الخيار الأول مخفي.",
+        "server_illegal": "اختر نقلة قانونية.",
+        "title": "Rock Paper Scissors",
+        "waiting": "في انتظار المنصة…",
+        "waiting_turn": "بانتظار {name}",
+        "winner": "فاز {name}",
+        "your_turn": "دورك"
+      }
+    },
+    "de": {
+      "display_name": "Rock Paper Scissors",
+      "short_description": "Wähle geheim Stein, Papier oder Schere. Stein schlägt Schere, Schere schlägt Papier und Papier schlägt Stein. Nach der Wahl des zweiten Spielers werden beide aufgedeckt. Zwei Rundensiege gewinnen; Gleichstände werden wiederholt, höchstens fünfzehn Runden.",
+      "game_logic_rules": "Wähle geheim Stein, Papier oder Schere. Stein schlägt Schere, Schere schlägt Papier und Papier schlägt Stein. Nach der Wahl des zweiten Spielers werden beide aufgedeckt. Zwei Rundensiege gewinnen; Gleichstände werden wiederholt, höchstens fünfzehn Runden.",
+      "game_ui_rules": "Anpassbarer Spieltisch mit Punkten, Runde, Spielfeld und erlaubten Zügen. Der Server verwaltet Regeln und geheime Informationen.",
+      "tutorial_strings": {
+        "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Wähle geheim Stein, Papier oder Schere. Stein schlägt Schere, Schere schlägt Papier und Papier schlägt Stein. Nach der Wahl des zweiten Spielers werden beide aufgedeckt. Zwei Rundensiege gewinnen; Gleichstände werden wiederholt, höchstens fünfzehn Runden.",
+        "How to play": "Spielanleitung"
+      },
+      "client_strings": {
+        "draw": "Unentschieden",
+        "last": "Letzte Aufdeckung",
+        "paper": "Papier",
+        "replay": "Wiederholung · schreibgeschützt",
+        "rock": "Stein",
+        "round": "Runde {n}",
+        "rules": "Wähle geheim Stein, Papier oder Schere. Stein schlägt Schere, Schere schlägt Papier und Papier schlägt Stein. Nach der Wahl des zweiten Spielers werden beide aufgedeckt. Zwei Rundensiege gewinnen; Gleichstände werden wiederholt, höchstens fünfzehn Runden.",
+        "rules_heading": "Spielanleitung",
+        "scissors": "Schere",
+        "score": "{name}: {n}",
+        "sealed": "Die erste Wahl ist verdeckt.",
+        "server_illegal": "Wähle einen erlaubten Zug.",
+        "title": "Rock Paper Scissors",
+        "waiting": "Warten auf die Plattform…",
+        "waiting_turn": "Warten auf {name}",
+        "winner": "{name} gewinnt",
+        "your_turn": "Du bist dran"
+      }
+    },
+    "es": {
+      "display_name": "Rock Paper Scissors",
+      "short_description": "Elige piedra, papel o tijeras en secreto. Piedra gana a tijeras, tijeras a papel y papel a piedra. Ambas elecciones se revelan tras jugar el segundo jugador. Gana quien vence dos rondas; los empates se repiten, con empate final tras quince rondas.",
+      "game_logic_rules": "Elige piedra, papel o tijeras en secreto. Piedra gana a tijeras, tijeras a papel y papel a piedra. Ambas elecciones se revelan tras jugar el segundo jugador. Gana quien vence dos rondas; los empates se repiten, con empate final tras quince rondas.",
+      "game_ui_rules": "Mesa adaptable con marcadores, ronda, área visual y botones de jugadas legales. El servidor controla las reglas y la información oculta.",
+      "tutorial_strings": {
+        "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Elige piedra, papel o tijeras en secreto. Piedra gana a tijeras, tijeras a papel y papel a piedra. Ambas elecciones se revelan tras jugar el segundo jugador. Gana quien vence dos rondas; los empates se repiten, con empate final tras quince rondas.",
+        "How to play": "Cómo jugar"
+      },
+      "client_strings": {
+        "draw": "Empate",
+        "last": "Último resultado",
+        "paper": "Papel",
+        "replay": "Repetición · solo lectura",
+        "rock": "Piedra",
+        "round": "Ronda {n}",
+        "rules": "Elige piedra, papel o tijeras en secreto. Piedra gana a tijeras, tijeras a papel y papel a piedra. Ambas elecciones se revelan tras jugar el segundo jugador. Gana quien vence dos rondas; los empates se repiten, con empate final tras quince rondas.",
+        "rules_heading": "Cómo jugar",
+        "scissors": "Tijeras",
+        "score": "{name}: {n}",
+        "sealed": "La primera elección está oculta.",
+        "server_illegal": "Elige una jugada legal.",
+        "title": "Rock Paper Scissors",
+        "waiting": "Esperando la plataforma…",
+        "waiting_turn": "Esperando a {name}",
+        "winner": "Gana {name}",
+        "your_turn": "Tu turno"
+      }
+    },
+    "fr": {
+      "display_name": "Rock Paper Scissors",
+      "short_description": "Choisissez secrètement pierre, feuille ou ciseaux. La pierre bat les ciseaux, les ciseaux battent la feuille et la feuille bat la pierre. Les choix sont révélés après le second joueur. Deux manches gagnées donnent la victoire ; les égalités rejouent, avec une limite de quinze manches.",
+      "game_logic_rules": "Choisissez secrètement pierre, feuille ou ciseaux. La pierre bat les ciseaux, les ciseaux battent la feuille et la feuille bat la pierre. Les choix sont révélés après le second joueur. Deux manches gagnées donnent la victoire ; les égalités rejouent, avec une limite de quinze manches.",
+      "game_ui_rules": "Table adaptative avec scores, manche, zone de jeu et boutons de coups légaux. Le serveur contrôle les règles et les informations cachées.",
+      "tutorial_strings": {
+        "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Choisissez secrètement pierre, feuille ou ciseaux. La pierre bat les ciseaux, les ciseaux battent la feuille et la feuille bat la pierre. Les choix sont révélés après le second joueur. Deux manches gagnées donnent la victoire ; les égalités rejouent, avec une limite de quinze manches.",
+        "How to play": "Comment jouer"
+      },
+      "client_strings": {
+        "draw": "Égalité",
+        "last": "Dernière révélation",
+        "paper": "Feuille",
+        "replay": "Relecture · lecture seule",
+        "rock": "Pierre",
+        "round": "Manche {n}",
+        "rules": "Choisissez secrètement pierre, feuille ou ciseaux. La pierre bat les ciseaux, les ciseaux battent la feuille et la feuille bat la pierre. Les choix sont révélés après le second joueur. Deux manches gagnées donnent la victoire ; les égalités rejouent, avec une limite de quinze manches.",
+        "rules_heading": "Comment jouer",
+        "scissors": "Ciseaux",
+        "score": "{name} : {n}",
+        "sealed": "Le premier choix est caché.",
+        "server_illegal": "Choisissez un coup légal.",
+        "title": "Rock Paper Scissors",
+        "waiting": "En attente de la plateforme…",
+        "waiting_turn": "En attente de {name}",
+        "winner": "{name} gagne",
+        "your_turn": "À vous"
+      }
+    },
+    "hi": {
+      "display_name": "Rock Paper Scissors",
+      "short_description": "गुप्त रूप से पत्थर, कागज़ या कैंची चुनें। पत्थर कैंची को, कैंची कागज़ को और कागज़ पत्थर को हराता है। दूसरे खिलाड़ी के बाद दोनों चुनाव खुलते हैं। दो दौर जीतने वाला विजेता है; बराबरी दोहराएँ, अधिकतम पंद्रह दौर।",
+      "game_logic_rules": "गुप्त रूप से पत्थर, कागज़ या कैंची चुनें। पत्थर कैंची को, कैंची कागज़ को और कागज़ पत्थर को हराता है। दूसरे खिलाड़ी के बाद दोनों चुनाव खुलते हैं। दो दौर जीतने वाला विजेता है; बराबरी दोहराएँ, अधिकतम पंद्रह दौर।",
+      "game_ui_rules": "अनुकूलनीय खेल मेज़ में स्कोर, दौर, दृश्य क्षेत्र और वैध चालों के बटन हैं। सर्वर नियम और छिपी जानकारी संभालता है।",
+      "tutorial_strings": {
+        "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "गुप्त रूप से पत्थर, कागज़ या कैंची चुनें। पत्थर कैंची को, कैंची कागज़ को और कागज़ पत्थर को हराता है। दूसरे खिलाड़ी के बाद दोनों चुनाव खुलते हैं। दो दौर जीतने वाला विजेता है; बराबरी दोहराएँ, अधिकतम पंद्रह दौर।",
+        "How to play": "कैसे खेलें"
+      },
+      "client_strings": {
+        "draw": "बराबरी",
+        "last": "पिछला परिणाम",
+        "paper": "कागज़",
+        "replay": "रीप्ले · केवल पढ़ें",
+        "rock": "पत्थर",
+        "round": "दौर {n}",
+        "rules": "गुप्त रूप से पत्थर, कागज़ या कैंची चुनें। पत्थर कैंची को, कैंची कागज़ को और कागज़ पत्थर को हराता है। दूसरे खिलाड़ी के बाद दोनों चुनाव खुलते हैं। दो दौर जीतने वाला विजेता है; बराबरी दोहराएँ, अधिकतम पंद्रह दौर।",
+        "rules_heading": "कैसे खेलें",
+        "scissors": "कैंची",
+        "score": "{name}: {n}",
+        "sealed": "पहला चुनाव छिपा है।",
+        "server_illegal": "वैध चाल चुनें।",
+        "title": "Rock Paper Scissors",
+        "waiting": "प्लैटफ़ॉर्म की प्रतीक्षा…",
+        "waiting_turn": "{name} की प्रतीक्षा",
+        "winner": "{name} जीते",
+        "your_turn": "आपकी बारी"
+      }
+    },
+    "pt": {
+      "display_name": "Rock Paper Scissors",
+      "short_description": "Escolha pedra, papel ou tesoura em segredo. Pedra vence tesoura, tesoura vence papel e papel vence pedra. As escolhas são reveladas após o segundo jogador agir. Vence quem ganhar duas rodadas; empates repetem, com limite de quinze rodadas.",
+      "game_logic_rules": "Escolha pedra, papel ou tesoura em segredo. Pedra vence tesoura, tesoura vence papel e papel vence pedra. As escolhas são reveladas após o segundo jogador agir. Vence quem ganhar duas rodadas; empates repetem, com limite de quinze rodadas.",
+      "game_ui_rules": "Mesa responsiva com placar, rodada, área visual e botões de jogadas válidas. O servidor controla regras e informações ocultas.",
+      "tutorial_strings": {
+        "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Escolha pedra, papel ou tesoura em segredo. Pedra vence tesoura, tesoura vence papel e papel vence pedra. As escolhas são reveladas após o segundo jogador agir. Vence quem ganhar duas rodadas; empates repetem, com limite de quinze rodadas.",
+        "How to play": "Como jogar"
+      },
+      "client_strings": {
+        "draw": "Empate",
+        "last": "Última revelação",
+        "paper": "Papel",
+        "replay": "Repetição · somente leitura",
+        "rock": "Pedra",
+        "round": "Rodada {n}",
+        "rules": "Escolha pedra, papel ou tesoura em segredo. Pedra vence tesoura, tesoura vence papel e papel vence pedra. As escolhas são reveladas após o segundo jogador agir. Vence quem ganhar duas rodadas; empates repetem, com limite de quinze rodadas.",
+        "rules_heading": "Como jogar",
+        "scissors": "Tesoura",
+        "score": "{name}: {n}",
+        "sealed": "A primeira escolha está oculta.",
+        "server_illegal": "Escolha uma jogada válida.",
+        "title": "Rock Paper Scissors",
+        "waiting": "Aguardando a plataforma…",
+        "waiting_turn": "Aguardando {name}",
+        "winner": "{name} vence",
+        "your_turn": "Sua vez"
+      }
+    },
+    "zh": {
+      "display_name": "Rock Paper Scissors",
+      "short_description": "秘密选择石头、布或剪刀。石头胜剪刀，剪刀胜布，布胜石头。第二位玩家选择后一起揭晓。先赢两回合者获胜；平局重玩，最多十五回合。",
+      "game_logic_rules": "秘密选择石头、布或剪刀。石头胜剪刀，剪刀胜布，布胜石头。第二位玩家选择后一起揭晓。先赢两回合者获胜；平局重玩，最多十五回合。",
+      "game_ui_rules": "自适应游戏桌显示分数、回合、游戏区和合法行动按钮。服务器管理所有规则及隐藏信息。",
+      "tutorial_strings": {
+        "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "秘密选择石头、布或剪刀。石头胜剪刀，剪刀胜布，布胜石头。第二位玩家选择后一起揭晓。先赢两回合者获胜；平局重玩，最多十五回合。",
+        "How to play": "玩法"
+      },
+      "client_strings": {
+        "draw": "平局",
+        "last": "上次揭晓",
+        "paper": "布",
+        "replay": "回放 · 只读",
+        "rock": "石头",
+        "round": "第 {n} 回合",
+        "rules": "秘密选择石头、布或剪刀。石头胜剪刀，剪刀胜布，布胜石头。第二位玩家选择后一起揭晓。先赢两回合者获胜；平局重玩，最多十五回合。",
+        "rules_heading": "玩法",
+        "scissors": "剪刀",
+        "score": "{name}：{n}",
+        "sealed": "第一个选择已隐藏。",
+        "server_illegal": "请选择合法行动。",
+        "title": "Rock Paper Scissors",
+        "waiting": "正在等待平台…",
+        "waiting_turn": "等待 {name}",
+        "winner": "{name} 获胜",
+        "your_turn": "轮到你了"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 431
+    },
+    "boards": [
+      {
+        "id": "table",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 431,
+        "color": "#35314a",
+        "line_color": "#514960"
+      }
+    ],
+    "piece_types": {
+      "jade": {
+        "shape": "circle",
+        "width": 127,
+        "height": 127,
+        "color": "#a2cdb8",
+        "font_size": 62,
+        "text_color": "#385150"
+      },
+      "cream": {
+        "shape": "circle",
+        "width": 127,
+        "height": 127,
+        "color": "#ebce9f",
+        "font_size": 62,
+        "text_color": "#634e61"
+      }
+    },
+    "strings": {
+      "title": "Rock Paper Scissors",
+      "waiting": "Waiting for the platform…",
+      "your_turn": "Your turn",
+      "waiting_turn": "Waiting for {name}",
+      "winner": "{name} wins",
+      "draw": "Draw",
+      "round": "Round {n}",
+      "score": "{name}: {n}",
+      "rock": "Rock",
+      "paper": "Paper",
+      "scissors": "Scissors",
+      "sealed": "The first choice is sealed.",
+      "last": "Last reveal",
+      "replay": "Replay · read only",
+      "rules_heading": "How to play",
+      "server_illegal": "Choose a legal move.",
+      "rules": "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds."
+    },
+    "ui_code": "const WORDS = {\"title\": \"Rock Paper Scissors\", \"waiting\": \"Waiting for the platform…\", \"your_turn\": \"Your turn\", \"waiting_turn\": \"Waiting for {name}\", \"winner\": \"{name} wins\", \"draw\": \"Draw\", \"round\": \"Round {n}\", \"score\": \"{name}: {n}\", \"rock\": \"Rock\", \"paper\": \"Paper\", \"scissors\": \"Scissors\", \"sealed\": \"The first choice is sealed.\", \"last\": \"Last reveal\", \"replay\": \"Replay · read only\", \"rules_heading\": \"How to play\", \"server_illegal\": \"Choose a legal move.\", \"rules\": \"Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.\"};\n\nconst GESTURES = ['rock', 'paper', 'scissors'];\nconst GLYPHS = ['✊', '✋', '✌'];\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f8edda') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const name = index => state.players?.[index]?.name;\n    label('title', text('title'), 25, 17, 31);\n    const winner = name(view.winner);\n    const status = state.status === 'over' ? winner ? text('winner', {name: winner}) : text('draw') :\n      active ? text('your_turn') : turn !== undefined ? text('waiting_turn', {name: name(turn)}) : '';\n    if (status) label('status', status, 25, 61, 21);\n    if (view.round) label('round', text('round', {n: Math.min(15, view.round)}), 25, 93, 17, '#efcc8e');\n    if (view.last?.length) label('reveal', text('last'), 25, 141, 19);\n    for (const [index, score] of (view.scores || []).entries()) {\n      const x = 151 + index * 282;\n      const gesture = view.last?.[index];\n      const revealed = gesture != null;\n      if (revealed) scene.pieces.push({id: 'gesture_' + index, type: index ? 'jade' : 'cream', board: 'table',\n        position: {x, y: 232}, text: GLYPHS[gesture]});\n      label('score_' + index, text('score', {name: name(index), n: score}), x - 110, 308, 21);\n      if (revealed) label('gesture_name_' + index, text(GESTURES[gesture]), x - 110, 341, 18);\n    }\n    if (view.pending) label('sealed', text('sealed'), 25, 377, 19, '#d4c0e6');\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    let makeMove;\n    for (const move of active ? view.actions || [] : []) {\n      const id = move.a;\n      const index = GESTURES.indexOf(id);\n      scene.controls.push({id, kind: 'button', label: GLYPHS[index] + ' ' + text(id)});\n      if (event === id) makeMove = move;\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n"
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-rock_paper_scissors"
+}

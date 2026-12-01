@@ -6,6 +6,7 @@ from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 
 GAMES = {
     "dragonimo": {"total": 10, "mode": "dragonimo"},
+    "count_to_three": {"total": 3, "mode": "count"},
     "nine_stars_demo": {"total": 9, "maxTake": 2},
     "solo_countdown": {"total": 3, "maxTake": 1},
     "star_count": {"total": 5, "mode": "count"},

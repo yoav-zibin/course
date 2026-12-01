@@ -1,0 +1,1782 @@
+{
+  "name": "Tombola",
+  "description": "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.",
+  "ui_instructions": "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.</p>",
+    "text": "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><circle cx=\"160\" cy=\"90\" r=\"32\" fill=\"#b4f0b0\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">1–90</text></svg>"
+    },
+    {
+      "caption": "Midgame",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">16</text></svg>"
+    },
+    {
+      "caption": "Goal",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">5 in a row</text></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply one legal turn and check the board.",
+        "expected_state": {
+          "bag": [
+            78,
+            69,
+            9,
+            13,
+            19,
+            85,
+            87,
+            27,
+            55,
+            7,
+            14,
+            37,
+            61,
+            33,
+            83,
+            31,
+            51,
+            62,
+            54,
+            1,
+            70,
+            21,
+            77,
+            60,
+            30,
+            41,
+            84,
+            5,
+            65,
+            57,
+            53,
+            23,
+            59,
+            68,
+            47,
+            45,
+            67,
+            79,
+            88,
+            11,
+            71,
+            35,
+            63,
+            17,
+            18,
+            16,
+            80,
+            44,
+            81,
+            46,
+            58,
+            64,
+            50,
+            73,
+            76,
+            15,
+            20,
+            24,
+            86,
+            66,
+            2,
+            48,
+            72,
+            6,
+            56,
+            10,
+            36,
+            3,
+            42,
+            90,
+            12,
+            89,
+            82,
+            49,
+            4,
+            75,
+            22,
+            39,
+            28,
+            32,
+            26,
+            34,
+            40,
+            25,
+            8,
+            43,
+            52,
+            38,
+            74
+          ],
+          "cards": [
+            [
+              [
+                33,
+                27,
+                83,
+                47,
+                17
+              ],
+              [
+                13,
+                24,
+                37,
+                19,
+                21
+              ],
+              [
+                7,
+                72,
+                61,
+                22,
+                59
+              ]
+            ],
+            [
+              [
+                76,
+                43,
+                65,
+                14,
+                12
+              ],
+              [
+                52,
+                35,
+                70,
+                77,
+                3
+              ],
+              [
+                54,
+                18,
+                15,
+                23,
+                62
+              ]
+            ]
+          ],
+          "drawn": [
+            29
+          ],
+          "seat": 1,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "cards": [
+            [
+              [
+                33,
+                27,
+                83,
+                47,
+                17
+              ],
+              [
+                13,
+                24,
+                37,
+                19,
+                21
+              ],
+              [
+                7,
+                72,
+                61,
+                22,
+                59
+              ]
+            ],
+            [
+              [
+                76,
+                43,
+                65,
+                14,
+                12
+              ],
+              [
+                52,
+                35,
+                70,
+                77,
+                3
+              ],
+              [
+                54,
+                18,
+                15,
+                23,
+                62
+              ]
+            ]
+          ],
+          "drawn": [
+            29
+          ],
+          "seat": 1,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "cards": [
+            [
+              [
+                33,
+                27,
+                83,
+                47,
+                17
+              ],
+              [
+                13,
+                24,
+                37,
+                19,
+                21
+              ],
+              [
+                7,
+                72,
+                61,
+                22,
+                59
+              ]
+            ],
+            [
+              [
+                76,
+                43,
+                65,
+                14,
+                12
+              ],
+              [
+                52,
+                35,
+                70,
+                77,
+                3
+              ],
+              [
+                54,
+                18,
+                15,
+                23,
+                62
+              ]
+            ]
+          ],
+          "drawn": [
+            29
+          ],
+          "seat": 1,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">0</text></svg>"
+          },
+          {
+            "caption": "Before other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">0</text></svg>"
+          },
+          {
+            "caption": "After mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">1</text></svg>"
+          },
+          {
+            "caption": "After other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">1</text></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "draw": true
+        },
+        "name": "initial",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "bag": [
+            29,
+            78,
+            69,
+            9,
+            13,
+            19,
+            85,
+            87,
+            27,
+            55,
+            7,
+            14,
+            37,
+            61,
+            33,
+            83,
+            31,
+            51,
+            62,
+            54,
+            1,
+            70,
+            21,
+            77,
+            60,
+            30,
+            41,
+            84,
+            5,
+            65,
+            57,
+            53,
+            23,
+            59,
+            68,
+            47,
+            45,
+            67,
+            79,
+            88,
+            11,
+            71,
+            35,
+            63,
+            17,
+            18,
+            16,
+            80,
+            44,
+            81,
+            46,
+            58,
+            64,
+            50,
+            73,
+            76,
+            15,
+            20,
+            24,
+            86,
+            66,
+            2,
+            48,
+            72,
+            6,
+            56,
+            10,
+            36,
+            3,
+            42,
+            90,
+            12,
+            89,
+            82,
+            49,
+            4,
+            75,
+            22,
+            39,
+            28,
+            32,
+            26,
+            34,
+            40,
+            25,
+            8,
+            43,
+            52,
+            38,
+            74
+          ],
+          "cards": [
+            [
+              [
+                33,
+                27,
+                83,
+                47,
+                17
+              ],
+              [
+                13,
+                24,
+                37,
+                19,
+                21
+              ],
+              [
+                7,
+                72,
+                61,
+                22,
+                59
+              ]
+            ],
+            [
+              [
+                76,
+                43,
+                65,
+                14,
+                12
+              ],
+              [
+                52,
+                35,
+                70,
+                77,
+                3
+              ],
+              [
+                54,
+                18,
+                15,
+                23,
+                62
+              ]
+            ]
+          ],
+          "drawn": [],
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "cards": [
+            [
+              [
+                33,
+                27,
+                83,
+                47,
+                17
+              ],
+              [
+                13,
+                24,
+                37,
+                19,
+                21
+              ],
+              [
+                7,
+                72,
+                61,
+                22,
+                59
+              ]
+            ],
+            [
+              [
+                76,
+                43,
+                65,
+                14,
+                12
+              ],
+              [
+                52,
+                35,
+                70,
+                77,
+                3
+              ],
+              [
+                54,
+                18,
+                15,
+                23,
+                62
+              ]
+            ]
+          ],
+          "drawn": [],
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "cards": [
+            [
+              [
+                33,
+                27,
+                83,
+                47,
+                17
+              ],
+              [
+                13,
+                24,
+                37,
+                19,
+                21
+              ],
+              [
+                7,
+                72,
+                61,
+                22,
+                59
+              ]
+            ],
+            [
+              [
+                76,
+                43,
+                65,
+                14,
+                12
+              ],
+              [
+                52,
+                35,
+                70,
+                77,
+                3
+              ],
+              [
+                54,
+                18,
+                15,
+                23,
+                62
+              ]
+            ]
+          ],
+          "drawn": [],
+          "seat": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply one legal turn and check the board.",
+        "expected_state": {
+          "bag": [
+            4,
+            5
+          ],
+          "cards": [
+            [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            ],
+            [
+              [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              [
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            ]
+          ],
+          "drawn": [
+            1,
+            2,
+            3
+          ],
+          "seat": 1,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "cards": [
+            [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            ],
+            [
+              [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              [
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            ]
+          ],
+          "drawn": [
+            1,
+            2,
+            3
+          ],
+          "seat": 1,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "cards": [
+            [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            ],
+            [
+              [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              [
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            ]
+          ],
+          "drawn": [
+            1,
+            2,
+            3
+          ],
+          "seat": 1,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">2</text></svg>"
+          },
+          {
+            "caption": "Before other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">2</text></svg>"
+          },
+          {
+            "caption": "After mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">3</text></svg>"
+          },
+          {
+            "caption": "After other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">3</text></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "draw": true
+        },
+        "name": "intermediate",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "bag": [
+            3,
+            4,
+            5
+          ],
+          "cards": [
+            [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            ],
+            [
+              [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              [
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            ]
+          ],
+          "drawn": [
+            1,
+            2
+          ],
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "cards": [
+            [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            ],
+            [
+              [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              [
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            ]
+          ],
+          "drawn": [
+            1,
+            2
+          ],
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "cards": [
+            [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            ],
+            [
+              [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              [
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            ]
+          ],
+          "drawn": [
+            1,
+            2
+          ],
+          "seat": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply one legal turn and check the board.",
+        "expected_payouts": {
+          "u1": 0
+        },
+        "expected_state": {
+          "bag": [
+            6
+          ],
+          "cards": [
+            [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            ],
+            [
+              [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              [
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            ]
+          ],
+          "drawn": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "seat": 1,
+          "winners": [
+            0
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "cards": [
+            [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            ],
+            [
+              [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              [
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            ]
+          ],
+          "drawn": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "seat": 1,
+          "winners": [
+            0
+          ]
+        },
+        "expected_view_of_other": {
+          "cards": [
+            [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            ],
+            [
+              [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              [
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            ]
+          ],
+          "drawn": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "seat": 1,
+          "winners": [
+            0
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">4</text></svg>"
+          },
+          {
+            "caption": "Before other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">4</text></svg>"
+          },
+          {
+            "caption": "After mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">5</text></svg>"
+          },
+          {
+            "caption": "After other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#15223d\"/><text x=\"85\" y=\"100\" fill=\"white\" font-size=\"32\">5</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "draw": true
+        },
+        "name": "terminal",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "bag": [
+            5,
+            6
+          ],
+          "cards": [
+            [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            ],
+            [
+              [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              [
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            ]
+          ],
+          "drawn": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "cards": [
+            [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            ],
+            [
+              [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              [
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            ]
+          ],
+          "drawn": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "cards": [
+            [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            ],
+            [
+              [
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                21,
+                22,
+                23,
+                24,
+                25
+              ],
+              [
+                26,
+                27,
+                28,
+                29,
+                30
+              ]
+            ]
+          ],
+          "drawn": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "seat": 0,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "draw": {
+          "const": true
+        }
+      },
+      "required": [
+        "draw"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bag": {
+          "items": {
+            "maximum": 90,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 90,
+          "type": "array"
+        },
+        "cards": {
+          "items": {
+            "items": {
+              "items": {
+                "maximum": 90,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "maxItems": 5,
+              "type": "array"
+            },
+            "maxItems": 3,
+            "type": "array"
+          },
+          "maxItems": 10,
+          "type": "array"
+        },
+        "drawn": {
+          "items": {
+            "maximum": 90,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 90,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "type": "array"
+        }
+      },
+      "required": [
+        "cards",
+        "drawn",
+        "seat",
+        "winners",
+        "bag"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cards": {
+          "items": {
+            "items": {
+              "items": {
+                "maximum": 90,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "maxItems": 5,
+              "type": "array"
+            },
+            "maxItems": 3,
+            "type": "array"
+          },
+          "maxItems": 10,
+          "type": "array"
+        },
+        "drawn": {
+          "items": {
+            "maximum": 90,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 90,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "type": "array"
+        }
+      },
+      "required": [
+        "cards",
+        "drawn",
+        "seat",
+        "winners"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "const game={\n newMatch(ctx){\n  function shuffle(cards) {\n    for (let i = cards.length - 1; i > 0; i--) {\n      const j = Math.floor(ctx.random() * (i + 1));\n      [cards[i], cards[j]] = [cards[j], cards[i]];\n    }\n    return cards;\n  }\n  const balls=Array.from({length:90},(_,i)=>i+1);\n  const cards=ctx.players.map(()=>{const ticket=shuffle([...balls]).slice(0,15);return [ticket.slice(0,5),ticket.slice(5,10),ticket.slice(10)];});\n  return {state:{bag:shuffle(balls),cards,drawn:[],seat:0,winners:[]},turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  if(!m||Object.keys(m).length!==1||m.draw!==true||s.winners.length||!s.bag.length||ctx.players[s.seat].id!==id)throw new InvalidMove(\"Choose a legal move on your turn.\");\n  const drawn=[...s.drawn,s.bag[0]];\n  const marked=new Set(drawn);\n  const winners=s.cards.flatMap((card,i)=>card.some(row=>row.every(n=>marked.has(n)))?[i]:[]);\n  const seat=(s.seat+1)%ctx.players.length;\n  const state={...s,bag:s.bag.slice(1),drawn,seat,winners};\n  if(!winners.length)return {state,turn:[ctx.players[seat].id]};\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const win=humans.filter(p=>winners.includes(ctx.players.indexOf(p)));\n  const paid=win.length?win:humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n },\n viewFor(s){const {bag,...view}=s;return view;},\n computerMove(){return {draw:true};},\n randomMove(){return {draw:true};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    return {kind: \"win\", winner_ids: state.winners.map(i => roster[i].id)};\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Tombola",
+      "short_description": "اسحب الأرقام حتى يكتمل صف.",
+      "game_logic_rules": "اسحب الأرقام حتى يكتمل صف.",
+      "game_ui_rules": "اسحب الأرقام حتى يكتمل صف.",
+      "tutorial_strings": {
+        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "اسحب الأرقام حتى يكتمل صف."
+      },
+      "client_strings": {
+        "draw": "اسحب رقماً",
+        "drawn": "المسحوبة: {drawn}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "ticket": "البطاقة {seat}: {ticket}",
+        "title": "Tombola",
+        "winner": "فاز {name}",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "ticket_prev": "البطاقات السابقة",
+        "ticket_next": "بطاقات أخرى"
+      }
+    },
+    "de": {
+      "display_name": "Tombola",
+      "short_description": "Ziehe Zahlen bis eine Reihe vollständig ist.",
+      "game_logic_rules": "Ziehe Zahlen bis eine Reihe vollständig ist.",
+      "game_ui_rules": "Ziehe Zahlen bis eine Reihe vollständig ist.",
+      "tutorial_strings": {
+        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "Ziehe Zahlen bis eine Reihe vollständig ist."
+      },
+      "client_strings": {
+        "draw": "Zahl ziehen",
+        "drawn": "Gezogen: {drawn}",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "ticket": "Karte {seat}: {ticket}",
+        "title": "Tombola",
+        "winner": "{name} gewinnt",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "ticket_prev": "Vorherige Karten",
+        "ticket_next": "Weitere Karten"
+      }
+    },
+    "es": {
+      "display_name": "Tombola",
+      "short_description": "Saca números hasta completar una fila.",
+      "game_logic_rules": "Saca números hasta completar una fila.",
+      "game_ui_rules": "Saca números hasta completar una fila.",
+      "tutorial_strings": {
+        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "Saca números hasta completar una fila."
+      },
+      "client_strings": {
+        "draw": "Sacar número",
+        "drawn": "Sorteados: {drawn}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "ticket": "Cartón {seat}: {ticket}",
+        "title": "Tombola",
+        "winner": "Gana {name}",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "ticket_prev": "Boletos anteriores",
+        "ticket_next": "Más boletos"
+      }
+    },
+    "fr": {
+      "display_name": "Tombola",
+      "short_description": "Tirez des nombres pour compléter une ligne.",
+      "game_logic_rules": "Tirez des nombres pour compléter une ligne.",
+      "game_ui_rules": "Tirez des nombres pour compléter une ligne.",
+      "tutorial_strings": {
+        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "Tirez des nombres pour compléter une ligne."
+      },
+      "client_strings": {
+        "draw": "Tirer un numéro",
+        "drawn": "Tirés : {drawn}",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "ticket": "Carton {seat} : {ticket}",
+        "title": "Tombola",
+        "winner": "{name} gagne",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "ticket_prev": "Cartons précédents",
+        "ticket_next": "Autres cartons"
+      }
+    },
+    "hi": {
+      "display_name": "Tombola",
+      "short_description": "एक पंक्ति पूरी होने तक नंबर निकालें।",
+      "game_logic_rules": "एक पंक्ति पूरी होने तक नंबर निकालें।",
+      "game_ui_rules": "एक पंक्ति पूरी होने तक नंबर निकालें।",
+      "tutorial_strings": {
+        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "एक पंक्ति पूरी होने तक नंबर निकालें।"
+      },
+      "client_strings": {
+        "draw": "नंबर निकालें",
+        "drawn": "निकले: {drawn}",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "ticket": "कार्ड {seat}: {ticket}",
+        "title": "Tombola",
+        "winner": "{name} जीते",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "ticket_prev": "पिछले टिकट",
+        "ticket_next": "और टिकट"
+      }
+    },
+    "pt": {
+      "display_name": "Tombola",
+      "short_description": "Sorteia números até completar uma linha.",
+      "game_logic_rules": "Sorteia números até completar uma linha.",
+      "game_ui_rules": "Sorteia números até completar uma linha.",
+      "tutorial_strings": {
+        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "Sorteia números até completar uma linha."
+      },
+      "client_strings": {
+        "draw": "Sortear número",
+        "drawn": "Sorteados: {drawn}",
+        "server_illegal": "Escolha uma jogada válida na sua vez.",
+        "ticket": "Cartão {seat}: {ticket}",
+        "title": "Tombola",
+        "winner": "{name} vence",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "ticket_prev": "Cartelas anteriores",
+        "ticket_next": "Mais cartelas"
+      }
+    },
+    "zh": {
+      "display_name": "Tombola",
+      "short_description": "轮流抽号，最先填满一行获胜。",
+      "game_logic_rules": "轮流抽号，最先填满一行获胜。",
+      "game_ui_rules": "轮流抽号，最先填满一行获胜。",
+      "tutorial_strings": {
+        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "轮流抽号，最先填满一行获胜。"
+      },
+      "client_strings": {
+        "draw": "抽号",
+        "drawn": "已抽出：{drawn}",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "ticket": "第 {seat} 张卡：{ticket}",
+        "title": "Tombola",
+        "winner": "{name} 获胜",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "ticket_prev": "上一组号码卡",
+        "ticket_next": "更多号码卡"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 599
+    },
+    "boards": [
+      {
+        "id": "table",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 599,
+        "color": "#304743",
+        "line_color": "#514960"
+      }
+    ],
+    "piece_types": {
+      "ticket": {
+        "shape": "rect",
+        "width": 277,
+        "height": 181,
+        "color": "#d4c8a7",
+        "font_size": 163,
+        "text_color": "#b8bc9f"
+      },
+      "winning_ticket": {
+        "shape": "rect",
+        "width": 277,
+        "height": 181,
+        "color": "#f6dda7",
+        "font_size": 163,
+        "text_color": "#7c5943"
+      },
+      "ball": {
+        "shape": "circle",
+        "width": 70,
+        "height": 70,
+        "color": "#eed397",
+        "font_size": 29,
+        "text_color": "#555741"
+      },
+      "number": {
+        "shape": "rect",
+        "width": 40,
+        "height": 40,
+        "color": "#f0e3c8",
+        "font_size": 17,
+        "text_color": "#9b9d82"
+      },
+      "hit": {
+        "shape": "circle",
+        "width": 40,
+        "height": 40,
+        "color": "#93be9d",
+        "font_size": 18,
+        "text_color": "#456356"
+      }
+    },
+    "strings": {
+      "title": "Tombola",
+      "winner": "Winner: {name}",
+      "server_illegal": "Choose a legal move on your turn.",
+      "draw": "Draw number",
+      "drawn": "Drawn: {drawn}",
+      "ticket": "Ticket {seat}: {ticket}",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "ticket_prev": "Previous tickets",
+      "ticket_next": "More tickets"
+    },
+    "ui_code": "const WORDS = {\"title\": \"Tombola\", \"winner\": \"Winner: {name}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"draw\": \"Draw number\", \"drawn\": \"Drawn: {drawn}\", \"ticket\": \"Ticket {seat}: {ticket}\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"ticket_prev\": \"Previous tickets\", \"ticket_next\": \"More tickets\"};\n\nconst TICKETS_PER_PAGE = 4;\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const cards = view.cards || [];\n    const draws = view.drawn || [];\n    const last = draws[draws.length - 1];\n    const winners = view.winners || [];\n    const maxPage = Math.max(0, Math.ceil(cards.length / TICKETS_PER_PAGE) - 1);\n    let page = previous?.seat === seat ? previous.page : Math.floor((seat || 0) / TICKETS_PER_PAGE);\n    page = Math.max(0, Math.min(maxPage, page + Number(event === 'next') - Number(event === 'previous')));\n    const scene = {pieces: [], labels: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f7e9d1') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, x, y, text) => scene.pieces.push({id, type, board: 'table', position: {x,y},\n      ...(text === undefined ? {} : {text})});\n    const control = (id, key) => scene.controls.push({id, kind: 'button', label: text(key)});\n    const name = i => state.players?.[i]?.name;\n    label('title', text('title'), 24, 14, 31);\n    if (winners.length) label('status', text('winner', {name: winners.map(name).join(' · ')}), 25, 55, 21);\n    else if (active) label('status', text('board_turn'), 25, 55, 21);\n    else if (turn !== undefined) label('status', text('board_wait', {name: name(turn)}), 25, 55, 21);\n    if (last !== undefined) {\n      piece('last_draw', 'ball', 67, 129, String(last));\n      label('recent', text('drawn', {drawn: draws.slice(-9).join(' · ')}), 119, 117, 20, '#edcf94');\n    }\n    for (const [slot, ticket] of cards.slice(page * TICKETS_PER_PAGE, (page + 1) * TICKETS_PER_PAGE).entries()) {\n      const i = page * TICKETS_PER_PAGE + slot;\n      const x = 159 + slot % 2 * 300;\n      const y = 278 + Math.floor(slot / 2) * 212;\n      piece('ticket_' + i, winners.includes(i) ? 'winning_ticket' : 'ticket', x, y);\n      label('player_' + i, name(i), x - 120, y - 85, 18, winners.includes(i) ? '#6a432c' : '#293d39');\n      for (const [r,row] of ticket.entries()) {\n        for (const [c, value] of row.entries()) {\n          piece(`number_${i}_${r}_${c}`, draws.includes(value) ? 'hit' : 'number',\n            x + (c - 2) * 47, y - 32 + r * 49, String(value));\n        }\n      }\n    }\n    if (active) control('draw', 'draw');\n    if (page > 0) control('previous', 'ticket_prev');\n    if (page < maxPage) control('next', 'ticket_next');\n    return {scene, local_state: {page, seat}, ...(active && event === 'draw' ? {make_move: {draw: true}} : {})};\n  }\n};\n"
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-tombola"
+}
