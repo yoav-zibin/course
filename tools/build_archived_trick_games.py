@@ -5,13 +5,14 @@ import re
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_STRINGS
 
+CONTRACT_GAMES = {"brandeln", "forty_five", "rook", "swedish_whist"}
 INDEXED_GAMES = {"doppelkopf", "jass", "klaberjass", "schafkopf", "tarneeb"}
 STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "calabresella", "chicago",
                   "funfzehnern", "karnoffel", "knuffeln", "polignac", "ramsch", "reversis", "ristikontra"}
 AUCTION_GAMES = {"boston", "coinche", "dreierles", "dreiertarock", "five_hundred", "preference", "quadrille", "vint", "zwikken"}
 TAROT_GAMES = {"dreierles", "dreiertarock"}
-GAMES = INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "cucumber", "german_whist", "knockout_whist", "sedma", "sueca"}
-TEAM_GAMES = {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
+GAMES = CONTRACT_GAMES | INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "cucumber", "german_whist", "knockout_whist", "sedma", "sueca"}
+TEAM_GAMES = CONTRACT_GAMES | {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
 TEXT = {
     **{key: BOARD_STRINGS[key] for key in ("board_turn", "board_wait", "board_wins", "board_draw", "board_finished")},
     "table_player": ("Player {n}", "Jugador {n}", "Joueur {n}", "Spieler {n}", "Jogador {n}", "玩家 {n}", "खिलाड़ी {n}", "اللاعب {n}"),
@@ -22,6 +23,12 @@ TEXT = {
     "table_bid": ("Bid {n}", "Pujar {n}", "Enchère {n}", "{n} bieten", "Licitar {n}", "叫牌 {n}", "{n} की बोली", "زايد بـ {n}"),
     "table_accept": ("Accept trump", "Aceptar triunfo", "Accepter l’atout", "Trumpf annehmen", "Aceitar trunfo", "接受主牌", "तुरुप स्वीकारें", "اقبل الحكم"),
     "table_pass": ("Pass", "Pasar", "Passer", "Passen", "Passar", "跳过", "पास", "مرّر"),
+}
+CONTRACT_TEXT = {
+    "table_swap": ("Exchange {card}", "Cambiar {card}", "Échanger {card}", "{card} tauschen",
+                   "Trocar {card}", "交换 {card}", "{card} बदलें", "بدّل {card}"),
+    "table_team_wins": ("{names} win", "Ganan {names}", "{names} gagnent", "{names} gewinnen",
+                        "{names} vencem", "{names} 获胜", "{names} जीतते हैं", "فاز {names}"),
 }
 AUCTION_TEXT = {
     "table_discard": ("Discard {card}", "Descartar {card}", "Écarter {card}", "{card} abwerfen", "Descartar {card}", "弃掉 {card}", "{card} छोड़ें", "استبعد {card}"),
@@ -46,7 +53,7 @@ INSTRUCTIONS = (
 def rebuild(kind, package, source):
     suits = ("CSHD" if kind in {"doppelkopf", "schafkopf"} else
              "CDHST" if kind in TAROT_GAMES else
-             "CDHS" if kind in STANDARD_INDEX | AUCTION_GAMES else "SHDC")
+             "CDHS" if kind in STANDARD_INDEX | AUCTION_GAMES | CONTRACT_GAMES else "SHDC")
     deck = []
     if kind in INDEXED_GAMES:
         match = re.search(r"^const DECK = (.*);$", package["server_code"], re.MULTILINE)
@@ -54,13 +61,20 @@ def rebuild(kind, package, source):
     elif kind in TAROT_GAMES:
         deck = [(suit, rank) for suit in range(4) for rank in ("7", "8", "9", "10", "J", "C", "Q", "K")]
         deck.extend((4, str(rank)) for rank in range(1, 23))
-    elif kind in STANDARD_INDEX | AUCTION_GAMES:
+    elif kind in STANDARD_INDEX | AUCTION_GAMES | CONTRACT_GAMES:
         deck = [(suit, rank) for suit in range(4) for rank in range(2, 15)]
     if kind == "five_hundred":
         suits += "J"
         deck.append((4, ""))
+    if kind == "rook":
+        suits += "J"
+        deck.append((4, ""))
     height = 690 if kind in {"black_maria", "preference", "five_hundred", "reversis", "calabresella"} | TAROT_GAMES else 590
     settings = {"suits": suits, "deck": deck, "team": kind in TEAM_GAMES}
+    if kind in CONTRACT_GAMES:
+        settings.update(contract=kind, team_scores=kind != "brandeln")
+        if kind == "brandeln":
+            settings["bid_names"] = ["", "Brändl", "Brand", "Bettel", "Mord", "Herrenmord"]
     if kind in AUCTION_GAMES:
         settings.update(auction=True, uses_points=kind in TAROT_GAMES | {"coinche"})
     if kind == "chicago":
@@ -68,12 +82,15 @@ def rebuild(kind, package, source):
     if kind in {"calabresella", "karnoffel", "knuffeln", "ramsch", "ristikontra"}:
         settings["shared_outcome"] = True
     selector = package["declarative_ui"]["strings"]
-    retained = sorted(key for key in selector if key.startswith("server_") or key == "title")
+    retained = sorted(key for key in selector if key.startswith("server_") or key == "title" or
+                      kind == "swedish_whist" and key in {"high", "low"})
     for index, locale in enumerate(LOCALES):
         previous = selector if locale == "en" else package["translations"][locale]["client_strings"]
         strings = {key: previous[key] for key in retained}
         strings.update({key: words[index] for key, words in TEXT.items()})
-        if kind in AUCTION_GAMES | {"calabresella", "reversis", "chicago"}:
+        if kind in CONTRACT_GAMES:
+            strings.update({key: words[index] for key, words in CONTRACT_TEXT.items()})
+        if kind in AUCTION_GAMES | CONTRACT_GAMES | {"calabresella", "reversis", "chicago"}:
             strings.update({key: words[index] for key, words in AUCTION_TEXT.items()})
         if kind in {"chicago", "ristikontra"}:
             strings.update({key: words[index] for key, words in EXCHANGE_TEXT.items()})

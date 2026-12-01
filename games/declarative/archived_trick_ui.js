@@ -30,8 +30,9 @@ const gameUI = {
     const scene = {pieces: [], targets: [], controls: [], labels: []};
     const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>
       scene.labels.push({id, text: content, x, y, font_size, color});
-    const permitted = new Map(options.filter(move => move.card !== undefined || move.discard !== undefined)
-      .map(move => [move.card ?? move.discard, move]));
+    const handCard = move => move.card ?? move.discard ?? (TABLE.contract ? move.swap : undefined);
+    const permitted = new Map(options.filter(move => handCard(move) !== undefined)
+      .map(move => [handCard(move), move]));
     const playable = new Map();
     const card = (id, value, position, selectable = false) => {
       const [rank, symbol] = cardFace(value);
@@ -41,9 +42,12 @@ const gameUI = {
       scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face});
       if (selectable) {
         const target = 'play_' + id;
+        const option = permitted.get(value);
+        const action = option?.swap !== undefined ? 'table_swap' :
+          selecting || option?.discard !== undefined ? 'table_discard' : 'table_play';
         scene.targets.push({id: target, board: 'table', position,
           hit_area: {x: 0, y: 0, width: 76, height: 91}, color: '#00000000',
-          aria_label: text(selecting || permitted.get(value).discard !== undefined ? 'table_discard' : 'table_play', {card: face})});
+          aria_label: text(action, {card: face})});
         playable.set(target, selecting ? {select: value} : permitted.get(value));
       }
     };
@@ -56,19 +60,22 @@ const gameUI = {
     const acting = state.turn_of_player_indices?.[0];
     const winners = view.winners || (view.winner >= 0 && view.winner !== null ? [view.winner] : []);
     if (state.status === 'over') {
-      const winning = TABLE.team ? [] : winners;
-      const tied = TABLE.shared_outcome || TABLE.auction ? winners.length === state.players.length : winners.length > 1;
+      const winning = TABLE.team && !TABLE.contract ? [] : winners;
+      const tied = TABLE.shared_outcome || TABLE.auction || TABLE.contract ? winners.length === state.players.length : winners.length > 1;
       const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})
-        : view.draw || view.winner === -1 || tied ? text('board_draw') : text('board_finished');
+        : view.draw || view.winner === -1 || tied ? text('board_draw')
+          : TABLE.contract && winning.length ? text('table_team_wins', {names: winning.map(shortName).join(' · ')})
+            : text('board_finished');
       label('status', outcome, 24, 55);
     } else if (active || Number.isInteger(acting)) {
       label('status', active ? text('board_turn') : text('board_wait', {name: shortName(acting)}), 24, 55);
     }
 
     const score = TABLE.auction && !TABLE.uses_points ? view.tricks :
-      view.scores || view.points || view.tricks || view.deal_points || [];
+      (TABLE.contract === 'rook' ? view.totals : view.scores) || view.points || view.tricks || view.deal_points || [];
     (state.players || []).forEach((_, i) => {
-      if (typeof score[i] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[i]}`,
+      const j = TABLE.team_scores ? i % 2 : i;
+      if (typeof score[j] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[j]}`,
         24 + (i % 3) * 202, 92 + Math.floor(i / 3) * 25, 16);
     });
     const currentTrump = suit(view.trump ?? view.trump_suit ??
@@ -76,7 +83,8 @@ const gameUI = {
     const trumpCard = view.trump_card ?? view.upcard ?? view.up;
     if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');
     if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});
-    if (view.bid > 0) label('bid', text('table_bid', {n: view.bid}), 244, 146, 18, '#f3d183');
+    const bidLabel = bid => TABLE.bid_names?.[bid] || text('table_bid', {n: bid});
+    if (view.bid > 0) label('bid', bidLabel(view.bid), 244, 146, 18, '#f3d183');
     if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),
       24, 190, 18);
     if (Array.isArray(view.shown)) view.shown.forEach((value, index) => {
@@ -109,11 +117,12 @@ const gameUI = {
     if (selecting) control('discard_selection', text('table_discard_selection', {n: picked.length}),
       {discard: cards.filter(value => picked.includes(value))});
     for (const [index, move] of options.entries()) {
-      if (move.card !== undefined || move.discard !== undefined) continue;
+      if (handCard(move) !== undefined) continue;
       const label = move.trump !== undefined ? move.trump === 4 && TABLE.auction ? text('table_no_trump') :
         text('table_trump', {suit: suit(move.trump)}) :
         move.accept === true ? text('table_accept') : move.dark ? text('table_dark') :
-        move.bid > 0 ? text('table_bid', {n: move.bid}) : text('table_pass');
+        move.bid > 0 ? bidLabel(move.bid) :
+          TABLE.contract === 'swedish_whist' && typeof move.bid === 'string' ? text(move.bid) : text('table_pass');
       control('option_' + index, label, move);
     }
     const move = active && message.event?.type === 'tap' ? playable.get(message.event.id) : null;
