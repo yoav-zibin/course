@@ -1,0 +1,1770 @@
+{
+  "name": "Racetrack",
+  "description": "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": true,
+  "alternative_names": [],
+  "rules": "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.",
+  "ui_instructions": "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.</p>",
+    "text": "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "cars": [
+            {
+              "vx": 1,
+              "vy": 0,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "vx": 0,
+              "vy": 0,
+              "x": 0,
+              "y": 2
+            }
+          ],
+          "seat": 1,
+          "turns": 1,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "cars": [
+            {
+              "vx": 1,
+              "vy": 0,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "vx": 0,
+              "vy": 0,
+              "x": 0,
+              "y": 2
+            }
+          ],
+          "choices": [
+            {
+              "ax": 0,
+              "ay": -1
+            },
+            {
+              "ax": 0,
+              "ay": 1
+            },
+            {
+              "ax": 1,
+              "ay": -1
+            },
+            {
+              "ax": 1,
+              "ay": 0
+            },
+            {
+              "ax": 1,
+              "ay": 1
+            }
+          ],
+          "seat": 1,
+          "track": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "turns": 1,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "cars": [
+            {
+              "vx": 1,
+              "vy": 0,
+              "x": 1,
+              "y": 1
+            },
+            {
+              "vx": 0,
+              "vy": 0,
+              "x": 0,
+              "y": 2
+            }
+          ],
+          "choices": [
+            {
+              "ax": 0,
+              "ay": -1
+            },
+            {
+              "ax": 0,
+              "ay": 1
+            },
+            {
+              "ax": 1,
+              "ay": -1
+            },
+            {
+              "ax": 1,
+              "ay": 0
+            },
+            {
+              "ax": 1,
+              "ay": 1
+            }
+          ],
+          "seat": 1,
+          "track": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "turns": 1,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "ax": 1,
+          "ay": 0
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cars": [
+            {
+              "vx": 0,
+              "vy": 0,
+              "x": 0,
+              "y": 1
+            },
+            {
+              "vx": 0,
+              "vy": 0,
+              "x": 0,
+              "y": 2
+            }
+          ],
+          "seat": 0,
+          "turns": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "cars": [
+            {
+              "vx": 0,
+              "vy": 0,
+              "x": 0,
+              "y": 1
+            },
+            {
+              "vx": 0,
+              "vy": 0,
+              "x": 0,
+              "y": 2
+            }
+          ],
+          "choices": [
+            {
+              "ax": 0,
+              "ay": -1
+            },
+            {
+              "ax": 0,
+              "ay": 1
+            },
+            {
+              "ax": 1,
+              "ay": -1
+            },
+            {
+              "ax": 1,
+              "ay": 0
+            },
+            {
+              "ax": 1,
+              "ay": 1
+            }
+          ],
+          "seat": 0,
+          "track": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "turns": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "cars": [
+            {
+              "vx": 0,
+              "vy": 0,
+              "x": 0,
+              "y": 1
+            },
+            {
+              "vx": 0,
+              "vy": 0,
+              "x": 0,
+              "y": 2
+            }
+          ],
+          "choices": [
+            {
+              "ax": 0,
+              "ay": -1
+            },
+            {
+              "ax": 0,
+              "ay": 1
+            },
+            {
+              "ax": 1,
+              "ay": -1
+            },
+            {
+              "ax": 1,
+              "ay": 0
+            },
+            {
+              "ax": 1,
+              "ay": 1
+            }
+          ],
+          "seat": 0,
+          "track": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "turns": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 12,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "cars": [
+            {
+              "vx": 5,
+              "vy": 0,
+              "x": 25,
+              "y": 2
+            },
+            {
+              "vx": 5,
+              "vy": -1,
+              "x": 20,
+              "y": 2
+            }
+          ],
+          "seat": 1,
+          "turns": 13,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "cars": [
+            {
+              "vx": 5,
+              "vy": 0,
+              "x": 25,
+              "y": 2
+            },
+            {
+              "vx": 5,
+              "vy": -1,
+              "x": 20,
+              "y": 2
+            }
+          ],
+          "choices": [
+            {
+              "ax": -1,
+              "ay": 1
+            },
+            {
+              "ax": 0,
+              "ay": 1
+            }
+          ],
+          "seat": 1,
+          "track": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "turns": 13,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "cars": [
+            {
+              "vx": 5,
+              "vy": 0,
+              "x": 25,
+              "y": 2
+            },
+            {
+              "vx": 5,
+              "vy": -1,
+              "x": 20,
+              "y": 2
+            }
+          ],
+          "choices": [
+            {
+              "ax": -1,
+              "ay": 1
+            },
+            {
+              "ax": 0,
+              "ay": 1
+            }
+          ],
+          "seat": 1,
+          "track": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "turns": 13,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "ax": 0,
+          "ay": 1
+        },
+        "name": "intermediate move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cars": [
+            {
+              "vx": 5,
+              "vy": -1,
+              "x": 20,
+              "y": 2
+            },
+            {
+              "vx": 5,
+              "vy": -1,
+              "x": 20,
+              "y": 2
+            }
+          ],
+          "seat": 0,
+          "turns": 12,
+          "winners": []
+        },
+        "view_of_mover": {
+          "cars": [
+            {
+              "vx": 5,
+              "vy": -1,
+              "x": 20,
+              "y": 2
+            },
+            {
+              "vx": 5,
+              "vy": -1,
+              "x": 20,
+              "y": 2
+            }
+          ],
+          "choices": [
+            {
+              "ax": -1,
+              "ay": 1
+            },
+            {
+              "ax": 0,
+              "ay": 1
+            }
+          ],
+          "seat": 0,
+          "track": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "turns": 12,
+          "winners": []
+        },
+        "view_of_other": {
+          "cars": [
+            {
+              "vx": 5,
+              "vy": -1,
+              "x": 20,
+              "y": 2
+            },
+            {
+              "vx": 5,
+              "vy": -1,
+              "x": 20,
+              "y": 2
+            }
+          ],
+          "choices": [
+            {
+              "ax": -1,
+              "ay": 1
+            },
+            {
+              "ax": 0,
+              "ay": 1
+            }
+          ],
+          "seat": 0,
+          "track": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "turns": 12,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 24,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u1": 0
+        },
+        "expected_state": {
+          "cars": [
+            {
+              "vx": 3,
+              "vy": 0,
+              "x": 36,
+              "y": 3
+            },
+            {
+              "vx": 4,
+              "vy": -1,
+              "x": 35,
+              "y": 3
+            }
+          ],
+          "seat": 1,
+          "turns": 25,
+          "winners": [
+            0
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "cars": [
+            {
+              "vx": 3,
+              "vy": 0,
+              "x": 36,
+              "y": 3
+            },
+            {
+              "vx": 4,
+              "vy": -1,
+              "x": 35,
+              "y": 3
+            }
+          ],
+          "choices": [],
+          "seat": 1,
+          "track": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "turns": 25,
+          "winners": [
+            0
+          ]
+        },
+        "expected_view_of_other": {
+          "cars": [
+            {
+              "vx": 3,
+              "vy": 0,
+              "x": 36,
+              "y": 3
+            },
+            {
+              "vx": 4,
+              "vy": -1,
+              "x": 35,
+              "y": 3
+            }
+          ],
+          "choices": [],
+          "seat": 1,
+          "track": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "turns": 25,
+          "winners": [
+            0
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "ax": -1,
+          "ay": 1
+        },
+        "name": "terminal move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cars": [
+            {
+              "vx": 4,
+              "vy": -1,
+              "x": 35,
+              "y": 3
+            },
+            {
+              "vx": 4,
+              "vy": -1,
+              "x": 35,
+              "y": 3
+            }
+          ],
+          "seat": 0,
+          "turns": 24,
+          "winners": []
+        },
+        "view_of_mover": {
+          "cars": [
+            {
+              "vx": 4,
+              "vy": -1,
+              "x": 35,
+              "y": 3
+            },
+            {
+              "vx": 4,
+              "vy": -1,
+              "x": 35,
+              "y": 3
+            }
+          ],
+          "choices": [
+            {
+              "ax": -1,
+              "ay": -1
+            },
+            {
+              "ax": -1,
+              "ay": 0
+            },
+            {
+              "ax": -1,
+              "ay": 1
+            },
+            {
+              "ax": 0,
+              "ay": -1
+            },
+            {
+              "ax": 0,
+              "ay": 0
+            },
+            {
+              "ax": 0,
+              "ay": 1
+            },
+            {
+              "ax": 1,
+              "ay": -1
+            },
+            {
+              "ax": 1,
+              "ay": 0
+            },
+            {
+              "ax": 1,
+              "ay": 1
+            }
+          ],
+          "seat": 0,
+          "track": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "turns": 24,
+          "winners": []
+        },
+        "view_of_other": {
+          "cars": [
+            {
+              "vx": 4,
+              "vy": -1,
+              "x": 35,
+              "y": 3
+            },
+            {
+              "vx": 4,
+              "vy": -1,
+              "x": 35,
+              "y": 3
+            }
+          ],
+          "choices": [
+            {
+              "ax": -1,
+              "ay": -1
+            },
+            {
+              "ax": -1,
+              "ay": 0
+            },
+            {
+              "ax": -1,
+              "ay": 1
+            },
+            {
+              "ax": 0,
+              "ay": -1
+            },
+            {
+              "ax": 0,
+              "ay": 0
+            },
+            {
+              "ax": 0,
+              "ay": 1
+            },
+            {
+              "ax": 1,
+              "ay": -1
+            },
+            {
+              "ax": 1,
+              "ay": 0
+            },
+            {
+              "ax": 1,
+              "ay": 1
+            }
+          ],
+          "seat": 0,
+          "track": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "turns": 24,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reset": {
+              "const": true
+            }
+          },
+          "required": [
+            "reset"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ax": {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "integer"
+            },
+            "ay": {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "ax",
+            "ay"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cars": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "vx": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "vy": {
+                "maximum": 3,
+                "minimum": -3,
+                "type": "integer"
+              },
+              "x": {
+                "maximum": 36,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "y": {
+                "maximum": 12,
+                "minimum": -5,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "vx",
+              "vy"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "turns": {
+          "maximum": 120,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "turns",
+        "cars",
+        "winners"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cars": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "vx": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "vy": {
+                "maximum": 3,
+                "minimum": -3,
+                "type": "integer"
+              },
+              "x": {
+                "maximum": 36,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "y": {
+                "maximum": 12,
+                "minimum": -5,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "vx",
+              "vy"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "choices": {
+          "items": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "reset": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "reset"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "ax": {
+                    "maximum": 1,
+                    "minimum": -1,
+                    "type": "integer"
+                  },
+                  "ay": {
+                    "maximum": 1,
+                    "minimum": -1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "ax",
+                  "ay"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 9,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "track": {
+          "items": {
+            "maximum": 5,
+            "minimum": 2,
+            "type": "integer"
+          },
+          "maxItems": 37,
+          "type": "array"
+        },
+        "turns": {
+          "maximum": 120,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "turns",
+        "cars",
+        "winners",
+        "track",
+        "choices"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "const finishLine = 36;\nconst track = [2,2,2,3,3,3,4,4,4,4,5,5,5,5,4,4,3,3,3,2,2,2,3,3,4,4,4,5,5,5,4,4,3,3,3,3,3];\nfunction landing(car, ax, ay) {\n  const vx = car.vx + ax, vy = car.vy + ay;\n  const x = car.x + vx, y = car.y + vy;\n  if (vx < 0 || vx > 5 || Math.abs(vy) > 3 || (!vx && !vy)) return null;\n  const steps = Math.max(1, vx * 4);\n  for (let step = 0; step <= steps; step++) {\n    const fraction = step / steps, column = Math.round(car.x + fraction * vx);\n    if (column > finishLine) break;\n    if (Math.abs(car.y + fraction * vy - track[column]) > 2.5) return null;\n  }\n  return {x:Math.min(finishLine,x), y,vx,vy};\n}\nfunction moves(car) {\n  const choices = [];\n  for (let ax = -1; ax <= 1; ax++) for (let ay = -1; ay <= 1; ay++) {\n    if (landing(car,ax,ay)) choices.push({ax,ay});\n  }\n  return choices.length ? choices : [{reset:true}];\n}\nconst game = {\n  newMatch(ctx) {\n    return {state:{cars:ctx.players.map((_,i)=>({x:0,y:i+1,vx:0,vy:0})),seat:0,turns:0,winners:[]},turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,move,ctx) {\n    const car = s.cars[s.seat];\n    const possible = moves(car);\n    const reset = move?.reset === true && Object.keys(move).length === 1 && possible[0].reset;\n    const drive = move && Object.keys(move).length === 2 &&\n      possible.some(choice=>choice.ax === move.ax && choice.ay === move.ay && !choice.reset);\n    if (id !== ctx.players[s.seat].id || s.winners.length || (!reset && !drive)) {\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    }\n    const cars = [...s.cars];\n    cars[s.seat] = reset ? {x:car.x,y:track[car.x],vx:0,vy:0} : landing(car,move.ax,move.ay);\n    const won = cars[s.seat].x >= finishLine;\n    const turns = s.turns + 1;\n    const lead = Math.max(...cars.map(car => car.x));\n    const winners = won ? [s.seat] : turns === 120 ?\n      cars.flatMap((car, i) => car.x === lead ? [i] : []) : [];\n    const seat = (s.seat + 1) % cars.length;\n    const state = {cars,seat,turns,winners};\n    if (!winners.length) return {state,turn:[ctx.players[seat].id]};\n    const humans = ctx.players.filter(p=>p.kind===\"human\" && p.active!==false);\n    const eligible = humans.filter(p => winners.includes(ctx.players.indexOf(p)));\n    const paid = eligible.length ? eligible : humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n      Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(s) { return {...s,track,choices:s.winners.length ? [] : moves(s.cars[s.seat])}; },\n  computerMove(s) {\n    const car = s.cars[s.seat];\n    return moves(car).sort((a,b)=>{\n      const value = m => {\n        if (m.reset) return -1;\n        const next = landing(car,m.ax,m.ay);\n        return 10*next.x-Math.abs(next.y-track[next.x])-Math.abs(next.vy);\n      };\n      return value(b)-value(a);\n    })[0];\n  },\n  randomMove(s) { return this.computerMove(s); }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Racetrack",
+      "short_description": "غيّر كل مركبة سرعة بمقدار واحد على الأكثر. ابق على المسار. أعد ضبط السرعة عند غياب حركة قانونية. يفوز أول من يعبر خط النهاية. بعد 120 دوراً يفوز من قطع المسافة الأطول.",
+      "game_logic_rules": "غيّر كل مركبة سرعة بمقدار واحد على الأكثر. ابق على المسار. أعد ضبط السرعة عند غياب حركة قانونية. يفوز أول من يعبر خط النهاية. بعد 120 دوراً يفوز من قطع المسافة الأطول.",
+      "game_ui_rules": "غيّر كل مركبة سرعة بمقدار واحد على الأكثر. ابق على المسار. أعد ضبط السرعة عند غياب حركة قانونية. يفوز أول من يعبر خط النهاية. بعد 120 دوراً يفوز من قطع المسافة الأطول.",
+      "tutorial_strings": {
+        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "غيّر كل مركبة سرعة بمقدار واحد على الأكثر. ابق على المسار. أعد ضبط السرعة عند غياب حركة قانونية. يفوز أول من يعبر خط النهاية. بعد 120 دوراً يفوز من قطع المسافة الأطول."
+      },
+      "client_strings": {
+        "reset": "إعادة ضبط",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "title": "Racetrack",
+        "turn": "دور {name}",
+        "winners": "الفائز: {names}",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
+        "board_draw": "تعادل",
+        "drive_prompt": "اختر موقعك التالي",
+        "drive_to": "قد إلى العمود {column}، الصف {row}",
+        "racer_progress": "{name} · {location}/37 · السرعة {speed}"
+      }
+    },
+    "de": {
+      "display_name": "Racetrack",
+      "short_description": "Ändere jede Geschwindigkeitskomponente um höchstens eins. Bleib auf der Strecke. Ohne gültigen Zug wird die Geschwindigkeit zurückgesetzt. Wer zuerst das Ziel erreicht, gewinnt. Nach 120 Zügen gewinnt das am weitesten gefahrene Auto.",
+      "game_logic_rules": "Ändere jede Geschwindigkeitskomponente um höchstens eins. Bleib auf der Strecke. Ohne gültigen Zug wird die Geschwindigkeit zurückgesetzt. Wer zuerst das Ziel erreicht, gewinnt. Nach 120 Zügen gewinnt das am weitesten gefahrene Auto.",
+      "game_ui_rules": "Ändere jede Geschwindigkeitskomponente um höchstens eins. Bleib auf der Strecke. Ohne gültigen Zug wird die Geschwindigkeit zurückgesetzt. Wer zuerst das Ziel erreicht, gewinnt. Nach 120 Zügen gewinnt das am weitesten gefahrene Auto.",
+      "tutorial_strings": {
+        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "Ändere jede Geschwindigkeitskomponente um höchstens eins. Bleib auf der Strecke. Ohne gültigen Zug wird die Geschwindigkeit zurückgesetzt. Wer zuerst das Ziel erreicht, gewinnt. Nach 120 Zügen gewinnt das am weitesten gefahrene Auto."
+      },
+      "client_strings": {
+        "reset": "Zurücksetzen",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "title": "Racetrack",
+        "turn": "{name} ist am Zug",
+        "winners": "Gewonnen: {names}",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
+        "board_draw": "Unentschieden",
+        "drive_prompt": "Wähle deine nächste Position",
+        "drive_to": "Fahre zu Spalte {column}, Zeile {row}",
+        "racer_progress": "{name} · {location}/37 · Tempo {speed}"
+      }
+    },
+    "es": {
+      "display_name": "Racetrack",
+      "short_description": "Cambia cada componente de la velocidad hasta uno por turno. Mantente en la pista. Si no hay jugadas, reinicia la velocidad. Gana quien cruza primero. Tras 120 turnos gana quien llegó más lejos.",
+      "game_logic_rules": "Cambia cada componente de la velocidad hasta uno por turno. Mantente en la pista. Si no hay jugadas, reinicia la velocidad. Gana quien cruza primero. Tras 120 turnos gana quien llegó más lejos.",
+      "game_ui_rules": "Cambia cada componente de la velocidad hasta uno por turno. Mantente en la pista. Si no hay jugadas, reinicia la velocidad. Gana quien cruza primero. Tras 120 turnos gana quien llegó más lejos.",
+      "tutorial_strings": {
+        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "Cambia cada componente de la velocidad hasta uno por turno. Mantente en la pista. Si no hay jugadas, reinicia la velocidad. Gana quien cruza primero. Tras 120 turnos gana quien llegó más lejos."
+      },
+      "client_strings": {
+        "reset": "Reiniciar",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "title": "Racetrack",
+        "turn": "Turno de {name}",
+        "winners": "Gana: {names}",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
+        "board_draw": "Empate",
+        "drive_prompt": "Elige tu siguiente posición",
+        "drive_to": "Ir a columna {column}, fila {row}",
+        "racer_progress": "{name} · {location}/37 · Velocidad {speed}"
+      }
+    },
+    "fr": {
+      "display_name": "Racetrack",
+      "short_description": "Changez chaque composante de vitesse d’au plus un. Restez sur la piste. Sans coup légal, remettez la vitesse à zéro. Le premier à franchir la ligne gagne. Après 120 tours, le plus avancé gagne.",
+      "game_logic_rules": "Changez chaque composante de vitesse d’au plus un. Restez sur la piste. Sans coup légal, remettez la vitesse à zéro. Le premier à franchir la ligne gagne. Après 120 tours, le plus avancé gagne.",
+      "game_ui_rules": "Changez chaque composante de vitesse d’au plus un. Restez sur la piste. Sans coup légal, remettez la vitesse à zéro. Le premier à franchir la ligne gagne. Après 120 tours, le plus avancé gagne.",
+      "tutorial_strings": {
+        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "Changez chaque composante de vitesse d’au plus un. Restez sur la piste. Sans coup légal, remettez la vitesse à zéro. Le premier à franchir la ligne gagne. Après 120 tours, le plus avancé gagne."
+      },
+      "client_strings": {
+        "reset": "Réinitialiser",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "title": "Racetrack",
+        "turn": "Tour de {name}",
+        "winners": "Victoire : {names}",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
+        "board_draw": "Match nul",
+        "drive_prompt": "Choisissez votre prochaine position",
+        "drive_to": "Aller en colonne {column}, ligne {row}",
+        "racer_progress": "{name} · {location}/37 · Vitesse {speed}"
+      }
+    },
+    "hi": {
+      "display_name": "Racetrack",
+      "short_description": "हर बारी में वेग के प्रत्येक घटक को अधिकतम एक बदलें। ट्रैक पर रहें। वैध चाल न हो तो वेग रीसेट करें। पहले रेखा पार करने वाला जीतता है। 120 चालों के बाद सबसे आगे वाला जीतता है।",
+      "game_logic_rules": "हर बारी में वेग के प्रत्येक घटक को अधिकतम एक बदलें। ट्रैक पर रहें। वैध चाल न हो तो वेग रीसेट करें। पहले रेखा पार करने वाला जीतता है। 120 चालों के बाद सबसे आगे वाला जीतता है।",
+      "game_ui_rules": "हर बारी में वेग के प्रत्येक घटक को अधिकतम एक बदलें। ट्रैक पर रहें। वैध चाल न हो तो वेग रीसेट करें। पहले रेखा पार करने वाला जीतता है। 120 चालों के बाद सबसे आगे वाला जीतता है।",
+      "tutorial_strings": {
+        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "हर बारी में वेग के प्रत्येक घटक को अधिकतम एक बदलें। ट्रैक पर रहें। वैध चाल न हो तो वेग रीसेट करें। पहले रेखा पार करने वाला जीतता है। 120 चालों के बाद सबसे आगे वाला जीतता है।"
+      },
+      "client_strings": {
+        "reset": "रीसेट",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "title": "Racetrack",
+        "turn": "{name} की बारी",
+        "winners": "विजेता: {names}",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
+        "board_draw": "बराबरी",
+        "drive_prompt": "अपनी अगली जगह चुनें",
+        "drive_to": "स्तंभ {column}, पंक्ति {row} पर जाएँ",
+        "racer_progress": "{name} · {location}/37 · गति {speed}"
+      }
+    },
+    "pt": {
+      "display_name": "Racetrack",
+      "short_description": "Muda cada componente da velocidade em até um. Mantém-te na pista. Sem jogada legal, reinicia a velocidade. Vence quem cruza primeiro. Após 120 turnos vence quem avançou mais.",
+      "game_logic_rules": "Muda cada componente da velocidade em até um. Mantém-te na pista. Sem jogada legal, reinicia a velocidade. Vence quem cruza primeiro. Após 120 turnos vence quem avançou mais.",
+      "game_ui_rules": "Muda cada componente da velocidade em até um. Mantém-te na pista. Sem jogada legal, reinicia a velocidade. Vence quem cruza primeiro. Após 120 turnos vence quem avançou mais.",
+      "tutorial_strings": {
+        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "Muda cada componente da velocidade em até um. Mantém-te na pista. Sem jogada legal, reinicia a velocidade. Vence quem cruza primeiro. Após 120 turnos vence quem avançou mais."
+      },
+      "client_strings": {
+        "reset": "Reiniciar",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "title": "Racetrack",
+        "turn": "Vez de {name}",
+        "winners": "Vitória: {names}",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
+        "board_draw": "Empate",
+        "drive_prompt": "Escolha a próxima posição",
+        "drive_to": "Avançar para coluna {column}, linha {row}",
+        "racer_progress": "{name} · {location}/37 · Velocidade {speed}"
+      }
+    },
+    "zh": {
+      "display_name": "Racetrack",
+      "short_description": "每回合两个方向的速度分量最多各改变一格。保持在赛道内。无合法走法时重置速度。先过终点者获胜。120 回合后若无人完赛，行驶最远者获胜。",
+      "game_logic_rules": "每回合两个方向的速度分量最多各改变一格。保持在赛道内。无合法走法时重置速度。先过终点者获胜。120 回合后若无人完赛，行驶最远者获胜。",
+      "game_ui_rules": "每回合两个方向的速度分量最多各改变一格。保持在赛道内。无合法走法时重置速度。先过终点者获胜。120 回合后若无人完赛，行驶最远者获胜。",
+      "tutorial_strings": {
+        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "每回合两个方向的速度分量最多各改变一格。保持在赛道内。无合法走法时重置速度。先过终点者获胜。120 回合后若无人完赛，行驶最远者获胜。"
+      },
+      "client_strings": {
+        "reset": "重置",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "title": "Racetrack",
+        "turn": "轮到 {name}",
+        "winners": "获胜：{names}",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
+        "board_draw": "平局",
+        "drive_prompt": "选择下一个位置",
+        "drive_to": "驶向第 {column} 列、第 {row} 行",
+        "racer_progress": "{name} · {location}/37 · 速度 {speed}"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 599,
+      "height": 788
+    },
+    "boards": [
+      {
+        "id": "backdrop",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 599,
+        "height": 788,
+        "color": "#2b3d3e",
+        "line_color": "#2b3d3e"
+      },
+      {
+        "id": "overview",
+        "kind": "free",
+        "x": 21,
+        "y": 96,
+        "width": 557,
+        "height": 64,
+        "color": "#435852",
+        "line_color": "#75827a"
+      },
+      {
+        "id": "road",
+        "kind": "free",
+        "x": 35,
+        "y": 183,
+        "width": 528,
+        "height": 528,
+        "color": "#4d6155",
+        "line_color": "#8d9e83"
+      }
+    ],
+    "piece_types": {
+      "road": {
+        "shape": "rect",
+        "width": 48,
+        "height": 48,
+        "color": "#7f7a6c",
+        "font_size": 28,
+        "text_color": "#a99f84"
+      },
+      "road_alt": {
+        "shape": "rect",
+        "width": 48,
+        "height": 48,
+        "color": "#777367",
+        "font_size": 28,
+        "text_color": "#a99f84"
+      },
+      "finish": {
+        "shape": "rect",
+        "width": 48,
+        "height": 48,
+        "color": "#d8bc83",
+        "font_size": 28,
+        "text_color": "#efe5cb"
+      },
+      "landing": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#00000000",
+        "font_size": 21,
+        "text_color": "#9de2c3"
+      },
+      "car_0": {
+        "shape": "rect",
+        "width": 33,
+        "height": 33,
+        "color": "#efd193",
+        "font_size": 19,
+        "text_color": "#394543"
+      },
+      "marker_0": {
+        "shape": "rect",
+        "width": 12,
+        "height": 12,
+        "color": "#efd193",
+        "font_size": 7,
+        "text_color": "#394543"
+      },
+      "car_1": {
+        "shape": "rect",
+        "width": 33,
+        "height": 33,
+        "color": "#a0d9c0",
+        "font_size": 19,
+        "text_color": "#394543"
+      },
+      "marker_1": {
+        "shape": "rect",
+        "width": 12,
+        "height": 12,
+        "color": "#a0d9c0",
+        "font_size": 7,
+        "text_color": "#394543"
+      },
+      "car_2": {
+        "shape": "rect",
+        "width": 33,
+        "height": 33,
+        "color": "#eea7a0",
+        "font_size": 19,
+        "text_color": "#394543"
+      },
+      "marker_2": {
+        "shape": "rect",
+        "width": 12,
+        "height": 12,
+        "color": "#eea7a0",
+        "font_size": 7,
+        "text_color": "#394543"
+      },
+      "car_3": {
+        "shape": "rect",
+        "width": 33,
+        "height": 33,
+        "color": "#b9c3e8",
+        "font_size": 19,
+        "text_color": "#394543"
+      },
+      "marker_3": {
+        "shape": "rect",
+        "width": 12,
+        "height": 12,
+        "color": "#b9c3e8",
+        "font_size": 7,
+        "text_color": "#394543"
+      }
+    },
+    "strings": {
+      "title": "Racetrack",
+      "reset": "Reset",
+      "turn": "Player {name}'s turn",
+      "winners": "{names} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "board_draw": "Draw",
+      "drive_prompt": "Choose your next position",
+      "drive_to": "Drive to column {column}, row {row}",
+      "racer_progress": "{name} · {location}/37 · Speed {speed}"
+    },
+    "ui_code": "const WORDS = {\"title\": \"Racetrack\", \"reset\": \"Reset\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"drive_prompt\": \"Choose your next position\", \"drive_to\": \"Drive to column {column}, row {row}\", \"racer_progress\": \"{name} · {location}/37 · Speed {speed}\"};\n\nconst PACE = ['#efd193', '#a0d9c0', '#eea7a0', '#b9c3e8'];\nconst COLUMNS = 11;\nconst UNIT = 48;\nconst ROAD_X = 35;\nconst ROAD_Y = 183;\nconst FIRST_ROW = -2;\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {pieces: [], labels: [], targets: [], controls: [], paths: []};\n    const label = (id, value, x, y, font_size, color = '#f8ebd4') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, position, board, text) => scene.pieces.push({id, type, position, board,\n      ...(text === undefined ? {} : {text})});\n    const track = view.track || [];\n    const cars = view.cars || [];\n    const focus = cars[turn ?? view.seat] || cars[0];\n    const finish = track.length - 1;\n    const left = Math.max(0, Math.min(finish - COLUMNS + 1, (focus?.x || 0) - 3));\n    const point = (x,y) => ({x: (x - left + .5) * UNIT, y: (y - FIRST_ROW + .5) * UNIT});\n    const full = (x, y) => ({x: 21 + x * 14.2, y: 33 + (y - 3.5) * 5});\n    const positionOn = ({x,y}, ox, oy) => ({x: x + ox, y: y + oy});\n    const name = index => state.players?.[index]?.name;\n    const winner = view.winners?.length === 1 ? name(view.winners[0]) : null;\n    label('title', text('title'), 24, 14, 31);\n    label('status', state.status === 'over' ? winner ? text('board_wins', {name: winner}) : text('board_draw') :\n      active ? text('drive_prompt') : turn !== undefined ? text('board_wait', {name: name(turn)}) : '', 24, 54, 21);\n    if (track.length) {\n      scene.paths.push({id: 'overview', color: '#9caa98', width: 19,\n        points: track.map((y, x) => positionOn(full(x, y), 21, 96))});\n    }\n    for (let x = left; x < left + COLUMNS; x++) {\n      if (track[x] === undefined) continue;\n      for (let y = track[x] - 2; y <= track[x] + 2; y++) {\n        piece(`road_${x}_${y}`, x === finish ? 'finish' : ((x + y) % 2 ? 'road' : 'road_alt'),\n          point(x, y), 'road');\n      }\n      label('column_' + x, String(x + 1), ROAD_X + point(x, 0).x - 7, 161, 14);\n    }\n    cars.forEach((car, i) => {\n      const nearby = car.x >= left && car.x < left + COLUMNS;\n      const marker = full(car.x, Math.min(7, Math.max(0, car.y)));\n      piece('marker_' + i, 'marker_' + i, {x: marker.x, y: marker.y + i * 3}, 'overview');\n      if (nearby) {\n        const pos = point(car.x, Math.min(8, Math.max(FIRST_ROW, car.y)));\n        const shared = cars.some((other, j) => j !== i && other.x === car.x && other.y === car.y);\n        piece('car_' + i, 'car_' + i, {x: pos.x + (shared ? i * 6 : 0), y: pos.y - (shared ? i * 6 : 0)},\n          'road', String(i + 1));\n      }\n      label('car_info_' + i, text('racer_progress', {name: name(i), location: car.x + 1, speed: car.vx}),\n        25 + i % 2 * 276, 730 + Math.floor(i / 2) * 26, 16, PACE[i]);\n    });\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    let makeMove;\n    if (active && focus) {\n      const locations = new Set();\n      for (const move of view.choices || []) {\n        if (move.reset) {\n          scene.controls.push({id: 'reset', kind: 'button', label: text('reset')});\n          if (event === 'reset') makeMove = move;\n          continue;\n        }\n        const vx = focus.vx + move.ax, vy = focus.vy + move.ay;\n        const x = Math.min(finish, focus.x + vx);\n        const y = Math.min(8, Math.max(FIRST_ROW, focus.y + vy));\n        const position = point(x, y);\n        const id = `drive_${move.ax + 1}_${move.ay + 1}`;\n        const description = text('drive_to', {column: x + 1, row: y - FIRST_ROW + 1});\n        const location = x + ':' + y;\n        if (locations.has(location)) {\n          scene.controls.push({id, kind: 'button', label: description + ` · ${vx}, ${vy}`});\n        } else {\n          locations.add(location);\n          piece('landing_' + id, 'landing', position, 'road');\n          scene.targets.push({id, position, board: 'road', color: '#00000000', aria_label: description,\n            hit_area: {x: 0, y: 0, width: UNIT - 2, height: UNIT - 2}});\n        }\n        if (event === id) makeMove = move;\n      }\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "motion": {
+      "move_ms": 200
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-racetrack"
+}
