@@ -71,6 +71,9 @@ changed source for games whose full packages are maintained in the catalog.
 | Go Fish (Declarative) | 2 | `6d9d0269-1e83-4d38-9529-6735e6eb1919` |
 | Block Dominoes | 4 | `2ffcbf31-e894-4cf7-a59e-8d49924c53fb` |
 | Brazilian Draughts | 3 | `2d9e678c-9315-4263-b1c6-02db2658b758` |
+| Sittuyin | 6 | `05029c9d-c266-426e-b96c-b6dac311d90c` |
+| Senet | 5 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
+| Alhambra | 9 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
