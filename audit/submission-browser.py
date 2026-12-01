@@ -1,6 +1,7 @@
 """Run a private candidate in a disposable CI server and return its browser report."""
 import argparse
 import base64
+import hashlib
 import json
 import os
 import subprocess
@@ -122,7 +123,7 @@ def main():
             queued = []
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
             output.write(f"pending={'true' if queued else 'false'}\n")
-            shards = 4 if len(queued) >= 8 else 1
+            shards = 4 if len(queued) >= 4 else 1
             output.write(f"shards={json.dumps(list(range(shards)))}\n")
         return
     if args.mode == "smoke":
@@ -167,7 +168,11 @@ def drain_queue(shard, shards):
                     reason = f"HTTP {error.code}"
                 else:
                     reason = type(error).__name__
-                print(f"Browser audit could not {stage} ({reason})", flush=True)
+                # The run-scoped tag lets the draft owner locate a retry
+                # without exposing a submission identifier in public logs.
+                run = os.environ.get("GITHUB_RUN_ID", "")
+                tag = hashlib.sha256(f"{run}:{submission_id}".encode()).hexdigest()[:12]
+                print(f"Browser audit could not {stage} ({reason}, job {tag})", flush=True)
                 failures += 1
         if time.monotonic() >= deadline:
             break
