@@ -113,12 +113,18 @@ def main():
     failures = 0
     for submission_id in call("/queue")["submissions"]:
         path = "/jobs/" + quote(submission_id, safe="")
+        stage = "fetch candidate"
         try:
-            report = browser_report(call(path))
+            candidate = call(path)
+            stage = "run browser checks"
+            report = browser_report(candidate)
+            stage = "record result"
             call(path, payload=report)
             print(f'Recorded {len(report["runs"])} private browser runs', flush=True)
-        except (OSError, ValueError, StopIteration, KeyError, subprocess.SubprocessError):
+        except (OSError, ValueError, StopIteration, KeyError, subprocess.SubprocessError) as error:
             # Public workflow logs must never include a draft, report or test output.
+            reason = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+            print(f"Browser audit could not {stage} ({reason})", flush=True)
             failures += 1
     if failures:
         raise SystemExit(f"{failures} browser audit jobs could not be completed and remain queued")
