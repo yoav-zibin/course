@@ -9,7 +9,7 @@ const game = {
     const hands = [];
     for (let p = 0; p < N; p++) { const h = []; for (let i = 0; i < 6; i++) { const c = deck.pop(); h.push({ r: c.r, s: c.s, uid: c.uid, up: false }); } hands.push(h); }
     const disc = [deck.pop()];
-    const state = { hands, stock: deck, discard: disc, flipTurn: 0, turn: 0, phase: 'flip', drew: null, lastChance: false, turnsLeft: 0, knocker: null, scores: null, winner: null, log: 'New game. Flip 2 cards each.' };
+    const state = { last_move: null, hands, stock: deck, discard: disc, flipTurn: 0, turn: 0, phase: 'flip', drew: null, lastChance: false, turnsLeft: 0, knocker: null, scores: null, winner: null, log: 'New game. Flip 2 cards each.' };
     return { state, turn: [ctx.players[state.flipTurn].id] };
   },
   applyMove(state, playerId, move, ctx) {
@@ -26,6 +26,7 @@ const game = {
       if (state.hands[pi][a].up || state.hands[pi][b].up) throw new InvalidMove('already face up');
       state.hands[pi][a].up = true;
       state.hands[pi][b].up = true;
+      state.last_move = {kind:'flip',player:pi,idxs:[a,b],uids:[state.hands[pi][a].uid,state.hands[pi][b].uid]};
       state.flipTurn++;
       if (state.flipTurn >= N) {
         state.phase = 'play'; state.turn = 0;
@@ -45,7 +46,7 @@ const game = {
       if (from === 'discard' && state.discard.length === 0) throw new InvalidMove('discard empty');
       if (state.stock.length === 0) reshuffle(state, ctx);
       if (state.stock.length === 0 && state.discard.length <= 1 && from === 'stock') {
-        return finishMatch(state, ctx);
+        state.last_move = null; return finishMatch(state, ctx);
       }
       let card;
       if (from === 'stock') {
@@ -55,6 +56,7 @@ const game = {
         card = state.discard.pop();
       }
       state.drew = { r: card.r, s: card.s, uid: card.uid, from };
+      state.last_move = {kind:'draw',player:pi,from,uid:card.uid};
       state.log = nm + ' drew from ' + from + '.';
       return { state, turn: [playerId] };
     }
@@ -64,6 +66,7 @@ const game = {
       if (!Number.isInteger(idx) || idx < 0 || idx > 5) throw new InvalidMove('pick a card');
       const drew = state.drew;
       const old = state.hands[pi][idx];
+      state.last_move = {kind:'replace',player:pi,idx,uid:drew.uid,outgoing_uid:old.uid};
       state.discard.push({ r: old.r, s: old.s, uid: old.uid });
       state.hands[pi][idx] = { r: drew.r, s: drew.s, uid: drew.uid, up: true };
       state.drew = null;
@@ -76,6 +79,7 @@ const game = {
       const idx = move.idx;
       if (!Number.isInteger(idx) || idx < 0 || idx > 5) throw new InvalidMove('pick a card');
       if (state.hands[pi][idx].up) throw new InvalidMove('already face up');
+      state.last_move = {kind:'discardFlip',player:pi,idx,uid:state.drew.uid,reveal_uid:state.hands[pi][idx].uid};
       state.discard.push({ r: state.drew.r, s: state.drew.s, uid: state.drew.uid });
       state.hands[pi][idx].up = true;
       state.drew = null;
@@ -101,11 +105,11 @@ const game = {
     let drew = null;
     if (state.drew) {
       if (over) drew = null;
-      else if (myIdx >= 0 && state.turn === myIdx && state.phase === 'play') drew = { r: state.drew.r, s: state.drew.s, uid: state.drew.uid, from: state.drew.from };
+      else if (state.phase === 'play') drew = { r: state.drew.r, s: state.drew.s, uid: state.drew.uid, from: state.drew.from };
       else drew = { r: 0, s: 0, uid: state.drew.uid, from: state.drew.from, hidden: true };
     }
     const turn = over ? [] : [turnId(state, ctx)];
-    return { hands, stockCount: state.stock.length, stockTopUid: state.stock.length ? state.stock[state.stock.length - 1].uid : null, discard: state.discard.map(c => ({ r: c.r, s: c.s, uid: c.uid })), flipTurn: turn.slice(), turn: turn.slice(), flipTurnIdx: state.flipTurn, cur: state.turn, phase: state.phase, drew, lastChance: state.lastChance, turnsLeft: state.turnsLeft, knocker: state.knocker, scores: state.scores, winner: state.winner, log: state.log };
+    return { last_move: state.last_move || null, hands, stockCount: state.stock.length, stockTopUid: state.stock.length ? state.stock[state.stock.length - 1].uid : null, discard: state.discard.map(c => ({ r: c.r, s: c.s, uid: c.uid })), flipTurn: turn.slice(), turn: turn.slice(), flipTurnIdx: state.flipTurn, cur: state.turn, phase: state.phase, drew, lastChance: state.lastChance, turnsLeft: state.turnsLeft, knocker: state.knocker, scores: state.scores, winner: state.winner, log: state.log };
   }
 };
 function turnId(state, ctx) {
@@ -114,7 +118,7 @@ function turnId(state, ctx) {
   return ctx.players[idx].id;
 }
 function displayName(ctx, i) { try { return ctx.players[i].display_name || ('P' + i); } catch (e) { return 'P' + i; } }
-function cval(r) { if (r === 1) return 1; if (r >= 2 && r <= 10) return r; if (r === 11) return 0; if (r === 12) return 10; return 0; }
+function cval(r) { if (r === 1) return 1; if (r === 2) return -2; if (r >= 3 && r <= 10) return r; if (r === 11 || r === 12) return 10; return 0; }
 function finalScore(h) { let t = 0; for (let c = 0; c < 3; c++) { const a = h[c], b = h[c + 3]; if (a.r === b.r) continue; t += cval(a.r) + cval(b.r); } return t; }
 function allUp(h) { return h.every(c => c.up); }
 function shuffleInPlace(a, ctx) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(ctx.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
