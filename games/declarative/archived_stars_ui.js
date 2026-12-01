@@ -11,14 +11,15 @@ const gameUI = {
     const active = !over && state.status === 'ongoing' && state.acting_for_player_index === turn && !state.replay;
     const names = state.players.map(player => Array.from(player.name).slice(0, 18).join(''));
     const capacity = GAME.total;
-    const count = v.stars ?? v.count ?? v.score;
+    const count = v.stars ?? v.count ?? v.score ?? v.total;
     const rising = v.stars === undefined;
     const scene = {labels: [], pieces: [], controls: []};
     const label = (id, text, x, y, font_size, color = '#fff0d3') =>
       scene.labels.push({id, text, x, y, font_size, color});
     label('title', text('title'), 25, 18, 27);
-    const winner = v.winnerId || v.winner;
-    const winnerIndex = winner ? state.players.findIndex(player => player.player_id === winner) : 0;
+    const winner = v.winnerId ?? v.winner;
+    const winnerIndex = typeof winner === 'number' ? winner : winner ?
+      state.players.findIndex(player => player.player_id === winner) : 0;
     label('status', over ? text('board_wins', {name: names[winnerIndex]}) :
       active ? text('board_turn') : text('board_wait', {name: names[turn]}), 25, 56, 18, '#b6dfd4');
     label('count', text(rising ? 'stars_progress' : 'stars_left', {count, total: capacity}), 25, 103, 20, '#f3cd86');
@@ -34,7 +35,9 @@ const gameUI = {
       scene.controls.push({id, label, kind: 'button'});
       choices.set(id, move);
     };
-    if (active && rising) action('add', text('stars_add'), GAME.mode === 'tap' ? {action: 'tap'} : {add: 1});
+    if (active && GAME.mode === 'dragonimo') {
+      for (const add of [1, 2]) action('add_' + add, text('stars_add_count', {n: add}), {add});
+    } else if (active && rising) action('add', text('stars_add'), GAME.mode === 'tap' ? {action: 'tap'} : {add: 1});
     if (active && !rising) {
       for (let take = 1; take <= Math.min(count, GAME.maxTake); take++) {
         action('take_' + take, text('stars_take', {n: take}), {take});

@@ -9,6 +9,8 @@ from build_archived_chess_family import TEXT as CHESS_TEXT
 GAMES = {
     "fidchell": (7, "corners"), "brandubh": (7, "corners"), "tablut": (9, "corners"),
     "tawlbwrdd": (11, "edge"), "alea_evangelii": (19, "corner_blocks"),
+    "ard_ri": (7, "corners"), "gwyddbwyll": (7, "corners"),
+    "latrunculi": (8, "dux"), "jeson_mor": (9, "knights"),
 }
 INSTRUCTIONS = (
     "Tap one of your pieces, then tap a highlighted square to slide it. Gold squares show the king’s escape route.",
@@ -28,6 +30,8 @@ TEXT = {
 
 
 def escapes(size, mode):
+    if mode in {"dux", "knights"}:
+        return []
     outer = {0, size - 1}
     if mode == "edge":
         return [y * size + x for y in range(size) for x in range(size) if x in outer or y in outer]
@@ -40,7 +44,10 @@ def build(kind, package, source):
     size, mode = GAMES[kind]
     unit = min(76, 570 // size)
     width, height = size * unit + 46, size * unit + 128
-    settings = {"size": size, "unit": unit, "marked": escapes(size, mode), "throne": size * size // 2}
+    settings = {"size": size, "unit": unit, "marked": escapes(size, mode),
+                "throne": None if mode == "dux" else size * size // 2}
+    if mode in {"dux", "knights"}:
+        settings["preset"] = mode
     selector = package["declarative_ui"]["strings"]
     retained = sorted(key for key in selector if key.startswith("server_") or key == "title")
     for i, loc in enumerate(LOCALES):
@@ -51,8 +58,10 @@ def build(kind, package, source):
             english = strings
         else:
             package["translations"][loc]["client_strings"] = strings
-            package["translations"][loc]["game_ui_rules"] = INSTRUCTIONS[i]
-    package["ui_instructions"] = INSTRUCTIONS[0]
+            if mode not in {"dux", "knights"}:
+                package["translations"][loc]["game_ui_rules"] = INSTRUCTIONS[i]
+    if mode not in {"dux", "knights"}:
+        package["ui_instructions"] = INSTRUCTIONS[0]
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
         "viewport": {"width": width, "height": height, "camera_controls": size >= 11},

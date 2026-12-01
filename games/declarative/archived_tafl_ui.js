@@ -42,7 +42,7 @@ const gameUI = {
       label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 55);
     }
     for (const point of marked) piece(`escape_${point}`, 'escape', point);
-    piece('throne', 'throne', throne, '◇');
+    if (throne !== null) piece('throne', 'throne', throne, BOARD.preset === 'knights' ? '◎' : '◇');
     for (let col = 0; col < size; col++) {
       label(`file_${col}`, String.fromCharCode(97 + col), 22 + col * unit + unit / 2 - 4, 99 + size * unit, 13);
     }
@@ -52,8 +52,12 @@ const gameUI = {
       const origin = origins.has(point);
       if (local.source === point) piece(`focus_${point}`, 'focus', point);
       if (target) piece(`hint_${point}`, 'hint', point);
-      if (value) piece(`piece_${point}`, ['empty', 'attack', 'guard', 'king'][value], point,
-        ['', '●', '◆', '♛'][value]);
+      if (value) {
+        const leader = BOARD.preset === 'dux' && value >= 3;
+        const type = leader ? value === 3 ? 'attack' : 'guard' : ['empty', 'attack', 'guard', 'king'][value];
+        const symbol = BOARD.preset === 'knights' ? '♞' : leader ? 'D' : ['', '●', '◆', '♛'][value];
+        piece(`piece_${point}`, type, point, symbol);
+      }
       if (origin || target) scene.targets.push({id: `${target ? 'to' : 'from'}_${point}`,
         board: 'board', position: position(point), hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},
         color: '#00000000', aria_label: text(target ? 'tafl_to' : 'tafl_from', {square: coordinate(point)})});

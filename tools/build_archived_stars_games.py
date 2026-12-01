@@ -5,6 +5,7 @@ import json
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 
 GAMES = {
+    "dragonimo": {"total": 10, "mode": "dragonimo"},
     "nine_stars_demo": {"total": 9, "maxTake": 2},
     "solo_countdown": {"total": 3, "maxTake": 1},
     "star_count": {"total": 5, "mode": "count"},
@@ -15,6 +16,7 @@ TEXT = {
     "stars_progress": ("{count} of {total}", "{count} de {total}", "{count} sur {total}", "{count} von {total}", "{count} de {total}", "{count} / {total}", "{total} में से {count}", "{count} من {total}"),
     "stars_left": ("Stars left · {count}", "Estrellas restantes · {count}", "Étoiles restantes · {count}", "Übrige Sterne · {count}", "Estrelas restantes · {count}", "剩余星星 · {count}", "बचे तारे · {count}", "النجوم المتبقية · {count}"),
     "stars_add": ("Add one", "Añadir uno", "Ajouter un", "Einen hinzufügen", "Adicionar um", "增加一个", "एक जोड़ें", "أضف واحدًا"),
+    "stars_add_count": ("Add {n}", "Añadir {n}", "Ajouter {n}", "{n} hinzufügen", "Adicionar {n}", "增加 {n} 个", "{n} जोड़ें", "أضف {n}"),
     "stars_take": ("Take {n}", "Tomar {n}", "Prendre {n}", "{n} nehmen", "Pegar {n}", "取走 {n} 个", "{n} लें", "خذ {n}"),
 }
 
