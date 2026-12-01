@@ -1,0 +1,1576 @@
+{
+  "name": "Geography",
+  "description": "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.",
+  "ui_instructions": "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.</p>",
+    "text": "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "o",
+          "pool": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney",
+            "York",
+            "Kyoto",
+            "Oita",
+            "Austin",
+            "New York",
+            "Kolkata",
+            "Accra",
+            "Algiers",
+            "Stockholm",
+            "Miami",
+            "Indianapolis",
+            "Singapore",
+            "Essen",
+            "Nagoya",
+            "Alexandria",
+            "Atlanta",
+            "Astana",
+            "Austin",
+            "Nottingham"
+          ],
+          "seat": 1,
+          "topic": "",
+          "used": [
+            "Tokyo"
+          ],
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "o",
+          "options": [
+            "Osaka",
+            "Oita"
+          ],
+          "seat": 1,
+          "topic": "",
+          "used": [
+            "Tokyo"
+          ],
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "o",
+          "options": [
+            "Osaka",
+            "Oita"
+          ],
+          "seat": 1,
+          "topic": "",
+          "used": [
+            "Tokyo"
+          ],
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "word": "Tokyo"
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "",
+          "pool": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney",
+            "York",
+            "Kyoto",
+            "Oita",
+            "Austin",
+            "New York",
+            "Kolkata",
+            "Accra",
+            "Algiers",
+            "Stockholm",
+            "Miami",
+            "Indianapolis",
+            "Singapore",
+            "Essen",
+            "Nagoya",
+            "Alexandria",
+            "Atlanta",
+            "Astana",
+            "Austin",
+            "Nottingham"
+          ],
+          "seat": 0,
+          "topic": "",
+          "used": [],
+          "winners": []
+        },
+        "view_of_mover": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "",
+          "options": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney",
+            "York",
+            "Kyoto",
+            "Oita",
+            "Austin",
+            "New York",
+            "Kolkata",
+            "Accra",
+            "Algiers",
+            "Stockholm",
+            "Miami",
+            "Indianapolis",
+            "Singapore",
+            "Essen",
+            "Nagoya",
+            "Alexandria",
+            "Atlanta",
+            "Astana",
+            "Nottingham"
+          ],
+          "seat": 0,
+          "topic": "",
+          "used": [],
+          "winners": []
+        },
+        "view_of_other": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "",
+          "options": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney",
+            "York",
+            "Kyoto",
+            "Oita",
+            "Austin",
+            "New York",
+            "Kolkata",
+            "Accra",
+            "Algiers",
+            "Stockholm",
+            "Miami",
+            "Indianapolis",
+            "Singapore",
+            "Essen",
+            "Nagoya",
+            "Alexandria",
+            "Atlanta",
+            "Astana",
+            "Nottingham"
+          ],
+          "seat": 0,
+          "topic": "",
+          "used": [],
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 19,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "y",
+          "pool": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney",
+            "York",
+            "Kyoto",
+            "Oita",
+            "Austin",
+            "New York",
+            "Kolkata",
+            "Accra",
+            "Algiers",
+            "Stockholm",
+            "Miami",
+            "Indianapolis",
+            "Singapore",
+            "Essen",
+            "Nagoya",
+            "Alexandria",
+            "Atlanta",
+            "Astana",
+            "Austin",
+            "Nottingham"
+          ],
+          "seat": 0,
+          "topic": "",
+          "used": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney"
+          ],
+          "winners": []
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "y",
+          "options": [
+            "York"
+          ],
+          "seat": 0,
+          "topic": "",
+          "used": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney"
+          ],
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "y",
+          "options": [
+            "York"
+          ],
+          "seat": 0,
+          "topic": "",
+          "used": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney"
+          ],
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "word": "Sydney"
+        },
+        "name": "intermediate move",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "s",
+          "pool": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney",
+            "York",
+            "Kyoto",
+            "Oita",
+            "Austin",
+            "New York",
+            "Kolkata",
+            "Accra",
+            "Algiers",
+            "Stockholm",
+            "Miami",
+            "Indianapolis",
+            "Singapore",
+            "Essen",
+            "Nagoya",
+            "Alexandria",
+            "Atlanta",
+            "Astana",
+            "Austin",
+            "Nottingham"
+          ],
+          "seat": 1,
+          "topic": "",
+          "used": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples"
+          ],
+          "winners": []
+        },
+        "view_of_mover": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "s",
+          "options": [
+            "Sydney",
+            "Stockholm",
+            "Singapore"
+          ],
+          "seat": 1,
+          "topic": "",
+          "used": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples"
+          ],
+          "winners": []
+        },
+        "view_of_other": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "s",
+          "options": [
+            "Sydney",
+            "Stockholm",
+            "Singapore"
+          ],
+          "seat": 1,
+          "topic": "",
+          "used": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples"
+          ],
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 37,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u1": 0
+        },
+        "expected_state": {
+          "alive": [
+            0
+          ],
+          "letter": "a",
+          "pool": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney",
+            "York",
+            "Kyoto",
+            "Oita",
+            "Austin",
+            "New York",
+            "Kolkata",
+            "Accra",
+            "Algiers",
+            "Stockholm",
+            "Miami",
+            "Indianapolis",
+            "Singapore",
+            "Essen",
+            "Nagoya",
+            "Alexandria",
+            "Atlanta",
+            "Astana",
+            "Austin",
+            "Nottingham"
+          ],
+          "seat": 0,
+          "topic": "",
+          "used": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney",
+            "York",
+            "Kyoto",
+            "Oita",
+            "Austin",
+            "New York",
+            "Kolkata",
+            "Accra",
+            "Algiers",
+            "Stockholm",
+            "Miami",
+            "Indianapolis",
+            "Singapore",
+            "Essen",
+            "Nagoya",
+            "Alexandria",
+            "Atlanta",
+            "Astana"
+          ],
+          "winners": [
+            0
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "alive": [
+            0
+          ],
+          "letter": "a",
+          "options": [],
+          "seat": 0,
+          "topic": "",
+          "used": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney",
+            "York",
+            "Kyoto",
+            "Oita",
+            "Austin",
+            "New York",
+            "Kolkata",
+            "Accra",
+            "Algiers",
+            "Stockholm",
+            "Miami",
+            "Indianapolis",
+            "Singapore",
+            "Essen",
+            "Nagoya",
+            "Alexandria",
+            "Atlanta",
+            "Astana"
+          ],
+          "winners": [
+            0
+          ]
+        },
+        "expected_view_of_other": {
+          "alive": [
+            0
+          ],
+          "letter": "a",
+          "options": [],
+          "seat": 0,
+          "topic": "",
+          "used": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney",
+            "York",
+            "Kyoto",
+            "Oita",
+            "Austin",
+            "New York",
+            "Kolkata",
+            "Accra",
+            "Algiers",
+            "Stockholm",
+            "Miami",
+            "Indianapolis",
+            "Singapore",
+            "Essen",
+            "Nagoya",
+            "Alexandria",
+            "Atlanta",
+            "Astana"
+          ],
+          "winners": [
+            0
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "pass": true
+        },
+        "name": "terminal move",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "a",
+          "pool": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney",
+            "York",
+            "Kyoto",
+            "Oita",
+            "Austin",
+            "New York",
+            "Kolkata",
+            "Accra",
+            "Algiers",
+            "Stockholm",
+            "Miami",
+            "Indianapolis",
+            "Singapore",
+            "Essen",
+            "Nagoya",
+            "Alexandria",
+            "Atlanta",
+            "Astana",
+            "Austin",
+            "Nottingham"
+          ],
+          "seat": 1,
+          "topic": "",
+          "used": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney",
+            "York",
+            "Kyoto",
+            "Oita",
+            "Austin",
+            "New York",
+            "Kolkata",
+            "Accra",
+            "Algiers",
+            "Stockholm",
+            "Miami",
+            "Indianapolis",
+            "Singapore",
+            "Essen",
+            "Nagoya",
+            "Alexandria",
+            "Atlanta",
+            "Astana"
+          ],
+          "winners": []
+        },
+        "view_of_mover": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "a",
+          "options": [],
+          "seat": 1,
+          "topic": "",
+          "used": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney",
+            "York",
+            "Kyoto",
+            "Oita",
+            "Austin",
+            "New York",
+            "Kolkata",
+            "Accra",
+            "Algiers",
+            "Stockholm",
+            "Miami",
+            "Indianapolis",
+            "Singapore",
+            "Essen",
+            "Nagoya",
+            "Alexandria",
+            "Atlanta",
+            "Astana"
+          ],
+          "winners": []
+        },
+        "view_of_other": {
+          "alive": [
+            0,
+            1
+          ],
+          "letter": "a",
+          "options": [],
+          "seat": 1,
+          "topic": "",
+          "used": [
+            "Tokyo",
+            "Osaka",
+            "Athens",
+            "Seoul",
+            "London",
+            "Nairobi",
+            "Istanbul",
+            "Lima",
+            "Amsterdam",
+            "Madrid",
+            "Dublin",
+            "Nice",
+            "Edinburgh",
+            "Hamburg",
+            "Geneva",
+            "Ankara",
+            "Adelaide",
+            "Edmonton",
+            "Naples",
+            "Sydney",
+            "York",
+            "Kyoto",
+            "Oita",
+            "Austin",
+            "New York",
+            "Kolkata",
+            "Accra",
+            "Algiers",
+            "Stockholm",
+            "Miami",
+            "Indianapolis",
+            "Singapore",
+            "Essen",
+            "Nagoya",
+            "Alexandria",
+            "Atlanta",
+            "Astana"
+          ],
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "word": {
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          "required": [
+            "word"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "pass": {
+              "const": true
+            }
+          },
+          "required": [
+            "pass"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "alive": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "type": "array"
+        },
+        "letter": {
+          "maxLength": 32,
+          "type": "string"
+        },
+        "pool": {
+          "items": {
+            "maxLength": 32,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "topic": {
+          "maxLength": 32,
+          "type": "string"
+        },
+        "used": {
+          "items": {
+            "maxLength": 32,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "type": "array"
+        },
+        "winners": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "topic",
+        "letter",
+        "used",
+        "alive",
+        "winners",
+        "pool"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "alive": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "type": "array"
+        },
+        "letter": {
+          "maxLength": 32,
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "maxLength": 32,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "topic": {
+          "maxLength": 32,
+          "type": "string"
+        },
+        "used": {
+          "items": {
+            "maxLength": 32,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "type": "array"
+        },
+        "winners": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "topic",
+        "letter",
+        "used",
+        "alive",
+        "winners",
+        "options"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "const mode=\"geography\";\nconst places=\"Tokyo Osaka Athens Seoul London Nairobi Istanbul Lima Amsterdam Madrid Dublin Nice Edinburgh Hamburg Geneva Ankara Adelaide Edmonton Naples Sydney York Kyoto Oita Austin New-York Kolkata Accra Algiers Stockholm Miami Indianapolis Singapore Essen Nagoya Alexandria Atlanta Astana Austin Nottingham\".split(\" \").map(w=>w.replace(\"-\",\" \"));\nconst japanese=\"りんご ごりら らくだ だるま まり りす すいか かめ めだか かさ さる るす すずめ めがね ねこ こま まくら らっぱ ぱんだ だいず ずかん かえる るり りぼん たぬき きつね ねずみ みかん うさぎ ぎゅうにゅう うま まめ\".split(\" \");\nconst topics=[\n [\"A\",\"Animals\",\"ant ape aardvark alligator albatross anchovy angelfish armadillo alpaca axolotl anaconda antelope\"],\n [\"B\",\"Foods\",\"bread butter banana blueberry broccoli beef bacon bagel brownie burrito barley beet\"],\n [\"C\",\"Countries\",\"Canada Chile China Colombia Cuba Cyprus Cambodia Cameroon Croatia Chad Czechia Comoros\"]\n];\nconst key=s=>s.toLowerCase().trim();\nfunction choices(s){\n return [...new Set(s.pool)].filter(w=>!s.used.includes(w)&&(mode===\"categories\"||key(w).startsWith(s.letter)));\n}\nconst game={\n newMatch(ctx){\n  const topic=topics[ctx.players.length%topics.length];\n  const pool=mode===\"categories\"?topic[2].split(\" \"):mode===\"shiritori\"?japanese:places;\n  const state={pool,topic:mode===\"categories\"?topic[1]:\"\",letter:mode===\"categories\"?key(topic[0]):\"\",used:[],seat:0,alive:ctx.players.map((_,i)=>i),winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const options=choices(s);\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[s.seat].id!==id||\n     !(m.pass===true||options.includes(m.word)))throw new InvalidMove(\"Choose a legal move on your turn.\");\n  const lost=m.pass===true||mode===\"shiritori\"&&m.word.endsWith(\"ん\");\n  const alive=lost?s.alive.filter(i=>i!==s.seat):s.alive;\n  let seat=s.seat;\n  do{seat=(seat+1)%ctx.players.length;}while(!alive.includes(seat));\n  const state={...s,seat,alive,used:m.word?[...s.used,m.word]:s.used,letter:m.word&&mode!==\"categories\"&&!lost?key(m.word).slice(-1):s.letter,winners:alive.length===1?alive:[]};\n  if(!state.winners.length)return {state,turn:[ctx.players[seat].id]};\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const eligible=humans.filter(p=>alive.includes(ctx.players.indexOf(p)));\n  const paid=eligible.length?eligible:humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n },\n viewFor(s){const {pool,...visible}=s;return {...visible,options:s.winners.length?[]:choices(s)};},\n computerMove(s){const options=choices(s);const word=options.find(w=>mode!==\"shiritori\"||!w.endsWith(\"ん\"))??options[0];return word?{word}:{pass:true};},\n randomMove(s,id,ctx){const options=choices(s);const word=options[Math.floor(ctx.random()*options.length)];return word?{word}:{pass:true};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Geography",
+      "short_description": "اختر مكاناً جديداً يبدأ بآخر حرف من المكان السابق. مرر إذا تعذرت الإجابة. يفوز آخر لاعب.",
+      "game_logic_rules": "اختر مكاناً جديداً يبدأ بآخر حرف من المكان السابق. مرر إذا تعذرت الإجابة. يفوز آخر لاعب.",
+      "game_ui_rules": "اختر مكاناً جديداً يبدأ بآخر حرف من المكان السابق. مرر إذا تعذرت الإجابة. يفوز آخر لاعب.",
+      "tutorial_strings": {
+        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "اختر مكاناً جديداً يبدأ بآخر حرف من المكان السابق. مرر إذا تعذرت الإجابة. يفوز آخر لاعب."
+      },
+      "client_strings": {
+        "cards": "البطاقات: {cards}",
+        "pass": "مرر",
+        "pile": "الكومة: {cards}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "title": "Geography",
+        "turn": "دور {name}",
+        "winners": "الفائز: {names}",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
+        "board_draw": "تعادل",
+        "word_topic": "الفئة · {topic}",
+        "word_starts": "يبدأ بـ {letter}",
+        "word_goal": "صل إلى {word}",
+        "word_recent": "الكلمات الأخيرة",
+        "word_input": "اكتب كلمة",
+        "word_submit": "العب الكلمة",
+        "word_prev": "الكلمات السابقة",
+        "word_next": "المزيد من الكلمات",
+        "word_pass": "مرّر"
+      }
+    },
+    "de": {
+      "display_name": "Geography",
+      "short_description": "Wähle einen neuen Ort mit dem letzten Buchstaben des vorherigen Ortes. Passe, wenn du feststeckst. Wer übrig bleibt, gewinnt.",
+      "game_logic_rules": "Wähle einen neuen Ort mit dem letzten Buchstaben des vorherigen Ortes. Passe, wenn du feststeckst. Wer übrig bleibt, gewinnt.",
+      "game_ui_rules": "Wähle einen neuen Ort mit dem letzten Buchstaben des vorherigen Ortes. Passe, wenn du feststeckst. Wer übrig bleibt, gewinnt.",
+      "tutorial_strings": {
+        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "Wähle einen neuen Ort mit dem letzten Buchstaben des vorherigen Ortes. Passe, wenn du feststeckst. Wer übrig bleibt, gewinnt."
+      },
+      "client_strings": {
+        "cards": "Karten: {cards}",
+        "pass": "Passen",
+        "pile": "Stapel: {cards}",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "title": "Geography",
+        "turn": "{name} ist am Zug",
+        "winners": "Gewonnen: {names}",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
+        "board_draw": "Unentschieden",
+        "word_topic": "Kategorie · {topic}",
+        "word_starts": "Beginnt mit {letter}",
+        "word_goal": "Erreiche {word}",
+        "word_recent": "Letzte Wörter",
+        "word_input": "Gib ein Wort ein",
+        "word_submit": "Wort spielen",
+        "word_prev": "Vorherige Wörter",
+        "word_next": "Weitere Wörter",
+        "word_pass": "Passen"
+      }
+    },
+    "es": {
+      "display_name": "Geography",
+      "short_description": "Elige un lugar nuevo que empiece con la última letra del anterior. Pasa si no puedes. Gana el último jugador.",
+      "game_logic_rules": "Elige un lugar nuevo que empiece con la última letra del anterior. Pasa si no puedes. Gana el último jugador.",
+      "game_ui_rules": "Elige un lugar nuevo que empiece con la última letra del anterior. Pasa si no puedes. Gana el último jugador.",
+      "tutorial_strings": {
+        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "Elige un lugar nuevo que empiece con la última letra del anterior. Pasa si no puedes. Gana el último jugador."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "pass": "Pasar",
+        "pile": "Pila: {cards}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "title": "Geography",
+        "turn": "Turno de {name}",
+        "winners": "Gana: {names}",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
+        "board_draw": "Empate",
+        "word_topic": "Categoría · {topic}",
+        "word_starts": "Empieza por {letter}",
+        "word_goal": "Llega a {word}",
+        "word_recent": "Palabras recientes",
+        "word_input": "Escribe una palabra",
+        "word_submit": "Jugar palabra",
+        "word_prev": "Palabras anteriores",
+        "word_next": "Más palabras",
+        "word_pass": "Pasar"
+      }
+    },
+    "fr": {
+      "display_name": "Geography",
+      "short_description": "Choisissez un lieu inédit commençant par la dernière lettre du précédent. Passez si bloqué. Le dernier gagne.",
+      "game_logic_rules": "Choisissez un lieu inédit commençant par la dernière lettre du précédent. Passez si bloqué. Le dernier gagne.",
+      "game_ui_rules": "Choisissez un lieu inédit commençant par la dernière lettre du précédent. Passez si bloqué. Le dernier gagne.",
+      "tutorial_strings": {
+        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "Choisissez un lieu inédit commençant par la dernière lettre du précédent. Passez si bloqué. Le dernier gagne."
+      },
+      "client_strings": {
+        "cards": "Cartes : {cards}",
+        "pass": "Passer",
+        "pile": "Pile : {cards}",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "title": "Geography",
+        "turn": "Tour de {name}",
+        "winners": "Victoire : {names}",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
+        "board_draw": "Match nul",
+        "word_topic": "Catégorie · {topic}",
+        "word_starts": "Commence par {letter}",
+        "word_goal": "Atteignez {word}",
+        "word_recent": "Mots récents",
+        "word_input": "Saisissez un mot",
+        "word_submit": "Jouer le mot",
+        "word_prev": "Mots précédents",
+        "word_next": "Plus de mots",
+        "word_pass": "Passer"
+      }
+    },
+    "hi": {
+      "display_name": "Geography",
+      "short_description": "पिछले स्थान के अंतिम अक्षर से शुरू होने वाला नया स्थान चुनें। अटकने पर पास करें। अंतिम खिलाड़ी जीतता है।",
+      "game_logic_rules": "पिछले स्थान के अंतिम अक्षर से शुरू होने वाला नया स्थान चुनें। अटकने पर पास करें। अंतिम खिलाड़ी जीतता है।",
+      "game_ui_rules": "पिछले स्थान के अंतिम अक्षर से शुरू होने वाला नया स्थान चुनें। अटकने पर पास करें। अंतिम खिलाड़ी जीतता है।",
+      "tutorial_strings": {
+        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "पिछले स्थान के अंतिम अक्षर से शुरू होने वाला नया स्थान चुनें। अटकने पर पास करें। अंतिम खिलाड़ी जीतता है।"
+      },
+      "client_strings": {
+        "cards": "पत्ते: {cards}",
+        "pass": "पास",
+        "pile": "ढेर: {cards}",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "title": "Geography",
+        "turn": "{name} की बारी",
+        "winners": "विजेता: {names}",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
+        "board_draw": "बराबरी",
+        "word_topic": "श्रेणी · {topic}",
+        "word_starts": "{letter} से शुरू",
+        "word_goal": "{word} तक पहुँचें",
+        "word_recent": "हाल के शब्द",
+        "word_input": "एक शब्द लिखें",
+        "word_submit": "शब्द खेलें",
+        "word_prev": "पिछले शब्द",
+        "word_next": "और शब्द",
+        "word_pass": "पास"
+      }
+    },
+    "pt": {
+      "display_name": "Geography",
+      "short_description": "Escolhe um lugar novo que comece com a última letra do anterior. Passa se não conseguires. Vence quem ficar.",
+      "game_logic_rules": "Escolhe um lugar novo que comece com a última letra do anterior. Passa se não conseguires. Vence quem ficar.",
+      "game_ui_rules": "Escolhe um lugar novo que comece com a última letra do anterior. Passa se não conseguires. Vence quem ficar.",
+      "tutorial_strings": {
+        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "Escolhe um lugar novo que comece com a última letra do anterior. Passa se não conseguires. Vence quem ficar."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "pass": "Passar",
+        "pile": "Pilha: {cards}",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "title": "Geography",
+        "turn": "Vez de {name}",
+        "winners": "Vitória: {names}",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
+        "board_draw": "Empate",
+        "word_topic": "Categoria · {topic}",
+        "word_starts": "Começa com {letter}",
+        "word_goal": "Chegue a {word}",
+        "word_recent": "Palavras recentes",
+        "word_input": "Digite uma palavra",
+        "word_submit": "Jogar palavra",
+        "word_prev": "Palavras anteriores",
+        "word_next": "Mais palavras",
+        "word_pass": "Passar"
+      }
+    },
+    "zh": {
+      "display_name": "Geography",
+      "short_description": "选择未用过的地名，首字母须和上一个地名的末字母相同。跳过即出局，最后留下的人获胜。",
+      "game_logic_rules": "选择未用过的地名，首字母须和上一个地名的末字母相同。跳过即出局，最后留下的人获胜。",
+      "game_ui_rules": "选择未用过的地名，首字母须和上一个地名的末字母相同。跳过即出局，最后留下的人获胜。",
+      "tutorial_strings": {
+        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "选择未用过的地名，首字母须和上一个地名的末字母相同。跳过即出局，最后留下的人获胜。"
+      },
+      "client_strings": {
+        "cards": "手牌：{cards}",
+        "pass": "退出竞拍",
+        "pile": "牌堆：{cards}",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "title": "Geography",
+        "turn": "轮到 {name}",
+        "winners": "获胜：{names}",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
+        "board_draw": "平局",
+        "word_topic": "类别 · {topic}",
+        "word_starts": "以 {letter} 开头",
+        "word_goal": "到达 {word}",
+        "word_recent": "最近的词",
+        "word_input": "输入一个词",
+        "word_submit": "提交词语",
+        "word_prev": "上一组词",
+        "word_next": "更多词语",
+        "word_pass": "跳过"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 436
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 436,
+        "color": "#1a3039",
+        "line_color": "#1a3039"
+      },
+      {
+        "id": "prompt",
+        "kind": "zone",
+        "x": 15,
+        "y": 91,
+        "width": 590,
+        "height": 171,
+        "color": "#304952",
+        "line_color": "#587680"
+      },
+      {
+        "id": "recent",
+        "kind": "zone",
+        "x": 15,
+        "y": 267,
+        "width": 590,
+        "height": 156,
+        "color": "#284049",
+        "line_color": "#284049"
+      }
+    ],
+    "piece_types": {
+      "letter": {
+        "shape": "rect",
+        "width": 50,
+        "height": 50,
+        "color": "#f0cf92",
+        "font_size": 30,
+        "text_color": "#202937"
+      }
+    },
+    "strings": {
+      "title": "Geography",
+      "pass": "Pass",
+      "cards": "Cards: {cards}",
+      "pile": "Pile: {cards}",
+      "turn": "Player {name}'s turn",
+      "winners": "{names} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "board_draw": "Draw",
+      "word_topic": "Category · {topic}",
+      "word_starts": "Starts with {letter}",
+      "word_goal": "Reach {word}",
+      "word_recent": "Recent words",
+      "word_input": "Type a word",
+      "word_submit": "Play word",
+      "word_prev": "Previous words",
+      "word_next": "More words",
+      "word_pass": "Pass"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"elimination\"};\nconst WORDS = {\"title\": \"Geography\", \"pass\": \"Pass\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"word_topic\": \"Category · {topic}\", \"word_starts\": \"Starts with {letter}\", \"word_goal\": \"Reach {word}\", \"word_recent\": \"Recent words\", \"word_input\": \"Type a word\", \"word_submit\": \"Play word\", \"word_prev\": \"Previous words\", \"word_next\": \"More words\", \"word_pass\": \"Pass\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const s = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => s[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(args[name] ?? ''));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    const over = view.over || state.status === 'over' || (view.winners && view.winners.length > 0);\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const key = (state.move_count ?? 0) + ':' + view.seat;\n    let draft = active && previous?.key === key ? previous.draft : '';\n    let group = active && previous?.key === key ? previous.group : 0;\n    if (active && event?.type === 'change' && event.id === 'word' && typeof event.value === 'string') {\n      draft = Array.from(event.value.trim()).slice(0, 60).join('');\n      group = 0;\n    }\n    const scene = {labels: [], targets: [], controls: [], pieces: []};\n    const commands = new Map();\n    const label = (id, text, x, y, font_size, color = '#fbefdc') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const button = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (move) commands.set(id, move);\n    };\n    const piece = (id, type, x, y, text) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, actions: []});\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    label('title', t('title'), 24, 18, 29);\n    label('status', over ? winner != null && winner >= 0 ? t('board_wins', {name: names[winner]}) :\n      t('board_draw') : active ? t('board_turn') : t('board_wait', {name: names[view.seat]}),\n      24, 55, 19, '#b2e2d0');\n    if (view.topic) label('subject', t('word_topic', {topic: view.topic}), 26, 103, 19, '#efd19a');\n    if (view.letter) label('initial', t('word_starts', {letter: view.letter}), 26, 130, 19);\n    const glyphs = Array.from(view.letters || view.word || '');\n    glyphs.forEach((letter, i) => piece('letter_' + i, 'letter', 47 + i * 65, 161, letter));\n    if (BOARD.mode === 'ladder') label('target', t('word_goal', {word: 'WARM'}), 25, 103, 19, '#efd19a');\n    if (Array.isArray(view.scores)) view.scores.forEach((score, seat) =>\n      label('score_' + seat, names[seat] + ' · ' + score, 25 + seat % 2 * 290, 209 + Math.floor(seat / 2) * 24, 16));\n    if (Array.isArray(view.alive)) {\n      view.alive.forEach((seat, i) => label('seat_' + i, names[seat], 25 + i % 3 * 195,\n        179 + Math.floor(i / 3) * 24, 16, '#b2e2d0'));\n    }\n    const recent = (view.claims || view.used || []).slice(-5);\n    if (recent.length) {\n      label('recent', t('word_recent'), 25, 280, 19, '#efd19a');\n      recent.forEach((item, i) => label('recent_' + i, typeof item === 'string' ? item :\n        t('claim_line', {name: names[item.seat], word: item.word, points: item.points}),\n        29, 310 + 23 * i, 17));\n    }\n    if (active) {\n      const normalize = value => value.normalize('NFC').toLowerCase();\n      const options = view.options || [];\n      const shown = draft ? options.filter(option => normalize(option).startsWith(normalize(draft))) : options;\n      const entered = options.find(option => normalize(option) === normalize(draft));\n      const count = Math.max(1, Math.ceil(shown.length / 8));\n      if (event?.type === 'tap' && event.id === 'word_prev') group = Math.max(0, group - 1);\n      if (event?.type === 'tap' && event.id === 'word_next') group = Math.min(count - 1, group + 1);\n      scene.controls.push({id: 'word', kind: 'text', label: t('word_input'), value: draft});\n      if (entered || (BOARD.mode === 'anagrams' && draft)) {\n        button('word_submit', t('word_submit'), {word: entered ?? draft.toUpperCase()});\n      }\n      for (const [i, word] of shown.slice(group * 8, (group + 1) * 8).entries()) {\n        button('suggestion_' + i, word, {word});\n      }\n      if (group > 0) button('word_prev', t('word_prev'));\n      if (group + 1 < count) button('word_next', t('word_next'));\n      if (BOARD.mode !== 'ladder') button('word_pass', t('word_pass'), {pass: true});\n    }\n    const move = active && event?.type === 'tap' ? commands.get(event.id) : null;\n    return {scene, local_state: {key, draft, group}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-geography"
+}
