@@ -1,0 +1,63 @@
+"""Rebuild the board tracks and clue panels for archived family games."""
+import argparse
+import json
+
+from build_archived_abstract_games import LOCALES, PACKAGES, piece
+
+GAMES = {"careers":"careers","mall_madness":"mall","mystery_date":"date",
+         "pay_day":"payday","clue_jr":"clue"}
+TEXT = {
+    "deck_left": ("Deck · {n}", "Mazo · {n}", "Pioche · {n}", "Stapel · {n}",
+                  "Baralho · {n}", "牌堆 · {n}", "गड्डी · {n}", "الرزمة · {n}"),
+    "items_count": ("{n} to buy", "Faltan {n}", "{n} à acheter", "{n} zu kaufen",
+                    "{n} para comprar", "还需买 {n} 件", "{n} खरीदने हैं", "تبقّى {n} للشراء"),
+    "shopping_list": ("Your shopping list · {items}", "Tu lista de compras · {items}",
+                      "Votre liste d’achats · {items}", "Deine Einkaufsliste · {items}",
+                      "Sua lista de compras · {items}", "购物清单 · {items}", "खरीदारी सूची · {items}", "قائمة مشترياتك · {items}"),
+    "eliminated": ("Out", "Fuera", "Éliminé", "Ausgeschieden", "Eliminado", "出局", "बाहर", "خارج اللعب"),
+}
+
+
+def rebuild(package, mode, reducer):
+    height = {"careers":558,"mall":565,"date":540,"payday":565,"clue":698}[mode]
+    english = package["declarative_ui"]["strings"]
+    for i,locale in enumerate(LOCALES):
+        strings = english if i == 0 else package["translations"][locale]["client_strings"]
+        strings.update({key:localized[i] for key,localized in TEXT.items()})
+    settings = {"mode":mode,"icons":["☀","♫","❄","●","","","","","","×"]}
+    types = {
+        "step": piece("circle",47,"#74968e","#193843"),
+        "highlight": piece("circle",53,"#edcb8e","#3d3a32"),
+        "guess": {**piece("rect",69,"#547a78","#eadfc4"),"height":42,"font_size":16},
+    }
+    palette = ("#efcc8a","#a6d5ef","#d0bced","#e6a89b")
+    types.update({f"pawn_{i}":piece("circle",23,color,"#243949") for i,color in enumerate(palette)})
+    types.update({f"card_{i}":{**piece("rect",64,color,"#34394b"),"height":73}
+                  for i,color in enumerate(palette)})
+    types["card_9"] = {**piece("rect",64,"#747e8f","#ece4d2"),"height":73}
+    package["declarative_ui"] = {
+        "format":"buildplay-ui","version":1,"viewport":{"width":640,"height":height},
+        "boards":[
+            {"id":"main","kind":"free","x":0,"y":0,"width":640,"height":height,
+             "color":"#2e4050" if mode=="date" else "#294840","line_color":"#64827d"},
+            {"id":"status","kind":"zone","x":13,"y":96,"width":614,"height":96,
+             "color":"#39584f" if mode!="date" else "#40556c","line_color":"#69827a"},
+        ],
+        "piece_types":types,"strings":english,
+        "ui_code":f"const BOARD = {json.dumps(settings,ensure_ascii=False)};\n"
+                  f"const WORDS = {json.dumps(english,ensure_ascii=False)};\n\n"+reducer,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games",nargs="*",default=list(GAMES))
+    args=parser.parse_args()
+    source=(PACKAGES/"archived_path_games_ui.js").read_text(encoding="utf-8")
+    for kind in args.games:
+        if kind not in GAMES:
+            parser.error(f"Unknown game: {kind}")
+        path=PACKAGES/f"{kind}.json"
+        package=json.loads(path.read_text(encoding="utf-8"))
+        rebuild(package,GAMES[kind],source)
+        path.write_text(json.dumps(package,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

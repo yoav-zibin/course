@@ -1,0 +1,1230 @@
+{
+  "name": "Mall Madness",
+  "description": "Mall Madness: race around the mall, buy the three things on your list, and get back to the entrance first.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "The mall is a loop of 16 stores, and every shopper has a list of three of them — the lists are printed by seat: the first shopper wants stores 0, 5 and 10; the second 3, 8 and 13; the third 6, 11 and 0; the fourth 9, 14 and 3. Prices run from $3 to $6 by store number, and everyone starts at the entrance, store 0, with $30. On your turn, roll and move that many stores forward. Land on a store on your list and, if you can afford it, you buy it on the spot and cross it off. Once your list is empty, head home: the first shopper who reaches or passes the entrance with nothing left to buy wins at once. If 300 turns pass, the fewest items left wins, with cash breaking a tie, and a remaining tie drawn.",
+  "ui_instructions": "The board shows each shopper's cash, items still to buy, and space. Your own remaining list travels with your view. A single button rolls.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Four full lists and a bright morning at the mall.",
+        "expected_state": {
+          "cash": [
+            30,
+            30
+          ],
+          "draw": false,
+          "left": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              3,
+              8,
+              13
+            ]
+          ],
+          "over": false,
+          "plies": 1,
+          "pos": [
+            6,
+            0
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "cash": [
+            30,
+            30
+          ],
+          "draw": false,
+          "left": [
+            0,
+            5,
+            10
+          ],
+          "left_counts": [
+            3,
+            3
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 299,
+          "pos": [
+            6,
+            0
+          ],
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "cash": [
+            30,
+            30
+          ],
+          "draw": false,
+          "left": [
+            3,
+            8,
+            13
+          ],
+          "left_counts": [
+            3,
+            3
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 299,
+          "pos": [
+            6,
+            0
+          ],
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "go": true
+        },
+        "name": "Doors open",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cash": [
+            30,
+            30
+          ],
+          "draw": false,
+          "left": [
+            [
+              0,
+              5,
+              10
+            ],
+            [
+              3,
+              8,
+              13
+            ]
+          ],
+          "over": false,
+          "plies": 0,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cash": [
+            30,
+            30
+          ],
+          "draw": false,
+          "left": [
+            0,
+            5,
+            10
+          ],
+          "left_counts": [
+            3,
+            3
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 300,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "cash": [
+            30,
+            30
+          ],
+          "draw": false,
+          "left": [
+            3,
+            8,
+            13
+          ],
+          "left_counts": [
+            3,
+            3
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 300,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 1,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "A roll of three lands the leader on the last store on the list, and the bag is full.",
+        "expected_state": {
+          "cash": [
+            16,
+            30
+          ],
+          "draw": false,
+          "left": [
+            [],
+            [
+              3,
+              8,
+              13
+            ]
+          ],
+          "over": false,
+          "plies": 2,
+          "pos": [
+            10,
+            3
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "cash": [
+            16,
+            30
+          ],
+          "draw": false,
+          "left": [],
+          "left_counts": [
+            0,
+            3
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 298,
+          "pos": [
+            10,
+            3
+          ],
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "cash": [
+            16,
+            30
+          ],
+          "draw": false,
+          "left": [
+            3,
+            8,
+            13
+          ],
+          "left_counts": [
+            0,
+            3
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 298,
+          "pos": [
+            10,
+            3
+          ],
+          "seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "go": true
+        },
+        "name": "Last item",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cash": [
+            21,
+            30
+          ],
+          "draw": false,
+          "left": [
+            [
+              10
+            ],
+            [
+              3,
+              8,
+              13
+            ]
+          ],
+          "over": false,
+          "plies": 1,
+          "pos": [
+            7,
+            3
+          ],
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cash": [
+            21,
+            30
+          ],
+          "draw": false,
+          "left": [
+            10
+          ],
+          "left_counts": [
+            1,
+            3
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 299,
+          "pos": [
+            7,
+            3
+          ],
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "cash": [
+            21,
+            30
+          ],
+          "draw": false,
+          "left": [
+            3,
+            8,
+            13
+          ],
+          "left_counts": [
+            1,
+            3
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 299,
+          "pos": [
+            7,
+            3
+          ],
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 1,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "List empty, a roll of three carries the shopper past the entrance and out.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "cash": [
+            30,
+            30
+          ],
+          "draw": false,
+          "left": [
+            [],
+            [
+              3,
+              8,
+              13
+            ]
+          ],
+          "over": true,
+          "plies": 2,
+          "pos": [
+            0,
+            3
+          ],
+          "seat": 0,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "cash": [
+            30,
+            30
+          ],
+          "draw": false,
+          "left": [],
+          "left_counts": [
+            0,
+            3
+          ],
+          "options": [],
+          "over": true,
+          "plies_left": 298,
+          "pos": [
+            0,
+            3
+          ],
+          "seat": 0,
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "cash": [
+            30,
+            30
+          ],
+          "draw": false,
+          "left": [
+            3,
+            8,
+            13
+          ],
+          "left_counts": [
+            0,
+            3
+          ],
+          "options": [],
+          "over": true,
+          "plies_left": 298,
+          "pos": [
+            0,
+            3
+          ],
+          "seat": 0,
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "go": true
+        },
+        "name": "Home first",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "cash": [
+            30,
+            30
+          ],
+          "draw": false,
+          "left": [
+            [],
+            [
+              3,
+              8,
+              13
+            ]
+          ],
+          "over": false,
+          "plies": 1,
+          "pos": [
+            13,
+            3
+          ],
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "cash": [
+            30,
+            30
+          ],
+          "draw": false,
+          "left": [],
+          "left_counts": [
+            0,
+            3
+          ],
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 299,
+          "pos": [
+            13,
+            3
+          ],
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "cash": [
+            30,
+            30
+          ],
+          "draw": false,
+          "left": [
+            3,
+            8,
+            13
+          ],
+          "left_counts": [
+            0,
+            3
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 299,
+          "pos": [
+            13,
+            3
+          ],
+          "seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "go": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "go"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cash": {
+          "items": {
+            "maximum": 999,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "left": {
+          "items": {
+            "items": {
+              "maximum": 15,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 3,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pos": {
+          "items": {
+            "maximum": 15,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "random_dice": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pos",
+        "cash",
+        "left",
+        "seat",
+        "winner",
+        "over",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "cash": {
+          "items": {
+            "maximum": 999,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "left": {
+          "items": {
+            "maximum": 15,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "type": "array"
+        },
+        "left_counts": {
+          "items": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "go": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "go"
+            ],
+            "type": "object"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies_left": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pos": {
+          "items": {
+            "maximum": 15,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pos",
+        "cash",
+        "left",
+        "left_counts",
+        "seat",
+        "your_seat",
+        "winner",
+        "winner_name",
+        "over",
+        "draw",
+        "plies_left",
+        "options"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Passing the entrance with a full list buys you nothing — finish the list first.</p>",
+    "text": "Passing the entrance with a full list buys you nothing — finish the list first."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#fdf6ec\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#2b2118\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#c2557a\" opacity=\"0.55\"/><rect x=\"770\" y=\"480\" width=\"60\" height=\"300\"/><path d=\"M800 180 C 900 300 880 380 800 470 C 720 380 700 300 800 180 Z\" opacity=\"0.85\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#c2557a\"/></svg>"
+    }
+  ],
+  "server_code": "\nconst BUDGET = 300;\nconst LISTS = [[0, 5, 10], [3, 8, 13], [6, 11, 0], [9, 14, 3]];\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction spin(state, ctx, salt, n) {\n  if (state.random_dice) return Math.floor(ctx.random()*n);\n  const text = ctx.players.map((p) => p.id).join(\"|\") + \"|\" + state.plies + \"|\" + state.seat + salt;\n  return hashStr(text) % n;\n}\nfunction priceOf(store) { return store % 4 + 3; }\nfunction legalMoves(state) {\n  if (state.over) return [];\n  return [{ go: true }];\n}\nfunction sameMove(a, b) { return a.go === b.go; }\nfunction finish(st, ctx) {\n  const fewest = Math.min(...st.left.map((l) => l.length));\n  let cands = st.left.map((l, i) => (l.length === fewest ? i : -1)).filter((i) => i >= 0);\n  if (cands.length > 1) {\n    const richest = Math.max(...cands.map((i) => st.cash[i]));\n    cands = cands.filter((i) => st.cash[i] === richest);\n  }\n  st.over = true;\n  if (cands.length > 1) {\n    st.draw = true;\n    return { state: st, turn: null, payouts: settle(null, ctx) };\n  }\n  st.winner = cands[0];\n  return { state: st, turn: null, payouts: settle(ctx.players[cands[0]].id, ctx) };\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { random_dice:true, pos: ctx.players.map(() => 0), cash: ctx.players.map(() => 30), left: ctx.players.map((p, i) => LISTS[i].slice()), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      pos: state.pos, cash: state.cash,\n      left: yourSeat >= 0 ? state.left[yourSeat] : [],\n      left_counts: state.left.map((l) => l.length),\n      seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: yourSeat === state.seat ? legalMoves(state) : []\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    const die = spin(state, ctx, \"|mall\", 6) + 1;\n    st.plies = state.plies + 1;\n    const raw = st.pos[seat] + die;\n    const passed = raw >= 16;\n    st.pos[seat] = raw % 16;\n    const pos = st.pos[seat];\n    const li = st.left[seat].indexOf(pos);\n    if (li >= 0 && st.cash[seat] >= priceOf(pos)) {\n      st.cash[seat] -= priceOf(pos);\n      st.left[seat].splice(li, 1);\n    }\n    if (st.left[seat].length === 0 && (pos === 0 || passed)) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    st.seat = (seat + 1) % ctx.players.length;\n    if (st.plies >= BUDGET) return finish(st, ctx);\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) { return legalMoves(state)[0]; },\n  randomMove(state, playerId, ctx) { return legalMoves(state)[0]; }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "جنون المركز التجاري",
+      "short_description": "جنون المركز التجاري: تسابق حول المركز، واشترِ الأشياء الثلاثة في قائمتك، وعُد إلى المدخل أولاً.",
+      "game_logic_rules": "المركز التجاري حلقة من 16 متجراً، ولكل متسوّق قائمة بثلاثة منها — والقوائم مطبوعة حسب المقعد: فالمتسوّق الأول يريد المتاجر 0 و5 و10؛ والثاني 3 و8 و13؛ والثالث 6 و11 و0؛ والرابع 9 و14 و3. وتتراوح الأسعار من 3 إلى 6 دولارات حسب رقم المتجر، ويبدأ الجميع عند المدخل، المتجر 0، ومعهم 30 دولاراً. ففي دورك، ارمِ وتقدّم بذلك العدد من المتاجر. فإذا نزلت على متجر في قائمتك واستطعت دفع ثمنه، اشتريته في الحال وشطبته. فإذا خلت قائمتك، توجّه إلى البيت: فأول متسوّق يبلغ المدخل أو يجاوزه ولا شيء لديه ليشتريه يفوز فوراً. وإن مرّت 300 دور، فازت أقل البنود المتبقية، والنقود تكسر التعادل، والتعادل الباقي تعادل.",
+      "game_ui_rules": "يُظهر اللوح نقود كل متسوّق، والبنود التي ما زالت عليه شراؤها، ومربعه. وقائمتك المتبقية تسافر مع عرضك. وزر واحد يرمي.",
+      "tutorial_strings": {
+        "How to play": "كيفية اللعب",
+        "Passing the entrance with a full list buys you nothing — finish the list first.": "تجاوز المدخل بقائمة ممتلئة لا يشتري لك شيئاً — أنهِ القائمة أولاً."
+      },
+      "client_strings": {
+        "cash_label": "{name}: {n}$",
+        "draw": "إنه تعادل.",
+        "go_word": "ارمِ",
+        "items_label": "{name}: {n} للشراء",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "title": "جنون المركز التجاري",
+        "waiting_for": "في انتظار {name}.",
+        "wins": "{name} يفوز!",
+        "your_move": "دورك.",
+        "deck_left": "الرزمة · {n}",
+        "items_count": "تبقّى {n} للشراء",
+        "shopping_list": "قائمة مشترياتك · {items}",
+        "eliminated": "خارج اللعب"
+      }
+    },
+    "de": {
+      "display_name": "Mall Madness",
+      "short_description": "Mall Madness: Renne durch das Einkaufszentrum, kaufe die drei Dinge auf deiner Liste und komme als Erster zurück zum Eingang.",
+      "game_logic_rules": "Das Einkaufszentrum ist eine Schleife aus 16 Geschäften, und jeder Käufer hat eine Liste mit drei davon — die Listen sind nach Sitz gedruckt: Der erste Käufer will die Geschäfte 0, 5 und 10; der zweite 3, 8 und 13; der dritte 6, 11 und 0; der vierte 9, 14 und 3. Die Preise laufen von 3 bis 6 $ nach Geschäftsnummer, und jeder beginnt am Eingang, Geschäft 0, mit 30 $. Würfle in deinem Zug und ziehe so viele Geschäfte weiter. Landest du auf einem Geschäft auf deiner Liste und kannst du es dir leisten, kaufst du es auf der Stelle und streichst es. Ist deine Liste leer, geh nach Hause: Der erste Käufer, der den Eingang mit nichts mehr zu kaufen erreicht oder passiert, gewinnt sofort. Vergehen 300 Züge, gewinnen die wenigsten verbleibenden Artikel, wobei Bargeld einen Gleichstand bricht und ein verbleibender Gleichstand unentschieden ist.",
+      "game_ui_rules": "Das Brett zeigt das Bargeld jedes Käufers, die Artikel, die er noch kaufen muss, und sein Feld. Deine eigene verbliebene Liste reist mit deiner Ansicht. Ein einziger Knopf würfelt.",
+      "tutorial_strings": {
+        "How to play": "So wird gespielt",
+        "Passing the entrance with a full list buys you nothing — finish the list first.": "Den Eingang mit voller Liste zu passieren kauft dir nichts — erledige zuerst die Liste."
+      },
+      "client_strings": {
+        "cash_label": "{name}: {n} $",
+        "draw": "Unentschieden.",
+        "go_word": "Würfeln",
+        "items_label": "{name}: {n} zu kaufen",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "title": "Mall Madness",
+        "waiting_for": "Warten auf {name}.",
+        "wins": "{name} gewinnt!",
+        "your_move": "Du bist dran.",
+        "deck_left": "Stapel · {n}",
+        "items_count": "{n} zu kaufen",
+        "shopping_list": "Deine Einkaufsliste · {items}",
+        "eliminated": "Ausgeschieden"
+      }
+    },
+    "es": {
+      "display_name": "Mall Madness",
+      "short_description": "Mall Madness: corre por el centro comercial, compra las tres cosas de tu lista, y vuelve a la entrada el primero.",
+      "game_logic_rules": "El centro comercial es un circuito de 16 tiendas, y cada comprador tiene una lista de tres de ellas — las listas están impresas por asiento: el primer comprador quiere las tiendas 0, 5 y 10; el segundo 3, 8 y 13; el tercero 6, 11 y 0; el cuarto 9, 14 y 3. Los precios van de 3 a 6 $ según el número de tienda, y todos empiezan en la entrada, la tienda 0, con 30 $. En tu turno, tira y avanza tantas tiendas. Si caes en una tienda de tu lista y puedes pagarla, la compras en el acto y la tachas. Cuando tu lista esté vacía, vuelve a casa: el primer comprador que llegue o pase la entrada sin nada más que comprar gana al instante. Si pasan 300 turnos, ganan los menores artículos restantes, con el efectivo desempatando, y un empate restante en tablas.",
+      "game_ui_rules": "El tablero muestra el efectivo de cada comprador, los artículos que le quedan por comprar, y su casilla. Tu propia lista restante viaja con tu vista. Un solo botón tira.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "Passing the entrance with a full list buys you nothing — finish the list first.": "Pasar la entrada con la lista llena no te compra nada — termina primero la lista."
+      },
+      "client_strings": {
+        "cash_label": "{name}: {n} $",
+        "draw": "Es un empate.",
+        "go_word": "Tirar",
+        "items_label": "{name}: {n} por comprar",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "title": "Mall Madness",
+        "waiting_for": "Esperando a {name}.",
+        "wins": "¡{name} gana!",
+        "your_move": "Tu turno.",
+        "deck_left": "Mazo · {n}",
+        "items_count": "Faltan {n}",
+        "shopping_list": "Tu lista de compras · {items}",
+        "eliminated": "Fuera"
+      }
+    },
+    "fr": {
+      "display_name": "Mall Madness",
+      "short_description": "Mall Madness : courez à travers le centre commercial, achetez les trois choses de votre liste, et revenez à l'entrée le premier.",
+      "game_logic_rules": "Le centre commercial est une boucle de 16 magasins, et chaque client a une liste de trois d'entre eux — les listes sont imprimées par siège : le premier client veut les magasins 0, 5 et 10 ; le deuxième 3, 8 et 13 ; le troisième 6, 11 et 0 ; le quatrième 9, 14 et 3. Les prix vont de 3 à 6 $ selon le numéro du magasin, et chacun commence à l'entrée, le magasin 0, avec 30 $. À votre tour, lancez et avancez d'autant de magasins. Atterrissez sur un magasin de votre liste et, si vous pouvez le payer, vous l'achetez sur place et le rayez. Une fois votre liste vide, rentrez chez vous : le premier client qui atteint ou dépasse l'entrée sans plus rien à acheter gagne aussitôt. Si 300 tours passent, le moins d'articles restants gagne, l'argent départageant, et une égalité restante est nulle.",
+      "game_ui_rules": "Le plateau montre l'argent de chaque client, les articles qu'il lui reste à acheter, et sa case. Votre propre liste restante voyage avec votre vue. Un seul bouton lance.",
+      "tutorial_strings": {
+        "How to play": "Comment jouer",
+        "Passing the entrance with a full list buys you nothing — finish the list first.": "Passer l'entrée avec une liste pleine ne vous achète rien — finissez d'abord la liste."
+      },
+      "client_strings": {
+        "cash_label": "{name} : {n} $",
+        "draw": "Match nul.",
+        "go_word": "Lancer",
+        "items_label": "{name} : {n} à acheter",
+        "pos_label": "{name} : {n}",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "title": "Mall Madness",
+        "waiting_for": "En attente de {name}.",
+        "wins": "{name} gagne !",
+        "your_move": "À vous de jouer.",
+        "deck_left": "Pioche · {n}",
+        "items_count": "{n} à acheter",
+        "shopping_list": "Votre liste d’achats · {items}",
+        "eliminated": "Éliminé"
+      }
+    },
+    "hi": {
+      "display_name": "मॉल मैडनेस",
+      "short_description": "मॉल मैडनेस: मॉल के चारों ओर दौड़ें, अपनी सूची की तीन चीज़ें खरीदें, और सबसे पहले प्रवेश द्वार पर लौटें।",
+      "game_logic_rules": "मॉल 16 दुकानों का एक घेरा है, और हर खरीदार के पास उनमें से तीन की सूची है — सूचियाँ सीट के अनुसार छपी हैं: पहला खरीदार दुकान 0, 5 और 10 चाहता है; दूसरा 3, 8 और 13; तीसरा 6, 11 और 0; चौथा 9, 14 और 3। कीमतें दुकान संख्या के अनुसार 3 से 6 $ हैं, और हर कोई 30 $ के साथ प्रवेश द्वार, दुकान 0, से शुरू करता है। अपनी बारी पर पासा फेंकें और उतनी दुकानें आगे बढ़ें। अपनी सूची की दुकान पर उतरने पर, यदि आप खरीद सकते हैं, तो मौके पर खरीदकर उसे काट देते हैं। जब आपकी सूची खाली हो जाए, तो घर चलें: बिना कुछ खरीदे प्रवेश द्वार तक पहुँचने या पार करने वाला पहला खरीदार तुरंत जीतता है। यदि 300 बारी बीत जाएँ, तो सबसे कम बची वस्तुएँ जीतती हैं, नकदी बराबरी तोड़ती है, और शेष बराबरी ड्रॉ होती है।",
+      "game_ui_rules": "बोर्ड हर खरीदार की नकदी, खरीदने को बची वस्तुएँ, और खाना दिखाता है। आपकी अपनी शेष सूची आपके दृश्य के साथ चलती है। एक ही बटन फेंकता है।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "Passing the entrance with a full list buys you nothing — finish the list first.": "भरी सूची के साथ प्रवेश द्वार पार करना कुछ नहीं खरीदता — पहले सूची पूरी करें।"
+      },
+      "client_strings": {
+        "cash_label": "{name}: ${n}",
+        "draw": "यह बराबरी है।",
+        "go_word": "पासा फेंकें",
+        "items_label": "{name}: {n} खरीदने को",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "title": "मॉल मैडनेस",
+        "waiting_for": "{name} की प्रतीक्षा है।",
+        "wins": "{name} जीता!",
+        "your_move": "आपकी बारी।",
+        "deck_left": "गड्डी · {n}",
+        "items_count": "{n} खरीदने हैं",
+        "shopping_list": "खरीदारी सूची · {items}",
+        "eliminated": "बाहर"
+      }
+    },
+    "pt": {
+      "display_name": "Mall Madness",
+      "short_description": "Mall Madness: corra pelo centro comercial, compre as três coisas da sua lista, e volte à entrada primeiro.",
+      "game_logic_rules": "O centro comercial é um circuito de 16 lojas, e cada comprador tem uma lista de três delas — as listas estão impressas por lugar: o primeiro comprador quer as lojas 0, 5 e 10; o segundo 3, 8 e 13; o terceiro 6, 11 e 0; o quarto 9, 14 e 3. Os preços vão de 3 a 6 $ pelo número da loja, e todos começam à entrada, a loja 0, com 30 $. Na sua vez, role e avance esse número de lojas. Se cair numa loja da sua lista e a puder pagar, compra-a no momento e risca-a. Quando a sua lista estiver vazia, volte para casa: o primeiro comprador que alcançar ou passar a entrada sem nada para comprar vence de imediato. Se passarem 300 turnos, os menores artigos restantes vencem, com o dinheiro a desempatar, e um empate restante em empate.",
+      "game_ui_rules": "O tabuleiro mostra o dinheiro de cada comprador, os artigos que ainda tem para comprar, e a sua casa. A sua própria lista restante viaja com a sua vista. Um único botão rola.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "Passing the entrance with a full list buys you nothing — finish the list first.": "Passar a entrada com a lista cheia não lhe compra nada — termine primeiro a lista."
+      },
+      "client_strings": {
+        "cash_label": "{name}: {n} $",
+        "draw": "É um empate.",
+        "go_word": "Rolar",
+        "items_label": "{name}: {n} para comprar",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "title": "Mall Madness",
+        "waiting_for": "Aguardando {name}.",
+        "wins": "{name} vence!",
+        "your_move": "Sua vez.",
+        "deck_left": "Baralho · {n}",
+        "items_count": "{n} para comprar",
+        "shopping_list": "Sua lista de compras · {items}",
+        "eliminated": "Eliminado"
+      }
+    },
+    "zh": {
+      "display_name": "疯狂购物中心",
+      "short_description": "疯狂购物中心：绕着商场竞速，买齐清单上的三件东西，率先回到入口。",
+      "game_logic_rules": "商场是一个由 16 家商店组成的环路，每位购物者都有一份其中三家店的清单——清单按座位印定：第一位要 0、5 和 10 号店；第二位 3、8 和 13 号；第三位 6、11 和 0 号；第四位 9、14 和 3 号。价格按店号从 3 元到 6 元不等，每人从入口（0 号店）出发，持有 30 元。轮到你时，掷骰子并向前移动相应数量的商店。落在你清单上的商店且负担得起时，就当场买下并划掉。当你的清单清空后，往家走：率先在无物可买时到达或经过入口的购物者立即获胜。若 300 个回合过去，剩余物品最少者获胜，现金用于打破平手，仍平手则平局。",
+      "game_ui_rules": "棋盘显示每位购物者的现金、还需购买的物品数和位置。你自己剩余的清单会随你的视图呈现。一个按钮用于掷骰子。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "Passing the entrance with a full list buys you nothing — finish the list first.": "带着未完成的清单经过入口一无所获——先完成清单。"
+      },
+      "client_strings": {
+        "cash_label": "{name}：{n}元",
+        "draw": "平局。",
+        "go_word": "掷骰",
+        "items_label": "{name}：还差{n}件",
+        "pos_label": "{name}：{n}",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "title": "疯狂购物中心",
+        "waiting_for": "等待{name}。",
+        "wins": "{name}获胜！",
+        "your_move": "轮到你了。",
+        "deck_left": "牌堆 · {n}",
+        "items_count": "还需买 {n} 件",
+        "shopping_list": "购物清单 · {items}",
+        "eliminated": "出局"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-mall_madness",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 640,
+      "height": 565
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 640,
+        "height": 565,
+        "color": "#294840",
+        "line_color": "#64827d"
+      },
+      {
+        "id": "status",
+        "kind": "zone",
+        "x": 13,
+        "y": 96,
+        "width": 614,
+        "height": 96,
+        "color": "#39584f",
+        "line_color": "#69827a"
+      }
+    ],
+    "piece_types": {
+      "step": {
+        "shape": "circle",
+        "width": 47,
+        "height": 47,
+        "color": "#74968e",
+        "font_size": 28,
+        "text_color": "#193843"
+      },
+      "highlight": {
+        "shape": "circle",
+        "width": 53,
+        "height": 53,
+        "color": "#edcb8e",
+        "font_size": 31,
+        "text_color": "#3d3a32"
+      },
+      "guess": {
+        "shape": "rect",
+        "width": 69,
+        "height": 42,
+        "color": "#547a78",
+        "font_size": 16,
+        "text_color": "#eadfc4"
+      },
+      "pawn_0": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#efcc8a",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "pawn_1": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#a6d5ef",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "pawn_2": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#d0bced",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "pawn_3": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#e6a89b",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "card_0": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#efcc8a",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_1": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#a6d5ef",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_2": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#d0bced",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_3": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#e6a89b",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_9": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#747e8f",
+        "font_size": 38,
+        "text_color": "#ece4d2"
+      }
+    },
+    "strings": {
+      "title": "Mall Madness",
+      "your_move": "Your move.",
+      "waiting_for": "Waiting for {name}.",
+      "wins": "{name} wins!",
+      "go_word": "Roll",
+      "pos_label": "{name}: {n}",
+      "cash_label": "{name}: ${n}",
+      "items_label": "{name}: {n} to buy",
+      "draw": "It's a draw.",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "deck_left": "Deck · {n}",
+      "items_count": "{n} to buy",
+      "shopping_list": "Your shopping list · {items}",
+      "eliminated": "Out"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"mall\", \"icons\": [\"☀\", \"♫\", \"❄\", \"●\", \"\", \"\", \"\", \"\", \"\", \"×\"]};\nconst WORDS = {\"title\": \"Mall Madness\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"go_word\": \"Roll\", \"pos_label\": \"{name}: {n}\", \"cash_label\": \"{name}: ${n}\", \"items_label\": \"{name}: {n} to buy\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"deck_left\": \"Deck · {n}\", \"items_count\": \"{n} to buy\", \"shopping_list\": \"Your shopping list · {items}\", \"eliminated\": \"Out\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const date = mode === 'date';\n    const clue = mode === 'clue';\n    const careers = mode === 'careers';\n    const mall = mode === 'mall';\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat;\n    let options = active ? view.options : [];\n    let selected = active && key === previous?.key ? previous.selected : [null,null,null];\n    const picker = /^pick_([012])_([0-5])$/.exec(event);\n    if (active && clue && picker) {\n      const field = Number(picker[1]), choice = Number(picker[2]);\n      selected = selected.map((value,i)=>i===field ? value===choice ? null : choice : value);\n    }\n    const strings = {...WORDS,...state.strings};\n    const t = (key,args={}) => strings[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names = state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene = {labels:[],pieces:[],controls:[],targets:[],paths:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color='#f6eee5') => scene.labels.push({id,text,x,y,font_size,color});\n    const tile = (id,type,x,y,text,chosen=false) => scene.pieces.push({\n      id,type,board:'main',position:{x,y},text,selected:chosen,\n    });\n    const control = (id,label,move,disabled=false) => {\n      scene.controls.push({id,kind:'button',label,disabled});\n      if (move && !disabled) moves.set(id,move);\n    };\n    const select = (id,x,y,aria_label,move) => {\n      scene.targets.push({id,board:'main',position:{x,y},color:'#ffe7a665',aria_label,\n        hit_area:{x:-43,y:-24,width:86,height:48}});\n      if (move) moves.set(id,move);\n    };\n    const status = over ? view.winner != null ? t('wins',{name:names[view.winner]}) : t('draw') :\n      active ? t('your_move') : t('waiting_for',{name:names[view.seat]});\n    label('title',t('title'),25,18,31);\n    label('status',status,25,62,19,'#ccdad5');\n    names.forEach((name,i)=>{\n      const x=24+i%2*309,y=108+Math.floor(i/2)*48;\n      let detail;\n      if (date) detail=t('cards_label',{name,n:view.sizes[i]});\n      else if (careers) detail=t('score_label',{name,n:view.scores[i]});\n      else if (clue) detail=t('pos_label',{name,n:view.pos[i]})+(view.out[i] ? ' · '+t('eliminated') : '');\n      else detail=t('cash_label',{name,n:view.cash[i]});\n      if (mall) detail+=' · '+t('items_count',{n:view.left_counts[i]});\n      label('player_'+i,detail,x,y,16,i===view.seat && !over ? '#ffd893' : '#e8dfd3');\n      if (careers) label('career_'+i,view.st[i].map((n,j)=>['★','♥','●'][j]+' '+n).join('   '),x,y+21,14,'#ccdad5');\n    });\n\n    if (date) {\n      const items = t('cat_names').split('|');\n      view.hand.forEach((c,i)=>tile('card_'+i,'card_'+c,72+i%7*82,276+Math.floor(i/7)*75,BOARD.icons[c]));\n      label('stock',t('deck_left',{n:view.deck_left}),25,193,17,'#ebcd93');\n      options.forEach(move=>{\n        if (move.go) control('draw_card',t('draw_word'),move);\n        else control('date_'+move.date,t('date_label',{thing:items[move.date]}),move);\n      });\n    } else {\n      const cells = careers ? 20 : mall ? 16 : clue ? 12 : 32;\n      const columns = careers ? 5 : mall || clue ? 6 : 8;\n      const xStep = (mode === 'payday' ? 72 : 98);\n      const start = (640-xStep*(columns-1))/2;\n      const coordinates = i => {\n        const row=Math.floor(i/columns),col=i%columns;\n        return {x:start+(row%2===0?col:columns-1-col)*xStep,y:240+row*(clue ? 84 : 86)};\n      };\n      const points=Array.from({length:cells},(_,i)=>coordinates(i));\n      scene.paths.push({id:'route',points,color:'#d6cb9d',width:4});\n      const rooms = clue ? t('place_names').split('|') : [];\n      const suspects = clue ? t('who_names').split('|') : [];\n      const snacks = clue ? t('snack_names').split('|') : [];\n      const remember = new Set(clue ? view.seen : mall ? view.left : []);\n      for (const [i,{x,y}] of points.entries()) {\n        const known = mall && remember.has(i);\n        const highlight = clue && i%2===1;\n        const value = clue ? i%2===1 ? String(1+Math.floor(i/2)) : '·' :\n          i===0 ? '◆' : String(i);\n        tile('space_'+i,known||highlight?'highlight':'step',x,y,value,known);\n      }\n      view.pos.forEach((location,i)=>{\n        const {x,y}=coordinates(location);\n        if (!clue || !view.out[i]) tile('pawn_'+i,'pawn_'+i,x-23+i*15,y+28,String(i+1));\n      });\n      if (mall && view.left.length) {\n        label('list',t('shopping_list',{items:view.left.join(' · ')}),24,531,17,'#ebcd93');\n      }\n      if (clue) {\n        const fields = [suspects,snacks,rooms];\n        view.facts.forEach(([type,slot],i)=>label('fact_'+i,\n          type===3 ? t('here_fact') : t('not_fact',{thing:fields[type][slot]}),\n          24+(i%2)*309,431+Math.floor(i/2)*21,14,'#d5e1d7'));\n        options = options.filter(move=>move.go || move.accuse);\n        if (active) {\n          for (const [field,entries] of fields.entries()) {\n            for (const [i,value] of entries.entries()) {\n              const x=64+i*98,y=541+field*51;\n              tile('guess_'+field+'_'+i,'guess',x,y,String(i+1),selected[field]===i);\n              select('pick_'+field+'_'+i,x,y,value,null);\n              label('option_label_'+field+'_'+i,value,x-42,y+17,11);\n            }\n          }\n          const solution = options.find(move=>!move.go && move.accuse.every((value,i)=>value===selected[i]));\n          if (solution) control('accuse',t('accuse_label',\n            {who:suspects[selected[0]],snack:snacks[selected[1]],place:rooms[selected[2]]}),solution);\n        }\n      }\n      const roll = options.find(move=>move.go);\n      if (roll) control('roll',t('go_word'),roll);\n    }\n    const move = active ? moves.get(event) : null;\n    return {scene,local_state:{key,selected},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}

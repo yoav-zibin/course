@@ -1,0 +1,1247 @@
+{
+  "name": "Careers",
+  "description": "Careers: chase your own secret recipe for success — fame, love and money in your own proportions — around the board, first to a full success score.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Success comes in three flavours — Fame, Hearts and Money — and each player chases a different recipe, printed by their seat: the first player counts each Fame point six times, Hearts and Money twice each; the second counts Hearts six times; the third counts Money six times; the fourth counts Fame four times and the rest three times each. Everyone races to a success score of 240. The board is a loop of 20 spaces: every fourth space pays 3 Fame, the next 3 Hearts, the next 3 Money, and the fourth pays 1 of each. On your turn, roll, move, and collect what the space you land on pays. The first player to reach 240 wins at once. If 300 turns pass, the highest score wins, with a tie drawn.",
+  "ui_instructions": "The board shows each player's success score and space. A single button rolls.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Two empty scorecards set off around the board.",
+        "expected_state": {
+          "draw": false,
+          "over": false,
+          "plies": 1,
+          "pos": [
+            1,
+            0
+          ],
+          "seat": 1,
+          "st": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "draw": false,
+          "options": [],
+          "over": false,
+          "plies_left": 299,
+          "pos": [
+            1,
+            0
+          ],
+          "scores": [
+            6,
+            0
+          ],
+          "seat": 1,
+          "st": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 299,
+          "pos": [
+            1,
+            0
+          ],
+          "scores": [
+            6,
+            0
+          ],
+          "seat": 1,
+          "st": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "go": true
+        },
+        "name": "First roll",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "over": false,
+          "plies": 0,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "st": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 300,
+          "pos": [
+            0,
+            0
+          ],
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "st": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "draw": false,
+          "options": [],
+          "over": false,
+          "plies_left": 300,
+          "pos": [
+            0,
+            0
+          ],
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "st": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 30,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The same spaces have paid the two players very differently.",
+        "expected_state": {
+          "draw": false,
+          "over": false,
+          "plies": 1,
+          "pos": [
+            8,
+            12
+          ],
+          "seat": 1,
+          "st": [
+            [
+              15,
+              6,
+              3
+            ],
+            [
+              3,
+              15,
+              6
+            ]
+          ],
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "draw": false,
+          "options": [],
+          "over": false,
+          "plies_left": 299,
+          "pos": [
+            8,
+            12
+          ],
+          "scores": [
+            108,
+            108
+          ],
+          "seat": 1,
+          "st": [
+            [
+              15,
+              6,
+              3
+            ],
+            [
+              3,
+              15,
+              6
+            ]
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 299,
+          "pos": [
+            8,
+            12
+          ],
+          "scores": [
+            108,
+            108
+          ],
+          "seat": 1,
+          "st": [
+            [
+              15,
+              6,
+              3
+            ],
+            [
+              3,
+              15,
+              6
+            ]
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "go": true
+        },
+        "name": "Different recipes",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "over": false,
+          "plies": 0,
+          "pos": [
+            7,
+            12
+          ],
+          "seat": 0,
+          "st": [
+            [
+              12,
+              6,
+              3
+            ],
+            [
+              3,
+              15,
+              6
+            ]
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 300,
+          "pos": [
+            7,
+            12
+          ],
+          "scores": [
+            90,
+            108
+          ],
+          "seat": 0,
+          "st": [
+            [
+              12,
+              6,
+              3
+            ],
+            [
+              3,
+              15,
+              6
+            ]
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "draw": false,
+          "options": [],
+          "over": false,
+          "plies_left": 300,
+          "pos": [
+            7,
+            12
+          ],
+          "scores": [
+            90,
+            108
+          ],
+          "seat": 0,
+          "st": [
+            [
+              12,
+              6,
+              3
+            ],
+            [
+              3,
+              15,
+              6
+            ]
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "One more Fame space carries the leader's score past 240.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "draw": false,
+          "over": true,
+          "plies": 1,
+          "pos": [
+            0,
+            4
+          ],
+          "seat": 0,
+          "st": [
+            [
+              41,
+              0,
+              0
+            ],
+            [
+              10,
+              10,
+              10
+            ]
+          ],
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "draw": false,
+          "options": [],
+          "over": true,
+          "plies_left": 299,
+          "pos": [
+            0,
+            4
+          ],
+          "scores": [
+            246,
+            100
+          ],
+          "seat": 0,
+          "st": [
+            [
+              41,
+              0,
+              0
+            ],
+            [
+              10,
+              10,
+              10
+            ]
+          ],
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "options": [],
+          "over": true,
+          "plies_left": 299,
+          "pos": [
+            0,
+            4
+          ],
+          "scores": [
+            246,
+            100
+          ],
+          "seat": 0,
+          "st": [
+            [
+              41,
+              0,
+              0
+            ],
+            [
+              10,
+              10,
+              10
+            ]
+          ],
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "go": true
+        },
+        "name": "Success",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "over": false,
+          "plies": 0,
+          "pos": [
+            19,
+            4
+          ],
+          "seat": 0,
+          "st": [
+            [
+              38,
+              0,
+              0
+            ],
+            [
+              10,
+              10,
+              10
+            ]
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "options": [
+            {
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 300,
+          "pos": [
+            19,
+            4
+          ],
+          "scores": [
+            228,
+            100
+          ],
+          "seat": 0,
+          "st": [
+            [
+              38,
+              0,
+              0
+            ],
+            [
+              10,
+              10,
+              10
+            ]
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "draw": false,
+          "options": [],
+          "over": false,
+          "plies_left": 300,
+          "pos": [
+            19,
+            4
+          ],
+          "scores": [
+            228,
+            100
+          ],
+          "seat": 0,
+          "st": [
+            [
+              38,
+              0,
+              0
+            ],
+            [
+              10,
+              10,
+              10
+            ]
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "go": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "go"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "draw": {
+          "type": "boolean"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pos": {
+          "items": {
+            "maximum": 19,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "st": {
+          "items": {
+            "items": {
+              "maximum": 999,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "random_dice": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pos",
+        "st",
+        "seat",
+        "winner",
+        "over",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "draw": {
+          "type": "boolean"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "go": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "go"
+            ],
+            "type": "object"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies_left": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pos": {
+          "items": {
+            "maximum": 19,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "scores": {
+          "items": {
+            "maximum": 9999,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "st": {
+          "items": {
+            "items": {
+              "maximum": 999,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pos",
+        "st",
+        "scores",
+        "seat",
+        "your_seat",
+        "winner",
+        "winner_name",
+        "over",
+        "draw",
+        "plies_left",
+        "options"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Your recipe is not your neighbour's — the same space pays you differently.</p>",
+    "text": "Your recipe is not your neighbour's — the same space pays you differently."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#eef3ea\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#1e2b1e\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#7a4a8c\" opacity=\"0.55\"/><polygon points=\"800,180 885,380 1095,390 930,520 985,725 800,605 615,725 670,520 505,390 715,380\" opacity=\"0.8\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+    }
+  ],
+  "server_code": "\nconst BUDGET = 300;\nconst GOAL = 240;\nconst W = [[6, 2, 2], [2, 6, 2], [2, 2, 6], [4, 3, 3]];\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction spin(state, ctx, salt, n) {\n  if (state.random_dice) return Math.floor(ctx.random()*n);\n  const text = ctx.players.map((p) => p.id).join(\"|\") + \"|\" + state.plies + \"|\" + state.seat + salt;\n  return hashStr(text) % n;\n}\nfunction rewardOf(space) {\n  const kind = space % 4;\n  if (kind === 0) return [3, 0, 0];\n  if (kind === 1) return [0, 3, 0];\n  if (kind === 2) return [0, 0, 3];\n  return [1, 1, 1];\n}\nfunction scoreOf(state, seat) {\n  const w = W[seat];\n  const s = state.st[seat];\n  return s[0] * w[0] + s[1] * w[1] + s[2] * w[2];\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  return [{ go: true }];\n}\nfunction sameMove(a, b) { return a.go === b.go; }\nfunction finishScores(st, ctx) {\n  const scores = ctx.players.map((p, i) => scoreOf(st, i));\n  const top = Math.max(...scores);\n  const winners = scores.map((v, i) => (v === top ? i : -1)).filter((i) => i >= 0);\n  st.over = true;\n  if (winners.length > 1) {\n    st.draw = true;\n    return { state: st, turn: null, payouts: settle(null, ctx) };\n  }\n  st.winner = winners[0];\n  return { state: st, turn: null, payouts: settle(ctx.players[winners[0]].id, ctx) };\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { random_dice:true, pos: ctx.players.map(() => 0), st: ctx.players.map(() => [0, 0, 0]), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      pos: state.pos, st: state.st,\n      scores: ctx.players.map((p, i) => scoreOf(state, i)),\n      seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: yourSeat === state.seat ? legalMoves(state) : []\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    const die = spin(state, ctx, \"|careers\", 6) + 1;\n    st.plies = state.plies + 1;\n    st.pos[seat] = (st.pos[seat] + die) % 20;\n    const reward = rewardOf(st.pos[seat]);\n    for (let k = 0; k < 3; k++) st.st[seat][k] += reward[k];\n    if (scoreOf(st, seat) >= GOAL) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    st.seat = (seat + 1) % ctx.players.length;\n    if (st.plies >= BUDGET) return finishScores(st, ctx);\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) { return legalMoves(state)[0]; },\n  randomMove(state, playerId, ctx) { return legalMoves(state)[0]; }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "المهن",
+      "short_description": "المهن: اسعَ خلف وصفتك السرية للنجاح — الشهرة والحب والمال بنسبك الخاصة — حول اللوح، أول من يبلغ درجة نجاح كاملة.",
+      "game_logic_rules": "للنجاح ثلاث نكهات — الشهرة والقلوب والمال — وكل لاعب يسعى خلف وصفة مختلفة، مطبوعة حسب مقعده: فاللاعب الأول يحسب كل نقطة شهرة ست مرات، والقلوب والمال مرتين لكل؛ والثاني يحسب القلوب ست مرات؛ والثالث يحسب المال ست مرات؛ والرابع يحسب الشهرة أربع مرات والباقي ثلاث مرات لكل. ويتسابق الجميع نحو درجة نجاح قدرها 240. واللوح حلقة من 20 مربعاً: فكل مربع رابع يدفع 3 شهرة، والتالي 3 قلوب، والتالي 3 مال، والرابع يدفع 1 من كل. ففي دورك، ارمِ وتحرّك، واجمع ما يدفعه المربع الذي تنزل فيه. وأول لاعب يبلغ 240 يفوز فوراً. وإن مرّت 300 دور، فاز أعلى مجموع، والتعادل تعادل.",
+      "game_ui_rules": "يُظهر اللوح درجة نجاح كل لاعب ومربعه. وزر واحد يرمي.",
+      "tutorial_strings": {
+        "How to play": "كيفية اللعب",
+        "Your recipe is not your neighbour's — the same space pays you differently.": "وصفتك ليست وصفة جارك — فالمربع نفسه يدفع لك بشكل مختلف."
+      },
+      "client_strings": {
+        "draw": "إنه تعادل.",
+        "go_word": "ارمِ",
+        "pos_label": "{name}: {n}",
+        "score_label": "{name}: {n} نجاح",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "title": "المهن",
+        "waiting_for": "في انتظار {name}.",
+        "wins": "{name} يفوز!",
+        "your_move": "دورك.",
+        "deck_left": "الرزمة · {n}",
+        "items_count": "تبقّى {n} للشراء",
+        "shopping_list": "قائمة مشترياتك · {items}",
+        "eliminated": "خارج اللعب"
+      }
+    },
+    "de": {
+      "display_name": "Careers",
+      "short_description": "Careers: Jage dein eigenes geheimes Erfolgsrezept — Ruhm, Liebe und Geld in deinen eigenen Verhältnissen — um das Brett, als Erster zur vollen Erfolgszahl.",
+      "game_logic_rules": "Erfolg hat drei Geschmäcker — Ruhm, Herzen und Geld — und jeder Spieler jagt ein anderes Rezept, gedruckt nach seinem Sitz: Der erste Spieler zählt jeden Ruhmpunkt sechsmal, Herzen und Geld je zweimal; der zweite zählt Herzen sechsmal; der dritte zählt Geld sechsmal; der vierte zählt Ruhm viermal und den Rest je dreimal. Alle rennen auf eine Erfolgszahl von 240 zu. Das Brett ist eine Schleife aus 20 Feldern: Jedes vierte Feld zahlt 3 Ruhm, das nächste 3 Herzen, das nächste 3 Geld, und das vierte zahlt 1 von jedem. Würfle in deinem Zug, ziehe, und sammle, was das Feld zahlt, auf dem du landest. Wer zuerst 240 erreicht, gewinnt sofort. Vergehen 300 Züge, gewinnt die höchste Zahl, bei Gleichstand unentschieden.",
+      "game_ui_rules": "Das Brett zeigt die Erfolgszahl und das Feld jedes Spielers. Ein einziger Knopf würfelt.",
+      "tutorial_strings": {
+        "How to play": "So wird gespielt",
+        "Your recipe is not your neighbour's — the same space pays you differently.": "Dein Rezept ist nicht das deines Nachbarn — dasselbe Feld zahlt dir anders."
+      },
+      "client_strings": {
+        "draw": "Unentschieden.",
+        "go_word": "Würfeln",
+        "pos_label": "{name}: {n}",
+        "score_label": "{name}: {n} Erfolg",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "title": "Careers",
+        "waiting_for": "Warten auf {name}.",
+        "wins": "{name} gewinnt!",
+        "your_move": "Du bist dran.",
+        "deck_left": "Stapel · {n}",
+        "items_count": "{n} zu kaufen",
+        "shopping_list": "Deine Einkaufsliste · {items}",
+        "eliminated": "Ausgeschieden"
+      }
+    },
+    "es": {
+      "display_name": "Careers",
+      "short_description": "Careers: persigue tu propia receta secreta del éxito — fama, amor y dinero en tus propias proporciones — alrededor del tablero, el primero en lograr la puntuación completa.",
+      "game_logic_rules": "El éxito tiene tres sabores — Fama, Corazones y Dinero — y cada jugador persigue una receta distinta, impresa según su asiento: el primer jugador cuenta cada punto de Fama seis veces, y Corazones y Dinero dos veces cada uno; el segundo cuenta Corazones seis veces; el tercero cuenta Dinero seis veces; el cuarto cuenta Fama cuatro veces y el resto tres veces cada uno. Todos corren hacia una puntuación de éxito de 240. El tablero es un circuito de 20 casillas: cada cuarta casilla paga 3 de Fama, la siguiente 3 de Corazones, la siguiente 3 de Dinero, y la cuarta paga 1 de cada. En tu turno, tira, avanza, y recoge lo que paga la casilla en la que caes. El primer jugador en llegar a 240 gana al instante. Si pasan 300 turnos, gana la mayor puntuación, con un empate en tablas.",
+      "game_ui_rules": "El tablero muestra la puntuación de éxito y la casilla de cada jugador. Un solo botón tira.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "Your recipe is not your neighbour's — the same space pays you differently.": "Tu receta no es la de tu vecino — la misma casilla te paga distinto."
+      },
+      "client_strings": {
+        "draw": "Es un empate.",
+        "go_word": "Tirar",
+        "pos_label": "{name}: {n}",
+        "score_label": "{name}: {n} de éxito",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "title": "Careers",
+        "waiting_for": "Esperando a {name}.",
+        "wins": "¡{name} gana!",
+        "your_move": "Tu turno.",
+        "deck_left": "Mazo · {n}",
+        "items_count": "Faltan {n}",
+        "shopping_list": "Tu lista de compras · {items}",
+        "eliminated": "Fuera"
+      }
+    },
+    "fr": {
+      "display_name": "Careers",
+      "short_description": "Careers : poursuivez votre propre recette secrète du succès — gloire, amour et argent dans vos propres proportions — autour du plateau, le premier à un score de réussite complet.",
+      "game_logic_rules": "La réussite a trois saveurs — Gloire, Cœurs et Argent — et chaque joueur poursuit une recette différente, imprimée selon son siège : le premier joueur compte chaque point de Gloire six fois, les Cœurs et l'Argent deux fois chacun ; le deuxième compte les Cœurs six fois ; le troisième compte l'Argent six fois ; le quatrième compte la Gloire quatre fois et le reste trois fois chacun. Tout le monde court vers un score de réussite de 240. Le plateau est une boucle de 20 cases : chaque quatrième case paie 3 de Gloire, la suivante 3 de Cœurs, la suivante 3 d'Argent, et la quatrième paie 1 de chaque. À votre tour, lancez, avancez, et ramassez ce que paie la case où vous atterrissez. Le premier joueur à atteindre 240 gagne aussitôt. Si 300 tours passent, le plus haut score gagne, une égalité étant nulle.",
+      "game_ui_rules": "Le plateau montre le score de réussite et la case de chaque joueur. Un seul bouton lance.",
+      "tutorial_strings": {
+        "How to play": "Comment jouer",
+        "Your recipe is not your neighbour's — the same space pays you differently.": "Votre recette n'est pas celle de votre voisin — la même case vous paie différemment."
+      },
+      "client_strings": {
+        "draw": "Match nul.",
+        "go_word": "Lancer",
+        "pos_label": "{name} : {n}",
+        "score_label": "{name} : {n} de réussite",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "title": "Careers",
+        "waiting_for": "En attente de {name}.",
+        "wins": "{name} gagne !",
+        "your_move": "À vous de jouer.",
+        "deck_left": "Pioche · {n}",
+        "items_count": "{n} à acheter",
+        "shopping_list": "Votre liste d’achats · {items}",
+        "eliminated": "Éliminé"
+      }
+    },
+    "hi": {
+      "display_name": "करियर्स",
+      "short_description": "करियर्स: सफलता के अपने गुप्त नुस्खे — प्रसिद्धि, प्रेम और पैसा अपने अनुपात में — का पीछा बोर्ड के चारों ओर करें, पूर्ण सफलता अंक तक पहले पहुँचें।",
+      "game_logic_rules": "सफलता के तीन स्वाद हैं — प्रसिद्धि, दिल और पैसा — और हर खिलाड़ी एक अलग नुस्खा अपनाता है, उसकी सीट के अनुसार छपा हुआ: पहला खिलाड़ी हर प्रसिद्धि अंक को छह बार गिनता है, दिल और पैसे को दो-दो बार; दूसरा दिल को छह बार गिनता है; तीसरा पैसे को छह बार; चौथा प्रसिद्धि को चार बार और बाकी को तीन-तीन बार। हर कोई 240 के सफलता अंक की ओर दौड़ता है। बोर्ड 20 खानों का एक घेरा है: हर चौथा खाना 3 प्रसिद्धि देता है, अगला 3 दिल, अगला 3 पैसा, और चौथा हर एक का 1 देता है। अपनी बारी पर पासा फेंकें, बढ़ें, और जिस खाने पर उतरें वह जो देता है वह इकट्ठा करें। 240 तक पहले पहुँचने वाला तुरंत जीतता है। यदि 300 बारी बीत जाएँ, तो सबसे ऊँचा अंक जीतता है, बराबरी ड्रॉ होती है।",
+      "game_ui_rules": "बोर्ड हर खिलाड़ी का सफलता अंक और खाना दिखाता है। एक ही बटन फेंकता है।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "Your recipe is not your neighbour's — the same space pays you differently.": "आपका नुस्खा आपके पड़ोसी का नहीं है — वही खाना आपको अलग तरह से देता है।"
+      },
+      "client_strings": {
+        "draw": "यह बराबरी है।",
+        "go_word": "पासा फेंकें",
+        "pos_label": "{name}: {n}",
+        "score_label": "{name}: {n} सफलता",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "title": "करियर्स",
+        "waiting_for": "{name} की प्रतीक्षा है।",
+        "wins": "{name} जीता!",
+        "your_move": "आपकी बारी।",
+        "deck_left": "गड्डी · {n}",
+        "items_count": "{n} खरीदने हैं",
+        "shopping_list": "खरीदारी सूची · {items}",
+        "eliminated": "बाहर"
+      }
+    },
+    "pt": {
+      "display_name": "Careers",
+      "short_description": "Careers: persiga a sua própria receita secreta de sucesso — fama, amor e dinheiro nas suas próprias proporções — à volta do tabuleiro, o primeiro a atingir a pontuação completa.",
+      "game_logic_rules": "O sucesso tem três sabores — Fama, Corações e Dinheiro — e cada jogador persegue uma receita diferente, impressa pelo seu lugar: o primeiro jogador conta cada ponto de Fama seis vezes, Corações e Dinheiro duas vezes cada; o segundo conta Corações seis vezes; o terceiro conta Dinheiro seis vezes; o quarto conta Fama quatro vezes e o resto três vezes cada. Todos correm para uma pontuação de sucesso de 240. O tabuleiro é um circuito de 20 casas: cada quarta casa paga 3 de Fama, a seguinte 3 de Corações, a seguinte 3 de Dinheiro, e a quarta paga 1 de cada. Na sua vez, role, avance, e recolha o que a casa em que cai paga. O primeiro jogador a chegar a 240 vence de imediato. Se passarem 300 turnos, a maior pontuação vence, com um empate em empate.",
+      "game_ui_rules": "O tabuleiro mostra a pontuação de sucesso e a casa de cada jogador. Um único botão rola.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "Your recipe is not your neighbour's — the same space pays you differently.": "A sua receita não é a do seu vizinho — a mesma casa paga-lhe de forma diferente."
+      },
+      "client_strings": {
+        "draw": "É um empate.",
+        "go_word": "Rolar",
+        "pos_label": "{name}: {n}",
+        "score_label": "{name}: {n} de sucesso",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "title": "Careers",
+        "waiting_for": "Aguardando {name}.",
+        "wins": "{name} vence!",
+        "your_move": "Sua vez.",
+        "deck_left": "Baralho · {n}",
+        "items_count": "{n} para comprar",
+        "shopping_list": "Sua lista de compras · {items}",
+        "eliminated": "Eliminado"
+      }
+    },
+    "zh": {
+      "display_name": "事业人生",
+      "short_description": "事业人生：按你自己的成功秘方——名声、爱情与金钱按你的比例——绕着棋盘追逐，率先达到完整成功分。",
+      "game_logic_rules": "成功有三种滋味——名声、爱心和金钱——每位玩家追逐不同的秘方，按座位印定：第一位玩家每个名字分计六次，爱心和金钱各计两次；第二位爱心计六次；第三位金钱计六次；第四位名声计四次，其余各计三次。所有人朝着 240 的成功分竞速。棋盘是一个 20 格的环路：每四格中，第一格付 3 名声，下一格 3 爱心，再下一格 3 金钱，第四格各付 1。轮到你时，掷骰、前进，并收下你落到的格子所付的奖励。率先达到 240 的玩家立即获胜。若 300 个回合过去，最高分获胜，平手则平局。",
+      "game_ui_rules": "棋盘显示每位玩家的成功分和位置。一个按钮用于掷骰子。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "Your recipe is not your neighbour's — the same space pays you differently.": "你的秘方和邻座不同——同一格付给你的也不同。"
+      },
+      "client_strings": {
+        "draw": "平局。",
+        "go_word": "掷骰",
+        "pos_label": "{name}：{n}",
+        "score_label": "{name}：{n}成功分",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "title": "事业人生",
+        "waiting_for": "等待{name}。",
+        "wins": "{name}获胜！",
+        "your_move": "轮到你了。",
+        "deck_left": "牌堆 · {n}",
+        "items_count": "还需买 {n} 件",
+        "shopping_list": "购物清单 · {items}",
+        "eliminated": "出局"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-careers",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 640,
+      "height": 558
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 640,
+        "height": 558,
+        "color": "#294840",
+        "line_color": "#64827d"
+      },
+      {
+        "id": "status",
+        "kind": "zone",
+        "x": 13,
+        "y": 96,
+        "width": 614,
+        "height": 96,
+        "color": "#39584f",
+        "line_color": "#69827a"
+      }
+    ],
+    "piece_types": {
+      "step": {
+        "shape": "circle",
+        "width": 47,
+        "height": 47,
+        "color": "#74968e",
+        "font_size": 28,
+        "text_color": "#193843"
+      },
+      "highlight": {
+        "shape": "circle",
+        "width": 53,
+        "height": 53,
+        "color": "#edcb8e",
+        "font_size": 31,
+        "text_color": "#3d3a32"
+      },
+      "guess": {
+        "shape": "rect",
+        "width": 69,
+        "height": 42,
+        "color": "#547a78",
+        "font_size": 16,
+        "text_color": "#eadfc4"
+      },
+      "pawn_0": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#efcc8a",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "pawn_1": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#a6d5ef",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "pawn_2": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#d0bced",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "pawn_3": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#e6a89b",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "card_0": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#efcc8a",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_1": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#a6d5ef",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_2": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#d0bced",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_3": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#e6a89b",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_9": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#747e8f",
+        "font_size": 38,
+        "text_color": "#ece4d2"
+      }
+    },
+    "strings": {
+      "title": "Careers",
+      "your_move": "Your move.",
+      "waiting_for": "Waiting for {name}.",
+      "wins": "{name} wins!",
+      "go_word": "Roll",
+      "pos_label": "{name}: {n}",
+      "score_label": "{name}: {n} success",
+      "draw": "It's a draw.",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "deck_left": "Deck · {n}",
+      "items_count": "{n} to buy",
+      "shopping_list": "Your shopping list · {items}",
+      "eliminated": "Out"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"careers\", \"icons\": [\"☀\", \"♫\", \"❄\", \"●\", \"\", \"\", \"\", \"\", \"\", \"×\"]};\nconst WORDS = {\"title\": \"Careers\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"go_word\": \"Roll\", \"pos_label\": \"{name}: {n}\", \"score_label\": \"{name}: {n} success\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"deck_left\": \"Deck · {n}\", \"items_count\": \"{n} to buy\", \"shopping_list\": \"Your shopping list · {items}\", \"eliminated\": \"Out\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const date = mode === 'date';\n    const clue = mode === 'clue';\n    const careers = mode === 'careers';\n    const mall = mode === 'mall';\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat;\n    let options = active ? view.options : [];\n    let selected = active && key === previous?.key ? previous.selected : [null,null,null];\n    const picker = /^pick_([012])_([0-5])$/.exec(event);\n    if (active && clue && picker) {\n      const field = Number(picker[1]), choice = Number(picker[2]);\n      selected = selected.map((value,i)=>i===field ? value===choice ? null : choice : value);\n    }\n    const strings = {...WORDS,...state.strings};\n    const t = (key,args={}) => strings[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names = state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene = {labels:[],pieces:[],controls:[],targets:[],paths:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color='#f6eee5') => scene.labels.push({id,text,x,y,font_size,color});\n    const tile = (id,type,x,y,text,chosen=false) => scene.pieces.push({\n      id,type,board:'main',position:{x,y},text,selected:chosen,\n    });\n    const control = (id,label,move,disabled=false) => {\n      scene.controls.push({id,kind:'button',label,disabled});\n      if (move && !disabled) moves.set(id,move);\n    };\n    const select = (id,x,y,aria_label,move) => {\n      scene.targets.push({id,board:'main',position:{x,y},color:'#ffe7a665',aria_label,\n        hit_area:{x:-43,y:-24,width:86,height:48}});\n      if (move) moves.set(id,move);\n    };\n    const status = over ? view.winner != null ? t('wins',{name:names[view.winner]}) : t('draw') :\n      active ? t('your_move') : t('waiting_for',{name:names[view.seat]});\n    label('title',t('title'),25,18,31);\n    label('status',status,25,62,19,'#ccdad5');\n    names.forEach((name,i)=>{\n      const x=24+i%2*309,y=108+Math.floor(i/2)*48;\n      let detail;\n      if (date) detail=t('cards_label',{name,n:view.sizes[i]});\n      else if (careers) detail=t('score_label',{name,n:view.scores[i]});\n      else if (clue) detail=t('pos_label',{name,n:view.pos[i]})+(view.out[i] ? ' · '+t('eliminated') : '');\n      else detail=t('cash_label',{name,n:view.cash[i]});\n      if (mall) detail+=' · '+t('items_count',{n:view.left_counts[i]});\n      label('player_'+i,detail,x,y,16,i===view.seat && !over ? '#ffd893' : '#e8dfd3');\n      if (careers) label('career_'+i,view.st[i].map((n,j)=>['★','♥','●'][j]+' '+n).join('   '),x,y+21,14,'#ccdad5');\n    });\n\n    if (date) {\n      const items = t('cat_names').split('|');\n      view.hand.forEach((c,i)=>tile('card_'+i,'card_'+c,72+i%7*82,276+Math.floor(i/7)*75,BOARD.icons[c]));\n      label('stock',t('deck_left',{n:view.deck_left}),25,193,17,'#ebcd93');\n      options.forEach(move=>{\n        if (move.go) control('draw_card',t('draw_word'),move);\n        else control('date_'+move.date,t('date_label',{thing:items[move.date]}),move);\n      });\n    } else {\n      const cells = careers ? 20 : mall ? 16 : clue ? 12 : 32;\n      const columns = careers ? 5 : mall || clue ? 6 : 8;\n      const xStep = (mode === 'payday' ? 72 : 98);\n      const start = (640-xStep*(columns-1))/2;\n      const coordinates = i => {\n        const row=Math.floor(i/columns),col=i%columns;\n        return {x:start+(row%2===0?col:columns-1-col)*xStep,y:240+row*(clue ? 84 : 86)};\n      };\n      const points=Array.from({length:cells},(_,i)=>coordinates(i));\n      scene.paths.push({id:'route',points,color:'#d6cb9d',width:4});\n      const rooms = clue ? t('place_names').split('|') : [];\n      const suspects = clue ? t('who_names').split('|') : [];\n      const snacks = clue ? t('snack_names').split('|') : [];\n      const remember = new Set(clue ? view.seen : mall ? view.left : []);\n      for (const [i,{x,y}] of points.entries()) {\n        const known = mall && remember.has(i);\n        const highlight = clue && i%2===1;\n        const value = clue ? i%2===1 ? String(1+Math.floor(i/2)) : '·' :\n          i===0 ? '◆' : String(i);\n        tile('space_'+i,known||highlight?'highlight':'step',x,y,value,known);\n      }\n      view.pos.forEach((location,i)=>{\n        const {x,y}=coordinates(location);\n        if (!clue || !view.out[i]) tile('pawn_'+i,'pawn_'+i,x-23+i*15,y+28,String(i+1));\n      });\n      if (mall && view.left.length) {\n        label('list',t('shopping_list',{items:view.left.join(' · ')}),24,531,17,'#ebcd93');\n      }\n      if (clue) {\n        const fields = [suspects,snacks,rooms];\n        view.facts.forEach(([type,slot],i)=>label('fact_'+i,\n          type===3 ? t('here_fact') : t('not_fact',{thing:fields[type][slot]}),\n          24+(i%2)*309,431+Math.floor(i/2)*21,14,'#d5e1d7'));\n        options = options.filter(move=>move.go || move.accuse);\n        if (active) {\n          for (const [field,entries] of fields.entries()) {\n            for (const [i,value] of entries.entries()) {\n              const x=64+i*98,y=541+field*51;\n              tile('guess_'+field+'_'+i,'guess',x,y,String(i+1),selected[field]===i);\n              select('pick_'+field+'_'+i,x,y,value,null);\n              label('option_label_'+field+'_'+i,value,x-42,y+17,11);\n            }\n          }\n          const solution = options.find(move=>!move.go && move.accuse.every((value,i)=>value===selected[i]));\n          if (solution) control('accuse',t('accuse_label',\n            {who:suspects[selected[0]],snack:snacks[selected[1]],place:rooms[selected[2]]}),solution);\n        }\n      }\n      const roll = options.find(move=>move.go);\n      if (roll) control('roll',t('go_word'),roll);\n    }\n    const move = active ? moves.get(event) : null;\n    return {scene,local_state:{key,selected},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}

@@ -1,0 +1,4239 @@
+{
+  "name": "Clue Jr.",
+  "description": "Clue Jr.: someone sneaked the snack — roll around the house, peek at the clue in each room, and be first to name who, what and where.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "The case is set: one of three children (Alex, Blair or Casey) took one of four snacks (the cake, the pie, the cookies or the pudding) in one of six rooms. On your turn, roll and move that many spaces around the twelve-space house. Land on a room space and you privately learn that room's clue — each clue rules out one wrong answer, and the room where it happened holds crumbs instead. Once you think you know, accuse on your turn instead of rolling, naming the child, the snack and the room: right, and you win at once; wrong, and you are out of the game, though your pawn stays put. The clues between them name every wrong answer, so a full tour solves the case. If everyone else is out, the last detective wins. If 300 turns pass, the game is drawn.",
+  "ui_instructions": "The board line shows each detective's space, and below it your own clues — only you can see them. One button rolls; the rest accuse, one for every possible answer.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The detectives set off around the house.",
+        "expected_state": {
+          "draw": false,
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies": 1,
+          "pos": [
+            3,
+            0
+          ],
+          "seat": 1,
+          "seen": [
+            [
+              1
+            ],
+            []
+          ],
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "draw": false,
+          "facts": [
+            [
+              0,
+              1
+            ]
+          ],
+          "options": [],
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies_left": 299,
+          "pos": [
+            3,
+            0
+          ],
+          "seat": 1,
+          "seen": [
+            1
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "facts": [],
+          "options": [
+            {
+              "accuse": [
+                -1,
+                -1,
+                -1
+              ],
+              "go": true
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                5
+              ],
+              "go": false
+            }
+          ],
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies_left": 299,
+          "pos": [
+            3,
+            0
+          ],
+          "seat": 1,
+          "seen": [],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "accuse": [
+            -1,
+            -1,
+            -1
+          ],
+          "go": true
+        },
+        "name": "First roll",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies": 0,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "seen": [
+            [],
+            []
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "facts": [],
+          "options": [
+            {
+              "accuse": [
+                -1,
+                -1,
+                -1
+              ],
+              "go": true
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                5
+              ],
+              "go": false
+            }
+          ],
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies_left": 300,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "seen": [],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "draw": false,
+          "facts": [],
+          "options": [],
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies_left": 300,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "seen": [],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The roll carries the detective onward, gathering what the rooms will tell.",
+        "expected_state": {
+          "draw": false,
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies": 1,
+          "pos": [
+            2,
+            4
+          ],
+          "seat": 1,
+          "seen": [
+            [
+              0,
+              2
+            ],
+            []
+          ],
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "draw": false,
+          "facts": [
+            [
+              3,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "options": [],
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies_left": 299,
+          "pos": [
+            2,
+            4
+          ],
+          "seat": 1,
+          "seen": [
+            0,
+            2
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "facts": [],
+          "options": [
+            {
+              "accuse": [
+                -1,
+                -1,
+                -1
+              ],
+              "go": true
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                5
+              ],
+              "go": false
+            }
+          ],
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies_left": 299,
+          "pos": [
+            2,
+            4
+          ],
+          "seat": 1,
+          "seen": [],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "accuse": [
+            -1,
+            -1,
+            -1
+          ],
+          "go": true
+        },
+        "name": "Another clue",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies": 0,
+          "pos": [
+            11,
+            4
+          ],
+          "seat": 0,
+          "seen": [
+            [
+              0,
+              2
+            ],
+            []
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "facts": [
+            [
+              3,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "options": [
+            {
+              "accuse": [
+                -1,
+                -1,
+                -1
+              ],
+              "go": true
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                5
+              ],
+              "go": false
+            }
+          ],
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies_left": 300,
+          "pos": [
+            11,
+            4
+          ],
+          "seat": 0,
+          "seen": [
+            0,
+            2
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "draw": false,
+          "facts": [],
+          "options": [],
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies_left": 300,
+          "pos": [
+            11,
+            4
+          ],
+          "seat": 0,
+          "seen": [],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 40,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Every clue collected, the detective names who, what and where — and is right.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "draw": false,
+          "out": [
+            false,
+            false
+          ],
+          "over": true,
+          "plies": 1,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 1,
+          "seen": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            []
+          ],
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "draw": false,
+          "facts": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "options": [],
+          "out": [
+            false,
+            false
+          ],
+          "over": true,
+          "plies_left": 299,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 1,
+          "seen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "facts": [],
+          "options": [],
+          "out": [
+            false,
+            false
+          ],
+          "over": true,
+          "plies_left": 299,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 1,
+          "seen": [],
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "accuse": [
+            0,
+            3,
+            0
+          ],
+          "go": false
+        },
+        "name": "The accusation",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies": 0,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "seen": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            []
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "facts": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "options": [
+            {
+              "accuse": [
+                -1,
+                -1,
+                -1
+              ],
+              "go": true
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                0,
+                3,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                1,
+                3,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                0,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                1,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                2,
+                5
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                0
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                1
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                2
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                3
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                4
+              ],
+              "go": false
+            },
+            {
+              "accuse": [
+                2,
+                3,
+                5
+              ],
+              "go": false
+            }
+          ],
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies_left": 300,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "seen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "draw": false,
+          "facts": [],
+          "options": [],
+          "out": [
+            false,
+            false
+          ],
+          "over": false,
+          "plies_left": 300,
+          "pos": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "seen": [],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "accuse": {
+          "items": {
+            "maximum": 5,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "go": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "go",
+        "accuse"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "draw": {
+          "type": "boolean"
+        },
+        "out": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pos": {
+          "items": {
+            "maximum": 11,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seen": {
+          "items": {
+            "items": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 6,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "random_dice": {
+          "type": "boolean"
+        },
+        "mystery": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            }
+          ]
+        }
+      },
+      "required": [
+        "pos",
+        "seen",
+        "out",
+        "seat",
+        "winner",
+        "over",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "draw": {
+          "type": "boolean"
+        },
+        "facts": {
+          "items": {
+            "items": {
+              "maximum": 6,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "accuse": {
+                "items": {
+                  "maximum": 5,
+                  "minimum": -1,
+                  "type": "integer"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "go": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "go",
+              "accuse"
+            ],
+            "type": "object"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "out": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies_left": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pos": {
+          "items": {
+            "maximum": 11,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seen": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pos",
+        "facts",
+        "seen",
+        "out",
+        "seat",
+        "your_seat",
+        "winner",
+        "winner_name",
+        "over",
+        "draw",
+        "plies_left",
+        "options"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>A wrong accusation ends your game — be sure before you speak.</p>",
+    "text": "A wrong accusation ends your game — be sure before you speak."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#f6f1e7\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#26221a\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#7a4a8c\" opacity=\"0.55\"/><polygon points=\"800,180 885,380 1095,390 930,520 985,725 800,605 615,725 670,520 505,390 715,380\" opacity=\"0.8\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#7a4a8c\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#7a4a8c\"/></svg>"
+    }
+  ],
+  "server_code": "\nconst BUDGET = 300;\nconst ROOMS = [1, 3, 5, 7, 9, 11];\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction spin(state, ctx, salt, n) {\n  if (state.random_dice) return Math.floor(ctx.random()*n);\n  const text = ctx.players.map((p) => p.id).join(\"|\") + \"|\" + state.plies + \"|\" + state.seat + salt;\n  return hashStr(text) % n;\n}\nfunction solution(ctx, state) {\n  if (state.mystery) return state.mystery;\n  const base = ctx.players.map((p) => p.id).join(\"|\");\n  return [hashStr(base + \"|who\") % 3, hashStr(base + \"|snack\") % 4, hashStr(base + \"|where\") % 6];\n}\nfunction clues(ctx, state) {\n  const sol = solution(ctx,state);\n  const nonwho = [0, 1, 2].filter((w) => w !== sol[0]);\n  const nonsnack = [0, 1, 2, 3].filter((s) => s !== sol[1]);\n  const facts = [[0, nonwho[0]], [1, nonsnack[0]], [0, nonwho[1]], [1, nonsnack[1]], [1, nonsnack[2]]];\n  const out = [];\n  let k = 0;\n  for (let room = 0; room < 6; room++) {\n    if (room === sol[2]) out.push([3, room]);\n    else { out.push(facts[k]); k++; }\n  }\n  return out;\n}\nfunction nextSeat(state, ctx) {\n  const n = ctx.players.length;\n  for (let step = 1; step <= n; step++) {\n    const cand = (state.seat + step) % n;\n    if (!state.out[cand]) return cand;\n  }\n  return state.seat;\n}\nfunction legalMoves(state) {\n  if (state.over || state.out[state.seat]) return [];\n  const moves = [{ go: true, accuse: [-1, -1, -1] }];\n  for (let w = 0; w < 3; w++) for (let s = 0; s < 4; s++) for (let p = 0; p < 6; p++) {\n    moves.push({ go: false, accuse: [w, s, p] });\n  }\n  return moves;\n}\nfunction sameMove(a, b) {\n  return a.go === b.go && a.accuse.length === b.accuse.length && a.accuse.every((v, i) => v === b.accuse[i]);\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { random_dice:true, mystery:[3,4,6].map(n=>Math.floor(ctx.random()*n)), pos: ctx.players.map(() => 0), seen: ctx.players.map(() => []), out: ctx.players.map(() => false), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    const all = clues(ctx,state);\n    const facts = yourSeat >= 0 ? state.seen[yourSeat].map((r) => all[r]) : [];\n    return {\n      pos: state.pos, facts, seen: yourSeat >= 0 ? state.seen[yourSeat] : [], out: state.out,\n      seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: yourSeat === state.seat ? legalMoves(state) : []\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    const dieRoll = spin(state, ctx, \"|clue\", 6) + 1;\n    st.plies = state.plies + 1;\n    if (!move.go) {\n      const sol = solution(ctx,state);\n      if (move.accuse.every((v, i) => v === sol[i])) {\n        st.winner = seat;\n        st.over = true;\n        st.seat = nextSeat(st, ctx);\n        return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n      }\n      st.out[seat] = true;\n    } else {\n      st.pos[seat] = (st.pos[seat] + dieRoll) % 12;\n      const room = ROOMS.indexOf(st.pos[seat]);\n      if (room >= 0 && !st.seen[seat].includes(room)) {\n        st.seen[seat].push(room);\n        st.seen[seat].sort((a, b) => a - b);\n      }\n    }\n    st.seat = nextSeat(st, ctx);\n    const alive = ctx.players.map((p, i) => i).filter((i) => !st.out[i]);\n    if (alive.length === 1 && ctx.players.length > 1 && st.out.some(Boolean)) {\n      st.winner = alive[0];\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[alive[0]].id, ctx) };\n    }\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    const seen = clues(ctx,state);\n    const known = state.seen[state.seat].map(room=>seen[room]);\n    const candidates = opts.filter(move=>!move.go && known.every(([field,value]) =>\n      field === 3 ? move.accuse[2] === value : move.accuse[field] !== value));\n    return candidates.length === 1 ? candidates[0] : opts[0];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "المحقق الصغير",
+      "short_description": "المحقق الصغير: أحدهم خطف الحلوى — تجوّل في المنزل، والقِ نظرة على دليل كل غرفة، وكن أول من يسمي من وماذا وأين.",
+      "game_logic_rules": "القضية محددة: أحد ثلاثة أطفال (أليكس أو بلير أو كيسي) أخذ إحدى أربع حلويات (الكعكة أو الفطيرة أو البسكويت أو البودينغ) في إحدى ست غرف. في دورك، ارمِ وتحرّك بذلك العدد من المربعات في منزل من اثني عشر مربعاً. فإذا نزلت على مربع غرفة تعلّمت دليل تلك الغرفة سراً — وكل دليل يستبعد إجابة خاطئة، والغرفة التي حدث فيها الأمر تحوي فتاتاً بدلاً من ذلك. ومتى ظننت أنك تعرف، اتهِّم في دورك بدل الرمي، مسمياً الطفل والحلوى والغرفة: صحّ، فزت فوراً؛ وأخطأت، خرجت من اللعبة، وإن بقي بيدقك مكانه. والأدلة مجتمعة تسمي كل إجابة خاطئة، فالجولة الكاملة تحل القضية. وإن خرج الجميع عداك، فاز المحقق الأخير. وإن مرّت 300 دور، تعادلت المباراة.",
+      "game_ui_rules": "يُظهر سطر اللوحة مربع كل محقق، وتحته أدلّتك الخاصة — وحدك تراها. وزر واحد يرمي؛ والبقية تتّهم، واحد لكل إجابة ممكنة.",
+      "tutorial_strings": {
+        "A wrong accusation ends your game — be sure before you speak.": "الاتهام الخاطئ ينهي لعبتك — تأكد قبل أن تتكلم.",
+        "How to play": "كيفية اللعب"
+      },
+      "client_strings": {
+        "accuse_label": "اتهِّم {who}، {snack}، {place}",
+        "draw": "إنه تعادل.",
+        "go_word": "ارمِ",
+        "here_fact": "الفتات هنا — هذا هو المكان!",
+        "not_fact": "لم يكن {thing}",
+        "place_names": "المطبخ|الحديقة|المكتبة|الشرفة|العلية|القبو",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "snack_names": "الكعكة|الفطيرة|البسكويت|البودينغ",
+        "title": "المحقق الصغير",
+        "waiting_for": "في انتظار {name}.",
+        "who_names": "أليكس|بلير|كيسي",
+        "wins": "{name} يفوز!",
+        "your_move": "دورك.",
+        "deck_left": "الرزمة · {n}",
+        "items_count": "تبقّى {n} للشراء",
+        "shopping_list": "قائمة مشترياتك · {items}",
+        "eliminated": "خارج اللعب"
+      }
+    },
+    "de": {
+      "display_name": "Clue Jr.",
+      "short_description": "Clue Jr.: Jemand hat den Snack stibitzt — würfle durchs Haus, schaue dir den Hinweis in jedem Raum an und nenne als Erster wer, was und wo.",
+      "game_logic_rules": "Der Fall steht fest: Eines von drei Kindern (Alex, Blair oder Casey) nahm einen von vier Snacks (den Kuchen, die Torte, die Kekse oder den Pudding) in einem von sechs Räumen. Würfle in deinem Zug und ziehe so viele Felder durch das Zwölf-Felder-Haus. Landest du auf einem Raumfeld, erfährst du privat den Hinweis dieses Raums — jeder Hinweis schließt eine falsche Antwort aus, und der Raum, in dem es geschah, hält stattdessen Krümel. Sobald du es zu wissen glaubst, klage in deinem Zug statt zu würfeln an und nenne das Kind, den Snack und den Raum: richtig, und du gewinnst sofort; falsch, und du bist aus dem Spiel, obwohl deine Figur stehen bleibt. Die Hinweise nennen zusammen jede falsche Antwort, also löst eine volle Tour den Fall. Sind alle anderen draußen, gewinnt der letzte Detektiv. Vergehen 300 Züge, ist die Partie unentschieden.",
+      "game_ui_rules": "Die Brettzeile zeigt das Feld jedes Detektivs und darunter deine eigenen Hinweise — nur du kannst sie sehen. Ein Knopf würfelt; die übrigen klagen an, einer für jede mögliche Antwort.",
+      "tutorial_strings": {
+        "A wrong accusation ends your game — be sure before you speak.": "Eine falsche Anschuldigung beendet dein Spiel — sei sicher, bevor du sprichst.",
+        "How to play": "So wird gespielt"
+      },
+      "client_strings": {
+        "accuse_label": "{who}, {snack}, {place} beschuldigen",
+        "draw": "Unentschieden.",
+        "go_word": "Würfeln",
+        "here_fact": "Die Krümel sind hier — das ist der Ort!",
+        "not_fact": "Es war nicht {thing}",
+        "place_names": "die Küche|der Garten|die Bibliothek|die Veranda|der Dachboden|der Keller",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "snack_names": "der Kuchen|die Torte|die Kekse|der Pudding",
+        "title": "Clue Jr.",
+        "waiting_for": "Warten auf {name}.",
+        "who_names": "Alex|Blair|Casey",
+        "wins": "{name} gewinnt!",
+        "your_move": "Du bist dran.",
+        "deck_left": "Stapel · {n}",
+        "items_count": "{n} zu kaufen",
+        "shopping_list": "Deine Einkaufsliste · {items}",
+        "eliminated": "Ausgeschieden"
+      }
+    },
+    "es": {
+      "display_name": "Clue Jr.",
+      "short_description": "Clue Jr.: alguien se llevó el dulce — rueda por la casa, mira la pista de cada habitación, y sé el primero en nombrar quién, qué y dónde.",
+      "game_logic_rules": "El caso está fijado: uno de tres niños (Alex, Blair o Casey) se llevó uno de cuatro dulces (el pastel, la tarta, las galletas o el pudín) en una de seis habitaciones. En tu turno, tira y avanza tantas casillas por la casa de doce casillas. Si caes en una casilla de habitación, aprendes en privado la pista de esa habitación — cada pista descarta una respuesta equivocada, y la habitación donde ocurrió guarda migas en su lugar. Cuando creas saberlo, acusa en tu turno en vez de tirar, nombrando al niño, el dulce y la habitación: aciertas y ganas al instante; fallas y quedas fuera del juego, aunque tu peón se queda donde está. Las pistas entre todas nombran cada respuesta equivocada, así que una vuelta completa resuelve el caso. Si todos los demás están fuera, gana el último detective. Si pasan 300 turnos, la partida es tablas.",
+      "game_ui_rules": "La línea del tablero muestra la casilla de cada detective, y bajo ella tus propias pistas — solo tú puedes verlas. Un botón tira; el resto acusa, uno por cada respuesta posible.",
+      "tutorial_strings": {
+        "A wrong accusation ends your game — be sure before you speak.": "Una acusación equivocada termina tu partida — asegúrate antes de hablar.",
+        "How to play": "Cómo jugar"
+      },
+      "client_strings": {
+        "accuse_label": "Acusar a {who}, {snack}, {place}",
+        "draw": "Es un empate.",
+        "go_word": "Tirar",
+        "here_fact": "Las migas están aquí — ¡este es el lugar!",
+        "not_fact": "No fue {thing}",
+        "place_names": "la cocina|el jardín|la biblioteca|el porche|el ático|el sótano",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "snack_names": "el pastel|la tarta|las galletas|el pudín",
+        "title": "Clue Jr.",
+        "waiting_for": "Esperando a {name}.",
+        "who_names": "Alex|Blair|Casey",
+        "wins": "¡{name} gana!",
+        "your_move": "Tu turno.",
+        "deck_left": "Mazo · {n}",
+        "items_count": "Faltan {n}",
+        "shopping_list": "Tu lista de compras · {items}",
+        "eliminated": "Fuera"
+      }
+    },
+    "fr": {
+      "display_name": "Clue Jr.",
+      "short_description": "Clue Jr. : quelqu'un a chipé le goûter — parcourez la maison, regardez l'indice de chaque pièce, et soyez le premier à nommer qui, quoi et où.",
+      "game_logic_rules": "L'affaire est fixée : l'un de trois enfants (Alex, Blair ou Casey) a pris l'un de quatre goûters (le gâteau, la tarte, les biscuits ou le pudding) dans l'une de six pièces. À votre tour, lancez et avancez d'autant de cases dans la maison de douze cases. Atterrissez sur une case de pièce et vous apprenez en privé l'indice de cette pièce — chaque indice écarte une mauvaise réponse, et la pièce où c'est arrivé contient plutôt des miettes. Quand vous pensez savoir, accusez à votre tour au lieu de lancer, en nommant l'enfant, le goûter et la pièce : juste, et vous gagnez aussitôt ; faux, et vous êtes hors du jeu, bien que votre pion reste en place. Les indices nomment entre eux chaque mauvaise réponse, donc un tour complet résout l'affaire. Si tous les autres sont dehors, le dernier détective gagne. Si 300 tours passent, la partie est nulle.",
+      "game_ui_rules": "La ligne du plateau montre la case de chaque détective, et en dessous vos propres indices — vous seul pouvez les voir. Un bouton lance ; les autres accusent, un pour chaque réponse possible.",
+      "tutorial_strings": {
+        "A wrong accusation ends your game — be sure before you speak.": "Une fausse accusation termine votre partie — soyez sûr avant de parler.",
+        "How to play": "Comment jouer"
+      },
+      "client_strings": {
+        "accuse_label": "Accuser {who}, {snack}, {place}",
+        "draw": "Match nul.",
+        "go_word": "Lancer",
+        "here_fact": "Les miettes sont ici — c'est bien l'endroit !",
+        "not_fact": "Ce n'était pas {thing}",
+        "place_names": "la cuisine|le jardin|la bibliothèque|la véranda|le grenier|la cave",
+        "pos_label": "{name} : {n}",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "snack_names": "le gâteau|la tarte|les biscuits|le pudding",
+        "title": "Clue Jr.",
+        "waiting_for": "En attente de {name}.",
+        "who_names": "Alex|Blair|Casey",
+        "wins": "{name} gagne !",
+        "your_move": "À vous de jouer.",
+        "deck_left": "Pioche · {n}",
+        "items_count": "{n} à acheter",
+        "shopping_list": "Votre liste d’achats · {items}",
+        "eliminated": "Éliminé"
+      }
+    },
+    "hi": {
+      "display_name": "क्लू जूनियर",
+      "short_description": "क्लू जूनियर: किसी ने नाश्ता चुराया — घर में घूमें, हर कमरे का सुराग देखें, और सबसे पहले बताएँ कौन, क्या और कहाँ।",
+      "game_logic_rules": "मुकदमा तय है: तीन बच्चों (एलेक्स, ब्लेयर या केसी) में से एक ने छह कमरों में से एक में चार नाश्तों (केक, पाई, कुकीज़ या पुडिंग) में से एक लिया। अपनी बारी पर पासा फेंकें और बारह-खाने वाले घर में उतने खाने आगे बढ़ें। कमरे के खाने पर उतरने पर आपको उस कमरे का सुराग निजी तौर पर मिलता है — हर सुराग एक गलत उत्तर काटता है, और जहाँ घटना हुई वह कमरा बजाय इसके टुकड़े रखता है। जब आपको लगता हो कि आप जानते हैं, तो फेंकने के बजाय अपनी बारी पर आरोप लगाएँ, बच्चे, नाश्ते और कमरे का नाम लेकर: सही, तो आप तुरंत जीतते हैं; गलत, तो आप खेल से बाहर हो जाते हैं, हालांकि आपका मोहरा अपनी जगह रहता है। सुराग मिलकर हर गलत उत्तर का नाम लेते हैं, इसलिए पूरा चक्कर मुकदमा सुलझा देता है। यदि बाकी सब बाहर हों, तो अंतिम जासूस जीतता है। यदि 300 बारी बीत जाएँ, तो खेल ड्रॉ होता है।",
+      "game_ui_rules": "बोर्ड पंक्ति हर जासूस का खाना दिखाती है, और उसके नीचे आपके अपने सुराग — केवल आप उन्हें देख सकते हैं। एक बटन फेंकता है; बाकी आरोप लगाते हैं, हर संभावित उत्तर के लिए एक।",
+      "tutorial_strings": {
+        "A wrong accusation ends your game — be sure before you speak.": "गलत आरोप आपका खेल खत्म करता है — बोलने से पहले पक्का करें।",
+        "How to play": "कैसे खेलें"
+      },
+      "client_strings": {
+        "accuse_label": "{who}, {snack}, {place} पर आरोप लगाएँ",
+        "draw": "यह बराबरी है।",
+        "go_word": "पासा फेंकें",
+        "here_fact": "टुकड़े यहाँ हैं — यही वह जगह है!",
+        "not_fact": "वह {thing} नहीं था",
+        "place_names": "रसोई|बगीचा|पुस्तकालय|बरामदा|अटारी|तहखाना",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "snack_names": "केक|पाई|कुकीज़|पुडिंग",
+        "title": "क्लू जूनियर",
+        "waiting_for": "{name} की प्रतीक्षा है।",
+        "who_names": "एलेक्स|ब्लेयर|केसी",
+        "wins": "{name} जीता!",
+        "your_move": "आपकी बारी।",
+        "deck_left": "गड्डी · {n}",
+        "items_count": "{n} खरीदने हैं",
+        "shopping_list": "खरीदारी सूची · {items}",
+        "eliminated": "बाहर"
+      }
+    },
+    "pt": {
+      "display_name": "Clue Jr.",
+      "short_description": "Clue Jr.: alguém surripiou o lanche — role pela casa, espreite a pista de cada sala, e seja o primeiro a nomear quem, o quê e onde.",
+      "game_logic_rules": "O caso está definido: uma de três crianças (Alex, Blair ou Casey) tirou um de quatro lanches (o bolo, a tarte, os biscoitos ou o pudim) numa de seis salas. Na sua vez, role e avance esse número de casas pela casa de doze casas. Se cair numa casa de sala, aprende em privado a pista dessa sala — cada pista elimina uma resposta errada, e a sala onde aconteceu guarda migalhas. Quando achar que sabe, acuse na sua vez em vez de rolar, nomeando a criança, o lanche e a sala: certo, e vence de imediato; errado, e fica fora do jogo, embora o seu peão fique onde está. As pistas entre si nomeiam cada resposta errada, por isso uma volta completa resolve o caso. Se todos os outros estiverem fora, ganha o último detetive. Se passarem 300 turnos, o jogo é empate.",
+      "game_ui_rules": "A linha do tabuleiro mostra a casa de cada detetive, e abaixo dela as suas próprias pistas — só você as pode ver. Um botão rola; os restantes acusam, um por cada resposta possível.",
+      "tutorial_strings": {
+        "A wrong accusation ends your game — be sure before you speak.": "Uma acusação errada termina o seu jogo — tenha a certeza antes de falar.",
+        "How to play": "Como jogar"
+      },
+      "client_strings": {
+        "accuse_label": "Acusar {who}, {snack}, {place}",
+        "draw": "É um empate.",
+        "go_word": "Rolar",
+        "here_fact": "As migalhas estão aqui — é este o lugar!",
+        "not_fact": "Não foi {thing}",
+        "place_names": "a cozinha|o jardim|a biblioteca|o alpendre|o sótão|a cave",
+        "pos_label": "{name}: {n}",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "snack_names": "o bolo|a tarte|os biscoitos|o pudim",
+        "title": "Clue Jr.",
+        "waiting_for": "Aguardando {name}.",
+        "who_names": "Alex|Blair|Casey",
+        "wins": "{name} vence!",
+        "your_move": "Sua vez.",
+        "deck_left": "Baralho · {n}",
+        "items_count": "{n} para comprar",
+        "shopping_list": "Sua lista de compras · {items}",
+        "eliminated": "Eliminado"
+      }
+    },
+    "zh": {
+      "display_name": "妙探小子",
+      "short_description": "妙探小子：有人偷吃了点心——在房子里掷骰前进，查看每个房间的线索，率先说出谁、什么、在哪里。",
+      "game_logic_rules": "案件已定：三个孩子（阿力、小贝、小凯）中的一个，在六个房间中的一个拿走了四种点心（蛋糕、派、饼干、布丁）中的一种。轮到你时，掷骰子并在这座十二格的房子里前进相应格数。落在房间格上，你就能私下得知该房间的线索——每条线索排除一个错误答案，而案发房间则留有碎屑。当你自认知道答案时，在你的回合中不掷骰子而是指认，说出孩子、点心和房间：正确则立即获胜；错误则你被淘汰出局，但你的棋子留在原地。所有线索合起来能指出每个错误答案，因此完整走一圈即可破案。若其他人都被淘汰，最后的侦探获胜。若 300 个回合过去，则平局。",
+      "game_ui_rules": "棋盘行显示每位侦探的位置，下方是你自己的线索——只有你能看到。一个按钮用于掷骰子；其余按钮用于指认，涵盖每一种可能的答案。",
+      "tutorial_strings": {
+        "A wrong accusation ends your game — be sure before you speak.": "错误的指认会让你出局——开口前务必确定。",
+        "How to play": "玩法"
+      },
+      "client_strings": {
+        "accuse_label": "指认{who}、{snack}、{place}",
+        "draw": "平局。",
+        "go_word": "掷骰",
+        "here_fact": "碎屑在这里——就是这个地方！",
+        "not_fact": "不是{thing}",
+        "place_names": "厨房|花园|图书室|门廊|阁楼|地窖",
+        "pos_label": "{name}：{n}",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "snack_names": "蛋糕|派|饼干|布丁",
+        "title": "妙探小子",
+        "waiting_for": "等待{name}。",
+        "who_names": "阿力|小贝|小凯",
+        "wins": "{name}获胜！",
+        "your_move": "轮到你了。",
+        "deck_left": "牌堆 · {n}",
+        "items_count": "还需买 {n} 件",
+        "shopping_list": "购物清单 · {items}",
+        "eliminated": "出局"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-clue_jr",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 640,
+      "height": 698
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 640,
+        "height": 698,
+        "color": "#294840",
+        "line_color": "#64827d"
+      },
+      {
+        "id": "status",
+        "kind": "zone",
+        "x": 13,
+        "y": 96,
+        "width": 614,
+        "height": 96,
+        "color": "#39584f",
+        "line_color": "#69827a"
+      }
+    ],
+    "piece_types": {
+      "step": {
+        "shape": "circle",
+        "width": 47,
+        "height": 47,
+        "color": "#74968e",
+        "font_size": 28,
+        "text_color": "#193843"
+      },
+      "highlight": {
+        "shape": "circle",
+        "width": 53,
+        "height": 53,
+        "color": "#edcb8e",
+        "font_size": 31,
+        "text_color": "#3d3a32"
+      },
+      "guess": {
+        "shape": "rect",
+        "width": 69,
+        "height": 42,
+        "color": "#547a78",
+        "font_size": 16,
+        "text_color": "#eadfc4"
+      },
+      "pawn_0": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#efcc8a",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "pawn_1": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#a6d5ef",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "pawn_2": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#d0bced",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "pawn_3": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#e6a89b",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "card_0": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#efcc8a",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_1": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#a6d5ef",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_2": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#d0bced",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_3": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#e6a89b",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_9": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#747e8f",
+        "font_size": 38,
+        "text_color": "#ece4d2"
+      }
+    },
+    "strings": {
+      "title": "Clue Jr.",
+      "your_move": "Your move.",
+      "waiting_for": "Waiting for {name}.",
+      "wins": "{name} wins!",
+      "go_word": "Roll",
+      "pos_label": "{name}: {n}",
+      "who_names": "Alex|Blair|Casey",
+      "snack_names": "the cake|the pie|the cookies|the pudding",
+      "place_names": "the kitchen|the garden|the library|the porch|the attic|the cellar",
+      "not_fact": "It was not {thing}",
+      "here_fact": "The crumbs are here — this is the place!",
+      "accuse_label": "Accuse {who}, {snack}, {place}",
+      "draw": "It's a draw.",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "deck_left": "Deck · {n}",
+      "items_count": "{n} to buy",
+      "shopping_list": "Your shopping list · {items}",
+      "eliminated": "Out"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"clue\", \"icons\": [\"☀\", \"♫\", \"❄\", \"●\", \"\", \"\", \"\", \"\", \"\", \"×\"]};\nconst WORDS = {\"title\": \"Clue Jr.\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"go_word\": \"Roll\", \"pos_label\": \"{name}: {n}\", \"who_names\": \"Alex|Blair|Casey\", \"snack_names\": \"the cake|the pie|the cookies|the pudding\", \"place_names\": \"the kitchen|the garden|the library|the porch|the attic|the cellar\", \"not_fact\": \"It was not {thing}\", \"here_fact\": \"The crumbs are here — this is the place!\", \"accuse_label\": \"Accuse {who}, {snack}, {place}\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"deck_left\": \"Deck · {n}\", \"items_count\": \"{n} to buy\", \"shopping_list\": \"Your shopping list · {items}\", \"eliminated\": \"Out\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const date = mode === 'date';\n    const clue = mode === 'clue';\n    const careers = mode === 'careers';\n    const mall = mode === 'mall';\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat;\n    let options = active ? view.options : [];\n    let selected = active && key === previous?.key ? previous.selected : [null,null,null];\n    const picker = /^pick_([012])_([0-5])$/.exec(event);\n    if (active && clue && picker) {\n      const field = Number(picker[1]), choice = Number(picker[2]);\n      selected = selected.map((value,i)=>i===field ? value===choice ? null : choice : value);\n    }\n    const strings = {...WORDS,...state.strings};\n    const t = (key,args={}) => strings[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names = state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene = {labels:[],pieces:[],controls:[],targets:[],paths:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color='#f6eee5') => scene.labels.push({id,text,x,y,font_size,color});\n    const tile = (id,type,x,y,text,chosen=false) => scene.pieces.push({\n      id,type,board:'main',position:{x,y},text,selected:chosen,\n    });\n    const control = (id,label,move,disabled=false) => {\n      scene.controls.push({id,kind:'button',label,disabled});\n      if (move && !disabled) moves.set(id,move);\n    };\n    const select = (id,x,y,aria_label,move) => {\n      scene.targets.push({id,board:'main',position:{x,y},color:'#ffe7a665',aria_label,\n        hit_area:{x:-43,y:-24,width:86,height:48}});\n      if (move) moves.set(id,move);\n    };\n    const status = over ? view.winner != null ? t('wins',{name:names[view.winner]}) : t('draw') :\n      active ? t('your_move') : t('waiting_for',{name:names[view.seat]});\n    label('title',t('title'),25,18,31);\n    label('status',status,25,62,19,'#ccdad5');\n    names.forEach((name,i)=>{\n      const x=24+i%2*309,y=108+Math.floor(i/2)*48;\n      let detail;\n      if (date) detail=t('cards_label',{name,n:view.sizes[i]});\n      else if (careers) detail=t('score_label',{name,n:view.scores[i]});\n      else if (clue) detail=t('pos_label',{name,n:view.pos[i]})+(view.out[i] ? ' · '+t('eliminated') : '');\n      else detail=t('cash_label',{name,n:view.cash[i]});\n      if (mall) detail+=' · '+t('items_count',{n:view.left_counts[i]});\n      label('player_'+i,detail,x,y,16,i===view.seat && !over ? '#ffd893' : '#e8dfd3');\n      if (careers) label('career_'+i,view.st[i].map((n,j)=>['★','♥','●'][j]+' '+n).join('   '),x,y+21,14,'#ccdad5');\n    });\n\n    if (date) {\n      const items = t('cat_names').split('|');\n      view.hand.forEach((c,i)=>tile('card_'+i,'card_'+c,72+i%7*82,276+Math.floor(i/7)*75,BOARD.icons[c]));\n      label('stock',t('deck_left',{n:view.deck_left}),25,193,17,'#ebcd93');\n      options.forEach(move=>{\n        if (move.go) control('draw_card',t('draw_word'),move);\n        else control('date_'+move.date,t('date_label',{thing:items[move.date]}),move);\n      });\n    } else {\n      const cells = careers ? 20 : mall ? 16 : clue ? 12 : 32;\n      const columns = careers ? 5 : mall || clue ? 6 : 8;\n      const xStep = (mode === 'payday' ? 72 : 98);\n      const start = (640-xStep*(columns-1))/2;\n      const coordinates = i => {\n        const row=Math.floor(i/columns),col=i%columns;\n        return {x:start+(row%2===0?col:columns-1-col)*xStep,y:240+row*(clue ? 84 : 86)};\n      };\n      const points=Array.from({length:cells},(_,i)=>coordinates(i));\n      scene.paths.push({id:'route',points,color:'#d6cb9d',width:4});\n      const rooms = clue ? t('place_names').split('|') : [];\n      const suspects = clue ? t('who_names').split('|') : [];\n      const snacks = clue ? t('snack_names').split('|') : [];\n      const remember = new Set(clue ? view.seen : mall ? view.left : []);\n      for (const [i,{x,y}] of points.entries()) {\n        const known = mall && remember.has(i);\n        const highlight = clue && i%2===1;\n        const value = clue ? i%2===1 ? String(1+Math.floor(i/2)) : '·' :\n          i===0 ? '◆' : String(i);\n        tile('space_'+i,known||highlight?'highlight':'step',x,y,value,known);\n      }\n      view.pos.forEach((location,i)=>{\n        const {x,y}=coordinates(location);\n        if (!clue || !view.out[i]) tile('pawn_'+i,'pawn_'+i,x-23+i*15,y+28,String(i+1));\n      });\n      if (mall && view.left.length) {\n        label('list',t('shopping_list',{items:view.left.join(' · ')}),24,531,17,'#ebcd93');\n      }\n      if (clue) {\n        const fields = [suspects,snacks,rooms];\n        view.facts.forEach(([type,slot],i)=>label('fact_'+i,\n          type===3 ? t('here_fact') : t('not_fact',{thing:fields[type][slot]}),\n          24+(i%2)*309,431+Math.floor(i/2)*21,14,'#d5e1d7'));\n        options = options.filter(move=>move.go || move.accuse);\n        if (active) {\n          for (const [field,entries] of fields.entries()) {\n            for (const [i,value] of entries.entries()) {\n              const x=64+i*98,y=541+field*51;\n              tile('guess_'+field+'_'+i,'guess',x,y,String(i+1),selected[field]===i);\n              select('pick_'+field+'_'+i,x,y,value,null);\n              label('option_label_'+field+'_'+i,value,x-42,y+17,11);\n            }\n          }\n          const solution = options.find(move=>!move.go && move.accuse.every((value,i)=>value===selected[i]));\n          if (solution) control('accuse',t('accuse_label',\n            {who:suspects[selected[0]],snack:snacks[selected[1]],place:rooms[selected[2]]}),solution);\n        }\n      }\n      const roll = options.find(move=>move.go);\n      if (roll) control('roll',t('go_word'),roll);\n    }\n    const move = active ? moves.get(event) : null;\n    return {scene,local_state:{key,selected},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}

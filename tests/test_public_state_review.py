@@ -40,6 +40,7 @@ HIDDEN_FIXTURES.update({
     "old_maid_blind_draw", "war_flip_duel",
     "coloretto", "for_sale", "high_society", "medici", "modern_art_open_auction", "no_thanks",
     "black_box", "enchanted_forest", "ghost", "kims_game",
+    "careers", "clue_jr", "mall_madness", "mystery_date", "pay_day",
     "anagrams", "categories_elimination", "categories_two_player", "geography", "shiritori",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",

@@ -1,0 +1,1139 @@
+{
+  "name": "Mystery Date",
+  "description": "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Behind the door is one mystery date — a beach date, a formal dance, a ski trip or a bowling night — and nobody knows which. The deck holds five cards of each kind of date and four duds. Everyone starts with three cards. On your turn, either draw the top card — a date card joins your hand, while a dud makes you drop the last card you picked up — or, if you hold three cards of one kind, open the door for that kind of date: if it is the mystery date, you win at once; if not, you throw those three cards away. When the deck runs out, whoever holds the most cards of one kind wins; a tie is drawn. If 300 turns pass, the game is drawn.",
+  "ui_instructions": "The board shows how many cards everyone holds, and your own hand in words. One button draws; when you hold three of a kind, a button opens the door for that date.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Everyone holds three cards and the door stays shut.",
+        "expected_state": {
+          "draw": false,
+          "hands": [
+            [
+              2,
+              2,
+              3,
+              3
+            ],
+            [
+              9,
+              0,
+              1
+            ]
+          ],
+          "over": false,
+          "plies": 1,
+          "ptr": 7,
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "deck_left": 17,
+          "draw": false,
+          "hand": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 299,
+          "seat": 1,
+          "sizes": [
+            4,
+            3
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "deck_left": 17,
+          "draw": false,
+          "hand": [
+            9,
+            0,
+            1
+          ],
+          "options": [
+            {
+              "date": -1,
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 299,
+          "seat": 1,
+          "sizes": [
+            4,
+            3
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "date": -1,
+          "go": true
+        },
+        "name": "First draw",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "hands": [
+            [
+              2,
+              2,
+              3
+            ],
+            [
+              9,
+              0,
+              1
+            ]
+          ],
+          "over": false,
+          "plies": 0,
+          "ptr": 6,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "deck_left": 18,
+          "draw": false,
+          "hand": [
+            2,
+            2,
+            3
+          ],
+          "options": [
+            {
+              "date": -1,
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 300,
+          "seat": 0,
+          "sizes": [
+            3,
+            3
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "deck_left": 18,
+          "draw": false,
+          "hand": [
+            9,
+            0,
+            1
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 300,
+          "seat": 0,
+          "sizes": [
+            3,
+            3
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 20,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Three of a kind opens the door — but it is not the mystery date, and the three cards are thrown away.",
+        "expected_state": {
+          "draw": false,
+          "hands": [
+            [
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "over": false,
+          "plies": 1,
+          "ptr": 12,
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "deck_left": 12,
+          "draw": false,
+          "hand": [
+            1
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 299,
+          "seat": 1,
+          "sizes": [
+            1,
+            2
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "deck_left": 12,
+          "draw": false,
+          "hand": [
+            0,
+            2
+          ],
+          "options": [
+            {
+              "date": -1,
+              "go": true
+            }
+          ],
+          "over": false,
+          "plies_left": 299,
+          "seat": 1,
+          "sizes": [
+            1,
+            2
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "date": 2,
+          "go": false
+        },
+        "name": "The wrong door",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "hands": [
+            [
+              2,
+              2,
+              2,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "over": false,
+          "plies": 0,
+          "ptr": 12,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "deck_left": 12,
+          "draw": false,
+          "hand": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "options": [
+            {
+              "date": -1,
+              "go": true
+            },
+            {
+              "date": 2,
+              "go": false
+            }
+          ],
+          "over": false,
+          "plies_left": 300,
+          "seat": 0,
+          "sizes": [
+            4,
+            2
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "deck_left": 12,
+          "draw": false,
+          "hand": [
+            0,
+            2
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 300,
+          "seat": 0,
+          "sizes": [
+            4,
+            2
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 24,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Three of a kind opens the door — and the mystery date himself is standing there.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "draw": false,
+          "hands": [
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "over": true,
+          "plies": 1,
+          "ptr": 12,
+          "seat": 0,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "deck_left": 12,
+          "draw": false,
+          "hand": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "options": [],
+          "over": true,
+          "plies_left": 299,
+          "seat": 0,
+          "sizes": [
+            4,
+            2
+          ],
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "deck_left": 12,
+          "draw": false,
+          "hand": [
+            1,
+            1
+          ],
+          "options": [],
+          "over": true,
+          "plies_left": 299,
+          "seat": 0,
+          "sizes": [
+            4,
+            2
+          ],
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "date": 1,
+          "go": false
+        },
+        "name": "The right door",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "hands": [
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "over": false,
+          "plies": 0,
+          "ptr": 12,
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "deck_left": 12,
+          "draw": false,
+          "hand": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "options": [
+            {
+              "date": -1,
+              "go": true
+            },
+            {
+              "date": 1,
+              "go": false
+            }
+          ],
+          "over": false,
+          "plies_left": 300,
+          "seat": 0,
+          "sizes": [
+            4,
+            2
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "deck_left": 12,
+          "draw": false,
+          "hand": [
+            1,
+            1
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 300,
+          "seat": 0,
+          "sizes": [
+            4,
+            2
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "go": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "go",
+        "date"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "draw": {
+          "type": "boolean"
+        },
+        "hands": {
+          "items": {
+            "items": {
+              "maximum": 9,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 24,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ptr": {
+          "maximum": 24,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "deck_seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "mystery": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        }
+      },
+      "required": [
+        "hands",
+        "ptr",
+        "seat",
+        "winner",
+        "over",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "deck_left": {
+          "maximum": 24,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "hand": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 24,
+          "type": "array"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "date": {
+                "maximum": 3,
+                "minimum": -1,
+                "type": "integer"
+              },
+              "go": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "go",
+              "date"
+            ],
+            "type": "object"
+          },
+          "maxItems": 10,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies_left": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sizes": {
+          "items": {
+            "maximum": 24,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "hand",
+        "sizes",
+        "deck_left",
+        "seat",
+        "your_seat",
+        "winner",
+        "winner_name",
+        "over",
+        "draw",
+        "plies_left",
+        "options"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Three of a kind is a gamble — the door hides only one date.</p>",
+    "text": "Three of a kind is a gamble — the door hides only one date."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#fdf6ec\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#2b2118\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#c2557a\" opacity=\"0.55\"/><rect x=\"770\" y=\"480\" width=\"60\" height=\"300\"/><path d=\"M800 180 C 900 300 880 380 800 470 C 720 380 700 300 800 180 Z\" opacity=\"0.85\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#c2557a\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#c2557a\"/></svg>"
+    }
+  ],
+  "server_code": "\nconst BUDGET = 300;\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction shuffled(n, seedText) {\n  let seed = hashStr(seedText);\n  const ids = [];\n  for (let i = 0; i < n; i++) ids.push(i);\n  const next = () => {\n    seed = (seed + 0x6D2B79F5) >>> 0;\n    let t = seed;\n    t = Math.imul(t ^ (t >>> 15), t | 1);\n    t ^= (t + Math.imul(t ^ (t >>> 7), t | 61)) >>> 0;\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n  for (let i = n - 1; i > 0; i--) {\n    const j = Math.floor(next() * (i + 1));\n    const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;\n  }\n  return ids;\n}\nfunction deckOf(ctx, state) {\n  const base = [];\n  for (let c = 0; c < 4; c++) for (let k = 0; k < 5; k++) base.push(c);\n  for (let k = 0; k < 4; k++) base.push(9);\n  const perm = shuffled(24, state.deck_seed === undefined ? ctx.players.map(p => p.id).join(\"|\") : String(state.deck_seed));\n  return perm.map((i) => base[i]);\n}\nfunction mysteryOf(ctx, state) {\n  if (state.mystery !== undefined) return state.mystery;\n  return hashStr(ctx.players.map((p) => p.id).join(\"|\") + \"|date\") % 4;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const moves = [{ go: true, date: -1 }];\n  const hand = state.hands[state.seat];\n  for (let c = 0; c < 4; c++) {\n    if (hand.filter((x) => x === c).length >= 3) moves.push({ go: false, date: c });\n  }\n  return moves;\n}\nfunction sameMove(a, b) { return a.go === b.go && a.date === b.date; }\nfunction scoreWinner(state) {\n  const best = state.hands.map((hand) => Math.max(...[0, 1, 2, 3].map((c) => hand.filter((x) => x === c).length)));\n  const top = Math.max(...best);\n  if (best.filter((v) => v === top).length > 1) return null;\n  return best.indexOf(top);\n}\nconst game = {\n  newMatch(ctx) {\n    const secret = {deck_seed:Math.floor(ctx.random()*4294967296), mystery:Math.floor(ctx.random()*4)};\n    const deck = deckOf(ctx,secret);\n    return { state: { ...secret, hands: ctx.players.map((p, i) => deck.slice(i * 3, i * 3 + 3)), ptr: ctx.players.length * 3, seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      hand: yourSeat >= 0 ? state.hands[yourSeat] : [],\n      sizes: state.hands.map((h) => h.length),\n      deck_left: 24 - state.ptr,\n      seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: yourSeat === state.seat ? legalMoves(state) : []\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    if (!move.go) {\n      if (move.date === mysteryOf(ctx,state)) {\n        st.winner = seat;\n        st.over = true;\n        return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n      }\n      let dropped = 0;\n      st.hands[seat] = st.hands[seat].filter((card) => {\n        if (card === move.date && dropped < 3) { dropped++; return false; }\n        return true;\n      });\n    } else {\n      const deck = deckOf(ctx,state);\n      const card = deck[st.ptr];\n      st.ptr += 1;\n      if (card === 9) {\n        if (st.hands[seat].length) st.hands[seat].pop();\n      } else {\n        st.hands[seat].push(card);\n      }\n      if (st.ptr >= 24) {\n        const winner = scoreWinner(st);\n        st.over = true;\n        if (winner === null) {\n          st.draw = true;\n          return { state: st, turn: null, payouts: settle(null, ctx) };\n        }\n        st.winner = winner;\n        return { state: st, turn: null, payouts: settle(ctx.players[winner].id, ctx) };\n      }\n    }\n    st.seat = (seat + 1) % ctx.players.length;\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    const dateMove = opts.find(move => !move.go);\n    return dateMove || opts[0];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "الموعد الغامض",
+      "short_description": "الموعد الغامض: اسحب أوراقاً لتستعد لواحد من أربعة مواعيد — فإذا حصلت على ثلاث أوراق متطابقة، فافتح الباب وآمل أن يكون موعدك.",
+      "game_logic_rules": "خلف الباب موعد غامض — موعد على الشاطئ أو حفلة راقصة رسمية أو رحلة تزلج أو ليلة بولينغ — ولا أحد يعرف أيها. وتحوي المجموعة خمس أوراق من كل نوع موعد وأربع أوراق فاشلة. ويبدأ الجميع بثلاث أوراق. ففي دورك، إما أن تسحب الورقة العليا — فتنضم ورقة موعد إلى يدك، بينما تجعلك الورقة الفاشلة تسقط آخر ورقة التقطتها — أو، إن كنت تحمل ثلاث أوراق من نوع واحد، فافتح الباب لذلك النوع من المواعيد: فإن كان هو الموعد الغامض، فزت فوراً؛ وإن لم يكن، رميت تلك الأوراق الثلاث. ومتى نفدت المجموعة، فاز من يحمل أكبر عدد من أوراق نوع واحد؛ والتعادل تعادل. وإن مرّت 300 دور، تعادلت المباراة.",
+      "game_ui_rules": "يُظهر اللوح عدد أوراق كل شخص، ويدك الخاصة بالكلمات. وزر واحد يسحب؛ فإذا حملت ثلاثاً من نوع واحد، فتح زر الباب لذلك الموعد.",
+      "tutorial_strings": {
+        "How to play": "كيفية اللعب",
+        "Three of a kind is a gamble — the door hides only one date.": "ثلاث من نوع واحد مقامرة — فالباب لا يخفي سوى موعد واحد."
+      },
+      "client_strings": {
+        "cards_label": "{name}: {n} ورقة",
+        "cat_names": "موعد على الشاطئ|حفلة راقصة رسمية|رحلة تزلج|ليلة بولينغ",
+        "date_label": "افتح الباب من أجل {thing}",
+        "draw": "إنه تعادل.",
+        "draw_word": "اسحب ورقة",
+        "dud_word": "ورقة فاشلة",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "title": "الموعد الغامض",
+        "waiting_for": "في انتظار {name}.",
+        "wins": "{name} يفوز!",
+        "your_move": "دورك.",
+        "deck_left": "الرزمة · {n}",
+        "items_count": "تبقّى {n} للشراء",
+        "shopping_list": "قائمة مشترياتك · {items}",
+        "eliminated": "خارج اللعب"
+      }
+    },
+    "de": {
+      "display_name": "Mystery Date",
+      "short_description": "Mystery Date: Ziehe Karten, um dich auf eines von vier Dates vorzubereiten — hast du drei gleiche Karten, öffne die Tür und hoffe, dass es dein Date ist.",
+      "game_logic_rules": "Hinter der Tür wartet ein geheimnisvolles Date — ein Stranddate, ein festlicher Ball, eine Skireise oder ein Bowlingabend — und niemand weiß, welches. Das Deck enthält fünf Karten jeder Datesorte und vier Nieten. Jeder beginnt mit drei Karten. Ziehe in deinem Zug entweder die oberste Karte — eine Datekarte kommt auf deine Hand, während eine Niete dich die zuletzt aufgenommene Karte abwerfen lässt — oder öffne, wenn du drei Karten einer Sorte hast, die Tür für diese Datesorte: Ist es das geheimnisvolle Date, gewinnst du sofort; wenn nicht, wirfst du diese drei Karten weg. Geht das Deck aus, gewinnt, wer die meisten Karten einer Sorte hält; ein Gleichstand ist unentschieden. Vergehen 300 Züge, ist die Partie unentschieden.",
+      "game_ui_rules": "Das Brett zeigt, wie viele Karten jeder hält, und deine eigene Hand in Worten. Ein Knopf zieht; hast du drei Gleiche, öffnet ein Knopf die Tür für dieses Date.",
+      "tutorial_strings": {
+        "How to play": "So wird gespielt",
+        "Three of a kind is a gamble — the door hides only one date.": "Drei Gleiche sind ein Wagnis — die Tür verbirgt nur ein einziges Date."
+      },
+      "client_strings": {
+        "cards_label": "{name}: {n} Karten",
+        "cat_names": "ein Stranddate|ein festlicher Ball|eine Skireise|ein Bowlingabend",
+        "date_label": "Die Tür öffnen für {thing}",
+        "draw": "Unentschieden.",
+        "draw_word": "Eine Karte ziehen",
+        "dud_word": "eine Niete",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "title": "Mystery Date",
+        "waiting_for": "Warten auf {name}.",
+        "wins": "{name} gewinnt!",
+        "your_move": "Du bist dran.",
+        "deck_left": "Stapel · {n}",
+        "items_count": "{n} zu kaufen",
+        "shopping_list": "Deine Einkaufsliste · {items}",
+        "eliminated": "Ausgeschieden"
+      }
+    },
+    "es": {
+      "display_name": "Mystery Date",
+      "short_description": "Mystery Date: roba cartas para prepararte para una de cuatro citas — cuando tengas tres cartas iguales, abre la puerta y espera que sea tu cita.",
+      "game_logic_rules": "Tras la puerta hay una cita misteriosa — una cita en la playa, un baile formal, un viaje a esquiar o una noche de bolos — y nadie sabe cuál. El mazo tiene cinco cartas de cada tipo de cita y cuatro fiascos. Todos empiezan con tres cartas. En tu turno, roba la carta superior — una carta de cita se une a tu mano, mientras que un fiasco te hace soltar la última carta que recogiste — o, si tienes tres cartas de un tipo, abre la puerta para ese tipo de cita: si es la cita misteriosa, ganas al instante; si no, tiras esas tres cartas. Cuando se acaba el mazo, gana quien tenga más cartas de un tipo; un empate es tablas. Si pasan 300 turnos, la partida es tablas.",
+      "game_ui_rules": "El tablero muestra cuántas cartas tiene cada uno, y tu propia mano en palabras. Un botón roba; cuando tienes tres de un tipo, un botón abre la puerta para esa cita.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "Three of a kind is a gamble — the door hides only one date.": "Tres de un tipo es una apuesta — la puerta esconde solo una cita."
+      },
+      "client_strings": {
+        "cards_label": "{name}: {n} cartas",
+        "cat_names": "una cita en la playa|un baile formal|un viaje a esquiar|una noche de bolos",
+        "date_label": "Abre la puerta para {thing}",
+        "draw": "Es un empate.",
+        "draw_word": "Robar una carta",
+        "dud_word": "un fiasco",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "title": "Mystery Date",
+        "waiting_for": "Esperando a {name}.",
+        "wins": "¡{name} gana!",
+        "your_move": "Tu turno.",
+        "deck_left": "Mazo · {n}",
+        "items_count": "Faltan {n}",
+        "shopping_list": "Tu lista de compras · {items}",
+        "eliminated": "Fuera"
+      }
+    },
+    "fr": {
+      "display_name": "Mystery Date",
+      "short_description": "Mystery Date : piochez des cartes pour vous préparer à un rendez-vous parmi quatre — quand vous tenez trois cartes pareilles, ouvrez la porte et espérez que ce soit votre rendez-vous.",
+      "game_logic_rules": "Derrière la porte se trouve un rendez-vous mystère — un rendez-vous à la plage, un bal, un voyage au ski ou une soirée bowling — et personne ne sait lequel. Le paquet contient cinq cartes de chaque sorte de rendez-vous et quatre ratés. Chacun commence avec trois cartes. À votre tour, piochez la carte du dessus — une carte de rendez-vous rejoint votre main, tandis qu'un raté vous fait lâcher la dernière carte ramassée — ou, si vous tenez trois cartes d'une même sorte, ouvrez la porte pour cette sorte de rendez-vous : si c'est le rendez-vous mystère, vous gagnez aussitôt ; sinon, vous jetez ces trois cartes. Quand le paquet s'épuise, celui qui tient le plus de cartes d'une même sorte gagne ; une égalité est nulle. Si 300 tours passent, la partie est nulle.",
+      "game_ui_rules": "Le plateau montre combien de cartes chacun tient, et votre propre main en mots. Un bouton pioche ; quand vous tenez trois cartes pareilles, un bouton ouvre la porte pour ce rendez-vous.",
+      "tutorial_strings": {
+        "How to play": "Comment jouer",
+        "Three of a kind is a gamble — the door hides only one date.": "Trois cartes pareilles sont un pari — la porte ne cache qu'un seul rendez-vous."
+      },
+      "client_strings": {
+        "cards_label": "{name} : {n} cartes",
+        "cat_names": "un rendez-vous à la plage|un bal|un voyage au ski|une soirée bowling",
+        "date_label": "Ouvrir la porte pour {thing}",
+        "draw": "Match nul.",
+        "draw_word": "Piocher une carte",
+        "dud_word": "un raté",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "title": "Mystery Date",
+        "waiting_for": "En attente de {name}.",
+        "wins": "{name} gagne !",
+        "your_move": "À vous de jouer.",
+        "deck_left": "Pioche · {n}",
+        "items_count": "{n} à acheter",
+        "shopping_list": "Votre liste d’achats · {items}",
+        "eliminated": "Éliminé"
+      }
+    },
+    "hi": {
+      "display_name": "मिस्ट्री डेट",
+      "short_description": "मिस्ट्री डेट: चार डेट्स में से एक के लिए तैयार होने के लिए पत्ते खींचें — जब आपके पास तीन एक-जैसे पत्ते हों, तो दरवाज़ा खोलें और उम्मीद करें कि वह आपकी डेट है।",
+      "game_logic_rules": "दरवाज़े के पीछे एक रहस्यमयी डेट है — बीच डेट, औपचारिक नृत्य, स्की यात्रा या बॉलिंग रात — और कोई नहीं जानता कौन-सी। डेक में हर तरह की डेट के पाँच पत्ते और चार खराब पत्ते हैं। हर कोई तीन पत्तों से शुरू करता है। अपनी बारी पर या तो सबसे ऊपर का पत्ता खींचें — डेट का पत्ता आपके हाथ में जुड़ता है, जबकि खराब पत्ता आपको आखिरी उठाया पत्ता गिराने पर मजबूर करता है — या, यदि आपके पास एक तरह के तीन पत्ते हों, तो उस तरह की डेट के लिए दरवाज़ा खोलें: यदि वह रहस्यमयी डेट हो, तो आप तुरंत जीतते हैं; यदि नहीं, तो आप वे तीन पत्ते फेंक देते हैं। जब डेक खत्म हो जाए, तो जिसके पास एक तरह के सबसे ज़्यादा पत्ते हों वह जीतता है; बराबरी ड्रॉ होती है। यदि 300 बारी बीत जाएँ, तो खेल ड्रॉ होता है।",
+      "game_ui_rules": "बोर्ड दिखाता है कि हर किसी के पास कितने पत्ते हैं, और आपका अपना हाथ शब्दों में। एक बटन खींचता है; जब आपके पास एक तरह के तीन पत्ते हों, तो एक बटन उस डेट के लिए दरवाज़ा खोलता है।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "Three of a kind is a gamble — the door hides only one date.": "एक तरह के तीन पत्ते जुआ हैं — दरवाज़ा केवल एक डेट छिपाता है।"
+      },
+      "client_strings": {
+        "cards_label": "{name}: {n} पत्ते",
+        "cat_names": "बीच डेट|औपचारिक नृत्य|स्की यात्रा|बॉलिंग रात",
+        "date_label": "{thing} के लिए दरवाज़ा खोलें",
+        "draw": "यह बराबरी है।",
+        "draw_word": "एक पत्ता खींचें",
+        "dud_word": "एक खराब पत्ता",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "title": "मिस्ट्री डेट",
+        "waiting_for": "{name} की प्रतीक्षा है।",
+        "wins": "{name} जीता!",
+        "your_move": "आपकी बारी।",
+        "deck_left": "गड्डी · {n}",
+        "items_count": "{n} खरीदने हैं",
+        "shopping_list": "खरीदारी सूची · {items}",
+        "eliminated": "बाहर"
+      }
+    },
+    "pt": {
+      "display_name": "Mystery Date",
+      "short_description": "Mystery Date: compre cartas para se preparar para um de quatro encontros — quando tiver três cartas iguais, abra a porta e espere que seja o seu encontro.",
+      "game_logic_rules": "Atrás da porta está um encontro misterioso — um encontro na praia, um baile formal, uma viagem para esquiar ou uma noite de bowling — e ninguém sabe qual. O baralho tem cinco cartas de cada tipo de encontro e quatro fiascos. Todos começam com três cartas. Na sua vez, compre a carta do topo — uma carta de encontro junta-se à sua mão, enquanto um fiasco o faz largar a última carta que apanhou — ou, se tiver três cartas de um tipo, abra a porta para esse tipo de encontro: se for o encontro misterioso, vence de imediato; se não, deita fora essas três cartas. Quando o baralho acaba, ganha quem tiver mais cartas de um tipo; um empate é empate. Se passarem 300 turnos, o jogo é empate.",
+      "game_ui_rules": "O tabuleiro mostra quantas cartas cada um tem, e a sua própria mão em palavras. Um botão compra; quando tiver três de um tipo, um botão abre a porta para esse encontro.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "Three of a kind is a gamble — the door hides only one date.": "Três de um tipo é uma aposta — a porta esconde apenas um encontro."
+      },
+      "client_strings": {
+        "cards_label": "{name}: {n} cartas",
+        "cat_names": "um encontro na praia|um baile formal|uma viagem para esquiar|uma noite de bowling",
+        "date_label": "Abrir a porta para {thing}",
+        "draw": "É um empate.",
+        "draw_word": "Comprar uma carta",
+        "dud_word": "um fiasco",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "title": "Mystery Date",
+        "waiting_for": "Aguardando {name}.",
+        "wins": "{name} vence!",
+        "your_move": "Sua vez.",
+        "deck_left": "Baralho · {n}",
+        "items_count": "{n} para comprar",
+        "shopping_list": "Sua lista de compras · {items}",
+        "eliminated": "Eliminado"
+      }
+    },
+    "zh": {
+      "display_name": "神秘约会",
+      "short_description": "神秘约会：抽牌为四种约会之一做准备——当你集齐三张相同的牌时，开门并祈祷那正是你的约会对象。",
+      "game_logic_rules": "门后是一场神秘约会——海滩约会、正式舞会、滑雪之旅或保龄球之夜——没有人知道是哪一种。牌堆里有每种约会牌各五张，以及四张废牌。每人开局有三张牌。轮到你时，你可以抽取最上面的一张牌——约会牌会加入你的手牌，而废牌会让你丢掉最后拿到的一张牌——或者，如果你持有同一类的三张牌，就为那类约会开门：如果正是神秘约会，你立即获胜；如果不是，你就扔掉那三张牌。当牌堆抽完时，持有某一类牌最多的人获胜；平手则平局。若 300 个回合过去，则平局。",
+      "game_ui_rules": "棋盘显示每人持有多少张牌，以及你自己的手牌文字。一个按钮用于抽牌；当你集齐三张同类牌时，一个按钮会为那场约会开门。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "Three of a kind is a gamble — the door hides only one date.": "三张同类牌是一场赌博——门后只藏着一场约会。"
+      },
+      "client_strings": {
+        "cards_label": "{name}：{n}张牌",
+        "cat_names": "海滩约会|正式舞会|滑雪之旅|保龄球之夜",
+        "date_label": "为{thing}开门",
+        "draw": "平局。",
+        "draw_word": "抽一张牌",
+        "dud_word": "一张废牌",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "title": "神秘约会",
+        "waiting_for": "等待{name}。",
+        "wins": "{name}获胜！",
+        "your_move": "轮到你了。",
+        "deck_left": "牌堆 · {n}",
+        "items_count": "还需买 {n} 件",
+        "shopping_list": "购物清单 · {items}",
+        "eliminated": "出局"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-mystery_date",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 640,
+      "height": 540
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 640,
+        "height": 540,
+        "color": "#2e4050",
+        "line_color": "#64827d"
+      },
+      {
+        "id": "status",
+        "kind": "zone",
+        "x": 13,
+        "y": 96,
+        "width": 614,
+        "height": 96,
+        "color": "#40556c",
+        "line_color": "#69827a"
+      }
+    ],
+    "piece_types": {
+      "step": {
+        "shape": "circle",
+        "width": 47,
+        "height": 47,
+        "color": "#74968e",
+        "font_size": 28,
+        "text_color": "#193843"
+      },
+      "highlight": {
+        "shape": "circle",
+        "width": 53,
+        "height": 53,
+        "color": "#edcb8e",
+        "font_size": 31,
+        "text_color": "#3d3a32"
+      },
+      "guess": {
+        "shape": "rect",
+        "width": 69,
+        "height": 42,
+        "color": "#547a78",
+        "font_size": 16,
+        "text_color": "#eadfc4"
+      },
+      "pawn_0": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#efcc8a",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "pawn_1": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#a6d5ef",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "pawn_2": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#d0bced",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "pawn_3": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#e6a89b",
+        "font_size": 14,
+        "text_color": "#243949"
+      },
+      "card_0": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#efcc8a",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_1": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#a6d5ef",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_2": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#d0bced",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_3": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#e6a89b",
+        "font_size": 38,
+        "text_color": "#34394b"
+      },
+      "card_9": {
+        "shape": "rect",
+        "width": 64,
+        "height": 73,
+        "color": "#747e8f",
+        "font_size": 38,
+        "text_color": "#ece4d2"
+      }
+    },
+    "strings": {
+      "title": "Mystery Date",
+      "your_move": "Your move.",
+      "waiting_for": "Waiting for {name}.",
+      "wins": "{name} wins!",
+      "cat_names": "a beach date|a formal dance|a ski trip|a bowling night",
+      "dud_word": "a dud",
+      "draw_word": "Draw a card",
+      "date_label": "Open the door for {thing}",
+      "cards_label": "{name}: {n} cards",
+      "draw": "It's a draw.",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "deck_left": "Deck · {n}",
+      "items_count": "{n} to buy",
+      "shopping_list": "Your shopping list · {items}",
+      "eliminated": "Out"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"date\", \"icons\": [\"☀\", \"♫\", \"❄\", \"●\", \"\", \"\", \"\", \"\", \"\", \"×\"]};\nconst WORDS = {\"title\": \"Mystery Date\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"cat_names\": \"a beach date|a formal dance|a ski trip|a bowling night\", \"dud_word\": \"a dud\", \"draw_word\": \"Draw a card\", \"date_label\": \"Open the door for {thing}\", \"cards_label\": \"{name}: {n} cards\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"deck_left\": \"Deck · {n}\", \"items_count\": \"{n} to buy\", \"shopping_list\": \"Your shopping list · {items}\", \"eliminated\": \"Out\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const date = mode === 'date';\n    const clue = mode === 'clue';\n    const careers = mode === 'careers';\n    const mall = mode === 'mall';\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat;\n    let options = active ? view.options : [];\n    let selected = active && key === previous?.key ? previous.selected : [null,null,null];\n    const picker = /^pick_([012])_([0-5])$/.exec(event);\n    if (active && clue && picker) {\n      const field = Number(picker[1]), choice = Number(picker[2]);\n      selected = selected.map((value,i)=>i===field ? value===choice ? null : choice : value);\n    }\n    const strings = {...WORDS,...state.strings};\n    const t = (key,args={}) => strings[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names = state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene = {labels:[],pieces:[],controls:[],targets:[],paths:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color='#f6eee5') => scene.labels.push({id,text,x,y,font_size,color});\n    const tile = (id,type,x,y,text,chosen=false) => scene.pieces.push({\n      id,type,board:'main',position:{x,y},text,selected:chosen,\n    });\n    const control = (id,label,move,disabled=false) => {\n      scene.controls.push({id,kind:'button',label,disabled});\n      if (move && !disabled) moves.set(id,move);\n    };\n    const select = (id,x,y,aria_label,move) => {\n      scene.targets.push({id,board:'main',position:{x,y},color:'#ffe7a665',aria_label,\n        hit_area:{x:-43,y:-24,width:86,height:48}});\n      if (move) moves.set(id,move);\n    };\n    const status = over ? view.winner != null ? t('wins',{name:names[view.winner]}) : t('draw') :\n      active ? t('your_move') : t('waiting_for',{name:names[view.seat]});\n    label('title',t('title'),25,18,31);\n    label('status',status,25,62,19,'#ccdad5');\n    names.forEach((name,i)=>{\n      const x=24+i%2*309,y=108+Math.floor(i/2)*48;\n      let detail;\n      if (date) detail=t('cards_label',{name,n:view.sizes[i]});\n      else if (careers) detail=t('score_label',{name,n:view.scores[i]});\n      else if (clue) detail=t('pos_label',{name,n:view.pos[i]})+(view.out[i] ? ' · '+t('eliminated') : '');\n      else detail=t('cash_label',{name,n:view.cash[i]});\n      if (mall) detail+=' · '+t('items_count',{n:view.left_counts[i]});\n      label('player_'+i,detail,x,y,16,i===view.seat && !over ? '#ffd893' : '#e8dfd3');\n      if (careers) label('career_'+i,view.st[i].map((n,j)=>['★','♥','●'][j]+' '+n).join('   '),x,y+21,14,'#ccdad5');\n    });\n\n    if (date) {\n      const items = t('cat_names').split('|');\n      view.hand.forEach((c,i)=>tile('card_'+i,'card_'+c,72+i%7*82,276+Math.floor(i/7)*75,BOARD.icons[c]));\n      label('stock',t('deck_left',{n:view.deck_left}),25,193,17,'#ebcd93');\n      options.forEach(move=>{\n        if (move.go) control('draw_card',t('draw_word'),move);\n        else control('date_'+move.date,t('date_label',{thing:items[move.date]}),move);\n      });\n    } else {\n      const cells = careers ? 20 : mall ? 16 : clue ? 12 : 32;\n      const columns = careers ? 5 : mall || clue ? 6 : 8;\n      const xStep = (mode === 'payday' ? 72 : 98);\n      const start = (640-xStep*(columns-1))/2;\n      const coordinates = i => {\n        const row=Math.floor(i/columns),col=i%columns;\n        return {x:start+(row%2===0?col:columns-1-col)*xStep,y:240+row*(clue ? 84 : 86)};\n      };\n      const points=Array.from({length:cells},(_,i)=>coordinates(i));\n      scene.paths.push({id:'route',points,color:'#d6cb9d',width:4});\n      const rooms = clue ? t('place_names').split('|') : [];\n      const suspects = clue ? t('who_names').split('|') : [];\n      const snacks = clue ? t('snack_names').split('|') : [];\n      const remember = new Set(clue ? view.seen : mall ? view.left : []);\n      for (const [i,{x,y}] of points.entries()) {\n        const known = mall && remember.has(i);\n        const highlight = clue && i%2===1;\n        const value = clue ? i%2===1 ? String(1+Math.floor(i/2)) : '·' :\n          i===0 ? '◆' : String(i);\n        tile('space_'+i,known||highlight?'highlight':'step',x,y,value,known);\n      }\n      view.pos.forEach((location,i)=>{\n        const {x,y}=coordinates(location);\n        if (!clue || !view.out[i]) tile('pawn_'+i,'pawn_'+i,x-23+i*15,y+28,String(i+1));\n      });\n      if (mall && view.left.length) {\n        label('list',t('shopping_list',{items:view.left.join(' · ')}),24,531,17,'#ebcd93');\n      }\n      if (clue) {\n        const fields = [suspects,snacks,rooms];\n        view.facts.forEach(([type,slot],i)=>label('fact_'+i,\n          type===3 ? t('here_fact') : t('not_fact',{thing:fields[type][slot]}),\n          24+(i%2)*309,431+Math.floor(i/2)*21,14,'#d5e1d7'));\n        options = options.filter(move=>move.go || move.accuse);\n        if (active) {\n          for (const [field,entries] of fields.entries()) {\n            for (const [i,value] of entries.entries()) {\n              const x=64+i*98,y=541+field*51;\n              tile('guess_'+field+'_'+i,'guess',x,y,String(i+1),selected[field]===i);\n              select('pick_'+field+'_'+i,x,y,value,null);\n              label('option_label_'+field+'_'+i,value,x-42,y+17,11);\n            }\n          }\n          const solution = options.find(move=>!move.go && move.accuse.every((value,i)=>value===selected[i]));\n          if (solution) control('accuse',t('accuse_label',\n            {who:suspects[selected[0]],snack:snacks[selected[1]],place:rooms[selected[2]]}),solution);\n        }\n      }\n      const roll = options.find(move=>move.go);\n      if (roll) control('roll',t('go_word'),roll);\n    }\n    const move = active ? moves.get(event) : null;\n    return {scene,local_state:{key,selected},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}
