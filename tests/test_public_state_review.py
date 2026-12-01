@@ -51,6 +51,7 @@ HIDDEN_FIXTURES.update({
     "bierkopf", "bisca", "briscan", "gaigel", "koenigrufen", "put", "triomphe", "watten",
     "binokel", "bura", "julepe", "mouche", "ninety_nine_trick", "ruff_and_honours", "tarocchi",
     "elfer_raus", "speed", "spit",
+    "cabo", "golf_face_up_columns", "schwimmen",
     "anagrams", "categories_elimination", "categories_two_player", "geography", "shiritori",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",
