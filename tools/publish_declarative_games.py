@@ -340,6 +340,40 @@ def _segment_event(ui, message, frame, move):
     return frame if frame.get("make_move") == move else None
 
 
+def _bluff_selection_event(ui, message, frame, move):
+    """Page through the visible hand and place the approved bluff."""
+    view = message["view"]
+    if move.get("kind") == "play":
+        hand = view["myHand"]
+        indices = [hand.index(card) for card in move["cards"]]
+        submit = "bluff_play"
+    elif isinstance(move.get("play"), dict):
+        indices = move["play"]["cards"]
+        submit = "bluff_challenge_play" if move.get("challenge") else "bluff_play"
+    else:
+        return None
+
+    def tap(current, identifier):
+        event = {"type": "tap", "id": identifier}
+        if event not in offered_events(current["scene"]):
+            return None
+        return ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                         current.get("local_state"))
+
+    for index in indices:
+        current = frame["local_state"]["page"]
+        wanted = index // 14
+        for _ in range(abs(wanted - current)):
+            frame = tap(frame, "bluff_more" if wanted > current else "bluff_back")
+            if frame is None:
+                return None
+        frame = tap(frame, f"bluff_card_{index}")
+        if frame is None:
+            return None
+    result = tap(frame, submit)
+    return result if result is not None and result.get("make_move") == move else None
+
+
 def _trick_selection_event(ui, message, frame, move):
     """Follow the hand pages, including copies of a card in a double deck."""
     selection = message["view"]["selection"]
@@ -441,6 +475,11 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     best-first search over distinct local states. Events whose IDs mention the
     move's values are tried first; the reducer must still emit the exact move.
     """
+    if isinstance(move, dict) and any(target["id"].startswith("bluff_card_")
+                                     for target in frame["scene"].get("targets", ())):
+        result = _bluff_selection_event(ui, message, frame, move)
+        if result is not None:
+            return result
     if isinstance(move, dict) and (message.get("view") or {}).get("selection"):
         result = _trick_selection_event(ui, message, frame, move)
         if result is not None:
