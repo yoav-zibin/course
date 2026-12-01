@@ -249,6 +249,41 @@
             {
               "type": "play",
               "cards": [
+                "9S",
+                "9D"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9H",
+                "9D"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9S",
+                "9C"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9H",
+                "9C"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9D",
+                "9C"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
                 "10S",
                 "10C"
               ]
@@ -685,6 +720,12 @@
             {
               "type": "play",
               "cards": [
+                "2D"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
                 "5C"
               ]
             },
@@ -692,6 +733,12 @@
               "type": "play",
               "cards": [
                 "6H"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "6D"
               ]
             },
             {
@@ -709,13 +756,37 @@
             {
               "type": "play",
               "cards": [
+                "8D"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
                 "10H"
               ]
             },
             {
               "type": "play",
               "cards": [
+                "10D"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
                 "QS"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "QD"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "QC"
               ]
             },
             {
@@ -878,6 +949,12 @@
             {
               "type": "play",
               "cards": [
+                "2C"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
                 "4C"
               ]
             },
@@ -885,6 +962,12 @@
               "type": "play",
               "cards": [
                 "5H"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "5D"
               ]
             },
             {
@@ -902,7 +985,19 @@
             {
               "type": "play",
               "cards": [
+                "7C"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
                 "JH"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "JD"
               ]
             },
             {
@@ -914,7 +1009,31 @@
             {
               "type": "play",
               "cards": [
+                "KH"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "KD"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "KC"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
                 "AS"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "AH"
               ]
             },
             {
@@ -1138,8 +1257,34 @@
             {
               "type": "play",
               "cards": [
+                "9H"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
                 "9S",
                 "9H"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9D"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9S",
+                "9D"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9H",
+                "9D"
               ]
             },
             {
@@ -1148,6 +1293,57 @@
                 "9S",
                 "9H",
                 "9D"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9C"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9S",
+                "9C"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9H",
+                "9C"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9S",
+                "9H",
+                "9C"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9D",
+                "9C"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9S",
+                "9D",
+                "9C"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9H",
+                "9D",
+                "9C"
               ]
             },
             {
@@ -1168,6 +1364,12 @@
             {
               "type": "play",
               "cards": [
+                "10C"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
                 "10S",
                 "10C"
               ]
@@ -1176,6 +1378,12 @@
               "type": "play",
               "cards": [
                 "JS"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "JC"
               ]
             },
             {
@@ -1195,6 +1403,12 @@
               "type": "play",
               "cards": [
                 "AD"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "AC"
               ]
             },
             {
@@ -1422,6 +1636,41 @@
               "cards": [
                 "9S",
                 "9H"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9S",
+                "9D"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9H",
+                "9D"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9S",
+                "9C"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9H",
+                "9C"
+              ]
+            },
+            {
+              "type": "play",
+              "cards": [
+                "9D",
+                "9C"
               ]
             },
             {
@@ -2472,7 +2721,7 @@
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\n\n// Daifugo server code (v2 Game API).\n// Fixed variant (documented verbatim in the package rules):\n//   * 3 players (the smallest count in pagat's documented 3-6 range),\n//     a 53-card pack: the standard 52 cards plus one joker (\"JK\").\n//     Rank order from low to high: 3 4 5 6 7 8 9 10 J Q K A 2, with the\n//     joker as the highest single card and wild in combinations.\n//   * ONE round is the whole match: no card exchange (zeikin), no seat\n//     switching, no titles carried over. Places 1st / 2nd / 3rd decide\n//     the match; the player left with cards when the others are out is\n//     3rd. With three players the round winner is the Fugo of the\n//     traditional naming and the last player is the Hinmin; the client\n//     simply shows 1st / 2nd / 3rd.\n//   * All 53 cards are dealt one at a time clockwise from seat 0, so\n//     seats 0 and 1 hold 18 cards and seat 2 holds 17. The holder of\n//     the 3 of spades leads first, and the opening play must include\n//     the 3 of spades.\n//   * Combinations: a single card; a set of 2-5 cards of one rank (the\n//     joker may substitute for one card, so 5 of a kind is possible);\n//     a sequence of 3 or more consecutive cards of one suit (the joker\n//     may substitute for one missing card). A-2-3 and 2-3-4 are not\n//     sequences: the 2 and the 3 are not adjacent, and the highest\n//     3-card sequence is K-A-2. A combination containing a joker is\n//     equal in strength to the same combination made of natural cards,\n//     so it does not beat it: a play must be strictly stronger, of the\n//     same kind and the same number of cards, than the play on top.\n//   * Passing is always allowed when there is a play to beat, and a\n//     player who passed may play again later in the same trick. When\n//     every other player still in the round has passed in a row, the\n//     played cards are cleared face down and the player of the\n//     unbeaten play leads again; if that player is out of cards, the\n//     lead passes clockwise to the next player who still has cards.\n//   * 8-cut (hachi-giri): any play containing a natural 8 clears the\n//     table at once and the player who played it leads again (or, if\n//     they went out on the play, the next player with cards leads).\n//     A joker standing in for an 8 does not cut.\n//   * Skip: when a player plays a sequence while all three players are\n//     still in the round, the next player clockwise is skipped and\n//     loses that turn.\n//   * Revolution: a set of four or more of a kind, or any play of five\n//     or more cards, calls a revolution. Revolutions take effect when\n//     the table is next cleared: the rank order reverses (3 becomes\n//     the strongest natural card, 2 the weakest; the joker stays the\n//     highest single card) until another revolution restores it. Two\n//     revolution plays in the same trick cancel each other. A sequence\n//     is compared by its strongest card in the order then in force.\n//   * Not used in this variant (documented exclusions): the 3 of\n//     spades beating a lone joker, the suit lock (shibari), the ban on\n//     going out with a 2, a joker or an 8, jack-back, and the Dai\n//     Fugou's fall (miyako-ochi) - there is only one round.\n//   * Moves: {\"type\": \"play\", \"cards\": [\"3S\", \"4S\", \"5S\"]} or\n//     {\"type\": \"pass\"}.\n// The opening deal is derived deterministically from the player ids\n// and the pot (FNV-1a hash + splitmix-style PRNG), never from\n// ctx.random(), so newMatch is fully verifiable.\n\nconst RANKS = [\"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"10\", \"J\", \"Q\", \"K\", \"A\", \"2\"];\nconst POS = {};\nRANKS.forEach(function (r, i) { POS[r] = i; });\nconst SUITS = [\"S\", \"H\", \"D\", \"C\"];\nconst SUIT_ORDER = { S: 0, H: 1, D: 2, C: 3 };\nconst JOKER = \"JK\";\n\nfunction rankOf(card) {\n  return card.length === 3 ? card.slice(0, 2) : card[0];\n}\nfunction suitOf(card) {\n  return card[card.length - 1];\n}\nfunction isCard(card) {\n  if (card === JOKER) return true;\n  return typeof card === \"string\" && card.length >= 2 && card.length <= 3 &&\n    Object.prototype.hasOwnProperty.call(POS, rankOf(card)) &&\n    Object.prototype.hasOwnProperty.call(SUIT_ORDER, suitOf(card)) &&\n    (card.length === 2 || rankOf(card) === \"10\");\n}\nfunction sortHand(hand) {\n  return hand.slice().sort(function (a, b) {\n    const pa = a === JOKER ? 13 : POS[rankOf(a)];\n    const pb = b === JOKER ? 13 : POS[rankOf(b)];\n    if (pa !== pb) return pa - pb;\n    return SUIT_ORDER[suitOf(a)] - SUIT_ORDER[suitOf(b)];\n  });\n}\nfunction hashString(s) {\n  let h = 2166136261 >>> 0;\n  for (let i = 0; i < s.length; i++) {\n    h ^= s.charCodeAt(i);\n    h = Math.imul(h, 16777619);\n  }\n  return h >>> 0;\n}\nfunction rngFromSeed(seed) {\n  let a = seed >>> 0;\n  return function () {\n    a |= 0;\n    a = (a + 0x6d2b79f5) | 0;\n    let t = Math.imul(a ^ (a >>> 15), 1 | a);\n    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n}\nfunction shuffledDeck(rng) {\n  const deck = [];\n  for (const suit of SUITS) {\n    for (const rank of RANKS) deck.push(rank + suit);\n  }\n  deck.push(JOKER);\n  for (let i = deck.length - 1; i > 0; i--) {\n    const j = Math.floor(rng() * (i + 1));\n    const tmp = deck[i];\n    deck[i] = deck[j];\n    deck[j] = tmp;\n  }\n  return deck;\n}\nfunction copyState(state) {\n  return {\n    hands: state.hands.map(function (h) { return h.slice(); }),\n    plays: state.plays.map(function (p) { return { seat: p.seat, cards: p.cards.slice() }; }),\n    to_move: state.to_move,\n    passes: state.passes,\n    last_player: state.last_player,\n    finished: state.finished.slice(),\n    revolution: state.revolution,\n    pending_rev: state.pending_rev,\n    first_move: state.first_move,\n    winner: state.winner,\n    places: state.places === null ? null : state.places.slice(),\n    phase: state.phase\n  };\n}\n// Strength key of a single natural card position in the order in force.\nfunction posKey(pos, revolution) {\n  return revolution ? 12 - pos : pos;\n}\n// Classify a play. Returns null when the cards form no valid\n// combination, else {type, count, key, hasEight, trigger, sequence}\n// where key is the strength in the rank order currently in force.\nfunction classify(cards, revolution) {\n  const naturals = cards.filter(function (c) { return c !== JOKER; });\n  const jokers = cards.length - naturals.length;\n  const hasEight = naturals.some(function (c) { return rankOf(c) === \"8\"; });\n  // Set: every natural card shares one rank.\n  if (naturals.length === 0 || naturals.every(function (c) { return rankOf(c) === rankOf(naturals[0]); })) {\n    const key = naturals.length === 0 ? 13 : posKey(POS[rankOf(naturals[0])], revolution);\n    return {\n      type: \"set\", count: cards.length, key: key, hasEight: hasEight,\n      trigger: cards.length >= 4, sequence: false\n    };\n  }\n  // Sequence: 3+ cards, naturals all of one suit with distinct ranks,\n  // and the joker(s) fill the missing ranks of one consecutive window.\n  if (cards.length < 3) return null;\n  const suit = suitOf(naturals[0]);\n  if (!naturals.every(function (c) { return suitOf(c) === suit; })) return null;\n  const positions = naturals.map(function (c) { return POS[rankOf(c)]; });\n  if (new Set(positions).size !== positions.length) return null;\n  const lo = Math.min.apply(null, positions);\n  const hi = Math.max.apply(null, positions);\n  const len = cards.length;\n  // A window [start, start+len-1] inside 0..12 must contain every\n  // natural position and leave exactly `jokers` slots for the joker.\n  let bestKey = null;\n  for (let start = Math.max(0, hi - len + 1); start <= Math.min(lo, 13 - len); start++) {\n    if (start > lo || start + len - 1 < hi) continue;\n    if (len - positions.length !== jokers) continue;\n    const key = revolution ? posKey(start, true) : start + len - 1;\n    if (bestKey === null || key > bestKey) bestKey = key;\n  }\n  if (bestKey === null) return null;\n  return {\n    type: \"sequence\", count: len, key: bestKey, hasEight: hasEight,\n    trigger: len >= 5, sequence: true\n  };\n}\nfunction topPlay(state) {\n  return state.plays.length === 0 ? null : state.plays[state.plays.length - 1];\n}\nfunction activeSeats(state) {\n  const out = [];\n  for (let s = 0; s < 3; s++) {\n    if (state.finished.indexOf(s) < 0) out.push(s);\n  }\n  return out;\n}\n// Next seat clockwise from `from` that is still in the round.\nfunction nextActive(state, from) {\n  for (let k = 1; k <= 3; k++) {\n    const s = (from + k) % 3;\n    if (state.finished.indexOf(s) < 0) return s;\n  }\n  return from;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  const winnerPlayer = ctx.players[state.winner];\n  let payees = humans;\n  if (winnerPlayer && winnerPlayer.kind === \"human\") payees = [winnerPlayer];\n  const share = Math.floor(ctx.pot / payees.length);\n  const payouts = {};\n  payees.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? ctx.pot - share * payees.length : 0);\n  });\n  return payouts;\n}\n// Every distinct legal combination in a hand (as card arrays), before\n// checking whether it beats the current play.\nfunction allCombos(hand) {\n  const out = [];\n  const seen = new Set();\n  function add(cards) {\n    const sorted = sortHand(cards);\n    const key = sorted.join(\",\");\n    if (!seen.has(key)) {\n      seen.add(key);\n      out.push(sorted);\n    }\n  }\n  const hasJoker = hand.indexOf(JOKER) >= 0;\n  const byRank = {};\n  hand.forEach(function (c) {\n    if (c === JOKER) return;\n    const r = rankOf(c);\n    if (!byRank[r]) byRank[r] = [];\n    byRank[r].push(c);\n  });\n  // Sets: k naturals of a rank, and k-1 naturals + the joker.\n  for (const r of Object.keys(byRank)) {\n    const cards = byRank[r];\n    for (let k = 1; k <= cards.length; k++) add(cards.slice(0, k));\n    if (hasJoker) {\n      for (let k = 2; k <= cards.length + 1; k++) add(cards.slice(0, k - 1).concat([JOKER]));\n    }\n  }\n  if (hasJoker) add([JOKER]);\n  // Sequences per suit, the joker filling at most one missing rank.\n  for (const suit of SUITS) {\n    const positions = hand.filter(function (c) { return c !== JOKER && suitOf(c) === suit; })\n      .map(function (c) { return POS[rankOf(c)]; });\n    if (positions.length === 0) continue;\n    const posSet = new Set(positions);\n    for (let start = 0; start <= 12; start++) {\n      for (let len = 3; start + len - 1 <= 12; len++) {\n        const cards = [];\n        let missing = 0;\n        for (let p = start; p < start + len; p++) {\n          if (posSet.has(p)) cards.push(RANKS[p] + suit);\n          else missing++;\n        }\n        if (missing === 0) add(cards);\n        else if (missing === 1 && hasJoker) add(cards.concat([JOKER]));\n      }\n    }\n  }\n  return out;\n}\nfunction legalPlays(state, seat) {\n  const hand = state.hands[seat];\n  const top = topPlay(state);\n  const out = [];\n  for (const cards of allCombos(hand)) {\n    if (state.first_move && cards.indexOf(\"3S\") < 0) continue;\n    const combo = classify(cards, state.revolution);\n    if (top === null) {\n      out.push({ cards: cards, combo: combo });\n    } else {\n      const topCombo = classify(top.cards, state.revolution);\n      if (combo.type === topCombo.type && combo.count === topCombo.count && combo.key > topCombo.key) {\n        out.push({ cards: cards, combo: combo });\n      }\n    }\n  }\n  return out;\n}\n// Clear the table: apply any pending revolution, and hand the lead to\n// `leaderSeat` (already adjusted to a player still in the round).\nfunction clearTable(next, leaderSeat) {\n  next.plays = [];\n  next.passes = 0;\n  if (next.pending_rev) {\n    next.revolution = !next.revolution;\n    next.pending_rev = false;\n  }\n  next.last_player = leaderSeat;\n  next.to_move = leaderSeat;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const deck = shuffledDeck(ctx.random);\n    const hands = [[], [], []];\n    deck.forEach(function (card, i) { hands[i % 3].push(card); });\n    const sorted = hands.map(sortHand);\n    let leader = 0;\n    for (let s = 0; s < 3; s++) {\n      if (sorted[s].indexOf(\"3S\") >= 0) leader = s;\n    }\n    const state = {\n      hands: sorted,\n      plays: [],\n      to_move: leader,\n      passes: 0,\n      last_player: null,\n      finished: [],\n      revolution: false,\n      pending_rev: false,\n      first_move: true,\n      winner: null,\n      places: null,\n      phase: \"play\"\n    };\n    return { state: state, turn: [ctx.players[leader].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move) || typeof move.type !== \"string\") {\n      throw new InvalidMove(\"send a play or pass move\");\n    }\n    if (move.type !== \"play\" && move.type !== \"pass\") {\n      throw new InvalidMove(\"send a play or pass move\");\n    }\n    if (state.phase === \"over\") {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    const keys = Object.keys(move);\n    if (move.type === \"pass\") {\n      if (keys.length !== 1) {\n        throw new InvalidMove(\"send a play or pass move\");\n      }\n      if (state.plays.length === 0) {\n        throw new InvalidMove(\"you must lead a card or combination\");\n      }\n      const next = copyState(state);\n      next.passes += 1;\n      const active = activeSeats(next);\n      const lastActive = next.finished.indexOf(next.last_player) < 0;\n      const needed = active.length - (lastActive ? 1 : 0);\n      if (next.passes >= needed) {\n        const leader = lastActive ? next.last_player : nextActive(next, next.last_player);\n        clearTable(next, leader);\n        return { state: next, turn: [ctx.players[leader].id] };\n      }\n      const nxt = nextActive(next, seat);\n      next.to_move = nxt;\n      return { state: next, turn: [ctx.players[nxt].id] };\n    }\n    // move.type === \"play\"\n    if (keys.some(function (k) { return k !== \"type\" && k !== \"cards\"; }) ||\n        !Array.isArray(move.cards) || move.cards.length === 0 || move.cards.length > 13) {\n      throw new InvalidMove(\"send a play or pass move\");\n    }\n    for (const c of move.cards) {\n      if (typeof c !== \"string\" || !isCard(c)) {\n        throw new InvalidMove(\"that is not a valid card\");\n      }\n    }\n    const hand = state.hands[seat];\n    const remaining = hand.slice();\n    for (const c of move.cards) {\n      const idx = remaining.indexOf(c);\n      if (idx < 0) {\n        throw new InvalidMove(\"those cards are not in your hand\");\n      }\n      remaining.splice(idx, 1);\n    }\n    if (state.first_move && move.cards.indexOf(\"3S\") < 0) {\n      throw new InvalidMove(\"the first play must include the 3 of spades\");\n    }\n    const combo = classify(move.cards, state.revolution);\n    if (combo === null) {\n      throw new InvalidMove(\"that is not a valid combination\");\n    }\n    const top = topPlay(state);\n    if (top !== null) {\n      const topCombo = classify(top.cards, state.revolution);\n      if (combo.type !== topCombo.type || combo.count !== topCombo.count || combo.key <= topCombo.key) {\n        throw new InvalidMove(\"that play does not beat the current play\");\n      }\n    }\n    const next = copyState(state);\n    next.hands[seat] = sortHand(remaining);\n    next.plays.push({ seat: seat, cards: sortHand(move.cards) });\n    next.last_player = seat;\n    next.passes = 0;\n    next.first_move = false;\n    if (combo.trigger) next.pending_rev = !next.pending_rev;\n    const wentOut = remaining.length === 0;\n    if (wentOut) {\n      next.finished.push(seat);\n      if (next.finished.length === 2) {\n        const last = [0, 1, 2].find(function (s) { return next.finished.indexOf(s) < 0; });\n        next.places = [next.finished[0], next.finished[1], last];\n        next.winner = next.finished[0];\n        next.phase = \"over\";\n        return { state: next, turn: null, payouts: settle(next, ctx) };\n      }\n    }\n    if (combo.hasEight) {\n      // 8-cut: the table clears at once; the player who played the 8\n      // leads again, or the next player still in the round does.\n      const leader = wentOut ? nextActive(next, seat) : seat;\n      clearTable(next, leader);\n      return { state: next, turn: [ctx.players[leader].id] };\n    }\n    let nxt = nextActive(next, seat);\n    if (combo.sequence && activeSeats(next).length >= 3) {\n      // Skip: the next player clockwise loses this turn.\n      nxt = nextActive(next, nxt);\n    }\n    next.to_move = nxt;\n    return { state: next, turn: [ctx.players[nxt].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalPlays(state, seat);\n    if (legal.length === 0) return { type: \"pass\" };\n    // Going out always wins: take a play that empties the hand.\n    const handSize = state.hands[seat].length;\n    const outs = legal.filter(function (p) { return p.cards.length === handSize; });\n    if (outs.length > 0) {\n      outs.sort(function (a, b) { return b.cards.length - a.cards.length; });\n      return { type: \"play\", cards: outs[0].cards };\n    }\n    // Otherwise shed the weakest play; among equally weak plays shed\n    // the most cards, but keep the joker and 2s back when a plain\n    // low play exists.\n    const sorted = legal.slice().sort(function (a, b) {\n      if (a.combo.key !== b.combo.key) return a.combo.key - b.combo.key;\n      return b.cards.length - a.cards.length;\n    });\n    return { type: \"play\", cards: sorted[0].cards };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalPlays(state, seat);\n    const options = legal.map(function (p) { return { type: \"play\", cards: p.cards }; });\n    if (state.plays.length > 0) options.push({ type: \"pass\" });\n    if (options.length === 0) return { type: \"pass\" };\n    return options[Math.floor(ctx.random() * options.length)];\n  },\n\n  viewFor(state, playerId, ctx) {\n    const seat = playerId === null ? -1 : ctx.players.findIndex(function (p) { return p.id === playerId; });\n    return {\n      hand: seat >= 0 ? state.hands[seat].slice() : [],\n      hand_counts: [state.hands[0].length, state.hands[1].length, state.hands[2].length],\n      plays: state.plays.map(function (p) { return { seat: p.seat, cards: p.cards.slice() }; }),\n      to_move: state.to_move,\n      revolution: state.revolution,\n      finished: state.finished.slice(),\n      winner: state.winner,\n      places: state.places === null ? null : state.places.slice(),\n      first_move: state.first_move,\n      phase: state.phase\n    };\n  }\n};\n\n{\n  function portableOptions(state, seat) {\n    \n  const plays = legalPlays(state, seat).map(({cards}) => ({type:\"play\",cards}));\n  return state.plays.length ? [...plays,{type:\"pass\"}] : plays;\n  }\n  const originalView = game.viewFor;\n  game.viewFor = function(state, id, ctx) {\n    const seat = ctx.players.findIndex(p => p.id === id);\n    return {...originalView.call(this, state, id, ctx), \n      portable_options: seat >= 0 && (state.winner == null && state.phase !== 'over' && state.to_move === seat) ? portableOptions(state,seat) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Daifugo server code (v2 Game API).\n// Fixed variant (documented verbatim in the package rules):\n//   * 3 players (the smallest count in pagat's documented 3-6 range),\n//     a 53-card pack: the standard 52 cards plus one joker (\"JK\").\n//     Rank order from low to high: 3 4 5 6 7 8 9 10 J Q K A 2, with the\n//     joker as the highest single card and wild in combinations.\n//   * ONE round is the whole match: no card exchange (zeikin), no seat\n//     switching, no titles carried over. Places 1st / 2nd / 3rd decide\n//     the match; the player left with cards when the others are out is\n//     3rd. With three players the round winner is the Fugo of the\n//     traditional naming and the last player is the Hinmin; the client\n//     simply shows 1st / 2nd / 3rd.\n//   * All 53 cards are dealt one at a time clockwise from seat 0, so\n//     seats 0 and 1 hold 18 cards and seat 2 holds 17. The holder of\n//     the 3 of spades leads first, and the opening play must include\n//     the 3 of spades.\n//   * Combinations: a single card; a set of 2-5 cards of one rank (the\n//     joker may substitute for one card, so 5 of a kind is possible);\n//     a sequence of 3 or more consecutive cards of one suit (the joker\n//     may substitute for one missing card). A-2-3 and 2-3-4 are not\n//     sequences: the 2 and the 3 are not adjacent, and the highest\n//     3-card sequence is K-A-2. A combination containing a joker is\n//     equal in strength to the same combination made of natural cards,\n//     so it does not beat it: a play must be strictly stronger, of the\n//     same kind and the same number of cards, than the play on top.\n//   * Passing is always allowed when there is a play to beat, and a\n//     player who passed may play again later in the same trick. When\n//     every other player still in the round has passed in a row, the\n//     played cards are cleared face down and the player of the\n//     unbeaten play leads again; if that player is out of cards, the\n//     lead passes clockwise to the next player who still has cards.\n//   * 8-cut (hachi-giri): any play containing a natural 8 clears the\n//     table at once and the player who played it leads again (or, if\n//     they went out on the play, the next player with cards leads).\n//     A joker standing in for an 8 does not cut.\n//   * Skip: when a player plays a sequence while all three players are\n//     still in the round, the next player clockwise is skipped and\n//     loses that turn.\n//   * Revolution: a set of four or more of a kind, or any play of five\n//     or more cards, calls a revolution. Revolutions take effect when\n//     the table is next cleared: the rank order reverses (3 becomes\n//     the strongest natural card, 2 the weakest; the joker stays the\n//     highest single card) until another revolution restores it. Two\n//     revolution plays in the same trick cancel each other. A sequence\n//     is compared by its strongest card in the order then in force.\n//   * Not used in this variant (documented exclusions): the 3 of\n//     spades beating a lone joker, the suit lock (shibari), the ban on\n//     going out with a 2, a joker or an 8, jack-back, and the Dai\n//     Fugou's fall (miyako-ochi) - there is only one round.\n//   * Moves: {\"type\": \"play\", \"cards\": [\"3S\", \"4S\", \"5S\"]} or\n//     {\"type\": \"pass\"}.\n// The opening deal is derived deterministically from the player ids\n// and the pot (FNV-1a hash + splitmix-style PRNG), never from\n// ctx.random(), so newMatch is fully verifiable.\n\nconst RANKS = [\"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"10\", \"J\", \"Q\", \"K\", \"A\", \"2\"];\nconst POS = {};\nRANKS.forEach(function (r, i) { POS[r] = i; });\nconst SUITS = [\"S\", \"H\", \"D\", \"C\"];\nconst SUIT_ORDER = { S: 0, H: 1, D: 2, C: 3 };\nconst JOKER = \"JK\";\n\nfunction rankOf(card) {\n  return card.length === 3 ? card.slice(0, 2) : card[0];\n}\nfunction suitOf(card) {\n  return card[card.length - 1];\n}\nfunction isCard(card) {\n  if (card === JOKER) return true;\n  return typeof card === \"string\" && card.length >= 2 && card.length <= 3 &&\n    Object.prototype.hasOwnProperty.call(POS, rankOf(card)) &&\n    Object.prototype.hasOwnProperty.call(SUIT_ORDER, suitOf(card)) &&\n    (card.length === 2 || rankOf(card) === \"10\");\n}\nfunction sortHand(hand) {\n  return hand.slice().sort(function (a, b) {\n    const pa = a === JOKER ? 13 : POS[rankOf(a)];\n    const pb = b === JOKER ? 13 : POS[rankOf(b)];\n    if (pa !== pb) return pa - pb;\n    return SUIT_ORDER[suitOf(a)] - SUIT_ORDER[suitOf(b)];\n  });\n}\nfunction hashString(s) {\n  let h = 2166136261 >>> 0;\n  for (let i = 0; i < s.length; i++) {\n    h ^= s.charCodeAt(i);\n    h = Math.imul(h, 16777619);\n  }\n  return h >>> 0;\n}\nfunction rngFromSeed(seed) {\n  let a = seed >>> 0;\n  return function () {\n    a |= 0;\n    a = (a + 0x6d2b79f5) | 0;\n    let t = Math.imul(a ^ (a >>> 15), 1 | a);\n    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n}\nfunction shuffledDeck(rng) {\n  const deck = [];\n  for (const suit of SUITS) {\n    for (const rank of RANKS) deck.push(rank + suit);\n  }\n  deck.push(JOKER);\n  for (let i = deck.length - 1; i > 0; i--) {\n    const j = Math.floor(rng() * (i + 1));\n    const tmp = deck[i];\n    deck[i] = deck[j];\n    deck[j] = tmp;\n  }\n  return deck;\n}\nfunction copyState(state) {\n  return {\n    hands: state.hands.map(function (h) { return h.slice(); }),\n    plays: state.plays.map(function (p) { return { seat: p.seat, cards: p.cards.slice() }; }),\n    to_move: state.to_move,\n    passes: state.passes,\n    last_player: state.last_player,\n    finished: state.finished.slice(),\n    revolution: state.revolution,\n    pending_rev: state.pending_rev,\n    first_move: state.first_move,\n    winner: state.winner,\n    places: state.places === null ? null : state.places.slice(),\n    phase: state.phase\n  };\n}\n// Strength key of a single natural card position in the order in force.\nfunction posKey(pos, revolution) {\n  return revolution ? 12 - pos : pos;\n}\n// Classify a play. Returns null when the cards form no valid\n// combination, else {type, count, key, hasEight, trigger, sequence}\n// where key is the strength in the rank order currently in force.\nfunction classify(cards, revolution) {\n  const naturals = cards.filter(function (c) { return c !== JOKER; });\n  const jokers = cards.length - naturals.length;\n  const hasEight = naturals.some(function (c) { return rankOf(c) === \"8\"; });\n  // Set: every natural card shares one rank.\n  if (naturals.length === 0 || naturals.every(function (c) { return rankOf(c) === rankOf(naturals[0]); })) {\n    const key = naturals.length === 0 ? 13 : posKey(POS[rankOf(naturals[0])], revolution);\n    return {\n      type: \"set\", count: cards.length, key: key, hasEight: hasEight,\n      trigger: cards.length >= 4, sequence: false\n    };\n  }\n  // Sequence: 3+ cards, naturals all of one suit with distinct ranks,\n  // and the joker(s) fill the missing ranks of one consecutive window.\n  if (cards.length < 3) return null;\n  const suit = suitOf(naturals[0]);\n  if (!naturals.every(function (c) { return suitOf(c) === suit; })) return null;\n  const positions = naturals.map(function (c) { return POS[rankOf(c)]; });\n  if (new Set(positions).size !== positions.length) return null;\n  const lo = Math.min.apply(null, positions);\n  const hi = Math.max.apply(null, positions);\n  const len = cards.length;\n  // A window [start, start+len-1] inside 0..12 must contain every\n  // natural position and leave exactly `jokers` slots for the joker.\n  let bestKey = null;\n  for (let start = Math.max(0, hi - len + 1); start <= Math.min(lo, 13 - len); start++) {\n    if (start > lo || start + len - 1 < hi) continue;\n    if (len - positions.length !== jokers) continue;\n    const key = revolution ? posKey(start, true) : start + len - 1;\n    if (bestKey === null || key > bestKey) bestKey = key;\n  }\n  if (bestKey === null) return null;\n  return {\n    type: \"sequence\", count: len, key: bestKey, hasEight: hasEight,\n    trigger: len >= 5, sequence: true\n  };\n}\nfunction topPlay(state) {\n  return state.plays.length === 0 ? null : state.plays[state.plays.length - 1];\n}\nfunction activeSeats(state) {\n  const out = [];\n  for (let s = 0; s < 3; s++) {\n    if (state.finished.indexOf(s) < 0) out.push(s);\n  }\n  return out;\n}\n// Next seat clockwise from `from` that is still in the round.\nfunction nextActive(state, from) {\n  for (let k = 1; k <= 3; k++) {\n    const s = (from + k) % 3;\n    if (state.finished.indexOf(s) < 0) return s;\n  }\n  return from;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  const winnerPlayer = ctx.players[state.winner];\n  let payees = humans;\n  if (winnerPlayer && winnerPlayer.kind === \"human\") payees = [winnerPlayer];\n  const share = Math.floor(ctx.pot / payees.length);\n  const payouts = {};\n  payees.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? ctx.pot - share * payees.length : 0);\n  });\n  return payouts;\n}\n// Every distinct legal combination in a hand (as card arrays), before\n// checking whether it beats the current play.\nfunction allCombos(hand) {\n  const out = [];\n  const seen = new Set();\n  function add(cards) {\n    const sorted = sortHand(cards);\n    const key = sorted.join(\",\");\n    if (!seen.has(key)) {\n      seen.add(key);\n      out.push(sorted);\n    }\n  }\n  const hasJoker = hand.indexOf(JOKER) >= 0;\n  const byRank = {};\n  hand.forEach(function (c) {\n    if (c === JOKER) return;\n    const r = rankOf(c);\n    if (!byRank[r]) byRank[r] = [];\n    byRank[r].push(c);\n  });\n  // Sets: k naturals of a rank, and k-1 naturals + the joker.\n  for (const r of Object.keys(byRank)) {\n    const cards = byRank[r];\n    for (let mask=1; mask < (1 << cards.length); mask++) {\n      const selected = cards.filter((_, i) => mask & (1 << i));\n      add(selected);\n      if (hasJoker) add([...selected,JOKER]);\n    }\n  }\n  if (hasJoker) add([JOKER]);\n  // Sequences per suit, the joker filling at most one missing rank.\n  for (const suit of SUITS) {\n    const positions = hand.filter(function (c) { return c !== JOKER && suitOf(c) === suit; })\n      .map(function (c) { return POS[rankOf(c)]; });\n    if (positions.length === 0) continue;\n    const posSet = new Set(positions);\n    for (let start = 0; start <= 12; start++) {\n      for (let len = 3; start + len - 1 <= 12; len++) {\n        const cards = [];\n        let missing = 0;\n        for (let p = start; p < start + len; p++) {\n          if (posSet.has(p)) cards.push(RANKS[p] + suit);\n          else missing++;\n        }\n        if (missing === 0) {\n          add(cards);\n          if (hasJoker) for (let i=0; i<cards.length; i++) add(cards.filter((_, j) => j!==i).concat([JOKER]));\n        } else if (missing === 1 && hasJoker) add(cards.concat([JOKER]));\n      }\n    }\n  }\n  return out;\n}\nfunction legalPlays(state, seat) {\n  const hand = state.hands[seat];\n  const top = topPlay(state);\n  const out = [];\n  for (const cards of allCombos(hand)) {\n    if (state.first_move && cards.indexOf(\"3S\") < 0) continue;\n    const combo = classify(cards, state.revolution);\n    if (top === null) {\n      out.push({ cards: cards, combo: combo });\n    } else {\n      const topCombo = classify(top.cards, state.revolution);\n      if (combo.type === topCombo.type && combo.count === topCombo.count && combo.key > topCombo.key) {\n        out.push({ cards: cards, combo: combo });\n      }\n    }\n  }\n  return out;\n}\n// Clear the table: apply any pending revolution, and hand the lead to\n// `leaderSeat` (already adjusted to a player still in the round).\nfunction clearTable(next, leaderSeat) {\n  next.plays = [];\n  next.passes = 0;\n  if (next.pending_rev) {\n    next.revolution = !next.revolution;\n    next.pending_rev = false;\n  }\n  next.last_player = leaderSeat;\n  next.to_move = leaderSeat;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const deck = shuffledDeck(ctx.random);\n    const hands = [[], [], []];\n    deck.forEach(function (card, i) { hands[i % 3].push(card); });\n    const sorted = hands.map(sortHand);\n    let leader = 0;\n    for (let s = 0; s < 3; s++) {\n      if (sorted[s].indexOf(\"3S\") >= 0) leader = s;\n    }\n    const state = {\n      hands: sorted,\n      plays: [],\n      to_move: leader,\n      passes: 0,\n      last_player: null,\n      finished: [],\n      revolution: false,\n      pending_rev: false,\n      first_move: true,\n      winner: null,\n      places: null,\n      phase: \"play\"\n    };\n    return { state: state, turn: [ctx.players[leader].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move) || typeof move.type !== \"string\") {\n      throw new InvalidMove(\"send a play or pass move\");\n    }\n    if (move.type !== \"play\" && move.type !== \"pass\") {\n      throw new InvalidMove(\"send a play or pass move\");\n    }\n    if (state.phase === \"over\") {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    const keys = Object.keys(move);\n    if (move.type === \"pass\") {\n      if (keys.length !== 1) {\n        throw new InvalidMove(\"send a play or pass move\");\n      }\n      if (state.plays.length === 0) {\n        throw new InvalidMove(\"you must lead a card or combination\");\n      }\n      const next = copyState(state);\n      next.passes += 1;\n      const active = activeSeats(next);\n      const lastActive = next.finished.indexOf(next.last_player) < 0;\n      const needed = active.length - (lastActive ? 1 : 0);\n      if (next.passes >= needed) {\n        const leader = lastActive ? next.last_player : nextActive(next, next.last_player);\n        clearTable(next, leader);\n        return { state: next, turn: [ctx.players[leader].id] };\n      }\n      const nxt = nextActive(next, seat);\n      next.to_move = nxt;\n      return { state: next, turn: [ctx.players[nxt].id] };\n    }\n    // move.type === \"play\"\n    if (keys.some(function (k) { return k !== \"type\" && k !== \"cards\"; }) ||\n        !Array.isArray(move.cards) || move.cards.length === 0 || move.cards.length > 13) {\n      throw new InvalidMove(\"send a play or pass move\");\n    }\n    for (const c of move.cards) {\n      if (typeof c !== \"string\" || !isCard(c)) {\n        throw new InvalidMove(\"that is not a valid card\");\n      }\n    }\n    const hand = state.hands[seat];\n    const remaining = hand.slice();\n    for (const c of move.cards) {\n      const idx = remaining.indexOf(c);\n      if (idx < 0) {\n        throw new InvalidMove(\"those cards are not in your hand\");\n      }\n      remaining.splice(idx, 1);\n    }\n    if (state.first_move && move.cards.indexOf(\"3S\") < 0) {\n      throw new InvalidMove(\"the first play must include the 3 of spades\");\n    }\n    const combo = classify(move.cards, state.revolution);\n    if (combo === null) {\n      throw new InvalidMove(\"that is not a valid combination\");\n    }\n    const top = topPlay(state);\n    if (top !== null) {\n      const topCombo = classify(top.cards, state.revolution);\n      if (combo.type !== topCombo.type || combo.count !== topCombo.count || combo.key <= topCombo.key) {\n        throw new InvalidMove(\"that play does not beat the current play\");\n      }\n    }\n    const next = copyState(state);\n    next.hands[seat] = sortHand(remaining);\n    next.plays.push({ seat: seat, cards: sortHand(move.cards) });\n    next.last_player = seat;\n    next.passes = 0;\n    next.first_move = false;\n    if (combo.trigger) next.pending_rev = !next.pending_rev;\n    const wentOut = remaining.length === 0;\n    if (wentOut) {\n      next.finished.push(seat);\n      if (next.finished.length === 2) {\n        const last = [0, 1, 2].find(function (s) { return next.finished.indexOf(s) < 0; });\n        next.places = [next.finished[0], next.finished[1], last];\n        next.winner = next.finished[0];\n        next.phase = \"over\";\n        return { state: next, turn: null, payouts: settle(next, ctx) };\n      }\n    }\n    if (combo.hasEight) {\n      // 8-cut: the table clears at once; the player who played the 8\n      // leads again, or the next player still in the round does.\n      const leader = wentOut ? nextActive(next, seat) : seat;\n      clearTable(next, leader);\n      return { state: next, turn: [ctx.players[leader].id] };\n    }\n    let nxt = nextActive(next, seat);\n    if (combo.sequence && activeSeats(next).length >= 3) {\n      // Skip: the next player clockwise loses this turn.\n      nxt = nextActive(next, nxt);\n    }\n    next.to_move = nxt;\n    return { state: next, turn: [ctx.players[nxt].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalPlays(state, seat);\n    if (legal.length === 0) return { type: \"pass\" };\n    // Going out always wins: take a play that empties the hand.\n    const handSize = state.hands[seat].length;\n    const outs = legal.filter(function (p) { return p.cards.length === handSize; });\n    if (outs.length > 0) {\n      outs.sort(function (a, b) { return b.cards.length - a.cards.length; });\n      return { type: \"play\", cards: outs[0].cards };\n    }\n    // Otherwise shed the weakest play; among equally weak plays shed\n    // the most cards, but keep the joker and 2s back when a plain\n    // low play exists.\n    const sorted = legal.slice().sort(function (a, b) {\n      if (a.combo.key !== b.combo.key) return a.combo.key - b.combo.key;\n      return b.cards.length - a.cards.length;\n    });\n    return { type: \"play\", cards: sorted[0].cards };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalPlays(state, seat);\n    const options = legal.map(function (p) { return { type: \"play\", cards: p.cards }; });\n    if (state.plays.length > 0) options.push({ type: \"pass\" });\n    if (options.length === 0) return { type: \"pass\" };\n    return options[Math.floor(ctx.random() * options.length)];\n  },\n\n  viewFor(state, playerId, ctx) {\n    const seat = playerId === null ? -1 : ctx.players.findIndex(function (p) { return p.id === playerId; });\n    return {\n      hand: seat >= 0 ? state.hands[seat].slice() : [],\n      hand_counts: [state.hands[0].length, state.hands[1].length, state.hands[2].length],\n      plays: state.plays.map(function (p) { return { seat: p.seat, cards: p.cards.slice() }; }),\n      to_move: state.to_move,\n      revolution: state.revolution,\n      finished: state.finished.slice(),\n      winner: state.winner,\n      places: state.places === null ? null : state.places.slice(),\n      first_move: state.first_move,\n      phase: state.phase\n    };\n  }\n};\n\n{\n  function portableOptions(state, seat) {\n    \n  const plays = legalPlays(state, seat).map(({cards}) => ({type:\"play\",cards}));\n  return state.plays.length ? [...plays,{type:\"pass\"}] : plays;\n  }\n  const originalView = game.viewFor;\n  game.viewFor = function(state, id, ctx) {\n    const seat = ctx.players.findIndex(p => p.id === id);\n    return {...originalView.call(this, state, id, ctx), \n      portable_options: seat >= 0 && (state.winner == null && state.phase !== 'over' && state.to_move === seat) ? portableOptions(state,seat) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "دايفوغو (Daifugo)",
@@ -2545,6 +2794,7 @@
         "shed_place": "{name} · المركز {place}",
         "shed_demand": "اطلب {rank}",
         "shed_revolution": "ثورة · انعكاس الرتب",
+        "shed_swap": "اختر ورقة من يدك ثم ورقة من الصف",
         "shed_opening": "ابدأ بـ 3♠"
       }
     },
@@ -2619,6 +2869,7 @@
         "shed_place": "{name} · Platz {place}",
         "shed_demand": "{rank} fordern",
         "shed_revolution": "Revolution · Ränge umgekehrt",
+        "shed_swap": "Wähle eine Handkarte und dann eine Reihenkarte",
         "shed_opening": "Mit 3♠ eröffnen"
       }
     },
@@ -2693,6 +2944,7 @@
         "shed_place": "{name} · {place}.º",
         "shed_demand": "Pedir {rank}",
         "shed_revolution": "Revolución · rangos invertidos",
+        "shed_swap": "Elige una carta de la mano y otra de la fila",
         "shed_opening": "Abre con el 3♠"
       }
     },
@@ -2767,6 +3019,7 @@
         "shed_place": "{name} · nº {place}",
         "shed_demand": "Demander {rank}",
         "shed_revolution": "Révolution · rangs inversés",
+        "shed_swap": "Choisissez une carte en main puis une carte de la rangée",
         "shed_opening": "Ouvrez avec le 3♠"
       }
     },
@@ -2841,6 +3094,7 @@
         "shed_place": "{name} · स्थान {place}",
         "shed_demand": "{rank} माँगें",
         "shed_revolution": "क्रांति · रैंक उलटे हैं",
+        "shed_swap": "पहले हाथ से, फिर पंक्ति से पत्ता चुनें",
         "shed_opening": "3♠ से शुरू करें"
       }
     },
@@ -2915,6 +3169,7 @@
         "shed_place": "{name} · {place}.º",
         "shed_demand": "Pedir {rank}",
         "shed_revolution": "Revolução · ordem invertida",
+        "shed_swap": "Escolha uma carta da mão e depois uma da fileira",
         "shed_opening": "Comece com o 3♠"
       }
     },
@@ -2989,6 +3244,7 @@
         "shed_place": "{name} · 第{place}名",
         "shed_demand": "要求 {rank}",
         "shed_revolution": "革命 · 牌序反转",
+        "shed_swap": "先选手牌，再选行牌",
         "shed_opening": "首轮须出 3♠"
       }
     }
@@ -3117,8 +3373,9 @@
       "shed_place": "{name} · #{place}",
       "shed_demand": "Demand {rank}",
       "shed_revolution": "Revolution · ranks reversed",
+      "shed_swap": "Choose a hand card, then a row card",
       "shed_opening": "Lead with the 3♠"
     },
-    "ui_code": "const WORDS = {\"title\": \"Daifugo\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"wins\": \"{name} wins the round!\", \"over\": \"The round is over.\", \"spectating\": \"You are spectating.\", \"hand_label\": \"Your hand\", \"play_selected\": \"Play selected cards\", \"pass\": \"Pass\", \"selected_count\": \"{count} selected\", \"player_cards\": \"{name} · {count} cards\", \"revolution_on\": \"Revolution! The rank order is reversed: 3 is now the strongest card.\", \"first_move_hint\": \"You hold the 3 of spades: your opening play must include it.\", \"hint_lead\": \"Lead any single card, a set of one rank, or a same-suit sequence of 3 or more.\", \"hint_beat\": \"Beat the top play with the same kind and number of cards, or pass.\", \"finished_place\": \"{name} finished #{place}\", \"eight_info\": \"8: cuts the table, you lead again\", \"rev_info\": \"4 of a kind or 5+ cards: revolution\", \"skip_info\": \"A sequence skips the next player\", \"joker_info\": \"The joker is wild and the highest single card\", \"play_card\": \"Select {card}\", \"server_send_a_play_or_pass_move\": \"send a play or pass move\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_you_must_lead_a_card_or_combination\": \"you must lead a card or combination\", \"server_that_is_not_a_valid_card\": \"that is not a valid card\", \"server_those_cards_are_not_in_your_hand\": \"those cards are not in your hand\", \"server_the_first_play_must_include_the_3_of_spades\": \"the first play must include the 3 of spades\", \"server_that_is_not_a_valid_combination\": \"that is not a valid combination\", \"server_that_play_does_not_beat_the_current_play\": \"that play does not beat the current play\", \"howto_title\": \"How to play\", \"obj_goal\": \"Shed all your cards first to win. Three players share a 53-card pack — the standard 52 cards plus one joker — dealt 18, 18 and 17 cards. The holder of the 3 of spades leads, and first place wins the match: the match ends when the second player goes out, and the player still holding cards is third. One round is the whole match.\", \"obj_turn\": \"On your turn, play the same kind and the same number of cards as the play on top, but strictly stronger — or pass. A play is a single card, a set of 2 to 5 cards of one rank, or a same-suit sequence of 3 or more consecutive cards; ranks run 3 (low) to 2 (high), and the joker is wild and the highest single card. A combination made with the joker is exactly as strong as the natural combination it stands for, so it cannot beat it. The opening play must include the 3 of spades. Passing is allowed only when there is a play to beat, and passing never bars you from playing later in the same trick. Tap cards to select them, then press Play; use Pass on its own when you cannot or will not beat the top play.\", \"obj_end\": \"Special plays: an 8-cut — any play containing a natural 8 (a joker standing for an 8 does not count) clears the table at once and its player leads again. A sequence played while all three players are still in the round skips the next player. A revolution — a set of four or more of a kind, or any play of five or more cards — reverses the rank order when the table is next cleared (3 becomes strongest and 2 weakest; the joker stays the highest single card), and two revolution calls in one trick cancel each other. When every other player still in the round has passed in a row, the table clears and the player of the unbeaten play leads again — or, if they are out of cards, the next player who still holds cards leads.\", \"play_selected_count\": \"Play selected cards ({count})\", \"shed_turn\": \"Your turn\", \"shed_wait\": \"Waiting for {name}\", \"shed_draw\": \"Draw\", \"shed_pile\": \"Play pile\", \"shed_empty\": \"The pile is empty\", \"shed_stock\": \"Stock · {count}\", \"shed_suit\": \"Suit · {suit}\", \"shed_hand\": \"Your hand\", \"shed_previous\": \"Previous cards\", \"shed_next\": \"More cards\", \"shed_reset\": \"Clear selection\", \"shed_play\": \"Play selected ({count})\", \"shed_declare\": \"Choose {suit}\", \"shed_draw_card\": \"Draw\", \"shed_take\": \"Take the pile\", \"shed_pass\": \"Pass\", \"shed_ready\": \"Ready\", \"shed_place\": \"{name} · #{place}\", \"shed_demand\": \"Demand {rank}\", \"shed_revolution\": \"Revolution · ranks reversed\", \"shed_opening\": \"Lead with the 3♠\"};\n\nconst SUIT = {S:'♠', H:'♥', D:'♦', C:'♣'};\n\nfunction face(card) {\n  if (card === 'JK') return '★';\n  if (typeof card === 'string') return card.slice(0, -1) + SUIT[card.at(-1)];\n  const rank = typeof card === 'number' ? card % 13 + 2 : card.rank;\n  const suit = typeof card === 'number' ? 'CDHS'[Math.floor(card / 13)] : 'SHDC'[card.suit];\n  return ({11:'J', 12:'Q', 13:'K', 14:'A'}[rank] || rank) + SUIT[suit];\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => (strings[key] ?? key).replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0, 13).join(''));\n    const seat = state.acting_for_player_index;\n    const top = v.plays?.at(-1)?.cards ?? [v.top ?? v.pile_top ?? v.discard_top].filter(c => c != null);\n    const hand = v.hand ?? [];\n    const turn = v.seat ?? v.to_move ?? v.turnSeat;\n    const counts = v.counts ?? v.hand_counts;\n    const active = state.status === 'ongoing' && !state.replay && seat === turn;\n    const options = active ? v.portable_options : [];\n    const key = state.move_count + ':' + seat + ':' + state.replay;\n    let {page, picked, staged} = previous?.key === key ? previous : {page:0,picked:[],staged:null};\n    const left = seat ?? 0;\n    const row = v.rows?.[left] ?? [];\n    const other = 1 - left;\n    const group = o => o.cards || [];\n    const includes = (a, b) => b.every(c => a.includes(c));\n    const matches = (a, b) => a.length === b.length && includes(a, b);\n    const maxPage = Math.max(0, Math.ceil(hand.length / 14) - 1);\n    page = Math.min(page, maxPage);\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const commands = new Map();\n    let move;\n    const tap = event?.type === 'tap' ? event.id : null;\n    if (tap === 'shed_previous') page = Math.max(0, page - 1);\n    if (tap === 'shed_next') page = Math.min(maxPage, page + 1);\n    if (tap === 'shed_reset') { picked = []; staged = null; }\n    const hit = /^shed_hand_(\\d+)$/.exec(tap ?? '');\n    if (active && hit) {\n      const index = Number(hit[1]);\n      const value = hand[index];\n      if (v.phase === 'setup' && v.rows && options.some(o => o.swap?.hand === index)) staged = index;\n      else if (options.some(o => o.play === index || (o.type === 'play' && o.card === value))) {\n        const plays = options.filter(o => o.play === index || (o.type === 'play' && o.card === value));\n        if (plays.length === 1) move = plays[0];\n        else staged = index;\n      } else if (picked.includes(value)) picked = picked.filter(c => c !== value);\n      else if (options.some(o => includes(group(o), [...picked, value]))) picked = [...picked, value];\n    }\n\n    const label = (id, text, x, y, font_size, color='#f9ecd9') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const button = (id, text, action) => {\n      scene.controls.push({id, label:text, kind:'button'});\n      if (action) commands.set(id, action);\n    };\n    const card = (id, value, x, y, enabled = false, selected = false, action = null) => {\n      if (value == null) return;\n      const position = {x,y};\n      const text = face(value);\n      const warm = text.endsWith('♥') || text.endsWith('♦');\n      const outline = selected ? 'selected' : enabled ? 'available' : 'quiet';\n      scene.pieces.push({id:'edge_'+id,type:outline,position,board:'main',actions:[]},\n        {id:'face_'+id,type:warm?'red':'dark',position,board:'main',text,actions:[]});\n      if (enabled) {\n        scene.targets.push({id, position, board:'main', color:'#00000000', aria_label:text,\n          hit_area:{x:-34,y:-36,width:68,height:72}});\n        if (action) commands.set(id, action);\n      }\n    };\n\n    label('title', t('title'), 24, 14, 32);\n    const winner = v.winner;\n    const status = state.status === 'over' ?\n      winner != null ? t('wins',{name:names[winner]}) :\n      v.loser != null ? t('loser',{name:names[v.loser]}) : t('shed_draw') :\n      active ? t('shed_turn') : t('shed_wait',{name:names[turn] ?? ''});\n    label('status', status, 24, 55, 21, '#b0d7ca');\n    counts.forEach((count, i) => {\n      const place = v.places?.indexOf(i) ?? -1;\n      const line = place >= 0 ? t('shed_place',{name:names[i],place:place+1}) : names[i] + ' · ' + count;\n      label('count_'+i, line, 24 + i%3*200, 97+Math.floor(i/3)*25, 16,\n        i === turn ? '#f6cc80' : '#dce9e2');\n    });\n\n    label('pile', t('shed_pile'), 24, 159, 20, '#f6cc80');\n    if (!top.length) label('empty', t('shed_empty'), 24, 198, 18, '#b0d7ca');\n    top.forEach((c,i) => card('pile_'+i, c, 56+i%8*74, 234+Math.floor(i/8)*78));\n    const stock = v.stock ?? v.stock_count;\n    if (stock != null) label('stock', t('shed_stock',{count:stock}), 445, 159, 16);\n    if (v.currentSuit != null || v.top_suit) {\n      const suit = SUIT[v.top_suit || 'SHDC'[v.currentSuit]];\n      label('suit', t('shed_suit',{suit}), 445, 190, 16, '#b0d7ca');\n    }\n    if (v.pending_draw) label('effect', t('pending_draw',{count:v.pending_draw}), 24, 283, 17, '#f6cc80');\n    else if (v.demand_rank) label('effect', t(v.demand_rank === 'any' ? 'demand_any_text' : 'demand_rank_text',\n      {rank:v.demand_rank}), 24, 283, 17, '#f6cc80');\n    else if (v.revolution) label('effect', t('shed_revolution'), 24, 283, 17, '#f6cc80');\n    else if (v.first_move && active) label('effect', t('shed_opening'), 24, 283, 17, '#f6cc80');\n\n    if (v.rows) {\n      label('row_a', seat != null ? t('your_row') : names[left], 24, 290, 17, '#b0d7ca');\n      label('row_b', seat != null ? t('opponent_row') : names[other], 318, 290, 17, '#b0d7ca');\n      for (const [i, stack] of row.entries()) {\n        const id = 'shed_row_'+i;\n        const option = options.find(o => o.swap ? o.swap.hand === staged && o.swap.up === i :\n          !hand.length && matches(group(o), [stack.top]));\n        card(id, stack.top, 55+i*74, 353, Boolean(option), false, option);\n        if (stack.size) label('size_'+i, String(stack.size), 53+i*74, 391, 14);\n      }\n      for (const [i, stack] of v.rows[other].entries()) {\n        card('other_'+i, stack.top, 350+i*74, 353);\n        if (stack.size) label('other_size_'+i, String(stack.size), 348+i*74, 391, 14);\n      }\n    }\n\n    const handY = v.rows || top.length > 8 ? 425 : 338;\n    if (hand.length) label('hand', t('shed_hand'), 24, handY, 20, '#b0d7ca');\n    hand.slice(page*14, (page+1)*14).forEach((value,i) => {\n      const index = page*14+i;\n      const selected = staged === index || picked.includes(value);\n      const legal = options.some(o => o.play === index || (o.type === 'play' && o.card === value) ||\n        o.swap?.hand === index || includes(group(o), [...picked,value]));\n      card('shed_hand_'+index, value, 63+i%7*82, handY+59+Math.floor(i/7)*82, selected || legal, selected);\n    });\n    if (page > 0) button('shed_previous',t('shed_previous'));\n    if (page < maxPage) button('shed_next',t('shed_next'));\n    if (picked.length || staged != null) button('shed_reset',t('shed_reset'));\n    const selection = picked.length ? options.find(o => matches(group(o), picked)) : null;\n    if (selection) button('shed_play',t('shed_play',{count:picked.length}),selection);\n    options.forEach((o,i) => {\n      if (o.swap || o.cards) return;\n      if (o.suit != null || o.rank != null) {\n        if (o.play !== staged && o.card !== hand[staged]) return;\n        const symbol = SUIT[typeof o.suit === 'number' ? 'SHDC'[o.suit] : o.suit];\n        button('shed_option_'+i, o.rank != null ? t('shed_demand',{rank:o.rank === 'any' ? t('rank_any') : o.rank}) :\n          t('shed_declare',{suit:symbol}), o);\n      } else if (o.draw || o.type === 'draw') button('shed_option_'+i,t('shed_draw_card'),o);\n      else if (o.take || o.pickup) button('shed_option_'+i,t('shed_take'),o);\n      else if (o.type === 'pass') button('shed_option_'+i,t('shed_pass'),o);\n      else if (o.ready) button('shed_option_'+i,t('shed_ready'),o);\n    });\n    if (!move && active) move = commands.get(tap);\n    return {scene,local_state:{key,page,picked,staged},...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"title\": \"Daifugo\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"wins\": \"{name} wins the round!\", \"over\": \"The round is over.\", \"spectating\": \"You are spectating.\", \"hand_label\": \"Your hand\", \"play_selected\": \"Play selected cards\", \"pass\": \"Pass\", \"selected_count\": \"{count} selected\", \"player_cards\": \"{name} · {count} cards\", \"revolution_on\": \"Revolution! The rank order is reversed: 3 is now the strongest card.\", \"first_move_hint\": \"You hold the 3 of spades: your opening play must include it.\", \"hint_lead\": \"Lead any single card, a set of one rank, or a same-suit sequence of 3 or more.\", \"hint_beat\": \"Beat the top play with the same kind and number of cards, or pass.\", \"finished_place\": \"{name} finished #{place}\", \"eight_info\": \"8: cuts the table, you lead again\", \"rev_info\": \"4 of a kind or 5+ cards: revolution\", \"skip_info\": \"A sequence skips the next player\", \"joker_info\": \"The joker is wild and the highest single card\", \"play_card\": \"Select {card}\", \"server_send_a_play_or_pass_move\": \"send a play or pass move\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_you_must_lead_a_card_or_combination\": \"you must lead a card or combination\", \"server_that_is_not_a_valid_card\": \"that is not a valid card\", \"server_those_cards_are_not_in_your_hand\": \"those cards are not in your hand\", \"server_the_first_play_must_include_the_3_of_spades\": \"the first play must include the 3 of spades\", \"server_that_is_not_a_valid_combination\": \"that is not a valid combination\", \"server_that_play_does_not_beat_the_current_play\": \"that play does not beat the current play\", \"howto_title\": \"How to play\", \"obj_goal\": \"Shed all your cards first to win. Three players share a 53-card pack — the standard 52 cards plus one joker — dealt 18, 18 and 17 cards. The holder of the 3 of spades leads, and first place wins the match: the match ends when the second player goes out, and the player still holding cards is third. One round is the whole match.\", \"obj_turn\": \"On your turn, play the same kind and the same number of cards as the play on top, but strictly stronger — or pass. A play is a single card, a set of 2 to 5 cards of one rank, or a same-suit sequence of 3 or more consecutive cards; ranks run 3 (low) to 2 (high), and the joker is wild and the highest single card. A combination made with the joker is exactly as strong as the natural combination it stands for, so it cannot beat it. The opening play must include the 3 of spades. Passing is allowed only when there is a play to beat, and passing never bars you from playing later in the same trick. Tap cards to select them, then press Play; use Pass on its own when you cannot or will not beat the top play.\", \"obj_end\": \"Special plays: an 8-cut — any play containing a natural 8 (a joker standing for an 8 does not count) clears the table at once and its player leads again. A sequence played while all three players are still in the round skips the next player. A revolution — a set of four or more of a kind, or any play of five or more cards — reverses the rank order when the table is next cleared (3 becomes strongest and 2 weakest; the joker stays the highest single card), and two revolution calls in one trick cancel each other. When every other player still in the round has passed in a row, the table clears and the player of the unbeaten play leads again — or, if they are out of cards, the next player who still holds cards leads.\", \"play_selected_count\": \"Play selected cards ({count})\", \"shed_turn\": \"Your turn\", \"shed_wait\": \"Waiting for {name}\", \"shed_draw\": \"Draw\", \"shed_pile\": \"Play pile\", \"shed_empty\": \"The pile is empty\", \"shed_stock\": \"Stock · {count}\", \"shed_suit\": \"Suit · {suit}\", \"shed_hand\": \"Your hand\", \"shed_previous\": \"Previous cards\", \"shed_next\": \"More cards\", \"shed_reset\": \"Clear selection\", \"shed_play\": \"Play selected ({count})\", \"shed_declare\": \"Choose {suit}\", \"shed_draw_card\": \"Draw\", \"shed_take\": \"Take the pile\", \"shed_pass\": \"Pass\", \"shed_ready\": \"Ready\", \"shed_place\": \"{name} · #{place}\", \"shed_demand\": \"Demand {rank}\", \"shed_revolution\": \"Revolution · ranks reversed\", \"shed_swap\": \"Choose a hand card, then a row card\", \"shed_opening\": \"Lead with the 3♠\"};\n\nconst SUIT = {S:'♠', H:'♥', D:'♦', C:'♣'};\n\nfunction cardKey(card) {\n  if (card && typeof card === 'object') return (card.rank ?? card.r) + ':' + (card.suit ?? card.s);\n  return card;\n}\n\nfunction face(card) {\n  if (card === 'JK') return '★';\n  if (typeof card === 'string') return card.slice(0, -1) + SUIT[card.at(-1)];\n  if (card.s === 'SJ') return '★';\n  if (card.s === 'BJ') return '✦';\n  const rank = typeof card === 'number' ? card % 13 + 2 : card.rank ?? card.r;\n  const suit = typeof card === 'number' ? 'CDHS'[Math.floor(card / 13)] : card.s ?? 'SHDC'[card.suit];\n  return ({11:'J', 12:'Q', 13:'K', 14:'A',15:'2'}[rank] || rank) + SUIT[suit];\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => (strings[key] ?? key).replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0, 13).join(''));\n    const seat = state.acting_for_player_index;\n    const top = v.plays?.at(-1)?.cards ?? v.pile ?? [v.top ?? v.pile_top ?? v.discard_top].filter(c => c != null);\n    const hand = v.hand ?? [];\n    const turn = state.turn_of_player_indices?.[0] ?? v.seat ?? v.to_move ?? v.turnSeat;\n    const counts = v.counts ?? v.hand_counts;\n    const active = state.status === 'ongoing' && !state.replay && seat === turn;\n    const options = active ? v.portable_options : [];\n    const key = state.move_count + ':' + seat + ':' + state.replay;\n    let {page, picked, staged} = previous?.key === key ? previous : {page:0,picked:[],staged:null};\n    const left = seat ?? 0;\n    const row = v.rows?.[left] ?? [];\n    const other = 1 - left;\n    const cardIndices = new Map(hand.map((card, index) => [cardKey(card), index]));\n    const byMove = new Map(options.map(o => [o, Array.isArray(o.play) ? o.play :\n      (o.cards ?? []).map(card => cardIndices.get(cardKey(card)))]));\n    const group = o => byMove.get(o);\n    const includes = (a, b) => b.every(c => a.includes(c));\n    const matches = (a, b) => a.length === b.length && includes(a, b);\n    const maxPage = Math.max(0, Math.ceil(hand.length / 14) - 1);\n    page = Math.min(page, maxPage);\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const commands = new Map();\n    let move;\n    const tap = event?.type === 'tap' ? event.id : null;\n    if (tap === 'shed_previous') page = Math.max(0, page - 1);\n    if (tap === 'shed_next') page = Math.min(maxPage, page + 1);\n    if (tap === 'shed_reset') { picked = []; staged = null; }\n    const hit = /^shed_hand_(\\d+)$/.exec(tap ?? '');\n    if (active && hit) {\n      const index = Number(hit[1]);\n      const value = hand[index];\n      if (v.phase === 'setup' && v.rows && options.some(o => o.swap?.hand === index)) staged = index;\n      else if (options.some(o => o.play === index || (o.type === 'play' && o.card === value))) {\n        const plays = options.filter(o => o.play === index || (o.type === 'play' && o.card === value));\n        if (plays.length === 1) move = plays[0];\n        else staged = index;\n      } else if (picked.includes(index)) picked = picked.filter(i => i !== index);\n      else if (options.some(o => includes(group(o), [...picked,index]))) picked = [...picked,index];\n    }\n\n    const label = (id, text, x, y, font_size, color='#f9ecd9') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const button = (id, text, action) => {\n      scene.controls.push({id, label:text, kind:'button'});\n      if (action) commands.set(id, action);\n    };\n    const card = (id, value, x, y, enabled = false, selected = false, action = null) => {\n      if (value == null) return;\n      const position = {x,y};\n      const text = face(value);\n      const warm = text.endsWith('♥') || text.endsWith('♦');\n      const outline = selected ? 'selected' : enabled ? 'available' : 'quiet';\n      scene.pieces.push({id:'edge_'+id,type:outline,position,board:'main',actions:[]},\n        {id:'face_'+id,type:warm?'red':'dark',position,board:'main',text,actions:[]});\n      if (enabled) {\n        scene.targets.push({id, position, board:'main', color:'#00000000', aria_label:text,\n          hit_area:{x:-34,y:-36,width:68,height:72}});\n        if (action) commands.set(id, action);\n      }\n    };\n\n    label('title', t('title'), 24, 14, 32);\n    const winner = v.winner ?? v.matchWinner;\n    const status = state.status === 'over' ?\n      winner != null ? t(v.round ? 'wins_match' : 'wins',{name:names[winner]}) :\n      v.loser != null ? t('loser',{name:names[v.loser]}) : t('shed_draw') :\n      active ? t('shed_turn') : t('shed_wait',{name:names[turn] ?? ''});\n    label('status', status, 24, 55, 21, '#b0d7ca');\n    counts.forEach((count, i) => {\n      const place = v.places?.indexOf(i) ?? -1;\n      const line = place >= 0 ? t('shed_place',{name:names[i],place:place+1}) : names[i] + ' · ' + count + (v.scores ? ' · ' + v.scores[i] : '');\n      label('count_'+i, line, 24 + i%3*200, 97+Math.floor(i/3)*25, 16,\n        i === turn ? '#f6cc80' : '#dce9e2');\n    });\n\n    label('pile', t('shed_pile'), 24, 159, 20, '#f6cc80');\n    if (!top.length) label('empty', t('shed_empty'), 24, 198, 18, '#b0d7ca');\n    top.forEach((c,i) => card('pile_'+i, c, 56+i%8*74, 234+Math.floor(i/8)*78));\n    const stock = v.stock ?? v.stock_count;\n    if (stock != null) label('stock', t('shed_stock',{count:stock}), 445, 159, 16);\n    if (v.currentSuit != null || v.top_suit) {\n      const suit = SUIT[v.top_suit || 'SHDC'[v.currentSuit]];\n      label('suit', t('shed_suit',{suit}), 445, 190, 16, '#b0d7ca');\n    }\n    if (v.round) label('round', t('round_line',{round:v.round,target:v.target}), 24, 283, 17, '#f6cc80');\n    if (v.pending_draw) label('effect', t('pending_draw',{count:v.pending_draw}), 24, 283, 17, '#f6cc80');\n    else if (v.demand_rank) label('effect', t(v.demand_rank === 'any' ? 'demand_any_text' : 'demand_rank_text',\n      {rank:v.demand_rank}), 24, 283, 17, '#f6cc80');\n    else if (v.revolution) label('effect', t('shed_revolution'), 24, top.length > 8 ? 361 : 283, 17, '#f6cc80');\n    else if (v.rows && v.phase === 'setup' && active) label('effect', t('shed_swap'), 24, 273, 17, '#f6cc80');\n    else if (v.first_move && active) label('effect', t('shed_opening'), 24, 283, 17, '#f6cc80');\n    else if (v.opening && active) label('effect', t('opening_hint'), 24, 283, 17, '#f6cc80');\n\n    if (v.rows) {\n      label('row_a', seat != null ? t('your_row') : names[left], 24, 290, 17, '#b0d7ca');\n      label('row_b', seat != null ? t('opponent_row') : names[other], 318, 290, 17, '#b0d7ca');\n      for (const [i, stack] of row.entries()) {\n        const id = 'shed_row_'+i;\n        const option = options.find(o => o.swap ? o.swap.hand === staged && o.swap.up === i :\n          !hand.length && o.cards?.length === 1 && o.cards[0] === stack.top);\n        card(id, stack.top, 55+i*74, 353, Boolean(option), false, option);\n        if (stack.size) label('size_'+i, String(stack.size), 53+i*74, 391, 14);\n      }\n      for (const [i, stack] of v.rows[other].entries()) {\n        card('other_'+i, stack.top, 350+i*74, 353);\n        if (stack.size) label('other_size_'+i, String(stack.size), 348+i*74, 391, 14);\n      }\n    }\n\n    const handY = v.rows || top.length > 8 ? 425 : 338;\n    if (hand.length) label('hand', t('shed_hand'), 24, handY, 20, '#b0d7ca');\n    hand.slice(page*14, (page+1)*14).forEach((value,i) => {\n      const index = page*14+i;\n      const selected = staged === index || picked.includes(index);\n      const legal = options.some(o => o.play === index || (o.type === 'play' && o.card === value) ||\n        o.swap?.hand === index || includes(group(o), [...picked,index]));\n      card('shed_hand_'+index, value, 63+i%7*82, handY+59+Math.floor(i/7)*82, selected || legal, selected);\n    });\n    if (page > 0) button('shed_previous',t('shed_previous'));\n    if (page < maxPage) button('shed_next',t('shed_next'));\n    if (picked.length || staged != null) button('shed_reset',t('shed_reset'));\n    const selection = picked.length ? options.find(o => matches(group(o), picked)) : null;\n    if (selection) button('shed_play',t('shed_play',{count:picked.length}),selection);\n    options.forEach((o,i) => {\n      if (o.swap || o.cards || Array.isArray(o.play)) return;\n      if (o.suit != null || o.rank != null) {\n        if (o.play !== staged && o.card !== hand[staged]) return;\n        const symbol = SUIT[typeof o.suit === 'number' ? 'SHDC'[o.suit] : o.suit];\n        button('shed_option_'+i, o.rank != null ? t('shed_demand',{rank:o.rank === 'any' ? t('rank_any') : o.rank}) :\n          t('shed_declare',{suit:symbol}), o);\n      } else if (o.draw || o.type === 'draw') button('shed_option_'+i,t('shed_draw_card'),o);\n      else if (o.take || o.pickup) button('shed_option_'+i,t('shed_take'),o);\n      else if (o.pass || o.type === 'pass') button('shed_option_'+i,t('shed_pass'),o);\n      else if (o.ready) button('shed_option_'+i,t('shed_ready'),o);\n    });\n    if (!move && active) move = commands.get(tap);\n    return {scene,local_state:{key,page,picked,staged},...(move ? {make_move:move} : {})};\n  },\n};\n"
   }
 }

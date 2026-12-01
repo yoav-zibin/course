@@ -1,0 +1,4740 @@
+{
+  "name": "President (Round Series)",
+  "description": "A shedding card game for 3 or more players where the goal is to be the first to get rid of all the cards in your hand",
+  "language": "en",
+  "allowed_player_counts": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "President is a climbing card game for 3 to 8 players with a 54-card deck (ranks 3 up to 2, plus a small and a big joker). Cards are dealt round-robin and hands are sorted by rank; 3 is the lowest rank, then 4 up to Ace, then 2, and the jokers are highest. The holder of the 3 of clubs leads the first round.\n\nOn your turn you play cards of a single rank. Leading a trick, you may play any number of cards of one rank. Against an existing pile you must play exactly the pile's number of cards of a higher rank, or the same rank to skip the next player, or pass. Special plays clear the pile at once (a bomb): any play containing a 2, four of a kind, the two jokers together, or cards that complete the pile's rank to four in the current trick. After a bomb or a cleared trick, the player who cleared leads again. When every other unfinished player has passed, the trick ends and whoever played the pile leads the next trick.\n\nThe first player to empty their hand finishes first and scores 2 points; the second scores 1 point. When one player remains, the round ends. The first player to reach 6 points at the end of a round wins the match; if nobody has reached 6 after 3 rounds, the round's first finisher wins. Between rounds, the finish order is taxed: the last finisher gives the first finisher their 2 best cards, the second-last gives the second 1 best card, and so on, receiving the winners' worst cards in return.",
+  "ui_instructions": "Tap cards in your hand to select cards of one rank, then press Play selected to play them. Against a pile you must match its card count with a higher rank (or the same rank to skip), or press Pass. You lead when the pile is empty.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><h1>How to play President</h1><p>Everyone is dealt cards from a 54-card deck. Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match.</p><p>Play cards of one rank only: match the pile's count with a higher rank, play the same rank to skip the next player, or pass.</p><p>A 2, four of a kind, both jokers, or completing the pile's rank to four clears the pile. Between rounds the last finishers give their best cards to the winners as tax.</p>",
+    "text": "Climb the pile with one rank at a time and empty your hand first to score. First to 6 points wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><rect width=\"160\" height=\"90\" fill=\"#101827\"/><rect x=\"20\" y=\"24\" width=\"30\" height=\"42\" rx=\"5\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"58\" y=\"24\" width=\"30\" height=\"42\" rx=\"5\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"96\" y=\"24\" width=\"30\" height=\"42\" rx=\"5\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/></svg>"
+    },
+    {
+      "caption": "Climbing the pile",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><rect width=\"160\" height=\"90\" fill=\"#101827\"/><rect x=\"30\" y=\"30\" width=\"30\" height=\"42\" rx=\"5\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"35\" y=\"45\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">5</text><text x=\"39\" y=\"63\" font-size=\"15\" fill=\"#dc2626\">♦</text><rect x=\"42\" y=\"24\" width=\"30\" height=\"42\" rx=\"5\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"47\" y=\"39\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">5</text><text x=\"51\" y=\"57\" font-size=\"15\" fill=\"#0f172a\">♣</text><rect x=\"84\" y=\"24\" width=\"30\" height=\"42\" rx=\"5\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"89\" y=\"39\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">8</text><text x=\"93\" y=\"57\" font-size=\"15\" fill=\"#dc2626\">♥</text></svg>"
+    },
+    {
+      "caption": "Bombs clear the pile",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><rect width=\"160\" height=\"90\" fill=\"#101827\"/><rect x=\"40\" y=\"24\" width=\"30\" height=\"42\" rx=\"5\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"45\" y=\"39\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">2</text><text x=\"49\" y=\"57\" font-size=\"15\" fill=\"#0f172a\">♠</text><rect x=\"84\" y=\"24\" width=\"30\" height=\"42\" rx=\"5\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"89\" y=\"39\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">2</text><text x=\"93\" y=\"57\" font-size=\"15\" fill=\"#dc2626\">♥</text></svg>"
+    },
+    {
+      "caption": "The tax",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><rect width=\"160\" height=\"90\" fill=\"#101827\"/><rect x=\"24\" y=\"24\" width=\"30\" height=\"42\" rx=\"5\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"29\" y=\"39\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">A</text><text x=\"33\" y=\"57\" font-size=\"15\" fill=\"#0f172a\">♠</text><rect x=\"100\" y=\"24\" width=\"30\" height=\"42\" rx=\"5\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"105\" y=\"39\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">3</text><text x=\"109\" y=\"57\" font-size=\"15\" fill=\"#dc2626\">♦</text></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 30,
+          "seed": 123
+        },
+        "description": "Cards are dealt round-robin; the holder of the 3 of clubs leads.",
+        "expected_state": {
+          "finished": [],
+          "hands": [
+            [
+              {
+                "r": 3,
+                "s": "H"
+              },
+              {
+                "r": 3,
+                "s": "S"
+              },
+              {
+                "r": 4,
+                "s": "H"
+              },
+              {
+                "r": 6,
+                "s": "H"
+              },
+              {
+                "r": 8,
+                "s": "C"
+              },
+              {
+                "r": 8,
+                "s": "D"
+              },
+              {
+                "r": 8,
+                "s": "S"
+              },
+              {
+                "r": 9,
+                "s": "H"
+              },
+              {
+                "r": 9,
+                "s": "D"
+              },
+              {
+                "r": 11,
+                "s": "H"
+              },
+              {
+                "r": 11,
+                "s": "S"
+              },
+              {
+                "r": 12,
+                "s": "H"
+              },
+              {
+                "r": 12,
+                "s": "S"
+              },
+              {
+                "r": 12,
+                "s": "C"
+              },
+              {
+                "r": 13,
+                "s": "C"
+              },
+              {
+                "r": 14,
+                "s": "H"
+              },
+              {
+                "r": 14,
+                "s": "D"
+              },
+              {
+                "r": 17,
+                "s": "BJ"
+              }
+            ],
+            [
+              {
+                "r": 3,
+                "s": "C"
+              },
+              {
+                "r": 5,
+                "s": "D"
+              },
+              {
+                "r": 6,
+                "s": "C"
+              },
+              {
+                "r": 7,
+                "s": "C"
+              },
+              {
+                "r": 7,
+                "s": "D"
+              },
+              {
+                "r": 7,
+                "s": "S"
+              },
+              {
+                "r": 7,
+                "s": "H"
+              },
+              {
+                "r": 9,
+                "s": "C"
+              },
+              {
+                "r": 9,
+                "s": "S"
+              },
+              {
+                "r": 10,
+                "s": "C"
+              },
+              {
+                "r": 10,
+                "s": "H"
+              },
+              {
+                "r": 10,
+                "s": "S"
+              },
+              {
+                "r": 11,
+                "s": "C"
+              },
+              {
+                "r": 11,
+                "s": "D"
+              },
+              {
+                "r": 12,
+                "s": "D"
+              },
+              {
+                "r": 13,
+                "s": "S"
+              },
+              {
+                "r": 15,
+                "s": "H"
+              }
+            ],
+            [
+              {
+                "r": 4,
+                "s": "C"
+              },
+              {
+                "r": 4,
+                "s": "D"
+              },
+              {
+                "r": 4,
+                "s": "S"
+              },
+              {
+                "r": 5,
+                "s": "H"
+              },
+              {
+                "r": 5,
+                "s": "C"
+              },
+              {
+                "r": 5,
+                "s": "S"
+              },
+              {
+                "r": 6,
+                "s": "S"
+              },
+              {
+                "r": 6,
+                "s": "D"
+              },
+              {
+                "r": 8,
+                "s": "H"
+              },
+              {
+                "r": 10,
+                "s": "D"
+              },
+              {
+                "r": 13,
+                "s": "D"
+              },
+              {
+                "r": 13,
+                "s": "H"
+              },
+              {
+                "r": 14,
+                "s": "C"
+              },
+              {
+                "r": 14,
+                "s": "S"
+              },
+              {
+                "r": 15,
+                "s": "C"
+              },
+              {
+                "r": 15,
+                "s": "S"
+              },
+              {
+                "r": 15,
+                "s": "D"
+              },
+              {
+                "r": 16,
+                "s": "SJ"
+              }
+            ]
+          ],
+          "lastEvent": "",
+          "leader": 1,
+          "matchWinner": null,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "pile": [
+            {
+              "r": 3,
+              "s": "D"
+            }
+          ],
+          "pileCount": 1,
+          "pileRank": 3,
+          "prevOrder": null,
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "target": 6,
+          "totalMoves": 1,
+          "tradeInfo": "",
+          "trickCount": 1,
+          "trickRankCount": {
+            "3": 1
+          },
+          "acting_seat": 2
+        },
+        "expected_turn": [
+          "u3"
+        ],
+        "expected_view_of_mover": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 3,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            },
+            {
+              "r": 6,
+              "s": "C"
+            },
+            {
+              "r": 7,
+              "s": "C"
+            },
+            {
+              "r": 7,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "S"
+            },
+            {
+              "r": 7,
+              "s": "H"
+            },
+            {
+              "r": 9,
+              "s": "C"
+            },
+            {
+              "r": 9,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "C"
+            },
+            {
+              "r": 10,
+              "s": "H"
+            },
+            {
+              "r": 10,
+              "s": "S"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "D"
+            },
+            {
+              "r": 13,
+              "s": "S"
+            },
+            {
+              "r": 15,
+              "s": "H"
+            }
+          ],
+          "counts": [
+            18,
+            17,
+            18
+          ],
+          "pile": [
+            {
+              "r": 3,
+              "s": "D"
+            }
+          ],
+          "pileRank": 3,
+          "pileCount": 1,
+          "tableCount": 1,
+          "leader": 1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "",
+          "portable_options": []
+        },
+        "expected_view_of_other": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 3,
+              "s": "H"
+            },
+            {
+              "r": 3,
+              "s": "S"
+            },
+            {
+              "r": 4,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "H"
+            },
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 8,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "S"
+            },
+            {
+              "r": 9,
+              "s": "H"
+            },
+            {
+              "r": 9,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "H"
+            },
+            {
+              "r": 11,
+              "s": "S"
+            },
+            {
+              "r": 12,
+              "s": "H"
+            },
+            {
+              "r": 12,
+              "s": "S"
+            },
+            {
+              "r": 12,
+              "s": "C"
+            },
+            {
+              "r": 13,
+              "s": "C"
+            },
+            {
+              "r": 14,
+              "s": "H"
+            },
+            {
+              "r": 14,
+              "s": "D"
+            },
+            {
+              "r": 17,
+              "s": "BJ"
+            }
+          ],
+          "counts": [
+            18,
+            17,
+            18
+          ],
+          "pile": [
+            {
+              "r": 3,
+              "s": "D"
+            }
+          ],
+          "pileRank": 3,
+          "pileCount": 1,
+          "tableCount": 1,
+          "leader": 1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "",
+          "portable_options": []
+        },
+        "images": [
+          {
+            "caption": "Before: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">Before: Bob</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Bob hand: 3♦ 3♣ 5♦ 6♣ 7♣ 7♦ 7♠ 7♥ 9♣ 9♠ 10♣ 10♥ 10♠ J♣ J♦ Q♦ K♠ 2♥</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: —</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\">Dealt. 3 of clubs leads.</text></svg>"
+          },
+          {
+            "caption": "Before: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">Before: Alice</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Alice hand: 3♥ 3♠ 4♥ 6♥ 8♣ 8♦ 8♠ 9♥ 9♦ J♥ J♠ Q♥ Q♠ Q♣ K♣ A♥ A♦ bJ🃏</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: —</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\">Dealt. 3 of clubs leads.</text></svg>"
+          },
+          {
+            "caption": "After: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">After: Bob</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Bob hand: 3♣ 5♦ 6♣ 7♣ 7♦ 7♠ 7♥ 9♣ 9♠ 10♣ 10♥ 10♠ J♣ J♦ Q♦ K♠ 2♥</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: 3♦</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\"></text></svg>"
+          },
+          {
+            "caption": "After: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">After: Alice</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Alice hand: 3♥ 3♠ 4♥ 6♥ 8♣ 8♦ 8♠ 9♥ 9♦ J♥ J♠ Q♥ Q♠ Q♣ K♣ A♥ A♦ bJ🃏</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: 3♦</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\"></text></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "cards": [
+            {
+              "r": 3,
+              "s": "D"
+            }
+          ]
+        },
+        "name": "Dealing the first round",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "finished": [],
+          "hands": [
+            [
+              {
+                "r": 3,
+                "s": "H"
+              },
+              {
+                "r": 3,
+                "s": "S"
+              },
+              {
+                "r": 4,
+                "s": "H"
+              },
+              {
+                "r": 6,
+                "s": "H"
+              },
+              {
+                "r": 8,
+                "s": "C"
+              },
+              {
+                "r": 8,
+                "s": "D"
+              },
+              {
+                "r": 8,
+                "s": "S"
+              },
+              {
+                "r": 9,
+                "s": "H"
+              },
+              {
+                "r": 9,
+                "s": "D"
+              },
+              {
+                "r": 11,
+                "s": "H"
+              },
+              {
+                "r": 11,
+                "s": "S"
+              },
+              {
+                "r": 12,
+                "s": "H"
+              },
+              {
+                "r": 12,
+                "s": "S"
+              },
+              {
+                "r": 12,
+                "s": "C"
+              },
+              {
+                "r": 13,
+                "s": "C"
+              },
+              {
+                "r": 14,
+                "s": "H"
+              },
+              {
+                "r": 14,
+                "s": "D"
+              },
+              {
+                "r": 17,
+                "s": "BJ"
+              }
+            ],
+            [
+              {
+                "r": 3,
+                "s": "D"
+              },
+              {
+                "r": 3,
+                "s": "C"
+              },
+              {
+                "r": 5,
+                "s": "D"
+              },
+              {
+                "r": 6,
+                "s": "C"
+              },
+              {
+                "r": 7,
+                "s": "C"
+              },
+              {
+                "r": 7,
+                "s": "D"
+              },
+              {
+                "r": 7,
+                "s": "S"
+              },
+              {
+                "r": 7,
+                "s": "H"
+              },
+              {
+                "r": 9,
+                "s": "C"
+              },
+              {
+                "r": 9,
+                "s": "S"
+              },
+              {
+                "r": 10,
+                "s": "C"
+              },
+              {
+                "r": 10,
+                "s": "H"
+              },
+              {
+                "r": 10,
+                "s": "S"
+              },
+              {
+                "r": 11,
+                "s": "C"
+              },
+              {
+                "r": 11,
+                "s": "D"
+              },
+              {
+                "r": 12,
+                "s": "D"
+              },
+              {
+                "r": 13,
+                "s": "S"
+              },
+              {
+                "r": 15,
+                "s": "H"
+              }
+            ],
+            [
+              {
+                "r": 4,
+                "s": "C"
+              },
+              {
+                "r": 4,
+                "s": "D"
+              },
+              {
+                "r": 4,
+                "s": "S"
+              },
+              {
+                "r": 5,
+                "s": "H"
+              },
+              {
+                "r": 5,
+                "s": "C"
+              },
+              {
+                "r": 5,
+                "s": "S"
+              },
+              {
+                "r": 6,
+                "s": "S"
+              },
+              {
+                "r": 6,
+                "s": "D"
+              },
+              {
+                "r": 8,
+                "s": "H"
+              },
+              {
+                "r": 10,
+                "s": "D"
+              },
+              {
+                "r": 13,
+                "s": "D"
+              },
+              {
+                "r": 13,
+                "s": "H"
+              },
+              {
+                "r": 14,
+                "s": "C"
+              },
+              {
+                "r": 14,
+                "s": "S"
+              },
+              {
+                "r": 15,
+                "s": "C"
+              },
+              {
+                "r": 15,
+                "s": "S"
+              },
+              {
+                "r": 15,
+                "s": "D"
+              },
+              {
+                "r": 16,
+                "s": "SJ"
+              }
+            ]
+          ],
+          "lastEvent": "Dealt. 3 of clubs leads.",
+          "leader": -1,
+          "matchWinner": null,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "pile": [],
+          "pileCount": 0,
+          "pileRank": null,
+          "prevOrder": null,
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "target": 6,
+          "totalMoves": 0,
+          "tradeInfo": "",
+          "trickCount": 0,
+          "trickRankCount": {}
+        },
+        "view_of_mover": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 3,
+              "s": "D"
+            },
+            {
+              "r": 3,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            },
+            {
+              "r": 6,
+              "s": "C"
+            },
+            {
+              "r": 7,
+              "s": "C"
+            },
+            {
+              "r": 7,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "S"
+            },
+            {
+              "r": 7,
+              "s": "H"
+            },
+            {
+              "r": 9,
+              "s": "C"
+            },
+            {
+              "r": 9,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "C"
+            },
+            {
+              "r": 10,
+              "s": "H"
+            },
+            {
+              "r": 10,
+              "s": "S"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "D"
+            },
+            {
+              "r": 13,
+              "s": "S"
+            },
+            {
+              "r": 15,
+              "s": "H"
+            }
+          ],
+          "counts": [
+            18,
+            18,
+            18
+          ],
+          "pile": [],
+          "pileRank": null,
+          "pileCount": 0,
+          "tableCount": 0,
+          "leader": -1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "Dealt. 3 of clubs leads.",
+          "portable_options": [
+            {
+              "cards": [
+                {
+                  "r": 3,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 3,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 3,
+                  "s": "D"
+                },
+                {
+                  "r": 3,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 5,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 6,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "C"
+                },
+                {
+                  "r": 7,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "C"
+                },
+                {
+                  "r": 7,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "D"
+                },
+                {
+                  "r": 7,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "C"
+                },
+                {
+                  "r": 7,
+                  "s": "D"
+                },
+                {
+                  "r": 7,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "C"
+                },
+                {
+                  "r": 7,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "D"
+                },
+                {
+                  "r": 7,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "C"
+                },
+                {
+                  "r": 7,
+                  "s": "D"
+                },
+                {
+                  "r": 7,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "S"
+                },
+                {
+                  "r": 7,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "C"
+                },
+                {
+                  "r": 7,
+                  "s": "S"
+                },
+                {
+                  "r": 7,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "D"
+                },
+                {
+                  "r": 7,
+                  "s": "S"
+                },
+                {
+                  "r": 7,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "C"
+                },
+                {
+                  "r": 7,
+                  "s": "D"
+                },
+                {
+                  "r": 7,
+                  "s": "S"
+                },
+                {
+                  "r": 7,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 9,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 9,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 9,
+                  "s": "C"
+                },
+                {
+                  "r": 9,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 10,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 10,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 10,
+                  "s": "C"
+                },
+                {
+                  "r": 10,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 10,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 10,
+                  "s": "C"
+                },
+                {
+                  "r": 10,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 10,
+                  "s": "H"
+                },
+                {
+                  "r": 10,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 10,
+                  "s": "C"
+                },
+                {
+                  "r": 10,
+                  "s": "H"
+                },
+                {
+                  "r": 10,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 11,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 11,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 11,
+                  "s": "C"
+                },
+                {
+                  "r": 11,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 12,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 13,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 15,
+                  "s": "H"
+                }
+              ]
+            }
+          ]
+        },
+        "view_of_other": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 3,
+              "s": "H"
+            },
+            {
+              "r": 3,
+              "s": "S"
+            },
+            {
+              "r": 4,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "H"
+            },
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 8,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "S"
+            },
+            {
+              "r": 9,
+              "s": "H"
+            },
+            {
+              "r": 9,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "H"
+            },
+            {
+              "r": 11,
+              "s": "S"
+            },
+            {
+              "r": 12,
+              "s": "H"
+            },
+            {
+              "r": 12,
+              "s": "S"
+            },
+            {
+              "r": 12,
+              "s": "C"
+            },
+            {
+              "r": 13,
+              "s": "C"
+            },
+            {
+              "r": 14,
+              "s": "H"
+            },
+            {
+              "r": 14,
+              "s": "D"
+            },
+            {
+              "r": 17,
+              "s": "BJ"
+            }
+          ],
+          "counts": [
+            18,
+            18,
+            18
+          ],
+          "pile": [],
+          "pileRank": null,
+          "pileCount": 0,
+          "tableCount": 0,
+          "leader": -1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "Dealt. 3 of clubs leads.",
+          "portable_options": [
+            {
+              "cards": [
+                {
+                  "r": 3,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 3,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 3,
+                  "s": "H"
+                },
+                {
+                  "r": 3,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 4,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 6,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 8,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 8,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 8,
+                  "s": "C"
+                },
+                {
+                  "r": 8,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 8,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 8,
+                  "s": "C"
+                },
+                {
+                  "r": 8,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 8,
+                  "s": "D"
+                },
+                {
+                  "r": 8,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 8,
+                  "s": "C"
+                },
+                {
+                  "r": 8,
+                  "s": "D"
+                },
+                {
+                  "r": 8,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 9,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 9,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 9,
+                  "s": "H"
+                },
+                {
+                  "r": 9,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 11,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 11,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 11,
+                  "s": "H"
+                },
+                {
+                  "r": 11,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 12,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 12,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 12,
+                  "s": "H"
+                },
+                {
+                  "r": 12,
+                  "s": "S"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 12,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 12,
+                  "s": "H"
+                },
+                {
+                  "r": 12,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 12,
+                  "s": "S"
+                },
+                {
+                  "r": 12,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 12,
+                  "s": "H"
+                },
+                {
+                  "r": 12,
+                  "s": "S"
+                },
+                {
+                  "r": 12,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 13,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 14,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 14,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 14,
+                  "s": "H"
+                },
+                {
+                  "r": 14,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 17,
+                  "s": "BJ"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 30,
+          "seed": 7
+        },
+        "description": "Alice leads the 3 of clubs.",
+        "expected_state": {
+          "finished": [],
+          "hands": [
+            [
+              {
+                "r": 7,
+                "s": "H"
+              },
+              {
+                "r": 9,
+                "s": "S"
+              }
+            ],
+            [
+              {
+                "r": 4,
+                "s": "D"
+              },
+              {
+                "r": 8,
+                "s": "C"
+              }
+            ],
+            [
+              {
+                "r": 5,
+                "s": "S"
+              },
+              {
+                "r": 6,
+                "s": "D"
+              }
+            ]
+          ],
+          "lastEvent": "",
+          "leader": 0,
+          "matchWinner": null,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "pile": [
+            {
+              "r": 3,
+              "s": "C"
+            }
+          ],
+          "pileCount": 1,
+          "pileRank": 3,
+          "prevOrder": null,
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "target": 6,
+          "totalMoves": 1,
+          "tradeInfo": "",
+          "trickCount": 1,
+          "trickRankCount": {
+            "3": 1
+          },
+          "acting_seat": 1
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 7,
+              "s": "H"
+            },
+            {
+              "r": 9,
+              "s": "S"
+            }
+          ],
+          "counts": [
+            2,
+            2,
+            2
+          ],
+          "pile": [
+            {
+              "r": 3,
+              "s": "C"
+            }
+          ],
+          "pileRank": 3,
+          "pileCount": 1,
+          "tableCount": 1,
+          "leader": 0,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "",
+          "portable_options": []
+        },
+        "expected_view_of_other": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 4,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "C"
+            }
+          ],
+          "counts": [
+            2,
+            2,
+            2
+          ],
+          "pile": [
+            {
+              "r": 3,
+              "s": "C"
+            }
+          ],
+          "pileRank": 3,
+          "pileCount": 1,
+          "tableCount": 1,
+          "leader": 0,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "",
+          "portable_options": [
+            {
+              "cards": [
+                {
+                  "r": 4,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 8,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">Before: Alice</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Alice hand: 3♣ 7♥ 9♠</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: —</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\">Dealt. 3 of clubs leads.</text></svg>"
+          },
+          {
+            "caption": "Before: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">Before: Bob</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Bob hand: 4♦ 8♣</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: —</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\">Dealt. 3 of clubs leads.</text></svg>"
+          },
+          {
+            "caption": "After: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">After: Alice</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Alice hand: 7♥ 9♠</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: 3♣</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\"></text></svg>"
+          },
+          {
+            "caption": "After: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">After: Bob</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Bob hand: 4♦ 8♣</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: 3♣</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\"></text></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "cards": [
+            {
+              "r": 3,
+              "s": "C"
+            }
+          ]
+        },
+        "name": "Leading a single card",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "finished": [],
+          "hands": [
+            [
+              {
+                "r": 3,
+                "s": "C"
+              },
+              {
+                "r": 7,
+                "s": "H"
+              },
+              {
+                "r": 9,
+                "s": "S"
+              }
+            ],
+            [
+              {
+                "r": 4,
+                "s": "D"
+              },
+              {
+                "r": 8,
+                "s": "C"
+              }
+            ],
+            [
+              {
+                "r": 5,
+                "s": "S"
+              },
+              {
+                "r": 6,
+                "s": "D"
+              }
+            ]
+          ],
+          "lastEvent": "Dealt. 3 of clubs leads.",
+          "leader": -1,
+          "matchWinner": null,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "pile": [],
+          "pileCount": 0,
+          "pileRank": null,
+          "prevOrder": null,
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "target": 6,
+          "totalMoves": 0,
+          "tradeInfo": "",
+          "trickCount": 0,
+          "trickRankCount": {}
+        },
+        "view_of_mover": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 3,
+              "s": "C"
+            },
+            {
+              "r": 7,
+              "s": "H"
+            },
+            {
+              "r": 9,
+              "s": "S"
+            }
+          ],
+          "counts": [
+            3,
+            2,
+            2
+          ],
+          "pile": [],
+          "pileRank": null,
+          "pileCount": 0,
+          "tableCount": 0,
+          "leader": -1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "Dealt. 3 of clubs leads.",
+          "portable_options": [
+            {
+              "cards": [
+                {
+                  "r": 3,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 9,
+                  "s": "S"
+                }
+              ]
+            }
+          ]
+        },
+        "view_of_other": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 4,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "C"
+            }
+          ],
+          "counts": [
+            3,
+            2,
+            2
+          ],
+          "pile": [],
+          "pileRank": null,
+          "pileCount": 0,
+          "tableCount": 0,
+          "leader": -1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "Dealt. 3 of clubs leads.",
+          "portable_options": [
+            {
+              "cards": [
+                {
+                  "r": 4,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 8,
+                  "s": "C"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 1,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 30,
+          "seed": 7
+        },
+        "description": "Bob answers a pair of 5s with a pair of 8s.",
+        "expected_state": {
+          "finished": [],
+          "hands": [
+            [
+              {
+                "r": 4,
+                "s": "S"
+              },
+              {
+                "r": 11,
+                "s": "D"
+              }
+            ],
+            [
+              {
+                "r": 4,
+                "s": "H"
+              }
+            ],
+            [
+              {
+                "r": 5,
+                "s": "S"
+              },
+              {
+                "r": 6,
+                "s": "D"
+              }
+            ]
+          ],
+          "lastEvent": "",
+          "leader": 1,
+          "matchWinner": null,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "pile": [
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 8,
+              "s": "H"
+            }
+          ],
+          "pileCount": 2,
+          "pileRank": 8,
+          "prevOrder": null,
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "target": 6,
+          "totalMoves": 2,
+          "tradeInfo": "",
+          "trickCount": 4,
+          "trickRankCount": {
+            "5": 2,
+            "8": 2
+          },
+          "acting_seat": 2
+        },
+        "expected_turn": [
+          "u3"
+        ],
+        "expected_view_of_mover": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 4,
+              "s": "H"
+            }
+          ],
+          "counts": [
+            2,
+            1,
+            2
+          ],
+          "pile": [
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 8,
+              "s": "H"
+            }
+          ],
+          "pileRank": 8,
+          "pileCount": 2,
+          "tableCount": 4,
+          "leader": 1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "",
+          "portable_options": []
+        },
+        "expected_view_of_other": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 5,
+              "s": "S"
+            },
+            {
+              "r": 6,
+              "s": "D"
+            }
+          ],
+          "counts": [
+            2,
+            1,
+            2
+          ],
+          "pile": [
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 8,
+              "s": "H"
+            }
+          ],
+          "pileRank": 8,
+          "pileCount": 2,
+          "tableCount": 4,
+          "leader": 1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "",
+          "portable_options": [
+            {
+              "pass": true
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">Before: Bob</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Bob hand: 8♣ 8♥ 4♥</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: 5♣ 5♦</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\"></text></svg>"
+          },
+          {
+            "caption": "Before: Carol",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">Before: Carol</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Carol hand: 5♠ 6♦</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: 5♣ 5♦</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\"></text></svg>"
+          },
+          {
+            "caption": "After: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">After: Bob</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Bob hand: 4♥</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: 8♣ 8♥</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\"></text></svg>"
+          },
+          {
+            "caption": "After: Carol",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">After: Carol</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Carol hand: 5♠ 6♦</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: 8♣ 8♥</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\"></text></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "cards": [
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 8,
+              "s": "H"
+            }
+          ]
+        },
+        "name": "Beating the pile with a higher pair",
+        "other_player_id": "u3",
+        "player_id": "u2",
+        "state": {
+          "finished": [],
+          "hands": [
+            [
+              {
+                "r": 4,
+                "s": "S"
+              },
+              {
+                "r": 11,
+                "s": "D"
+              }
+            ],
+            [
+              {
+                "r": 8,
+                "s": "C"
+              },
+              {
+                "r": 8,
+                "s": "H"
+              },
+              {
+                "r": 4,
+                "s": "H"
+              }
+            ],
+            [
+              {
+                "r": 5,
+                "s": "S"
+              },
+              {
+                "r": 6,
+                "s": "D"
+              }
+            ]
+          ],
+          "lastEvent": "",
+          "leader": 0,
+          "matchWinner": null,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "pile": [
+            {
+              "r": 5,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            }
+          ],
+          "pileCount": 2,
+          "pileRank": 5,
+          "prevOrder": null,
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "target": 6,
+          "totalMoves": 1,
+          "tradeInfo": "",
+          "trickCount": 2,
+          "trickRankCount": {
+            "5": 2
+          }
+        },
+        "view_of_mover": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 8,
+              "s": "H"
+            },
+            {
+              "r": 4,
+              "s": "H"
+            }
+          ],
+          "counts": [
+            2,
+            3,
+            2
+          ],
+          "pile": [
+            {
+              "r": 5,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            }
+          ],
+          "pileRank": 5,
+          "pileCount": 2,
+          "tableCount": 2,
+          "leader": 0,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "",
+          "portable_options": [
+            {
+              "cards": [
+                {
+                  "r": 8,
+                  "s": "C"
+                },
+                {
+                  "r": 8,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 5,
+              "s": "S"
+            },
+            {
+              "r": 6,
+              "s": "D"
+            }
+          ],
+          "counts": [
+            2,
+            3,
+            2
+          ],
+          "pile": [
+            {
+              "r": 5,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            }
+          ],
+          "pileRank": 5,
+          "pileCount": 2,
+          "tableCount": 2,
+          "leader": 0,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "",
+          "portable_options": [
+            {
+              "pass": true
+            }
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 1,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 30,
+          "seed": 7
+        },
+        "description": "Bob passes on a pair of 5s.",
+        "expected_state": {
+          "finished": [],
+          "hands": [
+            [
+              {
+                "r": 4,
+                "s": "S"
+              },
+              {
+                "r": 11,
+                "s": "D"
+              }
+            ],
+            [
+              {
+                "r": 8,
+                "s": "C"
+              },
+              {
+                "r": 8,
+                "s": "H"
+              },
+              {
+                "r": 4,
+                "s": "H"
+              }
+            ],
+            [
+              {
+                "r": 5,
+                "s": "S"
+              },
+              {
+                "r": 6,
+                "s": "D"
+              }
+            ]
+          ],
+          "lastEvent": "P2 passed",
+          "leader": 0,
+          "matchWinner": null,
+          "passed": [
+            false,
+            true,
+            false
+          ],
+          "pile": [
+            {
+              "r": 5,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            }
+          ],
+          "pileCount": 2,
+          "pileRank": 5,
+          "prevOrder": null,
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "target": 6,
+          "totalMoves": 2,
+          "tradeInfo": "",
+          "trickCount": 2,
+          "trickRankCount": {
+            "5": 2
+          },
+          "acting_seat": 2
+        },
+        "expected_turn": [
+          "u3"
+        ],
+        "expected_view_of_mover": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 8,
+              "s": "H"
+            },
+            {
+              "r": 4,
+              "s": "H"
+            }
+          ],
+          "counts": [
+            2,
+            3,
+            2
+          ],
+          "pile": [
+            {
+              "r": 5,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            }
+          ],
+          "pileRank": 5,
+          "pileCount": 2,
+          "tableCount": 2,
+          "leader": 0,
+          "passed": [
+            false,
+            true,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "P2 passed",
+          "portable_options": []
+        },
+        "expected_view_of_other": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 4,
+              "s": "S"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ],
+          "counts": [
+            2,
+            3,
+            2
+          ],
+          "pile": [
+            {
+              "r": 5,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            }
+          ],
+          "pileRank": 5,
+          "pileCount": 2,
+          "tableCount": 2,
+          "leader": 0,
+          "passed": [
+            false,
+            true,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "P2 passed",
+          "portable_options": []
+        },
+        "images": [
+          {
+            "caption": "Before: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">Before: Bob</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Bob hand: 8♣ 8♥ 4♥</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: 5♣ 5♦</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\"></text></svg>"
+          },
+          {
+            "caption": "Before: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">Before: Alice</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Alice hand: 4♠ J♦</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: 5♣ 5♦</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\"></text></svg>"
+          },
+          {
+            "caption": "After: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">After: Bob</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Bob hand: 8♣ 8♥ 4♥</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: 5♣ 5♦</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\">P2 passed</text></svg>"
+          },
+          {
+            "caption": "After: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">After: Alice</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Alice hand: 4♠ J♦</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: 5♣ 5♦</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\">P2 passed</text></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "pass": true
+        },
+        "name": "Passing on a pile",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "finished": [],
+          "hands": [
+            [
+              {
+                "r": 4,
+                "s": "S"
+              },
+              {
+                "r": 11,
+                "s": "D"
+              }
+            ],
+            [
+              {
+                "r": 8,
+                "s": "C"
+              },
+              {
+                "r": 8,
+                "s": "H"
+              },
+              {
+                "r": 4,
+                "s": "H"
+              }
+            ],
+            [
+              {
+                "r": 5,
+                "s": "S"
+              },
+              {
+                "r": 6,
+                "s": "D"
+              }
+            ]
+          ],
+          "lastEvent": "",
+          "leader": 0,
+          "matchWinner": null,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "pile": [
+            {
+              "r": 5,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            }
+          ],
+          "pileCount": 2,
+          "pileRank": 5,
+          "prevOrder": null,
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "target": 6,
+          "totalMoves": 1,
+          "tradeInfo": "",
+          "trickCount": 2,
+          "trickRankCount": {
+            "5": 2
+          }
+        },
+        "view_of_mover": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 8,
+              "s": "H"
+            },
+            {
+              "r": 4,
+              "s": "H"
+            }
+          ],
+          "counts": [
+            2,
+            3,
+            2
+          ],
+          "pile": [
+            {
+              "r": 5,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            }
+          ],
+          "pileRank": 5,
+          "pileCount": 2,
+          "tableCount": 2,
+          "leader": 0,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "",
+          "portable_options": [
+            {
+              "cards": [
+                {
+                  "r": 8,
+                  "s": "C"
+                },
+                {
+                  "r": 8,
+                  "s": "H"
+                }
+              ]
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 4,
+              "s": "S"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ],
+          "counts": [
+            2,
+            3,
+            2
+          ],
+          "pile": [
+            {
+              "r": 5,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            }
+          ],
+          "pileRank": 5,
+          "pileCount": 2,
+          "tableCount": 2,
+          "leader": 0,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "",
+          "portable_options": [
+            {
+              "pass": true
+            }
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 30,
+          "seed": 7
+        },
+        "description": "There is nothing to pass on when leading.",
+        "expected_error": "InvalidMove",
+        "expected_state": {
+          "finished": [],
+          "hands": [
+            [
+              {
+                "r": 3,
+                "s": "C"
+              },
+              {
+                "r": 7,
+                "s": "H"
+              }
+            ],
+            [
+              {
+                "r": 4,
+                "s": "D"
+              },
+              {
+                "r": 8,
+                "s": "C"
+              }
+            ],
+            [
+              {
+                "r": 5,
+                "s": "S"
+              },
+              {
+                "r": 6,
+                "s": "D"
+              }
+            ]
+          ],
+          "lastEvent": "Dealt. 3 of clubs leads.",
+          "leader": -1,
+          "matchWinner": null,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "pile": [],
+          "pileCount": 0,
+          "pileRank": null,
+          "prevOrder": null,
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "target": 6,
+          "totalMoves": 0,
+          "tradeInfo": "",
+          "trickCount": 0,
+          "trickRankCount": {}
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 3,
+              "s": "C"
+            },
+            {
+              "r": 7,
+              "s": "H"
+            }
+          ],
+          "counts": [
+            2,
+            2,
+            2
+          ],
+          "pile": [],
+          "pileRank": null,
+          "pileCount": 0,
+          "tableCount": 0,
+          "leader": -1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "Dealt. 3 of clubs leads.",
+          "portable_options": [
+            {
+              "cards": [
+                {
+                  "r": 3,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "H"
+                }
+              ]
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 4,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "C"
+            }
+          ],
+          "counts": [
+            2,
+            2,
+            2
+          ],
+          "pile": [],
+          "pileRank": null,
+          "pileCount": 0,
+          "tableCount": 0,
+          "leader": -1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "Dealt. 3 of clubs leads.",
+          "portable_options": [
+            {
+              "cards": [
+                {
+                  "r": 4,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 8,
+                  "s": "C"
+                }
+              ]
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">Before: Alice</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Alice hand: 3♣ 7♥</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: —</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\">Dealt. 3 of clubs leads.</text></svg>"
+          },
+          {
+            "caption": "Before: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">Before: Bob</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Bob hand: 4♦ 8♣</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: —</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\">Dealt. 3 of clubs leads.</text></svg>"
+          },
+          {
+            "caption": "After: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">After: Alice</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Alice hand: 3♣ 7♥</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: —</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\">Dealt. 3 of clubs leads.</text></svg>"
+          },
+          {
+            "caption": "After: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">After: Bob</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Bob hand: 4♦ 8♣</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: —</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 0 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\">Dealt. 3 of clubs leads.</text></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "pass": true
+        },
+        "name": "Passing with no pile is rejected",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "finished": [],
+          "hands": [
+            [
+              {
+                "r": 3,
+                "s": "C"
+              },
+              {
+                "r": 7,
+                "s": "H"
+              }
+            ],
+            [
+              {
+                "r": 4,
+                "s": "D"
+              },
+              {
+                "r": 8,
+                "s": "C"
+              }
+            ],
+            [
+              {
+                "r": 5,
+                "s": "S"
+              },
+              {
+                "r": 6,
+                "s": "D"
+              }
+            ]
+          ],
+          "lastEvent": "Dealt. 3 of clubs leads.",
+          "leader": -1,
+          "matchWinner": null,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "pile": [],
+          "pileCount": 0,
+          "pileRank": null,
+          "prevOrder": null,
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "target": 6,
+          "totalMoves": 0,
+          "tradeInfo": "",
+          "trickCount": 0,
+          "trickRankCount": {}
+        },
+        "turn": [
+          "u1"
+        ],
+        "view_of_mover": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 3,
+              "s": "C"
+            },
+            {
+              "r": 7,
+              "s": "H"
+            }
+          ],
+          "counts": [
+            2,
+            2,
+            2
+          ],
+          "pile": [],
+          "pileRank": null,
+          "pileCount": 0,
+          "tableCount": 0,
+          "leader": -1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "Dealt. 3 of clubs leads.",
+          "portable_options": [
+            {
+              "cards": [
+                {
+                  "r": 3,
+                  "s": "C"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 7,
+                  "s": "H"
+                }
+              ]
+            }
+          ]
+        },
+        "view_of_other": {
+          "round": 1,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 4,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "C"
+            }
+          ],
+          "counts": [
+            2,
+            2,
+            2
+          ],
+          "pile": [],
+          "pileRank": null,
+          "pileCount": 0,
+          "tableCount": 0,
+          "leader": -1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [],
+          "prevOrder": null,
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "Dealt. 3 of clubs leads.",
+          "portable_options": [
+            {
+              "cards": [
+                {
+                  "r": 4,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 8,
+                  "s": "C"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 40,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 30,
+          "seed": 7
+        },
+        "description": "Alice plays her final card and goes out. Carol finished first and Bob last, so Alice gains a point, reaches the target of 6 and wins the match and the pot.",
+        "expected_payouts": {
+          "u1": 30,
+          "u2": 0,
+          "u3": 0
+        },
+        "expected_state": {
+          "finished": [
+            2,
+            0,
+            1
+          ],
+          "hands": [
+            [],
+            [
+              {
+                "r": 4,
+                "s": "D"
+              },
+              {
+                "r": 8,
+                "s": "C"
+              }
+            ],
+            []
+          ],
+          "lastEvent": "Match over",
+          "leader": -1,
+          "matchWinner": 0,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "pile": [],
+          "pileCount": 0,
+          "pileRank": null,
+          "prevOrder": [
+            2,
+            1,
+            0
+          ],
+          "round": 2,
+          "scores": [
+            6,
+            0,
+            2
+          ],
+          "target": 6,
+          "totalMoves": 41,
+          "tradeInfo": "",
+          "trickCount": 0,
+          "trickRankCount": {}
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "round": 2,
+          "scores": [
+            6,
+            0,
+            2
+          ],
+          "hand": [],
+          "counts": [
+            0,
+            2,
+            0
+          ],
+          "pile": [],
+          "pileRank": null,
+          "pileCount": 0,
+          "tableCount": 0,
+          "leader": -1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [
+            2,
+            0,
+            1
+          ],
+          "prevOrder": [
+            2,
+            1,
+            0
+          ],
+          "target": 6,
+          "matchWinner": 0,
+          "tradeInfo": "",
+          "lastEvent": "Match over",
+          "portable_options": []
+        },
+        "expected_view_of_other": {
+          "round": 2,
+          "scores": [
+            6,
+            0,
+            2
+          ],
+          "hand": [
+            {
+              "r": 4,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "C"
+            }
+          ],
+          "counts": [
+            0,
+            2,
+            0
+          ],
+          "pile": [],
+          "pileRank": null,
+          "pileCount": 0,
+          "tableCount": 0,
+          "leader": -1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [
+            2,
+            0,
+            1
+          ],
+          "prevOrder": [
+            2,
+            1,
+            0
+          ],
+          "target": 6,
+          "matchWinner": 0,
+          "tradeInfo": "",
+          "lastEvent": "Match over",
+          "portable_options": []
+        },
+        "images": [
+          {
+            "caption": "Before: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">Before: Alice</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Alice hand: 3♣</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: —</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 5 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\">Match point - Alice to lead.</text></svg>"
+          },
+          {
+            "caption": "Before: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">Before: Bob</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Bob hand: 4♦ 8♣</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: —</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 5 / 0 / 0</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\">Match point - Alice to lead.</text></svg>"
+          },
+          {
+            "caption": "After: Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">After: Alice</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Alice hand: —</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: —</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 6 / 0 / 2</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\">Match winner: P1</text></svg>"
+          },
+          {
+            "caption": "After: Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf6ec\"/><text x=\"30\" y=\"52\" fill=\"#33241a\" font-size=\"24\">President</text><text x=\"30\" y=\"100\" fill=\"#33241a\" font-size=\"24\">After: Bob</text><text x=\"30\" y=\"148\" fill=\"#33241a\" font-size=\"24\">Bob hand: 4♦ 8♣</text><text x=\"30\" y=\"196\" fill=\"#33241a\" font-size=\"24\">Pile: —</text><text x=\"30\" y=\"244\" fill=\"#33241a\" font-size=\"24\">Scores: 6 / 0 / 2</text><text x=\"30\" y=\"292\" fill=\"#33241a\" font-size=\"24\">Match winner: P1</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "cards": [
+            {
+              "r": 3,
+              "s": "C"
+            }
+          ]
+        },
+        "name": "Playing the last card wins the match",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "finished": [
+            2
+          ],
+          "hands": [
+            [
+              {
+                "r": 3,
+                "s": "C"
+              }
+            ],
+            [
+              {
+                "r": 4,
+                "s": "D"
+              },
+              {
+                "r": 8,
+                "s": "C"
+              }
+            ],
+            []
+          ],
+          "lastEvent": "Match point - Alice to lead.",
+          "leader": -1,
+          "matchWinner": null,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "pile": [],
+          "pileCount": 0,
+          "pileRank": null,
+          "prevOrder": [
+            2,
+            1,
+            0
+          ],
+          "round": 2,
+          "scores": [
+            5,
+            0,
+            0
+          ],
+          "target": 6,
+          "totalMoves": 40,
+          "tradeInfo": "",
+          "trickCount": 0,
+          "trickRankCount": {}
+        },
+        "view_of_mover": {
+          "round": 2,
+          "scores": [
+            5,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 3,
+              "s": "C"
+            }
+          ],
+          "counts": [
+            1,
+            2,
+            0
+          ],
+          "pile": [],
+          "pileRank": null,
+          "pileCount": 0,
+          "tableCount": 0,
+          "leader": -1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [
+            2
+          ],
+          "prevOrder": [
+            2,
+            1,
+            0
+          ],
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "Match point - Alice to lead.",
+          "portable_options": [
+            {
+              "cards": [
+                {
+                  "r": 3,
+                  "s": "C"
+                }
+              ]
+            }
+          ]
+        },
+        "view_of_other": {
+          "round": 2,
+          "scores": [
+            5,
+            0,
+            0
+          ],
+          "hand": [
+            {
+              "r": 4,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "C"
+            }
+          ],
+          "counts": [
+            1,
+            2,
+            0
+          ],
+          "pile": [],
+          "pileRank": null,
+          "pileCount": 0,
+          "tableCount": 0,
+          "leader": -1,
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "finished": [
+            2
+          ],
+          "prevOrder": [
+            2,
+            1,
+            0
+          ],
+          "target": 6,
+          "matchWinner": null,
+          "tradeInfo": "",
+          "lastEvent": "Match point - Alice to lead.",
+          "portable_options": [
+            {
+              "cards": [
+                {
+                  "r": 4,
+                  "s": "D"
+                }
+              ]
+            },
+            {
+              "cards": [
+                {
+                  "r": 8,
+                  "s": "C"
+                }
+              ]
+            }
+          ]
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": true,
+      "properties": {
+        "cards": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "pass": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "state_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": true,
+      "properties": {
+        "finished": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "hands": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "lastEvent": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "leader": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "matchWinner": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "passed": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "pile": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "pileCount": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "pileRank": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "prevOrder": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "round": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "scores": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "target": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "totalMoves": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "tradeInfo": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "trickCount": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "trickRankCount": {
+          "type": [
+            "null",
+            "object"
+          ]
+        },
+        "acting_seat": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "view_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": true,
+      "properties": {
+        "counts": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "finished": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "hand": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "lastEvent": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "leader": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "matchWinner": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "passed": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "pile": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "pileCount": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "pileRank": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "prevOrder": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "round": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "scores": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "tableCount": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "target": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "tradeInfo": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "portable_options": {
+          "type": "array",
+          "items": {
+            "additionalProperties": true,
+            "properties": {
+              "cards": {
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "pass": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "maxItems": 2048
+        }
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "server_code": "const game={newMatch:function(ctx){var n=ctx.players.length;if(!n){return {state:{round:1,scores:[],hands:[],pile:[],pileRank:null,pileCount:0,trickCount:0,trickRankCount:{},leader:-1,passed:[],finished:[],prevOrder:null,target:6,matchWinner:0,tradeInfo:'',lastEvent:'',totalMoves:0},turn:[]};}if(n<2)n=2;var deck=mkDeck();shuffle(deck,ctx.random);var hands=[];for(var i=0;i<n;i++)hands.push([]);for(var k=0;k<deck.length;k++)hands[k%n].push(deck[k]);for(var h=0;h<n;h++)sortHand(hands[h]);var st={round:1,scores:fill(n,0),hands:hands,pile:[],pileRank:null,pileCount:0,trickCount:0,trickRankCount:{},leader:-1,passed:fill(n,false),finished:[],prevOrder:null,target:6,matchWinner:null,tradeInfo:'',lastEvent:'Dealt. 3 of clubs leads.',totalMoves:0};var s=find3C(hands);if(s<0||s>=ctx.players.length)s=0;return {state:st,turn:[ctx.players[s].id]};},applyMove:function(state,playerId,move,ctx){var n=ctx.players.length;if(!n)return {state:state,turn:null,payouts:{}};var me=idxOf(ctx,playerId);if(me<0)throw new InvalidMove('unknown');if(me>=state.hands.length)throw new InvalidMove('bad seat');if(state.matchWinner!=null)throw new InvalidMove('over');if(state.finished.indexOf(me)>=0)throw new InvalidMove('out');var cards=null,chk=null;if(move&&move.pass){if(!state.pileCount)throw new InvalidMove('nothing to pass');}else{cards=move&&move.cards;assertOwnedCards(state.hands[me],cards);chk=validate(state,cards);if(!chk.ok)throw new InvalidMove(chk.msg);}state.totalMoves=(state.totalMoves||0)+1;if(state.totalMoves>120)return endByCap(state,ctx);if(move&&move.pass){if(!state.pileCount)throw new InvalidMove('nothing to pass');state.passed[me]=true;state.lastEvent='P'+(me+1)+' passed';if(trickOver(state)){var ld=state.leader;clearTrick(state);if(ld==null||ld<0||state.finished.indexOf(ld)>=0)ld=nextUnfinished(state,me,n);state.leader=-1;state.lastEvent='Everyone passed - lead';return {state:state,turn:[ctx.players[ld].id]};}return {state:state,turn:[ctx.players[nextActive(state,me,n)].id]};}removeCards(state.hands[me],cards);if(state.hands[me].length===0&&state.finished.indexOf(me)<0)state.finished.push(me);var unf=0,last=-1;for(var i=0;i<n;i++)if(state.finished.indexOf(i)<0){unf++;last=i;}if(unf<=1){if(last>=0&&state.finished.indexOf(last)<0)state.finished.push(last);var fin=state.finished.slice();if(fin.length>0)state.scores[fin[0]]=(state.scores[fin[0]]||0)+2;if(fin.length>1)state.scores[fin[1]]=(state.scores[fin[1]]||0)+1;var win=-1,best=-1;for(var s=0;s<n;s++){if((state.scores[s]||0)>=state.target&&(state.scores[s]||0)>best){best=state.scores[s];win=s;}}if(win>=0){state.matchWinner=win;state.pile=[];state.pileRank=null;state.pileCount=0;state.lastEvent='Match over';return {state:state,turn:null,payouts:payoutsWin(ctx,win)};}if(state.round>=3){state.matchWinner=fin[0]%n;state.lastEvent='Round cap - leader wins';return {state:state,turn:null,payouts:payoutsWin(ctx,state.matchWinner)};}var deck2=mkDeck();shuffle(deck2,ctx.random);var h2=[];for(var j=0;j<n;j++)h2.push([]);for(var k2=0;k2<deck2.length;k2++)h2[k2%n].push(deck2[k2]);for(var hh=0;hh<n;hh++)sortHand(h2[hh]);state.tradeInfo=doTrade(h2,fin);state.hands=h2;state.round++;state.pile=[];state.pileRank=null;state.pileCount=0;state.trickCount=0;state.trickRankCount={};state.leader=-1;state.passed=fill(n,false);state.finished=[];state.prevOrder=fin;state.lastEvent='Round '+state.round+' taxed';return {state:state,turn:[ctx.players[fin[0]%n].id]};}if(chk.bomb){state.pile=[];state.pileRank=null;state.pileCount=0;state.trickCount=0;state.trickRankCount={};state.leader=-1;state.passed=fill(n,false);state.lastEvent=chk.bombLabel;var nx=(state.finished.indexOf(me)>=0)?nextUnfinished(state,me,n):me;return {state:state,turn:[ctx.players[nx].id]};}if(chk.skip){state.pile=cards.slice();state.pileRank=cards[0].r;state.pileCount=1;state.trickCount=(state.trickCount||0)+1;addTrick(state,cards);state.passed[me]=false;if(state.leader<0)state.leader=me;state.lastEvent='Match! skip next';if(trickOver(state)){clearTrick(state);var skipLead=state.finished.indexOf(me)>=0?nextUnfinished(state,me,n):me;state.leader=-1;state.lastEvent='Trick won - lead';return {state:state,turn:[ctx.players[skipLead].id]};}var a=nextActive(state,me,n);var b=nextActive(state,a,n);return {state:state,turn:[ctx.players[b].id]};}state.pile=cards.slice();state.pileRank=cards[0].r;state.pileCount=cards.length;state.trickCount=(state.trickCount||0)+cards.length;addTrick(state,cards);state.passed[me]=false;state.leader=me;state.lastEvent='';if(trickOver(state)){clearTrick(state);var lead=(state.finished.indexOf(me)>=0)?nextUnfinished(state,me,n):me;state.leader=-1;state.lastEvent='Trick won - lead';return {state:state,turn:[ctx.players[lead].id]};}return {state:state,turn:[ctx.players[nextActive(state,me,n)].id]};},computerMove:function(state,playerId,ctx){return pickMove(state,idxOf(ctx,playerId));},randomMove:function(state,playerId,ctx){return pickMove(state,idxOf(ctx,playerId));},viewFor:function(state,playerId,ctx){var n=ctx.players.length;var me=-1;if(playerId!=null){for(var i=0;i<n;i++)if(ctx.players[i].id===playerId){me=i;break;}}var counts=new Array(n);for(var c=0;c<n;c++)counts[c]=state.hands[c]?state.hands[c].length:0;var hand=null;if(me>=0&&me<state.hands.length&&state.hands[me])hand=state.hands[me].map(function(x){return {r:x.r,s:x.s};});var pile=[];if(state.pile)for(var p=0;p<state.pile.length;p++)pile.push({r:state.pile[p].r,s:state.pile[p].s});return {round:state.round,scores:state.scores.slice(),hand:hand,counts:counts,pile:pile,pileRank:state.pileRank,pileCount:state.pileCount,tableCount:state.trickCount||0,leader:state.leader,passed:(state.passed||[]).slice(),finished:(state.finished||[]).slice(),prevOrder:state.prevOrder?state.prevOrder.slice():null,target:state.target,matchWinner:state.matchWinner,tradeInfo:state.tradeInfo||'',lastEvent:state.lastEvent||''};}};function fill(n,v){var a=new Array(n);for(var i=0;i<n;i++)a[i]=v;return a;}function idxOf(ctx,id){for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].id===id)return i;return -1;}function mkDeck(){var d=[];var S=['C','D','H','S'];var R=[3,4,5,6,7,8,9,10,11,12,13,14,15];for(var i=0;i<R.length;i++)for(var s=0;s<4;s++)d.push({r:R[i],s:S[s]});d.push({r:16,s:'SJ'});d.push({r:17,s:'BJ'});return d;}function shuffle(a,rand){for(var i=a.length-1;i>0;i--){var j=(rand()*(i+1))|0;var t=a[i];a[i]=a[j];a[j]=t;}}function sortHand(h){h.sort(function(a,b){return a.r-b.r;});}function find3C(hands){for(var i=0;i<hands.length;i++){var h=hands[i];for(var j=0;j<h.length;j++)if(h[j].r===3&&h[j].s==='C')return i;}return 0;}function isDJ(c){return c.length===2&&c[0].r>=16&&c[1].r>=16;}function isQuad(c){if(c.length!==4||c[0].r>=16)return false;var r=c[0].r;return c[1].r===r&&c[2].r===r&&c[3].r===r;}function hasDeuce(c){for(var i=0;i<c.length;i++)if(c[i].r===15)return true;return false;}function addTrick(st,cards){var m=st.trickRankCount||(st.trickRankCount={});for(var i=0;i<cards.length;i++){var r=cards[i].r;if(r<16)m[r]=(m[r]||0)+1;}}function clearTrick(st){st.pile=[];st.pileRank=null;st.pileCount=0;st.trickCount=0;st.trickRankCount={};var n=st.hands.length;st.passed=fill(n,false);}function trickOver(st){var n=st.hands.length;var ld=st.leader;for(var i=0;i<n;i++){if(st.finished.indexOf(i)>=0)continue;if(i===ld)continue;if(!st.passed[i])return false;}return true;}function nextActive(st,from,n){for(var k=1;k<=n;k++){var j=(from+k)%n;if(st.finished.indexOf(j)>=0)continue;if(st.passed[j])continue;return j;}return from;}function nextUnfinished(st,from,n){for(var k=1;k<=n;k++){var j=(from+k)%n;if(st.finished.indexOf(j)<0)return j;}return from;}function validate(st,cards){if(isDJ(cards))return {ok:true,bomb:true,bombLabel:'BOMB double-joker'};if(isQuad(cards))return {ok:true,bomb:true,bombLabel:'QUAD BOMB'};if(hasDeuce(cards)){var r0=cards[0].r;for(var d=1;d<cards.length;d++)if(cards[d].r!==r0)return {ok:false,msg:'same rank'};return {ok:true,bomb:true,bombLabel:'2 clears'};}var r=cards[0].r;for(var i=1;i<cards.length;i++)if(cards[i].r!==r)return {ok:false,msg:'same rank'};var m=st.trickRankCount||{};var tc=m[r]||0;if(r<16&&st.pileCount>0&&st.pileRank===r&&tc>0&&(tc+cards.length===4))return {ok:true,bomb:true,bombLabel:'COMPLETION BOMB'};if(!st.pileCount)return {ok:true};if(st.pileCount===1){if(cards.length!==1)return {ok:false,msg:'need 1'};if(r>st.pileRank)return {ok:true};if(r===st.pileRank)return {ok:true,skip:true};return {ok:false,msg:'no beat'};}if(cards.length!==st.pileCount)return {ok:false,msg:'need '+st.pileCount};if(r>st.pileRank)return {ok:true};return {ok:false,msg:'no beat'};}function removeCards(hand,cards){for(var p=0;p<cards.length;p++)for(var k=0;k<hand.length;k++)if(hand[k].r===cards[p].r&&hand[k].s===cards[p].s){hand.splice(k,1);break;}}function doTrade(h2,fin){var n=fin.length;for(var i=0;i<((n/2)|0);i++){var g=fin[n-1-i],rv=fin[i];if(g===rv)continue;var cnt=i===0?2:1;sortHand(h2[g]);sortHand(h2[rv]);cnt=Math.min(cnt,h2[g].length,h2[rv].length);if(cnt<=0)continue;var best=h2[g].slice(h2[g].length-cnt);var worst=h2[rv].slice(0,cnt);h2[g]=h2[g].slice(0,h2[g].length-cnt).concat(worst);h2[rv]=h2[rv].slice(cnt).concat(best);sortHand(h2[g]);sortHand(h2[rv]);}return 'taxed';}function payoutsWin(ctx,win){var p={};var pot=ctx.pot||0;var humans=[];for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].kind!=='computer')humans.push(ctx.players[i].id);if(!humans.length)return p;var wid=ctx.players[win]?ctx.players[win].id:null;for(var h=0;h<humans.length;h++)p[humans[h]]=0;if(wid&&p.hasOwnProperty(wid))p[wid]=pot;else p[humans[0]]=pot;return p;}function endByCap(state,ctx){var n=ctx.players.length;var best=-1e12,win=0;for(var i=0;i<n;i++){var s=(state.scores[i]||0)*1000-(state.hands[i]?state.hands[i].length:0);if(s>best){best=s;win=i;}}state.matchWinner=win;state.lastEvent='Cap - leader wins';return {state:state,turn:null,payouts:payoutsWin(ctx,win)};}function pickMove(st,me){var n=st.hands.length;if(me<0||me>=n)me=0;var hand=st.hands[me]||[];if(!hand.length)return {pass:!!st.pileCount};if(!st.pileCount){var bi=0;for(var i=1;i<hand.length;i++)if(hand[i].r<hand[bi].r)bi=i;return {cards:[{r:hand[bi].r,s:hand[bi].s}]};}var groups={};for(var g=0;g<hand.length;g++){var r=hand[g].r;if(!groups[r])groups[r]=[];groups[r].push(hand[g]);}if(st.pileRank!=null&&st.pileRank<16){var tc=((st.trickRankCount||{})[st.pileRank])||0;if(tc>0&&tc<4){var need=4-tc;if(groups[st.pileRank]&&groups[st.pileRank].length>=need)return {cards:groups[st.pileRank].slice(0,need)};}}if(st.pileCount===1){if(groups[st.pileRank]&&groups[st.pileRank].length)return {cards:[groups[st.pileRank][0]]};var br=null;for(var k in groups){var kr=+k;if(kr>st.pileRank&&kr!==16&&kr!==17){if(br==null||kr<br)br=kr;}}if(br!=null)return {cards:[groups[br][0]]};if(groups[15]&&groups[15].length)return {cards:[groups[15][0]]};var qk=null;for(var k2 in groups){var kr2=+k2;if(kr2<16&&groups[kr2].length>=4){qk=kr2;break;}}if(qk!=null)return {cards:groups[qk].slice(0,4)};if(groups[16]&&groups[16].length&&groups[17]&&groups[17].length)return {cards:[groups[16][0],groups[17][0]]};var top=null;for(var k3 in groups){var kr3=+k3;if(kr3>st.pileRank){if(top==null||kr3<top)top=kr3;}}if(top!=null)return {cards:[groups[top][0]]};return {pass:true};}var need2=st.pileCount;var bb=null;for(var k4 in groups){var kr4=+k4;if(kr4<16&&kr4>st.pileRank&&groups[kr4].length>=need2){if(bb==null||kr4<bb)bb=kr4;}}if(bb!=null)return {cards:groups[bb].slice(0,need2)};for(var k5 in groups){var kr5=+k5;if(kr5<16&&groups[kr5].length>=4)return {cards:groups[kr5].slice(0,4)};}if(groups[16]&&groups[16].length&&groups[17]&&groups[17].length)return {cards:[groups[16][0],groups[17][0]]};if(groups[15]&&groups[15].length>=need2)return {cards:groups[15].slice(0,need2)};return {pass:true};}\n\n// Validate shape and ownership before combo helpers dereference card fields.\n// Consume a temporary hand so repeated references cannot invent extra copies.\nfunction assertOwnedCards(hand, cards) {\n  if (!Array.isArray(cards) || cards.length === 0) throw new InvalidMove('select cards');\n  var remaining = hand.slice();\n  for (var i = 0; i < cards.length; i++) {\n    var card = cards[i];\n    if (!card || typeof card !== 'object' || Array.isArray(card) || !Number.isInteger(card.r))\n      throw new InvalidMove('bad card');\n    var regular = card.r >= 3 && card.r <= 15 && ['C','D','H','S'].indexOf(card.s) >= 0;\n    var joker = (card.r === 16 && card.s === 'SJ') || (card.r === 17 && card.s === 'BJ');\n    if (!regular && !joker) throw new InvalidMove('bad card');\n    var at = -1;\n    for (var j = 0; j < remaining.length; j++) {\n      if (remaining[j].r === card.r && remaining[j].s === card.s) { at = j; break; }\n    }\n    if (at < 0) throw new InvalidMove('card not in hand');\n    remaining.splice(at, 1);\n  }\n}\n\n{\n  const {newMatch,applyMove} = game;\n  function rememberTurn(result,ctx) {\n    if (result.turn?.length) result.state.acting_seat = ctx.players.findIndex(p=>p.id===result.turn[0]);\n    else if (result.turn === null) delete result.state.acting_seat;\n    return result;\n  }\n  game.newMatch = function(ctx) {return rememberTurn(newMatch.call(this,ctx),ctx);};\n  game.applyMove = function(state,id,move,ctx) {\n    if (state.acting_seat != null && ctx.players[state.acting_seat]?.id !== id) throw new InvalidMove('not your turn');\n    return rememberTurn(applyMove.call(this,state,id,move,ctx),ctx);\n  };\n}\n\n{\n  function portableOptions(state, seat) {\n    \n  const hand = state.hands[seat];\n  const options = [];\n  for (const rank of new Set(hand.map(c=>c.r))) {\n    const group = hand.filter(c=>c.r===rank);\n    for (let mask=1; mask < (1 << group.length); mask++) {\n      const cards = group.filter((_, i) => mask & (1 << i));\n      if (validate(state,cards).ok) options.push({cards});\n    }\n  }\n  const jokers = hand.filter(c=>c.r>=16);\n  if (jokers.length===2) options.push({cards:jokers});\n  if (state.pileCount) options.push({pass:true});\n  return options;\n  }\n  const originalView = game.viewFor;\n  game.viewFor = function(state, id, ctx) {\n    const seat = ctx.players.findIndex(p => p.id === id);\n    return {...originalView.call(this, state, id, ctx), \n      portable_options: seat >= 0 && (state.matchWinner == null && !state.finished.includes(seat) && (state.acting_seat ?? seat) === seat) ? portableOptions(state,seat) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.matchWinner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "الرئيس (سلسلة جولات)",
+      "short_description": "لعبة أوراق لـ 3 لاعبين أو أكثر، الهدف فيها أن تكون أول من يتخلص من جميع الأوراق في يده",
+      "game_logic_rules": "الرئيس لعبة أوراق تصاعدية لـ 3 إلى 8 لاعبين بمجموعة من 54 ورقة (الرتب من 3 إلى 2، إضافة إلى جوكر صغير وكبير). تُوزع الأوراق بالتناوب وتُرتب الأيدي حسب الرتبة؛ 3 هي الأدنى، ثم من 4 إلى الآس، ثم 2، والجوكر هما الأعلى. يبدأ حامل 3 البستوني الجولة الأولى.\n\nفي دورك تلعب أوراقًا من رتبة واحدة فقط. عند بدء جولة فرعية، يمكنك لعب أي عدد من أوراق رتبة واحدة. أمام كومة موجودة، يجب أن تلعب بالضبط نفس عدد الأوراق من رتبة أعلى، أو نفس الرتبة لتخطي اللاعب التالي، أو تمرّر. اللعبات الخاصة تمسح الكومة فورًا (قنبلة): أي لعب يحتوي على 2، أو أربعة من نفس الرتبة، أو الجوكرين معًا، أو أوراق تكمل رتبة الكومة إلى أربعة في الجولة الفرعية الحالية. بعد قنبلة أو جولة ممسوحة، يبدأ من مسح من جديد. عندما يمرّر جميع اللاعبين الآخرين غير المنتهين، تنتهي الجولة الفرعية ويبدأ من لعب الكومة الجولة التالية.\n\nأول لاعب يفرغ يده ينهي أولًا ويسجل نقطتين؛ والثاني يسجل نقطة واحدة. عندما يتبقى لاعب واحد، تنتهي الجولة. أول لاعب يصل إلى 6 نقاط في نهاية جولة يفوز بالمباراة؛ وإذا لم يصل أحد إلى 6 بعد 3 جولات، يفوز أول الجولة. بين الجولات تُفرض ضريبة حسب ترتيب الإنهاء: يعطي الأخير الأول أفضل ورقتين لديه، ويعطي قبل الأخير الثاني أفضل ورقة لديه، وهكذا، ويستلم أسوأ أوراق الفائزين بالمقابل.",
+      "game_ui_rules": "انقر الأوراق في يدك لاختيار أوراق من رتبة واحدة، ثم اضغط العب المختار للعبها. أمام كومة، يجب أن تساوي عدد أوراقها برتبة أعلى (أو نفس الرتبة للتخطي)، أو تضغط تمرير. أنت تبدأ عندما تكون الكومة فارغة.",
+      "tutorial_strings": {
+        "A 2, four of a kind, both jokers, or completing the pile's rank to four clears the pile. Between rounds the last finishers give their best cards to the winners as tax.": "ورقة 2 أو أربعة من نفس الرتبة أو الجوكرين أو إكمال رتبة الكومة إلى أربعة يمسح الكومة. بين الجولات يعطي الأخيرون أفضل أوراقهم للفائزين كضريبة.",
+        "Everyone is dealt cards from a 54-card deck. Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match.": "يحصل الجميع على أوراق من مجموعة من 54 ورقة. أفرغ يدك أولًا في كل جولة لتسجيل نقطتين (والثاني يسجل نقطة)؛ أول من يصل إلى 6 نقاط يفوز بالمباراة.",
+        "How to play President": "كيفية لعب الرئيس",
+        "Play cards of one rank only: match the pile's count with a higher rank, play the same rank to skip the next player, or pass.": "العب أوراقًا من رتبة واحدة فقط: ساوِ عدد الكومة برتبة أعلى، أو العب نفس الرتبة لتخطي اللاعب التالي، أو مرّر."
+      },
+      "client_strings": {
+        "hint_follow": "الكومة {count} من رتبة {rank}: العب {count} من رتبة أعلى، أو نفس الرتبة لتخطي اللاعب التالي، أو مرّر.",
+        "hint_lead": "بدايتك — اختر أوراقًا من رتبة واحدة واضغط العب المختار.",
+        "hint_selected": "تم اختيار {count} — اضغط العب المختار للعبها.",
+        "howto_title": "كيفية اللعب",
+        "joker_big": "🃏 كبير",
+        "joker_small": "🃏 صغير",
+        "obj_end": "لعب 2 أو أربعة من نفس الرتبة أو الجوكرين معًا أو الأوراق التي تكمل رتبة الكومة إلى أربعة يمسح الكومة، وتبدأ من جديد. عندما يمرّر الجميع، يبدأ من لعب الكومة الجولة التالية. بين الجولات تُفرض ضريبة على الأخيرين: يعطي اللاعب الأخير الفائز أفضل ورقتين لديه (والزوج التالي يتبادل ورقة واحدة)، ويستلم أسوأ أوراق الفائزين بالمقابل. إذا لم يصل أحد إلى 6 نقاط في 3 جولات، يفوز المتصدر.",
+        "obj_goal": "الهدف: كن أول من يفرغ يده في كل جولة لتسجيل النقاط — نقطتان للمركز الأول ونقطة للثاني — وكن أول من يصل إلى 6 نقاط للفوز بالمباراة. ترتفع الرتب من 3 (الأدنى) إلى الآس ثم 2، والجوكرين هما الأعلى.",
+        "obj_turn": "في دورك، العب أوراقًا من رتبة واحدة فقط. عند البدء، العب أي عدد من أوراق رتبة واحدة. أمام كومة، العب بالضبط نفس عدد الأوراق من رتبة أعلى — أو نفس الرتبة لتخطي اللاعب التالي — أو مرّر. انقر الأوراق لاختيارها ثم اضغط العب المختار.",
+        "pass": "تمرير",
+        "pile": "الكومة:",
+        "pile_empty": "(فارغة — اللاعب التالي يبدأ)",
+        "play_selected": "العب المختار",
+        "play_selected_count": "العب المختار ({count})",
+        "player_line": "{name}: {score} نقطة · {count} ورقة",
+        "player_line_finished": "{name}: {score} نقطة · {count} ورقة · أنهى في المركز #{place}",
+        "player_line_finished_passed": "{name}: {score} نقطة · {count} ورقة · أنهى في المركز #{place} · مرّر",
+        "player_line_passed": "{name}: {score} نقطة · {count} ورقة · مرّر",
+        "player_n": "اللاعب {n}",
+        "round_line": "الجولة {round} · الأول إلى {target} نقطة",
+        "saving": "جارٍ حفظ الحركة…",
+        "server_bad_card": "bad card",
+        "server_bad_seat": "bad seat",
+        "server_card_not_in_hand": "card not in hand",
+        "server_need": "need {p1}",
+        "server_need_1": "need 1",
+        "server_no_beat": "no beat",
+        "server_nothing_to_pass": "nothing to pass",
+        "server_out": "out",
+        "server_over": "over",
+        "server_same_rank": "same rank",
+        "server_select_cards": "select cards",
+        "server_unknown": "unknown",
+        "tax_line": "الضريبة: {info}",
+        "title": "الرئيس (سلسلة جولات)",
+        "waiting": "في الانتظار…",
+        "waiting_for": "في انتظار {names}",
+        "waiting_platform": "في انتظار المنصة…",
+        "wins_match": "فاز {name} بالمباراة! 🏆",
+        "your_hand": "أوراقك — انقر الأوراق لاختيارها:",
+        "your_turn_lead": "{name} — دورك (أنت تبدأ)",
+        "your_turn_pile_many": "{name} — دورك (الكومة: {count} ورقة من رتبة {rank})",
+        "your_turn_pile_one": "{name} — دورك (الكومة: ورقة واحدة من رتبة {rank})",
+        "shed_turn": "دورك",
+        "shed_wait": "بانتظار {name}",
+        "shed_draw": "تعادل",
+        "shed_pile": "كومة اللعب",
+        "shed_empty": "الكومة فارغة",
+        "shed_stock": "الرزمة · {count}",
+        "shed_suit": "النوع · {suit}",
+        "shed_hand": "يدك",
+        "shed_previous": "الأوراق السابقة",
+        "shed_next": "أوراق أخرى",
+        "shed_reset": "امسح الاختيار",
+        "shed_play": "العب المختار ({count})",
+        "shed_declare": "اختر {suit}",
+        "shed_draw_card": "اسحب",
+        "shed_take": "خذ الكومة",
+        "shed_pass": "مرّر",
+        "shed_ready": "جاهز",
+        "shed_place": "{name} · المركز {place}",
+        "shed_demand": "اطلب {rank}",
+        "shed_revolution": "ثورة · انعكاس الرتب",
+        "shed_opening": "ابدأ بـ 3♠"
+      }
+    },
+    "de": {
+      "display_name": "Präsident (Rundenserie)",
+      "short_description": "Ein Kartenspiel für 3 oder mehr Spieler, bei dem es darum geht, als Erster alle Karten auf der Hand loszuwerden",
+      "game_logic_rules": "Präsident ist ein Steigerungs-Kartenspiel für 3 bis 8 Spieler mit einem Blatt von 54 Karten (Ränge 3 bis 2 plus ein kleiner und ein großer Joker). Die Karten werden reihum ausgeteilt und die Blätter nach Rang sortiert; 3 ist der niedrigste Rang, dann 4 bis Ass, dann 2, und die Joker sind am höchsten. Der Inhaber der Kreuz 3 eröffnet die erste Runde.\n\nIn deinem Zug spielst du nur Karten eines Rangs. Als Eröffner eines Stichs darfst du beliebig viele Karten eines Rangs spielen. Gegen einen bestehenden Stapel musst du genau so viele Karten eines höheren Rangs spielen, oder desselben Rangs, um den nächsten Spieler zu überspringen, oder passen. Sonderzüge räumen den Stapel sofort ab (eine Bombe): jeder Zug mit einer 2, ein Vierling, beide Joker zusammen oder Karten, die den Rang des Stapels im laufenden Stich auf vier vervollständigen. Nach einer Bombe oder einem geräumten Stich eröffnet der Abräumer erneut. Wenn alle anderen nicht fertigen Spieler gepasst haben, endet der Stich, und der Spieler des Stapels eröffnet den nächsten Stich.\n\nDer erste Spieler, der seine Hand leert, wird Erster und erhält 2 Punkte; der Zweite erhält 1 Punkt. Bleibt ein Spieler übrig, endet die Runde. Wer am Ende einer Runde zuerst 6 Punkte erreicht, gewinnt die Partie; erreicht nach 3 Runden niemand 6, gewinnt der Erstplatzierte der Runde. Zwischen den Runden wird die Zielreihenfolge besteuert: Der Letzte gibt dem Ersten seine 2 besten Karten, der Vorletzte dem Zweiten seine beste Karte, und so weiter, und erhält die schlechtesten Karten der Gewinner zurück.",
+      "game_ui_rules": "Tippe Karten auf deiner Hand an, um Karten eines Rangs zu wählen, und drücke dann Auswahl spielen, um sie zu spielen. Gegen einen Stapel musst du seine Kartenzahl mit einem höheren Rang erreichen (oder mit demselben Rang überspringen) oder auf Passen drücken. Du eröffnest, wenn der Stapel leer ist.",
+      "tutorial_strings": {
+        "A 2, four of a kind, both jokers, or completing the pile's rank to four clears the pile. Between rounds the last finishers give their best cards to the winners as tax.": "Eine 2, ein Vierling, beide Joker oder das Vervollständigen des Stapelrangs auf vier räumt den Stapel ab. Zwischen den Runden geben die Letzten ihre besten Karten als Steuer an die Gewinner.",
+        "Everyone is dealt cards from a 54-card deck. Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match.": "Jeder erhält Karten aus einem Blatt mit 54 Karten. Leere deine Hand in jeder Runde als Erster, um 2 Punkte zu erhalten (der Zweite erhält 1); wer zuerst 6 Punkte erreicht, gewinnt die Partie.",
+        "How to play President": "So spielt man Präsident",
+        "Play cards of one rank only: match the pile's count with a higher rank, play the same rank to skip the next player, or pass.": "Spiele nur Karten eines Rangs: Erreiche die Zahl des Stapels mit einem höheren Rang, spiele denselben Rang, um den nächsten Spieler zu überspringen, oder passe."
+      },
+      "client_strings": {
+        "hint_follow": "Der Stapel ist {count} mit Rang {rank}: Spiele {count} eines höheren Rangs, denselben Rang, um den nächsten Spieler zu überspringen, oder passe.",
+        "hint_lead": "Deine Eröffnung — wähle Karten eines Rangs und drücke Auswahl spielen.",
+        "hint_selected": "{count} gewählt — drücke Auswahl spielen, um sie zu spielen.",
+        "howto_title": "So wird gespielt",
+        "joker_big": "🃏 GROSS",
+        "joker_small": "🃏 klein",
+        "obj_end": "Eine 2, ein Vierling, beide Joker zusammen oder die Karten, die den Rang des Stapels auf vier vervollständigen, räumen den Stapel ab, und du eröffnest erneut. Wenn alle anderen passen, eröffnet der Spieler des Stapels den nächsten. Zwischen den Runden werden die Letzten besteuert: Der letzte Spieler gibt dem Gewinner seine 2 besten Karten (das nächste Paar tauscht 1) und erhält die schlechtesten Karten der Gewinner zurück. Erreicht niemand in 3 Runden 6 Punkte, gewinnt der Führende.",
+        "obj_goal": "Ziel: Leere in jeder Runde als Erster deine Hand, um zu punkten — 2 Punkte für den ersten, 1 für den zweiten Platz — und erreiche als Erster 6 Punkte, um die Partie zu gewinnen. Die Ränge steigen von 3 (niedrigste) bis Ass, dann 2, und die beiden Joker sind am höchsten.",
+        "obj_turn": "Spiele in deinem Zug nur Karten eines Rangs. Als Eröffner spiele beliebig viele Karten eines Rangs. Gegen einen Stapel spiele genau so viele Karten eines höheren Rangs — oder desselben Rangs, um den nächsten Spieler zu überspringen — oder passe. Tippe Karten an, um sie zu wählen, und drücke dann Auswahl spielen.",
+        "pass": "Passen",
+        "pile": "Stapel:",
+        "pile_empty": "(leer — der nächste Spieler eröffnet)",
+        "play_selected": "Auswahl spielen",
+        "play_selected_count": "Auswahl spielen ({count})",
+        "player_line": "{name}: {score} Pkt. · {count} Karten",
+        "player_line_finished": "{name}: {score} Pkt. · {count} Karten · fertig #{place}",
+        "player_line_finished_passed": "{name}: {score} Pkt. · {count} Karten · fertig #{place} · gepasst",
+        "player_line_passed": "{name}: {score} Pkt. · {count} Karten · gepasst",
+        "player_n": "Spieler {n}",
+        "round_line": "Runde {round} · erster bei {target} Pkt.",
+        "saving": "Zug wird gespeichert…",
+        "server_bad_card": "bad card",
+        "server_bad_seat": "bad seat",
+        "server_card_not_in_hand": "card not in hand",
+        "server_need": "need {p1}",
+        "server_need_1": "need 1",
+        "server_no_beat": "no beat",
+        "server_nothing_to_pass": "nothing to pass",
+        "server_out": "out",
+        "server_over": "over",
+        "server_same_rank": "same rank",
+        "server_select_cards": "select cards",
+        "server_unknown": "unknown",
+        "tax_line": "Steuer: {info}",
+        "title": "Präsident (Rundenserie)",
+        "waiting": "Warten…",
+        "waiting_for": "Warten auf {names}",
+        "waiting_platform": "Warten auf die Plattform…",
+        "wins_match": "{name} gewinnt die Partie! 🏆",
+        "your_hand": "Deine Hand — tippe Karten an, um sie zu wählen:",
+        "your_turn_lead": "{name} — du bist dran (du eröffnest)",
+        "your_turn_pile_many": "{name} — du bist dran (Stapel: {count} Karten mit Rang {rank})",
+        "your_turn_pile_one": "{name} — du bist dran (Stapel: 1 Karte mit Rang {rank})",
+        "shed_turn": "Du bist dran",
+        "shed_wait": "Warte auf {name}",
+        "shed_draw": "Unentschieden",
+        "shed_pile": "Ablagestapel",
+        "shed_empty": "Der Stapel ist leer",
+        "shed_stock": "Vorrat · {count}",
+        "shed_suit": "Farbe · {suit}",
+        "shed_hand": "Deine Hand",
+        "shed_previous": "Vorherige Karten",
+        "shed_next": "Weitere Karten",
+        "shed_reset": "Auswahl löschen",
+        "shed_play": "Auswahl spielen ({count})",
+        "shed_declare": "{suit} wählen",
+        "shed_draw_card": "Ziehen",
+        "shed_take": "Stapel aufnehmen",
+        "shed_pass": "Passen",
+        "shed_ready": "Bereit",
+        "shed_place": "{name} · Platz {place}",
+        "shed_demand": "{rank} fordern",
+        "shed_revolution": "Revolution · Ränge umgekehrt",
+        "shed_opening": "Mit 3♠ eröffnen"
+      }
+    },
+    "es": {
+      "display_name": "Presidente (Serie de rondas)",
+      "short_description": "Un juego de cartas para 3 o más jugadores en el que el objetivo es ser el primero en quedarse sin cartas en la mano",
+      "game_logic_rules": "Presidente es un juego de cartas de escalada para 3 a 8 jugadores con una baraja de 54 cartas (rangos del 3 al 2, más un comodín pequeño y uno grande). Las cartas se reparten por turnos y las manos se ordenan por rango; el 3 es el rango más bajo, luego del 4 al As, luego el 2, y los comodines son los más altos. Quien tenga el 3 de tréboles sale en la primera ronda.\n\nEn tu turno juegas cartas de un solo rango. Al salir en una baza, puedes jugar cualquier número de cartas de un rango. Contra una pila existente debes jugar exactamente el mismo número de cartas de un rango mayor, o del mismo rango para saltar al siguiente jugador, o pasar. Las jugadas especiales limpian la pila al instante (una bomba): cualquier jugada con un 2, un póker, los dos comodines juntos o las cartas que completan el rango de la pila hasta cuatro en la baza actual. Tras una bomba o una baza limpia, quien limpió sale de nuevo. Cuando todos los demás jugadores sin terminar han pasado, la baza termina y quien jugó la pila sale en la siguiente baza.\n\nEl primer jugador en vaciar su mano termina primero y anota 2 puntos; el segundo anota 1 punto. Cuando queda un solo jugador, la ronda termina. El primer jugador en llegar a 6 puntos al final de una ronda gana la partida; si nadie llega a 6 tras 3 rondas, gana el primer clasificado de la ronda. Entre rondas se aplica un impuesto según el orden de llegada: el último entrega al primero sus 2 mejores cartas, el penúltimo entrega al segundo su mejor carta, y así sucesivamente, recibiendo a cambio las peores cartas de los ganadores.",
+      "game_ui_rules": "Toca las cartas de tu mano para seleccionar cartas de un solo rango y pulsa Jugar selección para jugarlas. Contra una pila debes igualar su número de cartas con un rango mayor (o el mismo rango para saltar), o pulsar Pasar. Tú sales cuando la pila está vacía.",
+      "tutorial_strings": {
+        "A 2, four of a kind, both jokers, or completing the pile's rank to four clears the pile. Between rounds the last finishers give their best cards to the winners as tax.": "Un 2, un póker, los dos comodines o completar el rango de la pila hasta cuatro limpia la pila. Entre rondas, los últimos en terminar entregan sus mejores cartas a los ganadores como impuesto.",
+        "Everyone is dealt cards from a 54-card deck. Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match.": "Todos reciben cartas de una baraja de 54. Vacía tu mano primero en cada ronda para anotar 2 puntos (el segundo anota 1); el primero en llegar a 6 puntos gana la partida.",
+        "How to play President": "Cómo jugar a Presidente",
+        "Play cards of one rank only: match the pile's count with a higher rank, play the same rank to skip the next player, or pass.": "Juega cartas de un solo rango: iguala el número de la pila con un rango mayor, juega el mismo rango para saltar al siguiente jugador, o pasa."
+      },
+      "client_strings": {
+        "hint_follow": "La pila es {count} de rango {rank}: juega {count} de un rango mayor, el mismo rango para saltar al siguiente jugador, o pasa.",
+        "hint_lead": "Tu salida — selecciona cartas de un rango y pulsa Jugar selección.",
+        "hint_selected": "{count} seleccionadas — pulsa Jugar selección para jugarlas.",
+        "howto_title": "Cómo jugar",
+        "joker_big": "🃏 GRANDE",
+        "joker_small": "🃏 pequeño",
+        "obj_end": "Jugar un 2, un póker, los dos comodines juntos o las cartas que completan el rango de la pila hasta cuatro limpia la pila, y sales de nuevo. Cuando todos los demás pasan, quien jugó la pila sale en la siguiente. Entre rondas, los últimos en terminar pagan impuestos: el último jugador entrega al ganador sus 2 mejores cartas (y la siguiente pareja intercambia 1), recibiendo a cambio las peores cartas de los ganadores. Si nadie llega a 6 puntos en 3 rondas, gana el líder.",
+        "obj_goal": "Objetivo: sé el primero en vaciar tu mano en cada ronda para puntuar — 2 puntos por terminar primero y 1 por segundo — y el primero en llegar a 6 puntos para ganar la partida. Los rangos suben del 3 (el más bajo) al As, luego el 2, y los dos comodines son los más altos.",
+        "obj_turn": "En tu turno, juega cartas de un solo rango. Al salir, juega cualquier cantidad de un rango. Contra una pila, juega exactamente el mismo número de cartas de un rango mayor — o del mismo rango para saltar al siguiente jugador — o pasa. Toca las cartas para seleccionarlas y pulsa Jugar selección.",
+        "pass": "Pasar",
+        "pile": "Pila:",
+        "pile_empty": "(vacía — el siguiente jugador sale)",
+        "play_selected": "Jugar selección",
+        "play_selected_count": "Jugar selección ({count})",
+        "player_line": "{name}: {score} pts · {count} cartas",
+        "player_line_finished": "{name}: {score} pts · {count} cartas · terminó #{place}",
+        "player_line_finished_passed": "{name}: {score} pts · {count} cartas · terminó #{place} · pasó",
+        "player_line_passed": "{name}: {score} pts · {count} cartas · pasó",
+        "player_n": "Jugador {n}",
+        "round_line": "Ronda {round} · primero en llegar a {target} pts",
+        "saving": "Guardando jugada…",
+        "server_bad_card": "bad card",
+        "server_bad_seat": "bad seat",
+        "server_card_not_in_hand": "card not in hand",
+        "server_need": "need {p1}",
+        "server_need_1": "need 1",
+        "server_no_beat": "no beat",
+        "server_nothing_to_pass": "nothing to pass",
+        "server_out": "out",
+        "server_over": "over",
+        "server_same_rank": "same rank",
+        "server_select_cards": "select cards",
+        "server_unknown": "unknown",
+        "tax_line": "Impuesto: {info}",
+        "title": "Presidente (Serie de rondas)",
+        "waiting": "Esperando…",
+        "waiting_for": "Esperando a {names}",
+        "waiting_platform": "Esperando a la plataforma…",
+        "wins_match": "¡{name} gana la partida! 🏆",
+        "your_hand": "Tu mano — toca cartas para seleccionarlas:",
+        "your_turn_lead": "{name} — tu turno (tú sales)",
+        "your_turn_pile_many": "{name} — tu turno (pila: {count} cartas de rango {rank})",
+        "your_turn_pile_one": "{name} — tu turno (pila: 1 carta de rango {rank})",
+        "shed_turn": "Tu turno",
+        "shed_wait": "Esperando a {name}",
+        "shed_draw": "Empate",
+        "shed_pile": "Pila de juego",
+        "shed_empty": "La pila está vacía",
+        "shed_stock": "Mazo · {count}",
+        "shed_suit": "Palo · {suit}",
+        "shed_hand": "Tu mano",
+        "shed_previous": "Cartas anteriores",
+        "shed_next": "Más cartas",
+        "shed_reset": "Borrar selección",
+        "shed_play": "Jugar selección ({count})",
+        "shed_declare": "Elegir {suit}",
+        "shed_draw_card": "Robar",
+        "shed_take": "Recoger la pila",
+        "shed_pass": "Pasar",
+        "shed_ready": "Listo",
+        "shed_place": "{name} · {place}.º",
+        "shed_demand": "Pedir {rank}",
+        "shed_revolution": "Revolución · rangos invertidos",
+        "shed_opening": "Abre con el 3♠"
+      }
+    },
+    "fr": {
+      "display_name": "Président (Série de manches)",
+      "short_description": "Un jeu de cartes pour 3 joueurs ou plus où le but est d'être le premier à se débarrasser de toutes les cartes de sa main",
+      "game_logic_rules": "Le Président est un jeu de cartes à escalade pour 3 à 8 joueurs avec un jeu de 54 cartes (rangs du 3 au 2, plus un petit et un grand joker). Les cartes sont distribuées à tour de rôle et les mains sont triées par rang ; le 3 est le rang le plus bas, puis du 4 à l'As, puis le 2, et les jokers sont les plus forts. Le détenteur du 3 de trèfle entame la première manche.\n\nÀ votre tour, vous jouez des cartes d'un seul rang. En entame d'un pli, vous pouvez jouer n'importe quel nombre de cartes d'un rang. Face à une pile existante, vous devez jouer exactement le même nombre de cartes d'un rang supérieur, ou du même rang pour sauter le joueur suivant, ou passer. Les jeux spéciaux dégagent la pile immédiatement (une bombe) : tout jeu contenant un 2, un carré, les deux jokers ensemble, ou les cartes qui complètent le rang de la pile à quatre dans le pli en cours. Après une bombe ou un pli dégagé, celui qui a dégagé entame à nouveau. Quand tous les autres joueurs non terminés ont passé, le pli se termine et celui qui a joué la pile entame le pli suivant.\n\nLe premier joueur à vider sa main termine premier et marque 2 points ; le deuxième marque 1 point. Quand il ne reste qu'un joueur, la manche se termine. Le premier joueur à atteindre 6 points à la fin d'une manche gagne la partie ; si personne n'atteint 6 après 3 manches, le premier de la manche gagne. Entre les manches, l'ordre d'arrivée est taxé : le dernier donne au premier ses 2 meilleures cartes, l'avant-dernier donne au deuxième sa meilleure carte, et ainsi de suite, recevant en retour les plus mauvaises cartes des vainqueurs.",
+      "game_ui_rules": "Touchez les cartes de votre main pour sélectionner des cartes d'un seul rang, puis appuyez sur Jouer la sélection pour les jouer. Face à une pile, vous devez égaler son nombre de cartes avec un rang supérieur (ou le même rang pour sauter), ou appuyer sur Passer. Vous entamez quand la pile est vide.",
+      "tutorial_strings": {
+        "A 2, four of a kind, both jokers, or completing the pile's rank to four clears the pile. Between rounds the last finishers give their best cards to the winners as tax.": "Un 2, un carré, les deux jokers ou compléter le rang de la pile à quatre dégage la pile. Entre les manches, les derniers donnent leurs meilleures cartes aux vainqueurs comme taxe.",
+        "Everyone is dealt cards from a 54-card deck. Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match.": "Chacun reçoit des cartes d'un jeu de 54. Videz votre main en premier à chaque manche pour marquer 2 points (le deuxième en marque 1) ; le premier à 6 points gagne la partie.",
+        "How to play President": "Comment jouer au Président",
+        "Play cards of one rank only: match the pile's count with a higher rank, play the same rank to skip the next player, or pass.": "Jouez des cartes d'un seul rang : égalez le nombre de la pile avec un rang supérieur, jouez le même rang pour sauter le joueur suivant, ou passez."
+      },
+      "client_strings": {
+        "hint_follow": "La pile est de {count} de rang {rank} : jouez {count} d'un rang supérieur, le même rang pour sauter le joueur suivant, ou passez.",
+        "hint_lead": "Votre entame — sélectionnez des cartes d'un rang et appuyez sur Jouer la sélection.",
+        "hint_selected": "{count} sélectionnées — appuyez sur Jouer la sélection pour les jouer.",
+        "howto_title": "Comment jouer",
+        "joker_big": "🃏 GRAND",
+        "joker_small": "🃏 petit",
+        "obj_end": "Jouer un 2, un carré, les deux jokers ensemble ou les cartes qui complètent le rang de la pile à quatre dégage la pile, et vous entamez à nouveau. Quand tous les autres passent, celui qui a joué la pile entame la suivante. Entre les manches, les derniers sont taxés : le dernier joueur donne au vainqueur ses 2 meilleures cartes (et la paire suivante en échange 1), recevant en retour les plus mauvaises cartes des vainqueurs. Si personne n'atteint 6 points en 3 manches, le meneur gagne.",
+        "obj_goal": "But : soyez le premier à vider votre main à chaque manche pour marquer — 2 points pour le premier, 1 pour le deuxième — et le premier à 6 points pour gagner la partie. Les rangs montent du 3 (le plus bas) à l'As, puis au 2, et les deux jokers sont les plus forts.",
+        "obj_turn": "À votre tour, jouez des cartes d'un seul rang. En entame, jouez n'importe quel nombre de cartes d'un rang. Face à une pile, jouez exactement le même nombre de cartes d'un rang supérieur — ou du même rang pour sauter le joueur suivant — ou passez. Touchez les cartes pour les sélectionner, puis appuyez sur Jouer la sélection.",
+        "pass": "Passer",
+        "pile": "Pile :",
+        "pile_empty": "(vide — le joueur suivant entame)",
+        "play_selected": "Jouer la sélection",
+        "play_selected_count": "Jouer la sélection ({count})",
+        "player_line": "{name} : {score} pts · {count} cartes",
+        "player_line_finished": "{name} : {score} pts · {count} cartes · terminé #{place}",
+        "player_line_finished_passed": "{name} : {score} pts · {count} cartes · terminé #{place} · a passé",
+        "player_line_passed": "{name} : {score} pts · {count} cartes · a passé",
+        "player_n": "Joueur {n}",
+        "round_line": "Manche {round} · premier à {target} pts",
+        "saving": "Enregistrement du coup…",
+        "server_bad_card": "bad card",
+        "server_bad_seat": "bad seat",
+        "server_card_not_in_hand": "card not in hand",
+        "server_need": "need {p1}",
+        "server_need_1": "need 1",
+        "server_no_beat": "no beat",
+        "server_nothing_to_pass": "nothing to pass",
+        "server_out": "out",
+        "server_over": "over",
+        "server_same_rank": "same rank",
+        "server_select_cards": "select cards",
+        "server_unknown": "unknown",
+        "tax_line": "Taxe : {info}",
+        "title": "Président (Série de manches)",
+        "waiting": "En attente…",
+        "waiting_for": "En attente de {names}",
+        "waiting_platform": "En attente de la plateforme…",
+        "wins_match": "{name} remporte la partie ! 🏆",
+        "your_hand": "Votre main — touchez les cartes pour les sélectionner :",
+        "your_turn_lead": "{name} — à vous (vous entamez)",
+        "your_turn_pile_many": "{name} — à vous (pile : {count} cartes de rang {rank})",
+        "your_turn_pile_one": "{name} — à vous (pile : 1 carte de rang {rank})",
+        "shed_turn": "À vous",
+        "shed_wait": "En attente de {name}",
+        "shed_draw": "Match nul",
+        "shed_pile": "Pile de jeu",
+        "shed_empty": "La pile est vide",
+        "shed_stock": "Pioche · {count}",
+        "shed_suit": "Couleur · {suit}",
+        "shed_hand": "Votre main",
+        "shed_previous": "Cartes précédentes",
+        "shed_next": "Autres cartes",
+        "shed_reset": "Effacer la sélection",
+        "shed_play": "Jouer la sélection ({count})",
+        "shed_declare": "Choisir {suit}",
+        "shed_draw_card": "Piocher",
+        "shed_take": "Ramasser la pile",
+        "shed_pass": "Passer",
+        "shed_ready": "Prêt",
+        "shed_place": "{name} · nº {place}",
+        "shed_demand": "Demander {rank}",
+        "shed_revolution": "Révolution · rangs inversés",
+        "shed_opening": "Ouvrez avec le 3♠"
+      }
+    },
+    "hi": {
+      "display_name": "प्रेसिडेंट (राउंड शृंखला)",
+      "short_description": "3 या अधिक खिलाड़ियों के लिए एक पत्ता-खेल जिसमें लक्ष्य है सबसे पहले अपने हाथ के सभी पत्तों से छुटकारा पाना",
+      "game_logic_rules": "प्रेसिडेंट 3 से 8 खिलाड़ियों के लिए 54 पत्तों की ताश (रैंक 3 से 2 तक, साथ में एक छोटा और एक बड़ा जोकर) के साथ खेला जाने वाला चढ़ाई वाला पत्ता-खेल है। पत्ते बारी-बारी से बांटे जाते हैं और हाथ रैंक के अनुसार क्रमबद्ध होते हैं; 3 सबसे छोटा रैंक है, फिर 4 से इक्का, फिर 2, और जोकर सबसे बड़े होते हैं। चिड़ी के 3 वाला खिलाड़ी पहले राउंड की शुरुआत करता है।\n\nअपनी बारी में आप केवल एक ही रैंक के पत्ते खेलते हैं। किसी चाल की शुरुआत में आप एक रैंक के कितने भी पत्ते खेल सकते हैं। मौजूदा ढेर के सामने आपको ढेर की संख्या के बराबर, ऊंचे रैंक के पत्ते खेलने होंगे, या अगले खिलाड़ी को छोड़ने के लिए वही रैंक, या पास करना होगा। विशेष चालें ढेर को तुरंत साफ कर देती हैं (बम): 2 वाला कोई भी खेल, एक ही रैंक के चार पत्ते, दोनों जोकर साथ, या मौजूदा चाल में ढेर के रैंक को चार तक पूरा करने वाले पत्ते। बम या साफ चाल के बाद साफ करने वाला फिर शुरुआत करता है। जब बाकी सभी असेमाप्त खिलाड़ी पास कर देते हैं, तो चाल खत्म होती है और ढेर खेलने वाला अगली चाल की शुरुआत करता है।\n\nसबसे पहले हाथ खाली करने वाला खिलाड़ी पहला स्थान पाकर 2 अंक पाता है; दूसरा 1 अंक पाता है। एक खिलाड़ी बचने पर राउंड खत्म होता है। किसी राउंड के अंत में 6 अंक तक पहुंचने वाला पहला खिलाड़ी मैच जीतता है; यदि 3 राउंड के बाद कोई 6 तक न पहुंचे, तो राउंड का पहला खिलाड़ी जीतता है। राउंड के बीच समाप्ति क्रम पर कर लगता है: अंतिम खिलाड़ी पहले को अपने 2 सबसे अच्छे पत्ते देता है, दूसरा अंतिम दूसरे को अपना सबसे अच्छा पत्ता देता है, और इसी तरह, बदले में विजेताओं के सबसे खराब पत्ते पाता है।",
+      "game_ui_rules": "एक ही रैंक के पत्ते चुनने के लिए अपने हाथ के पत्तों पर टैप करें, फिर उन्हें खेलने के लिए चुने हुए खेलें दबाएं। ढेर के सामने आपको उसकी संख्या के बराबर ऊंचे रैंक के पत्ते खेलने होंगे (या छोड़ने के लिए वही रैंक), या पास दबाना होगा। ढेर खाली होने पर आप शुरुआत करते हैं।",
+      "tutorial_strings": {
+        "A 2, four of a kind, both jokers, or completing the pile's rank to four clears the pile. Between rounds the last finishers give their best cards to the winners as tax.": "2, एक ही रैंक के चार पत्ते, दोनों जोकर, या ढेर के रैंक को चार तक पूरा करना ढेर साफ कर देता है। राउंड के बीच अंतिम खिलाड़ी अपने सबसे अच्छे पत्ते कर के रूप में विजेताओं को देते हैं।",
+        "Everyone is dealt cards from a 54-card deck. Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match.": "हर खिलाड़ी को 54 पत्तों की ताश से पत्ते मिलते हैं। हर राउंड में सबसे पहले हाथ खाली करके 2 अंक पाएं (दूसरा 1 अंक पाता है); 6 अंक तक पहुंचने वाला पहला खिलाड़ी मैच जीतता है।",
+        "How to play President": "प्रेसिडेंट कैसे खेलें",
+        "Play cards of one rank only: match the pile's count with a higher rank, play the same rank to skip the next player, or pass.": "केवल एक ही रैंक के पत्ते खेलें: ढेर की संख्या को ऊंचे रैंक से मिलाएं, अगले खिलाड़ी को छोड़ने के लिए वही रैंक खेलें, या पास करें।"
+      },
+      "client_strings": {
+        "hint_follow": "ढेर रैंक {rank} के {count} पत्तों का है: ऊंचे रैंक के {count} पत्ते खेलें, अगले खिलाड़ी को छोड़ने के लिए वही रैंक खेलें, या पास करें।",
+        "hint_lead": "आपकी शुरुआत — एक रैंक के पत्ते चुनें और चुने हुए खेलें दबाएं।",
+        "hint_selected": "{count} चुने गए — उन्हें खेलने के लिए चुने हुए खेलें दबाएं।",
+        "howto_title": "कैसे खेलें",
+        "joker_big": "🃏 बड़ा",
+        "joker_small": "🃏 छोटा",
+        "obj_end": "2, एक ही रैंक के चार पत्ते, दोनों जोकर साथ, या ढेर के रैंक को चार तक पूरा करने वाले पत्ते खेलने से ढेर साफ हो जाता है और आप फिर शुरुआत करते हैं। जब बाकी सभी पास कर देते हैं, तो ढेर खेलने वाला अगली शुरुआत करता है। राउंड के बीच अंतिम खिलाड़ियों पर कर लगता है: अंतिम खिलाड़ी विजेता को अपने 2 सबसे अच्छे पत्ते देता है (और अगली जोड़ी 1 का आदान-प्रदान करती है), बदले में विजेताओं के सबसे खराब पत्ते पाता है। यदि 3 राउंड में कोई 6 अंक तक न पहुंचे, तो नेता जीतता है।",
+        "obj_goal": "लक्ष्य: हर राउंड में सबसे पहले अपने पत्ते खत्म करके अंक पाएं — पहले स्थान के 2 अंक, दूसरे के 1 — और 6 अंक तक पहुंचने वाले पहले खिलाड़ी बनकर मैच जीतें। रैंक 3 (सबसे छोटा) से इक्के तक, फिर 2 तक बढ़ते हैं, और दोनों जोकर सबसे बड़े होते हैं।",
+        "obj_turn": "अपनी बारी में केवल एक ही रैंक के पत्ते खेलें। शुरुआत में एक रैंक के कितने भी पत्ते खेलें। ढेर के सामने ढेर की संख्या के बराबर, ऊंचे रैंक के पत्ते खेलें — या अगले खिलाड़ी को छोड़ने के लिए वही रैंक — या पास करें। पत्तों पर टैप करके चुनें, फिर चुने हुए खेलें दबाएं।",
+        "pass": "पास",
+        "pile": "ढेर:",
+        "pile_empty": "(खाली — अगला खिलाड़ी शुरुआत करता है)",
+        "play_selected": "चुने हुए खेलें",
+        "play_selected_count": "चुने हुए खेलें ({count})",
+        "player_line": "{name}: {score} अंक · {count} पत्ते",
+        "player_line_finished": "{name}: {score} अंक · {count} पत्ते · #{place} स्थान पर समाप्त",
+        "player_line_finished_passed": "{name}: {score} अंक · {count} पत्ते · #{place} स्थान पर समाप्त · पास किया",
+        "player_line_passed": "{name}: {score} अंक · {count} पत्ते · पास किया",
+        "player_n": "खिलाड़ी {n}",
+        "round_line": "राउंड {round} · पहले {target} अंक तक",
+        "saving": "चाल सहेजी जा रही है…",
+        "server_bad_card": "bad card",
+        "server_bad_seat": "bad seat",
+        "server_card_not_in_hand": "card not in hand",
+        "server_need": "need {p1}",
+        "server_need_1": "need 1",
+        "server_no_beat": "no beat",
+        "server_nothing_to_pass": "nothing to pass",
+        "server_out": "out",
+        "server_over": "over",
+        "server_same_rank": "same rank",
+        "server_select_cards": "select cards",
+        "server_unknown": "unknown",
+        "tax_line": "कर: {info}",
+        "title": "प्रेसिडेंट (राउंड शृंखला)",
+        "waiting": "प्रतीक्षा हो रही है…",
+        "waiting_for": "{names} की प्रतीक्षा हो रही है",
+        "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा हो रही है…",
+        "wins_match": "{name} मैच जीत गया! 🏆",
+        "your_hand": "आपके पत्ते — चुनने के लिए पत्तों पर टैप करें:",
+        "your_turn_lead": "{name} — आपकी बारी (आप शुरुआत करते हैं)",
+        "your_turn_pile_many": "{name} — आपकी बारी (ढेर: रैंक {rank} के {count} पत्ते)",
+        "your_turn_pile_one": "{name} — आपकी बारी (ढेर: रैंक {rank} का 1 पत्ता)",
+        "shed_turn": "आपकी बारी",
+        "shed_wait": "{name} की प्रतीक्षा",
+        "shed_draw": "ड्रॉ",
+        "shed_pile": "खेल का ढेर",
+        "shed_empty": "ढेर खाली है",
+        "shed_stock": "स्टॉक · {count}",
+        "shed_suit": "सूट · {suit}",
+        "shed_hand": "आपके पत्ते",
+        "shed_previous": "पिछले पत्ते",
+        "shed_next": "और पत्ते",
+        "shed_reset": "चयन हटाएँ",
+        "shed_play": "चयन खेलें ({count})",
+        "shed_declare": "{suit} चुनें",
+        "shed_draw_card": "पत्ता लें",
+        "shed_take": "ढेर उठाएँ",
+        "shed_pass": "पास",
+        "shed_ready": "तैयार",
+        "shed_place": "{name} · स्थान {place}",
+        "shed_demand": "{rank} माँगें",
+        "shed_revolution": "क्रांति · रैंक उलटे हैं",
+        "shed_opening": "3♠ से शुरू करें"
+      }
+    },
+    "pt": {
+      "display_name": "Presidente (Série de rodadas)",
+      "short_description": "Um jogo de cartas para 3 ou mais jogadores em que o objetivo é ser o primeiro a se livrar de todas as cartas da mão",
+      "game_logic_rules": "Presidente é um jogo de cartas de escalada para 3 a 8 jogadores com um baralho de 54 cartas (valores do 3 ao 2, mais um coringa pequeno e um grande). As cartas são distribuídas em rodadas e as mãos são ordenadas por valor; o 3 é o valor mais baixo, depois do 4 ao Ás, depois o 2, e os curingas são os mais altos. Quem tiver o 3 de paus abre a primeira rodada.\n\nNa sua vez, você joga cartas de um único valor. Abrindo uma vaza, pode jogar qualquer quantidade de cartas de um valor. Contra uma pilha existente, deve jogar exatamente o mesmo número de cartas de um valor maior, ou do mesmo valor para pular o próximo jogador, ou passar. Jogadas especiais limpam a pilha de imediato (uma bomba): qualquer jogada com um 2, uma quadra, os dois curingas juntos ou as cartas que completam o valor da pilha até quatro na vaza atual. Após uma bomba ou uma vaza limpa, quem limpou abre de novo. Quando todos os outros jogadores não terminados tiverem passado, a vaza termina e quem jogou a pilha abre a próxima vaza.\n\nO primeiro jogador a esvaziar a mão termina em primeiro e marca 2 pontos; o segundo marca 1 ponto. Quando resta um jogador, a rodada termina. O primeiro jogador a chegar a 6 pontos no fim de uma rodada vence a partida; se ninguém chegar a 6 após 3 rodadas, vence o primeiro da rodada. Entre rodadas, aplica-se um imposto pela ordem de chegada: o último entrega ao primeiro suas 2 melhores cartas, o penúltimo entrega ao segundo sua melhor carta, e assim por diante, recebendo de volta as piores cartas dos vencedores.",
+      "game_ui_rules": "Toque nas cartas da sua mão para selecionar cartas de um único valor e toque em Jogar seleção para jogá-las. Contra uma pilha, você deve igualar o número de cartas com um valor maior (ou o mesmo valor para pular), ou tocar em Passar. Você abre quando a pilha está vazia.",
+      "tutorial_strings": {
+        "A 2, four of a kind, both jokers, or completing the pile's rank to four clears the pile. Between rounds the last finishers give their best cards to the winners as tax.": "Um 2, uma quadra, os dois curingas ou completar o valor da pilha até quatro limpa a pilha. Entre rodadas, os últimos entregam suas melhores cartas aos vencedores como imposto.",
+        "Everyone is dealt cards from a 54-card deck. Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match.": "Todos recebem cartas de um baralho de 54. Esvazie sua mão primeiro em cada rodada para marcar 2 pontos (o segundo marca 1); o primeiro a chegar a 6 pontos vence a partida.",
+        "How to play President": "Como jogar Presidente",
+        "Play cards of one rank only: match the pile's count with a higher rank, play the same rank to skip the next player, or pass.": "Jogue cartas de um único valor: iguale o número da pilha com um valor maior, jogue o mesmo valor para pular o próximo jogador, ou passe."
+      },
+      "client_strings": {
+        "hint_follow": "A pilha é {count} de valor {rank}: jogue {count} de um valor maior, o mesmo valor para pular o próximo jogador, ou passe.",
+        "hint_lead": "Sua abertura — selecione cartas de um valor e toque em Jogar seleção.",
+        "hint_selected": "{count} selecionadas — toque em Jogar seleção para jogá-las.",
+        "howto_title": "Como jogar",
+        "joker_big": "🃏 GRANDE",
+        "joker_small": "🃏 pequeno",
+        "obj_end": "Jogar um 2, uma quadra, os dois curingas juntos ou as cartas que completam o valor da pilha até quatro limpa a pilha, e você abre de novo. Quando todos os outros passam, quem jogou a pilha abre a próxima. Entre rodadas, os últimos pagam imposto: o último jogador entrega ao vencedor suas 2 melhores cartas (e o par seguinte troca 1), recebendo de volta as piores cartas dos vencedores. Se ninguém chegar a 6 pontos em 3 rodadas, o líder vence.",
+        "obj_goal": "Objetivo: seja o primeiro a esvaziar a mão em cada rodada para pontuar — 2 pontos para o primeiro, 1 para o segundo — e o primeiro a chegar a 6 pontos para vencer a partida. Os valores sobem do 3 (o mais baixo) ao Ás, depois o 2, e os dois curingas são os mais altos.",
+        "obj_turn": "Na sua vez, jogue cartas de um único valor. Abrindo, jogue qualquer quantidade de um valor. Contra uma pilha, jogue exatamente o mesmo número de cartas de um valor maior — ou do mesmo valor para pular o próximo jogador — ou passe. Toque nas cartas para selecioná-las e toque em Jogar seleção.",
+        "pass": "Passar",
+        "pile": "Pilha:",
+        "pile_empty": "(vazia — o próximo jogador abre)",
+        "play_selected": "Jogar seleção",
+        "play_selected_count": "Jogar seleção ({count})",
+        "player_line": "{name}: {score} pts · {count} cartas",
+        "player_line_finished": "{name}: {score} pts · {count} cartas · terminou em #{place}",
+        "player_line_finished_passed": "{name}: {score} pts · {count} cartas · terminou em #{place} · passou",
+        "player_line_passed": "{name}: {score} pts · {count} cartas · passou",
+        "player_n": "Jogador {n}",
+        "round_line": "Rodada {round} · primeiro a {target} pts",
+        "saving": "Salvando jogada…",
+        "server_bad_card": "bad card",
+        "server_bad_seat": "bad seat",
+        "server_card_not_in_hand": "card not in hand",
+        "server_need": "need {p1}",
+        "server_need_1": "need 1",
+        "server_no_beat": "no beat",
+        "server_nothing_to_pass": "nothing to pass",
+        "server_out": "out",
+        "server_over": "over",
+        "server_same_rank": "same rank",
+        "server_select_cards": "select cards",
+        "server_unknown": "unknown",
+        "tax_line": "Imposto: {info}",
+        "title": "Presidente (Série de rodadas)",
+        "waiting": "Aguardando…",
+        "waiting_for": "Aguardando {names}",
+        "waiting_platform": "Aguardando a plataforma…",
+        "wins_match": "{name} vence a partida! 🏆",
+        "your_hand": "Sua mão — toque nas cartas para selecionar:",
+        "your_turn_lead": "{name} — sua vez (você abre)",
+        "your_turn_pile_many": "{name} — sua vez (pilha: {count} cartas de valor {rank})",
+        "your_turn_pile_one": "{name} — sua vez (pilha: 1 carta de valor {rank})",
+        "shed_turn": "Sua vez",
+        "shed_wait": "Esperando {name}",
+        "shed_draw": "Empate",
+        "shed_pile": "Pilha de jogo",
+        "shed_empty": "A pilha está vazia",
+        "shed_stock": "Monte · {count}",
+        "shed_suit": "Naipe · {suit}",
+        "shed_hand": "Sua mão",
+        "shed_previous": "Cartas anteriores",
+        "shed_next": "Mais cartas",
+        "shed_reset": "Limpar seleção",
+        "shed_play": "Jogar seleção ({count})",
+        "shed_declare": "Escolher {suit}",
+        "shed_draw_card": "Comprar",
+        "shed_take": "Pegar a pilha",
+        "shed_pass": "Passar",
+        "shed_ready": "Pronto",
+        "shed_place": "{name} · {place}.º",
+        "shed_demand": "Pedir {rank}",
+        "shed_revolution": "Revolução · ordem invertida",
+        "shed_opening": "Comece com o 3♠"
+      }
+    },
+    "zh": {
+      "display_name": "总统（多轮赛）",
+      "short_description": "一款 3 人或以上游玩的出牌游戏，目标是第一个出完手中的所有牌",
+      "game_logic_rules": "《总统》是一款供 3 至 8 名玩家游玩的爬梯牌类游戏，使用 54 张牌（牌面 3 到 2，外加小王和大王）。牌轮流发出，手牌按牌面排序；3 最小，其后 4 到 A，再到 2，大小王最大。持有梅花 3 的玩家在第一轮首攻。\n\n轮到你时，只能打出同一牌面的牌。每一轮次首攻时，可打出任意张数的同一牌面。面对已有牌堆时，必须打出与牌堆相同张数、牌面更大的牌，或相同牌面以跳过下一位玩家，否则过牌。特殊打法会立即清空牌堆（炸弹）：任何包含 2 的出牌、四张同面、双王齐出，或在本轮次内把牌堆牌面补齐到四张。炸弹或清空轮次之后，由清空者重新首攻。当其他所有未出完的玩家都过牌时，本轮次结束，打出牌堆的玩家首攻下一轮次。\n\n第一个出完手牌的玩家得 2 分，第二名得 1 分。当只剩一名玩家时，本轮结束。在一轮结束时率先达到 6 分的玩家赢得比赛；若 3 轮后无人达到 6 分，则由该轮第一名获胜。轮次之间按名次进贡：最后一名把最好的 2 张牌交给第一名，倒数第二名把最好的 1 张交给第二名，依此类推，并收回胜者的最差牌。",
+      "game_ui_rules": "点击手牌选择同一牌面的牌，然后点击打出所选将其打出。面对牌堆时，必须以相同张数打出更大的牌面（或相同牌面以跳过），或点击过牌。牌堆为空时由你首攻。",
+      "tutorial_strings": {
+        "A 2, four of a kind, both jokers, or completing the pile's rank to four clears the pile. Between rounds the last finishers give their best cards to the winners as tax.": "2、四张同面、双王，或将牌堆牌面补齐到四张，都会清空牌堆。轮次之间，末位玩家把最好的牌作为进贡交给胜者。",
+        "Everyone is dealt cards from a 54-card deck. Empty your hand first each round to score 2 points (second scores 1); first to 6 points wins the match.": "每人从 54 张牌中发牌。每轮第一个出完手牌得 2 分（第二名得 1 分）；率先达到 6 分赢得比赛。",
+        "How to play President": "总统玩法",
+        "Play cards of one rank only: match the pile's count with a higher rank, play the same rank to skip the next player, or pass.": "只能打出同一牌面的牌：以相同张数打出更大的牌面、以相同牌面跳过下一位玩家，或过牌。"
+      },
+      "client_strings": {
+        "hint_follow": "牌堆是 {count} 张 {rank}：打出 {count} 张更大的牌、相同牌面以跳过下一位玩家，或过牌。",
+        "hint_lead": "由你首攻 — 选择同一牌面的牌并点击打出所选。",
+        "hint_selected": "已选 {count} 张 — 点击打出所选将它们打出。",
+        "howto_title": "玩法说明",
+        "joker_big": "🃏 大王",
+        "joker_small": "🃏 小王",
+        "obj_end": "打出 2、四张同面、双王，或补齐牌堆牌面到四张，都会清空牌堆并由你重新首攻。当其他所有人都过牌时，打出牌堆的玩家首攻下一轮。轮次之间，末位玩家要进贡：最后一名把自己最好的 2 张牌交给第一名（下一对交换 1 张），并收回胜者的最差牌。若 3 轮内无人达到 6 分，则由领先者获胜。",
+        "obj_goal": "目标：每轮第一个出完手牌得分——第一名 2 分，第二名 1 分——率先达到 6 分赢得比赛。牌面从 3（最小）升到 A，再到 2，大小王最高。",
+        "obj_turn": "轮到你时，只能打出同一牌面的牌。首攻时可打出任意张数的同一牌面。面对牌堆时，必须打出与牌堆相同张数、牌面更大的牌——或相同牌面以跳过下一位玩家——否则过牌。点选手牌后，点击打出所选。",
+        "pass": "过牌",
+        "pile": "牌堆：",
+        "pile_empty": "（空 — 由下一位玩家首攻）",
+        "play_selected": "打出所选",
+        "play_selected_count": "打出所选（{count}）",
+        "player_line": "{name}：{score} 分 · {count} 张牌",
+        "player_line_finished": "{name}：{score} 分 · {count} 张牌 · 第 #{place} 名出完",
+        "player_line_finished_passed": "{name}：{score} 分 · {count} 张牌 · 第 #{place} 名出完 · 已过牌",
+        "player_line_passed": "{name}：{score} 分 · {count} 张牌 · 已过牌",
+        "player_n": "玩家 {n}",
+        "round_line": "第 {round} 轮 · 先到 {target} 分",
+        "saving": "正在保存出牌…",
+        "server_bad_card": "bad card",
+        "server_bad_seat": "bad seat",
+        "server_card_not_in_hand": "card not in hand",
+        "server_need": "need {p1}",
+        "server_need_1": "need 1",
+        "server_no_beat": "no beat",
+        "server_nothing_to_pass": "nothing to pass",
+        "server_out": "out",
+        "server_over": "over",
+        "server_same_rank": "same rank",
+        "server_select_cards": "select cards",
+        "server_unknown": "unknown",
+        "tax_line": "进贡：{info}",
+        "title": "总统（多轮赛）",
+        "waiting": "等待中…",
+        "waiting_for": "等待 {names}",
+        "waiting_platform": "正在等待平台…",
+        "wins_match": "{name} 赢得比赛！🏆",
+        "your_hand": "你的手牌 — 点选手牌：",
+        "your_turn_lead": "{name} — 轮到你（由你首攻）",
+        "your_turn_pile_many": "{name} — 轮到你（牌堆：{count} 张 {rank}）",
+        "your_turn_pile_one": "{name} — 轮到你（牌堆：1 张 {rank}）",
+        "shed_turn": "轮到你",
+        "shed_wait": "等待 {name}",
+        "shed_draw": "平局",
+        "shed_pile": "出牌堆",
+        "shed_empty": "牌堆为空",
+        "shed_stock": "牌库 · {count}",
+        "shed_suit": "花色 · {suit}",
+        "shed_hand": "你的手牌",
+        "shed_previous": "上一页手牌",
+        "shed_next": "更多手牌",
+        "shed_reset": "清除选择",
+        "shed_play": "打出所选牌（{count}）",
+        "shed_declare": "选择 {suit}",
+        "shed_draw_card": "摸牌",
+        "shed_take": "收走牌堆",
+        "shed_pass": "跳过",
+        "shed_ready": "准备好了",
+        "shed_place": "{name} · 第{place}名",
+        "shed_demand": "要求 {rank}",
+        "shed_revolution": "革命 · 牌序反转",
+        "shed_opening": "首轮须出 3♠"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-president_rounds",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 624,
+      "height": 528
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 624,
+        "height": 528,
+        "color": "#203c3b",
+        "line_color": "#355c58"
+      },
+      {
+        "id": "field",
+        "kind": "zone",
+        "x": 12,
+        "y": 148,
+        "width": 600,
+        "height": 155,
+        "color": "#294b47",
+        "line_color": "#41655c"
+      }
+    ],
+    "piece_types": {
+      "quiet": {
+        "shape": "rect",
+        "width": 68,
+        "height": 72,
+        "color": "#54736b"
+      },
+      "available": {
+        "shape": "rect",
+        "width": 68,
+        "height": 72,
+        "color": "#9adacd"
+      },
+      "selected": {
+        "shape": "rect",
+        "width": 68,
+        "height": 72,
+        "color": "#ffca6d"
+      },
+      "red": {
+        "shape": "rect",
+        "width": 61,
+        "height": 65,
+        "color": "#f5ead7",
+        "font_size": 25,
+        "text_color": "#ab394a"
+      },
+      "dark": {
+        "shape": "rect",
+        "width": 61,
+        "height": 65,
+        "color": "#f5ead7",
+        "font_size": 25,
+        "text_color": "#253d43"
+      }
+    },
+    "strings": {
+      "title": "President (Round Series)",
+      "waiting_platform": "Waiting for the platform…",
+      "waiting": "Waiting…",
+      "player_n": "Player {n}",
+      "pile": "Pile:",
+      "your_hand": "Your hand — tap cards to select:",
+      "pass": "Pass",
+      "play_selected": "Play selected",
+      "play_selected_count": "Play selected ({count})",
+      "joker_small": "🃏 small",
+      "joker_big": "🃏 BIG",
+      "round_line": "Round {round} · first to {target} pts",
+      "player_line": "{name}: {score} pts · {count} cards",
+      "player_line_finished": "{name}: {score} pts · {count} cards · finished #{place}",
+      "player_line_passed": "{name}: {score} pts · {count} cards · passed",
+      "player_line_finished_passed": "{name}: {score} pts · {count} cards · finished #{place} · passed",
+      "tax_line": "Tax: {info}",
+      "wins_match": "{name} wins the match! 🏆",
+      "saving": "Saving move…",
+      "your_turn_pile_many": "{name} — your turn (pile: {count} cards of rank {rank})",
+      "your_turn_pile_one": "{name} — your turn (pile: 1 card of rank {rank})",
+      "your_turn_lead": "{name} — your turn (you lead)",
+      "waiting_for": "Waiting for {names}",
+      "pile_empty": "(empty — next player leads)",
+      "server_unknown": "unknown",
+      "server_bad_seat": "bad seat",
+      "server_over": "over",
+      "server_out": "out",
+      "server_nothing_to_pass": "nothing to pass",
+      "server_select_cards": "select cards",
+      "server_bad_card": "bad card",
+      "server_card_not_in_hand": "card not in hand",
+      "server_same_rank": "same rank",
+      "server_need_1": "need 1",
+      "server_no_beat": "no beat",
+      "server_need": "need {p1}",
+      "howto_title": "How to play",
+      "obj_goal": "Goal: be the first to empty your hand in each round to score — 2 points for finishing first, 1 for second — and be the first to 6 points to win the match. Ranks climb from 3 (lowest) up to Ace, then 2, with the two jokers highest of all.",
+      "obj_turn": "On your turn, play cards of one rank only. Leading, play any number of one rank. Against a pile, play exactly the pile's number of cards of a higher rank — or the same rank to skip the next player — or pass. Tap cards to select them, then press Play selected.",
+      "obj_end": "Playing a 2, four of a kind, both jokers together, or the cards that complete the pile's rank to four clears the pile, and you lead again. When everyone else passes, whoever played the pile leads the next one. Between rounds the last finishers are taxed: the last player gives the winner their 2 best cards (and the next pair swap 1), receiving the winners' worst cards back. If nobody reaches 6 points in 3 rounds, the leader wins.",
+      "hint_lead": "Your lead — select cards of one rank and press Play selected.",
+      "hint_follow": "The pile is {count} of rank {rank}: play {count} of a higher rank, the same rank to skip the next player, or pass.",
+      "hint_selected": "{count} selected — press Play selected to play them.",
+      "shed_turn": "Your turn",
+      "shed_wait": "Waiting for {name}",
+      "shed_draw": "Draw",
+      "shed_pile": "Play pile",
+      "shed_empty": "The pile is empty",
+      "shed_stock": "Stock · {count}",
+      "shed_suit": "Suit · {suit}",
+      "shed_hand": "Your hand",
+      "shed_previous": "Previous cards",
+      "shed_next": "More cards",
+      "shed_reset": "Clear selection",
+      "shed_play": "Play selected ({count})",
+      "shed_declare": "Choose {suit}",
+      "shed_draw_card": "Draw",
+      "shed_take": "Take the pile",
+      "shed_pass": "Pass",
+      "shed_ready": "Ready",
+      "shed_place": "{name} · #{place}",
+      "shed_demand": "Demand {rank}",
+      "shed_revolution": "Revolution · ranks reversed",
+      "shed_opening": "Lead with the 3♠"
+    },
+    "ui_code": "const WORDS = {\"title\": \"President (Round Series)\", \"waiting_platform\": \"Waiting for the platform…\", \"waiting\": \"Waiting…\", \"player_n\": \"Player {n}\", \"pile\": \"Pile:\", \"your_hand\": \"Your hand — tap cards to select:\", \"pass\": \"Pass\", \"play_selected\": \"Play selected\", \"play_selected_count\": \"Play selected ({count})\", \"joker_small\": \"🃏 small\", \"joker_big\": \"🃏 BIG\", \"round_line\": \"Round {round} · first to {target} pts\", \"player_line\": \"{name}: {score} pts · {count} cards\", \"player_line_finished\": \"{name}: {score} pts · {count} cards · finished #{place}\", \"player_line_passed\": \"{name}: {score} pts · {count} cards · passed\", \"player_line_finished_passed\": \"{name}: {score} pts · {count} cards · finished #{place} · passed\", \"tax_line\": \"Tax: {info}\", \"wins_match\": \"{name} wins the match! 🏆\", \"saving\": \"Saving move…\", \"your_turn_pile_many\": \"{name} — your turn (pile: {count} cards of rank {rank})\", \"your_turn_pile_one\": \"{name} — your turn (pile: 1 card of rank {rank})\", \"your_turn_lead\": \"{name} — your turn (you lead)\", \"waiting_for\": \"Waiting for {names}\", \"pile_empty\": \"(empty — next player leads)\", \"server_unknown\": \"unknown\", \"server_bad_seat\": \"bad seat\", \"server_over\": \"over\", \"server_out\": \"out\", \"server_nothing_to_pass\": \"nothing to pass\", \"server_select_cards\": \"select cards\", \"server_bad_card\": \"bad card\", \"server_card_not_in_hand\": \"card not in hand\", \"server_same_rank\": \"same rank\", \"server_need_1\": \"need 1\", \"server_no_beat\": \"no beat\", \"server_need\": \"need {p1}\", \"howto_title\": \"How to play\", \"obj_goal\": \"Goal: be the first to empty your hand in each round to score — 2 points for finishing first, 1 for second — and be the first to 6 points to win the match. Ranks climb from 3 (lowest) up to Ace, then 2, with the two jokers highest of all.\", \"obj_turn\": \"On your turn, play cards of one rank only. Leading, play any number of one rank. Against a pile, play exactly the pile's number of cards of a higher rank — or the same rank to skip the next player — or pass. Tap cards to select them, then press Play selected.\", \"obj_end\": \"Playing a 2, four of a kind, both jokers together, or the cards that complete the pile's rank to four clears the pile, and you lead again. When everyone else passes, whoever played the pile leads the next one. Between rounds the last finishers are taxed: the last player gives the winner their 2 best cards (and the next pair swap 1), receiving the winners' worst cards back. If nobody reaches 6 points in 3 rounds, the leader wins.\", \"hint_lead\": \"Your lead — select cards of one rank and press Play selected.\", \"hint_follow\": \"The pile is {count} of rank {rank}: play {count} of a higher rank, the same rank to skip the next player, or pass.\", \"hint_selected\": \"{count} selected — press Play selected to play them.\", \"shed_turn\": \"Your turn\", \"shed_wait\": \"Waiting for {name}\", \"shed_draw\": \"Draw\", \"shed_pile\": \"Play pile\", \"shed_empty\": \"The pile is empty\", \"shed_stock\": \"Stock · {count}\", \"shed_suit\": \"Suit · {suit}\", \"shed_hand\": \"Your hand\", \"shed_previous\": \"Previous cards\", \"shed_next\": \"More cards\", \"shed_reset\": \"Clear selection\", \"shed_play\": \"Play selected ({count})\", \"shed_declare\": \"Choose {suit}\", \"shed_draw_card\": \"Draw\", \"shed_take\": \"Take the pile\", \"shed_pass\": \"Pass\", \"shed_ready\": \"Ready\", \"shed_place\": \"{name} · #{place}\", \"shed_demand\": \"Demand {rank}\", \"shed_revolution\": \"Revolution · ranks reversed\", \"shed_opening\": \"Lead with the 3♠\"};\n\nconst SUIT = {S:'♠', H:'♥', D:'♦', C:'♣'};\n\nfunction cardKey(card) {\n  if (card && typeof card === 'object') return (card.rank ?? card.r) + ':' + (card.suit ?? card.s);\n  return card;\n}\n\nfunction face(card) {\n  if (card === 'JK') return '★';\n  if (typeof card === 'string') return card.slice(0, -1) + SUIT[card.at(-1)];\n  if (card.s === 'SJ') return '★';\n  if (card.s === 'BJ') return '✦';\n  const rank = typeof card === 'number' ? card % 13 + 2 : card.rank ?? card.r;\n  const suit = typeof card === 'number' ? 'CDHS'[Math.floor(card / 13)] : card.s ?? 'SHDC'[card.suit];\n  return ({11:'J', 12:'Q', 13:'K', 14:'A',15:'2'}[rank] || rank) + SUIT[suit];\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => (strings[key] ?? key).replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0, 13).join(''));\n    const seat = state.acting_for_player_index;\n    const top = v.plays?.at(-1)?.cards ?? v.pile ?? [v.top ?? v.pile_top ?? v.discard_top].filter(c => c != null);\n    const hand = v.hand ?? [];\n    const turn = state.turn_of_player_indices?.[0] ?? v.seat ?? v.to_move ?? v.turnSeat;\n    const counts = v.counts ?? v.hand_counts;\n    const active = state.status === 'ongoing' && !state.replay && seat === turn;\n    const options = active ? v.portable_options : [];\n    const key = state.move_count + ':' + seat + ':' + state.replay;\n    let {page, picked, staged} = previous?.key === key ? previous : {page:0,picked:[],staged:null};\n    const left = seat ?? 0;\n    const row = v.rows?.[left] ?? [];\n    const other = 1 - left;\n    const cardIndices = new Map(hand.map((card, index) => [cardKey(card), index]));\n    const byMove = new Map(options.map(o => [o, Array.isArray(o.play) ? o.play :\n      (o.cards ?? []).map(card => cardIndices.get(cardKey(card)))]));\n    const group = o => byMove.get(o);\n    const includes = (a, b) => b.every(c => a.includes(c));\n    const matches = (a, b) => a.length === b.length && includes(a, b);\n    const maxPage = Math.max(0, Math.ceil(hand.length / 14) - 1);\n    page = Math.min(page, maxPage);\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const commands = new Map();\n    let move;\n    const tap = event?.type === 'tap' ? event.id : null;\n    if (tap === 'shed_previous') page = Math.max(0, page - 1);\n    if (tap === 'shed_next') page = Math.min(maxPage, page + 1);\n    if (tap === 'shed_reset') { picked = []; staged = null; }\n    const hit = /^shed_hand_(\\d+)$/.exec(tap ?? '');\n    if (active && hit) {\n      const index = Number(hit[1]);\n      const value = hand[index];\n      if (v.phase === 'setup' && v.rows && options.some(o => o.swap?.hand === index)) staged = index;\n      else if (options.some(o => o.play === index || (o.type === 'play' && o.card === value))) {\n        const plays = options.filter(o => o.play === index || (o.type === 'play' && o.card === value));\n        if (plays.length === 1) move = plays[0];\n        else staged = index;\n      } else if (picked.includes(index)) picked = picked.filter(i => i !== index);\n      else if (options.some(o => includes(group(o), [...picked,index]))) picked = [...picked,index];\n    }\n\n    const label = (id, text, x, y, font_size, color='#f9ecd9') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const button = (id, text, action) => {\n      scene.controls.push({id, label:text, kind:'button'});\n      if (action) commands.set(id, action);\n    };\n    const card = (id, value, x, y, enabled = false, selected = false, action = null) => {\n      if (value == null) return;\n      const position = {x,y};\n      const text = face(value);\n      const warm = text.endsWith('♥') || text.endsWith('♦');\n      const outline = selected ? 'selected' : enabled ? 'available' : 'quiet';\n      scene.pieces.push({id:'edge_'+id,type:outline,position,board:'main',actions:[]},\n        {id:'face_'+id,type:warm?'red':'dark',position,board:'main',text,actions:[]});\n      if (enabled) {\n        scene.targets.push({id, position, board:'main', color:'#00000000', aria_label:text,\n          hit_area:{x:-34,y:-36,width:68,height:72}});\n        if (action) commands.set(id, action);\n      }\n    };\n\n    label('title', t('title'), 24, 14, 32);\n    const winner = v.winner ?? v.matchWinner;\n    const status = state.status === 'over' ?\n      winner != null ? t(v.round ? 'wins_match' : 'wins',{name:names[winner]}) :\n      v.loser != null ? t('loser',{name:names[v.loser]}) : t('shed_draw') :\n      active ? t('shed_turn') : t('shed_wait',{name:names[turn] ?? ''});\n    label('status', status, 24, 55, 21, '#b0d7ca');\n    counts.forEach((count, i) => {\n      const place = v.places?.indexOf(i) ?? -1;\n      const line = place >= 0 ? t('shed_place',{name:names[i],place:place+1}) : names[i] + ' · ' + count + (v.scores ? ' · ' + v.scores[i] : '');\n      label('count_'+i, line, 24 + i%3*200, 97+Math.floor(i/3)*25, 16,\n        i === turn ? '#f6cc80' : '#dce9e2');\n    });\n\n    label('pile', t('shed_pile'), 24, 159, 20, '#f6cc80');\n    if (!top.length) label('empty', t('shed_empty'), 24, 198, 18, '#b0d7ca');\n    top.forEach((c,i) => card('pile_'+i, c, 56+i%8*74, 234+Math.floor(i/8)*78));\n    const stock = v.stock ?? v.stock_count;\n    if (stock != null) label('stock', t('shed_stock',{count:stock}), 445, 159, 16);\n    if (v.currentSuit != null || v.top_suit) {\n      const suit = SUIT[v.top_suit || 'SHDC'[v.currentSuit]];\n      label('suit', t('shed_suit',{suit}), 445, 190, 16, '#b0d7ca');\n    }\n    if (v.round) label('round', t('round_line',{round:v.round,target:v.target}), 24, 283, 17, '#f6cc80');\n    if (v.pending_draw) label('effect', t('pending_draw',{count:v.pending_draw}), 24, 283, 17, '#f6cc80');\n    else if (v.demand_rank) label('effect', t(v.demand_rank === 'any' ? 'demand_any_text' : 'demand_rank_text',\n      {rank:v.demand_rank}), 24, 283, 17, '#f6cc80');\n    else if (v.revolution) label('effect', t('shed_revolution'), 24, top.length > 8 ? 361 : 283, 17, '#f6cc80');\n    else if (v.rows && v.phase === 'setup' && active) label('effect', t('shed_swap'), 24, 273, 17, '#f6cc80');\n    else if (v.first_move && active) label('effect', t('shed_opening'), 24, 283, 17, '#f6cc80');\n    else if (v.opening && active) label('effect', t('opening_hint'), 24, 283, 17, '#f6cc80');\n\n    if (v.rows) {\n      label('row_a', seat != null ? t('your_row') : names[left], 24, 290, 17, '#b0d7ca');\n      label('row_b', seat != null ? t('opponent_row') : names[other], 318, 290, 17, '#b0d7ca');\n      for (const [i, stack] of row.entries()) {\n        const id = 'shed_row_'+i;\n        const option = options.find(o => o.swap ? o.swap.hand === staged && o.swap.up === i :\n          !hand.length && o.cards?.length === 1 && o.cards[0] === stack.top);\n        card(id, stack.top, 55+i*74, 353, Boolean(option), false, option);\n        if (stack.size) label('size_'+i, String(stack.size), 53+i*74, 391, 14);\n      }\n      for (const [i, stack] of v.rows[other].entries()) {\n        card('other_'+i, stack.top, 350+i*74, 353);\n        if (stack.size) label('other_size_'+i, String(stack.size), 348+i*74, 391, 14);\n      }\n    }\n\n    const handY = v.rows || top.length > 8 ? 425 : 338;\n    if (hand.length) label('hand', t('shed_hand'), 24, handY, 20, '#b0d7ca');\n    hand.slice(page*14, (page+1)*14).forEach((value,i) => {\n      const index = page*14+i;\n      const selected = staged === index || picked.includes(index);\n      const legal = options.some(o => o.play === index || (o.type === 'play' && o.card === value) ||\n        o.swap?.hand === index || includes(group(o), [...picked,index]));\n      card('shed_hand_'+index, value, 63+i%7*82, handY+59+Math.floor(i/7)*82, selected || legal, selected);\n    });\n    if (page > 0) button('shed_previous',t('shed_previous'));\n    if (page < maxPage) button('shed_next',t('shed_next'));\n    if (picked.length || staged != null) button('shed_reset',t('shed_reset'));\n    const selection = picked.length ? options.find(o => matches(group(o), picked)) : null;\n    if (selection) button('shed_play',t('shed_play',{count:picked.length}),selection);\n    options.forEach((o,i) => {\n      if (o.swap || o.cards || Array.isArray(o.play)) return;\n      if (o.suit != null || o.rank != null) {\n        if (o.play !== staged && o.card !== hand[staged]) return;\n        const symbol = SUIT[typeof o.suit === 'number' ? 'SHDC'[o.suit] : o.suit];\n        button('shed_option_'+i, o.rank != null ? t('shed_demand',{rank:o.rank === 'any' ? t('rank_any') : o.rank}) :\n          t('shed_declare',{suit:symbol}), o);\n      } else if (o.draw || o.type === 'draw') button('shed_option_'+i,t('shed_draw_card'),o);\n      else if (o.take || o.pickup) button('shed_option_'+i,t('shed_take'),o);\n      else if (o.pass || o.type === 'pass') button('shed_option_'+i,t('shed_pass'),o);\n      else if (o.ready) button('shed_option_'+i,t('shed_ready'),o);\n    });\n    if (!move && active) move = commands.get(tap);\n    return {scene,local_state:{key,page,picked,staged},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}

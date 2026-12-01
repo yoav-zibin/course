@@ -1,0 +1,5174 @@
+{
+  "name": "President (Duel)",
+  "description": "President, the classic two-player climbing game. Lead combinations of one rank, answer with the same number of higher cards — 2s rank highest — or pass, and be first to shed all your cards.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "President is a two-player climbing and shedding game with a standard 52-card deck. The whole deck is dealt, 26 cards each. Ranks climb from 3 (lowest) up through 4, 5, 6, 7, 8, 9, 10, J, Q, K, A to 2 (highest); suits never matter, except that the 3 of clubs opens the game. The player holding the 3 of clubs leads the first combination, and that first play must include the 3 of clubs. A combination is 1, 2, 3 or 4 cards of a single rank. Once a combination is led, the other player must either play the same number of cards of a single higher rank or pass; passing is allowed even when the player could beat the pile. When a player passes, the pile is cleared and the player who made the last play leads a new combination of any size. A player who is leading may not pass: they must play a combination. The first player to shed all of their cards wins the pot. This version is a single hand: there are no President and Scrounger roles, no trading of cards between hands, and no special plays such as bombs or skips.",
+  "ui_instructions": "A card table with the current pile in the middle, shown as face-up cards, plus a note when the pile is empty and a new combination must be led. Your hand runs along the bottom, grouped by rank in dashed groups; on your turn, tap cards of one rank to select a combination (selected cards lift and are outlined), then press Play selected to play them. A Pass button is offered whenever you are answering a combination; it is hidden while you are leading. The opponent's card count and your own are shown, and a status line narrates the last play or pass, whose turn it is, and the final result. On the opening move the status area reminds the leader that the play must include the 3 of clubs.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.</p><p>When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.</p>",
+    "text": "Beat the pile with the same number of higher cards, or pass. First to shed every card wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#123524\"/><rect x=\"270\" y=\"290\" width=\"240\" height=\"340\" rx=\"22\" fill=\"#fdfdf8\"/><rect x=\"560\" y=\"290\" width=\"240\" height=\"340\" rx=\"22\" fill=\"#fdfdf8\"/><rect x=\"850\" y=\"290\" width=\"240\" height=\"340\" rx=\"22\" fill=\"#fdfdf8\"/><circle cx=\"390\" cy=\"460\" r=\"56\" fill=\"#191919\"/><circle cx=\"680\" cy=\"460\" r=\"56\" fill=\"#b03a2e\"/><circle cx=\"970\" cy=\"460\" r=\"56\" fill=\"#191919\"/></svg>"
+    },
+    {
+      "caption": "The opening lead: the 3 of clubs",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">3♣</text></svg>"
+    },
+    {
+      "caption": "A pair answers a pair",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">9♥</text><rect x=\"106\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"142\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">9♦</text></svg>"
+    },
+    {
+      "caption": "Twos are the highest cards",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♠</text></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "From the dealt opening, the holder of the 3 of clubs leads it as a single card; the turn passes to the other player.",
+        "expected_state": {
+          "firstMove": false,
+          "hands": [
+            [
+              {
+                "rank": 3,
+                "suit": 0
+              },
+              {
+                "rank": 3,
+                "suit": 2
+              },
+              {
+                "rank": 4,
+                "suit": 1
+              },
+              {
+                "rank": 4,
+                "suit": 2
+              },
+              {
+                "rank": 5,
+                "suit": 0
+              },
+              {
+                "rank": 5,
+                "suit": 1
+              },
+              {
+                "rank": 5,
+                "suit": 3
+              },
+              {
+                "rank": 6,
+                "suit": 2
+              },
+              {
+                "rank": 6,
+                "suit": 3
+              },
+              {
+                "rank": 7,
+                "suit": 0
+              },
+              {
+                "rank": 8,
+                "suit": 3
+              },
+              {
+                "rank": 9,
+                "suit": 0
+              },
+              {
+                "rank": 9,
+                "suit": 1
+              },
+              {
+                "rank": 9,
+                "suit": 3
+              },
+              {
+                "rank": 10,
+                "suit": 1
+              },
+              {
+                "rank": 10,
+                "suit": 3
+              },
+              {
+                "rank": 11,
+                "suit": 0
+              },
+              {
+                "rank": 11,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 3
+              },
+              {
+                "rank": 12,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              },
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 14,
+                "suit": 2
+              },
+              {
+                "rank": 2,
+                "suit": 1
+              }
+            ],
+            [
+              {
+                "rank": 3,
+                "suit": 1
+              },
+              {
+                "rank": 4,
+                "suit": 0
+              },
+              {
+                "rank": 4,
+                "suit": 3
+              },
+              {
+                "rank": 5,
+                "suit": 2
+              },
+              {
+                "rank": 6,
+                "suit": 0
+              },
+              {
+                "rank": 6,
+                "suit": 1
+              },
+              {
+                "rank": 7,
+                "suit": 1
+              },
+              {
+                "rank": 7,
+                "suit": 2
+              },
+              {
+                "rank": 7,
+                "suit": 3
+              },
+              {
+                "rank": 8,
+                "suit": 0
+              },
+              {
+                "rank": 8,
+                "suit": 1
+              },
+              {
+                "rank": 8,
+                "suit": 2
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              },
+              {
+                "rank": 10,
+                "suit": 0
+              },
+              {
+                "rank": 10,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 1
+              },
+              {
+                "rank": 12,
+                "suit": 0
+              },
+              {
+                "rank": 12,
+                "suit": 2
+              },
+              {
+                "rank": 12,
+                "suit": 3
+              },
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              },
+              {
+                "rank": 14,
+                "suit": 1
+              },
+              {
+                "rank": 14,
+                "suit": 3
+              },
+              {
+                "rank": 2,
+                "suit": 0
+              },
+              {
+                "rank": 2,
+                "suit": 2
+              },
+              {
+                "rank": 2,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 3,
+                "suit": 3
+              }
+            ]
+          },
+          "pile": [
+            {
+              "rank": 3,
+              "suit": 3
+            }
+          ],
+          "pileSeat": 0,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "hand": [
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            }
+          ],
+          "counts": [
+            25,
+            26
+          ],
+          "pile": [
+            {
+              "rank": 3,
+              "suit": 3
+            }
+          ],
+          "winner": null,
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 3,
+                "suit": 3
+              }
+            ]
+          },
+          "you": 0,
+          "turnSeat": 1,
+          "opening": false,
+          "portable_options": []
+        },
+        "expected_view_of_other": {
+          "hand": [
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            },
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            }
+          ],
+          "counts": [
+            25,
+            26
+          ],
+          "pile": [
+            {
+              "rank": 3,
+              "suit": 3
+            }
+          ],
+          "winner": null,
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 3,
+                "suit": 3
+              }
+            ]
+          },
+          "you": 1,
+          "turnSeat": 1,
+          "opening": false,
+          "portable_options": [
+            {
+              "play": [
+                1
+              ]
+            },
+            {
+              "play": [
+                2
+              ]
+            },
+            {
+              "play": [
+                3
+              ]
+            },
+            {
+              "play": [
+                4
+              ]
+            },
+            {
+              "play": [
+                5
+              ]
+            },
+            {
+              "play": [
+                6
+              ]
+            },
+            {
+              "play": [
+                7
+              ]
+            },
+            {
+              "play": [
+                8
+              ]
+            },
+            {
+              "play": [
+                9
+              ]
+            },
+            {
+              "play": [
+                10
+              ]
+            },
+            {
+              "play": [
+                11
+              ]
+            },
+            {
+              "play": [
+                12
+              ]
+            },
+            {
+              "play": [
+                13
+              ]
+            },
+            {
+              "play": [
+                14
+              ]
+            },
+            {
+              "play": [
+                15
+              ]
+            },
+            {
+              "play": [
+                16
+              ]
+            },
+            {
+              "play": [
+                17
+              ]
+            },
+            {
+              "play": [
+                18
+              ]
+            },
+            {
+              "play": [
+                19
+              ]
+            },
+            {
+              "play": [
+                20
+              ]
+            },
+            {
+              "play": [
+                21
+              ]
+            },
+            {
+              "play": [
+                22
+              ]
+            },
+            {
+              "play": [
+                23
+              ]
+            },
+            {
+              "play": [
+                24
+              ]
+            },
+            {
+              "play": [
+                25
+              ]
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: the leader to open",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">3♣</text></svg>"
+          },
+          {
+            "caption": "Before: the other waits",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: the 3 of clubs leads",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">3♣</text></svg>"
+          },
+          {
+            "caption": "After: the pile to beat",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">3♣</text></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "play": [
+            2
+          ]
+        },
+        "name": "Opening lead of the 3 of clubs",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "firstMove": true,
+          "hands": [
+            [
+              {
+                "rank": 3,
+                "suit": 0
+              },
+              {
+                "rank": 3,
+                "suit": 2
+              },
+              {
+                "rank": 3,
+                "suit": 3
+              },
+              {
+                "rank": 4,
+                "suit": 1
+              },
+              {
+                "rank": 4,
+                "suit": 2
+              },
+              {
+                "rank": 5,
+                "suit": 0
+              },
+              {
+                "rank": 5,
+                "suit": 1
+              },
+              {
+                "rank": 5,
+                "suit": 3
+              },
+              {
+                "rank": 6,
+                "suit": 2
+              },
+              {
+                "rank": 6,
+                "suit": 3
+              },
+              {
+                "rank": 7,
+                "suit": 0
+              },
+              {
+                "rank": 8,
+                "suit": 3
+              },
+              {
+                "rank": 9,
+                "suit": 0
+              },
+              {
+                "rank": 9,
+                "suit": 1
+              },
+              {
+                "rank": 9,
+                "suit": 3
+              },
+              {
+                "rank": 10,
+                "suit": 1
+              },
+              {
+                "rank": 10,
+                "suit": 3
+              },
+              {
+                "rank": 11,
+                "suit": 0
+              },
+              {
+                "rank": 11,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 3
+              },
+              {
+                "rank": 12,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              },
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 14,
+                "suit": 2
+              },
+              {
+                "rank": 2,
+                "suit": 1
+              }
+            ],
+            [
+              {
+                "rank": 3,
+                "suit": 1
+              },
+              {
+                "rank": 4,
+                "suit": 0
+              },
+              {
+                "rank": 4,
+                "suit": 3
+              },
+              {
+                "rank": 5,
+                "suit": 2
+              },
+              {
+                "rank": 6,
+                "suit": 0
+              },
+              {
+                "rank": 6,
+                "suit": 1
+              },
+              {
+                "rank": 7,
+                "suit": 1
+              },
+              {
+                "rank": 7,
+                "suit": 2
+              },
+              {
+                "rank": 7,
+                "suit": 3
+              },
+              {
+                "rank": 8,
+                "suit": 0
+              },
+              {
+                "rank": 8,
+                "suit": 1
+              },
+              {
+                "rank": 8,
+                "suit": 2
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              },
+              {
+                "rank": 10,
+                "suit": 0
+              },
+              {
+                "rank": 10,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 1
+              },
+              {
+                "rank": 12,
+                "suit": 0
+              },
+              {
+                "rank": 12,
+                "suit": 2
+              },
+              {
+                "rank": 12,
+                "suit": 3
+              },
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              },
+              {
+                "rank": 14,
+                "suit": 1
+              },
+              {
+                "rank": 14,
+                "suit": 3
+              },
+              {
+                "rank": 2,
+                "suit": 0
+              },
+              {
+                "rank": 2,
+                "suit": 2
+              },
+              {
+                "rank": 2,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": null,
+          "pile": [],
+          "pileSeat": null,
+          "turnSeat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "hand": [
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            }
+          ],
+          "counts": [
+            26,
+            26
+          ],
+          "pile": [],
+          "winner": null,
+          "lastAction": null,
+          "you": 0,
+          "turnSeat": 0,
+          "opening": true,
+          "portable_options": [
+            {
+              "play": [
+                2
+              ]
+            },
+            {
+              "play": [
+                0,
+                2
+              ]
+            },
+            {
+              "play": [
+                1,
+                2
+              ]
+            },
+            {
+              "play": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            },
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            }
+          ],
+          "counts": [
+            26,
+            26
+          ],
+          "pile": [],
+          "winner": null,
+          "lastAction": null,
+          "you": 1,
+          "turnSeat": 0,
+          "opening": true,
+          "portable_options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The leader tries to open with a different single card; the classic opening rule rejects it and nothing changes.",
+        "expected_error": "InvalidMove",
+        "expected_state": {
+          "firstMove": true,
+          "hands": [
+            [
+              {
+                "rank": 3,
+                "suit": 0
+              },
+              {
+                "rank": 3,
+                "suit": 2
+              },
+              {
+                "rank": 3,
+                "suit": 3
+              },
+              {
+                "rank": 4,
+                "suit": 1
+              },
+              {
+                "rank": 4,
+                "suit": 2
+              },
+              {
+                "rank": 5,
+                "suit": 0
+              },
+              {
+                "rank": 5,
+                "suit": 1
+              },
+              {
+                "rank": 5,
+                "suit": 3
+              },
+              {
+                "rank": 6,
+                "suit": 2
+              },
+              {
+                "rank": 6,
+                "suit": 3
+              },
+              {
+                "rank": 7,
+                "suit": 0
+              },
+              {
+                "rank": 8,
+                "suit": 3
+              },
+              {
+                "rank": 9,
+                "suit": 0
+              },
+              {
+                "rank": 9,
+                "suit": 1
+              },
+              {
+                "rank": 9,
+                "suit": 3
+              },
+              {
+                "rank": 10,
+                "suit": 1
+              },
+              {
+                "rank": 10,
+                "suit": 3
+              },
+              {
+                "rank": 11,
+                "suit": 0
+              },
+              {
+                "rank": 11,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 3
+              },
+              {
+                "rank": 12,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              },
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 14,
+                "suit": 2
+              },
+              {
+                "rank": 2,
+                "suit": 1
+              }
+            ],
+            [
+              {
+                "rank": 3,
+                "suit": 1
+              },
+              {
+                "rank": 4,
+                "suit": 0
+              },
+              {
+                "rank": 4,
+                "suit": 3
+              },
+              {
+                "rank": 5,
+                "suit": 2
+              },
+              {
+                "rank": 6,
+                "suit": 0
+              },
+              {
+                "rank": 6,
+                "suit": 1
+              },
+              {
+                "rank": 7,
+                "suit": 1
+              },
+              {
+                "rank": 7,
+                "suit": 2
+              },
+              {
+                "rank": 7,
+                "suit": 3
+              },
+              {
+                "rank": 8,
+                "suit": 0
+              },
+              {
+                "rank": 8,
+                "suit": 1
+              },
+              {
+                "rank": 8,
+                "suit": 2
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              },
+              {
+                "rank": 10,
+                "suit": 0
+              },
+              {
+                "rank": 10,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 1
+              },
+              {
+                "rank": 12,
+                "suit": 0
+              },
+              {
+                "rank": 12,
+                "suit": 2
+              },
+              {
+                "rank": 12,
+                "suit": 3
+              },
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              },
+              {
+                "rank": 14,
+                "suit": 1
+              },
+              {
+                "rank": 14,
+                "suit": 3
+              },
+              {
+                "rank": 2,
+                "suit": 0
+              },
+              {
+                "rank": 2,
+                "suit": 2
+              },
+              {
+                "rank": 2,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": null,
+          "pile": [],
+          "pileSeat": null,
+          "turnSeat": 0,
+          "winner": null
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "hand": [
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            }
+          ],
+          "counts": [
+            26,
+            26
+          ],
+          "pile": [],
+          "winner": null,
+          "lastAction": null,
+          "you": 0,
+          "turnSeat": 0,
+          "opening": true,
+          "portable_options": [
+            {
+              "play": [
+                2
+              ]
+            },
+            {
+              "play": [
+                0,
+                2
+              ]
+            },
+            {
+              "play": [
+                1,
+                2
+              ]
+            },
+            {
+              "play": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "hand": [
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            },
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            }
+          ],
+          "counts": [
+            26,
+            26
+          ],
+          "pile": [],
+          "winner": null,
+          "lastAction": null,
+          "you": 1,
+          "turnSeat": 0,
+          "opening": true,
+          "portable_options": []
+        },
+        "images": [
+          {
+            "caption": "Before: the leader to open",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">3♣</text></svg>"
+          },
+          {
+            "caption": "Before: the other waits",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: unchanged",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">3♣</text></svg>"
+          },
+          {
+            "caption": "After: still the opening",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "play": [
+            0
+          ]
+        },
+        "name": "Opening without the 3 of clubs is rejected",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "firstMove": true,
+          "hands": [
+            [
+              {
+                "rank": 3,
+                "suit": 0
+              },
+              {
+                "rank": 3,
+                "suit": 2
+              },
+              {
+                "rank": 3,
+                "suit": 3
+              },
+              {
+                "rank": 4,
+                "suit": 1
+              },
+              {
+                "rank": 4,
+                "suit": 2
+              },
+              {
+                "rank": 5,
+                "suit": 0
+              },
+              {
+                "rank": 5,
+                "suit": 1
+              },
+              {
+                "rank": 5,
+                "suit": 3
+              },
+              {
+                "rank": 6,
+                "suit": 2
+              },
+              {
+                "rank": 6,
+                "suit": 3
+              },
+              {
+                "rank": 7,
+                "suit": 0
+              },
+              {
+                "rank": 8,
+                "suit": 3
+              },
+              {
+                "rank": 9,
+                "suit": 0
+              },
+              {
+                "rank": 9,
+                "suit": 1
+              },
+              {
+                "rank": 9,
+                "suit": 3
+              },
+              {
+                "rank": 10,
+                "suit": 1
+              },
+              {
+                "rank": 10,
+                "suit": 3
+              },
+              {
+                "rank": 11,
+                "suit": 0
+              },
+              {
+                "rank": 11,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 3
+              },
+              {
+                "rank": 12,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              },
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 14,
+                "suit": 2
+              },
+              {
+                "rank": 2,
+                "suit": 1
+              }
+            ],
+            [
+              {
+                "rank": 3,
+                "suit": 1
+              },
+              {
+                "rank": 4,
+                "suit": 0
+              },
+              {
+                "rank": 4,
+                "suit": 3
+              },
+              {
+                "rank": 5,
+                "suit": 2
+              },
+              {
+                "rank": 6,
+                "suit": 0
+              },
+              {
+                "rank": 6,
+                "suit": 1
+              },
+              {
+                "rank": 7,
+                "suit": 1
+              },
+              {
+                "rank": 7,
+                "suit": 2
+              },
+              {
+                "rank": 7,
+                "suit": 3
+              },
+              {
+                "rank": 8,
+                "suit": 0
+              },
+              {
+                "rank": 8,
+                "suit": 1
+              },
+              {
+                "rank": 8,
+                "suit": 2
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              },
+              {
+                "rank": 10,
+                "suit": 0
+              },
+              {
+                "rank": 10,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 1
+              },
+              {
+                "rank": 12,
+                "suit": 0
+              },
+              {
+                "rank": 12,
+                "suit": 2
+              },
+              {
+                "rank": 12,
+                "suit": 3
+              },
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              },
+              {
+                "rank": 14,
+                "suit": 1
+              },
+              {
+                "rank": 14,
+                "suit": 3
+              },
+              {
+                "rank": 2,
+                "suit": 0
+              },
+              {
+                "rank": 2,
+                "suit": 2
+              },
+              {
+                "rank": 2,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": null,
+          "pile": [],
+          "pileSeat": null,
+          "turnSeat": 0,
+          "winner": null
+        },
+        "turn": [
+          "u1"
+        ],
+        "view_of_mover": {
+          "hand": [
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            }
+          ],
+          "counts": [
+            26,
+            26
+          ],
+          "pile": [],
+          "winner": null,
+          "lastAction": null,
+          "you": 0,
+          "turnSeat": 0,
+          "opening": true,
+          "portable_options": [
+            {
+              "play": [
+                2
+              ]
+            },
+            {
+              "play": [
+                0,
+                2
+              ]
+            },
+            {
+              "play": [
+                1,
+                2
+              ]
+            },
+            {
+              "play": [
+                0,
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            },
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            }
+          ],
+          "counts": [
+            26,
+            26
+          ],
+          "pile": [],
+          "winner": null,
+          "lastAction": null,
+          "you": 1,
+          "turnSeat": 0,
+          "opening": true,
+          "portable_options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Bob answers Alice's single 9 of hearts with his queen of spades; the queen becomes the pile and the turn returns to Alice.",
+        "expected_state": {
+          "firstMove": false,
+          "hands": [
+            [
+              {
+                "rank": 5,
+                "suit": 0
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              },
+              {
+                "rank": 13,
+                "suit": 1
+              }
+            ],
+            [
+              {
+                "rank": 7,
+                "suit": 3
+              },
+              {
+                "rank": 12,
+                "suit": 2
+              }
+            ]
+          ],
+          "lastAction": {
+            "seat": 1,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 12,
+                "suit": 0
+              }
+            ]
+          },
+          "pile": [
+            {
+              "rank": 12,
+              "suit": 0
+            }
+          ],
+          "pileSeat": 1,
+          "turnSeat": 0,
+          "winner": null
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "hand": [
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            }
+          ],
+          "counts": [
+            3,
+            2
+          ],
+          "pile": [
+            {
+              "rank": 12,
+              "suit": 0
+            }
+          ],
+          "winner": null,
+          "lastAction": {
+            "seat": 1,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 12,
+                "suit": 0
+              }
+            ]
+          },
+          "you": 1,
+          "turnSeat": 0,
+          "opening": false,
+          "portable_options": []
+        },
+        "expected_view_of_other": {
+          "hand": [
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            }
+          ],
+          "counts": [
+            3,
+            2
+          ],
+          "pile": [
+            {
+              "rank": 12,
+              "suit": 0
+            }
+          ],
+          "winner": null,
+          "lastAction": {
+            "seat": 1,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 12,
+                "suit": 0
+              }
+            ]
+          },
+          "you": 0,
+          "turnSeat": 0,
+          "opening": false,
+          "portable_options": [
+            {
+              "play": [
+                2
+              ]
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: a single 9 to beat",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">9♥</text></svg>"
+          },
+          {
+            "caption": "Before: Bob considers",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">Q♠</text></svg>"
+          },
+          {
+            "caption": "After: the queen lands",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">Q♠</text></svg>"
+          },
+          {
+            "caption": "After: Alice to answer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">Q♠</text></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "play": [
+            1
+          ]
+        },
+        "name": "A higher single beats the pile",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "firstMove": false,
+          "hands": [
+            [
+              {
+                "rank": 5,
+                "suit": 0
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              },
+              {
+                "rank": 13,
+                "suit": 1
+              }
+            ],
+            [
+              {
+                "rank": 7,
+                "suit": 3
+              },
+              {
+                "rank": 12,
+                "suit": 0
+              },
+              {
+                "rank": 12,
+                "suit": 2
+              }
+            ]
+          ],
+          "lastAction": {
+            "cards": [
+              {
+                "rank": 9,
+                "suit": 1
+              }
+            ],
+            "seat": 0,
+            "type": "play"
+          },
+          "pile": [
+            {
+              "rank": 9,
+              "suit": 1
+            }
+          ],
+          "pileSeat": 0,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "view_of_mover": {
+          "hand": [
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            }
+          ],
+          "counts": [
+            3,
+            3
+          ],
+          "pile": [
+            {
+              "rank": 9,
+              "suit": 1
+            }
+          ],
+          "winner": null,
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 9,
+                "suit": 1
+              }
+            ]
+          },
+          "you": 1,
+          "turnSeat": 1,
+          "opening": false,
+          "portable_options": [
+            {
+              "play": [
+                1
+              ]
+            },
+            {
+              "play": [
+                2
+              ]
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            }
+          ],
+          "counts": [
+            3,
+            3
+          ],
+          "pile": [
+            {
+              "rank": 9,
+              "suit": 1
+            }
+          ],
+          "winner": null,
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 9,
+                "suit": 1
+              }
+            ]
+          },
+          "you": 0,
+          "turnSeat": 1,
+          "opening": false,
+          "portable_options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Bob cannot answer Alice's pair of jacks and passes; the pile clears and Alice, who played last, leads a new combination.",
+        "expected_state": {
+          "firstMove": false,
+          "hands": [
+            [
+              {
+                "rank": 3,
+                "suit": 0
+              },
+              {
+                "rank": 6,
+                "suit": 1
+              },
+              {
+                "rank": 10,
+                "suit": 3
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 4,
+                "suit": 1
+              },
+              {
+                "rank": 8,
+                "suit": 3
+              },
+              {
+                "rank": 14,
+                "suit": 2
+              }
+            ]
+          ],
+          "lastAction": {
+            "seat": 1,
+            "type": "pass",
+            "cards": []
+          },
+          "pile": [],
+          "pileSeat": null,
+          "turnSeat": 0,
+          "winner": null
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "hand": [
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            }
+          ],
+          "counts": [
+            4,
+            3
+          ],
+          "pile": [],
+          "winner": null,
+          "lastAction": {
+            "seat": 1,
+            "type": "pass",
+            "cards": []
+          },
+          "you": 1,
+          "turnSeat": 0,
+          "opening": false,
+          "portable_options": []
+        },
+        "expected_view_of_other": {
+          "hand": [
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            }
+          ],
+          "counts": [
+            4,
+            3
+          ],
+          "pile": [],
+          "winner": null,
+          "lastAction": {
+            "seat": 1,
+            "type": "pass",
+            "cards": []
+          },
+          "you": 0,
+          "turnSeat": 0,
+          "opening": false,
+          "portable_options": [
+            {
+              "play": [
+                0
+              ]
+            },
+            {
+              "play": [
+                1
+              ]
+            },
+            {
+              "play": [
+                2
+              ]
+            },
+            {
+              "play": [
+                3
+              ]
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: a pair of jacks",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">J♠</text><rect x=\"106\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"142\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">J♦</text></svg>"
+          },
+          {
+            "caption": "Before: Bob has no pair",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: the pile is cleared",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: Alice leads again",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "pass": true
+        },
+        "name": "A pass clears the pile and the last player leads again",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "firstMove": false,
+          "hands": [
+            [
+              {
+                "rank": 3,
+                "suit": 0
+              },
+              {
+                "rank": 6,
+                "suit": 1
+              },
+              {
+                "rank": 10,
+                "suit": 3
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 4,
+                "suit": 1
+              },
+              {
+                "rank": 8,
+                "suit": 3
+              },
+              {
+                "rank": 14,
+                "suit": 2
+              }
+            ]
+          ],
+          "lastAction": {
+            "cards": [
+              {
+                "rank": 11,
+                "suit": 0
+              },
+              {
+                "rank": 11,
+                "suit": 2
+              }
+            ],
+            "seat": 0,
+            "type": "play"
+          },
+          "pile": [
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            }
+          ],
+          "pileSeat": 0,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "view_of_mover": {
+          "hand": [
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            }
+          ],
+          "counts": [
+            4,
+            3
+          ],
+          "pile": [
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            }
+          ],
+          "winner": null,
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 11,
+                "suit": 0
+              },
+              {
+                "rank": 11,
+                "suit": 2
+              }
+            ]
+          },
+          "you": 1,
+          "turnSeat": 1,
+          "opening": false,
+          "portable_options": [
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            }
+          ],
+          "counts": [
+            4,
+            3
+          ],
+          "pile": [
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            }
+          ],
+          "winner": null,
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 11,
+                "suit": 0
+              },
+              {
+                "rank": 11,
+                "suit": 2
+              }
+            ]
+          },
+          "you": 0,
+          "turnSeat": 1,
+          "opening": false,
+          "portable_options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Bob tries to answer Alice's single 9 with his pair of kings; the count must match the pile, so the rules reject it and nothing changes.",
+        "expected_error": "InvalidMove",
+        "expected_state": {
+          "firstMove": false,
+          "hands": [
+            [
+              {
+                "rank": 6,
+                "suit": 0
+              },
+              {
+                "rank": 10,
+                "suit": 1
+              }
+            ],
+            [
+              {
+                "rank": 5,
+                "suit": 2
+              },
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "cards": [
+              {
+                "rank": 9,
+                "suit": 1
+              }
+            ],
+            "seat": 0,
+            "type": "play"
+          },
+          "pile": [
+            {
+              "rank": 9,
+              "suit": 1
+            }
+          ],
+          "pileSeat": 0,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "hand": [
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            }
+          ],
+          "counts": [
+            2,
+            3
+          ],
+          "pile": [
+            {
+              "rank": 9,
+              "suit": 1
+            }
+          ],
+          "winner": null,
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 9,
+                "suit": 1
+              }
+            ]
+          },
+          "you": 1,
+          "turnSeat": 1,
+          "opening": false,
+          "portable_options": [
+            {
+              "play": [
+                1
+              ]
+            },
+            {
+              "play": [
+                2
+              ]
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "hand": [
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            }
+          ],
+          "counts": [
+            2,
+            3
+          ],
+          "pile": [
+            {
+              "rank": 9,
+              "suit": 1
+            }
+          ],
+          "winner": null,
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 9,
+                "suit": 1
+              }
+            ]
+          },
+          "you": 0,
+          "turnSeat": 1,
+          "opening": false,
+          "portable_options": []
+        },
+        "images": [
+          {
+            "caption": "Before: a single 9",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">9♥</text></svg>"
+          },
+          {
+            "caption": "Before: Bob's kings",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">K♠</text><rect x=\"106\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"142\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">K♣</text></svg>"
+          },
+          {
+            "caption": "After: unchanged",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">9♥</text></svg>"
+          },
+          {
+            "caption": "After: still a single",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">9♥</text></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "play": [
+            1,
+            2
+          ]
+        },
+        "name": "A pair cannot answer a single",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "firstMove": false,
+          "hands": [
+            [
+              {
+                "rank": 6,
+                "suit": 0
+              },
+              {
+                "rank": 10,
+                "suit": 1
+              }
+            ],
+            [
+              {
+                "rank": 5,
+                "suit": 2
+              },
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "cards": [
+              {
+                "rank": 9,
+                "suit": 1
+              }
+            ],
+            "seat": 0,
+            "type": "play"
+          },
+          "pile": [
+            {
+              "rank": 9,
+              "suit": 1
+            }
+          ],
+          "pileSeat": 0,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "turn": [
+          "u2"
+        ],
+        "view_of_mover": {
+          "hand": [
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            }
+          ],
+          "counts": [
+            2,
+            3
+          ],
+          "pile": [
+            {
+              "rank": 9,
+              "suit": 1
+            }
+          ],
+          "winner": null,
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 9,
+                "suit": 1
+              }
+            ]
+          },
+          "you": 1,
+          "turnSeat": 1,
+          "opening": false,
+          "portable_options": [
+            {
+              "play": [
+                1
+              ]
+            },
+            {
+              "play": [
+                2
+              ]
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            }
+          ],
+          "counts": [
+            2,
+            3
+          ],
+          "pile": [
+            {
+              "rank": 9,
+              "suit": 1
+            }
+          ],
+          "winner": null,
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 9,
+                "suit": 1
+              }
+            ]
+          },
+          "you": 0,
+          "turnSeat": 1,
+          "opening": false,
+          "portable_options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Leading after Bob's pass, Alice tries a 3 and a 4 together; a combination is a single rank, so the rules reject it and nothing changes.",
+        "expected_error": "InvalidMove",
+        "expected_state": {
+          "firstMove": false,
+          "hands": [
+            [
+              {
+                "rank": 3,
+                "suit": 1
+              },
+              {
+                "rank": 4,
+                "suit": 2
+              },
+              {
+                "rank": 10,
+                "suit": 0
+              }
+            ],
+            [
+              {
+                "rank": 8,
+                "suit": 1
+              },
+              {
+                "rank": 12,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "cards": [],
+            "seat": 1,
+            "type": "pass"
+          },
+          "pile": [],
+          "pileSeat": null,
+          "turnSeat": 0,
+          "winner": null
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "hand": [
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            }
+          ],
+          "counts": [
+            3,
+            2
+          ],
+          "pile": [],
+          "winner": null,
+          "lastAction": {
+            "seat": 1,
+            "type": "pass",
+            "cards": []
+          },
+          "you": 0,
+          "turnSeat": 0,
+          "opening": false,
+          "portable_options": [
+            {
+              "play": [
+                0
+              ]
+            },
+            {
+              "play": [
+                1
+              ]
+            },
+            {
+              "play": [
+                2
+              ]
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "hand": [
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            }
+          ],
+          "counts": [
+            3,
+            2
+          ],
+          "pile": [],
+          "winner": null,
+          "lastAction": {
+            "seat": 1,
+            "type": "pass",
+            "cards": []
+          },
+          "you": 1,
+          "turnSeat": 0,
+          "opening": false,
+          "portable_options": []
+        },
+        "images": [
+          {
+            "caption": "Before: Alice to lead",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">3♥</text><rect x=\"106\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"142\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">4♦</text></svg>"
+          },
+          {
+            "caption": "Before: Bob waits",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: unchanged",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">3♥</text><rect x=\"106\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"142\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">4♦</text></svg>"
+          },
+          {
+            "caption": "After: still Alice to lead",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "play": [
+            0,
+            1
+          ]
+        },
+        "name": "A mixed-rank combination is rejected",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "firstMove": false,
+          "hands": [
+            [
+              {
+                "rank": 3,
+                "suit": 1
+              },
+              {
+                "rank": 4,
+                "suit": 2
+              },
+              {
+                "rank": 10,
+                "suit": 0
+              }
+            ],
+            [
+              {
+                "rank": 8,
+                "suit": 1
+              },
+              {
+                "rank": 12,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "cards": [],
+            "seat": 1,
+            "type": "pass"
+          },
+          "pile": [],
+          "pileSeat": null,
+          "turnSeat": 0,
+          "winner": null
+        },
+        "turn": [
+          "u1"
+        ],
+        "view_of_mover": {
+          "hand": [
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            }
+          ],
+          "counts": [
+            3,
+            2
+          ],
+          "pile": [],
+          "winner": null,
+          "lastAction": {
+            "seat": 1,
+            "type": "pass",
+            "cards": []
+          },
+          "you": 0,
+          "turnSeat": 0,
+          "opening": false,
+          "portable_options": [
+            {
+              "play": [
+                0
+              ]
+            },
+            {
+              "play": [
+                1
+              ]
+            },
+            {
+              "play": [
+                2
+              ]
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            }
+          ],
+          "counts": [
+            3,
+            2
+          ],
+          "pile": [],
+          "winner": null,
+          "lastAction": {
+            "seat": 1,
+            "type": "pass",
+            "cards": []
+          },
+          "you": 1,
+          "turnSeat": 0,
+          "opening": false,
+          "portable_options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 10,
+          "seed": 1
+        },
+        "description": "Alice leads all four kings as an ordinary 4-card combination; it is her whole hand, so she wins the pot of 10.",
+        "expected_payouts": {
+          "u1": 10
+        },
+        "expected_state": {
+          "firstMove": false,
+          "hands": [
+            [],
+            [
+              {
+                "rank": 5,
+                "suit": 1
+              },
+              {
+                "rank": 8,
+                "suit": 2
+              },
+              {
+                "rank": 2,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              }
+            ]
+          },
+          "pile": [
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            }
+          ],
+          "pileSeat": 0,
+          "turnSeat": 0,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "hand": [],
+          "counts": [
+            0,
+            3
+          ],
+          "pile": [
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            }
+          ],
+          "winner": 0,
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              }
+            ]
+          },
+          "you": 0,
+          "turnSeat": null,
+          "opening": false,
+          "portable_options": []
+        },
+        "expected_view_of_other": {
+          "hand": [
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 0
+            }
+          ],
+          "counts": [
+            0,
+            3
+          ],
+          "pile": [
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            }
+          ],
+          "winner": 0,
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              }
+            ]
+          },
+          "you": 1,
+          "turnSeat": null,
+          "opening": false,
+          "portable_options": []
+        },
+        "images": [
+          {
+            "caption": "Before: four kings in hand",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">K♠</text><rect x=\"106\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"142\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♥</text><rect x=\"192\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"228\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♦</text><rect x=\"278\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"314\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">K♣</text></svg>"
+          },
+          {
+            "caption": "Before: Bob waits",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: the kings land",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">K♠</text><rect x=\"106\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"142\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♥</text><rect x=\"192\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"228\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♦</text><rect x=\"278\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"314\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">K♣</text></svg>"
+          },
+          {
+            "caption": "After: Alice is out",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "play": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "name": "Four of a kind sheds the hand and wins",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "firstMove": false,
+          "hands": [
+            [
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              }
+            ],
+            [
+              {
+                "rank": 5,
+                "suit": 1
+              },
+              {
+                "rank": 8,
+                "suit": 2
+              },
+              {
+                "rank": 2,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "cards": [],
+            "seat": 1,
+            "type": "pass"
+          },
+          "pile": [],
+          "pileSeat": null,
+          "turnSeat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "hand": [
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            }
+          ],
+          "counts": [
+            4,
+            3
+          ],
+          "pile": [],
+          "winner": null,
+          "lastAction": {
+            "seat": 1,
+            "type": "pass",
+            "cards": []
+          },
+          "you": 0,
+          "turnSeat": 0,
+          "opening": false,
+          "portable_options": [
+            {
+              "play": [
+                0
+              ]
+            },
+            {
+              "play": [
+                1
+              ]
+            },
+            {
+              "play": [
+                0,
+                1
+              ]
+            },
+            {
+              "play": [
+                2
+              ]
+            },
+            {
+              "play": [
+                0,
+                2
+              ]
+            },
+            {
+              "play": [
+                1,
+                2
+              ]
+            },
+            {
+              "play": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "play": [
+                3
+              ]
+            },
+            {
+              "play": [
+                0,
+                3
+              ]
+            },
+            {
+              "play": [
+                1,
+                3
+              ]
+            },
+            {
+              "play": [
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "play": [
+                2,
+                3
+              ]
+            },
+            {
+              "play": [
+                0,
+                2,
+                3
+              ]
+            },
+            {
+              "play": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "play": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 0
+            }
+          ],
+          "counts": [
+            4,
+            3
+          ],
+          "pile": [],
+          "winner": null,
+          "lastAction": {
+            "seat": 1,
+            "type": "pass",
+            "cards": []
+          },
+          "you": 1,
+          "turnSeat": 0,
+          "opening": false,
+          "portable_options": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 8,
+          "seed": 1
+        },
+        "description": "Bob's only card is a 2, the highest rank; he plays it onto Alice's ace to shed his hand and take the pot of 8.",
+        "expected_payouts": {
+          "u2": 8
+        },
+        "expected_state": {
+          "firstMove": false,
+          "hands": [
+            [
+              {
+                "rank": 6,
+                "suit": 0
+              },
+              {
+                "rank": 7,
+                "suit": 2
+              }
+            ],
+            []
+          ],
+          "lastAction": {
+            "seat": 1,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 2,
+                "suit": 1
+              }
+            ]
+          },
+          "pile": [
+            {
+              "rank": 2,
+              "suit": 1
+            }
+          ],
+          "pileSeat": 1,
+          "turnSeat": 1,
+          "winner": 1
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "hand": [],
+          "counts": [
+            2,
+            0
+          ],
+          "pile": [
+            {
+              "rank": 2,
+              "suit": 1
+            }
+          ],
+          "winner": 1,
+          "lastAction": {
+            "seat": 1,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 2,
+                "suit": 1
+              }
+            ]
+          },
+          "you": 1,
+          "turnSeat": null,
+          "opening": false,
+          "portable_options": []
+        },
+        "expected_view_of_other": {
+          "hand": [
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            }
+          ],
+          "counts": [
+            2,
+            0
+          ],
+          "pile": [
+            {
+              "rank": 2,
+              "suit": 1
+            }
+          ],
+          "winner": 1,
+          "lastAction": {
+            "seat": 1,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 2,
+                "suit": 1
+              }
+            ]
+          },
+          "you": 0,
+          "turnSeat": null,
+          "opening": false,
+          "portable_options": []
+        },
+        "images": [
+          {
+            "caption": "Before: an ace to beat",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">A♣</text></svg>"
+          },
+          {
+            "caption": "Before: Bob's last card",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">2♥</text></svg>"
+          },
+          {
+            "caption": "After: the 2 lands",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"56\" y=\"112\" font-size=\"26\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">2♥</text></svg>"
+          },
+          {
+            "caption": "After: Bob is out",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\"><rect x=\"20\" y=\"50\" width=\"72\" height=\"100\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "play": [
+            0
+          ]
+        },
+        "name": "The last card answers and wins",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "firstMove": false,
+          "hands": [
+            [
+              {
+                "rank": 6,
+                "suit": 0
+              },
+              {
+                "rank": 7,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 2,
+                "suit": 1
+              }
+            ]
+          ],
+          "lastAction": {
+            "cards": [
+              {
+                "rank": 14,
+                "suit": 3
+              }
+            ],
+            "seat": 0,
+            "type": "play"
+          },
+          "pile": [
+            {
+              "rank": 14,
+              "suit": 3
+            }
+          ],
+          "pileSeat": 0,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "view_of_mover": {
+          "hand": [
+            {
+              "rank": 2,
+              "suit": 1
+            }
+          ],
+          "counts": [
+            2,
+            1
+          ],
+          "pile": [
+            {
+              "rank": 14,
+              "suit": 3
+            }
+          ],
+          "winner": null,
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 14,
+                "suit": 3
+              }
+            ]
+          },
+          "you": 1,
+          "turnSeat": 1,
+          "opening": false,
+          "portable_options": [
+            {
+              "play": [
+                0
+              ]
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            }
+          ],
+          "counts": [
+            2,
+            1
+          ],
+          "pile": [
+            {
+              "rank": 14,
+              "suit": 3
+            }
+          ],
+          "winner": null,
+          "lastAction": {
+            "seat": 0,
+            "type": "play",
+            "cards": [
+              {
+                "rank": 14,
+                "suit": 3
+              }
+            ]
+          },
+          "you": 0,
+          "turnSeat": 1,
+          "opening": false,
+          "portable_options": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u2"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "pass": {
+          "type": "boolean"
+        },
+        "play": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "firstMove": {
+          "type": "boolean"
+        },
+        "hands": {
+          "items": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "rank": {
+                  "maximum": 14,
+                  "minimum": 2,
+                  "type": "integer"
+                },
+                "suit": {
+                  "maximum": 3,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "rank",
+                "suit"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "lastAction": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "cards": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "rank": {
+                        "maximum": 14,
+                        "minimum": 2,
+                        "type": "integer"
+                      },
+                      "suit": {
+                        "maximum": 3,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "rank",
+                      "suit"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 4,
+                  "type": "array"
+                },
+                "seat": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "type": {
+                  "enum": [
+                    "play",
+                    "pass"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "seat",
+                "type",
+                "cards"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "pile": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "rank": {
+                "maximum": 14,
+                "minimum": 2,
+                "type": "integer"
+              },
+              "suit": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "rank",
+              "suit"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "pileSeat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "turnSeat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "hands",
+        "pile",
+        "pileSeat",
+        "turnSeat",
+        "firstMove",
+        "winner",
+        "lastAction"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "counts": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "hand": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "rank": {
+                    "maximum": 14,
+                    "minimum": 2,
+                    "type": "integer"
+                  },
+                  "suit": {
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "rank",
+                  "suit"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "lastAction": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "cards": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "rank": {
+                        "maximum": 14,
+                        "minimum": 2,
+                        "type": "integer"
+                      },
+                      "suit": {
+                        "maximum": 3,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "rank",
+                      "suit"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 4,
+                  "type": "array"
+                },
+                "seat": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "type": {
+                  "enum": [
+                    "play",
+                    "pass"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "seat",
+                "type",
+                "cards"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "opening": {
+          "type": "boolean"
+        },
+        "pile": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "rank": {
+                "maximum": 14,
+                "minimum": 2,
+                "type": "integer"
+              },
+              "suit": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "rank",
+              "suit"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "turnSeat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "you": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "portable_options": {
+          "type": "array",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pass": {
+                "type": "boolean"
+              },
+              "play": {
+                "items": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 4,
+                "minItems": 1,
+                "type": "array"
+              }
+            },
+            "type": "object"
+          },
+          "maxItems": 2048
+        }
+      },
+      "required": [
+        "hand",
+        "counts",
+        "pile",
+        "winner",
+        "lastAction",
+        "you",
+        "turnSeat",
+        "opening"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "\"use strict\";\n// President - two-player climbing and shedding game. Server code: owns all\n// rules and state. A card is {rank: 2..14 (11=J, 12=Q, 13=K, 14=A),\n// suit: 0..3 (0 spades, 1 hearts, 2 diamonds, 3 clubs)}. Climbing order runs\n// 3 (lowest) up to 2 (highest). Hands are kept sorted by climbing strength,\n// then suit, so equal ranks always sit together.\n\n// Climbing strength of a rank: 3 is lowest, 2 is highest.\nfunction strength(rank) { return rank === 2 ? 12 : rank - 3; }\nfunction byPlayOrder(a, b) { return strength(a.rank) - strength(b.rank) || a.suit - b.suit; }\n\n// The rank groups of a (sorted) hand: [{rank, indices:[...]}] ascending.\nfunction rankGroups(hand) {\n  const groups = [];\n  hand.forEach((c, i) => {\n    const last = groups[groups.length - 1];\n    if (last && last.rank === c.rank) last.indices.push(i);\n    else groups.push({ rank: c.rank, indices: [i] });\n  });\n  return groups;\n}\n\n// Terminal payouts: a human winner takes the whole pot; if a computer won,\n// the pot is split among the humans (remainder to the earliest). At pot 0\n// there is nothing to distribute.\nfunction payoutsFor(ctx, winnerSeat) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter((p) => p.kind === \"human\");\n  if (winnerSeat !== null && ctx.players[winnerSeat].kind === \"human\") {\n    return { [ctx.players[winnerSeat].id]: ctx.pot };\n  }\n  const out = {};\n  const base = Math.floor(ctx.pot / humans.length);\n  let rem = ctx.pot - base * humans.length;\n  for (const p of humans) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const deck = [];\n    for (let suit = 0; suit < 4; suit++) for (let rank = 2; rank <= 14; rank++) deck.push({ rank, suit });\n    for (let i = deck.length - 1; i > 0; i--) {\n      const j = Math.floor(ctx.random() * (i + 1));\n      const tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;\n    }\n    const hands = [[], []];\n    for (let i = 0; i < 52; i++) hands[i % 2].push(deck[i]);\n    hands.forEach((hand) => hand.sort(byPlayOrder));\n    // The holder of the 3 of clubs leads the first combination.\n    const leader = hands.findIndex((hand) => hand.some((c) => c.rank === 3 && c.suit === 3));\n    return {\n      state: {\n        hands, pile: [], pileSeat: null,\n        turnSeat: leader, firstMove: true, winner: null, lastAction: null,\n      },\n      turn: [ctx.players[leader].id],\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    const isPlay = !!move && typeof move === \"object\" && Array.isArray(move.play) && move.pass === undefined;\n    const isPass = !!move && typeof move === \"object\" && move.pass === true && move.play === undefined;\n    if (!isPlay && !isPass) throw new InvalidMove(\"send a play or pass move\");\n    if (isPlay && move.play.length === 0) throw new InvalidMove(\"send a play or pass move\");\n    if (state.winner !== null) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.turnSeat) throw new InvalidMove(\"not your turn\");\n\n    const next = JSON.parse(JSON.stringify(state));\n\n    if (isPass) {\n      // Passing answers the pile; a player who is leading must play.\n      if (next.pile.length === 0) throw new InvalidMove(\"you must lead a combination\");\n      const leader = next.pileSeat;\n      next.pile = [];\n      next.pileSeat = null;\n      next.lastAction = { seat, type: \"pass\", cards: [] };\n      next.turnSeat = leader;\n      return { state: next, turn: [ctx.players[leader].id] };\n    }\n\n    const hand = next.hands[seat];\n    const idx = [...move.play];\n    const seen = new Set();\n    for (const i of idx) {\n      if (!Number.isInteger(i) || i < 0 || i >= hand.length || seen.has(i)) {\n        throw new InvalidMove(\"that card is not in your hand\");\n      }\n      seen.add(i);\n    }\n    const cards = idx.sort((a, b) => a - b).map((i) => hand[i]);\n    if (!cards.every((c) => c.rank === cards[0].rank)) {\n      throw new InvalidMove(\"a combination is one rank only\");\n    }\n    if (next.firstMove && !cards.some((c) => c.rank === 3 && c.suit === 3)) {\n      throw new InvalidMove(\"the first play must include the 3 of clubs\");\n    }\n    if (next.pile.length > 0) {\n      if (cards.length !== next.pile.length) {\n        throw new InvalidMove(\"play the same number of cards\");\n      }\n      if (strength(cards[0].rank) <= strength(next.pile[0].rank)) {\n        throw new InvalidMove(\"that combination does not beat the pile\");\n      }\n    }\n\n    next.hands[seat] = hand.filter((_, i) => !seen.has(i));\n    next.pile = cards;\n    next.pileSeat = seat;\n    next.firstMove = false;\n    next.lastAction = { seat, type: \"play\", cards };\n    if (next.hands[seat].length === 0) {\n      next.winner = seat;\n      return { state: next, turn: null, payouts: payoutsFor(ctx, seat) };\n    }\n    next.turnSeat = 1 - seat;\n    return { state: next, turn: [ctx.players[1 - seat].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const groups = rankGroups(state.hands[seat]);\n    if (state.pile.length === 0) {\n      // Lead the lowest combination in full. On the opening move the lowest\n      // group is the 3s, which includes the 3 of clubs the rules require.\n      if (state.firstMove) {\n        const g = groups.find((gr) => gr.rank === 3);\n        return { play: [...g.indices] };\n      }\n      return { play: [...groups[0].indices] };\n    }\n    // Answer with the lowest combination that beats the pile; else pass.\n    const need = state.pile.length;\n    const target = strength(state.pile[0].rank);\n    for (const g of groups) {\n      if (strength(g.rank) > target && g.indices.length >= need) {\n        return { play: g.indices.slice(0, need) };\n      }\n    }\n    return { pass: true };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const groups = rankGroups(state.hands[seat]);\n    if (state.pile.length === 0) {\n      // Lead the lowest combination when leading.\n      if (state.firstMove) {\n        const g = groups.find((gr) => gr.rank === 3);\n        return { play: [...g.indices] };\n      }\n      return { play: [...groups[0].indices] };\n    }\n    // Pick a random combination that beats the pile, or pass when none can.\n    const need = state.pile.length;\n    const target = strength(state.pile[0].rank);\n    const options = groups.filter((g) => strength(g.rank) > target && g.indices.length >= need);\n    if (options.length === 0) return { pass: true };\n    const g = options[Math.floor(ctx.random() * options.length)];\n    return { play: g.indices.slice(0, need) };\n  },\n\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const a = state.lastAction;\n    return {\n      hand: seat < 0 ? null : state.hands[seat].map((c) => ({ rank: c.rank, suit: c.suit })),\n      counts: [state.hands[0].length, state.hands[1].length],\n      pile: state.pile.map((c) => ({ rank: c.rank, suit: c.suit })),\n      winner: state.winner,\n      lastAction: a === null ? null : {\n        seat: a.seat, type: a.type,\n        cards: a.cards.map((c) => ({ rank: c.rank, suit: c.suit })),\n      },\n      you: seat < 0 ? null : seat,\n      turnSeat: state.winner !== null ? null : state.turnSeat,\n      opening: state.firstMove,\n    };\n  },\n};\n\n{\n  function portableOptions(state, seat) {\n    \n  const hand = state.hands[seat];\n  const options = [];\n  const top = state.pile[0];\n  for (const {rank,indices} of rankGroups(hand)) {\n    if (top && strength(rank) <= strength(top.rank)) continue;\n    for (let mask=1; mask < (1 << indices.length); mask++) {\n      const play = indices.filter((_, i) => mask & (1 << i));\n      if (top && state.pile.length !== play.length) continue;\n      if (state.firstMove && !play.some(i => hand[i].rank === 3 && hand[i].suit === 3)) continue;\n      options.push({play});\n    }\n  }\n  if (top) options.push({pass:true});\n  return options;\n  }\n  const originalView = game.viewFor;\n  game.viewFor = function(state, id, ctx) {\n    const seat = ctx.players.findIndex(p => p.id === id);\n    return {...originalView.call(this, state, id, ctx), \n      portable_options: seat >= 0 && (state.winner == null && state.turnSeat === seat && !state.draw) ? portableOptions(state,seat) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "الرئيس (مبارزة)",
+      "short_description": "الرئيس، لعبة التسلّق الكلاسيكية للاعبين. افتح بمجموعات من رتبة واحدة، ورُدّ بنفس العدد من الأوراق الأعلى — الرقم 2 هو الأعلى — أو مرّر، وكن أول من يتخلص من كل أوراقه.",
+      "game_logic_rules": "الرئيس لعبة تسلّق وتخلّص من الأوراق للاعبين، تُلعب بمجموعة قياسية من 52 ورقة. تُوزَّع المجموعة كاملة، 26 ورقة لكل لاعب. تصعد الرتب من 3 (الأدنى) عبر 4 و5 و6 و7 و8 و9 و10 وJ وQ وK وA حتى 2 (الأعلى)؛ لا تهم الأنواع أبدًا، إلا أن ورقة 3♣ تفتتح اللعبة. يقود صاحب ورقة 3♣ المجموعة الأولى، ويجب أن تشمل تلك اللعبة الأولى ورقة 3♣. المجموعة هي ورقة أو ورقتان أو ثلاث أو أربع أوراق من رتبة واحدة. بعد أن تُقاد مجموعة، يجب على اللاعب الآخر إما لعب نفس العدد من الأوراق من رتبة واحدة أعلى، أو التمرير؛ والتمرير مسموح حتى عندما يستطيع اللاعب تجاوز الكومة. عندما يمرّر لاعب، تُزال الكومة ويقود اللاعب الذي لعب آخر لعبة مجموعة جديدة بأي حجم. لا يستطيع القائد أن يمرّر: يجب أن يلعب مجموعة. أول لاعب يتخلص من كل أوراقه يفوز بالوعاء. هذه النسخة يد واحدة: لا توجد أدوار رئيس ومتسول، ولا تبادل أوراق بين الأيدي، ولا لعبات خاصة مثل القنابل أو التخطي.",
+      "game_ui_rules": "طاولة أوراق تتوسطها الكومة الحالية معروضة كأوراق مكشوفة، مع تنبيه عندما تكون الكومة فارغة ويجب قيادة مجموعة جديدة. تمتد أوراقك على طول الأسفل، مُجمّعة حسب الرتبة في مجموعات متقطعة الحدود؛ في دورك، المس أوراقًا من رتبة واحدة لتحديد مجموعة (الأوراق المحددة ترتفع وتُحاط بخط)، ثم اضغط العب المحدد للعبها. يُعرض زر تمرير كلما كنت ترد على مجموعة؛ ويُخفى أثناء قيادتك. يظهر عدد أوراق الخصم وعدد أوراقك، ويسرد سطر الحالة آخر لعبة أو تمريرة، ودور من، والنتيجة النهائية. في الحركة الافتتاحية، تُذكّر منطقة الحالة القائد بأن اللعبة يجب أن تشمل ورقة 3♣.",
+      "tutorial_strings": {
+        "How to play": "طريقة اللعب",
+        "On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.": "في دورك، إما أن تتجاوز الكومة — العب نفس العدد من الأوراق، كلها من رتبة أعلى — أو مرّر. تصعد الرتب من 3 حتى 2، الأعلى.",
+        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "عندما تمرّر، تُزال الكومة ويقود اللاعب الذي لعب أخيرًا مجموعة جديدة بأي حجم. صاحب ورقة 3♣ يفتتح اللعبة بها. تخلّص من كل أوراقك أولًا لتفوز."
+      },
+      "client_strings": {
+        "cards": "{count} ورقة",
+        "opening_hint": "يجب أن تشمل اللعبة الافتتاحية ورقة 3♣.",
+        "over": "انتهت المباراة.",
+        "pass_button": "تمرير",
+        "passed": "مرّر {name}.",
+        "pile_empty": "الكومة فارغة — افتح بأي مجموعة.",
+        "pile_label": "على الكومة",
+        "play_button": "العب المحدد",
+        "played": "لعب {name} {cards}.",
+        "player_line": "{name}",
+        "player_line_you": "{name} — أنت",
+        "replay": "عرض الحركة {index} من {total} · للقراءة فقط",
+        "select_hint": "المس أوراقًا من رتبة واحدة لتحديدها.",
+        "server_a_combination_is_one_rank_only": "المجموعة تكون من رتبة واحدة فقط",
+        "server_not_your_turn": "ليس دورك",
+        "server_play_the_same_number_of_cards": "العب نفس عدد الأوراق",
+        "server_send_a_play_or_pass_move": "أرسل حركة لعب أو تمرير",
+        "server_that_card_is_not_in_your_hand": "تلك الورقة ليست في يدك",
+        "server_that_combination_does_not_beat_the_pile": "تلك المجموعة لا تتغلب على الكومة",
+        "server_the_first_play_must_include_the_3_of_clubs": "يجب أن تشمل أول لعبة ورقة 3♣",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "server_you_must_lead_a_combination": "يجب أن تقود مجموعة",
+        "title": "الرئيس (مبارزة)",
+        "waiting_for": "بانتظار {names}.",
+        "waiting_platform": "بانتظار المنصة…",
+        "wins": "{name} يفوز!",
+        "your_hand_label": "أوراقك",
+        "your_move": "دورك يا {name}.",
+        "shed_turn": "دورك",
+        "shed_wait": "بانتظار {name}",
+        "shed_draw": "تعادل",
+        "shed_pile": "كومة اللعب",
+        "shed_empty": "الكومة فارغة",
+        "shed_stock": "الرزمة · {count}",
+        "shed_suit": "النوع · {suit}",
+        "shed_hand": "يدك",
+        "shed_previous": "الأوراق السابقة",
+        "shed_next": "أوراق أخرى",
+        "shed_reset": "امسح الاختيار",
+        "shed_play": "العب المختار ({count})",
+        "shed_declare": "اختر {suit}",
+        "shed_draw_card": "اسحب",
+        "shed_take": "خذ الكومة",
+        "shed_pass": "مرّر",
+        "shed_ready": "جاهز",
+        "shed_place": "{name} · المركز {place}",
+        "shed_demand": "اطلب {rank}",
+        "shed_revolution": "ثورة · انعكاس الرتب",
+        "shed_opening": "ابدأ بـ 3♠"
+      }
+    },
+    "de": {
+      "display_name": "Präsident (Duell)",
+      "short_description": "Präsident, das klassische Kletter-Kartenspiel für zwei Spieler. Eröffne mit Kombinationen aus einem Rang, antworte mit derselben Anzahl höherer Karten — die 2 ist die höchste — oder passe, und werde als Erster alle Karten los.",
+      "game_logic_rules": "Präsident ist ein Kletter- und Ablegespiel für zwei Spieler mit einem Standarddeck von 52 Karten. Das ganze Deck wird ausgeteilt, 26 Karten pro Spieler. Die Ränge steigen von der 3 (niedrigste) über 4, 5, 6, 7, 8, 9, 10, Bube, Dame, König, Ass bis zur 2 (höchste); Farben zählen nie, außer dass die Kreuz-3 das Spiel eröffnet. Der Spieler mit der Kreuz-3 eröffnet die erste Kombination, und dieses erste Spiel muss die Kreuz-3 enthalten. Eine Kombination besteht aus 1, 2, 3 oder 4 Karten eines einzigen Rangs. Wurde eine Kombination gespielt, muss der andere Spieler entweder dieselbe Anzahl Karten eines einzigen höheren Rangs spielen oder passen; Passen ist auch erlaubt, wenn der Spieler den Stapel schlagen könnte. Passt ein Spieler, wird der Stapel abgeräumt, und der Spieler, der zuletzt gespielt hat, eröffnet eine neue Kombination beliebiger Größe. Wer eröffnet, darf nicht passen: Er muss eine Kombination spielen. Wer zuerst alle Karten los ist, gewinnt den Pot. Diese Version ist eine einzige Hand: keine Präsidenten- und Bettler-Rollen, kein Kartentausch zwischen den Händen und keine Sonderzüge wie Bomben oder Aussetzer.",
+      "game_ui_rules": "Ein Kartentisch mit dem aktuellen Stapel in der Mitte, gezeigt als offene Karten, dazu ein Hinweis, wenn der Stapel leer ist und eine neue Kombination eröffnet werden muss. Ihre Hand läuft unten entlang, gruppiert nach Rang in gestrichelten Gruppen; in Ihrem Zug tippen Sie Karten eines Rangs an, um eine Kombination zu wählen (gewählte Karten heben sich ab und werden umrandet), und drücken dann Auswahl spielen, um sie zu spielen. Eine Passen-Schaltfläche wird angeboten, wann immer Sie auf eine Kombination antworten; sie ist ausgeblendet, während Sie eröffnen. Die Kartenanzahl des Gegners und Ihre eigene werden angezeigt, und eine Statuszeile erzählt den letzten Zug oder Pass, wer dran ist und das Endergebnis. Beim Eröffnungszug erinnert der Statusbereich den Eröffner daran, dass das Spiel die Kreuz-3 enthalten muss.",
+      "tutorial_strings": {
+        "How to play": "So wird gespielt",
+        "On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.": "In Ihrem Zug schlagen Sie entweder den Stapel — spielen Sie dieselbe Anzahl Karten, alle eines höheren Rangs — oder passen. Die Ränge steigen von der 3 bis zur 2, der höchsten.",
+        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "Passen Sie, wird der Stapel abgeräumt und der Spieler, der zuletzt gespielt hat, eröffnet eine neue Kombination beliebiger Größe. Der Besitzer der Kreuz-3 eröffnet das Spiel mit ihr. Wer zuerst alle Karten los ist, gewinnt."
+      },
+      "client_strings": {
+        "cards": "{count} Karten",
+        "opening_hint": "Das Eröffnungsspiel muss die Kreuz-3 enthalten.",
+        "over": "Das Spiel ist vorbei.",
+        "pass_button": "Passen",
+        "passed": "{name} passte.",
+        "pile_empty": "Der Stapel ist leer — eröffne mit einer beliebigen Kombination.",
+        "pile_label": "Auf dem Stapel",
+        "play_button": "Auswahl spielen",
+        "played": "{name} spielte {cards}.",
+        "player_line": "{name}",
+        "player_line_you": "{name} — du",
+        "replay": "Zug {index} von {total} · nur ansehen",
+        "select_hint": "Tippe Karten eines Rangs an, um sie auszuwählen.",
+        "server_a_combination_is_one_rank_only": "eine Kombination hat nur einen Rang",
+        "server_not_your_turn": "du bist nicht dran",
+        "server_play_the_same_number_of_cards": "spiele dieselbe Anzahl Karten",
+        "server_send_a_play_or_pass_move": "sende einen Spiel- oder Pass-Zug",
+        "server_that_card_is_not_in_your_hand": "diese Karte ist nicht in deiner Hand",
+        "server_that_combination_does_not_beat_the_pile": "diese Kombination schlägt den Stapel nicht",
+        "server_the_first_play_must_include_the_3_of_clubs": "das erste Spiel muss die Kreuz-3 enthalten",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "server_you_must_lead_a_combination": "du musst eine Kombination eröffnen",
+        "title": "Präsident (Duell)",
+        "waiting_for": "Warten auf {names}.",
+        "waiting_platform": "Warten auf die Plattform…",
+        "wins": "{name} gewinnt!",
+        "your_hand_label": "Deine Hand",
+        "your_move": "Du bist dran, {name}.",
+        "shed_turn": "Du bist dran",
+        "shed_wait": "Warte auf {name}",
+        "shed_draw": "Unentschieden",
+        "shed_pile": "Ablagestapel",
+        "shed_empty": "Der Stapel ist leer",
+        "shed_stock": "Vorrat · {count}",
+        "shed_suit": "Farbe · {suit}",
+        "shed_hand": "Deine Hand",
+        "shed_previous": "Vorherige Karten",
+        "shed_next": "Weitere Karten",
+        "shed_reset": "Auswahl löschen",
+        "shed_play": "Auswahl spielen ({count})",
+        "shed_declare": "{suit} wählen",
+        "shed_draw_card": "Ziehen",
+        "shed_take": "Stapel aufnehmen",
+        "shed_pass": "Passen",
+        "shed_ready": "Bereit",
+        "shed_place": "{name} · Platz {place}",
+        "shed_demand": "{rank} fordern",
+        "shed_revolution": "Revolution · Ränge umgekehrt",
+        "shed_opening": "Mit 3♠ eröffnen"
+      }
+    },
+    "es": {
+      "display_name": "Presidente (Duelo)",
+      "short_description": "Presidente, el clásico juego de escalada para dos jugadores. Abre con combinaciones de un solo valor, responde con la misma cantidad de cartas más altas — los 2 son lo más alto — o pasa, y sé el primero en quedarte sin cartas.",
+      "game_logic_rules": "Presidente es un juego de escalada y descarte para dos jugadores con una baraja estándar de 52 cartas. Se reparte toda la baraja, 26 cartas para cada uno. Los valores suben desde el 3 (el más bajo) pasando por 4, 5, 6, 7, 8, 9, 10, J, Q, K, A hasta el 2 (el más alto); los palos nunca importan, excepto que el 3 de tréboles abre el juego. El jugador que tiene el 3 de tréboles abre la primera combinación, y esa primera jugada debe incluir el 3 de tréboles. Una combinación es 1, 2, 3 o 4 cartas de un mismo valor. Una vez jugada una combinación, el otro jugador debe jugar la misma cantidad de cartas de un único valor más alto o pasar; pasar está permitido incluso cuando el jugador podría superar la pila. Cuando un jugador pasa, la pila se retira y el jugador que hizo la última jugada abre una nueva combinación del tamaño que quiera. Quien abre no puede pasar: debe jugar una combinación. El primer jugador que se quede sin cartas gana el bote. Esta versión es una sola mano: no hay roles de Presidente y Mendigo, ni intercambio de cartas entre manos, ni jugadas especiales como bombas o saltos.",
+      "game_ui_rules": "Una mesa de cartas con la pila actual en el centro, mostrada como cartas boca arriba, y un aviso cuando la pila está vacía y hay que abrir una nueva combinación. Tu mano se extiende en la parte inferior, agrupada por valor en grupos punteados; en tu turno, toca cartas de un mismo valor para seleccionar una combinación (las cartas elegidas se levantan y se rodean), y luego pulsa Jugar selección para jugarlas. Se ofrece un botón de pasar siempre que estés respondiendo a una combinación; se oculta mientras abres tú. Se muestran la cantidad de cartas del oponente y la tuya, y una línea de estado narra la última jugada o pase, de quién es el turno y el resultado final. En la jugada inicial, la zona de estado recuerda a quien abre que la jugada debe incluir el 3 de tréboles.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.": "En tu turno, supera la pila — juega la misma cantidad de cartas, todas de un valor más alto — o pasa. Los valores suben del 3 al 2, el más alto.",
+        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "Cuando pasas, la pila se retira y el último jugador que jugó abre una combinación nueva del tamaño que quiera. Quien tiene el 3 de tréboles abre el juego con él. Gana quien primero se quede sin cartas."
+      },
+      "client_strings": {
+        "cards": "{count} cartas",
+        "opening_hint": "La jugada inicial debe incluir el 3 de tréboles.",
+        "over": "La partida terminó.",
+        "pass_button": "Pasar",
+        "passed": "{name} pasó.",
+        "pile_empty": "La pila está vacía — abre con cualquier combinación.",
+        "pile_label": "En la pila",
+        "play_button": "Jugar selección",
+        "played": "{name} jugó {cards}.",
+        "player_line": "{name}",
+        "player_line_you": "{name} — tú",
+        "replay": "Viendo la jugada {index} de {total} · solo lectura",
+        "select_hint": "Toca cartas de un mismo valor para seleccionarlas.",
+        "server_a_combination_is_one_rank_only": "una combinación es de un solo valor",
+        "server_not_your_turn": "no es tu turno",
+        "server_play_the_same_number_of_cards": "juega la misma cantidad de cartas",
+        "server_send_a_play_or_pass_move": "envía una jugada de jugar o pasar",
+        "server_that_card_is_not_in_your_hand": "esa carta no está en tu mano",
+        "server_that_combination_does_not_beat_the_pile": "esa combinación no supera la pila",
+        "server_the_first_play_must_include_the_3_of_clubs": "la primera jugada debe incluir el 3 de tréboles",
+        "server_the_game_is_over": "la partida terminó",
+        "server_you_must_lead_a_combination": "debes abrir con una combinación",
+        "title": "Presidente (Duelo)",
+        "waiting_for": "Esperando a {names}.",
+        "waiting_platform": "Esperando a la plataforma…",
+        "wins": "¡{name} gana!",
+        "your_hand_label": "Tu mano",
+        "your_move": "Tu turno, {name}.",
+        "shed_turn": "Tu turno",
+        "shed_wait": "Esperando a {name}",
+        "shed_draw": "Empate",
+        "shed_pile": "Pila de juego",
+        "shed_empty": "La pila está vacía",
+        "shed_stock": "Mazo · {count}",
+        "shed_suit": "Palo · {suit}",
+        "shed_hand": "Tu mano",
+        "shed_previous": "Cartas anteriores",
+        "shed_next": "Más cartas",
+        "shed_reset": "Borrar selección",
+        "shed_play": "Jugar selección ({count})",
+        "shed_declare": "Elegir {suit}",
+        "shed_draw_card": "Robar",
+        "shed_take": "Recoger la pila",
+        "shed_pass": "Pasar",
+        "shed_ready": "Listo",
+        "shed_place": "{name} · {place}.º",
+        "shed_demand": "Pedir {rank}",
+        "shed_revolution": "Revolución · rangos invertidos",
+        "shed_opening": "Abre con el 3♠"
+      }
+    },
+    "fr": {
+      "display_name": "Président (Duel)",
+      "short_description": "Président, le classique jeu grimpant pour deux joueurs. Ouvrez avec des combinaisons d'un seul rang, répondez avec le même nombre de cartes plus fortes — les 2 sont les plus fortes — ou passez, et soyez le premier à vider votre main.",
+      "game_logic_rules": "Président est un jeu de cartes grimpant et de défausse pour deux joueurs avec un jeu standard de 52 cartes. Tout le jeu est distribué, 26 cartes chacun. Les rangs montent du 3 (le plus bas) en passant par 4, 5, 6, 7, 8, 9, 10, V, D, R, A jusqu'au 2 (le plus haut) ; les couleurs ne comptent jamais, sauf que le 3 de trèfle ouvre la partie. Le joueur qui détient le 3 de trèfle mène la première combinaison, et ce premier jeu doit inclure le 3 de trèfle. Une combinaison compte 1, 2, 3 ou 4 cartes d'un seul rang. Une fois une combinaison menée, l'autre joueur doit soit jouer le même nombre de cartes d'un seul rang supérieur, soit passer ; passer est permis même quand le joueur pourrait battre la pile. Quand un joueur passe, la pile est dégagée et le joueur qui a fait le dernier jeu mène une nouvelle combinaison de la taille qu'il veut. Un joueur qui mène ne peut pas passer : il doit jouer une combinaison. Le premier joueur à vider sa main gagne le pot. Cette version se joue en une seule manche : pas de rôles de Président et de Trouduc, pas d'échange de cartes entre les mains, et pas de jeux spéciaux comme les bombes ou les sauts.",
+      "game_ui_rules": "Une table de cartes avec la pile en cours au centre, montrée en cartes face visible, plus une note quand la pile est vide et qu'une nouvelle combinaison doit être menée. Votre main s'étale en bas, groupée par rang dans des groupes en pointillés ; à votre tour, touchez des cartes d'un même rang pour choisir une combinaison (les cartes choisies se soulèvent et sont entourées), puis appuyez sur Jouer la sélection pour les jouer. Un bouton Passer est proposé chaque fois que vous répondez à une combinaison ; il est masqué quand c'est vous qui menez. Le nombre de cartes de l'adversaire et le vôtre sont affichés, et une ligne de statut raconte le dernier jeu ou la dernière passe, à qui le tour et le résultat final. Au premier coup, la zone de statut rappelle au meneur que le jeu doit inclure le 3 de trèfle.",
+      "tutorial_strings": {
+        "How to play": "Comment jouer",
+        "On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.": "À votre tour, battez la pile — jouez le même nombre de cartes, toutes d'un rang supérieur — ou passez. Les rangs montent du 3 jusqu'au 2, le plus fort.",
+        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "Quand vous passez, la pile est dégagée et le dernier joueur à avoir joué mène une nouvelle combinaison de la taille qu'il veut. Le détenteur du 3 de trèfle ouvre la partie avec. Videz votre main en premier pour gagner."
+      },
+      "client_strings": {
+        "cards": "{count} cartes",
+        "opening_hint": "Le jeu d'ouverture doit inclure le 3 de trèfle.",
+        "over": "La partie est terminée.",
+        "pass_button": "Passer",
+        "passed": "{name} a passé.",
+        "pile_empty": "La pile est vide — ouvrez avec n'importe quelle combinaison.",
+        "pile_label": "Sur la pile",
+        "play_button": "Jouer la sélection",
+        "played": "{name} a joué {cards}.",
+        "player_line": "{name}",
+        "player_line_you": "{name} — vous",
+        "replay": "Coup {index} sur {total} · lecture seule",
+        "select_hint": "Touchez des cartes d'un même rang pour les sélectionner.",
+        "server_a_combination_is_one_rank_only": "une combinaison n'a qu'un seul rang",
+        "server_not_your_turn": "ce n'est pas votre tour",
+        "server_play_the_same_number_of_cards": "jouez le même nombre de cartes",
+        "server_send_a_play_or_pass_move": "envoyez un coup jouer ou passer",
+        "server_that_card_is_not_in_your_hand": "cette carte n'est pas dans votre main",
+        "server_that_combination_does_not_beat_the_pile": "cette combinaison ne bat pas la pile",
+        "server_the_first_play_must_include_the_3_of_clubs": "le premier jeu doit inclure le 3 de trèfle",
+        "server_the_game_is_over": "la partie est terminée",
+        "server_you_must_lead_a_combination": "vous devez ouvrir avec une combinaison",
+        "title": "Président (Duel)",
+        "waiting_for": "En attente de {names}.",
+        "waiting_platform": "En attente de la plateforme…",
+        "wins": "{name} gagne !",
+        "your_hand_label": "Votre main",
+        "your_move": "À vous, {name}.",
+        "shed_turn": "À vous",
+        "shed_wait": "En attente de {name}",
+        "shed_draw": "Match nul",
+        "shed_pile": "Pile de jeu",
+        "shed_empty": "La pile est vide",
+        "shed_stock": "Pioche · {count}",
+        "shed_suit": "Couleur · {suit}",
+        "shed_hand": "Votre main",
+        "shed_previous": "Cartes précédentes",
+        "shed_next": "Autres cartes",
+        "shed_reset": "Effacer la sélection",
+        "shed_play": "Jouer la sélection ({count})",
+        "shed_declare": "Choisir {suit}",
+        "shed_draw_card": "Piocher",
+        "shed_take": "Ramasser la pile",
+        "shed_pass": "Passer",
+        "shed_ready": "Prêt",
+        "shed_place": "{name} · nº {place}",
+        "shed_demand": "Demander {rank}",
+        "shed_revolution": "Révolution · rangs inversés",
+        "shed_opening": "Ouvrez avec le 3♠"
+      }
+    },
+    "hi": {
+      "display_name": "प्रेसिडेंट (मुकाबला)",
+      "short_description": "प्रेज़िडेंट, दो खिलाड़ियों के लिए क्लासिक चढ़ाई वाला खेल। एक ही रैंक के संयोजन से शुरुआत करें, उतनी ही संख्या के ऊँचे पत्तों से जवाब दें — 2 सबसे ऊँचा है — या पास करें, और सबसे पहले अपने सारे पत्ते खत्म करें।",
+      "game_logic_rules": "प्रेज़िडेंट दो खिलाड़ियों का चढ़ाई और पत्ते निकालने वाला खेल है, जो 52 पत्तों की मानक गड्डी से खेला जाता है। पूरी गड्डी बाँटी जाती है, हर खिलाड़ी को 26 पत्ते। रैंक 3 (सबसे निचला) से बढ़कर 4, 5, 6, 7, 8, 9, 10, J, Q, K, A होते हुए 2 (सबसे ऊँचा) तक जाते हैं; रंग कभी मायने नहीं रखते, सिवाय इसके कि चिड़ी का 3 खेल खोलता है। चिड़ी का 3 रखने वाला खिलाड़ी पहला संयोजन खोलता है, और उस पहले खेल में चिड़ी का 3 शामिल होना चाहिए। संयोजन एक ही रैंक के 1, 2, 3 या 4 पत्ते होते हैं। संयोजन खुलने के बाद, दूसरे खिलाड़ी को या तो एक ही ऊँचे रैंक के उतनी ही संख्या के पत्ते खेलने होंगे या पास करना होगा; पास करना तब भी अनुमति है जब खिलाड़ी ढेर को हरा सकता हो। जब कोई खिलाड़ी पास करता है, तो ढेर साफ हो जाता है और जिसने आखिरी खेल खेला था वह किसी भी आकार का नया संयोजन खोलता है। खोलने वाला पास नहीं कर सकता: उसे संयोजन खेलना होगा। जो खिलाड़ी सबसे पहले अपने सारे पत्ते खत्म करता है, वह पॉट जीतता है। यह संस्करण एक ही हाथ है: इसमें प्रेज़िडेंट और भिखारी की भूमिकाएँ नहीं हैं, हाथों के बीच पत्तों का आदान-प्रदान नहीं होता, और बम या स्किप जैसी विशेष चालें नहीं हैं।",
+      "game_ui_rules": "एक पत्तों की मेज़, जिसके बीच में वर्तमान ढेर है जो खुले पत्तों के रूप में दिखता है, और जब ढेर खाली हो तथा नया संयोजन खोलना हो तो एक सूचना दिखती है। आपके पत्ते नीचे की ओर चलते हैं, रैंक के अनुसार डैश वाले समूहों में बँटे हुए; अपनी बारी पर, एक संयोजन चुनने के लिए एक ही रैंक के पत्ते छुएँ (चुने हुए पत्ते ऊपर उठते हैं और उनके चारों ओर रेखा बनती है), फिर उन्हें खेलने के लिए चुने हुए खेलें दबाएँ। जब भी आप किसी संयोजन का जवाब दे रहे हों तो पास बटन पेश किया जाता है; जब आप खोल रहे हों तो यह छिपा रहता है। प्रतिद्वंद्वी के पत्तों की संख्या और आपकी अपनी संख्या दिखाई जाती है, और एक स्थिति-पंक्ति आखिरी खेल या पास, किसकी बारी है और अंतिम परिणाम बताती है। शुरुआती चाल पर, स्थिति-क्षेत्र खोलने वाले को याद दिलाता है कि खेल में चिड़ी का 3 शामिल होना चाहिए।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.": "अपनी बारी पर, ढेर को हराएँ — उतनी ही संख्या में पत्ते खेलें, सभी एक ही ऊँचे रैंक के — या पास करें। रैंक 3 से बढ़कर सबसे ऊँचे 2 तक जाते हैं।",
+        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "जब आप पास करते हैं, तो ढेर साफ हो जाता है और आखिरी खेल खेलने वाला खिलाड़ी किसी भी आकार का नया संयोजन खोलता है। चिड़ी का 3 रखने वाला उसी से खेल खोलता है। सबसे पहले अपने सारे पत्ते खत्म करके जीतें।"
+      },
+      "client_strings": {
+        "cards": "{count} पत्ते",
+        "opening_hint": "शुरुआती खेल में चिड़ी का 3 शामिल होना चाहिए।",
+        "over": "मैच समाप्त।",
+        "pass_button": "पास",
+        "passed": "{name} ने पास किया।",
+        "pile_empty": "ढेर खाली है — कोई भी संयोजन खोलें।",
+        "pile_label": "ढेर पर",
+        "play_button": "चुने हुए खेलें",
+        "played": "{name} ने {cards} खेले।",
+        "player_line": "{name}",
+        "player_line_you": "{name} — आप",
+        "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ें",
+        "select_hint": "एक ही रैंक के पत्ते चुनने के लिए उन्हें छुएँ।",
+        "server_a_combination_is_one_rank_only": "संयोजन केवल एक ही रैंक का होता है",
+        "server_not_your_turn": "आपकी बारी नहीं है",
+        "server_play_the_same_number_of_cards": "उतनी ही संख्या में पत्ते खेलें",
+        "server_send_a_play_or_pass_move": "खेलने या पास का चाल भेजें",
+        "server_that_card_is_not_in_your_hand": "वह पत्ता आपके हाथ में नहीं है",
+        "server_that_combination_does_not_beat_the_pile": "वह संयोजन ढेर को नहीं हरा सकता",
+        "server_the_first_play_must_include_the_3_of_clubs": "पहले खेल में चिड़ी का 3 शामिल होना चाहिए",
+        "server_the_game_is_over": "खेल समाप्त है",
+        "server_you_must_lead_a_combination": "आपको संयोजन खोलना होगा",
+        "title": "प्रेसिडेंट (मुकाबला)",
+        "waiting_for": "{names} की प्रतीक्षा।",
+        "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा…",
+        "wins": "{name} जीत गया!",
+        "your_hand_label": "आपके पत्ते",
+        "your_move": "{name}, आपकी बारी।",
+        "shed_turn": "आपकी बारी",
+        "shed_wait": "{name} की प्रतीक्षा",
+        "shed_draw": "ड्रॉ",
+        "shed_pile": "खेल का ढेर",
+        "shed_empty": "ढेर खाली है",
+        "shed_stock": "स्टॉक · {count}",
+        "shed_suit": "सूट · {suit}",
+        "shed_hand": "आपके पत्ते",
+        "shed_previous": "पिछले पत्ते",
+        "shed_next": "और पत्ते",
+        "shed_reset": "चयन हटाएँ",
+        "shed_play": "चयन खेलें ({count})",
+        "shed_declare": "{suit} चुनें",
+        "shed_draw_card": "पत्ता लें",
+        "shed_take": "ढेर उठाएँ",
+        "shed_pass": "पास",
+        "shed_ready": "तैयार",
+        "shed_place": "{name} · स्थान {place}",
+        "shed_demand": "{rank} माँगें",
+        "shed_revolution": "क्रांति · रैंक उलटे हैं",
+        "shed_opening": "3♠ से शुरू करें"
+      }
+    },
+    "pt": {
+      "display_name": "Presidente (Duelo)",
+      "short_description": "Presidente, o clássico jogo de escalada para dois jogadores. Abra com combinações de um só valor, responda com a mesma quantidade de cartas mais altas — os 2 são os mais altos — ou passe, e seja o primeiro a ficar sem cartas.",
+      "game_logic_rules": "Presidente é um jogo de escalada e descarte para dois jogadores com um baralho padrão de 52 cartas. Todo o baralho é distribuído, 26 cartas para cada um. Os valores sobem do 3 (o mais baixo) passando por 4, 5, 6, 7, 8, 9, 10, J, Q, K, A até o 2 (o mais alto); os naipes nunca importam, exceto que o 3 de paus abre o jogo. O jogador com o 3 de paus abre a primeira combinação, e essa primeira jogada deve incluir o 3 de paus. Uma combinação é 1, 2, 3 ou 4 cartas de um único valor. Uma vez aberta uma combinação, o outro jogador deve jogar a mesma quantidade de cartas de um único valor mais alto ou passar; passar é permitido mesmo quando o jogador poderia superar a pilha. Quando um jogador passa, a pilha é retirada e o jogador que fez a última jogada abre uma nova combinação do tamanho que quiser. Quem abre não pode passar: deve jogar uma combinação. O primeiro jogador a ficar sem cartas ganha o pote. Esta versão é uma única mão: sem papéis de Presidente e Mendigo, sem troca de cartas entre as mãos e sem jogadas especiais como bombas ou pulos.",
+      "game_ui_rules": "Uma mesa de cartas com a pilha atual no centro, mostrada como cartas viradas para cima, e um aviso quando a pilha está vazia e uma nova combinação precisa ser aberta. Sua mão fica na parte inferior, agrupada por valor em grupos tracejados; na sua vez, toque em cartas de um mesmo valor para selecionar uma combinação (as cartas escolhidas sobem e ganham contorno) e depois pressione Jogar seleção para jogá-las. Um botão Passar é oferecido sempre que você está respondendo a uma combinação; ele fica oculto enquanto você abre. A quantidade de cartas do oponente e a sua são mostradas, e uma linha de status narra a última jogada ou passe, de quem é a vez e o resultado final. Na jogada inicial, a área de status lembra a quem abre que a jogada deve incluir o 3 de paus.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.": "Na sua vez, supere a pilha — jogue a mesma quantidade de cartas, todas de um valor mais alto — ou passe. Os valores sobem do 3 até o 2, o mais alto.",
+        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "Quando você passa, a pilha é retirada e o último jogador que jogou abre uma nova combinação do tamanho que quiser. Quem tem o 3 de paus abre o jogo com ele. Fique sem cartas primeiro para vencer."
+      },
+      "client_strings": {
+        "cards": "{count} cartas",
+        "opening_hint": "A jogada inicial deve incluir o 3 de paus.",
+        "over": "A partida acabou.",
+        "pass_button": "Passar",
+        "passed": "{name} passou.",
+        "pile_empty": "A pilha está vazia — abra com qualquer combinação.",
+        "pile_label": "Na pilha",
+        "play_button": "Jogar seleção",
+        "played": "{name} jogou {cards}.",
+        "player_line": "{name}",
+        "player_line_you": "{name} — você",
+        "replay": "Vendo a jogada {index} de {total} · somente leitura",
+        "select_hint": "Toque em cartas de um mesmo valor para selecioná-las.",
+        "server_a_combination_is_one_rank_only": "uma combinação é de um só valor",
+        "server_not_your_turn": "não é a sua vez",
+        "server_play_the_same_number_of_cards": "jogue a mesma quantidade de cartas",
+        "server_send_a_play_or_pass_move": "envie uma jogada de jogar ou passar",
+        "server_that_card_is_not_in_your_hand": "essa carta não está na sua mão",
+        "server_that_combination_does_not_beat_the_pile": "essa combinação não supera a pilha",
+        "server_the_first_play_must_include_the_3_of_clubs": "a primeira jogada deve incluir o 3 de paus",
+        "server_the_game_is_over": "a partida acabou",
+        "server_you_must_lead_a_combination": "você deve abrir com uma combinação",
+        "title": "Presidente (Duelo)",
+        "waiting_for": "Aguardando {names}.",
+        "waiting_platform": "Aguardando a plataforma…",
+        "wins": "{name} vence!",
+        "your_hand_label": "Sua mão",
+        "your_move": "Sua vez, {name}.",
+        "shed_turn": "Sua vez",
+        "shed_wait": "Esperando {name}",
+        "shed_draw": "Empate",
+        "shed_pile": "Pilha de jogo",
+        "shed_empty": "A pilha está vazia",
+        "shed_stock": "Monte · {count}",
+        "shed_suit": "Naipe · {suit}",
+        "shed_hand": "Sua mão",
+        "shed_previous": "Cartas anteriores",
+        "shed_next": "Mais cartas",
+        "shed_reset": "Limpar seleção",
+        "shed_play": "Jogar seleção ({count})",
+        "shed_declare": "Escolher {suit}",
+        "shed_draw_card": "Comprar",
+        "shed_take": "Pegar a pilha",
+        "shed_pass": "Passar",
+        "shed_ready": "Pronto",
+        "shed_place": "{name} · {place}.º",
+        "shed_demand": "Pedir {rank}",
+        "shed_revolution": "Revolução · ordem invertida",
+        "shed_opening": "Comece com o 3♠"
+      }
+    },
+    "zh": {
+      "display_name": "总统（双人）",
+      "short_description": "总统，经典的双人爬高牌戏。领出单一等级的组合，用相同数量的更高牌回应——2 最大——或过牌，率先打完所有牌获胜。",
+      "game_logic_rules": "总统是一款双人爬高与出牌游戏，使用一副标准的 52 张牌。整副牌全部发出，每人 26 张。等级从 3（最小）依次上升，经 4、5、6、7、8、9、10、J、Q、K、A 到 2（最大）；花色从不重要，只有梅花 3 例外，它开启牌局。持有梅花 3 的玩家领出第一个组合，且第一次出牌必须包含梅花 3。一个组合是同一等级的 1、2、3 或 4 张牌。组合被领出后，另一位玩家必须打出相同数量、单一更高等级的牌，或者过牌；即使能大过牌堆也可以过牌。当一名玩家过牌时，牌堆清空，由打出最后一手牌的玩家领出任意大小的新组合。领出者不能过牌：必须打出一个组合。先打完所有牌的玩家赢得奖池。本版本只打一局：没有总统与乞丐的角色，没有手牌交换，也没有炸弹、跳过等特殊玩法。",
+      "game_ui_rules": "一张牌桌，中间是当前的牌堆，以正面朝上的牌显示；牌堆为空、需要领出新组合时会有提示。你的手牌沿底部排列，按等级用虚线分组；在你的回合，点击同一等级的牌来选择组合（选中的牌会抬起并描边），然后点“打出所选”出牌。每当你回应一个组合时都会提供“过”按钮；当你领出时该按钮隐藏。对手和你的牌数都会显示，状态行会叙述上一手出牌或过牌、轮到谁以及最终结果。在开局一手，状态区会提醒领出者：出牌必须包含梅花 3。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.": "轮到你时，要么大过牌堆——打出相同数量、全部为更高等级的牌——要么过牌。等级从 3 一直上升到最大的 2。",
+        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "当你过牌时，牌堆清空，由最后出牌的玩家领出任意大小的新组合。持有梅花 3 的玩家用它开局。先打完所有牌者获胜。"
+      },
+      "client_strings": {
+        "cards": "{count} 张牌",
+        "opening_hint": "首次出牌必须包含梅花 3。",
+        "over": "对局结束。",
+        "pass_button": "过",
+        "passed": "{name} 过牌。",
+        "pile_empty": "牌堆为空 — 可任意领出组合。",
+        "pile_label": "牌堆上",
+        "play_button": "打出所选",
+        "played": "{name} 打出了 {cards}。",
+        "player_line": "{name}",
+        "player_line_you": "{name} — 你",
+        "replay": "查看第 {index} 步，共 {total} 步 · 只读",
+        "select_hint": "点选手牌中同一点数的牌。",
+        "server_a_combination_is_one_rank_only": "一个组合只能是同一个点数",
+        "server_not_your_turn": "还没轮到你",
+        "server_play_the_same_number_of_cards": "请打出相同数量的牌",
+        "server_send_a_play_or_pass_move": "请发送出牌或过牌的动作",
+        "server_that_card_is_not_in_your_hand": "那张牌不在你的手里",
+        "server_that_combination_does_not_beat_the_pile": "这个组合大不过牌堆",
+        "server_the_first_play_must_include_the_3_of_clubs": "首次出牌必须包含梅花 3",
+        "server_the_game_is_over": "对局已结束",
+        "server_you_must_lead_a_combination": "你必须领出一个组合",
+        "title": "总统（双人）",
+        "waiting_for": "等待 {names}。",
+        "waiting_platform": "等待平台…",
+        "wins": "{name} 获胜！",
+        "your_hand_label": "你的手牌",
+        "your_move": "{name}，轮到你了。",
+        "shed_turn": "轮到你",
+        "shed_wait": "等待 {name}",
+        "shed_draw": "平局",
+        "shed_pile": "出牌堆",
+        "shed_empty": "牌堆为空",
+        "shed_stock": "牌库 · {count}",
+        "shed_suit": "花色 · {suit}",
+        "shed_hand": "你的手牌",
+        "shed_previous": "上一页手牌",
+        "shed_next": "更多手牌",
+        "shed_reset": "清除选择",
+        "shed_play": "打出所选牌（{count}）",
+        "shed_declare": "选择 {suit}",
+        "shed_draw_card": "摸牌",
+        "shed_take": "收走牌堆",
+        "shed_pass": "跳过",
+        "shed_ready": "准备好了",
+        "shed_place": "{name} · 第{place}名",
+        "shed_demand": "要求 {rank}",
+        "shed_revolution": "革命 · 牌序反转",
+        "shed_opening": "首轮须出 3♠"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-president_duel",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 624,
+      "height": 528
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 624,
+        "height": 528,
+        "color": "#203c3b",
+        "line_color": "#355c58"
+      },
+      {
+        "id": "field",
+        "kind": "zone",
+        "x": 12,
+        "y": 148,
+        "width": 600,
+        "height": 155,
+        "color": "#294b47",
+        "line_color": "#41655c"
+      }
+    ],
+    "piece_types": {
+      "quiet": {
+        "shape": "rect",
+        "width": 68,
+        "height": 72,
+        "color": "#54736b"
+      },
+      "available": {
+        "shape": "rect",
+        "width": 68,
+        "height": 72,
+        "color": "#9adacd"
+      },
+      "selected": {
+        "shape": "rect",
+        "width": 68,
+        "height": 72,
+        "color": "#ffca6d"
+      },
+      "red": {
+        "shape": "rect",
+        "width": 61,
+        "height": 65,
+        "color": "#f5ead7",
+        "font_size": 25,
+        "text_color": "#ab394a"
+      },
+      "dark": {
+        "shape": "rect",
+        "width": 61,
+        "height": 65,
+        "color": "#f5ead7",
+        "font_size": 25,
+        "text_color": "#253d43"
+      }
+    },
+    "strings": {
+      "title": "President (Duel)",
+      "waiting_platform": "Waiting for the platform…",
+      "replay": "Viewing move {index} of {total} · read only",
+      "your_move": "Your move, {name}.",
+      "waiting_for": "Waiting for {names}.",
+      "wins": "{name} wins!",
+      "over": "The match is over.",
+      "played": "{name} played {cards}.",
+      "passed": "{name} passed.",
+      "pile_label": "On the pile",
+      "pile_empty": "The pile is empty — lead any combination.",
+      "your_hand_label": "Your hand",
+      "cards": "{count} cards",
+      "play_button": "Play selected",
+      "pass_button": "Pass",
+      "select_hint": "Tap cards of one rank to select them.",
+      "opening_hint": "The opening play must include the 3 of clubs.",
+      "player_line": "{name}",
+      "player_line_you": "{name} — you",
+      "server_send_a_play_or_pass_move": "send a play or pass move",
+      "server_the_game_is_over": "the game is over",
+      "server_not_your_turn": "not your turn",
+      "server_you_must_lead_a_combination": "you must lead a combination",
+      "server_that_card_is_not_in_your_hand": "that card is not in your hand",
+      "server_a_combination_is_one_rank_only": "a combination is one rank only",
+      "server_play_the_same_number_of_cards": "play the same number of cards",
+      "server_that_combination_does_not_beat_the_pile": "that combination does not beat the pile",
+      "server_the_first_play_must_include_the_3_of_clubs": "the first play must include the 3 of clubs",
+      "shed_turn": "Your turn",
+      "shed_wait": "Waiting for {name}",
+      "shed_draw": "Draw",
+      "shed_pile": "Play pile",
+      "shed_empty": "The pile is empty",
+      "shed_stock": "Stock · {count}",
+      "shed_suit": "Suit · {suit}",
+      "shed_hand": "Your hand",
+      "shed_previous": "Previous cards",
+      "shed_next": "More cards",
+      "shed_reset": "Clear selection",
+      "shed_play": "Play selected ({count})",
+      "shed_declare": "Choose {suit}",
+      "shed_draw_card": "Draw",
+      "shed_take": "Take the pile",
+      "shed_pass": "Pass",
+      "shed_ready": "Ready",
+      "shed_place": "{name} · #{place}",
+      "shed_demand": "Demand {rank}",
+      "shed_revolution": "Revolution · ranks reversed",
+      "shed_opening": "Lead with the 3♠"
+    },
+    "ui_code": "const WORDS = {\"title\": \"President (Duel)\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"wins\": \"{name} wins!\", \"over\": \"The match is over.\", \"played\": \"{name} played {cards}.\", \"passed\": \"{name} passed.\", \"pile_label\": \"On the pile\", \"pile_empty\": \"The pile is empty — lead any combination.\", \"your_hand_label\": \"Your hand\", \"cards\": \"{count} cards\", \"play_button\": \"Play selected\", \"pass_button\": \"Pass\", \"select_hint\": \"Tap cards of one rank to select them.\", \"opening_hint\": \"The opening play must include the 3 of clubs.\", \"player_line\": \"{name}\", \"player_line_you\": \"{name} — you\", \"server_send_a_play_or_pass_move\": \"send a play or pass move\", \"server_the_game_is_over\": \"the game is over\", \"server_not_your_turn\": \"not your turn\", \"server_you_must_lead_a_combination\": \"you must lead a combination\", \"server_that_card_is_not_in_your_hand\": \"that card is not in your hand\", \"server_a_combination_is_one_rank_only\": \"a combination is one rank only\", \"server_play_the_same_number_of_cards\": \"play the same number of cards\", \"server_that_combination_does_not_beat_the_pile\": \"that combination does not beat the pile\", \"server_the_first_play_must_include_the_3_of_clubs\": \"the first play must include the 3 of clubs\", \"shed_turn\": \"Your turn\", \"shed_wait\": \"Waiting for {name}\", \"shed_draw\": \"Draw\", \"shed_pile\": \"Play pile\", \"shed_empty\": \"The pile is empty\", \"shed_stock\": \"Stock · {count}\", \"shed_suit\": \"Suit · {suit}\", \"shed_hand\": \"Your hand\", \"shed_previous\": \"Previous cards\", \"shed_next\": \"More cards\", \"shed_reset\": \"Clear selection\", \"shed_play\": \"Play selected ({count})\", \"shed_declare\": \"Choose {suit}\", \"shed_draw_card\": \"Draw\", \"shed_take\": \"Take the pile\", \"shed_pass\": \"Pass\", \"shed_ready\": \"Ready\", \"shed_place\": \"{name} · #{place}\", \"shed_demand\": \"Demand {rank}\", \"shed_revolution\": \"Revolution · ranks reversed\", \"shed_opening\": \"Lead with the 3♠\"};\n\nconst SUIT = {S:'♠', H:'♥', D:'♦', C:'♣'};\n\nfunction cardKey(card) {\n  if (card && typeof card === 'object') return (card.rank ?? card.r) + ':' + (card.suit ?? card.s);\n  return card;\n}\n\nfunction face(card) {\n  if (card === 'JK') return '★';\n  if (typeof card === 'string') return card.slice(0, -1) + SUIT[card.at(-1)];\n  if (card.s === 'SJ') return '★';\n  if (card.s === 'BJ') return '✦';\n  const rank = typeof card === 'number' ? card % 13 + 2 : card.rank ?? card.r;\n  const suit = typeof card === 'number' ? 'CDHS'[Math.floor(card / 13)] : card.s ?? 'SHDC'[card.suit];\n  return ({11:'J', 12:'Q', 13:'K', 14:'A',15:'2'}[rank] || rank) + SUIT[suit];\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => (strings[key] ?? key).replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0, 13).join(''));\n    const seat = state.acting_for_player_index;\n    const top = v.plays?.at(-1)?.cards ?? v.pile ?? [v.top ?? v.pile_top ?? v.discard_top].filter(c => c != null);\n    const hand = v.hand ?? [];\n    const turn = state.turn_of_player_indices?.[0] ?? v.seat ?? v.to_move ?? v.turnSeat;\n    const counts = v.counts ?? v.hand_counts;\n    const active = state.status === 'ongoing' && !state.replay && seat === turn;\n    const options = active ? v.portable_options : [];\n    const key = state.move_count + ':' + seat + ':' + state.replay;\n    let {page, picked, staged} = previous?.key === key ? previous : {page:0,picked:[],staged:null};\n    const left = seat ?? 0;\n    const row = v.rows?.[left] ?? [];\n    const other = 1 - left;\n    const cardIndices = new Map(hand.map((card, index) => [cardKey(card), index]));\n    const byMove = new Map(options.map(o => [o, Array.isArray(o.play) ? o.play :\n      (o.cards ?? []).map(card => cardIndices.get(cardKey(card)))]));\n    const group = o => byMove.get(o);\n    const includes = (a, b) => b.every(c => a.includes(c));\n    const matches = (a, b) => a.length === b.length && includes(a, b);\n    const maxPage = Math.max(0, Math.ceil(hand.length / 14) - 1);\n    page = Math.min(page, maxPage);\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const commands = new Map();\n    let move;\n    const tap = event?.type === 'tap' ? event.id : null;\n    if (tap === 'shed_previous') page = Math.max(0, page - 1);\n    if (tap === 'shed_next') page = Math.min(maxPage, page + 1);\n    if (tap === 'shed_reset') { picked = []; staged = null; }\n    const hit = /^shed_hand_(\\d+)$/.exec(tap ?? '');\n    if (active && hit) {\n      const index = Number(hit[1]);\n      const value = hand[index];\n      if (v.phase === 'setup' && v.rows && options.some(o => o.swap?.hand === index)) staged = index;\n      else if (options.some(o => o.play === index || (o.type === 'play' && o.card === value))) {\n        const plays = options.filter(o => o.play === index || (o.type === 'play' && o.card === value));\n        if (plays.length === 1) move = plays[0];\n        else staged = index;\n      } else if (picked.includes(index)) picked = picked.filter(i => i !== index);\n      else if (options.some(o => includes(group(o), [...picked,index]))) picked = [...picked,index];\n    }\n\n    const label = (id, text, x, y, font_size, color='#f9ecd9') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const button = (id, text, action) => {\n      scene.controls.push({id, label:text, kind:'button'});\n      if (action) commands.set(id, action);\n    };\n    const card = (id, value, x, y, enabled = false, selected = false, action = null) => {\n      if (value == null) return;\n      const position = {x,y};\n      const text = face(value);\n      const warm = text.endsWith('♥') || text.endsWith('♦');\n      const outline = selected ? 'selected' : enabled ? 'available' : 'quiet';\n      scene.pieces.push({id:'edge_'+id,type:outline,position,board:'main',actions:[]},\n        {id:'face_'+id,type:warm?'red':'dark',position,board:'main',text,actions:[]});\n      if (enabled) {\n        scene.targets.push({id, position, board:'main', color:'#00000000', aria_label:text,\n          hit_area:{x:-34,y:-36,width:68,height:72}});\n        if (action) commands.set(id, action);\n      }\n    };\n\n    label('title', t('title'), 24, 14, 32);\n    const winner = v.winner ?? v.matchWinner;\n    const status = state.status === 'over' ?\n      winner != null ? t(v.round ? 'wins_match' : 'wins',{name:names[winner]}) :\n      v.loser != null ? t('loser',{name:names[v.loser]}) : t('shed_draw') :\n      active ? t('shed_turn') : t('shed_wait',{name:names[turn] ?? ''});\n    label('status', status, 24, 55, 21, '#b0d7ca');\n    counts.forEach((count, i) => {\n      const place = v.places?.indexOf(i) ?? -1;\n      const line = place >= 0 ? t('shed_place',{name:names[i],place:place+1}) : names[i] + ' · ' + count + (v.scores ? ' · ' + v.scores[i] : '');\n      label('count_'+i, line, 24 + i%3*200, 97+Math.floor(i/3)*25, 16,\n        i === turn ? '#f6cc80' : '#dce9e2');\n    });\n\n    label('pile', t('shed_pile'), 24, 159, 20, '#f6cc80');\n    if (!top.length) label('empty', t('shed_empty'), 24, 198, 18, '#b0d7ca');\n    top.forEach((c,i) => card('pile_'+i, c, 56+i%8*74, 234+Math.floor(i/8)*78));\n    const stock = v.stock ?? v.stock_count;\n    if (stock != null) label('stock', t('shed_stock',{count:stock}), 445, 159, 16);\n    if (v.currentSuit != null || v.top_suit) {\n      const suit = SUIT[v.top_suit || 'SHDC'[v.currentSuit]];\n      label('suit', t('shed_suit',{suit}), 445, 190, 16, '#b0d7ca');\n    }\n    if (v.round) label('round', t('round_line',{round:v.round,target:v.target}), 24, 283, 17, '#f6cc80');\n    if (v.pending_draw) label('effect', t('pending_draw',{count:v.pending_draw}), 24, 283, 17, '#f6cc80');\n    else if (v.demand_rank) label('effect', t(v.demand_rank === 'any' ? 'demand_any_text' : 'demand_rank_text',\n      {rank:v.demand_rank}), 24, 283, 17, '#f6cc80');\n    else if (v.revolution) label('effect', t('shed_revolution'), 24, top.length > 8 ? 361 : 283, 17, '#f6cc80');\n    else if (v.rows && v.phase === 'setup' && active) label('effect', t('shed_swap'), 24, 273, 17, '#f6cc80');\n    else if (v.first_move && active) label('effect', t('shed_opening'), 24, 283, 17, '#f6cc80');\n    else if (v.opening && active) label('effect', t('opening_hint'), 24, 283, 17, '#f6cc80');\n\n    if (v.rows) {\n      label('row_a', seat != null ? t('your_row') : names[left], 24, 290, 17, '#b0d7ca');\n      label('row_b', seat != null ? t('opponent_row') : names[other], 318, 290, 17, '#b0d7ca');\n      for (const [i, stack] of row.entries()) {\n        const id = 'shed_row_'+i;\n        const option = options.find(o => o.swap ? o.swap.hand === staged && o.swap.up === i :\n          !hand.length && o.cards?.length === 1 && o.cards[0] === stack.top);\n        card(id, stack.top, 55+i*74, 353, Boolean(option), false, option);\n        if (stack.size) label('size_'+i, String(stack.size), 53+i*74, 391, 14);\n      }\n      for (const [i, stack] of v.rows[other].entries()) {\n        card('other_'+i, stack.top, 350+i*74, 353);\n        if (stack.size) label('other_size_'+i, String(stack.size), 348+i*74, 391, 14);\n      }\n    }\n\n    const handY = v.rows || top.length > 8 ? 425 : 338;\n    if (hand.length) label('hand', t('shed_hand'), 24, handY, 20, '#b0d7ca');\n    hand.slice(page*14, (page+1)*14).forEach((value,i) => {\n      const index = page*14+i;\n      const selected = staged === index || picked.includes(index);\n      const legal = options.some(o => o.play === index || (o.type === 'play' && o.card === value) ||\n        o.swap?.hand === index || includes(group(o), [...picked,index]));\n      card('shed_hand_'+index, value, 63+i%7*82, handY+59+Math.floor(i/7)*82, selected || legal, selected);\n    });\n    if (page > 0) button('shed_previous',t('shed_previous'));\n    if (page < maxPage) button('shed_next',t('shed_next'));\n    if (picked.length || staged != null) button('shed_reset',t('shed_reset'));\n    const selection = picked.length ? options.find(o => matches(group(o), picked)) : null;\n    if (selection) button('shed_play',t('shed_play',{count:picked.length}),selection);\n    options.forEach((o,i) => {\n      if (o.swap || o.cards || Array.isArray(o.play)) return;\n      if (o.suit != null || o.rank != null) {\n        if (o.play !== staged && o.card !== hand[staged]) return;\n        const symbol = SUIT[typeof o.suit === 'number' ? 'SHDC'[o.suit] : o.suit];\n        button('shed_option_'+i, o.rank != null ? t('shed_demand',{rank:o.rank === 'any' ? t('rank_any') : o.rank}) :\n          t('shed_declare',{suit:symbol}), o);\n      } else if (o.draw || o.type === 'draw') button('shed_option_'+i,t('shed_draw_card'),o);\n      else if (o.take || o.pickup) button('shed_option_'+i,t('shed_take'),o);\n      else if (o.pass || o.type === 'pass') button('shed_option_'+i,t('shed_pass'),o);\n      else if (o.ready) button('shed_option_'+i,t('shed_ready'),o);\n    });\n    if (!move && active) move = commands.get(tap);\n    return {scene,local_state:{key,page,picked,staged},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}

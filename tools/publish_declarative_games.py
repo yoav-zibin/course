@@ -349,10 +349,13 @@ def _shedding_event(ui, message, frame, move):
         frame = tap(frame, "shed_reset")
         if frame is None:
             return None
-    for card in move["cards"]:
-        if card not in hand:
+    if "cards" in move:
+        if any(card not in hand for card in move["cards"]):
             return None
-        index = hand.index(card)
+        indices = [hand.index(card) for card in move["cards"]]
+    else:
+        indices = move["play"]
+    for index in indices:
         current = frame["local_state"]["page"]
         wanted = index // 14
         for _ in range(abs(wanted - current)):
@@ -396,7 +399,7 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     best-first search over distinct local states. Events whose IDs mention the
     move's values are tried first; the reducer must still emit the exact move.
     """
-    if (isinstance(move, dict) and isinstance(move.get("cards"), list)
+    if (isinstance(move, dict) and (isinstance(move.get("cards"), list) or isinstance(move.get("play"), list))
             and any(target["id"].startswith("shed_hand_") for target in frame["scene"].get("targets", ()))):
         result = _shedding_event(ui, message, frame, move)
         if result is not None:

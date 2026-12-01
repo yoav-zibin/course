@@ -4,7 +4,8 @@ import json
 
 from build_archived_abstract_games import PACKAGES
 
-GAMES = ("crazy_eights_two_player", "paskahousu", "makao", "vandtia", "daifugo")
+GAMES = ("crazy_eights_two_player", "paskahousu", "makao", "vandtia", "daifugo",
+         "tien_len", "president_duel", "president_rounds")
 
 
 def card_type(width, height, color, **text):
@@ -12,7 +13,7 @@ def card_type(width, height, color, **text):
 
 
 def rebuild(package, kind, source):
-    height = 611 if kind in {"vandtia", "daifugo"} else 528
+    height = 611 if kind in {"vandtia", "daifugo", "tien_len"} else 528
     field_height = 263 if kind == "vandtia" else 155
     strings = package["declarative_ui"]["strings"]
     package["declarative_ui"] = {
