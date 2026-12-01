@@ -11,7 +11,8 @@ const gameUI = {
     const cards = Array.isArray(view.hand) ? view.hand : view.handCards || view.your_hand || [];
     const strings = {...WORDS, ...state.strings};
     const exchange = TABLE.exchange && view.phase === 0;
-    const selecting = active && (TABLE.multi_discard && view.phase < 3 ||
+    const stage = active ? view.selection : null;
+    const selecting = active && (stage || TABLE.multi_discard && view.phase < 3 ||
       exchange && (TABLE.exchange !== 'rams' || view.canSwap));
     const key = state.move_count + ':' + seat + ':' + view.phase;
     let picked = selecting && previous?.key === key ? previous.picked : [];
@@ -21,7 +22,7 @@ const gameUI = {
     if (uiTap === 'earlier') page = Math.max(0, page - 1);
     if (uiTap === 'later') page = Math.min(pages - 1, page + 1);
     const text = (key, args = {}) => strings[key].replace(/\{(\w+)\}/g, (token, name) => args[name] ?? token);
-    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★', A: '⚜', L: '❧', B: '♢'};
+    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★', A: '⚜', L: '❧', B: '♢', X:'★'};
     const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];
     const cardFace = card => {
       if (typeof card === 'string') {
@@ -53,6 +54,12 @@ const gameUI = {
         if (move.action === 'schlag') return (strings.schlag_rank || 'Schlag') + ' · ' + move.rank;
         if (move.action === 'suit') return text('table_trump', {suit:suit(move.suit)});
         if (['bet','see','fold','put'].includes(move.action)) return text(move.action+'_button');
+        if (move.type === 'bid' && move.amount != null) return text('bid_button',{amount:move.amount});
+        if (move.type === 'meld') return text('meld_button');
+        if (move.type === 'pass' && view.phase === 'meld') return text('meld_none_button');
+        if (move.action === 'claim' || move.action === 'bura' || move.action === 'pass') return text(move.action+'_button');
+        if (move.play === true) return text('play_button');
+        if (move.pass === true) return text('table_pass');
         if (move.call) return text('call_button') + ' · ' + face;
         if (move.king !== undefined) return text('call_button',{suit:suit(move.king)});
         if (Object.prototype.hasOwnProperty.call(move,'rob')) {
@@ -97,7 +104,7 @@ const gameUI = {
         const target = 'play_' + id;
         const option = permitted.get(value);
         const action = option?.swap !== undefined ? 'table_swap' :
-          selecting || option?.discard !== undefined ? 'table_discard' : 'table_play';
+          stage ? 'table_select_card' : selecting || option?.discard !== undefined ? 'table_discard' : 'table_play';
         scene.targets.push({id: target, board: 'table', position,
           hit_area: {x: -38, y: -45.5, width: 76, height: 91}, color: '#00000000',
           aria_label: (TABLE.action_table && option && describeAction(option)) || text(action, {card: face})});
@@ -155,9 +162,10 @@ const gameUI = {
       label('shown_' + index, String(rank) + symbol, 336 + index * 64, 146, 21, '#f3d183');
     });
 
-    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || view.table || [];
+    const playCards = trick => trick?.plays?.flatMap(play => play.cards.map(card => ({card,player:play.player})));
+    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || playCards(view.trick) || view.table || [];
     const lastTrick = view.last_trick || view.lastTrick || [];
-    const trick = current.length ? current : (lastTrick.cards || lastTrick);
+    const trick = current.length ? current : (lastTrick.cards || playCards(lastTrick) || lastTrick);
     if (Array.isArray(trick)) trick.forEach((entry, i) => {
       const position = {x: 310 + (i - (trick.length - 1) / 2) * 90, y: 263};
       card('trick_' + i, entry.card ?? entry.c, position);
@@ -167,18 +175,35 @@ const gameUI = {
     if (cards.length) label('hand', text('table_hand'), 24, 351, 20, '#c7e3d6');
     const selectionId = selecting && message.event?.type === 'tap' ? /^play_hand_(\d+)$/.exec(message.event.id) : null;
     if (selectionId) {
-      const value = cards[Number(selectionId[1])];
-      if (value !== undefined) picked = picked.includes(value) ? picked.filter(card => card !== value) : [...picked, value];
+      const index = Number(selectionId[1]);
+      const value = cards[index];
+      const marker = stage ? index : value;
+      if (value !== undefined) {
+        if (picked.includes(marker)) picked = picked.filter(card => card !== marker);
+        else if (!stage || (picked.length < stage.max && (!stage.same_suit ||
+            !picked.length || cards[picked[0]].slice(-1) === value.slice(-1)))) picked = [...picked,marker];
+      }
     }
     const visibleCards = TABLE.action_table ? cards.slice(page*14, page*14+14) : cards;
     visibleCards.forEach((value, i) => {
       const row = Math.floor(i / 7);
       const count = Math.min(7, visibleCards.length - row * 7);
       const position = {x: 310 + ((i % 7) - (count - 1) / 2) * 84, y: 422 + row * 100};
-      if (permitted.has(value) || picked.includes(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});
-      card('hand_' + (i + page*14), value, position, selecting || permitted.has(value));
+      const index = i + page*14;
+      const selected = picked.includes(stage ? index : value);
+      if (permitted.has(value) || selected) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});
+      card('hand_' + index, value, position, selecting || permitted.has(value));
     });
-    if ((selecting || active && exchange) &&
+    if (stage && picked.length >= stage.min && picked.length <= stage.max) {
+      const chosen = picked.map(index => cards[index]);
+      if (stage.key === 'bury') {
+        ['S','H','D','C'].forEach(trump => control('stage_trump_'+trump, text('bury_button')+' · '+suit(trump),
+          {type:'bury',cards:chosen,trump}));
+      } else {
+        control('stage_submit',text('table_confirm_cards',{n:chosen.length}),{[stage.key]:chosen});
+      }
+    }
+    if (!stage && (selecting || active && exchange) &&
         (TABLE.exchange !== 'rams' || picked.length === 0 || picked.length === cards.length)) {
       control('discard_selection', text('table_discard_selection', {n: picked.length}),
         {discard: cards.filter(value => picked.includes(value))});
