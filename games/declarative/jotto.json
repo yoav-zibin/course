@@ -1,0 +1,1141 @@
+{
+  "name": "Jotto",
+  "description": "Jotto: the letter-count duel. Hide a word, then corner your rival's word by counting shared letters.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Each duelist secretly types a five-letter word whose letters are all different, chosen from the game's word list. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share. Naming the rival's exact word wins. If both players use all 12 guesses, the duel is a draw.",
+  "ui_instructions": "Type your secret word first, then your guesses. The history shows every guess and its shared-letter count.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Hide a word, then guess your rival's by counting the letters your words share.</p>",
+    "text": "Each duelist secretly types a five-letter word whose letters are all different, chosen from the game's word list. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share. Naming the rival's exact word wins. If both players use all 12 guesses, the duel is a draw."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#2a1503\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#fff8e1\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#40c4ff\" opacity=\"0.55\"/><circle cx=\"640\" cy=\"450\" r=\"170\" fill=\"none\" stroke-width=\"46\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"790\" y=\"420\" width=\"420\" height=\"60\"/><rect x=\"1090\" y=\"480\" width=\"55\" height=\"130\"/><rect x=\"1190\" y=\"480\" width=\"55\" height=\"110\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#40c4ff\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#40c4ff\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The first duelist types a secret five-letter word with all different letters.",
+        "expected_state": {
+          "draw": false,
+          "guesses": [],
+          "over": false,
+          "phase": "set",
+          "plies": 1,
+          "seat": 1,
+          "secrets": [
+            "ABOUT",
+            null
+          ],
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "draw": false,
+          "guesses": [],
+          "guesses_left": 12,
+          "options": [],
+          "over": false,
+          "phase": "set",
+          "seat": 1,
+          "secrets": null,
+          "text_entry": false,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0,
+          "your_secret": "ABOUT"
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "guesses": [],
+          "guesses_left": 12,
+          "options": [],
+          "over": false,
+          "phase": "set",
+          "seat": 1,
+          "secrets": null,
+          "text_entry": true,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1,
+          "your_secret": null
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "secret": "ABOUT"
+        },
+        "name": "Setting a secret word",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "guesses": [],
+          "over": false,
+          "phase": "set",
+          "plies": 0,
+          "seat": 0,
+          "secrets": [
+            null,
+            null
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "guesses": [],
+          "guesses_left": 12,
+          "options": [],
+          "over": false,
+          "phase": "set",
+          "seat": 0,
+          "secrets": null,
+          "text_entry": true,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0,
+          "your_secret": null
+        },
+        "view_of_other": {
+          "draw": false,
+          "guesses": [],
+          "guesses_left": 12,
+          "options": [],
+          "over": false,
+          "phase": "set",
+          "seat": 0,
+          "secrets": null,
+          "text_entry": false,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1,
+          "your_secret": null
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 2,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "A guess is answered only with the number of letters the two words share.",
+        "expected_state": {
+          "draw": false,
+          "guesses": [
+            {
+              "score": 3,
+              "seat": 0,
+              "word": "ABOUT"
+            }
+          ],
+          "over": false,
+          "phase": "guess",
+          "plies": 3,
+          "seat": 1,
+          "secrets": [
+            "ABOUT",
+            "ABOVE"
+          ],
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "draw": false,
+          "guesses": [
+            {
+              "score": 3,
+              "seat": 0,
+              "word": "ABOUT"
+            }
+          ],
+          "guesses_left": 11,
+          "options": [],
+          "over": false,
+          "phase": "guess",
+          "seat": 1,
+          "secrets": null,
+          "text_entry": false,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0,
+          "your_secret": "ABOUT"
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "guesses": [
+            {
+              "score": 3,
+              "seat": 0,
+              "word": "ABOUT"
+            }
+          ],
+          "guesses_left": 12,
+          "options": [],
+          "over": false,
+          "phase": "guess",
+          "seat": 1,
+          "secrets": null,
+          "text_entry": true,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1,
+          "your_secret": "ABOVE"
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "guess": "ABOUT"
+        },
+        "name": "Counting shared letters",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "guesses": [],
+          "over": false,
+          "phase": "guess",
+          "plies": 2,
+          "seat": 0,
+          "secrets": [
+            "ABOUT",
+            "ABOVE"
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "guesses": [],
+          "guesses_left": 12,
+          "options": [],
+          "over": false,
+          "phase": "guess",
+          "seat": 0,
+          "secrets": null,
+          "text_entry": true,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0,
+          "your_secret": "ABOUT"
+        },
+        "view_of_other": {
+          "draw": false,
+          "guesses": [],
+          "guesses_left": 12,
+          "options": [],
+          "over": false,
+          "phase": "guess",
+          "seat": 0,
+          "secrets": null,
+          "text_entry": false,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1,
+          "your_secret": "ABOVE"
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 3,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Naming the rival's exact word wins the duel.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "draw": false,
+          "guesses": [
+            {
+              "score": 3,
+              "seat": 0,
+              "word": "ABOUT"
+            },
+            {
+              "score": 5,
+              "seat": 1,
+              "word": "ABOUT"
+            }
+          ],
+          "over": true,
+          "phase": "guess",
+          "plies": 4,
+          "seat": 1,
+          "secrets": [
+            "ABOUT",
+            "ABOVE"
+          ],
+          "winner": 1
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "draw": false,
+          "guesses": [
+            {
+              "score": 3,
+              "seat": 0,
+              "word": "ABOUT"
+            },
+            {
+              "score": 5,
+              "seat": 1,
+              "word": "ABOUT"
+            }
+          ],
+          "guesses_left": 11,
+          "options": [],
+          "over": true,
+          "phase": "guess",
+          "seat": 1,
+          "secrets": [
+            "ABOUT",
+            "ABOVE"
+          ],
+          "text_entry": false,
+          "winner": 1,
+          "winner_name": "Bob",
+          "your_seat": 1,
+          "your_secret": "ABOVE"
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "guesses": [
+            {
+              "score": 3,
+              "seat": 0,
+              "word": "ABOUT"
+            },
+            {
+              "score": 5,
+              "seat": 1,
+              "word": "ABOUT"
+            }
+          ],
+          "guesses_left": 11,
+          "options": [],
+          "over": true,
+          "phase": "guess",
+          "seat": 1,
+          "secrets": [
+            "ABOUT",
+            "ABOVE"
+          ],
+          "text_entry": false,
+          "winner": 1,
+          "winner_name": "Bob",
+          "your_seat": 0,
+          "your_secret": "ABOUT"
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#2a1503\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#40c4ff\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "guess": "ABOUT"
+        },
+        "name": "Naming the word",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "draw": false,
+          "guesses": [
+            {
+              "score": 3,
+              "seat": 0,
+              "word": "ABOUT"
+            }
+          ],
+          "over": false,
+          "phase": "guess",
+          "plies": 3,
+          "seat": 1,
+          "secrets": [
+            "ABOUT",
+            "ABOVE"
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "guesses": [
+            {
+              "score": 3,
+              "seat": 0,
+              "word": "ABOUT"
+            }
+          ],
+          "guesses_left": 12,
+          "options": [],
+          "over": false,
+          "phase": "guess",
+          "seat": 1,
+          "secrets": null,
+          "text_entry": true,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1,
+          "your_secret": "ABOVE"
+        },
+        "view_of_other": {
+          "draw": false,
+          "guesses": [
+            {
+              "score": 3,
+              "seat": 0,
+              "word": "ABOUT"
+            }
+          ],
+          "guesses_left": 11,
+          "options": [],
+          "over": false,
+          "phase": "guess",
+          "seat": 1,
+          "secrets": null,
+          "text_entry": false,
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0,
+          "your_secret": "ABOUT"
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u2"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "guess": {
+          "maxLength": 5,
+          "type": "string"
+        },
+        "secret": {
+          "maxLength": 5,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "draw": {
+          "type": "boolean"
+        },
+        "guesses": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "score": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "seat": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "word": {
+                "maxLength": 5,
+                "type": "string"
+              }
+            },
+            "required": [
+              "seat",
+              "word",
+              "score"
+            ],
+            "type": "object"
+          },
+          "maxItems": 30,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "phase": {
+          "enum": [
+            "set",
+            "guess"
+          ]
+        },
+        "plies": {
+          "maximum": 40,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "secrets": {
+          "items": {
+            "maxLength": 5,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "phase",
+        "secrets",
+        "guesses",
+        "seat",
+        "over",
+        "winner",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "draw": {
+          "type": "boolean"
+        },
+        "guesses": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "score": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "seat": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "word": {
+                "maxLength": 5,
+                "type": "string"
+              }
+            },
+            "required": [
+              "seat",
+              "word",
+              "score"
+            ],
+            "type": "object"
+          },
+          "maxItems": 30,
+          "type": "array"
+        },
+        "guesses_left": {
+          "maximum": 20,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "options": {
+          "maxItems": 0,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "phase": {
+          "enum": [
+            "set",
+            "guess"
+          ]
+        },
+        "seat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "secrets": {
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "text_entry": {
+          "type": "boolean"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "your_secret": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "your_seat",
+        "seat",
+        "phase",
+        "guesses",
+        "your_secret",
+        "secrets",
+        "over",
+        "winner",
+        "winner_name",
+        "draw",
+        "options",
+        "text_entry",
+        "guesses_left"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "\n\n\n\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nconst WORDS = [\"ABOUT\", \"ABOVE\", \"ABUSE\", \"ACTOR\", \"ACUTE\", \"ADMIT\", \"ADORE\", \"ADULT\", \"AFTER\", \"AGENT\", \"ALBUM\", \"ALERT\", \"ALIKE\", \"ALIVE\", \"ALONE\", \"ALOUD\", \"ALTER\", \"AMBER\", \"AMEND\", \"AMPLE\", \"ANGEL\", \"ANGLE\", \"ANGRY\", \"ANKLE\", \"APRON\", \"ARGUE\", \"ARISE\", \"ASHEN\", \"ASIDE\", \"ASKEW\", \"ASPEN\", \"AUDIO\", \"AUDIT\", \"AVERT\", \"AVOID\", \"AWFUL\", \"AXIOM\", \"AZURE\", \"BACON\", \"BADGE\", \"BADLY\", \"BAGEL\", \"BARGE\", \"BENCH\", \"BIGOT\", \"BINGE\", \"BIRTH\", \"BISON\", \"BITCH\", \"BLADE\", \"BLAME\", \"BLANK\", \"BLAST\", \"BLAZE\", \"BLEAK\", \"BLEAT\", \"BLEND\", \"BLIMP\", \"BLIND\", \"BLINK\", \"BLITZ\", \"BLOAT\", \"BLOCK\", \"BLOKE\", \"BLUNT\", \"BOARD\", \"BOAST\", \"BOUGH\", \"BOULE\", \"BOUND\", \"BOXER\", \"BRACE\", \"BRAID\", \"BRAIN\", \"BRAKE\", \"BRAND\", \"BRAVE\", \"BRAWL\", \"BRAWN\", \"BREAD\", \"BREAK\", \"BREAM\", \"BRICK\", \"BRIDE\", \"BRIEF\", \"BRING\", \"BRINK\", \"BRINY\", \"BRISK\", \"BROAD\", \"BROIL\", \"BROKE\", \"BROTH\", \"BROWN\", \"BRUIN\", \"BRUSH\", \"BRUTE\", \"BUDGE\", \"BUGLE\", \"BUILD\", \"BUNCH\", \"BUNDT\", \"BURST\", \"BUXOM\", \"BUYER\", \"BYLAW\"];\nfunction validWord(text) {\n  if (typeof text !== \"string\") return null;\n  const v = text.trim().toUpperCase();\n  return WORDS.includes(v) ? v : null;\n}\nfunction shared(a, b) { let n = 0; for (const ch of a) if (b.includes(ch)) n += 1; return n; }\nconst game = {\n  newMatch(ctx) {\n    const state = { phase: \"set\", secrets: [null, null], guesses: [], seat: 0, over: false, winner: null, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const s = JSON.parse(JSON.stringify(state));\n    if (s.phase === \"set\") {\n      const w = validWord(move.secret);\n      if (!w) throw new InvalidMove(\"that move is not allowed\");\n      s.secrets[seat] = w;\n      s.plies += 1;\n      if (s.secrets.every(Boolean)) { s.phase = \"guess\"; s.seat = 0; }\n      else s.seat = 1 - seat;\n      return { state: s, turn: [ctx.players[s.seat].id] };\n    }\n    const w = validWord(move.guess);\n    if (!w) throw new InvalidMove(\"that move is not allowed\");\n    const target = s.secrets[1 - seat];\n    s.guesses.push({ seat, word: w, score: shared(w, target) });\n    s.plies += 1;\n    if (w === target) {\n      s.over = true; s.winner = seat;\n      return { state: s, turn: null, payouts: settle(playerId, ctx) };\n    }\n    const counts = [0, 0];\n    for (const g of s.guesses) counts[g.seat] += 1;\n    if (counts.every((c) => c >= 12)) {\n      s.over = true; s.draw = true;\n      return { state: s, turn: null, payouts: settle(null, ctx) };\n    }\n    s.seat = 1 - seat;\n    return { state: s, turn: [ctx.players[s.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    if (state.phase === \"set\") return { secret: WORDS[Math.floor(ctx.random() * WORDS.length)] };\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const mine = state.guesses.filter((g) => g.seat === seat);\n    const fits = (cand) => mine.every((g) => shared(g.word, cand) === g.score);\n    const pool = WORDS.filter((w) => fits(w) && !mine.some((g) => g.word === w));\n    if (pool.length) return { guess: pool[Math.floor(ctx.random() * pool.length)] };\n    return { guess: WORDS[Math.floor(ctx.random() * WORDS.length)] };\n  },\n  randomMove(state, playerId, ctx) {\n    const w = WORDS[Math.floor(ctx.random() * WORDS.length)];\n    return state.phase === \"set\" ? { secret: w } : { guess: w };\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const over = state.over;\n    return {\n      your_seat: seat,\n      seat: state.seat,\n      phase: state.phase,\n      guesses: state.guesses,\n      your_secret: seat >= 0 ? state.secrets[seat] : null,\n      secrets: over ? state.secrets : null,\n      over,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      draw: state.draw,\n      options: [],\n      text_entry: !over && seat === state.seat,\n      guesses_left: seat >= 0 ? Math.max(0, 12 - state.guesses.filter((g) => g.seat === seat).length) : 0,\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return roster.length === 1 && state.winner == null ? {kind: 'loss'} : single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 466
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 466,
+        "color": "#213444",
+        "line_color": "#213444"
+      },
+      {
+        "id": "history",
+        "kind": "zone",
+        "x": 16,
+        "y": 117,
+        "width": 588,
+        "height": 318,
+        "color": "#2b4355",
+        "line_color": "#597989"
+      }
+    ],
+    "piece_types": {
+      "mark_0": {
+        "shape": "rect",
+        "width": 34,
+        "height": 34,
+        "color": "#4d586b",
+        "font_size": 20,
+        "text_color": "#fff2dc"
+      },
+      "mark_1": {
+        "shape": "rect",
+        "width": 34,
+        "height": 34,
+        "color": "#e8c67c",
+        "font_size": 20,
+        "text_color": "#282733"
+      },
+      "mark_2": {
+        "shape": "rect",
+        "width": 34,
+        "height": 34,
+        "color": "#92d8b3",
+        "font_size": 20,
+        "text_color": "#203032"
+      }
+    },
+    "strings": {
+      "title": "Jotto",
+      "your_turn": "Your turn. Type a five-letter word.",
+      "waiting": "{name} is guessing.",
+      "won": "{name} found the word!",
+      "draw": "Nobody found the word.",
+      "reveal_two": "The words were {one} and {two}.",
+      "placeholder": "Type a 5-letter word",
+      "submit": "Guess",
+      "set_prompt": "Your turn. Type your secret word. Keep it hidden.",
+      "set_submit": "Set word",
+      "secret_set_waiting": "Your word is set. Waiting for {name}.",
+      "your_secret": "Your secret word: {word}",
+      "jotto_line": "{name}: {word} shares {n} letters",
+      "guesses_left": "Guesses left for you: {n}",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "guess_previous": "Earlier guesses",
+      "guess_next": "Later guesses",
+      "guess_set": "Set code",
+      "guess_send": "Guess",
+      "guess_remove": "Remove last peg",
+      "guess_color": "Color {n}",
+      "guess_feedback": "{exact} exact · {partial} misplaced",
+      "guess_matches": "{n} shared letters",
+      "guess_pico": "{exact} Fermi · {partial} Pico",
+      "guess_solution": "Solution",
+      "guess_mark_0": "{letter} is absent",
+      "guess_mark_1": "{letter} is in another position",
+      "guess_mark_2": "{letter} is in the right position"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"jotto\", \"letters\": true, \"pico\": false};\nconst WORDS = {\"title\": \"Jotto\", \"your_turn\": \"Your turn. Type a five-letter word.\", \"waiting\": \"{name} is guessing.\", \"won\": \"{name} found the word!\", \"draw\": \"Nobody found the word.\", \"reveal_two\": \"The words were {one} and {two}.\", \"placeholder\": \"Type a 5-letter word\", \"submit\": \"Guess\", \"set_prompt\": \"Your turn. Type your secret word. Keep it hidden.\", \"set_submit\": \"Set word\", \"secret_set_waiting\": \"Your word is set. Waiting for {name}.\", \"your_secret\": \"Your secret word: {word}\", \"jotto_line\": \"{name}: {word} shares {n} letters\", \"guesses_left\": \"Guesses left for you: {n}\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"guess_previous\": \"Earlier guesses\", \"guess_next\": \"Later guesses\", \"guess_set\": \"Set code\", \"guess_send\": \"Guess\", \"guess_remove\": \"Remove last peg\", \"guess_color\": \"Color {n}\", \"guess_feedback\": \"{exact} exact · {partial} misplaced\", \"guess_matches\": \"{n} shared letters\", \"guess_pico\": \"{exact} Fermi · {partial} Pico\", \"guess_solution\": \"Solution\", \"guess_mark_0\": \"{letter} is absent\", \"guess_mark_1\": \"{letter} is in another position\", \"guess_mark_2\": \"{letter} is in the right position\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => (strings[key] ?? key).replace(/\\{(\\w+)\\}/g,\n      (token, arg) => String(values[arg] ?? token));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const pegGame = BOARD.mode === 'pegs';\n    const wordGrid = BOARD.mode === 'grid';\n    const setting = v.phase === 'set';\n    const field = setting ? 'secret' : 'guess';\n    const length = v.pegs ?? v.code_len ?? 5;\n    const over = state.status === 'over' || v.over;\n    const active = !over && !state.replay && state.status === 'ongoing' && state.acting_for_player_index === v.seat;\n    const key = (state.move_count ?? v.guesses.length) + ':' + v.seat + ':' + field;\n    const old = previous?.key === key ? previous : {};\n    let draft = active ? old.draft ?? (pegGame ? [] : '') : pegGame ? [] : '';\n    const pageCount = Math.max(1, Math.ceil(v.guesses.length / 7));\n    let page = old.page ?? (pageCount - 1);\n    if (event?.type === 'tap') {\n      if (event.id === 'guess_previous') page = Math.max(0, page - 1);\n      if (event.id === 'guess_next') page = Math.min(pageCount - 1, page + 1);\n      if (active && pegGame && event.id === 'guess_erase') draft = draft.slice(0, -1);\n      if (active && pegGame && /^guess_peg_[0-7]$/.test(event.id)) {\n        const color = Number(event.id.slice(-1));\n        if (color < v.colors && draft.length < length) draft = [...draft, color];\n      }\n    }\n    if (active && !pegGame && event?.type === 'change' && event.id === field && typeof event.value === 'string') {\n      draft = event.value.trim().toUpperCase().slice(0, length);\n    }\n\n    const scene = {pieces: [], targets: [], labels: [], controls: [], paths: []};\n    const label = (id, text, x, y, font_size = 18, color = '#eff7f2') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, aria_label) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, aria_label, actions: []});\n    const button = (id, label, disabled = false) => scene.controls.push({id, kind: 'button', label, disabled});\n    const algebra = BOARD.letters ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : '0123456789';\n    const displayCode = code => Array.isArray(code) ? code.map(value => algebra[value]).join('') : code;\n    const prompt = over ? v.winner == null || v.draw ? t('draw') :\n      t(v.boards === 2 ? 'won_dordle' : 'won', {name: names[v.winner]}) :\n      active ? t(setting ? 'set_prompt' : 'your_turn') : t('waiting', {name: names[v.seat]});\n    label('title', t('title'), 25, 16, 27, '#fff0d0');\n    label('status', prompt.length > 64 ? prompt.slice(0, 63) + '…' : prompt,\n      25, 52, 16, '#b1dfd3');\n    if (!over && !setting && v.guesses_left != null && v.your_seat >= 0) {\n      label('left', t('round_left' in strings ? 'round_left' : 'guesses_left', {n: v.guesses_left}), 25, 78, 16);\n    }\n    if (!over && !active && v.your_secret) {\n      label('own', t('your_secret', {word: v.your_secret, code: displayCode(v.your_secret)}),\n        25, 100, 15, '#e9d3a4');\n    }\n    if (over && v.secrets && !pegGame) {\n      label('reveal', t(v.secrets.length === 2 ? 'reveal_two' : 'reveal', {\n        one: displayCode(v.secrets[0]), two: displayCode(v.secrets[1]), word: displayCode(v.secrets[0]),\n      }), 25, 79, 16, '#f3cd83');\n    } else if (over && !pegGame && v.secret) {\n      label('reveal', t('reveal', {code: displayCode(v.secret)}), 25, 79, 16, '#f3cd83');\n    }\n\n    const start = page * 7;\n    v.guesses.slice(start, start + 7).forEach((guess, row) => {\n      const y = 139 + 45 * row;\n      const name = names[guess.seat];\n      label('player_' + row, name, 25, y - 9, 14, '#b1dfd3');\n      if (wordGrid) {\n        guess.marks.forEach((results, board) => results.forEach((mark, index) => {\n          const letter = guess.word[index];\n          const x = 182 + board * 210 + index * 38;\n          piece('mark_' + row + '_' + board + '_' + index, 'mark_' + mark, x, y, letter,\n            t('guess_mark_' + mark, {letter}));\n        }));\n      } else if (pegGame) {\n        guess.code.forEach((color, index) => piece('history_' + row + '_' + index,\n          'peg_' + color, 184 + 40 * index, y, String(color + 1), t('guess_color', {n: color + 1})));\n        label('feedback_' + row, t('guess_feedback', {exact: guess.black, partial: guess.white}), 442, y - 9, 16);\n      } else {\n        const code = displayCode(guess.code) ?? guess.word;\n        label('code_' + row, code, 184, y - 12, 23, '#fff0d0');\n        const feedback = BOARD.mode === 'jotto' ? t('guess_matches', {n: guess.score}) :\n          t(BOARD.pico ? 'guess_pico' : 'guess_feedback', {exact: guess.bulls, partial: guess.cows});\n        label('feedback_' + row, feedback, 363, y - 9, 16);\n      }\n    });\n    if (over && pegGame) {\n      const revealed = v.secrets || (v.secret ? [v.secret] : []);\n      revealed.forEach((code, player) => {\n        if (!code) return;\n        label('reveal_' + player, v.secrets ? names[player] : t('guess_solution'),\n          25 + player * 290, 481, 16, '#f3cd83');\n        code.forEach((color, i) => piece('reveal_peg_' + player + '_' + i, 'peg_' + color,\n          40 + player * 290 + i * 37, 522, String(color + 1), t('guess_color', {n: color + 1})));\n      });\n    }\n    if (active && pegGame) {\n      for (let i = 0; i < length; i++) {\n        const color = draft[i];\n        piece('draft_' + i, color === undefined ? 'mark_0' : 'peg_' + color,\n          43 + i * 38, 484, color === undefined ? '·' : String(color + 1));\n      }\n      for (let i = 0; i < v.colors; i++) {\n        const position = {x: 43 + i * 67, y: 541};\n        const name = t('guess_color', {n: i + 1});\n        piece('palette_' + i, 'pick_' + i, position.x, position.y, String(i + 1), name);\n        if (draft.length < length) scene.targets.push({\n          id: 'guess_peg_' + i, board: 'main', position, aria_label: name, color: '#f1cc81',\n          hit_area: {x: -23, y: -23, width: 46, height: 46},\n        });\n      }\n      button('guess_erase', t('guess_remove'), draft.length === 0);\n    } else if (active) {\n      const hint = wordGrid || BOARD.mode === 'jotto' ? t('placeholder') :\n        t(BOARD.letters ? 'placeholder_letters' : 'placeholder_digits', {len: length});\n      scene.controls.push({id: field, kind: 'text', label: hint, value: draft});\n    }\n\n    if (active) button('guess_submit', t(setting ? BOARD.mode === 'jotto' ? 'set_submit' :\n      pegGame ? 'guess_set' : 'set_submit' : pegGame ? 'guess_send' : 'submit'), pegGame && draft.length !== length);\n    if (page > 0) button('guess_previous', t('guess_previous'));\n    if (page + 1 < pageCount) button('guess_next', t('guess_next'));\n    const pattern = BOARD.letters ? /^[A-Z]+$/ : /^[0-9]+$/;\n    const valid = draft.length === length && (pegGame || pattern.test(draft));\n    const submitted = active && valid && event?.type === 'tap' && event.id === 'guess_submit';\n    return {scene, local_state: {key, draft, page}, ...(submitted ? {make_move: {[field]: draft}} : {})};\n  },\n};\n"
+  },
+  "translations": {
+    "ar": {
+      "display_name": "جوتو",
+      "short_description": "جوتو: نزال عدّ الأحرف. أخف كلمة ثم ضيّق الخناق على كلمة منافسك بعدّ الأحرف المشتركة.",
+      "game_logic_rules": "يكتب كل مبارز سرًا كلمة من خمسة أحرف كلها مختلفة، مختارة من قائمة كلمات اللعبة. ثم يتناوبون على تخمين كلمة المنافس؛ والإجابة الوحيدة رقم: كم حرفًا يشترك فيه التخمين والكلمة السرية. تسمية كلمة المنافس بدقة تفوز. إذا استنفد كلاهما محاولاته الـ12 ينتهي النزال بالتعادل.",
+      "game_ui_rules": "اكتب كلمتك السرية أولًا ثم تخميناتك. يُظهر السجل كل تخمين وعدد أحرفه المشتركة.",
+      "tutorial_strings": {
+        "Hide a word, then guess your rival's by counting the letters your words share.": "أخف كلمة ثم خمّن كلمة منافسك بعدّ الأحرف المشتركة.",
+        "How to play": "كيفية اللعب"
+      },
+      "client_strings": {
+        "draw": "لم يجد أحد الكلمة.",
+        "guesses_left": "تخميناتك المتبقية: {n}",
+        "jotto_line": "{name}: {word} تشارك {n} أحرف",
+        "placeholder": "اكتب كلمة من 5 أحرف",
+        "reveal_two": "كانت الكلمتان {one} و{two}.",
+        "secret_set_waiting": "تم تعيين كلمتك. بانتظار {name}.",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "set_prompt": "دورك. اكتب كلمتك السرية وأبقها مخفية.",
+        "set_submit": "تعيين الكلمة",
+        "submit": "خمّن",
+        "title": "جوتو",
+        "waiting": "{name} يخمن.",
+        "won": "وجد {name} الكلمة!",
+        "your_secret": "كلمتك السرية: {word}",
+        "your_turn": "دورك. اكتب كلمة من خمسة أحرف.",
+        "guess_previous": "التخمينات السابقة",
+        "guess_next": "التخمينات التالية",
+        "guess_set": "ثبّت الرمز",
+        "guess_send": "خمّن",
+        "guess_remove": "أزل القطعة الأخيرة",
+        "guess_color": "اللون {n}",
+        "guess_feedback": "{exact} في موضعها · {partial} في موضع آخر",
+        "guess_matches": "{n} أحرف مشتركة",
+        "guess_pico": "{exact} في موضعها · {partial} في موضع آخر",
+        "guess_solution": "الحل",
+        "guess_mark_0": "{letter} غير موجود",
+        "guess_mark_1": "{letter} في موضع آخر",
+        "guess_mark_2": "{letter} في موضعه الصحيح"
+      }
+    },
+    "de": {
+      "display_name": "Jotto",
+      "short_description": "Jotto: das Duell der Buchstabenzählung. Verstecke ein Wort und kreise das deines Rivalen durch Zählen gemeinsamer Buchstaben ein.",
+      "game_logic_rules": "Jeder Duellant tippt heimlich ein Wort mit fünf lauter verschiedenen Buchstaben aus der Wortliste des Spiels. Danach raten sie abwechselnd das Wort des Rivalen; die einzige Antwort ist eine Zahl: wie viele Buchstaben Tipp und Geheimwort teilen. Wer das genaue Wort des Rivalen nennt, gewinnt. Verbrauchen beide ihre 12 Tipps, ist das Duell unentschieden.",
+      "game_ui_rules": "Tippe zuerst dein Geheimwort und dann deine Tipps. Die Historie zeigt jeden Tipp und seine Zahl gemeinsamer Buchstaben.",
+      "tutorial_strings": {
+        "Hide a word, then guess your rival's by counting the letters your words share.": "Verstecke ein Wort und errate dann das deines Rivalen, indem du gemeinsame Buchstaben zählst.",
+        "How to play": "So wird gespielt"
+      },
+      "client_strings": {
+        "draw": "Niemand hat das Wort gefunden.",
+        "guesses_left": "Verbleibende Tipps für dich: {n}",
+        "jotto_line": "{name}: {word} teilt {n} Buchstaben",
+        "placeholder": "Wort mit 5 Buchstaben eingeben",
+        "reveal_two": "Die Wörter waren {one} und {two}.",
+        "secret_set_waiting": "Dein Wort ist gesetzt. Warte auf {name}.",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "set_prompt": "Du bist dran. Tippe dein geheimes Wort. Halte es versteckt.",
+        "set_submit": "Wort setzen",
+        "submit": "Raten",
+        "title": "Jotto",
+        "waiting": "{name} rät.",
+        "won": "{name} hat das Wort gefunden!",
+        "your_secret": "Dein geheimes Wort: {word}",
+        "your_turn": "Du bist dran. Tippe ein Wort mit fünf Buchstaben.",
+        "guess_previous": "Frühere Versuche",
+        "guess_next": "Spätere Versuche",
+        "guess_set": "Code festlegen",
+        "guess_send": "Raten",
+        "guess_remove": "Letzten Stift entfernen",
+        "guess_color": "Farbe {n}",
+        "guess_feedback": "{exact} richtig · {partial} versetzt",
+        "guess_matches": "{n} gemeinsame Buchstaben",
+        "guess_pico": "{exact} Fermi · {partial} Pico",
+        "guess_solution": "Lösung",
+        "guess_mark_0": "{letter} fehlt",
+        "guess_mark_1": "{letter} ist an anderer Stelle",
+        "guess_mark_2": "{letter} ist an der richtigen Stelle"
+      }
+    },
+    "es": {
+      "display_name": "Jotto",
+      "short_description": "Jotto: el duelo del conteo de letras. Oculta una palabra y acorrala la de tu rival contando letras compartidas.",
+      "game_logic_rules": "Cada duelista escribe en secreto una palabra de cinco letras con todas las letras distintas, elegida de la lista del juego. Después se turnan para adivinar la palabra rival; la única respuesta es un número: cuántas letras comparten el intento y la palabra secreta. Nombrar la palabra exacta del rival gana. Si ambos agotan sus 12 intentos, el duelo es un empate.",
+      "game_ui_rules": "Escribe primero tu palabra secreta y luego tus intentos. El historial muestra cada intento y su conteo de letras compartidas.",
+      "tutorial_strings": {
+        "Hide a word, then guess your rival's by counting the letters your words share.": "Oculta una palabra y adivina la de tu rival contando las letras que comparten vuestras palabras.",
+        "How to play": "Cómo jugar"
+      },
+      "client_strings": {
+        "draw": "Nadie encontró la palabra.",
+        "guesses_left": "Intentos que te quedan: {n}",
+        "jotto_line": "{name}: {word} comparte {n} letras",
+        "placeholder": "Escribe una palabra de 5 letras",
+        "reveal_two": "Las palabras eran {one} y {two}.",
+        "secret_set_waiting": "Tu palabra está fijada. Esperando a {name}.",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida ha terminado",
+        "set_prompt": "Tu turno. Escribe tu palabra secreta. Mantenla oculta.",
+        "set_submit": "Fijar palabra",
+        "submit": "Adivinar",
+        "title": "Jotto",
+        "waiting": "{name} está adivinando.",
+        "won": "¡{name} encontró la palabra!",
+        "your_secret": "Tu palabra secreta: {word}",
+        "your_turn": "Tu turno. Escribe una palabra de cinco letras.",
+        "guess_previous": "Intentos anteriores",
+        "guess_next": "Intentos posteriores",
+        "guess_set": "Fijar código",
+        "guess_send": "Adivinar",
+        "guess_remove": "Quitar la última ficha",
+        "guess_color": "Color {n}",
+        "guess_feedback": "{exact} exactos · {partial} desplazados",
+        "guess_matches": "{n} letras en común",
+        "guess_pico": "{exact} Fermi · {partial} Pico",
+        "guess_solution": "Solución",
+        "guess_mark_0": "{letter} no aparece",
+        "guess_mark_1": "{letter} está en otra posición",
+        "guess_mark_2": "{letter} está en la posición correcta"
+      }
+    },
+    "fr": {
+      "display_name": "Jotto",
+      "short_description": "Jotto : le duel du compte de lettres. Cachez un mot, puis cernez celui de votre rival en comptant les lettres communes.",
+      "game_logic_rules": "Chaque duelliste tape en secret un mot de cinq lettres toutes différentes, choisi dans la liste du jeu. Puis ils devinent à tour de rôle le mot du rival ; la seule réponse est un nombre : combien de lettres la proposition et le mot secret partagent. Nommer le mot exact du rival fait gagner. Si les deux épuisent leurs 12 propositions, le duel est nul.",
+      "game_ui_rules": "Tapez d'abord votre mot secret, puis vos propositions. L'historique montre chaque proposition et son compte de lettres communes.",
+      "tutorial_strings": {
+        "Hide a word, then guess your rival's by counting the letters your words share.": "Cachez un mot, puis devinez celui de votre rival en comptant les lettres communes.",
+        "How to play": "Comment jouer"
+      },
+      "client_strings": {
+        "draw": "Personne n'a trouvé le mot.",
+        "guesses_left": "Propositions restantes pour vous : {n}",
+        "jotto_line": "{name} : {word} partage {n} lettres",
+        "placeholder": "Tapez un mot de 5 lettres",
+        "reveal_two": "Les mots étaient {one} et {two}.",
+        "secret_set_waiting": "Votre mot est défini. En attente de {name}.",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "set_prompt": "À vous. Tapez votre mot secret. Gardez-le caché.",
+        "set_submit": "Définir le mot",
+        "submit": "Proposer",
+        "title": "Jotto",
+        "waiting": "{name} devine.",
+        "won": "{name} a trouvé le mot !",
+        "your_secret": "Votre mot secret : {word}",
+        "your_turn": "À vous. Tapez un mot de cinq lettres.",
+        "guess_previous": "Essais précédents",
+        "guess_next": "Essais suivants",
+        "guess_set": "Fixer le code",
+        "guess_send": "Deviner",
+        "guess_remove": "Retirer le dernier pion",
+        "guess_color": "Couleur {n}",
+        "guess_feedback": "{exact} exacts · {partial} déplacés",
+        "guess_matches": "{n} lettres en commun",
+        "guess_pico": "{exact} Fermi · {partial} Pico",
+        "guess_solution": "Solution",
+        "guess_mark_0": "{letter} est absent",
+        "guess_mark_1": "{letter} est ailleurs",
+        "guess_mark_2": "{letter} est bien placé"
+      }
+    },
+    "hi": {
+      "display_name": "Jotto",
+      "short_description": "Jotto: अक्षर-गिनती का द्वंद्व। एक शब्द छिपाएँ, फिर साझा अक्षर गिनकर प्रतिद्वंद्वी का शब्द घेरें।",
+      "game_logic_rules": "हर द्वंद्वी गुप्त रूप से पाँच अक्षरों का ऐसा शब्द लिखता है जिसके सारे अक्षर अलग हों, खेल की शब्द-सूची से चुना हुआ। फिर बारी-बारी से प्रतिद्वंद्वी के शब्द का अनुमान लगाते हैं; एकमात्र जवाब एक संख्या है: अनुमान और गुप्त शब्द कितने अक्षर साझा करते हैं। प्रतिद्वंद्वी का ठीक शब्द बता देना जीत है। यदि दोनों अपने 12 अनुमान खत्म कर दें तो द्वंद्व ड्रॉ होता है।",
+      "game_ui_rules": "पहले अपना गुप्त शब्द लिखें, फिर अपने अनुमान। इतिहास में हर अनुमान और उसकी साझा-अक्षर संख्या दिखती है।",
+      "tutorial_strings": {
+        "Hide a word, then guess your rival's by counting the letters your words share.": "एक शब्द छिपाएँ, फिर साझा अक्षर गिनकर प्रतिद्वंद्वी का शब्द अनुमानें।",
+        "How to play": "कैसे खेलें"
+      },
+      "client_strings": {
+        "draw": "कोई शब्द नहीं खोज पाया।",
+        "guesses_left": "आपके शेष अनुमान: {n}",
+        "jotto_line": "{name}: {word} में {n} अक्षर साझा हैं",
+        "placeholder": "5 अक्षरों का शब्द लिखें",
+        "reveal_two": "शब्द थे {one} और {two}।",
+        "secret_set_waiting": "आपका शब्द तय है। {name} की प्रतीक्षा है।",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमति नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "set_prompt": "आपकी बारी। अपना गुप्त शब्द लिखें। छिपा रखें।",
+        "set_submit": "शब्द तय करें",
+        "submit": "अनुमान",
+        "title": "Jotto",
+        "waiting": "{name} अनुमान लगा रहा है।",
+        "won": "{name} ने शब्द खोज लिया!",
+        "your_secret": "आपका गुप्त शब्द: {word}",
+        "your_turn": "आपकी बारी। पाँच अक्षरों का शब्द लिखें।",
+        "guess_previous": "पहले के अनुमान",
+        "guess_next": "बाद के अनुमान",
+        "guess_set": "कोड तय करें",
+        "guess_send": "अनुमान लगाएँ",
+        "guess_remove": "आखिरी गोटी हटाएँ",
+        "guess_color": "रंग {n}",
+        "guess_feedback": "{exact} सही जगह · {partial} गलत जगह",
+        "guess_matches": "{n} साझा अक्षर",
+        "guess_pico": "{exact} सही जगह · {partial} गलत जगह",
+        "guess_solution": "उत्तर",
+        "guess_mark_0": "{letter} नहीं है",
+        "guess_mark_1": "{letter} दूसरी जगह है",
+        "guess_mark_2": "{letter} सही जगह है"
+      }
+    },
+    "pt": {
+      "display_name": "Jotto",
+      "short_description": "Jotto: o duelo da contagem de letras. Esconda uma palavra e encurrale a do rival contando letras compartilhadas.",
+      "game_logic_rules": "Cada duelista digita em segredo uma palavra de cinco letras todas diferentes, escolhida da lista do jogo. Depois alternam palpites sobre a palavra rival; a única resposta é um número: quantas letras o palpite e a palavra secreta compartilham. Dizer a palavra exata do rival vence. Se ambos usarem os 12 palpites, o duelo empata.",
+      "game_ui_rules": "Digite primeiro sua palavra secreta e depois seus palpites. O histórico mostra cada palpite e sua contagem de letras compartilhadas.",
+      "tutorial_strings": {
+        "Hide a word, then guess your rival's by counting the letters your words share.": "Esconda uma palavra e adivinhe a do rival contando as letras compartilhadas.",
+        "How to play": "Como jogar"
+      },
+      "client_strings": {
+        "draw": "Ninguém encontrou a palavra.",
+        "guesses_left": "Palpites restantes para você: {n}",
+        "jotto_line": "{name}: {word} compartilha {n} letras",
+        "placeholder": "Digite uma palavra de 5 letras",
+        "reveal_two": "As palavras eram {one} e {two}.",
+        "secret_set_waiting": "Sua palavra está definida. Aguardando {name}.",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse lance não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "set_prompt": "Sua vez. Digite sua palavra secreta. Mantenha-a oculta.",
+        "set_submit": "Definir palavra",
+        "submit": "Adivinhar",
+        "title": "Jotto",
+        "waiting": "{name} está adivinhando.",
+        "won": "{name} encontrou a palavra!",
+        "your_secret": "Sua palavra secreta: {word}",
+        "your_turn": "Sua vez. Digite uma palavra de cinco letras.",
+        "guess_previous": "Tentativas anteriores",
+        "guess_next": "Tentativas posteriores",
+        "guess_set": "Definir código",
+        "guess_send": "Adivinhar",
+        "guess_remove": "Remover a última peça",
+        "guess_color": "Cor {n}",
+        "guess_feedback": "{exact} exatos · {partial} deslocados",
+        "guess_matches": "{n} letras em comum",
+        "guess_pico": "{exact} Fermi · {partial} Pico",
+        "guess_solution": "Solução",
+        "guess_mark_0": "{letter} está ausente",
+        "guess_mark_1": "{letter} está em outra posição",
+        "guess_mark_2": "{letter} está na posição correta"
+      }
+    },
+    "zh": {
+      "display_name": "Jotto",
+      "short_description": "Jotto：数字母的对决。藏好一个单词，通过计算共有字母数逼近对手的单词。",
+      "game_logic_rules": "每位对决者秘密输入一个字母互不相同的五字母单词（须选自游戏词表）。然后双方轮流猜测对方的单词；唯一的反馈是一个数字：猜测与秘密单词共有的字母数。准确说出对方的单词即获胜。如果双方都用完了 12 次猜测，则平局。",
+      "game_ui_rules": "先输入你的秘密单词，然后输入猜测。记录会显示每个猜测及其共有字母数。",
+      "tutorial_strings": {
+        "Hide a word, then guess your rival's by counting the letters your words share.": "藏好一个单词，然后通过计算共有字母猜出对手的单词。",
+        "How to play": "玩法"
+      },
+      "client_strings": {
+        "draw": "没有人猜中单词。",
+        "guesses_left": "你还剩 {n} 次猜测",
+        "jotto_line": "{name}：{word} 共有 {n} 个字母",
+        "placeholder": "输入一个 5 字母单词",
+        "reveal_two": "两个单词是 {one} 和 {two}。",
+        "secret_set_waiting": "你的单词已设置，等待 {name}。",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "这一步不允许",
+        "server_the_game_is_over": "游戏已结束",
+        "set_prompt": "轮到你了，输入你的秘密单词并保密。",
+        "set_submit": "设置单词",
+        "submit": "猜",
+        "title": "Jotto",
+        "waiting": "{name} 正在猜。",
+        "won": "{name} 猜中了单词！",
+        "your_secret": "你的秘密单词：{word}",
+        "your_turn": "轮到你了，输入一个五字母单词。",
+        "guess_previous": "较早的猜测",
+        "guess_next": "较晚的猜测",
+        "guess_set": "设定密码",
+        "guess_send": "猜测",
+        "guess_remove": "移除最后一枚钉",
+        "guess_color": "颜色 {n}",
+        "guess_feedback": "{exact} 位置正确 · {partial} 位置不对",
+        "guess_matches": "{n} 个相同字母",
+        "guess_pico": "{exact} 位置正确 · {partial} 位置不对",
+        "guess_solution": "答案",
+        "guess_mark_0": "没有字母 {letter}",
+        "guess_mark_1": "字母 {letter} 位置不对",
+        "guess_mark_2": "字母 {letter} 位置正确"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-jotto"
+}

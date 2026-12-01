@@ -220,6 +220,20 @@ def _board_route_event(ui, message, frame, move):
     return None
 
 
+def _peg_code_event(ui, message, frame, move):
+    """Build a color code in its displayed order before pressing submit."""
+    code = move.get("guess", move.get("secret"))
+    if not isinstance(code, list) or not all(type(color) is int for color in code):
+        return None
+    for ident in [*(f"guess_peg_{color}" for color in code), "guess_submit"]:
+        event = {"type": "tap", "id": ident}
+        if event not in offered_events(frame["scene"]):
+            return None
+        frame = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                          frame.get("local_state"))
+    return frame if frame.get("make_move") == move else None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -231,6 +245,11 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     if (isinstance(move, dict) and isinstance(move.get("word"), str)
             and (message.get("view") or {}).get("mode") == "boggle"):
         return _boggle_match_event(ui, message, frame, move["word"])
+    if isinstance(move, dict) and any(target["id"].startswith("guess_peg_")
+                                     for target in frame["scene"].get("targets", ())):
+        result = _peg_code_event(ui, message, frame, move)
+        if result is not None:
+            return result
     if (isinstance(move, dict) and move.get("type") == "match" and
             any(event["id"].startswith("dos_hand_") for event in offered_events(frame["scene"]))):
         return _dos_match_event(ui, message, frame, move)
