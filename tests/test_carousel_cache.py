@@ -28,6 +28,9 @@ def setup_catalog():
 def test_carousel_cache_is_shared_and_keeps_serving_during_background_refresh():
     store, api, owner, game, clock, jobs = setup_catalog()
     try:
+        # A normal edit may both rewrite and remove stored code chunks.
+        # Neither operation changes public catalog visibility.
+        store.put_game_version(replace(game, code=game.code + ' ' * 200_000))
         path = '/v2/games/carousels/miscellaneous'
         before = api.ok('GET', path)
         assert before['items'][0]['name'] == game.name

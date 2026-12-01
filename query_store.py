@@ -379,7 +379,8 @@ class QueryStore:
         # makes all carousel requests wait on another full Firestore reload.
         # Visibility removals still invalidate immediately, including any
         # refresh already in flight, so a hidden game cannot be restored.
-        if kind == "games" and (
+        game_header = kind == "games" and path.split("/")[-2] == self.namespace + "_games"
+        if game_header and (
             data is None or data.get("tombstone") or data.get("deleted")
             or not data.get("published", False)
         ):
