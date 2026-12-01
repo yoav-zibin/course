@@ -1,0 +1,57 @@
+"""Rebuild stone-placement and marble layouts from checked-in packages."""
+import argparse
+import json
+
+from build_archived_abstract_games import PACKAGES, piece
+
+GAMES = ("gonnect", "boku")
+
+
+def rebuild(kind, package, source):
+    boku = kind == "boku"
+    unit, columns = (48, 10) if boku else (42, 13)
+    surface = "#745359" if boku else "#b79063"
+    left, top = 22, 126
+    if boku:
+        # Canonical hole order is row-major over the archived axial coordinates.
+        cells = [{"x": 270 + unit * (q + r / 2), "y": 260 + unit * .86 * r}
+                 for r in range(-5, 6) for q in range(-5, 5) if -4 <= -q-r <= 5]
+    else:
+        cells = [{"x": 4.5 + (i % columns + .5) * unit, "y": 4.5 + (i // columns + .5) * unit}
+                 for i in range(columns ** 2)]
+    board = {"kind": kind, "unit": unit, "columns": columns, "cells": cells, "left": left, "top": top}
+    strings = package["declarative_ui"]["strings"]
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": 601, "height": 704, "camera_controls": True},
+        "boards": [
+            {"id": "backdrop", "kind": "free", "x": 0, "y": 0, "width": 601, "height": 704,
+             "color": "#333042" if boku else "#282d33", "line_color": "#333042"},
+            {"id": "play", "kind": "free", "x": left, "y": top, "width": 557, "height": 557,
+             "color": surface, "line_color": "#d7bd8f"},
+        ],
+        "piece_types": {
+            "tile": piece("hex", unit, "#836c79", "#b18c8c"),
+            "blocked": piece("hex", unit, "#493b50", "#e6aa9b"),
+            "first": piece("circle", unit * .82, "#f6d796" if boku else "#35333e", "#50404a"),
+            "second": piece("circle", unit * .82, "#c66c66" if boku else "#faf0d7", "#704952"),
+            "last": piece("circle", unit * .25, "#bd8d4e" if boku else "#cb934b"),
+            "remove": piece("circle", unit * .90, "#00000000", "#ffe5a3"),
+        },
+        "strings": strings,
+        "ui_code": f"const BOARD = {json.dumps(board)};\n"
+                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 180},
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games", nargs="*", default=GAMES, choices=GAMES)
+    args = parser.parse_args()
+    source = (PACKAGES / "archived_stone_ui.js").read_text(encoding="utf-8")
+    for kind in args.games:
+        path = PACKAGES / f"{kind}.json"
+        package = json.loads(path.read_text(encoding="utf-8"))
+        rebuild(kind, package, source)
+        path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
