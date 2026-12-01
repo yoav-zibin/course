@@ -141,6 +141,7 @@ def test_popular_summaries_skip_code_reads_and_respect_unpublishing(monkeypatch)
 
 @pytest.mark.parametrize("query_backend", [False, True])
 def test_popular_pages_include_featured_ranked_and_unplayed_games(query_backend):
+    from game_platform.query_store import key
     from game_platform.tests.fake_firestore import query_store
 
     api = Api(store=query_store() if query_backend else None)
@@ -165,7 +166,8 @@ def test_popular_pages_include_featured_ranked_and_unplayed_games(query_backend)
             if cursor is None:
                 break
         assert cursor is None
-        assert ids == [*FEATURED_GAME_IDS, "rank-a", "rank-c", "rank-b", *sorted([unplayed, "zero"])]
+        catalog_order = sorted([unplayed, "zero"], key=key if query_backend else None)
+        assert ids == [*FEATURED_GAME_IDS, "rank-a", "rank-c", "rank-b", *catalog_order]
     finally:
         api.client.close()
         if query_backend:

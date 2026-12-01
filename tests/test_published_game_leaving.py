@@ -39,7 +39,12 @@ def test_every_published_game_leaves_through_the_shared_api(api, entry, mode, mo
         "game_addition_request_id_and_secret": "test-only-published-leave-fixture",
         **entry,
     })
-    count = (min if mode == "direct" else max)(entry["allowed_player_counts"])
+    counts = sorted(body.allowed_player_counts)
+    # Mixed-roster games offer their one-seat mode locally and start online
+    # matches with at least two humans. Solo-only games can start unstaked.
+    online_counts = [count for count in counts if count >= 2]
+    count = min(online_counts or counts) if mode == "direct" else max(counts)
+    unstaked = mode == "solo" or count == 1
     human_count = 1 if mode == "solo" else count
     users = [api.new_user(f"player-{i}", tokens=0 if mode == "solo" else 10) for i in range(human_count)]
     game = Game(
@@ -55,7 +60,7 @@ def test_every_published_game_leaves_through_the_shared_api(api, entry, mode, mo
     # Keep computers idle so the last human can leave even a one-move game.
     api.platform._computer_move_delay_seconds = 3600
     match = api.ok("POST", "/matches", as_user=users[0], json={
-        "game_id": game.id, "max_loss": 0 if mode == "solo" else 7,
+        "game_id": game.id, "max_loss": 0 if unstaked else 7,
     })
     mid = match["id"]
     if count > human_count:
