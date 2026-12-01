@@ -1,0 +1,2724 @@
+{
+  "name": "Three-Card Brag",
+  "description": "Three-Card Brag, the classic British betting game in a quick two-player form. Each player is dealt three cards; call to stay in or fold, and the better Brag hand takes the pot at the showdown.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Three-Card Brag is a two-player game played with a standard 52-card deck. Each player is dealt three cards. The first player acts first and the players alternate: on your turn you either call, putting in your stake to stay in the hand, or fold, giving up the hand. If a player folds, the other player takes the whole pot at once and neither hand is shown. If both players call, the hand goes to a showdown: both hands are revealed and the better Brag hand wins the pot. This version simplifies the betting of the traditional game: there are no raises and no blind play — calling and folding are the only actions, and the pot is the players' stakes. Brag hands rank as follows, best first: a prial (three of a kind — three aces is the best prial, then kings, down to twos); a running flush (three cards in sequence in one suit); a run (three cards in sequence); a flush (three cards of one suit, not in sequence); a pair; and high card. In a run, ace-two-three is the highest run of all, followed by ace-king-queen, then king-queen-jack, down to two-three-four, the lowest run. Flushes, pairs and high-card hands are compared card by card with aces high; a pair is compared by its rank and then the kicker. Two hands that are exactly equal tie, and the pot is split between the players.",
+  "ui_instructions": "A card table showing both players. Your three cards run along the bottom as face-up tiles showing rank and suit; your opponent's three cards are shown as face-down card backs until a showdown reveals both hands. A badge marks each player who has called. On your turn, large Call and Fold buttons are offered: Call stays in the hand, Fold gives it up. A status line narrates the last action, whose turn it is, and the final result, naming the winning hand at a showdown.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.</p><p>If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.</p>",
+    "text": "Call to stay in, or fold and give up the pot. If both players call, the better three-card hand wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#123524\"/><rect x=\"420\" y=\"280\" width=\"220\" height=\"310\" rx=\"22\" fill=\"#fdfdf8\"/><rect x=\"690\" y=\"280\" width=\"220\" height=\"310\" rx=\"22\" fill=\"#fdfdf8\"/><rect x=\"960\" y=\"280\" width=\"220\" height=\"310\" rx=\"22\" fill=\"#fdfdf8\"/><circle cx=\"530\" cy=\"435\" r=\"52\" fill=\"#b03a2e\"/><circle cx=\"800\" cy=\"435\" r=\"52\" fill=\"#191919\"/><circle cx=\"1070\" cy=\"435\" r=\"52\" fill=\"#b03a2e\"/></svg>"
+    },
+    {
+      "caption": "A prial of aces",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">A♠</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">A♥</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">A♦</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+    },
+    {
+      "caption": "Cards are dealt face down to the opponent",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">K♠</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">7♥</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♣</text></svg>"
+    },
+    {
+      "caption": "A run: ace, two, three",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">A♠</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">2♥</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">3♦</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "From the dealt opening, the first player calls to stay in the hand and the turn passes.",
+        "expected_state": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "hands": [
+            [
+              {
+                "rank": 3,
+                "suit": 0
+              },
+              {
+                "rank": 11,
+                "suit": 3
+              },
+              {
+                "rank": 4,
+                "suit": 1
+              }
+            ],
+            [
+              {
+                "rank": 12,
+                "suit": 2
+              },
+              {
+                "rank": 2,
+                "suit": 2
+              },
+              {
+                "rank": 8,
+                "suit": 2
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            [
+              {
+                "rank": 3,
+                "suit": 0
+              },
+              {
+                "rank": 11,
+                "suit": 3
+              },
+              {
+                "rank": 4,
+                "suit": 1
+              }
+            ],
+            null
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 0
+        },
+        "expected_view_of_other": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            null,
+            [
+              {
+                "rank": 12,
+                "suit": 2
+              },
+              {
+                "rank": 2,
+                "suit": 2
+              },
+              {
+                "rank": 8,
+                "suit": 2
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 1
+        },
+        "images": [
+          {
+            "caption": "Before: Alice to act",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">A♠</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♥</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">8♦</text></svg>"
+          },
+          {
+            "caption": "Before: Bob waits",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: Alice called",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">A♠</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♥</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">8♦</text></svg>"
+          },
+          {
+            "caption": "After: Bob to act",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "action": "call"
+        },
+        "name": "Initial call",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "called": [
+            false,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "hands": [
+            [
+              {
+                "rank": 3,
+                "suit": 0
+              },
+              {
+                "rank": 11,
+                "suit": 3
+              },
+              {
+                "rank": 4,
+                "suit": 1
+              }
+            ],
+            [
+              {
+                "rank": 12,
+                "suit": 2
+              },
+              {
+                "rank": 2,
+                "suit": 2
+              },
+              {
+                "rank": 8,
+                "suit": 2
+              }
+            ]
+          ],
+          "lastAction": null,
+          "showdown": false,
+          "turnSeat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "called": [
+            false,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            [
+              {
+                "rank": 3,
+                "suit": 0
+              },
+              {
+                "rank": 11,
+                "suit": 3
+              },
+              {
+                "rank": 4,
+                "suit": 1
+              }
+            ],
+            null
+          ],
+          "lastAction": null,
+          "showdown": false,
+          "turnSeat": 0,
+          "winner": null,
+          "you": 0
+        },
+        "view_of_other": {
+          "called": [
+            false,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            null,
+            [
+              {
+                "rank": 12,
+                "suit": 2
+              },
+              {
+                "rank": 2,
+                "suit": 2
+              },
+              {
+                "rank": 8,
+                "suit": 2
+              }
+            ]
+          ],
+          "lastAction": null,
+          "showdown": false,
+          "turnSeat": 0,
+          "winner": null,
+          "you": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Alice, holding ace-king high, calls; her called flag is set and Bob is to act.",
+        "expected_state": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "hands": [
+            [
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 8,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 9,
+                "suit": 3
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              },
+              {
+                "rank": 4,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            [
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 8,
+                "suit": 2
+              }
+            ],
+            null
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 0
+        },
+        "expected_view_of_other": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            null,
+            [
+              {
+                "rank": 9,
+                "suit": 3
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              },
+              {
+                "rank": 4,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 1
+        },
+        "images": [
+          {
+            "caption": "Before: Alice's hand",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">A♠</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♥</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">8♦</text></svg>"
+          },
+          {
+            "caption": "Before: Bob's pair is hidden from Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">9♣</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">9♦</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">4♠</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: Alice called",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">A♠</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♥</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">8♦</text></svg>"
+          },
+          {
+            "caption": "After: Bob to act",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">9♣</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">9♦</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">4♠</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "action": "call"
+        },
+        "name": "First player calls",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "called": [
+            false,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "hands": [
+            [
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 8,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 9,
+                "suit": 3
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              },
+              {
+                "rank": 4,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": null,
+          "showdown": false,
+          "turnSeat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "called": [
+            false,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            [
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 8,
+                "suit": 2
+              }
+            ],
+            null
+          ],
+          "lastAction": null,
+          "showdown": false,
+          "turnSeat": 0,
+          "winner": null,
+          "you": 0
+        },
+        "view_of_other": {
+          "called": [
+            false,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            null,
+            [
+              {
+                "rank": 9,
+                "suit": 3
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              },
+              {
+                "rank": 4,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": null,
+          "showdown": false,
+          "turnSeat": 0,
+          "winner": null,
+          "you": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Alice has called and it is Bob's turn; Alice tries to fold anyway, which the rules reject, and nothing changes.",
+        "expected_error": "InvalidMove",
+        "expected_state": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "hands": [
+            [
+              {
+                "rank": 5,
+                "suit": 0
+              },
+              {
+                "rank": 5,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 2,
+                "suit": 3
+              },
+              {
+                "rank": 7,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            [
+              {
+                "rank": 5,
+                "suit": 0
+              },
+              {
+                "rank": 5,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              }
+            ],
+            null
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 0
+        },
+        "expected_view_of_other": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            null,
+            [
+              {
+                "rank": 2,
+                "suit": 3
+              },
+              {
+                "rank": 7,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 1
+        },
+        "images": [
+          {
+            "caption": "Before: Alice already called",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">5♠</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">5♥</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♦</text></svg>"
+          },
+          {
+            "caption": "Before: Bob to act",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♣</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">7♦</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">J♠</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: unchanged for Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">5♠</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">5♥</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♦</text></svg>"
+          },
+          {
+            "caption": "After: unchanged for Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♣</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">7♦</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">J♠</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "action": "fold"
+        },
+        "name": "Acting out of turn is rejected",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "hands": [
+            [
+              {
+                "rank": 5,
+                "suit": 0
+              },
+              {
+                "rank": 5,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 2,
+                "suit": 3
+              },
+              {
+                "rank": 7,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "turn": [
+          "u2"
+        ],
+        "view_of_mover": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            [
+              {
+                "rank": 5,
+                "suit": 0
+              },
+              {
+                "rank": 5,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              }
+            ],
+            null
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 0
+        },
+        "view_of_other": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            null,
+            [
+              {
+                "rank": 2,
+                "suit": 3
+              },
+              {
+                "rank": 7,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 10,
+          "seed": 1
+        },
+        "description": "After Alice calls, Bob folds: Alice takes the pot of 10 and no cards are shown.",
+        "expected_payouts": {
+          "u1": 10
+        },
+        "expected_state": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": 1,
+          "hands": [
+            [
+              {
+                "rank": 5,
+                "suit": 0
+              },
+              {
+                "rank": 5,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 2,
+                "suit": 3
+              },
+              {
+                "rank": 7,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "fold",
+            "seat": 1
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": 1,
+          "handRanks": null,
+          "hands": [
+            null,
+            [
+              {
+                "rank": 2,
+                "suit": 3
+              },
+              {
+                "rank": 7,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "fold",
+            "seat": 1
+          },
+          "showdown": false,
+          "turnSeat": null,
+          "winner": 0,
+          "you": 1
+        },
+        "expected_view_of_other": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": 1,
+          "handRanks": null,
+          "hands": [
+            [
+              {
+                "rank": 5,
+                "suit": 0
+              },
+              {
+                "rank": 5,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              }
+            ],
+            null
+          ],
+          "lastAction": {
+            "action": "fold",
+            "seat": 1
+          },
+          "showdown": false,
+          "turnSeat": null,
+          "winner": 0,
+          "you": 0
+        },
+        "images": [
+          {
+            "caption": "Before: Bob to act",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♣</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">7♦</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">J♠</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before: Alice waits",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">5♠</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">5♥</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♦</text></svg>"
+          },
+          {
+            "caption": "After: Bob folded, cards stay hidden",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♣</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">7♦</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">J♠</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: Alice takes the pot unseen",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">5♠</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">5♥</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♦</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "action": "fold"
+        },
+        "name": "A fold hands over the pot",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "hands": [
+            [
+              {
+                "rank": 5,
+                "suit": 0
+              },
+              {
+                "rank": 5,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 2,
+                "suit": 3
+              },
+              {
+                "rank": 7,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "view_of_mover": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            null,
+            [
+              {
+                "rank": 2,
+                "suit": 3
+              },
+              {
+                "rank": 7,
+                "suit": 2
+              },
+              {
+                "rank": 11,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 1
+        },
+        "view_of_other": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            [
+              {
+                "rank": 5,
+                "suit": 0
+              },
+              {
+                "rank": 5,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              }
+            ],
+            null
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 0
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 20,
+          "seed": 1
+        },
+        "description": "Bob calls and the hands are shown: Alice's prial of aces beats Bob's ace-king-queen running flush, and Alice takes the pot of 20.",
+        "expected_payouts": {
+          "u1": 20
+        },
+        "expected_state": {
+          "called": [
+            true,
+            true
+          ],
+          "draw": false,
+          "folded": null,
+          "hands": [
+            [
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 14,
+                "suit": 1
+              },
+              {
+                "rank": 14,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 12,
+                "suit": 3
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              },
+              {
+                "rank": 14,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 1
+          },
+          "showdown": true,
+          "turnSeat": 1,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "called": [
+            true,
+            true
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": [
+            5,
+            4
+          ],
+          "hands": [
+            [
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 14,
+                "suit": 1
+              },
+              {
+                "rank": 14,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 12,
+                "suit": 3
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              },
+              {
+                "rank": 14,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 1
+          },
+          "showdown": true,
+          "turnSeat": null,
+          "winner": 0,
+          "you": 1
+        },
+        "expected_view_of_other": {
+          "called": [
+            true,
+            true
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": [
+            5,
+            4
+          ],
+          "hands": [
+            [
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 14,
+                "suit": 1
+              },
+              {
+                "rank": 14,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 12,
+                "suit": 3
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              },
+              {
+                "rank": 14,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 1
+          },
+          "showdown": true,
+          "turnSeat": null,
+          "winner": 0,
+          "you": 0
+        },
+        "images": [
+          {
+            "caption": "Before: Bob's running flush",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">Q♣</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">K♣</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">A♣</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before: Alice's hand is hidden",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: the prial is revealed",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">Q♣</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">K♣</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">A♣</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">A♠</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">A♥</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">A♦</text></svg>"
+          },
+          {
+            "caption": "After: Alice sees both hands",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">A♠</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">A♥</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">A♦</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">Q♣</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">K♣</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">A♣</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "action": "call"
+        },
+        "name": "Prial beats a running flush",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "hands": [
+            [
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 14,
+                "suit": 1
+              },
+              {
+                "rank": 14,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 12,
+                "suit": 3
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              },
+              {
+                "rank": 14,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "view_of_mover": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            null,
+            [
+              {
+                "rank": 12,
+                "suit": 3
+              },
+              {
+                "rank": 13,
+                "suit": 3
+              },
+              {
+                "rank": 14,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 1
+        },
+        "view_of_other": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            [
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 14,
+                "suit": 1
+              },
+              {
+                "rank": 14,
+                "suit": 2
+              }
+            ],
+            null
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 0
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 12,
+          "seed": 1
+        },
+        "description": "Bob calls: Alice's ace-two-three run beats Bob's ace-king-queen run, and Alice takes the pot of 12.",
+        "expected_payouts": {
+          "u1": 12
+        },
+        "expected_state": {
+          "called": [
+            true,
+            true
+          ],
+          "draw": false,
+          "folded": null,
+          "hands": [
+            [
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 2,
+                "suit": 1
+              },
+              {
+                "rank": 3,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 14,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              },
+              {
+                "rank": 12,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 1
+          },
+          "showdown": true,
+          "turnSeat": 1,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "called": [
+            true,
+            true
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": [
+            3,
+            3
+          ],
+          "hands": [
+            [
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 2,
+                "suit": 1
+              },
+              {
+                "rank": 3,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 14,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              },
+              {
+                "rank": 12,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 1
+          },
+          "showdown": true,
+          "turnSeat": null,
+          "winner": 0,
+          "you": 1
+        },
+        "expected_view_of_other": {
+          "called": [
+            true,
+            true
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": [
+            3,
+            3
+          ],
+          "hands": [
+            [
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 2,
+                "suit": 1
+              },
+              {
+                "rank": 3,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 14,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              },
+              {
+                "rank": 12,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 1
+          },
+          "showdown": true,
+          "turnSeat": null,
+          "winner": 0,
+          "you": 0
+        },
+        "images": [
+          {
+            "caption": "Before: Bob's ace-king-queen",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">A♥</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♦</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">Q♠</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before: Alice's hand is hidden",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: ace-two-three wins",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">A♥</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♦</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">Q♠</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">A♠</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">2♥</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">3♦</text></svg>"
+          },
+          {
+            "caption": "After: Alice sees both hands",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">A♠</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">2♥</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">3♦</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">A♥</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♦</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">Q♠</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "action": "call"
+        },
+        "name": "Ace-two-three is the highest run",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "hands": [
+            [
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 2,
+                "suit": 1
+              },
+              {
+                "rank": 3,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 14,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              },
+              {
+                "rank": 12,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "view_of_mover": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            null,
+            [
+              {
+                "rank": 14,
+                "suit": 1
+              },
+              {
+                "rank": 13,
+                "suit": 2
+              },
+              {
+                "rank": 12,
+                "suit": 0
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 1
+        },
+        "view_of_other": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            [
+              {
+                "rank": 14,
+                "suit": 0
+              },
+              {
+                "rank": 2,
+                "suit": 1
+              },
+              {
+                "rank": 3,
+                "suit": 2
+              }
+            ],
+            null
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 0
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 10,
+          "seed": 1
+        },
+        "description": "Bob calls: both players hold king-queen-nine high in mixed suits, an exact tie, so the pot of 10 is split 5 and 5.",
+        "expected_payouts": {
+          "u1": 5,
+          "u2": 5
+        },
+        "expected_state": {
+          "called": [
+            true,
+            true
+          ],
+          "draw": true,
+          "folded": null,
+          "hands": [
+            [
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 12,
+                "suit": 1
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 12,
+                "suit": 2
+              },
+              {
+                "rank": 9,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 1
+          },
+          "showdown": true,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "called": [
+            true,
+            true
+          ],
+          "draw": true,
+          "folded": null,
+          "handRanks": [
+            0,
+            0
+          ],
+          "hands": [
+            [
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 12,
+                "suit": 1
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 12,
+                "suit": 2
+              },
+              {
+                "rank": 9,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 1
+          },
+          "showdown": true,
+          "turnSeat": null,
+          "winner": null,
+          "you": 1
+        },
+        "expected_view_of_other": {
+          "called": [
+            true,
+            true
+          ],
+          "draw": true,
+          "folded": null,
+          "handRanks": [
+            0,
+            0
+          ],
+          "hands": [
+            [
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 12,
+                "suit": 1
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 12,
+                "suit": 2
+              },
+              {
+                "rank": 9,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 1
+          },
+          "showdown": true,
+          "turnSeat": null,
+          "winner": null,
+          "you": 0
+        },
+        "images": [
+          {
+            "caption": "Before: Bob's king-queen-nine",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♥</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">Q♦</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">9♣</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before: Alice's hand is hidden",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: identical ranks, a tie",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♥</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">Q♦</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">9♣</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">K♠</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">Q♥</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">9♦</text></svg>"
+          },
+          {
+            "caption": "After: Alice sees both hands",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 260\"><rect x=\"50\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">K♠</text><rect x=\"165\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">Q♥</text><rect x=\"280\" y=\"20\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"80\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">9♦</text><rect x=\"50\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"85\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♥</text><rect x=\"165\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"200\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">Q♦</text><rect x=\"280\" y=\"142\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"202\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">9♣</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "action": "call"
+        },
+        "name": "An exact tie splits the pot",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "hands": [
+            [
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 12,
+                "suit": 1
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              }
+            ],
+            [
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 12,
+                "suit": 2
+              },
+              {
+                "rank": 9,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null
+        },
+        "view_of_mover": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            null,
+            [
+              {
+                "rank": 13,
+                "suit": 1
+              },
+              {
+                "rank": 12,
+                "suit": 2
+              },
+              {
+                "rank": 9,
+                "suit": 3
+              }
+            ]
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 1
+        },
+        "view_of_other": {
+          "called": [
+            true,
+            false
+          ],
+          "draw": false,
+          "folded": null,
+          "handRanks": null,
+          "hands": [
+            [
+              {
+                "rank": 13,
+                "suit": 0
+              },
+              {
+                "rank": 12,
+                "suit": 1
+              },
+              {
+                "rank": 9,
+                "suit": 2
+              }
+            ],
+            null
+          ],
+          "lastAction": {
+            "action": "call",
+            "seat": 0
+          },
+          "showdown": false,
+          "turnSeat": 1,
+          "winner": null,
+          "you": 0
+        },
+        "expected_outcome": {
+          "kind": "draw"
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "call",
+            "fold"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "called": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "folded": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "hands": {
+          "items": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "rank": {
+                  "maximum": 14,
+                  "minimum": 2,
+                  "type": "integer"
+                },
+                "suit": {
+                  "maximum": 3,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "rank",
+                "suit"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "lastAction": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "call",
+                    "fold"
+                  ],
+                  "type": "string"
+                },
+                "seat": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "seat",
+                "action"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "showdown": {
+          "type": "boolean"
+        },
+        "turnSeat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "hands",
+        "called",
+        "turnSeat",
+        "lastAction",
+        "winner",
+        "draw",
+        "folded",
+        "showdown"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "called": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "folded": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "handRanks": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          ]
+        },
+        "hands": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "rank": {
+                      "maximum": 14,
+                      "minimum": 2,
+                      "type": "integer"
+                    },
+                    "suit": {
+                      "maximum": 3,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "rank",
+                    "suit"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              }
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "lastAction": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "call",
+                    "fold"
+                  ],
+                  "type": "string"
+                },
+                "seat": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "seat",
+                "action"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "showdown": {
+          "type": "boolean"
+        },
+        "turnSeat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "you": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "hands",
+        "called",
+        "lastAction",
+        "winner",
+        "draw",
+        "folded",
+        "showdown",
+        "handRanks",
+        "you",
+        "turnSeat"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "\"use strict\";\n// Three-Card Brag - two-player, one hand is the whole match. Server code owns\n// all rules and state. A card is {rank: 2..14 (11=J, 12=Q, 13=K, 14=A),\n// suit: 0..3 (0 spades, 1 hearts, 2 diamonds, 3 clubs)}.\n// Betting is simplified to call/fold only (the pot is fixed by the platform\n// stakes): seat 0 acts first, and the hand ends at a fold or when both\n// players have called in sequence (showdown).\n\n// ---- Brag hand ranking -------------------------------------------------\n// Categories, higher is better: 5 prial (three of a kind), 4 running flush,\n// 3 run, 2 flush, 1 pair, 0 high card.\n// Runs: A-2-3 is the HIGHEST run, then A-K-Q, K-Q-J, ... down to 2-3-4.\nfunction runStrength(ranks) {\n  // ranks: three distinct ranks. Returns -1 if not a run, else 0..11.\n  const s = [...ranks].sort((a, b) => a - b);\n  if (s[0] === 2 && s[1] === 3 && s[2] === 14) return 11; // A-2-3\n  if (s[2] - s[0] === 2 && s[1] - s[0] === 1) return s[0] - 2; // 2-3-4 -> 0 ... Q-K-A -> 10\n  return -1;\n}\n\nfunction evaluate(hand) {\n  const ranks = hand.map((c) => c.rank);\n  const flush = hand[0].suit === hand[1].suit && hand[1].suit === hand[2].suit;\n  const desc = [...ranks].sort((a, b) => b - a);\n  if (ranks[0] === ranks[1] && ranks[1] === ranks[2]) {\n    return { cat: 5, tie: [ranks[0]] }; // prial: aces highest, then K ... 2\n  }\n  const run = runStrength(ranks);\n  if (run >= 0 && flush) return { cat: 4, tie: [run] };\n  if (run >= 0) return { cat: 3, tie: [run] };\n  if (flush) return { cat: 2, tie: desc };\n  if (desc[0] === desc[1] || desc[1] === desc[2]) {\n    const pairRank = desc[1]; // in a sorted-desc triple the middle card is always in the pair\n    const kicker = desc[0] === desc[1] ? desc[2] : desc[0];\n    return { cat: 1, tie: [pairRank, kicker] };\n  }\n  return { cat: 0, tie: desc };\n}\n\n// -1 / 0 / +1 comparing two 3-card hands; suits never break an exact tie.\nfunction compareHands(a, b) {\n  const ea = evaluate(a), eb = evaluate(b);\n  if (ea.cat !== eb.cat) return ea.cat > eb.cat ? 1 : -1;\n  for (let i = 0; i < ea.tie.length; i++) {\n    if (ea.tie[i] !== eb.tie[i]) return ea.tie[i] > eb.tie[i] ? 1 : -1;\n  }\n  return 0;\n}\n\n// Terminal payouts: a human winner takes the whole pot; if a computer won or\n// the hand is drawn, the pot is split among the humans (remainder to the\n// earliest). At pot 0 there is nothing to distribute.\nfunction payoutsFor(ctx, winnerSeat) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter((p) => p.kind === \"human\");\n  if (winnerSeat !== null && ctx.players[winnerSeat].kind === \"human\") {\n    return { [ctx.players[winnerSeat].id]: ctx.pot };\n  }\n  const out = {};\n  const base = Math.floor(ctx.pot / humans.length);\n  let rem = ctx.pot - base * humans.length;\n  for (const p of humans) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const deck = [];\n    for (let suit = 0; suit < 4; suit++) for (let rank = 2; rank <= 14; rank++) deck.push({ rank, suit });\n    for (let i = deck.length - 1; i > 0; i--) {\n      const j = Math.floor(ctx.random() * (i + 1));\n      const tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;\n    }\n    const hands = [[], []];\n    for (let i = 0; i < 6; i++) hands[i % 2].push(deck[i]);\n    return {\n      state: {\n        hands,\n        called: [false, false],\n        turnSeat: 0, lastAction: null,\n        winner: null, draw: false, folded: null, showdown: false,\n      },\n      turn: [ctx.players[0].id],\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || (move.action !== \"call\" && move.action !== \"fold\")) {\n      throw new InvalidMove(\"send a call or fold move\");\n    }\n    if (state.winner !== null || state.draw) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.turnSeat) throw new InvalidMove(\"not your turn\");\n\n    const next = JSON.parse(JSON.stringify(state));\n    next.lastAction = { seat, action: move.action };\n\n    if (move.action === \"fold\") {\n      // The other player takes the pot without any cards being shown.\n      next.winner = 1 - seat;\n      next.folded = seat;\n      return { state: next, turn: null, payouts: payoutsFor(ctx, 1 - seat) };\n    }\n\n    next.called[seat] = true;\n    if (next.called[0] && next.called[1]) {\n      // Showdown: both hands are revealed and compared.\n      next.showdown = true;\n      const cmp = compareHands(next.hands[0], next.hands[1]);\n      if (cmp === 0) {\n        next.draw = true;\n        return { state: next, turn: null, payouts: payoutsFor(ctx, null) };\n      }\n      next.winner = cmp > 0 ? 0 : 1;\n      return { state: next, turn: null, payouts: payoutsFor(ctx, next.winner) };\n    }\n    next.turnSeat = 1 - seat;\n    return { state: next, turn: [ctx.players[1 - seat].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    // Plays from its own hand only: call with a pair or better, or a strong\n    // high card; fold the weakest high-card hands.\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const ev = evaluate(state.hands[seat]);\n    if (ev.cat >= 1) return { action: \"call\" };\n    return { action: ev.tie[0] >= 13 ? \"call\" : \"fold\" };\n  },\n\n  randomMove(state, playerId, ctx) {\n    return { action: ctx.random() < 0.7 ? \"call\" : \"fold\" };\n  },\n\n  viewFor(state, playerId, ctx) {\n    const seat = playerId === null ? null : ctx.players.findIndex((p) => p.id === playerId);\n    const over = state.winner !== null || state.draw;\n    const a = state.lastAction;\n    return {\n      // Your own cards are always visible to you; the opponent's stay hidden\n      // unless the hand reached a showdown, which reveals both hands.\n      hands: [0, 1].map((s) => (s === seat || state.showdown)\n        ? state.hands[s].map((c) => ({ rank: c.rank, suit: c.suit }))\n        : null),\n      called: [...state.called],\n      lastAction: a === null ? null : { seat: a.seat, action: a.action },\n      winner: state.winner,\n      draw: state.draw,\n      folded: state.folded,\n      showdown: state.showdown,\n      handRanks: state.showdown\n        ? [evaluate(state.hands[0]).cat, evaluate(state.hands[1]).cat]\n        : null,\n      you: seat,\n      turnSeat: over ? null : state.turnSeat,\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "براغ من ثلاث ورقات",
+      "short_description": "براغ من ثلاث ورقات، لعبة المراهنة البريطانية الكلاسيكية في نسخة سريعة للاعبين. يحصل كل لاعب على ثلاث ورقات؛ تابع لتبقى أو انسحب، وأفضل يد براغ تربح الرهان عند كشف الأوراق.",
+      "game_logic_rules": "براغ من ثلاث ورقات هي لعبة للاعبين بمجموعة قياسية من 52 ورقة. يحصل كل لاعب على ثلاث ورقات. يتصرف اللاعب الأول أولًا ويتناوب اللاعبان: في دورك إما أن تتابع، واضعًا رهانك لتبقى في اليد، أو تنسحب، متخليًا عن اليد. إذا انسحب لاعب، يأخذ اللاعب الآخر الرهان كاملًا فورًا ولا تُعرض أي يد. إذا تابع اللاعبان معًا، تذهب اليد إلى كشف الأوراق: تُكشف اليدان وتربح أفضل يد براغ الرهان. تُبسّط هذه النسخة مراهنة اللعبة التقليدية: لا توجد زيادات ولا لعب أعمى — المتابعة والانسحاب هما الفعلان الوحيدان، والرهان هو حصص اللاعبين. تترتب أيدي براغ كالتالي، من الأفضل: بريال (ثلاث ورقات متماثلة — بريال الآصات هو الأفضل، ثم الملوك، نزولًا إلى الاثنتين)؛ رننغ فلاش (ثلاث ورقات متتالية من نوع واحد)؛ رن (ثلاث ورقات متتالية)؛ فلاش (ثلاث ورقات من نوع واحد، ليست متتالية)؛ زوج؛ وورقة عالية. في الرن، الآص-اثنان-ثلاثة هو أعلى رن على الإطلاق، يليه الآص-الملك-الملكة، ثم الملك-الملكة-الولد، نزولًا إلى اثنان-ثلاثة-أربعة، وهو أدنى رن. تُقارن الفلاشات والأزواج والأوراق العالية ورقة بورقة مع كون الآصات عالية؛ ويُقارن الزوج بقيمته ثم بالورقة المرافقة. اليدان المتساويتان تمامًا تتعادلان، ويُقسّم الرهان بين اللاعبين.",
+      "game_ui_rules": "طاولة أوراق تُظهر كلا اللاعبين. تمتد ورقاتك الثلاث في الأسفل على شكل بلاطات مكشوفة تُظهر القيمة والنوع؛ وتُعرض ورقات خصمك الثلاث كظهور مقلوبة حتى يكشف كشف الأوراق اليدين. شارة تُعلّم كل لاعب تابع. في دورك، يُقدَّم زران كبيران، متابعة وانسحاب: المتابعة تُبقيك في اليد، والانسحاب يتخلى عنها. سطر حالة يروي آخر فعل، ودور من، والنتيجة النهائية، ويذكر اليد الفائزة عند كشف الأوراق.",
+      "tutorial_strings": {
+        "How to play": "طريقة اللعب",
+        "If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.": "إذا تابع اللاعبان معًا، تُكشف اليدان وتربح أفضل يد براغ الرهان: البريال (ثلاث ورقات متماثلة) هو الأفضل، ثم الرننغ فلاش، ثم الرن، ثم الفلاش، ثم الزوج، وأخيرًا الورقة العالية.",
+        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "تُوزَّع عليك وعلى خصمك ثلاث ورقات لكل منكما. يتصرف اللاعب الأول أولًا: تابع لتبقى في اليد، أو انسحب لتسليم الرهان إلى خصمك."
+      },
+      "client_strings": {
+        "call_button": "متابعة",
+        "called": "تابع {name}.",
+        "called_badge": "تابع",
+        "cat_flush": "فلاش",
+        "cat_high": "ورقة عالية",
+        "cat_pair": "زوج",
+        "cat_prial": "بريال (ثلاث ورقات متماثلة)",
+        "cat_run": "رن",
+        "cat_running_flush": "رننغ فلاش",
+        "draw": "تعادل.",
+        "fold_button": "انسحاب",
+        "fold_win": "يفوز {name} — انسحب {loser}.",
+        "over": "انتهت المباراة.",
+        "player_line": "{name}",
+        "player_line_you": "{name} — أنت",
+        "replay": "عرض الحركة {index} من {total} · للقراءة فقط",
+        "server_not_your_turn": "ليس دورك",
+        "server_send_a_call_or_fold_move": "أرسل حركة متابعة أو انسحاب",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "showdown_win": "يفوز {name} بكشف الأوراق بـ{hand}.",
+        "title": "براغ من ثلاث ورقات",
+        "waiting_for": "بانتظار {names}.",
+        "waiting_platform": "بانتظار المنصة…",
+        "your_move": "دورك يا {name}."
+      }
+    },
+    "de": {
+      "display_name": "Three-Card Brag",
+      "short_description": "Three-Card Brag, das klassische britische Wettspiel in einer schnellen Version für zwei Spieler. Jeder Spieler erhält drei Karten; gehen Sie mit, um im Spiel zu bleiben, oder passen Sie — die bessere Brag-Hand gewinnt den Pot beim Showdown.",
+      "game_logic_rules": "Three-Card Brag ist ein Spiel für zwei Spieler mit einem Standarddeck von 52 Karten. Jeder Spieler erhält drei Karten. Der erste Spieler handelt zuerst, und die Spieler wechseln sich ab: An Ihrem Zug gehen Sie entweder mit, indem Sie Ihren Einsatz setzen, um in der Hand zu bleiben, oder Sie passen und geben die Hand auf. Passt ein Spieler, nimmt der andere sofort den ganzen Pot, und keine Hand wird gezeigt. Gehen beide Spieler mit, kommt es zum Showdown: Beide Hände werden aufgedeckt, und die bessere Brag-Hand gewinnt den Pot. Diese Version vereinfacht das Wetten des traditionellen Spiels: Es gibt keine Erhöhungen und kein Blindspiel — Mitgehen und Passen sind die einzigen Aktionen, und der Pot besteht aus den Einsätzen der Spieler. Brag-Hände rangieren wie folgt, von der besten zur schwächsten: ein Drilling (drei gleiche Karten — der Ass-Drilling ist der beste, dann Könige bis hinunter zu Zweien); ein Running Flush (drei Karten in Folge in einer Farbe); eine Straße (drei Karten in Folge); ein Flush (drei Karten einer Farbe, nicht in Folge); ein Paar; und eine hohe Karte. In einer Straße ist Ass-Zwei-Drei die höchste Straße überhaupt, gefolgt von Ass-König-Dame, dann König-Dame-Bube, bis hinunter zu Zwei-Drei-Vier, der niedrigsten Straße. Flushes, Paare und hohe Karten werden Karte für Karte verglichen, mit Assen als höchsten Karten; ein Paar wird nach seinem Wert und dann nach dem Kicker verglichen. Zwei exakt gleiche Hände sind unentschieden, und der Pot wird zwischen den Spielern geteilt.",
+      "game_ui_rules": "Ein Kartentisch, der beide Spieler zeigt. Ihre drei Karten liegen unten als aufgedeckte Kacheln mit Wert und Farbe; die drei Karten Ihres Gegners werden als verdeckte Kartenrücken gezeigt, bis ein Showdown beide Hände aufdeckt. Ein Abzeichen markiert jeden Spieler, der mitgegangen ist. An Ihrem Zug werden zwei große Schaltflächen angeboten, Mitgehen und Passen: Mitgehen hält Sie in der Hand, Passen gibt sie auf. Eine Statuszeile erzählt die letzte Aktion, wer dran ist und wie das Spiel ausgeht, und nennt beim Showdown die Gewinnerhand.",
+      "tutorial_strings": {
+        "How to play": "So wird gespielt",
+        "If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.": "Gehen beide Spieler mit, werden beide Hände aufgedeckt und die bessere Brag-Hand gewinnt den Pot: Ein Drilling (drei gleiche Karten) ist am besten, dann ein Running Flush, eine Straße, ein Flush, ein Paar und schließlich eine hohe Karte.",
+        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "Sie und Ihr Gegner erhalten je drei Karten. Der erste Spieler handelt zuerst: Gehen Sie mit, um in der Hand zu bleiben, oder passen Sie, um den Pot Ihrem Gegner zu überlassen."
+      },
+      "client_strings": {
+        "call_button": "Mitgehen",
+        "called": "{name} ist mitgegangen.",
+        "called_badge": "Mitgegangen",
+        "cat_flush": "einem Flush",
+        "cat_high": "einer hohen Karte",
+        "cat_pair": "einem Paar",
+        "cat_prial": "einem Drilling (drei gleiche Karten)",
+        "cat_run": "einer Straße",
+        "cat_running_flush": "einem Running Flush",
+        "draw": "Unentschieden.",
+        "fold_button": "Passen",
+        "fold_win": "{name} gewinnt — {loser} hat gepasst.",
+        "over": "Das Spiel ist vorbei.",
+        "player_line": "{name}",
+        "player_line_you": "{name} — du",
+        "replay": "Zug {index} von {total} · nur ansehen",
+        "server_not_your_turn": "du bist nicht dran",
+        "server_send_a_call_or_fold_move": "sende einen Mitgeh- oder Pass-Zug",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "showdown_win": "{name} gewinnt den Showdown mit {hand}.",
+        "title": "Three-Card Brag",
+        "waiting_for": "Warten auf {names}.",
+        "waiting_platform": "Warten auf die Plattform…",
+        "your_move": "Du bist dran, {name}."
+      }
+    },
+    "es": {
+      "display_name": "Brag de tres cartas",
+      "short_description": "Brag de tres cartas, el clásico juego británico de apuestas en una versión rápida para dos jugadores. Cada jugador recibe tres cartas; iguala para quedarte o retírate, y la mejor mano de Brag se lleva el bote en la confrontación.",
+      "game_logic_rules": "El Brag de tres cartas es un juego para dos jugadores con una baraja estándar de 52 cartas. Cada jugador recibe tres cartas. El primer jugador actúa primero y los jugadores se alternan: en tu turno igualas, poniendo tu apuesta para quedarte en la mano, o te retiras, abandonando la mano. Si un jugador se retira, el otro se lleva todo el bote al instante y no se muestra ninguna mano. Si ambos jugadores igualan, la mano llega a la confrontación: se revelan ambas manos y la mejor mano de Brag gana el bote. Esta versión simplifica las apuestas del juego tradicional: no hay subidas ni juego a ciegas — igualar y retirarse son las únicas acciones, y el bote son las apuestas de los jugadores. Las manos de Brag se ordenan así, de mejor a peor: un prial (trío — el trío de ases es el mejor prial, luego reyes, hasta los doses); una escalera de color (tres cartas en secuencia del mismo palo); una escalera (tres cartas en secuencia); color (tres cartas del mismo palo, sin secuencia); pareja; y carta alta. En una escalera, as-dos-tres es la escalera más alta de todas, seguida de as-rey-reina, luego rey-reina-jota, hasta dos-tres-cuatro, la escalera más baja. Los colores, las parejas y las cartas altas se comparan carta a carta con los ases como altos; una pareja se compara por su valor y luego por la carta acompañante. Dos manos exactamente iguales empatan, y el bote se reparte entre los jugadores.",
+      "game_ui_rules": "Una mesa de cartas que muestra a ambos jugadores. Tus tres cartas se extienden en la parte inferior como fichas boca arriba que muestran valor y palo; las tres cartas de tu oponente se muestran como dorsos boca abajo hasta que una confrontación revela ambas manos. Una insignia marca a cada jugador que ha igualado. En tu turno se ofrecen dos botones grandes, Igualar y Retirarse: Igualar te mantiene en la mano, Retirarse la abandona. Una línea de estado narra la última acción, de quién es el turno y el resultado final, nombrando la mano ganadora en una confrontación.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.": "Si ambos jugadores igualan, se revelan ambas manos y la mejor mano de Brag gana el bote: un prial (trío) es lo mejor, luego una escalera de color, una escalera, color, pareja y por último carta alta.",
+        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "A ti y a tu oponente os reparten tres cartas a cada uno. El primer jugador actúa primero: iguala para quedarte en la mano, o retírate para entregar el bote a tu oponente."
+      },
+      "client_strings": {
+        "call_button": "Igualar",
+        "called": "{name} igualó.",
+        "called_badge": "Igualó",
+        "cat_flush": "color",
+        "cat_high": "carta alta",
+        "cat_pair": "una pareja",
+        "cat_prial": "un prial (trío)",
+        "cat_run": "una escalera",
+        "cat_running_flush": "una escalera de color",
+        "draw": "Es un empate.",
+        "fold_button": "Retirarse",
+        "fold_win": "{name} gana — {loser} se retiró.",
+        "over": "La partida terminó.",
+        "player_line": "{name}",
+        "player_line_you": "{name} — tú",
+        "replay": "Viendo la jugada {index} de {total} · solo lectura",
+        "server_not_your_turn": "no es tu turno",
+        "server_send_a_call_or_fold_move": "envía una jugada de igualar o retirarse",
+        "server_the_game_is_over": "la partida terminó",
+        "showdown_win": "{name} gana la confrontación con {hand}.",
+        "title": "Brag de tres cartas",
+        "waiting_for": "Esperando a {names}.",
+        "waiting_platform": "Esperando a la plataforma…",
+        "your_move": "Tu turno, {name}."
+      }
+    },
+    "fr": {
+      "display_name": "Brag à trois cartes",
+      "short_description": "Le Brag à trois cartes, le classique jeu de paris britannique en version rapide pour deux joueurs. Chaque joueur reçoit trois cartes ; suivez pour rester ou couchez-vous, et la meilleure main de Brag remporte le pot à l'abattage.",
+      "game_logic_rules": "Le Brag à trois cartes est un jeu pour deux joueurs avec un jeu standard de 52 cartes. Chaque joueur reçoit trois cartes. Le premier joueur agit en premier et les joueurs alternent : à votre tour, vous suivez, en misant pour rester dans la main, ou vous vous couchez, en abandonnant la main. Si un joueur se couche, l'autre remporte tout le pot immédiatement et aucune main n'est montrée. Si les deux joueurs suivent, la main va à l'abattage : les deux mains sont révélées et la meilleure main de Brag remporte le pot. Cette version simplifie les paris du jeu traditionnel : ni relances ni jeu à l'aveugle — suivre et se coucher sont les seules actions, et le pot est constitué des mises des joueurs. Les mains de Brag se classent ainsi, de la meilleure à la moins bonne : un brelan (trois cartes identiques — le brelan d'as est le meilleur, puis les rois, jusqu'aux deux) ; une suite couleur (trois cartes qui se suivent de la même couleur) ; une suite (trois cartes qui se suivent) ; une couleur (trois cartes de la même couleur, sans suite) ; une paire ; et une carte haute. Dans une suite, as-deux-trois est la suite la plus haute de toutes, suivie d'as-roi-dame, puis roi-dame-valet, jusqu'à deux-trois-quatre, la suite la plus basse. Les couleurs, les paires et les cartes hautes se comparent carte par carte avec les as comme cartes hautes ; une paire se compare par sa valeur puis par la carte d'accompagnement. Deux mains exactement égales font match nul, et le pot est partagé entre les joueurs.",
+      "game_ui_rules": "Une table de cartes montrant les deux joueurs. Vos trois cartes s'étalent en bas sous forme de tuiles face visible montrant valeur et couleur ; les trois cartes de votre adversaire sont montrées face cachée jusqu'à ce qu'un abattage révèle les deux mains. Un badge marque chaque joueur qui a suivi. À votre tour, deux grands boutons sont proposés, Suivre et Se coucher : Suivre vous garde dans la main, Se coucher l'abandonne. Une ligne d'état raconte la dernière action, à qui le tour, et le résultat final, en nommant la main gagnante lors d'un abattage.",
+      "tutorial_strings": {
+        "How to play": "Comment jouer",
+        "If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.": "Si les deux joueurs suivent, les deux mains sont révélées et la meilleure main de Brag remporte le pot : un brelan (trois cartes identiques) est le meilleur, puis une suite couleur, une suite, une couleur, une paire, et enfin une carte haute.",
+        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "Vous et votre adversaire recevez chacun trois cartes. Le premier joueur agit en premier : suivez pour rester dans la main, ou couchez-vous pour remettre le pot à votre adversaire."
+      },
+      "client_strings": {
+        "call_button": "Suivre",
+        "called": "{name} a suivi.",
+        "called_badge": "A suivi",
+        "cat_flush": "une couleur",
+        "cat_high": "une carte haute",
+        "cat_pair": "une paire",
+        "cat_prial": "un brelan (trois cartes identiques)",
+        "cat_run": "une suite",
+        "cat_running_flush": "une suite couleur",
+        "draw": "Match nul.",
+        "fold_button": "Se coucher",
+        "fold_win": "{name} gagne — {loser} s'est couché.",
+        "over": "La partie est terminée.",
+        "player_line": "{name}",
+        "player_line_you": "{name} — vous",
+        "replay": "Coup {index} sur {total} · lecture seule",
+        "server_not_your_turn": "ce n'est pas votre tour",
+        "server_send_a_call_or_fold_move": "envoyez un coup suivre ou se coucher",
+        "server_the_game_is_over": "la partie est terminée",
+        "showdown_win": "{name} gagne l'abattage avec {hand}.",
+        "title": "Brag à trois cartes",
+        "waiting_for": "En attente de {names}.",
+        "waiting_platform": "En attente de la plateforme…",
+        "your_move": "À vous, {name}."
+      }
+    },
+    "hi": {
+      "display_name": "थ्री-कार्ड ब्रैग",
+      "short_description": "थ्री-कार्ड ब्रैग, दो खिलाड़ियों के लिए तेज़ रूप में क्लासिक ब्रिटिश दांव वाला खेल। हर खिलाड़ी को तीन पत्ते मिलते हैं; बने रहने के लिए कॉल करें या फ़ोल्ड करें, और बेहतर ब्रैग हाथ शोडाउन में पॉट जीतता है।",
+      "game_logic_rules": "थ्री-कार्ड ब्रैग दो खिलाड़ियों का खेल है जो मानक 52 पत्तों की गड्डी से खेला जाता है। हर खिलाड़ी को तीन पत्ते दिए जाते हैं। पहला खिलाड़ी पहले कार्य करता है और खिलाड़ी बारी-बारी से कार्य करते हैं: अपनी बारी पर आप या तो कॉल करते हैं, हाथ में बने रहने के लिए अपना दांव लगाते हैं, या फ़ोल्ड करते हैं, हाथ छोड़ देते हैं। यदि कोई खिलाड़ी फ़ोल्ड करता है, तो दूसरा खिलाड़ी तुरंत पूरा पॉट ले लेता है और कोई भी हाथ नहीं दिखाया जाता। यदि दोनों खिलाड़ी कॉल करते हैं, तो हाथ शोडाउन में जाता है: दोनों हाथ दिखाए जाते हैं और बेहतर ब्रैग हाथ पॉट जीतता है। यह संस्करण पारंपरिक खेल के दांव को सरल बनाता है: कोई बढ़ोतरी नहीं है और कोई ब्लाइंड खेल नहीं है — कॉल और फ़ोल्ड ही एकमात्र क्रियाएँ हैं, और पॉट खिलाड़ियों के दांव हैं। ब्रैग हाथ इस क्रम में रैंक करते हैं, सबसे अच्छे से: प्रायल (तीन एक जैसे पत्ते — तीन इक्के सबसे अच्छा प्रायल है, फिर बादशाह, दो तक); रनिंग फ़्लश (एक ही रंग के लगातार तीन पत्ते); रन (लगातार तीन पत्ते); फ़्लश (एक ही रंग के तीन पत्ते, लगातार नहीं); जोड़ी; और हाई कार्ड। रन में, इक्का-दुक्की-तिक्की सभी रनों में सबसे ऊँचा रन है, उसके बाद इक्का-बादशाह-बेगम, फिर बादशाह-बेगम-ग़ुलाम, दुक्की-तिक्की-चौका तक, सबसे निचला रन। फ़्लश, जोड़ी और हाई कार्ड हाथों की तुलना पत्ता-दर-पत्ता होती है जिसमें इक्के ऊँचे होते हैं; जोड़ी की तुलना उसके मान से और फिर साथ वाले पत्ते से होती है। दो बिल्कुल बराबर हाथ बराबरी पर रहते हैं, और पॉट खिलाड़ियों के बीच बाँट दिया जाता है।",
+      "game_ui_rules": "एक ताश की मेज़ जो दोनों खिलाड़ियों को दिखाती है। आपके तीन पत्ते नीचे सीधे पत्तों की टाइलों के रूप में चलते हैं जिन पर मान और रंग दिखते हैं; प्रतिद्वंद्वी के तीन पत्ते उल्टे पत्तों की पीठ के रूप में दिखाए जाते हैं जब तक कि शोडाउन दोनों हाथ न दिखा दे। हर खिलाड़ी जिसने कॉल किया है, उसे एक बैज से चिह्नित किया जाता है। आपकी बारी पर, दो बड़े बटन दिए जाते हैं, कॉल और फ़ोल्ड: कॉल आपको हाथ में बनाए रखता है, फ़ोल्ड उसे छोड़ देता है। एक स्थिति पंक्ति अंतिम क्रिया, किसकी बारी है और अंतिम परिणाम बताती है, और शोडाउन में जीतने वाले हाथ का नाम बताती है।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.": "यदि दोनों खिलाड़ी कॉल करते हैं, तो दोनों हाथ दिखाए जाते हैं और बेहतर ब्रैग हाथ पॉट जीतता है: प्रायल (तीन एक जैसे पत्ते) सबसे अच्छा है, फिर रनिंग फ़्लश, रन, फ़्लश, जोड़ी और अंत में हाई कार्ड।",
+        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "आपको और आपके प्रतिद्वंद्वी को तीन-तीन पत्ते दिए जाते हैं। पहला खिलाड़ी पहले कार्य करता है: हाथ में बने रहने के लिए कॉल करें, या पॉट प्रतिद्वंद्वी को सौंपने के लिए फ़ोल्ड करें।"
+      },
+      "client_strings": {
+        "call_button": "कॉल",
+        "called": "{name} ने कॉल किया।",
+        "called_badge": "कॉल किया",
+        "cat_flush": "एक फ़्लश",
+        "cat_high": "हाई कार्ड",
+        "cat_pair": "एक जोड़ी",
+        "cat_prial": "एक प्रायल (तीन एक जैसे पत्ते)",
+        "cat_run": "एक रन",
+        "cat_running_flush": "एक रनिंग फ़्लश",
+        "draw": "ड्रॉ है।",
+        "fold_button": "फ़ोल्ड",
+        "fold_win": "{name} जीत गया — {loser} ने फ़ोल्ड किया।",
+        "over": "मैच समाप्त।",
+        "player_line": "{name}",
+        "player_line_you": "{name} — आप",
+        "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ें",
+        "server_not_your_turn": "आपकी बारी नहीं है",
+        "server_send_a_call_or_fold_move": "कॉल या फ़ोल्ड की चाल भेजें",
+        "server_the_game_is_over": "खेल समाप्त है",
+        "showdown_win": "{name} {hand} के साथ शोडाउन जीतता है।",
+        "title": "थ्री-कार्ड ब्रैग",
+        "waiting_for": "{names} की प्रतीक्षा।",
+        "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा…",
+        "your_move": "{name}, आपकी बारी।"
+      }
+    },
+    "pt": {
+      "display_name": "Brag de Três Cartas",
+      "short_description": "Brag de Três Cartas, o clássico jogo britânico de apostas em uma versão rápida para dois jogadores. Cada jogador recebe três cartas; pague para ficar ou desista, e a melhor mão de Brag leva o pote na abertura das cartas.",
+      "game_logic_rules": "O Brag de Três Cartas é um jogo para dois jogadores com um baralho padrão de 52 cartas. Cada jogador recebe três cartas. O primeiro jogador age primeiro e os jogadores se alternam: na sua vez, você paga, colocando sua aposta para ficar na mão, ou desiste, abandonando a mão. Se um jogador desistir, o outro leva o pote inteiro na hora e nenhuma mão é mostrada. Se ambos os jogadores pagarem, a mão vai para a abertura: as duas mãos são reveladas e a melhor mão de Brag ganha o pote. Esta versão simplifica as apostas do jogo tradicional: não há aumentos nem jogo às cegas — pagar e desistir são as únicas ações, e o pote são as apostas dos jogadores. As mãos de Brag se classificam assim, da melhor para a pior: uma trinca (três cartas iguais — a trinca de ases é a melhor, depois reis, até os dois); uma sequência do mesmo naipe (três cartas em sequência do mesmo naipe); uma sequência (três cartas em sequência); um flush (três cartas do mesmo naipe, sem sequência); um par; e carta alta. Em uma sequência, ás-dois-três é a sequência mais alta de todas, seguida de ás-rei-dama, depois rei-dama-valete, até dois-três-quatro, a sequência mais baixa. Flushes, pares e cartas altas são comparados carta a carta, com ases como cartas altas; um par é comparado pelo seu valor e depois pela carta de desempate. Duas mãos exatamente iguais empatam, e o pote é dividido entre os jogadores.",
+      "game_ui_rules": "Uma mesa de cartas mostrando os dois jogadores. Suas três cartas ficam na parte inferior como peças viradas para cima, mostrando valor e naipe; as três cartas do oponente aparecem como versos virados para baixo até que a abertura revele as duas mãos. Um selo marca cada jogador que pagou. Na sua vez, são oferecidos dois botões grandes, Pagar e Desistir: Pagar mantém você na mão, Desistir a abandona. Uma linha de status narra a última ação, de quem é a vez e o resultado final, nomeando a mão vencedora na abertura.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.": "Se ambos os jogadores pagarem, as duas mãos são reveladas e a melhor mão de Brag ganha o pote: uma trinca (três cartas iguais) é a melhor, depois uma sequência do mesmo naipe, uma sequência, um flush, um par e, por fim, carta alta.",
+        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "Você e seu oponente recebem três cartas cada um. O primeiro jogador age primeiro: pague para ficar na mão, ou desista para entregar o pote ao oponente."
+      },
+      "client_strings": {
+        "call_button": "Pagar",
+        "called": "{name} pagou.",
+        "called_badge": "Pagou",
+        "cat_flush": "um flush",
+        "cat_high": "carta alta",
+        "cat_pair": "um par",
+        "cat_prial": "uma trinca (três cartas iguais)",
+        "cat_run": "uma sequência",
+        "cat_running_flush": "uma sequência do mesmo naipe",
+        "draw": "É um empate.",
+        "fold_button": "Desistir",
+        "fold_win": "{name} vence — {loser} desistiu.",
+        "over": "A partida acabou.",
+        "player_line": "{name}",
+        "player_line_you": "{name} — você",
+        "replay": "Vendo a jogada {index} de {total} · somente leitura",
+        "server_not_your_turn": "não é a sua vez",
+        "server_send_a_call_or_fold_move": "envie uma jogada de pagar ou desistir",
+        "server_the_game_is_over": "a partida acabou",
+        "showdown_win": "{name} vence a abertura com {hand}.",
+        "title": "Brag de Três Cartas",
+        "waiting_for": "Aguardando {names}.",
+        "waiting_platform": "Aguardando a plataforma…",
+        "your_move": "Sua vez, {name}."
+      }
+    },
+    "zh": {
+      "display_name": "三张布拉格",
+      "short_description": "三张布拉格，经典的英式下注游戏，双人快速版。每位玩家发三张牌；跟注留局或弃牌，更好的布拉格牌型在摊牌时赢得奖池。",
+      "game_logic_rules": "三张布拉格是一款使用标准 52 张牌的双人游戏。每位玩家发三张牌。第一位玩家先行动，玩家轮流行动：轮到你时，你要么跟注，下注以留在牌局中，要么弃牌，放弃这手牌。如果一名玩家弃牌，另一名玩家立即赢得整个奖池，且双方的牌都不展示。如果两名玩家都跟注，这手牌进入摊牌：双方的牌都亮出，更好的布拉格牌型赢得奖池。本版本简化了传统游戏的下注：没有加注，也没有盲牌——跟注和弃牌是仅有的两个动作，奖池就是玩家们的注金。布拉格牌型从强到弱依次为：三条（三张相同的牌——三张 A 最强，然后是 K，一直到 2）；同花顺（三张同花色的连牌）；顺子（三张连牌）；同花（三张同花色但不成顺）；对子；以及高牌。在顺子中，A-2-3 是所有顺子中最强的，其次是 A-K-Q，然后是 K-Q-J，一直到 2-3-4，即最弱的顺子。同花、对子和高牌按牌面逐张比较，A 最大；对子先比对子的点数，再比单张牌。两手牌完全相同时为平局，奖池由两名玩家平分。",
+      "game_ui_rules": "一张展示双方玩家的牌桌。你的三张牌在底部以牌块形式面朝上排列，显示点数和花色；对手的三张牌以牌背形式显示，直到摊牌时双方的牌都亮出。每个已跟注的玩家都会有标记。在你的回合中，会提供两个大按钮：跟注和弃牌：跟注让你留在牌局中，弃牌则放弃。一行状态文字会叙述最近一次动作、轮到谁以及最终结果，并在摊牌时说出获胜的牌型。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.": "如果两名玩家都跟注，双方的牌都会亮出，更好的布拉格牌型赢得奖池：三条（三张相同的牌）最强，其次是同花顺、顺子、同花、对子，最后是高牌。",
+        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "你和对手各发三张牌。第一位玩家先行动：跟注以留在牌局中，或弃牌把奖池交给对手。"
+      },
+      "client_strings": {
+        "call_button": "跟注",
+        "called": "{name} 跟注了。",
+        "called_badge": "已跟注",
+        "cat_flush": "同花",
+        "cat_high": "高牌",
+        "cat_pair": "一个对子",
+        "cat_prial": "三条（三张相同的牌）",
+        "cat_run": "一个顺子",
+        "cat_running_flush": "一个同花顺",
+        "draw": "平局。",
+        "fold_button": "弃牌",
+        "fold_win": "{name} 获胜——{loser} 弃牌了。",
+        "over": "对局结束。",
+        "player_line": "{name}",
+        "player_line_you": "{name} — 你",
+        "replay": "查看第 {index} 步，共 {total} 步 · 只读",
+        "server_not_your_turn": "还没轮到你",
+        "server_send_a_call_or_fold_move": "请发送跟注或弃牌动作",
+        "server_the_game_is_over": "对局已结束",
+        "showdown_win": "{name} 以{hand}赢得摊牌。",
+        "title": "三张布拉格",
+        "waiting_for": "等待 {names}。",
+        "waiting_platform": "等待平台…",
+        "your_move": "{name}，轮到你了。"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 488
+    },
+    "boards": [
+      {
+        "id": "table",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 488,
+        "color": "#273d48",
+        "line_color": "#273d48"
+      },
+      {
+        "id": "felt",
+        "kind": "zone",
+        "x": 16,
+        "y": 151,
+        "width": 588,
+        "height": 320,
+        "color": "#3b564e",
+        "line_color": "#97826a"
+      }
+    ],
+    "piece_types": {
+      "back": {
+        "shape": "card",
+        "width": 60,
+        "height": 78,
+        "color": "#68637b",
+        "font_size": 20,
+        "text_color": "#d9c9a6"
+      },
+      "red": {
+        "shape": "card",
+        "width": 60,
+        "height": 78,
+        "color": "#faefd6",
+        "font_size": 25,
+        "text_color": "#a44a53"
+      },
+      "dark": {
+        "shape": "card",
+        "width": 60,
+        "height": 78,
+        "color": "#faefd6",
+        "font_size": 25,
+        "text_color": "#283a47"
+      },
+      "halo": {
+        "shape": "rect",
+        "width": 65,
+        "height": 84,
+        "color": "#efc678",
+        "font_size": 38,
+        "text_color": "#231f27"
+      }
+    },
+    "strings": {
+      "title": "Three-Card Brag",
+      "waiting_platform": "Waiting for the platform…",
+      "replay": "Viewing move {index} of {total} · read only",
+      "your_move": "Your move, {name}.",
+      "waiting_for": "Waiting for {names}.",
+      "fold_win": "{name} wins — {loser} folded.",
+      "showdown_win": "{name} wins the showdown with {hand}.",
+      "draw": "It's a draw.",
+      "over": "The match is over.",
+      "called": "{name} called.",
+      "call_button": "Call",
+      "fold_button": "Fold",
+      "player_line": "{name}",
+      "player_line_you": "{name} — you",
+      "called_badge": "Called",
+      "cat_high": "high card",
+      "cat_pair": "a pair",
+      "cat_flush": "a flush",
+      "cat_run": "a run",
+      "cat_running_flush": "a running flush",
+      "cat_prial": "a prial (three of a kind)",
+      "server_send_a_call_or_fold_move": "send a call or fold move",
+      "server_the_game_is_over": "the game is over",
+      "server_not_your_turn": "not your turn"
+    },
+    "ui_code": "const TABLE = {\"kind\": \"three_card_brag\"};\nconst WORDS = {\"title\": \"Three-Card Brag\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"fold_win\": \"{name} wins — {loser} folded.\", \"showdown_win\": \"{name} wins the showdown with {hand}.\", \"draw\": \"It's a draw.\", \"over\": \"The match is over.\", \"called\": \"{name} called.\", \"call_button\": \"Call\", \"fold_button\": \"Fold\", \"player_line\": \"{name}\", \"player_line_you\": \"{name} — you\", \"called_badge\": \"Called\", \"cat_high\": \"high card\", \"cat_pair\": \"a pair\", \"cat_flush\": \"a flush\", \"cat_run\": \"a run\", \"cat_running_flush\": \"a running flush\", \"cat_prial\": \"a prial (three of a kind)\", \"server_send_a_call_or_fold_move\": \"send a call or fold move\", \"server_the_game_is_over\": \"the game is over\", \"server_not_your_turn\": \"not your turn\"};\n\nconst FACES = {11: 'J', 12: 'Q', 13: 'K', 14: 'A'};\nconst SUITS = ['♠', '♥', '♦', '♣'];\nconst rankText = rank => FACES[rank] || String(rank);\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const kind = TABLE.kind;\n    const draw = kind === 'five_card_draw' && view.phase === 'draw';\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const key = state.move_count + ':' + seat;\n    let picked = active && draw && previous?.key === key ? previous.picked : [];\n    const cardTap = /^discard_(\\d+)$/.exec(event);\n    if (draw && cardTap) {\n      const i = Number(cardTap[1]);\n      if (view.hand?.[i] !== undefined && picked.includes(i)) picked = picked.filter(j => i !== j);\n      else if (view.hand?.[i] !== undefined) picked = [...picked, i].sort((a,b) => a - b);\n    }\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#f8ebd7') => scene.labels.push({id,text,x,y,font_size,color});\n    const piece = (id, type, position, text) => scene.pieces.push({id, type, position, board: 'table',\n      ...(text === undefined ? {} : {text})});\n    const name = i => state.players?.[i]?.name;\n    let makeMove;\n    const control = (id, key, move, args) => {\n      scene.controls.push({id, label: t(key, args), kind: 'button'});\n      if (event === id) makeMove = move;\n    };\n    const displayCard = value => {\n      if (value == null) return '';\n      if (typeof value === 'object') return rankText(value.rank) + SUITS[value.suit];\n      return kind === 'faro' ? rankText(value % 13 + 2) + SUITS[Math.floor(value / 13)] : rankText(value);\n    };\n    const row = (id, values, y, selectable = false) => {\n      values.forEach((value, i) => {\n        const position = {x: 310 + (i - (values.length - 1) / 2) * 70, y};\n        const face = displayCard(value);\n        if (selectable && picked.includes(i)) piece('halo_' + i, 'halo', position);\n        const style = !face ? 'back' : /[♥♦]/.test(face) ? 'red' : 'dark';\n        piece(`card_${id}_${i}`, style, position, face || '◆');\n        if (selectable) scene.targets.push({id: 'discard_' + i, position, board: 'table', color: '#00000000',\n          aria_label: t('draw_card', {card: face}), hit_area: {x: 0, y: 0, width: 65, height: 81}});\n      });\n    };\n    const winners = view.winners || (view.winner != null ? [view.winner] : []);\n    const winner = winners.length === 1 ? name(winners[0]) : null;\n    let status = active ? t('your_move', {name: name(turn)}) : turn !== undefined ? t('waiting_for', {names: name(turn)}) : '';\n    if (state.status === 'over') {\n      if (kind === 'baccarat') {\n        const {playerTotal: ptotal, bankerTotal: btotal} = view;\n        const key = view.outcome === 'player' ? 'player_wins_coup' : view.outcome === 'banker' ? 'banker_wins_coup' : 'tie_coup';\n        status = t(key, {ptotal, btotal, total: ptotal});\n      } else if (kind === 'three_card_brag') {\n        const hand = view.handRanks?.[winners[0]];\n        const category = ['high','pair','flush','run','running_flush','prial'][hand];\n        status = winner ? view.folded != null ? t('fold_win',{name: winner, loser: name(view.folded)}) :\n          t('showdown_win', {name: winner, hand: category ? t('cat_' + category) : ''}) : t('draw');\n      } else status = winner ? t('wins', {name: winner}) : t(kind === 'war' ? 'draw' : 'tie');\n    }\n    label('title', t('title'), 24, 15, 32);\n    if (status) label('status', status, 25, 60, 21);\n    if (kind === 'war') {\n      const last = view.lastResult;\n      if (last) label('last', last === 'war' ? t('war_declared') : t('collects', {name: name(last === 'p0' ? 0 : 1)}),\n        25, 102, 18, '#edce93');\n      (view.counts || []).forEach((count, i) => {\n        label('player_' + i, name(i), 25 + i * 282, 152, 21);\n        label('deck_' + i, t('cards', {count}), 25 + i * 282, 187, 18);\n        label('won_' + i, t('won_cards', {count: view.wonCounts?.[i]}), 25 + i * 282, 218, 17);\n      });\n      row('battle', view.battle || [null, null], 328);\n      label('spoils', t('pile', {count: view.spoils || 0}), 25, 420, 21, '#e9cf9c');\n      if (active) control('flip', 'flip', {type: 'flip'});\n    } else if (kind === 'faro') {\n      if (view.round != null) label('round', t('round_label', {round: Math.min(view.round + 1, 13), total: 13}), 25, 103, 18);\n      (view.chips || []).forEach((score, i) => label('score_' + i, t('score', {name: name(i), count: score}),\n        25 + 285 * (i % 2), 146 + 29 * Math.floor(i / 2), 18));\n      label('revealed', t('revealed_label'), 25, 231, 20, '#e9cf9c');\n      row('revealed', (view.revealed || []).slice(-8), 324);\n      if (active) for (let i = 0; i < 13; i++) control('rank_' + i, 'rank_button', {rank: i}, {rank: rankText(i + 2)});\n    } else if (kind === 'baccarat') {\n      (view.bets || []).forEach((bet, i) => label('bet_' + i, t(bet ? 'placed_bet' : 'no_bet_yet',\n        {name: name(i), side: bet ? t('side_' + bet) : ''}), 25, 106 + 29 * i, 18, '#e8cf9e'));\n      for (const [i, [role, hand, total]] of [\n        ['player',view.playerHand,view.playerTotal], ['banker',view.bankerHand,view.bankerTotal],\n      ].entries()) {\n        label(role, t(role + '_hand_label') + (total == null ? '' : ' · ' + total), 25, 168 + 157 * i, 20);\n        row(role, hand || [null,null], 250 + 157 * i);\n      }\n      if (active) for (const role of ['player','banker','tie']) control('bet_' + role, 'bet_on_' + role, {bet: role});\n    } else if (kind === 'three_card_brag') {\n      (view.hands || [null,null]).forEach((hand, i) => {\n        if (name(i)) label('player_' + i, name(i), 25, 125 + 167 * i, 22);\n        if (view.called?.[i]) label('called_' + i, t('called_badge'), 455, 125 + 167 * i, 18, '#e3cf9e');\n        row('hand_' + i, hand || [null,null,null], 215 + 167 * i);\n      });\n      if (active) {\n        control('call', 'call_button', {action: 'call'});\n        control('fold', 'fold_button', {action: 'fold'});\n      }\n    } else {\n      label('phase', t(draw ? 'phase_draw' : view.phase === 'showdown' ? 'phase_showdown' : 'phase_betting'),\n        25, 104, 18, '#edd196');\n      if (view.showdown) {\n        view.showdown.hands.forEach((hand, i) => {\n          label('player_' + i, name(i), 25, 153 + 164 * i, 20);\n          row('showdown_' + i, hand, 236 + 164 * i);\n        });\n      } else if (view.hand) {\n        if (view.you != null) label('you', name(view.you), 25, 191, 21);\n        row('hand', view.hand, 283, active && draw);\n      }\n      if (active && draw) {\n        label('selection', t('selected_count', {count: picked.length}), 25, 401, 20);\n        control('draw', 'draw_button', {discard: picked.slice()});\n      } else if (active) {\n        for (const action of view.bet ? ['call','fold'] : ['check','bet']) control(action, action + '_button', {action});\n      }\n    }\n    return {scene, ...(draw ? {local_state: {key, picked}} : {}), ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "motion": {
+      "move_ms": 180
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-three_card_brag"
+}

@@ -31,6 +31,7 @@ HIDDEN_FIXTURES.update({
     "parques",
     "hangman", "lingo",
     "labyrinth", "rock_paper_scissors", "tombola",
+    "baccarat", "casino_war_duel", "faro", "five_card_draw", "three_card_brag",
     "anagrams", "categories_elimination", "geography", "shiritori",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",

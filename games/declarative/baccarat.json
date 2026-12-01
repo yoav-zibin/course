@@ -1,0 +1,4342 @@
+{
+  "name": "Baccarat",
+  "description": "Baccarat for two players, one coup per match. Each player bets on Player, Banker or Tie, then the cards are dealt and drawn by the fixed tableau - closest to 9 wins the coup and the pot.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Baccarat is a two-player game; a match is a single coup. Both players stake tokens into the pot. Seat 0 bets first, then seat 1: each bets on Player, on Banker, or on a Tie. Once both bets are in, the coup is dealt from a freshly shuffled deck: two cards to the Player hand and two to the Banker hand. Card values are 2-9 at face value, 10s and face cards count 0, and aces count 1; a hand's total is its value sum mod 10. A two-card total of 8 or 9 is a natural and ends the coup at once. Otherwise the Player hand draws a third card on 0-5 and stands on 6-7. If Player stands, the Banker hand draws on 0-5 and stands on 6-7. If Player drew a third card of value T, Banker follows the tableau: Banker draws on 0-2; on 3 unless T is 8; on 4 when T is 2-7; on 5 when T is 4-7; on 6 when T is 6-7; and stands on 7. The higher final total wins the coup; equal totals are a tie. Settlement: a player whose bet matches the coup outcome takes the whole pot, and if both players backed the outcome the pot is split evenly. If nobody backed the outcome - including a tied coup nobody bet on - the coup is a push and the pot is split evenly, stakes back. Computers never take tokens: against a computer the pot returns to the human player.",
+  "ui_instructions": "A casino table showing both players' bet lines at the top: each line names the player and the side they backed, or that they have not bet yet. On your turn, three large buttons let you bet on Player, Banker or Tie. Once both bets are in, the Player and Banker hands appear as card tiles with their totals, and narration lines under the table report any natural, which hands drew a third card or stood, and the status line announces the coup result. All cards and bets are public once placed.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.</p><p>A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.</p>",
+    "text": "Bet on Player, Banker or Tie, then the cards play themselves by the tableau. Closest to 9 wins the coup."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#123524\"/><rect x=\"330\" y=\"270\" width=\"260\" height=\"360\" rx=\"24\" fill=\"#fdfdf8\"/><rect x=\"1010\" y=\"270\" width=\"260\" height=\"360\" rx=\"24\" fill=\"#fdfdf8\"/><circle cx=\"460\" cy=\"450\" r=\"62\" fill=\"#b03a2e\"/><circle cx=\"1140\" cy=\"450\" r=\"62\" fill=\"#191919\"/></svg>"
+    },
+    {
+      "caption": "A natural nine for Player",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"55\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">9♠</text><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"135\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♥</text><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">4♦</text><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"395\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♣</text></svg>"
+    },
+    {
+      "caption": "Player draws a third card",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"55\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♠</text><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"135\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">3♥</text><rect x=\"180\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"215\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">4♦</text><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">3♣</text><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"395\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">4♠</text></svg>"
+    },
+    {
+      "caption": "Banker draws and wins",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"55\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">6♠</text><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"135\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">A♥</text><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">2♦</text><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"395\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">3♣</text><rect x=\"440\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"475\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">4♠</text></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "From the shuffled opening, seat 0 bets on Banker and the turn passes to seat 1.",
+        "expected_state": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "banker",
+            null
+          ],
+          "deck": [
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            }
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "banker",
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1,
+          "you": 0
+        },
+        "expected_view_of_other": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "banker",
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1,
+          "you": 1
+        },
+        "images": [
+          {
+            "caption": "Before: no bets yet",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before: seat 1 waits",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: a bet on Banker",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: seat 1 to bet",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "bet": "banker"
+        },
+        "name": "Initial bet",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            null,
+            null
+          ],
+          "deck": [
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            }
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 0
+        },
+        "view_of_mover": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            null,
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 0,
+          "you": 0
+        },
+        "view_of_other": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            null,
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 0,
+          "you": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 20,
+          "seed": 1
+        },
+        "description": "Player is dealt 9 + K for a natural 9 against Banker's 6; no third cards are drawn. Alice bet Player, Bob bet Banker, so Alice takes the pot of 20.",
+        "expected_payouts": {
+          "u1": 20
+        },
+        "expected_state": {
+          "bankerDrew": false,
+          "bankerHand": [
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            }
+          ],
+          "bankerTotal": 6,
+          "bets": [
+            "player",
+            "banker"
+          ],
+          "deck": [
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            },
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            }
+          ],
+          "outcome": "player",
+          "over": true,
+          "playerDrew": false,
+          "playerHand": [
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            }
+          ],
+          "playerTotal": 9,
+          "turnSeat": 1
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "bankerDrew": false,
+          "bankerHand": [
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            }
+          ],
+          "bankerTotal": 6,
+          "bets": [
+            "player",
+            "banker"
+          ],
+          "outcome": "player",
+          "over": true,
+          "playerDrew": false,
+          "playerHand": [
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            }
+          ],
+          "playerTotal": 9,
+          "turnSeat": null,
+          "you": 1
+        },
+        "expected_view_of_other": {
+          "bankerDrew": false,
+          "bankerHand": [
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            }
+          ],
+          "bankerTotal": 6,
+          "bets": [
+            "player",
+            "banker"
+          ],
+          "outcome": "player",
+          "over": true,
+          "playerDrew": false,
+          "playerHand": [
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            }
+          ],
+          "playerTotal": 9,
+          "turnSeat": null,
+          "you": 0
+        },
+        "images": [
+          {
+            "caption": "Before: Bob to bet",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before: Alice waits",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: Player's natural",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"55\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">9♠</text><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"135\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♥</text><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">4♦</text><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"395\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♣</text></svg>"
+          },
+          {
+            "caption": "After: Alice wins",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"55\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">9♠</text><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"135\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">K♥</text><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">4♦</text><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"395\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♣</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "bet": "banker"
+        },
+        "name": "A natural nine wins",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "player",
+            null
+          ],
+          "deck": [
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            },
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 0
+            }
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1
+        },
+        "view_of_mover": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "player",
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1,
+          "you": 1
+        },
+        "view_of_other": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "player",
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1,
+          "you": 0
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 20,
+          "seed": 1
+        },
+        "description": "Player has 4 and draws an 8, finishing on 2. Banker has 3, and the tableau says stand when the third card is an 8, so Banker's 3 wins. Alice bet Banker and takes the pot of 20.",
+        "expected_payouts": {
+          "u1": 20
+        },
+        "expected_state": {
+          "bankerDrew": false,
+          "bankerHand": [
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            }
+          ],
+          "bankerTotal": 3,
+          "bets": [
+            "banker",
+            "player"
+          ],
+          "deck": [
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            }
+          ],
+          "outcome": "banker",
+          "over": true,
+          "playerDrew": true,
+          "playerHand": [
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            }
+          ],
+          "playerTotal": 2,
+          "turnSeat": 1
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "bankerDrew": false,
+          "bankerHand": [
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            }
+          ],
+          "bankerTotal": 3,
+          "bets": [
+            "banker",
+            "player"
+          ],
+          "outcome": "banker",
+          "over": true,
+          "playerDrew": true,
+          "playerHand": [
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            }
+          ],
+          "playerTotal": 2,
+          "turnSeat": null,
+          "you": 1
+        },
+        "expected_view_of_other": {
+          "bankerDrew": false,
+          "bankerHand": [
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            }
+          ],
+          "bankerTotal": 3,
+          "bets": [
+            "banker",
+            "player"
+          ],
+          "outcome": "banker",
+          "over": true,
+          "playerDrew": true,
+          "playerHand": [
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            }
+          ],
+          "playerTotal": 2,
+          "turnSeat": null,
+          "you": 0
+        },
+        "images": [
+          {
+            "caption": "Before: Bob to bet",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before: Alice waits",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: Banker stands on 3",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"55\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♠</text><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"135\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">2♥</text><rect x=\"180\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"215\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">8♣</text><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">A♦</text><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"395\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">2♦</text></svg>"
+          },
+          {
+            "caption": "After: Alice wins",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"55\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♠</text><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"135\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">2♥</text><rect x=\"180\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"215\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">8♣</text><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">A♦</text><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"395\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">2♦</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "bet": "player"
+        },
+        "name": "Banker stands on 3 when T is 8",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "banker",
+            null
+          ],
+          "deck": [
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 0
+            }
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1
+        },
+        "view_of_mover": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "banker",
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1,
+          "you": 1
+        },
+        "view_of_other": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "banker",
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1,
+          "you": 0
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 12,
+          "seed": 1
+        },
+        "description": "Both hands are natural 8s, so the coup is a tie. Alice bet Tie and takes the whole pot of 12; Bob bet Player and gets nothing.",
+        "expected_payouts": {
+          "u1": 12
+        },
+        "expected_state": {
+          "bankerDrew": false,
+          "bankerHand": [
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            }
+          ],
+          "bankerTotal": 8,
+          "bets": [
+            "tie",
+            "player"
+          ],
+          "deck": [
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            },
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            }
+          ],
+          "outcome": "tie",
+          "over": true,
+          "playerDrew": false,
+          "playerHand": [
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            }
+          ],
+          "playerTotal": 8,
+          "turnSeat": 1
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "bankerDrew": false,
+          "bankerHand": [
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            }
+          ],
+          "bankerTotal": 8,
+          "bets": [
+            "tie",
+            "player"
+          ],
+          "outcome": "tie",
+          "over": true,
+          "playerDrew": false,
+          "playerHand": [
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            }
+          ],
+          "playerTotal": 8,
+          "turnSeat": null,
+          "you": 1
+        },
+        "expected_view_of_other": {
+          "bankerDrew": false,
+          "bankerHand": [
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            }
+          ],
+          "bankerTotal": 8,
+          "bets": [
+            "tie",
+            "player"
+          ],
+          "outcome": "tie",
+          "over": true,
+          "playerDrew": false,
+          "playerHand": [
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            }
+          ],
+          "playerTotal": 8,
+          "turnSeat": null,
+          "you": 0
+        },
+        "images": [
+          {
+            "caption": "Before: Bob to bet",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before: Alice waits",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: twin natural 8s",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"55\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">9♠</text><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"135\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">9♥</text><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">6♦</text><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"395\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♣</text></svg>"
+          },
+          {
+            "caption": "After: the tie bet wins",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"55\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">9♠</text><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"135\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">9♥</text><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">6♦</text><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"395\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♣</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "bet": "player"
+        },
+        "name": "A tied coup pays the tie bet",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "tie",
+            null
+          ],
+          "deck": [
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            },
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 0
+            }
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1
+        },
+        "view_of_mover": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "tie",
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1,
+          "you": 1
+        },
+        "view_of_other": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "tie",
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1,
+          "you": 0
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 12,
+          "seed": 1
+        },
+        "description": "Player stands on 6 and Banker stands on 6: a tie. Alice bet Player and Bob bet Banker, so nobody backed the outcome and the pot of 12 is split, stakes back.",
+        "expected_payouts": {
+          "u1": 6,
+          "u2": 6
+        },
+        "expected_state": {
+          "bankerDrew": false,
+          "bankerHand": [
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            }
+          ],
+          "bankerTotal": 6,
+          "bets": [
+            "player",
+            "banker"
+          ],
+          "deck": [
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            },
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            }
+          ],
+          "outcome": "tie",
+          "over": true,
+          "playerDrew": false,
+          "playerHand": [
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            }
+          ],
+          "playerTotal": 6,
+          "turnSeat": 1
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "bankerDrew": false,
+          "bankerHand": [
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            }
+          ],
+          "bankerTotal": 6,
+          "bets": [
+            "player",
+            "banker"
+          ],
+          "outcome": "tie",
+          "over": true,
+          "playerDrew": false,
+          "playerHand": [
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            }
+          ],
+          "playerTotal": 6,
+          "turnSeat": null,
+          "you": 1
+        },
+        "expected_view_of_other": {
+          "bankerDrew": false,
+          "bankerHand": [
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            }
+          ],
+          "bankerTotal": 6,
+          "bets": [
+            "player",
+            "banker"
+          ],
+          "outcome": "tie",
+          "over": true,
+          "playerDrew": false,
+          "playerHand": [
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            }
+          ],
+          "playerTotal": 6,
+          "turnSeat": null,
+          "you": 0
+        },
+        "images": [
+          {
+            "caption": "Before: Bob to bet",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before: Alice waits",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: 6 against 6",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"55\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♠</text><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"135\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">4♥</text><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">3♦</text><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"395\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">3♣</text></svg>"
+          },
+          {
+            "caption": "After: stakes back",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"55\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">2♠</text><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"135\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">4♥</text><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"315\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b03a2e\">3♦</text><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#fdfdf8\" stroke=\"#0a0a0a\" stroke-width=\"2\"/><text x=\"395\" y=\"120\" font-size=\"24\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#191919\">3♣</text></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "bet": "banker"
+        },
+        "name": "A tied coup with no tie bet is a push",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "player",
+            null
+          ],
+          "deck": [
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 9,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            },
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 2,
+              "suit": 0
+            }
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1
+        },
+        "view_of_mover": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "player",
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1,
+          "you": 1
+        },
+        "view_of_other": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "player",
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1,
+          "you": 0
+        },
+        "expected_outcome": {
+          "kind": "draw"
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Alice already bet Player; her second bet is schema-legal but against the rules, so it is rejected and nothing changes.",
+        "expected_error": "InvalidMove",
+        "expected_state": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "player",
+            null
+          ],
+          "deck": [
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            },
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 0
+            }
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "player",
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1,
+          "you": 0
+        },
+        "expected_view_of_other": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "player",
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1,
+          "you": 1
+        },
+        "images": [
+          {
+            "caption": "Before: Alice already bet",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before: Bob waits",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: unchanged for Alice",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After: unchanged for Bob",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 520 220\"><rect x=\"20\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"100\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"280\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/><rect x=\"360\" y=\"60\" width=\"70\" height=\"98\" rx=\"8\" fill=\"#1d5c38\" stroke=\"#9fc5ab\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "bet": "banker"
+        },
+        "name": "Betting twice is rejected",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "player",
+            null
+          ],
+          "deck": [
+            {
+              "rank": 2,
+              "suit": 0
+            },
+            {
+              "rank": 3,
+              "suit": 0
+            },
+            {
+              "rank": 4,
+              "suit": 0
+            },
+            {
+              "rank": 5,
+              "suit": 0
+            },
+            {
+              "rank": 6,
+              "suit": 0
+            },
+            {
+              "rank": 7,
+              "suit": 0
+            },
+            {
+              "rank": 8,
+              "suit": 0
+            },
+            {
+              "rank": 10,
+              "suit": 0
+            },
+            {
+              "rank": 11,
+              "suit": 0
+            },
+            {
+              "rank": 12,
+              "suit": 0
+            },
+            {
+              "rank": 13,
+              "suit": 0
+            },
+            {
+              "rank": 14,
+              "suit": 0
+            },
+            {
+              "rank": 2,
+              "suit": 1
+            },
+            {
+              "rank": 3,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 1
+            },
+            {
+              "rank": 5,
+              "suit": 1
+            },
+            {
+              "rank": 6,
+              "suit": 1
+            },
+            {
+              "rank": 7,
+              "suit": 1
+            },
+            {
+              "rank": 8,
+              "suit": 1
+            },
+            {
+              "rank": 9,
+              "suit": 1
+            },
+            {
+              "rank": 10,
+              "suit": 1
+            },
+            {
+              "rank": 11,
+              "suit": 1
+            },
+            {
+              "rank": 12,
+              "suit": 1
+            },
+            {
+              "rank": 14,
+              "suit": 1
+            },
+            {
+              "rank": 2,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 2
+            },
+            {
+              "rank": 5,
+              "suit": 2
+            },
+            {
+              "rank": 6,
+              "suit": 2
+            },
+            {
+              "rank": 7,
+              "suit": 2
+            },
+            {
+              "rank": 8,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 2
+            },
+            {
+              "rank": 10,
+              "suit": 2
+            },
+            {
+              "rank": 11,
+              "suit": 2
+            },
+            {
+              "rank": 12,
+              "suit": 2
+            },
+            {
+              "rank": 13,
+              "suit": 2
+            },
+            {
+              "rank": 14,
+              "suit": 2
+            },
+            {
+              "rank": 3,
+              "suit": 3
+            },
+            {
+              "rank": 4,
+              "suit": 3
+            },
+            {
+              "rank": 5,
+              "suit": 3
+            },
+            {
+              "rank": 6,
+              "suit": 3
+            },
+            {
+              "rank": 7,
+              "suit": 3
+            },
+            {
+              "rank": 8,
+              "suit": 3
+            },
+            {
+              "rank": 9,
+              "suit": 3
+            },
+            {
+              "rank": 10,
+              "suit": 3
+            },
+            {
+              "rank": 11,
+              "suit": 3
+            },
+            {
+              "rank": 12,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 3
+            },
+            {
+              "rank": 14,
+              "suit": 3
+            },
+            {
+              "rank": 2,
+              "suit": 3
+            },
+            {
+              "rank": 13,
+              "suit": 1
+            },
+            {
+              "rank": 4,
+              "suit": 2
+            },
+            {
+              "rank": 9,
+              "suit": 0
+            }
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1
+        },
+        "turn": [
+          "u2"
+        ],
+        "view_of_mover": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "player",
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1,
+          "you": 0
+        },
+        "view_of_other": {
+          "bankerDrew": false,
+          "bankerHand": null,
+          "bankerTotal": null,
+          "bets": [
+            "player",
+            null
+          ],
+          "outcome": null,
+          "over": false,
+          "playerDrew": false,
+          "playerHand": null,
+          "playerTotal": null,
+          "turnSeat": 1,
+          "you": 1
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bet": {
+          "enum": [
+            "player",
+            "banker",
+            "tie"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "bet"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bankerDrew": {
+          "type": "boolean"
+        },
+        "bankerHand": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "rank": {
+                    "maximum": 14,
+                    "minimum": 2,
+                    "type": "integer"
+                  },
+                  "suit": {
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "rank",
+                  "suit"
+                ],
+                "type": "object"
+              },
+              "maxItems": 3,
+              "minItems": 2,
+              "type": "array"
+            }
+          ]
+        },
+        "bankerTotal": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "bets": {
+          "items": {
+            "enum": [
+              "player",
+              "banker",
+              "tie",
+              null
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "deck": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "rank": {
+                "maximum": 14,
+                "minimum": 2,
+                "type": "integer"
+              },
+              "suit": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "rank",
+              "suit"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "outcome": {
+          "enum": [
+            "player",
+            "banker",
+            "tie",
+            null
+          ]
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "playerDrew": {
+          "type": "boolean"
+        },
+        "playerHand": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "rank": {
+                    "maximum": 14,
+                    "minimum": 2,
+                    "type": "integer"
+                  },
+                  "suit": {
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "rank",
+                  "suit"
+                ],
+                "type": "object"
+              },
+              "maxItems": 3,
+              "minItems": 2,
+              "type": "array"
+            }
+          ]
+        },
+        "playerTotal": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "turnSeat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "deck",
+        "bets",
+        "turnSeat",
+        "playerHand",
+        "bankerHand",
+        "playerTotal",
+        "bankerTotal",
+        "playerDrew",
+        "bankerDrew",
+        "outcome",
+        "over"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bankerDrew": {
+          "type": "boolean"
+        },
+        "bankerHand": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "rank": {
+                    "maximum": 14,
+                    "minimum": 2,
+                    "type": "integer"
+                  },
+                  "suit": {
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "rank",
+                  "suit"
+                ],
+                "type": "object"
+              },
+              "maxItems": 3,
+              "minItems": 2,
+              "type": "array"
+            }
+          ]
+        },
+        "bankerTotal": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "bets": {
+          "items": {
+            "enum": [
+              "player",
+              "banker",
+              "tie",
+              null
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "outcome": {
+          "enum": [
+            "player",
+            "banker",
+            "tie",
+            null
+          ]
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "playerDrew": {
+          "type": "boolean"
+        },
+        "playerHand": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "rank": {
+                    "maximum": 14,
+                    "minimum": 2,
+                    "type": "integer"
+                  },
+                  "suit": {
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "rank",
+                  "suit"
+                ],
+                "type": "object"
+              },
+              "maxItems": 3,
+              "minItems": 2,
+              "type": "array"
+            }
+          ]
+        },
+        "playerTotal": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "turnSeat": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "you": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "bets",
+        "playerHand",
+        "bankerHand",
+        "playerTotal",
+        "bankerTotal",
+        "playerDrew",
+        "bankerDrew",
+        "outcome",
+        "over",
+        "you",
+        "turnSeat"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "\"use strict\";\n// Baccarat - two-player, one coup per match. Server code: owns all rules.\n// A card is {rank: 2..14 (11=J, 12=Q, 13=K, 14=A), suit: 0..3\n// (0 spades, 1 hearts, 2 diamonds, 3 clubs)}. The deck is an array whose TOP\n// is the END. Card values: 2-9 face value, 10/J/Q/K = 0, ace = 1. A hand's\n// total is the sum of its values mod 10.\n//\n// Flow: seat 0 bets, then seat 1 bets (a bet is \"player\", \"banker\" or \"tie\").\n// The second bet resolves the whole coup inside applyMove: Player and Banker\n// hands are dealt off the deterministic deck and drawn by the tableau.\n//\n// Settlement (mirrors War's settle helper exactly): if exactly one seat\n// backed the coup outcome and that seat is human, that human takes the whole\n// pot. Otherwise - both seats backed it, nobody did (a push), or the backed\n// seat is a computer - the pot is split equally among the humans, remainder\n// to the earliest. Computers stake nothing and are never paid, so a lone\n// human always recovers the whole pot, which is exactly their stake.\n\nfunction cardValue(card) {\n  if (card.rank === 14) return 1;\n  if (card.rank >= 10) return 0;\n  return card.rank;\n}\nfunction handTotal(hand) {\n  return hand.reduce((sum, c) => sum + cardValue(c), 0) % 10;\n}\n\nfunction payoutsFor(ctx, bets, outcome) {\n  if (ctx.pot === 0) return {};\n  const backed = [];\n  bets.forEach((b, seat) => { if (b === outcome) backed.push(seat); });\n  if (backed.length === 1 && ctx.players[backed[0]].kind === \"human\") {\n    return { [ctx.players[backed[0]].id]: ctx.pot };\n  }\n  const humans = ctx.players.filter((p) => p.kind === \"human\");\n  const out = {};\n  const base = Math.floor(ctx.pot / humans.length);\n  let rem = ctx.pot - base * humans.length;\n  for (const p of humans) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\n// Play out the coup on `next` (bets already placed): deal Player, Banker,\n// Player, Banker off the deck top, then draw by the tableau.\nfunction resolveCoup(next) {\n  const draw = () => next.deck.pop();\n  const player = [draw()];\n  const banker = [draw()];\n  player.push(draw());\n  banker.push(draw());\n  let pTotal = handTotal(player);\n  let bTotal = handTotal(banker);\n  let playerDrew = false;\n  let bankerDrew = false;\n  const natural = pTotal >= 8 || bTotal >= 8;\n  if (!natural) {\n    if (pTotal <= 5) {\n      const third = draw();\n      player.push(third);\n      playerDrew = true;\n      const t = cardValue(third);\n      pTotal = handTotal(player);\n      const bDraws = bTotal <= 2\n        || (bTotal === 3 && t !== 8)\n        || (bTotal === 4 && t >= 2 && t <= 7)\n        || (bTotal === 5 && t >= 4 && t <= 7)\n        || (bTotal === 6 && (t === 6 || t === 7));\n      if (bDraws) { banker.push(draw()); bankerDrew = true; bTotal = handTotal(banker); }\n    } else if (bTotal <= 5) {\n      banker.push(draw());\n      bankerDrew = true;\n      bTotal = handTotal(banker);\n    }\n  }\n  next.playerHand = player;\n  next.bankerHand = banker;\n  next.playerTotal = pTotal;\n  next.bankerTotal = bTotal;\n  next.playerDrew = playerDrew;\n  next.bankerDrew = bankerDrew;\n  next.outcome = pTotal > bTotal ? \"player\" : bTotal > pTotal ? \"banker\" : \"tie\";\n  next.over = true;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const deck = [];\n    for (let suit = 0; suit < 4; suit++) for (let rank = 2; rank <= 14; rank++) deck.push({ rank, suit });\n    for (let i = deck.length - 1; i > 0; i--) {\n      const j = Math.floor(ctx.random() * (i + 1));\n      const tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;\n    }\n    return {\n      state: {\n        deck,\n        bets: [null, null],\n        turnSeat: 0,\n        playerHand: null,\n        bankerHand: null,\n        playerTotal: null,\n        bankerTotal: null,\n        playerDrew: false,\n        bankerDrew: false,\n        outcome: null,\n        over: false,\n      },\n      turn: [ctx.players[0].id],\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\"\n      || (move.bet !== \"player\" && move.bet !== \"banker\" && move.bet !== \"tie\")) {\n      throw new InvalidMove(\"send a bet move\");\n    }\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.bets[seat] !== null) throw new InvalidMove(\"you have already bet\");\n    if (seat !== state.turnSeat) throw new InvalidMove(\"not your turn\");\n\n    const next = JSON.parse(JSON.stringify(state));\n    next.bets[seat] = move.bet;\n    if (seat === 0) {\n      next.turnSeat = 1;\n      return { state: next, turn: [ctx.players[1].id] };\n    }\n    resolveCoup(next);\n    return { state: next, turn: null, payouts: payoutsFor(ctx, next.bets, next.outcome) };\n  },\n\n  computerMove(state, playerId, ctx) {\n    // The banker bet has the lowest house edge at a real table; take it.\n    return { bet: \"banker\" };\n  },\n\n  randomMove(state, playerId, ctx) {\n    return { bet: [\"player\", \"banker\", \"tie\"][Math.floor(ctx.random() * 3)] };\n  },\n\n  viewFor(state, playerId, ctx) {\n    const seat = playerId === null ? null : ctx.players.findIndex((p) => p.id === playerId);\n    const copy = (hand) => hand === null ? null : hand.map((c) => ({ rank: c.rank, suit: c.suit }));\n    return {\n      bets: [state.bets[0], state.bets[1]],\n      playerHand: copy(state.playerHand),\n      bankerHand: copy(state.bankerHand),\n      playerTotal: state.playerTotal,\n      bankerTotal: state.bankerTotal,\n      playerDrew: state.playerDrew,\n      bankerDrew: state.bankerDrew,\n      outcome: state.outcome,\n      over: state.over,\n      you: seat,\n      turnSeat: state.over ? null : state.turnSeat,\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return win(state.bets.flatMap((bet, i) => bet === state.outcome ? [i] : []));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "باكارات",
+      "short_description": "باكارات للاعبين، جولة واحدة في كل مباراة. يراهن كل لاعب على اللاعب أو المصرف أو التعادل، ثم توزَّع الأوراق وتُسحب وفق الجدول الثابت — الأقرب إلى 9 يفوز بالجولة والوعاء.",
+      "game_logic_rules": "الباكارات لعبة للاعبين؛ والمباراة جولة واحدة. يراهن كلا اللاعبين برموز في الوعاء. يراهن المقعد 0 أولًا ثم المقعد 1: يراهن كل منهما على اللاعب أو المصرف أو التعادل. وبعد وضع الرهانين، توزَّع الجولة من مجموعة مخلوطة حديثًا: ورقتان ليد اللاعب وورقتان ليد المصرف. قيم الأوراق هي 2-9 بقيمتها الاسمية، والعشرات وأوراق الوجوه تساوي 0، والآسات تساوي 1؛ ومجموع اليد هو مجموع قيمها modulo 10. مجموع الورقتين 8 أو 9 هو طبيعي وينهي الجولة فورًا. وإلا تسحب يد اللاعب ورقة ثالثة عند 0-5 وتقف عند 6-7. فإذا وقف اللاعب، تسحب يد المصرف عند 0-5 وتقف عند 6-7. وإذا سحب اللاعب ورقة ثالثة قيمتها T، يتبع المصرف الجدول: يسحب عند 0-2؛ وعند 3 ما لم تكن T تساوي 8؛ وعند 4 عندما تكون T بين 2-7؛ وعند 5 عندما تكون T بين 4-7؛ وعند 6 عندما تكون T بين 6-7؛ ويقف عند 7. المجموع النهائي الأعلى يفوز بالجولة؛ والمجاميع المتساوية تعادل. التسوية: اللاعب الذي يطابق رهانه نتيجة الجولة يأخذ الوعاء كله، وإذا راهن كلا اللاعبين على النتيجة قُسم الوعاء بالتساوي. وإذا لم يراهن أحد على النتيجة — بما في ذلك جولة متعادلة لم يراهن أحد على تعادلها — فالجولة دفعٌ ويُقسم الوعاء بالتساوي وتعود الرهانات. الحواسيب لا تأخذ رموزًا أبدًا: ضد حاسوب يعود الوعاء إلى اللاعب البشري.",
+      "game_ui_rules": "طاولة كازينو تعرض في الأعلى سطري رهان اللاعبين: يسمي كل سطر اللاعب والجهة التي راهن عليها، أو أنه لم يراهن بعد. في دورك، تتيح لك ثلاثة أزرار كبيرة الرهان على اللاعب أو المصرف أو التعادل. وبعد وضع الرهانين، تظهر يدا اللاعب والمصرف على شكل بلاطات أوراق مع مجموعيهما، وتروي سطورٌ أسفل الطاولة أي طبيعي، وأي يد سحبت ورقة ثالثة أو وقفت، ويعلن سطر الحالة نتيجة الجولة. جميع الأوراق والرهانات علنية بمجرد وضعها.",
+      "tutorial_strings": {
+        "A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.": "المجموع 8 أو 9 طبيعي وينهي الجولة. وإلا تسحب اليدان وفق الجدول الثابت ويفوز المجموع الأعلى؛ واللاعب الذي يطابق رهانه النتيجة يأخذ الوعاء، والجولة التي لم يراهن أحد عليها دفعٌ يقسم الوعاء.",
+        "Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.": "يراهن كل لاعب على اللاعب أو المصرف أو التعادل. ثم توزَّع ورقتان ليد اللاعب وورقتان ليد المصرف. الأوراق 2-9 بقيمتها الاسمية، والعشرات وأوراق الوجوه تساوي 0، والآسات تساوي 1، ومجموع اليد هو مجموعها modulo 10.",
+        "How to play": "طريقة اللعب"
+      },
+      "client_strings": {
+        "banker_drew": "سحب المصرف ورقة ثالثة.",
+        "banker_hand_label": "يد المصرف",
+        "banker_stands": "يقف المصرف عند {total}.",
+        "banker_wins_coup": "يفوز المصرف بالجولة، {btotal} مقابل {ptotal}.",
+        "bet_on_banker": "راهن على المصرف",
+        "bet_on_player": "راهن على اللاعب",
+        "bet_on_tie": "راهن على التعادل",
+        "bet_prompt": "ضع رهانك:",
+        "hand_line": "{cards} — المجموع {total}",
+        "natural": "حصل {side} على طبيعي {total}.",
+        "no_bet_yet": "لم يراهن {name} بعد.",
+        "placed_bet": "راهن {name} على {side}.",
+        "player_drew": "سحب اللاعب ورقة ثالثة.",
+        "player_hand_label": "يد اللاعب",
+        "player_stands": "يقف اللاعب عند {total}.",
+        "player_wins_coup": "يفوز اللاعب بالجولة، {ptotal} مقابل {btotal}.",
+        "replay": "عرض الحركة {index} من {total} · للقراءة فقط",
+        "server_not_your_turn": "ليس دورك",
+        "server_send_a_bet_move": "أرسل حركة رهان",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "server_you_have_already_bet": "لقد راهنت بالفعل",
+        "side_banker": "المصرف",
+        "side_player": "اللاعب",
+        "side_tie": "التعادل",
+        "tie_coup": "الجولة تعادل عند {total}.",
+        "title": "باكارات",
+        "waiting_for": "بانتظار {names}.",
+        "waiting_platform": "بانتظار المنصة…",
+        "your_move": "دورك يا {name}: ضع رهانك."
+      }
+    },
+    "de": {
+      "display_name": "Baccarat",
+      "short_description": "Baccarat für zwei Spieler, ein Coup pro Partie. Jeder Spieler setzt auf Spieler, Bank oder Unentschieden, dann werden die Karten nach dem festen Tableau gegeben und gezogen — am nächsten an 9 gewinnt den Coup und den Pot.",
+      "game_logic_rules": "Baccarat ist ein Spiel für zwei Spieler; eine Partie ist ein einziger Coup. Beide Spieler setzen Token in den Pot. Sitz 0 setzt zuerst, dann Sitz 1: Jeder setzt auf Spieler, auf Bank oder auf ein Unentschieden. Sind beide Einsätze gesetzt, wird der Coup aus einem frisch gemischten Deck gegeben: zwei Karten an die Hand des Spielers und zwei an die Hand der Bank. Kartenwerte sind 2-9 zum Nennwert, 10er und Bildkarten zählen 0 und Asse zählen 1; die Summe einer Hand ist ihre Wertsumme modulo 10. Eine Zwei-Karten-Summe von 8 oder 9 ist ein Natural und beendet den Coup sofort. Andernfalls zieht die Hand des Spielers bei 0-5 eine dritte Karte und bleibt bei 6-7. Bleibt der Spieler, zieht die Hand der Bank bei 0-5 und bleibt bei 6-7. Hat der Spieler eine dritte Karte vom Wert T gezogen, folgt die Bank dem Tableau: Sie zieht bei 0-2; bei 3, außer T ist 8; bei 4, wenn T 2-7 ist; bei 5, wenn T 4-7 ist; bei 6, wenn T 6-7 ist; und bleibt bei 7. Die höhere Endsumme gewinnt den Coup; gleiche Summen sind ein Unentschieden. Abrechnung: Ein Spieler, dessen Einsatz zum Ergebnis des Coups passt, nimmt den ganzen Pot, und wenn beide Spieler auf das Ergebnis gesetzt haben, wird der Pot gleichmäßig geteilt. Hat niemand auf das Ergebnis gesetzt — auch bei einem unentschiedenen Coup, auf dessen Unentschieden niemand gesetzt hat — ist der Coup ein Push und der Pot wird gleichmäßig geteilt, Einsätze zurück. Computer nehmen niemals Token: Gegen einen Computer geht der Pot an den menschlichen Spieler zurück.",
+      "game_ui_rules": "Ein Casinotisch mit den Einsatzzeilen beider Spieler oben: Jede Zeile nennt den Spieler und die Seite, auf die er gesetzt hat, oder dass er noch nicht gesetzt hat. An Ihrem Zug können Sie mit drei großen Schaltflächen auf Spieler, Bank oder Unentschieden setzen. Sind beide Einsätze gesetzt, erscheinen die Hände von Spieler und Bank als Kartenkacheln mit ihren Summen, und Erzählzeilen unter dem Tisch berichten über ein eventuelles Natural, welche Hände eine dritte Karte zogen oder blieben, und die Statuszeile verkündet das Ergebnis des Coups. Alle Karten und Einsätze sind öffentlich, sobald sie gesetzt sind.",
+      "tutorial_strings": {
+        "A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.": "Eine Summe von 8 oder 9 ist ein Natural und beendet den Coup. Andernfalls ziehen die Hände nach dem festen Tableau und die höhere Summe gewinnt; ein Spieler, dessen Einsatz zum Ergebnis passt, nimmt den Pot, und ein Coup, auf den niemand gesetzt hat, ist ein Push, der den Pot teilt.",
+        "Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.": "Jeder Spieler setzt auf Spieler, Bank oder Unentschieden. Dann werden zwei Karten an die Hand des Spielers und zwei an die Hand der Bank gegeben. Karten 2-9 zählen zum Nennwert, 10er und Bildkarten zählen 0, Asse zählen 1, und die Summe einer Hand ist ihre Summe modulo 10.",
+        "How to play": "So wird gespielt"
+      },
+      "client_strings": {
+        "banker_drew": "Die Bank zog eine dritte Karte.",
+        "banker_hand_label": "Hand der Bank",
+        "banker_stands": "Die Bank bleibt bei {total}.",
+        "banker_wins_coup": "Die Bank gewinnt den Coup, {btotal} zu {ptotal}.",
+        "bet_on_banker": "Auf Bank setzen",
+        "bet_on_player": "Auf Spieler setzen",
+        "bet_on_tie": "Auf Unentschieden setzen",
+        "bet_prompt": "Setzen Sie Ihren Einsatz:",
+        "hand_line": "{cards} — Summe {total}",
+        "natural": "{side} hat ein Natural von {total}.",
+        "no_bet_yet": "{name} hat noch nicht gesetzt.",
+        "placed_bet": "{name} setzte auf {side}.",
+        "player_drew": "Der Spieler zog eine dritte Karte.",
+        "player_hand_label": "Hand des Spielers",
+        "player_stands": "Der Spieler bleibt bei {total}.",
+        "player_wins_coup": "Der Spieler gewinnt den Coup, {ptotal} zu {btotal}.",
+        "replay": "Zug {index} von {total} ansehen · nur lesen",
+        "server_not_your_turn": "du bist nicht dran",
+        "server_send_a_bet_move": "sende einen Setzzug",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "server_you_have_already_bet": "du hast bereits gesetzt",
+        "side_banker": "Bank",
+        "side_player": "Spieler",
+        "side_tie": "Unentschieden",
+        "tie_coup": "Der Coup ist ein Unentschieden bei {total}.",
+        "title": "Baccarat",
+        "waiting_for": "Warten auf {names}.",
+        "waiting_platform": "Warten auf die Plattform…",
+        "your_move": "Du bist dran, {name}: setze deinen Einsatz."
+      }
+    },
+    "es": {
+      "display_name": "Bacará",
+      "short_description": "Bacará para dos jugadores, una mano por partida. Cada jugador apuesta al Jugador, a la Banca o al Empate, luego las cartas se reparten y se roban según el reglamento fijo: quien se acerque más a 9 gana la mano y el bote.",
+      "game_logic_rules": "El bacará es un juego para dos jugadores; una partida es una sola mano. Ambos jugadores aportan fichas al bote. El asiento 0 apuesta primero y luego el asiento 1: cada uno apuesta al Jugador, a la Banca o al Empate. Cuando ambas apuestas están hechas, la mano se reparte de una baraja recién mezclada: dos cartas a la mano del Jugador y dos a la mano de la Banca. Los valores de las cartas son 2-9 por su valor nominal, los 10 y las figuras valen 0 y los ases valen 1; el total de una mano es la suma de sus valores módulo 10. Un total de dos cartas de 8 o 9 es un natural y termina la mano al instante. En caso contrario, la mano del Jugador roba una tercera carta con 0-5 y se planta con 6-7. Si el Jugador se planta, la mano de la Banca roba con 0-5 y se planta con 6-7. Si el Jugador robó una tercera carta de valor T, la Banca sigue el reglamento: roba con 0-2; con 3 salvo que T sea 8; con 4 cuando T es 2-7; con 5 cuando T es 4-7; con 6 cuando T es 6-7; y se planta con 7. El total final más alto gana la mano; los totales iguales son un empate. Liquidación: el jugador cuya apuesta coincide con el resultado de la mano se lleva todo el bote, y si ambos jugadores acertaron el resultado, el bote se reparte en partes iguales. Si nadie acertó el resultado, incluida una mano empatada en la que nadie apostó al empate, la mano es un push y el bote se reparte en partes iguales, devolviendo las apuestas. Las computadoras nunca se quedan fichas: contra una computadora, el bote vuelve al jugador humano.",
+      "game_ui_rules": "Una mesa de casino que muestra las líneas de apuesta de ambos jugadores en la parte superior: cada línea nombra al jugador y el lado al que apostó, o indica que aún no ha apostado. En tu turno, tres botones grandes te permiten apostar al Jugador, a la Banca o al Empate. Cuando ambas apuestas están hechas, las manos del Jugador y de la Banca aparecen como fichas de cartas con sus totales, y unas líneas de narración bajo la mesa informan de cualquier natural, qué manos robaron una tercera carta o se plantaron, y la línea de estado anuncia el resultado de la mano. Todas las cartas y apuestas son públicas una vez colocadas.",
+      "tutorial_strings": {
+        "A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.": "Un total de 8 o 9 es un natural y termina la mano. En caso contrario, las manos roban según el reglamento fijo y gana el total más alto; el jugador cuya apuesta coincide con el resultado se lleva el bote, y una mano que nadie acertó es un push que reparte el bote.",
+        "Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.": "Cada jugador apuesta al Jugador, a la Banca o al Empate. Luego se reparten dos cartas a la mano del Jugador y dos a la mano de la Banca. Las cartas 2-9 valen su valor nominal, los 10 y las figuras valen 0, los ases valen 1, y el total de una mano es su suma módulo 10.",
+        "How to play": "Cómo jugar"
+      },
+      "client_strings": {
+        "banker_drew": "La Banca robó una tercera carta.",
+        "banker_hand_label": "Mano de la Banca",
+        "banker_stands": "La Banca se planta con {total}.",
+        "banker_wins_coup": "La Banca gana la mano, {btotal} a {ptotal}.",
+        "bet_on_banker": "Apostar a la Banca",
+        "bet_on_player": "Apostar al Jugador",
+        "bet_on_tie": "Apostar al Empate",
+        "bet_prompt": "Haz tu apuesta:",
+        "hand_line": "{cards} — total {total}",
+        "natural": "{side} tiene un natural de {total}.",
+        "no_bet_yet": "{name} aún no ha apostado.",
+        "placed_bet": "{name} apostó a {side}.",
+        "player_drew": "El Jugador robó una tercera carta.",
+        "player_hand_label": "Mano del Jugador",
+        "player_stands": "El Jugador se planta con {total}.",
+        "player_wins_coup": "El Jugador gana la mano, {ptotal} a {btotal}.",
+        "replay": "Viendo la jugada {index} de {total} · solo lectura",
+        "server_not_your_turn": "no es tu turno",
+        "server_send_a_bet_move": "envía una jugada de apuesta",
+        "server_the_game_is_over": "la partida terminó",
+        "server_you_have_already_bet": "ya has apostado",
+        "side_banker": "Banca",
+        "side_player": "Jugador",
+        "side_tie": "Empate",
+        "tie_coup": "La mano es un empate a {total}.",
+        "title": "Bacará",
+        "waiting_for": "Esperando a {names}.",
+        "waiting_platform": "Esperando a la plataforma…",
+        "your_move": "Tu turno, {name}: haz tu apuesta."
+      }
+    },
+    "fr": {
+      "display_name": "Baccarat",
+      "short_description": "Baccarat pour deux joueurs, un seul coup par partie. Chaque joueur parie sur Joueur, Banque ou Égalité, puis les cartes sont distribuées et tirées selon le tableau fixe : au plus près de 9 gagne le coup et le pot.",
+      "game_logic_rules": "Le baccarat est un jeu pour deux joueurs ; une partie est un seul coup. Les deux joueurs misent des jetons dans le pot. Le siège 0 parie en premier, puis le siège 1 : chacun parie sur Joueur, sur Banque ou sur une Égalité. Une fois les deux paris placés, le coup est distribué depuis un jeu fraîchement mélangé : deux cartes pour la main du Joueur et deux pour la main de la Banque. Les valeurs des cartes sont de 2 à 9 à leur valeur nominale, les 10 et les figures valent 0 et les as valent 1 ; le total d'une main est la somme de ses valeurs modulo 10. Un total de deux cartes de 8 ou 9 est une naturelle et termine le coup aussitôt. Sinon, la main du Joueur tire une troisième carte sur 0-5 et reste sur 6-7. Si le Joueur reste, la main de la Banque tire sur 0-5 et reste sur 6-7. Si le Joueur a tiré une troisième carte de valeur T, la Banque suit le tableau : elle tire sur 0-2 ; sur 3 sauf si T vaut 8 ; sur 4 lorsque T vaut 2-7 ; sur 5 lorsque T vaut 4-7 ; sur 6 lorsque T vaut 6-7 ; et reste sur 7. Le total final le plus élevé gagne le coup ; des totaux égaux sont une égalité. Règlement : un joueur dont le pari correspond au résultat du coup prend tout le pot, et si les deux joueurs ont misé sur le résultat, le pot est partagé à parts égales. Si personne n'a misé sur le résultat, y compris un coup égalisé sur lequel personne n'a parié, le coup est un push et le pot est partagé à parts égales, mises rendues. Les ordinateurs ne prennent jamais de jetons : contre un ordinateur, le pot revient au joueur humain.",
+      "game_ui_rules": "Une table de casino affichant en haut les lignes de pari des deux joueurs : chaque ligne nomme le joueur et le camp qu'il a choisi, ou indique qu'il n'a pas encore parié. À votre tour, trois grands boutons vous permettent de parier sur Joueur, Banque ou Égalité. Une fois les deux paris placés, les mains du Joueur et de la Banque apparaissent sous forme de tuiles de cartes avec leurs totaux, et des lignes de récit sous la table signalent toute naturelle, quelles mains ont tiré une troisième carte ou sont restées, et la ligne d'état annonce le résultat du coup. Toutes les cartes et tous les paris sont publics une fois placés.",
+      "tutorial_strings": {
+        "A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.": "Un total de 8 ou 9 est une naturelle et termine le coup. Sinon, les mains tirent selon le tableau fixe et le total le plus élevé gagne ; un joueur dont le pari correspond au résultat prend le pot, et un coup sur lequel personne n'a misé est un push qui partage le pot.",
+        "Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.": "Chaque joueur parie sur Joueur, Banque ou Égalité. Deux cartes sont ensuite distribuées à la main du Joueur et deux à la main de la Banque. Les cartes 2-9 valent leur valeur nominale, les 10 et les figures valent 0, les as valent 1, et le total d'une main est sa somme modulo 10.",
+        "How to play": "Comment jouer"
+      },
+      "client_strings": {
+        "banker_drew": "La Banque a tiré une troisième carte.",
+        "banker_hand_label": "Main de la Banque",
+        "banker_stands": "La Banque reste sur {total}.",
+        "banker_wins_coup": "La Banque gagne le coup, {btotal} à {ptotal}.",
+        "bet_on_banker": "Parier sur Banque",
+        "bet_on_player": "Parier sur Joueur",
+        "bet_on_tie": "Parier sur Égalité",
+        "bet_prompt": "Placez votre pari :",
+        "hand_line": "{cards} — total {total}",
+        "natural": "{side} a une naturelle de {total}.",
+        "no_bet_yet": "{name} n'a pas encore parié.",
+        "placed_bet": "{name} a parié sur {side}.",
+        "player_drew": "Le Joueur a tiré une troisième carte.",
+        "player_hand_label": "Main du Joueur",
+        "player_stands": "Le Joueur reste sur {total}.",
+        "player_wins_coup": "Le Joueur gagne le coup, {ptotal} à {btotal}.",
+        "replay": "Coup {index} sur {total} · lecture seule",
+        "server_not_your_turn": "ce n'est pas votre tour",
+        "server_send_a_bet_move": "envoyez un pari",
+        "server_the_game_is_over": "la partie est terminée",
+        "server_you_have_already_bet": "vous avez déjà parié",
+        "side_banker": "Banque",
+        "side_player": "Joueur",
+        "side_tie": "Égalité",
+        "tie_coup": "Le coup est une égalité à {total}.",
+        "title": "Baccarat",
+        "waiting_for": "En attente de {names}.",
+        "waiting_platform": "En attente de la plateforme…",
+        "your_move": "À vous, {name} : placez votre pari."
+      }
+    },
+    "hi": {
+      "display_name": "बैकारेट",
+      "short_description": "दो खिलाड़ियों के लिए बैकारेट, प्रति मैच एक हाथ। हर खिलाड़ी खिलाड़ी, बैंकर या टाई पर बाज़ी लगाता है, फिर पत्ते निश्चित नियमतालिका से बाँटे और खींचे जाते हैं — जो 9 के सबसे करीब हो वह हाथ और बर्तन जीतता है।",
+      "game_logic_rules": "बैकारेट दो खिलाड़ियों का खेल है; एक मैच एक ही हाथ होता है। दोनों खिलाड़ी बर्तन में टोकन लगाते हैं। सीट 0 पहले बाज़ी लगाती है, फिर सीट 1: हर कोई खिलाड़ी, बैंकर या टाई पर बाज़ी लगाता है। दोनों बाज़ियाँ लग जाने के बाद, हाथ ताज़ा फेंटी गई गड्डी से बाँटा जाता है: खिलाड़ी के हाथ को दो पत्ते और बैंकर के हाथ को दो पत्ते। पत्तों के मान 2-9 अंकित मान के बराबर होते हैं, 10 और चेहरे वाले पत्ते 0 गिने जाते हैं, और इक्के 1 गिने जाते हैं; किसी हाथ का कुल उसके मानों के योग का 10 से शेष होता है। दो पत्तों का कुल 8 या 9 नैचुरल होता है और हाथ तुरंत समाप्त हो जाता है। अन्यथा खिलाड़ी का हाथ 0-5 पर तीसरा पत्ता खींचता है और 6-7 पर रुकता है। यदि खिलाड़ी रुकता है, तो बैंकर का हाथ 0-5 पर खींचता है और 6-7 पर रुकता है। यदि खिलाड़ी ने मान T का तीसरा पत्ता खींचा, तो बैंकर नियमतालिका का पालन करता है: 0-2 पर खींचता है; 3 पर खींचता है जब तक T 8 न हो; 4 पर तब खींचता है जब T 2-7 हो; 5 पर तब जब T 4-7 हो; 6 पर तब जब T 6-7 हो; और 7 पर रुकता है। ऊँचा अंतिम कुल हाथ जीतता है; बराबर कुल टाई होते हैं। निपटान: जिस खिलाड़ी की बाज़ी हाथ के परिणाम से मेल खाती है वह पूरा बर्तन लेता है, और यदि दोनों खिलाड़ियों ने परिणाम पर बाज़ी लगाई हो तो बर्तन बराबर बँटता है। यदि किसी ने परिणाम पर बाज़ी न लगाई हो — जिसमें वह टाई हाथ भी शामिल है जिस पर किसी ने टाई की बाज़ी नहीं लगाई — तो हाथ पुश होता है और बर्तन बराबर बँटता है, बाज़ियाँ वापस। कंप्यूटर कभी टोकन नहीं लेते: कंप्यूटर के विरुद्ध बर्तन मानव खिलाड़ी को लौटता है।",
+      "game_ui_rules": "एक कैसीनो मेज़ जो ऊपर दोनों खिलाड़ियों की बाज़ी पंक्तियाँ दिखाती है: हर पंक्ति खिलाड़ी का नाम और वह पक्ष बताती है जिस पर उसने बाज़ी लगाई, या कि उसने अभी तक बाज़ी नहीं लगाई। आपकी बारी पर, तीन बड़े बटन आपको खिलाड़ी, बैंकर या टाई पर बाज़ी लगाने देते हैं। दोनों बाज़ियाँ लग जाने के बाद, खिलाड़ी और बैंकर के हाथ अपने कुल के साथ पत्तों की टाइलों के रूप में दिखाई देते हैं, और मेज़ के नीचे की वर्णन पंक्तियाँ किसी नैचुरल की, किस हाथ ने तीसरा पत्ता खींचा या रुका, की सूचना देती हैं, और स्थिति पंक्ति हाथ के परिणाम की घोषणा करती है। सभी पत्ते और बाज़ियाँ लग जाने के बाद सार्वजनिक होते हैं।",
+      "tutorial_strings": {
+        "A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.": "कुल 8 या 9 नैचुरल होता है और हाथ समाप्त हो जाता है। अन्यथा हाथ निश्चित नियमतालिका से खींचते हैं और ऊँचा कुल जीतता है; जिस खिलाड़ी की बाज़ी परिणाम से मेल खाती है वह बर्तन लेता है, और जिस हाथ पर किसी ने बाज़ी नहीं लगाई वह पुश होता है जो बर्तन बाँटता है।",
+        "Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.": "हर खिलाड़ी खिलाड़ी, बैंकर या टाई पर बाज़ी लगाता है। फिर खिलाड़ी के हाथ को दो पत्ते और बैंकर के हाथ को दो पत्ते बाँटे जाते हैं। पत्ते 2-9 अंकित मान से गिने जाते हैं, 10 और चेहरे वाले पत्ते 0 गिने जाते हैं, इक्के 1 गिने जाते हैं, और किसी हाथ का कुल उसके योग का 10 से शेष होता है।",
+        "How to play": "कैसे खेलें"
+      },
+      "client_strings": {
+        "banker_drew": "बैंकर ने तीसरा पत्ता खींचा।",
+        "banker_hand_label": "बैंकर का हाथ",
+        "banker_stands": "बैंकर {total} पर रुकता है।",
+        "banker_wins_coup": "बैंकर हाथ जीतता है, {btotal} बनाम {ptotal}।",
+        "bet_on_banker": "बैंकर पर लगाएँ",
+        "bet_on_player": "खिलाड़ी पर लगाएँ",
+        "bet_on_tie": "टाई पर लगाएँ",
+        "bet_prompt": "अपनी बाज़ी लगाएँ:",
+        "hand_line": "{cards} — कुल {total}",
+        "natural": "{side} को {total} का नैचुरल मिला।",
+        "no_bet_yet": "{name} ने अभी तक बाज़ी नहीं लगाई।",
+        "placed_bet": "{name} ने {side} पर बाज़ी लगाई।",
+        "player_drew": "खिलाड़ी ने तीसरा पत्ता खींचा।",
+        "player_hand_label": "खिलाड़ी का हाथ",
+        "player_stands": "खिलाड़ी {total} पर रुकता है।",
+        "player_wins_coup": "खिलाड़ी हाथ जीतता है, {ptotal} बनाम {btotal}।",
+        "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ें",
+        "server_not_your_turn": "आपकी बारी नहीं है",
+        "server_send_a_bet_move": "बाज़ी की चाल भेजें",
+        "server_the_game_is_over": "खेल समाप्त है",
+        "server_you_have_already_bet": "आप पहले ही बाज़ी लगा चुके हैं",
+        "side_banker": "बैंकर",
+        "side_player": "खिलाड़ी",
+        "side_tie": "टाई",
+        "tie_coup": "हाथ {total} पर टाई है।",
+        "title": "बैकारेट",
+        "waiting_for": "{names} की प्रतीक्षा।",
+        "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा…",
+        "your_move": "{name}, आपकी बारी: अपनी बाज़ी लगाएँ।"
+      }
+    },
+    "pt": {
+      "display_name": "Bacará",
+      "short_description": "Bacará para dois jogadores, uma mão por partida. Cada jogador aposta no Jogador, na Banca ou no Empate, depois as cartas são distribuídas e compradas pela tabela fixa: quem ficar mais perto de 9 vence a mão e o pote.",
+      "game_logic_rules": "O bacará é um jogo para dois jogadores; uma partida é uma única mão. Ambos os jogadores apostam fichas no pote. O assento 0 aposta primeiro, depois o assento 1: cada um aposta no Jogador, na Banca ou no Empate. Quando as duas apostas estão feitas, a mão é distribuída de um baralho recém-embaralhado: duas cartas para a mão do Jogador e duas para a mão da Banca. Os valores das cartas são 2-9 pelo valor de face, os 10 e as figuras valem 0 e os ases valem 1; o total de uma mão é a soma dos seus valores módulo 10. Um total de duas cartas de 8 ou 9 é um natural e encerra a mão de imediato. Caso contrário, a mão do Jogador compra uma terceira carta com 0-5 e fica com 6-7. Se o Jogador ficar, a mão da Banca compra com 0-5 e fica com 6-7. Se o Jogador comprou uma terceira carta de valor T, a Banca segue a tabela: compra com 0-2; com 3, a menos que T seja 8; com 4 quando T é 2-7; com 5 quando T é 4-7; com 6 quando T é 6-7; e fica com 7. O total final mais alto vence a mão; totais iguais são um empate. Liquidação: o jogador cuja aposta coincide com o resultado da mão leva todo o pote, e se ambos os jogadores acertaram o resultado, o pote é dividido igualmente. Se ninguém acertou o resultado — incluindo uma mão empatada em que ninguém apostou no empate — a mão é um push e o pote é dividido igualmente, apostas de volta. Computadores nunca ficam com fichas: contra um computador, o pote volta ao jogador humano.",
+      "game_ui_rules": "Uma mesa de cassino mostrando as linhas de aposta dos dois jogadores no topo: cada linha nomeia o jogador e o lado em que apostou, ou que ainda não apostou. Na sua vez, três botões grandes permitem apostar no Jogador, na Banca ou no Empate. Quando as duas apostas estão feitas, as mãos do Jogador e da Banca aparecem como peças de carta com seus totais, e linhas de narração sob a mesa relatam qualquer natural, quais mãos compraram uma terceira carta ou ficaram, e a linha de status anuncia o resultado da mão. Todas as cartas e apostas são públicas uma vez colocadas.",
+      "tutorial_strings": {
+        "A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.": "Um total de 8 ou 9 é um natural e encerra a mão. Caso contrário, as mãos compram pela tabela fixa e o total mais alto vence; o jogador cuja aposta coincide com o resultado leva o pote, e uma mão que ninguém acertou é um push que divide o pote.",
+        "Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.": "Cada jogador aposta no Jogador, na Banca ou no Empate. Em seguida, são distribuídas duas cartas para a mão do Jogador e duas para a mão da Banca. As cartas 2-9 valem seu valor de face, os 10 e as figuras valem 0, os ases valem 1, e o total de uma mão é sua soma módulo 10.",
+        "How to play": "Como jogar"
+      },
+      "client_strings": {
+        "banker_drew": "A Banca comprou uma terceira carta.",
+        "banker_hand_label": "Mão da Banca",
+        "banker_stands": "A Banca fica com {total}.",
+        "banker_wins_coup": "A Banca vence a mão, {btotal} a {ptotal}.",
+        "bet_on_banker": "Apostar na Banca",
+        "bet_on_player": "Apostar no Jogador",
+        "bet_on_tie": "Apostar no Empate",
+        "bet_prompt": "Faça sua aposta:",
+        "hand_line": "{cards} — total {total}",
+        "natural": "{side} tem um natural de {total}.",
+        "no_bet_yet": "{name} ainda não apostou.",
+        "placed_bet": "{name} apostou em {side}.",
+        "player_drew": "O Jogador comprou uma terceira carta.",
+        "player_hand_label": "Mão do Jogador",
+        "player_stands": "O Jogador fica com {total}.",
+        "player_wins_coup": "O Jogador vence a mão, {ptotal} a {btotal}.",
+        "replay": "Vendo a jogada {index} de {total} · somente leitura",
+        "server_not_your_turn": "não é a sua vez",
+        "server_send_a_bet_move": "envie uma jogada de aposta",
+        "server_the_game_is_over": "a partida acabou",
+        "server_you_have_already_bet": "você já apostou",
+        "side_banker": "Banca",
+        "side_player": "Jogador",
+        "side_tie": "Empate",
+        "tie_coup": "A mão é um empate em {total}.",
+        "title": "Bacará",
+        "waiting_for": "Aguardando {names}.",
+        "waiting_platform": "Aguardando a plataforma…",
+        "your_move": "Sua vez, {name}: faça sua aposta."
+      }
+    },
+    "zh": {
+      "display_name": "百家乐",
+      "short_description": "双人百家乐，每场比赛一局。每位玩家押闲家、庄家或和局，然后按固定牌例发牌和摸牌——最接近 9 点的一方赢下该局和奖池。",
+      "game_logic_rules": "百家乐是一款双人游戏；一场比赛只有一局。两位玩家都向奖池投入代币。0 号座先下注，然后是 1 号座：每人押闲家、庄家或和局。双方下注完毕后，从一副刚洗好的牌中发局：给闲家手牌两张，庄家手牌两张。牌面价值为 2-9 按面值，10 和人头牌计 0，A 计 1；一手牌的点数是其价值之和除以 10 的余数。两张牌合计 8 或 9 点是天牌，立即结束该局。否则，闲家手牌在 0-5 点时摸第三张牌，6-7 点停牌。若闲家停牌，庄家手牌在 0-5 点时摸牌，6-7 点停牌。若闲家摸到的第三张牌价值为 T，庄家按牌例行事：0-2 点摸牌；3 点时摸牌，除非 T 为 8；4 点且 T 在 2-7 时摸牌；5 点且 T 在 4-7 时摸牌；6 点且 T 在 6-7 时摸牌；7 点停牌。最终点数较高的一方赢下该局；点数相同为和局。结算：押中该局结果的玩家赢得全部奖池；若双方都押中结果，奖池平分。若无人押中结果——包括无人押和局而打平的局面——该局为退注，奖池平分，退还赌注。电脑永不赢取代币：对阵电脑时，奖池归还给真人玩家。",
+      "game_ui_rules": "一张赌场牌桌，顶部显示两位玩家的下注行：每行写明玩家以及他所押的一方，或他尚未下注。轮到你时，三个大按钮让你押闲家、庄家或和局。双方下注完毕后，闲家和庄家的手牌以牌块形式出现并显示点数，牌桌下方的叙述行会报告任何天牌、哪一方摸了第三张牌或停牌，状态行则宣布该局结果。所有牌和赌注一旦放下即为公开。",
+      "tutorial_strings": {
+        "A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.": "合计 8 或 9 点是天牌，立即结束该局。否则双方按固定牌例摸牌，点数较高者获胜；押中结果的玩家赢得奖池，无人押中的局面为退注，奖池平分。",
+        "Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.": "每位玩家押闲家、庄家或和局。然后给闲家手牌发两张牌，给庄家手牌发两张牌。2-9 按面值计，10 和人头牌计 0，A 计 1，一手牌的点数是其总和除以 10 的余数。",
+        "How to play": "玩法"
+      },
+      "client_strings": {
+        "banker_drew": "庄家摸了第三张牌。",
+        "banker_hand_label": "庄家手牌",
+        "banker_stands": "庄家以 {total} 点停牌。",
+        "banker_wins_coup": "庄家赢下这一局，{btotal} 比 {ptotal}。",
+        "bet_on_banker": "押庄家",
+        "bet_on_player": "押闲家",
+        "bet_on_tie": "押和局",
+        "bet_prompt": "请下注：",
+        "hand_line": "{cards} — 共 {total} 点",
+        "natural": "{side} 拿到天牌 {total} 点。",
+        "no_bet_yet": "{name} 尚未下注。",
+        "placed_bet": "{name} 押了{side}。",
+        "player_drew": "闲家摸了第三张牌。",
+        "player_hand_label": "闲家手牌",
+        "player_stands": "闲家以 {total} 点停牌。",
+        "player_wins_coup": "闲家赢下这一局，{ptotal} 比 {btotal}。",
+        "replay": "查看第 {index} 步，共 {total} 步 · 只读",
+        "server_not_your_turn": "还没轮到你",
+        "server_send_a_bet_move": "请发送下注动作",
+        "server_the_game_is_over": "对局已结束",
+        "server_you_have_already_bet": "你已经下过注了",
+        "side_banker": "庄家",
+        "side_player": "闲家",
+        "side_tie": "和局",
+        "tie_coup": "这一局以 {total} 点打平。",
+        "title": "百家乐",
+        "waiting_for": "等待 {names}。",
+        "waiting_platform": "等待平台…",
+        "your_move": "{name}，轮到你了：请下注。"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 488
+    },
+    "boards": [
+      {
+        "id": "table",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 488,
+        "color": "#273d48",
+        "line_color": "#273d48"
+      },
+      {
+        "id": "felt",
+        "kind": "zone",
+        "x": 16,
+        "y": 151,
+        "width": 588,
+        "height": 320,
+        "color": "#3b564e",
+        "line_color": "#97826a"
+      }
+    ],
+    "piece_types": {
+      "back": {
+        "shape": "card",
+        "width": 60,
+        "height": 78,
+        "color": "#68637b",
+        "font_size": 20,
+        "text_color": "#d9c9a6"
+      },
+      "red": {
+        "shape": "card",
+        "width": 60,
+        "height": 78,
+        "color": "#faefd6",
+        "font_size": 25,
+        "text_color": "#a44a53"
+      },
+      "dark": {
+        "shape": "card",
+        "width": 60,
+        "height": 78,
+        "color": "#faefd6",
+        "font_size": 25,
+        "text_color": "#283a47"
+      },
+      "halo": {
+        "shape": "rect",
+        "width": 65,
+        "height": 84,
+        "color": "#efc678",
+        "font_size": 38,
+        "text_color": "#231f27"
+      }
+    },
+    "strings": {
+      "title": "Baccarat",
+      "waiting_platform": "Waiting for the platform…",
+      "replay": "Viewing move {index} of {total} · read only",
+      "your_move": "Your move, {name}: place your bet.",
+      "waiting_for": "Waiting for {names}.",
+      "bet_prompt": "Place your bet:",
+      "bet_on_player": "Bet on Player",
+      "bet_on_banker": "Bet on Banker",
+      "bet_on_tie": "Bet on Tie",
+      "placed_bet": "{name} bet on {side}.",
+      "no_bet_yet": "{name} has not bet yet.",
+      "side_player": "Player",
+      "side_banker": "Banker",
+      "side_tie": "Tie",
+      "player_hand_label": "Player hand",
+      "banker_hand_label": "Banker hand",
+      "hand_line": "{cards} — total {total}",
+      "player_drew": "Player drew a third card.",
+      "banker_drew": "Banker drew a third card.",
+      "player_stands": "Player stands on {total}.",
+      "banker_stands": "Banker stands on {total}.",
+      "natural": "{side} has a natural {total}.",
+      "player_wins_coup": "Player wins the coup, {ptotal} to {btotal}.",
+      "banker_wins_coup": "Banker wins the coup, {btotal} to {ptotal}.",
+      "tie_coup": "The coup is a tie at {total}.",
+      "server_send_a_bet_move": "send a bet move",
+      "server_the_game_is_over": "the game is over",
+      "server_not_your_turn": "not your turn",
+      "server_you_have_already_bet": "you have already bet"
+    },
+    "ui_code": "const TABLE = {\"kind\": \"baccarat\"};\nconst WORDS = {\"title\": \"Baccarat\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}: place your bet.\", \"waiting_for\": \"Waiting for {names}.\", \"bet_prompt\": \"Place your bet:\", \"bet_on_player\": \"Bet on Player\", \"bet_on_banker\": \"Bet on Banker\", \"bet_on_tie\": \"Bet on Tie\", \"placed_bet\": \"{name} bet on {side}.\", \"no_bet_yet\": \"{name} has not bet yet.\", \"side_player\": \"Player\", \"side_banker\": \"Banker\", \"side_tie\": \"Tie\", \"player_hand_label\": \"Player hand\", \"banker_hand_label\": \"Banker hand\", \"hand_line\": \"{cards} — total {total}\", \"player_drew\": \"Player drew a third card.\", \"banker_drew\": \"Banker drew a third card.\", \"player_stands\": \"Player stands on {total}.\", \"banker_stands\": \"Banker stands on {total}.\", \"natural\": \"{side} has a natural {total}.\", \"player_wins_coup\": \"Player wins the coup, {ptotal} to {btotal}.\", \"banker_wins_coup\": \"Banker wins the coup, {btotal} to {ptotal}.\", \"tie_coup\": \"The coup is a tie at {total}.\", \"server_send_a_bet_move\": \"send a bet move\", \"server_the_game_is_over\": \"the game is over\", \"server_not_your_turn\": \"not your turn\", \"server_you_have_already_bet\": \"you have already bet\"};\n\nconst FACES = {11: 'J', 12: 'Q', 13: 'K', 14: 'A'};\nconst SUITS = ['♠', '♥', '♦', '♣'];\nconst rankText = rank => FACES[rank] || String(rank);\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const kind = TABLE.kind;\n    const draw = kind === 'five_card_draw' && view.phase === 'draw';\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const key = state.move_count + ':' + seat;\n    let picked = active && draw && previous?.key === key ? previous.picked : [];\n    const cardTap = /^discard_(\\d+)$/.exec(event);\n    if (draw && cardTap) {\n      const i = Number(cardTap[1]);\n      if (view.hand?.[i] !== undefined && picked.includes(i)) picked = picked.filter(j => i !== j);\n      else if (view.hand?.[i] !== undefined) picked = [...picked, i].sort((a,b) => a - b);\n    }\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#f8ebd7') => scene.labels.push({id,text,x,y,font_size,color});\n    const piece = (id, type, position, text) => scene.pieces.push({id, type, position, board: 'table',\n      ...(text === undefined ? {} : {text})});\n    const name = i => state.players?.[i]?.name;\n    let makeMove;\n    const control = (id, key, move, args) => {\n      scene.controls.push({id, label: t(key, args), kind: 'button'});\n      if (event === id) makeMove = move;\n    };\n    const displayCard = value => {\n      if (value == null) return '';\n      if (typeof value === 'object') return rankText(value.rank) + SUITS[value.suit];\n      return kind === 'faro' ? rankText(value % 13 + 2) + SUITS[Math.floor(value / 13)] : rankText(value);\n    };\n    const row = (id, values, y, selectable = false) => {\n      values.forEach((value, i) => {\n        const position = {x: 310 + (i - (values.length - 1) / 2) * 70, y};\n        const face = displayCard(value);\n        if (selectable && picked.includes(i)) piece('halo_' + i, 'halo', position);\n        const style = !face ? 'back' : /[♥♦]/.test(face) ? 'red' : 'dark';\n        piece(`card_${id}_${i}`, style, position, face || '◆');\n        if (selectable) scene.targets.push({id: 'discard_' + i, position, board: 'table', color: '#00000000',\n          aria_label: t('draw_card', {card: face}), hit_area: {x: 0, y: 0, width: 65, height: 81}});\n      });\n    };\n    const winners = view.winners || (view.winner != null ? [view.winner] : []);\n    const winner = winners.length === 1 ? name(winners[0]) : null;\n    let status = active ? t('your_move', {name: name(turn)}) : turn !== undefined ? t('waiting_for', {names: name(turn)}) : '';\n    if (state.status === 'over') {\n      if (kind === 'baccarat') {\n        const {playerTotal: ptotal, bankerTotal: btotal} = view;\n        const key = view.outcome === 'player' ? 'player_wins_coup' : view.outcome === 'banker' ? 'banker_wins_coup' : 'tie_coup';\n        status = t(key, {ptotal, btotal, total: ptotal});\n      } else if (kind === 'three_card_brag') {\n        const hand = view.handRanks?.[winners[0]];\n        const category = ['high','pair','flush','run','running_flush','prial'][hand];\n        status = winner ? view.folded != null ? t('fold_win',{name: winner, loser: name(view.folded)}) :\n          t('showdown_win', {name: winner, hand: category ? t('cat_' + category) : ''}) : t('draw');\n      } else status = winner ? t('wins', {name: winner}) : t(kind === 'war' ? 'draw' : 'tie');\n    }\n    label('title', t('title'), 24, 15, 32);\n    if (status) label('status', status, 25, 60, 21);\n    if (kind === 'war') {\n      const last = view.lastResult;\n      if (last) label('last', last === 'war' ? t('war_declared') : t('collects', {name: name(last === 'p0' ? 0 : 1)}),\n        25, 102, 18, '#edce93');\n      (view.counts || []).forEach((count, i) => {\n        label('player_' + i, name(i), 25 + i * 282, 152, 21);\n        label('deck_' + i, t('cards', {count}), 25 + i * 282, 187, 18);\n        label('won_' + i, t('won_cards', {count: view.wonCounts?.[i]}), 25 + i * 282, 218, 17);\n      });\n      row('battle', view.battle || [null, null], 328);\n      label('spoils', t('pile', {count: view.spoils || 0}), 25, 420, 21, '#e9cf9c');\n      if (active) control('flip', 'flip', {type: 'flip'});\n    } else if (kind === 'faro') {\n      if (view.round != null) label('round', t('round_label', {round: Math.min(view.round + 1, 13), total: 13}), 25, 103, 18);\n      (view.chips || []).forEach((score, i) => label('score_' + i, t('score', {name: name(i), count: score}),\n        25 + 285 * (i % 2), 146 + 29 * Math.floor(i / 2), 18));\n      label('revealed', t('revealed_label'), 25, 231, 20, '#e9cf9c');\n      row('revealed', (view.revealed || []).slice(-8), 324);\n      if (active) for (let i = 0; i < 13; i++) control('rank_' + i, 'rank_button', {rank: i}, {rank: rankText(i + 2)});\n    } else if (kind === 'baccarat') {\n      (view.bets || []).forEach((bet, i) => label('bet_' + i, t(bet ? 'placed_bet' : 'no_bet_yet',\n        {name: name(i), side: bet ? t('side_' + bet) : ''}), 25, 106 + 29 * i, 18, '#e8cf9e'));\n      for (const [i, [role, hand, total]] of [\n        ['player',view.playerHand,view.playerTotal], ['banker',view.bankerHand,view.bankerTotal],\n      ].entries()) {\n        label(role, t(role + '_hand_label') + (total == null ? '' : ' · ' + total), 25, 168 + 157 * i, 20);\n        row(role, hand || [null,null], 250 + 157 * i);\n      }\n      if (active) for (const role of ['player','banker','tie']) control('bet_' + role, 'bet_on_' + role, {bet: role});\n    } else if (kind === 'three_card_brag') {\n      (view.hands || [null,null]).forEach((hand, i) => {\n        if (name(i)) label('player_' + i, name(i), 25, 125 + 167 * i, 22);\n        if (view.called?.[i]) label('called_' + i, t('called_badge'), 455, 125 + 167 * i, 18, '#e3cf9e');\n        row('hand_' + i, hand || [null,null,null], 215 + 167 * i);\n      });\n      if (active) {\n        control('call', 'call_button', {action: 'call'});\n        control('fold', 'fold_button', {action: 'fold'});\n      }\n    } else {\n      label('phase', t(draw ? 'phase_draw' : view.phase === 'showdown' ? 'phase_showdown' : 'phase_betting'),\n        25, 104, 18, '#edd196');\n      if (view.showdown) {\n        view.showdown.hands.forEach((hand, i) => {\n          label('player_' + i, name(i), 25, 153 + 164 * i, 20);\n          row('showdown_' + i, hand, 236 + 164 * i);\n        });\n      } else if (view.hand) {\n        if (view.you != null) label('you', name(view.you), 25, 191, 21);\n        row('hand', view.hand, 283, active && draw);\n      }\n      if (active && draw) {\n        label('selection', t('selected_count', {count: picked.length}), 25, 401, 20);\n        control('draw', 'draw_button', {discard: picked.slice()});\n      } else if (active) {\n        for (const action of view.bet ? ['call','fold'] : ['check','bet']) control(action, action + '_button', {action});\n      }\n    }\n    return {scene, ...(draw ? {local_state: {key, picked}} : {}), ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "motion": {
+      "move_ms": 180
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-baccarat"
+}
