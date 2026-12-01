@@ -185,6 +185,34 @@ def _boggle_match_event(ui, message, frame, word):
     return frame
 
 
+def _board_route_event(ui, message, frame, move):
+    """Follow an offered chess move or a complete draughts capture path."""
+    if not isinstance(move, dict):
+        return None
+    route = move.get("path") or [move.get("from"), move.get("to")]
+    if len(route) < 2 or not all(type(point) is int for point in route):
+        return None
+    board = move.get("board", 0)
+    origin, *destinations = route
+    steps = [f"from_{board}_{origin}", *(f"to_{board}_{point}" for point in destinations)]
+    current = frame
+    for ident in steps:
+        tap = {"type": "tap", "id": ident}
+        if tap not in offered_events(current["scene"]):
+            return None
+        current = ui.reduce({"type": "ui_event", "state_changed": message, "event": tap},
+                            current.get("local_state"))
+    if canonical_json(current.get("make_move")) == canonical_json(move):
+        return current
+    for tap in offered_events(current["scene"]):
+        if tap["id"].startswith("choose_"):
+            chosen = ui.reduce({"type": "ui_event", "state_changed": message, "event": tap},
+                               current.get("local_state"))
+            if canonical_json(chosen.get("make_move")) == canonical_json(move):
+                return chosen
+    return None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -199,6 +227,11 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     if (isinstance(move, dict) and move.get("type") == "match" and
             any(event["id"].startswith("dos_hand_") for event in offered_events(frame["scene"]))):
         return _dos_match_event(ui, message, frame, move)
+    if any(target["id"].startswith("from_0_") or target["id"].startswith("from_1_")
+           for target in frame["scene"].get("targets", ())):
+        match = _board_route_event(ui, message, frame, move)
+        if match is not None:
+            return match
     likely_ids = set()
     if isinstance(move, dict):
         likely_ids.add("_".join(f"{key}_{value}" for key, value in move.items()))

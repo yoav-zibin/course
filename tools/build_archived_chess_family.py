@@ -1,0 +1,130 @@
+"""Rebuild chess and draughts presentations from the checked-in packages."""
+import argparse
+import json
+
+from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_STRINGS, piece
+
+# Columns, rows. The remaining fields describe the archived move and piece encoding.
+DRAUGHTS = {
+    "armenian_draughts": (8, 8), "canadian_checkers": (12, 12), "czech_draughts": (8, 8),
+    "frisian_draughts": (10, 10), "italian_draughts": (8, 8), "malaysian_checkers": (8, 8),
+    "pool_checkers": (8, 8), "russian_draughts": (8, 8), "turkish_draughts": (8, 8),
+}
+LETTER_CHESS = {
+    "alice_chess": (8, 8), "atomic_chess": (8, 8), "capablanca_chess": (10, 8),
+    "chess960": (8, 8), "courier_chess": (12, 8), "cylinder_chess": (8, 8),
+    "extinction_chess": (8, 8), "grand_chess": (10, 10), "grid_chess": (8, 8),
+    "horde_chess": (8, 8), "king_of_the_hill": (8, 8), "losing_chess": (8, 8),
+    "marseillais_chess": (8, 8), "monochromatic_chess": (8, 8),
+    "progressive_chess": (8, 8), "racing_kings": (8, 8),
+}
+NUMERIC_CHESS = {
+    "chancellor_chess": (9, 9), "circe_chess": (8, 8), "dunsanys_chess": (8, 8),
+    "gothic_chess": (10, 8), "madrasi_chess": (8, 8), "minichess": (5, 5),
+    "patrol_chess": (8, 8),
+}
+GAMES = {**DRAUGHTS, **LETTER_CHESS, **NUMERIC_CHESS}
+TEXT = {
+    **{key: BOARD_STRINGS[key] for key in ("board_turn", "board_wait", "board_wins", "board_draw", "board_finished")},
+    "chess_origin": ("Select piece on {square}", "Seleccionar pieza en {square}", "Choisir la pièce en {square}", "Figur auf {square} auswählen", "Selecionar peça em {square}", "选择 {square} 上的棋子", "{square} की गोटी चुनें", "حدد القطعة على {square}"),
+    "chess_destination": ("Move to {square}", "Mover a {square}", "Déplacer en {square}", "Nach {square} ziehen", "Mover para {square}", "移到 {square}", "{square} पर चलें", "انتقل إلى {square}"),
+    "chess_promote": ("Promote to {piece}", "Coronar a {piece}", "Promouvoir en {piece}", "In {piece} umwandeln", "Promover a {piece}", "升变为 {piece}", "{piece} में पदोन्नति", "رقِّ إلى {piece}"),
+    "chess_play": ("Play move", "Jugar movimiento", "Jouer le coup", "Zug spielen", "Jogar lance", "落子", "चाल चलें", "العب النقلة"),
+    "chess_continue": ("Choose the next landing square", "Elige la siguiente casilla de llegada", "Choisissez la prochaine case d’arrivée", "Wähle das nächste Landefeld", "Escolha a próxima casa de chegada", "选择下一个落点", "अगला उतरने का खाना चुनें", "اختر مربع الهبوط التالي"),
+    "chess_reset": ("Clear selection", "Borrar selección", "Effacer la sélection", "Auswahl aufheben", "Limpar seleção", "清除选择", "चयन हटाएँ", "امسح التحديد"),
+}
+CHESS_INSTRUCTIONS = (
+    "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
+    "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
+    "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
+    "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
+    "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
+    "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
+    "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
+    "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
+)
+DRAUGHTS_INSTRUCTIONS = (
+    "Tap a piece, then follow the highlighted landings. A capture sequence is played together after the last landing.",
+    "Toca una ficha y sigue las casillas resaltadas. La secuencia de capturas se juega al llegar a la última casilla.",
+    "Touchez un pion, puis suivez les cases en surbrillance. La séquence de prises est jouée à la dernière case.",
+    "Tippe auf einen Stein und folge den markierten Landefeldern. Die Schlagfolge wird nach dem letzten Feld gespielt.",
+    "Toque numa peça e siga as casas destacadas. A sequência de capturas é jogada após a última casa.",
+    "点击己方棋子，再依次点击高亮落点。到达最后一格后会一次完成整段连吃。",
+    "गोटी पर टैप करके चमकते उतरने के खानों का अनुसरण करें। आखिरी खाने पर पूरी पकड़-श्रृंखला खेली जाती है।",
+    "اضغط على قطعة ثم اتبع مربعات الهبوط المميزة. تُنفذ سلسلة الأسر بعد الهبوط الأخير.",
+)
+
+
+def rebuild(kind, package, source, assets):
+    columns, rows = GAMES[kind]
+    mode = "draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else "letters"
+    unit = min(72, 552 // columns)
+    width = columns * unit + 48
+    tables = [{"x": 25, "y": 95}]
+    if kind == "alice_chess":
+        tables.append({"x": 25, "y": 95 + rows * unit + 57})
+    height = tables[-1]["y"] + rows * unit + 56
+    colors = ("#e1be91", "#73515b") if mode == "draughts" else ("#dbc6a4", "#526c6b")
+    if kind == "monochromatic_chess":
+        colors = ("#d6bfa0", "#73505a")
+    boards = [
+        {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+         "color": "#26313b", "line_color": "#26313b"},
+        *({"id": f"board_{i}", "kind": "grid", **table, "width": columns * unit, "height": rows * unit,
+           "rows": rows, "columns": columns, "color": colors[0], "alternate_color": colors[1],
+           "line_color": "#405150"} for i, table in enumerate(tables)),
+    ]
+    types = {
+        "selected": piece("rect", unit - 2, "#f2ce76"),
+        "hint": piece("circle", unit * 0.72, "#adcab8"),
+        "void": piece("rect", unit, "#26313b"),
+        "light_man": piece("circle", unit * 0.73, "#f7dba2", "#3d2d2e"),
+        "dark_man": piece("circle", unit * 0.73, "#352e42", "#f7e1ad"),
+        "white_fairy": piece("circle", unit * 0.72, "#f5e8c8", "#292b35"),
+        "black_fairy": piece("circle", unit * 0.72, "#2d3042", "#f8e3b2"),
+        "chess_piece": {"shape": "image", "width": unit * 0.92, "height": unit * 0.92},
+    }
+    selector = package["declarative_ui"]["strings"]
+    retained = sorted(key for key in selector if key.startswith("server_") or key == "title")
+    instructions = DRAUGHTS_INSTRUCTIONS if mode == "draughts" else CHESS_INSTRUCTIONS
+    for i, loc in enumerate(LOCALES):
+        previous = selector if loc == "en" else package["translations"][loc]["client_strings"]
+        strings = {key: previous[key] for key in retained}
+        strings.update({key: variants[i] for key, variants in TEXT.items()})
+        if loc == "en":
+            source_strings = strings
+        else:
+            package["translations"][loc]["client_strings"] = strings
+            package["translations"][loc]["game_ui_rules"] = instructions[i]
+    package["ui_instructions"] = instructions[0]
+    settings = {"mode": mode, "columns": columns, "rows": rows, "unit": unit,
+                "reverseRanks": mode == "letters", "tables": tables, "height": height}
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": columns >= 10 or len(tables) > 1},
+        "boards": boards, "piece_types": types,
+        "assets": assets if mode != "draughts" else {},
+        "strings": source_strings,
+        "ui_code": f"const BOARD = {json.dumps(settings)};\n"
+                   f"const WORDS = {json.dumps(source_strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 240, "turn_pause_ms": 0},
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games", nargs="*", default=list(GAMES))
+    args = parser.parse_args()
+    assets = json.loads((PACKAGES / "chess.json").read_text(encoding="utf-8"))["declarative_ui"]["assets"]
+    source = (PACKAGES / "archived_chess_family_ui.js").read_text(encoding="utf-8")
+    for kind in args.games:
+        if kind not in GAMES:
+            parser.error(f"Unknown game: {kind}")
+        path = PACKAGES / f"{kind}.json"
+        package = json.loads(path.read_text(encoding="utf-8"))
+        rebuild(kind, package, source, assets)
+        path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

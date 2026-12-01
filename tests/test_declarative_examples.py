@@ -22,7 +22,15 @@ ARCHIVED_HTML_KINDS = ('mau_mau','dos','kisolo','thirty_one','gobblet','chutes_l
                        'nine_holes', 'petteia', 'picaria', 'pong_hau_ki', 'teeko',
                        'tsoro_yematatu', 'ultimate_tic_tac_toe', 'aadu_puli_attam',
                        'bagh_chal', 'breakthrough', 'dawsons_chess', 'gonu', 'lines_of_action',
-                       'alemungula', 'endodoi', 'igisoro', 'katro', 'lamlameta')
+                       'alemungula', 'endodoi', 'igisoro', 'katro', 'lamlameta',
+                       'armenian_draughts', 'canadian_checkers', 'czech_draughts', 'frisian_draughts',
+                       'italian_draughts', 'malaysian_checkers', 'pool_checkers', 'russian_draughts',
+                       'turkish_draughts', 'alice_chess', 'atomic_chess', 'capablanca_chess',
+                       'chess960', 'courier_chess', 'cylinder_chess', 'extinction_chess',
+                       'grand_chess', 'grid_chess', 'horde_chess', 'king_of_the_hill',
+                       'losing_chess', 'marseillais_chess', 'monochromatic_chess', 'progressive_chess',
+                       'racing_kings', 'chancellor_chess', 'circe_chess', 'dunsanys_chess',
+                       'gothic_chess', 'madrasi_chess', 'minichess', 'patrol_chess')
 
 
 def load(kind):
