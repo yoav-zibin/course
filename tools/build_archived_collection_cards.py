@@ -1,0 +1,47 @@
+"""Assemble portable card collection tables for the archived variants."""
+import argparse
+import json
+
+from build_archived_abstract_games import PACKAGES
+
+GAMES = {"sleeping_queens": "queens", "monopoly_deal": "properties", "unstable_unicorns": "unicorns"}
+PALETTE = ("#b99479", "#9bcbd5", "#d99cae", "#ead0a5", "#dd9492", "#f1d58b", "#a8c7a0", "#9da9ce")
+
+
+def rebuild(package, kind, source):
+    strings = package["declarative_ui"]["strings"]
+    types = {"selected": {"shape": "rect", "width": 88, "height": 86, "color": "#ffde8e"}}
+    for i, hue in enumerate(PALETTE):
+        types[f"card_{i}"] = {"shape": "rect", "width": 80, "height": 78, "color": hue,
+                              "font_size": 35, "text_color": "#273843"}
+        types[f"dot_{i}"] = {"shape": "circle", "width": 25, "height": 25, "color": hue,
+                             "font_size": 15, "text_color": "#253740"}
+    return {
+        "format": "buildplay-ui",
+        "version": 1,
+        "viewport": {"width": 620, "height": 608},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 620, "height": 608,
+             "color": "#273945", "line_color": "#4b6271"},
+            {"id": "collections", "kind": "zone", "x": 12, "y": 110, "width": 596, "height": 243,
+             "color": "#394f5b", "line_color": "#627a84"},
+        ],
+        "piece_types": types,
+        "strings": strings,
+        "ui_code": f"const BOARD = {json.dumps({'kind': kind})};\n"
+                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games", nargs="*", default=list(GAMES))
+    args = parser.parse_args()
+    source = (PACKAGES / "archived_collection_cards_ui.js").read_text(encoding="utf-8")
+    for kind in args.games:
+        if kind not in GAMES:
+            parser.error(f"Unknown game: {kind}")
+        path = PACKAGES / f"{kind}.json"
+        package = json.loads(path.read_text(encoding="utf-8"))
+        package["declarative_ui"] = rebuild(package, GAMES[kind], source)
+        path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

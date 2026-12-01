@@ -1,0 +1,3173 @@
+{
+  "name": "Unstable Unicorns",
+  "description": "Draw cards, play unicorns into your stable, and use magic cards to steal or destroy rivals' unicorns. First to 5 unicorns wins.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Unstable Unicorns is a card game about building a unicorn army, played here in a simplified form for 2 to 4 players (the table game plays 2 to 8). The deck has 40 cards: 20 Basic Unicorns, 8 Draw Two magic cards, 6 Steal magic cards and 6 Destroy magic cards. Every player starts with 5 cards in hand and a Baby Unicorn in their stable. The Baby Unicorn counts as one unicorn and cannot be stolen or destroyed. Each turn has two phases. In the draw phase the player draws the top card of the deck; if the deck is empty when a player must draw, the game ends at once and the player or players with the most unicorns in their stable win. In the action phase the player plays one card from hand, or passes. A Basic Unicorn goes into your stable. Draw Two draws two cards from the deck. Steal takes a unicorn other than a Baby Unicorn from a rival's stable into your own stable. Destroy sends a unicorn other than a Baby Unicorn from a rival's stable to the discard pile. The first player to have 5 unicorns in their stable wins immediately. The pot is split equally among the human players with the most unicorns; if no human player is among the winners, the pot is returned to the humans. This version has no instant cards, no upgrades or downgrades, and no hand limit.",
+  "ui_instructions": "A purple card table. Each player's stable is shown as a row of unicorn chips with the number of unicorns they hold, and a button to target that stable when you have picked a Steal or Destroy card. Your hand is shown as a row of card buttons; tap a unicorn or Draw Two card to play it at once, or tap a Steal or Destroy card and then tap a rival's stable to target it. A Draw button draws a card in the draw phase and an End turn button passes in the action phase. The number of cards left in the deck and in the discard pile is shown, along with the current phase and whose turn it is. Readable on phones, tablets and laptops, in portrait and landscape.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Alice draws the top card of the deck, a unicorn, and moves to the action phase.",
+        "expected_state": {
+          "deck": [
+            25,
+            32,
+            4,
+            34,
+            29,
+            33,
+            12,
+            23,
+            39,
+            5,
+            38,
+            18,
+            0,
+            1,
+            15,
+            6,
+            19,
+            14,
+            2,
+            9,
+            16,
+            21,
+            11,
+            8,
+            24,
+            27,
+            26,
+            28,
+            35
+          ],
+          "discard": [],
+          "hands": [
+            [
+              3,
+              10,
+              17,
+              22,
+              36,
+              37
+            ],
+            [
+              7,
+              13,
+              20,
+              30,
+              31
+            ]
+          ],
+          "over": false,
+          "phase": "action",
+          "seat": 0,
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ]
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "hand": [
+            3,
+            10,
+            17,
+            22,
+            36,
+            37
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [],
+          "deckCount": 29,
+          "phase": "action",
+          "seat": 0,
+          "over": false,
+          "winners": [],
+          "options": [
+            {
+              "card": 3
+            },
+            {
+              "card": 10
+            },
+            {
+              "card": 17
+            },
+            {
+              "card": 22
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "hand": [
+            7,
+            13,
+            20,
+            30,
+            31
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [],
+          "deckCount": 29,
+          "phase": "action",
+          "seat": 0,
+          "over": false,
+          "winners": [],
+          "options": []
+        },
+        "images": [
+          {
+            "caption": "Before the move",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "Before, from the table",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "After the move",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/><rect x=\"218\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 234 272.88 L 230.16 263.68 L 237.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"234\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "After, from the table",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/><rect x=\"218\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 234 272.88 L 230.16 263.68 L 237.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"234\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "draw": true
+        },
+        "name": "First draw",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "deck": [
+            17,
+            25,
+            32,
+            4,
+            34,
+            29,
+            33,
+            12,
+            23,
+            39,
+            5,
+            38,
+            18,
+            0,
+            1,
+            15,
+            6,
+            19,
+            14,
+            2,
+            9,
+            16,
+            21,
+            11,
+            8,
+            24,
+            27,
+            26,
+            28,
+            35
+          ],
+          "discard": [],
+          "hands": [
+            [
+              3,
+              10,
+              22,
+              36,
+              37
+            ],
+            [
+              7,
+              13,
+              20,
+              30,
+              31
+            ]
+          ],
+          "over": false,
+          "phase": "draw",
+          "seat": 0,
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ]
+        },
+        "view_of_mover": {
+          "hand": [
+            3,
+            10,
+            22,
+            36,
+            37
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [],
+          "deckCount": 30,
+          "phase": "draw",
+          "seat": 0,
+          "over": false,
+          "winners": [],
+          "options": [
+            {
+              "draw": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            7,
+            13,
+            20,
+            30,
+            31
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [],
+          "deckCount": 30,
+          "phase": "draw",
+          "seat": 0,
+          "over": false,
+          "winners": [],
+          "options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 1,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Alice plays a Basic Unicorn from her hand into her stable, and play passes to Bob.",
+        "expected_state": {
+          "deck": [
+            17,
+            25,
+            32,
+            4,
+            34,
+            29,
+            33,
+            12,
+            23,
+            39,
+            5,
+            38,
+            18,
+            0,
+            1,
+            15,
+            6,
+            19,
+            14,
+            2,
+            9,
+            16,
+            21,
+            11,
+            8,
+            24,
+            27,
+            26,
+            28,
+            35
+          ],
+          "discard": [],
+          "hands": [
+            [
+              10,
+              22,
+              36,
+              37
+            ],
+            [
+              7,
+              13,
+              20,
+              30,
+              31
+            ]
+          ],
+          "over": false,
+          "phase": "draw",
+          "seat": 1,
+          "stables": [
+            [
+              40,
+              3
+            ],
+            [
+              40
+            ]
+          ]
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "hand": [
+            10,
+            22,
+            36,
+            37
+          ],
+          "stables": [
+            [
+              40,
+              3
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [],
+          "deckCount": 30,
+          "phase": "draw",
+          "seat": 1,
+          "over": false,
+          "winners": [],
+          "options": []
+        },
+        "expected_view_of_other": {
+          "hand": [
+            7,
+            13,
+            20,
+            30,
+            31
+          ],
+          "stables": [
+            [
+              40,
+              3
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [],
+          "deckCount": 30,
+          "phase": "draw",
+          "seat": 1,
+          "over": false,
+          "winners": [],
+          "options": [
+            {
+              "draw": true
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before the move",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "Before, from the table",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "After the move",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "After, from the table",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "card": 3
+        },
+        "name": "First unicorn joins the stable",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "deck": [
+            17,
+            25,
+            32,
+            4,
+            34,
+            29,
+            33,
+            12,
+            23,
+            39,
+            5,
+            38,
+            18,
+            0,
+            1,
+            15,
+            6,
+            19,
+            14,
+            2,
+            9,
+            16,
+            21,
+            11,
+            8,
+            24,
+            27,
+            26,
+            28,
+            35
+          ],
+          "discard": [],
+          "hands": [
+            [
+              3,
+              10,
+              22,
+              36,
+              37
+            ],
+            [
+              7,
+              13,
+              20,
+              30,
+              31
+            ]
+          ],
+          "over": false,
+          "phase": "action",
+          "seat": 0,
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ]
+        },
+        "view_of_mover": {
+          "hand": [
+            3,
+            10,
+            22,
+            36,
+            37
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [],
+          "deckCount": 30,
+          "phase": "action",
+          "seat": 0,
+          "over": false,
+          "winners": [],
+          "options": [
+            {
+              "card": 3
+            },
+            {
+              "card": 10
+            },
+            {
+              "card": 22
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            7,
+            13,
+            20,
+            30,
+            31
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [],
+          "deckCount": 30,
+          "phase": "action",
+          "seat": 0,
+          "over": false,
+          "winners": [],
+          "options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 3,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Bob plays Steal on Carol and takes her unicorn into his own stable.",
+        "expected_state": {
+          "deck": [
+            13,
+            35,
+            24,
+            33,
+            25,
+            37,
+            39,
+            0,
+            28,
+            21,
+            18,
+            9,
+            6,
+            32,
+            20,
+            22,
+            11,
+            7,
+            4,
+            36,
+            10,
+            26,
+            2,
+            1
+          ],
+          "discard": [
+            31
+          ],
+          "hands": [
+            [
+              12,
+              15,
+              17,
+              19,
+              29
+            ],
+            [
+              8,
+              16,
+              27,
+              34
+            ],
+            [
+              3,
+              14,
+              23,
+              30,
+              38
+            ]
+          ],
+          "over": false,
+          "phase": "draw",
+          "seat": 2,
+          "stables": [
+            [
+              40
+            ],
+            [
+              40,
+              5
+            ],
+            [
+              40
+            ]
+          ]
+        },
+        "expected_turn": [
+          "u3"
+        ],
+        "expected_view_of_mover": {
+          "hand": [
+            8,
+            16,
+            27,
+            34
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40,
+              5
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [
+            31
+          ],
+          "deckCount": 24,
+          "phase": "draw",
+          "seat": 2,
+          "over": false,
+          "winners": [],
+          "options": []
+        },
+        "expected_view_of_other": {
+          "hand": [
+            12,
+            15,
+            17,
+            19,
+            29
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40,
+              5
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [
+            31
+          ],
+          "deckCount": 24,
+          "phase": "draw",
+          "seat": 2,
+          "over": false,
+          "winners": [],
+          "options": []
+        },
+        "images": [
+          {
+            "caption": "Before the move",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"128\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"128\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#ea580c\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "Before, from the table",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"128\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"128\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#ea580c\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "After the move",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"88\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"128\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "After, from the table",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"88\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"128\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "card": 31,
+          "target": 2
+        },
+        "name": "Steal a unicorn",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "deck": [
+            13,
+            35,
+            24,
+            33,
+            25,
+            37,
+            39,
+            0,
+            28,
+            21,
+            18,
+            9,
+            6,
+            32,
+            20,
+            22,
+            11,
+            7,
+            4,
+            36,
+            10,
+            26,
+            2,
+            1
+          ],
+          "discard": [],
+          "hands": [
+            [
+              12,
+              15,
+              17,
+              19,
+              29
+            ],
+            [
+              8,
+              16,
+              27,
+              31,
+              34
+            ],
+            [
+              3,
+              14,
+              23,
+              30,
+              38
+            ]
+          ],
+          "over": false,
+          "phase": "action",
+          "seat": 1,
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ],
+            [
+              40,
+              5
+            ]
+          ]
+        },
+        "view_of_mover": {
+          "hand": [
+            8,
+            16,
+            27,
+            31,
+            34
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ],
+            [
+              40,
+              5
+            ]
+          ],
+          "discard": [],
+          "deckCount": 24,
+          "phase": "action",
+          "seat": 1,
+          "over": false,
+          "winners": [],
+          "options": [
+            {
+              "card": 8
+            },
+            {
+              "card": 16
+            },
+            {
+              "card": 27
+            },
+            {
+              "card": 31,
+              "target": 2
+            },
+            {
+              "card": 34,
+              "target": 2
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            12,
+            15,
+            17,
+            19,
+            29
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ],
+            [
+              40,
+              5
+            ]
+          ],
+          "discard": [],
+          "deckCount": 24,
+          "phase": "action",
+          "seat": 1,
+          "over": false,
+          "winners": [],
+          "options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 1,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Alice plays Destroy on Bob and his unicorn goes to the discard pile.",
+        "expected_state": {
+          "deck": [
+            17,
+            25,
+            32,
+            4,
+            34,
+            29,
+            33,
+            12,
+            23,
+            39,
+            5,
+            38,
+            18,
+            0,
+            1,
+            15,
+            6,
+            19,
+            14,
+            2,
+            16,
+            21,
+            11,
+            8,
+            24,
+            27,
+            26,
+            28,
+            35
+          ],
+          "discard": [
+            36,
+            9
+          ],
+          "hands": [
+            [
+              3,
+              10,
+              22,
+              37
+            ],
+            [
+              7,
+              13,
+              20,
+              30,
+              31
+            ]
+          ],
+          "over": false,
+          "phase": "draw",
+          "seat": 1,
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ]
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "hand": [
+            3,
+            10,
+            22,
+            37
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [
+            36,
+            9
+          ],
+          "deckCount": 29,
+          "phase": "draw",
+          "seat": 1,
+          "over": false,
+          "winners": [],
+          "options": []
+        },
+        "expected_view_of_other": {
+          "hand": [
+            7,
+            13,
+            20,
+            30,
+            31
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [
+            36,
+            9
+          ],
+          "deckCount": 29,
+          "phase": "draw",
+          "seat": 1,
+          "over": false,
+          "winners": [],
+          "options": [
+            {
+              "draw": true
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before the move",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"88\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "Before, from the table",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"88\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "After the move",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "After, from the table",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "card": 36,
+          "target": 1
+        },
+        "name": "Destroy a unicorn",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "deck": [
+            17,
+            25,
+            32,
+            4,
+            34,
+            29,
+            33,
+            12,
+            23,
+            39,
+            5,
+            38,
+            18,
+            0,
+            1,
+            15,
+            6,
+            19,
+            14,
+            2,
+            16,
+            21,
+            11,
+            8,
+            24,
+            27,
+            26,
+            28,
+            35
+          ],
+          "discard": [],
+          "hands": [
+            [
+              3,
+              10,
+              22,
+              36,
+              37
+            ],
+            [
+              7,
+              13,
+              20,
+              30,
+              31
+            ]
+          ],
+          "over": false,
+          "phase": "action",
+          "seat": 0,
+          "stables": [
+            [
+              40
+            ],
+            [
+              40,
+              9
+            ]
+          ]
+        },
+        "view_of_mover": {
+          "hand": [
+            3,
+            10,
+            22,
+            36,
+            37
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40,
+              9
+            ]
+          ],
+          "discard": [],
+          "deckCount": 29,
+          "phase": "action",
+          "seat": 0,
+          "over": false,
+          "winners": [],
+          "options": [
+            {
+              "card": 3
+            },
+            {
+              "card": 10
+            },
+            {
+              "card": 22
+            },
+            {
+              "card": 36,
+              "target": 1
+            },
+            {
+              "card": 37,
+              "target": 1
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            7,
+            13,
+            20,
+            30,
+            31
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40,
+              9
+            ]
+          ],
+          "discard": [],
+          "deckCount": 29,
+          "phase": "action",
+          "seat": 0,
+          "over": false,
+          "winners": [],
+          "options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 1,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Alice tries to play a unicorn that is not in her hand, so the move is rejected and nothing changes.",
+        "expected_error": "InvalidMove",
+        "expected_state": {
+          "deck": [
+            17,
+            25,
+            32,
+            4,
+            34,
+            29,
+            33,
+            12,
+            23,
+            39,
+            5,
+            38,
+            18,
+            0,
+            1,
+            15,
+            6,
+            19,
+            14,
+            2,
+            9,
+            16,
+            21,
+            11,
+            8,
+            24,
+            27,
+            26,
+            28,
+            35
+          ],
+          "discard": [],
+          "hands": [
+            [
+              3,
+              10,
+              22,
+              36,
+              37
+            ],
+            [
+              7,
+              13,
+              20,
+              30,
+              31
+            ]
+          ],
+          "over": false,
+          "phase": "action",
+          "seat": 0,
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ]
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "hand": [
+            3,
+            10,
+            22,
+            36,
+            37
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [],
+          "deckCount": 30,
+          "phase": "action",
+          "seat": 0,
+          "over": false,
+          "winners": [],
+          "options": [
+            {
+              "card": 3
+            },
+            {
+              "card": 10
+            },
+            {
+              "card": 22
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "hand": [
+            7,
+            13,
+            20,
+            30,
+            31
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [],
+          "deckCount": 30,
+          "phase": "action",
+          "seat": 0,
+          "over": false,
+          "winners": [],
+          "options": []
+        },
+        "images": [
+          {
+            "caption": "Before the move",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "Before, from the table",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "After the move",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          },
+          {
+            "caption": "After, from the table",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#dc2626\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "card": 5
+        },
+        "name": "Playing a card you do not hold is rejected",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "deck": [
+            17,
+            25,
+            32,
+            4,
+            34,
+            29,
+            33,
+            12,
+            23,
+            39,
+            5,
+            38,
+            18,
+            0,
+            1,
+            15,
+            6,
+            19,
+            14,
+            2,
+            9,
+            16,
+            21,
+            11,
+            8,
+            24,
+            27,
+            26,
+            28,
+            35
+          ],
+          "discard": [],
+          "hands": [
+            [
+              3,
+              10,
+              22,
+              36,
+              37
+            ],
+            [
+              7,
+              13,
+              20,
+              30,
+              31
+            ]
+          ],
+          "over": false,
+          "phase": "action",
+          "seat": 0,
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ]
+        },
+        "turn": [
+          "u1"
+        ],
+        "view_of_mover": {
+          "hand": [
+            3,
+            10,
+            22,
+            36,
+            37
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [],
+          "deckCount": 30,
+          "phase": "action",
+          "seat": 0,
+          "over": false,
+          "winners": [],
+          "options": [
+            {
+              "card": 3
+            },
+            {
+              "card": 10
+            },
+            {
+              "card": 22
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            7,
+            13,
+            20,
+            30,
+            31
+          ],
+          "stables": [
+            [
+              40
+            ],
+            [
+              40
+            ]
+          ],
+          "discard": [],
+          "deckCount": 30,
+          "phase": "action",
+          "seat": 0,
+          "over": false,
+          "winners": [],
+          "options": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 20,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 30,
+          "seed": 1
+        },
+        "description": "Alice plays her fifth unicorn and wins the pot 30 to 0.",
+        "expected_payouts": {
+          "u1": 30,
+          "u2": 0
+        },
+        "expected_state": {
+          "deck": [
+            8,
+            31,
+            1,
+            36,
+            34,
+            3,
+            24,
+            33,
+            26,
+            28,
+            18,
+            38,
+            9,
+            13,
+            37,
+            2,
+            6,
+            27,
+            35,
+            14,
+            25,
+            16,
+            32,
+            5,
+            20,
+            21,
+            15,
+            10,
+            19,
+            22
+          ],
+          "discard": [],
+          "hands": [
+            [
+              30
+            ],
+            [
+              17,
+              23,
+              29,
+              39
+            ]
+          ],
+          "over": true,
+          "phase": "action",
+          "seat": 0,
+          "stables": [
+            [
+              40,
+              0,
+              7,
+              12,
+              11
+            ],
+            [
+              40,
+              4
+            ]
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "hand": [
+            30
+          ],
+          "stables": [
+            [
+              40,
+              0,
+              7,
+              12,
+              11
+            ],
+            [
+              40,
+              4
+            ]
+          ],
+          "discard": [],
+          "deckCount": 30,
+          "phase": "action",
+          "seat": 0,
+          "over": true,
+          "winners": [
+            0
+          ],
+          "options": []
+        },
+        "expected_view_of_other": {
+          "hand": [
+            17,
+            23,
+            29,
+            39
+          ],
+          "stables": [
+            [
+              40,
+              0,
+              7,
+              12,
+              11
+            ],
+            [
+              40,
+              4
+            ]
+          ],
+          "discard": [],
+          "deckCount": 30,
+          "phase": "action",
+          "seat": 0,
+          "over": true,
+          "winners": [
+            0
+          ],
+          "options": []
+        },
+        "images": [
+          {
+            "caption": "Before the move",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"142\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"88\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#ea580c\"/></svg>"
+          },
+          {
+            "caption": "Before, from the table",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"142\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"88\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#ea580c\"/></svg>"
+          },
+          {
+            "caption": "After the move",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"142\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"176\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"88\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#ea580c\"/></svg>"
+          },
+          {
+            "caption": "After, from the table",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"142\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"176\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"88\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#ea580c\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "card": 11
+        },
+        "name": "Fifth unicorn wins the pot",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "deck": [
+            8,
+            31,
+            1,
+            36,
+            34,
+            3,
+            24,
+            33,
+            26,
+            28,
+            18,
+            38,
+            9,
+            13,
+            37,
+            2,
+            6,
+            27,
+            35,
+            14,
+            25,
+            16,
+            32,
+            5,
+            20,
+            21,
+            15,
+            10,
+            19,
+            22
+          ],
+          "discard": [],
+          "hands": [
+            [
+              11,
+              30
+            ],
+            [
+              17,
+              23,
+              29,
+              39
+            ]
+          ],
+          "over": false,
+          "phase": "action",
+          "seat": 0,
+          "stables": [
+            [
+              40,
+              0,
+              7,
+              12
+            ],
+            [
+              40,
+              4
+            ]
+          ]
+        },
+        "view_of_mover": {
+          "hand": [
+            11,
+            30
+          ],
+          "stables": [
+            [
+              40,
+              0,
+              7,
+              12
+            ],
+            [
+              40,
+              4
+            ]
+          ],
+          "discard": [],
+          "deckCount": 30,
+          "phase": "action",
+          "seat": 0,
+          "over": false,
+          "winners": [],
+          "options": [
+            {
+              "card": 11
+            },
+            {
+              "card": 30,
+              "target": 1
+            },
+            {
+              "pass": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            17,
+            23,
+            29,
+            39
+          ],
+          "stables": [
+            [
+              40,
+              0,
+              7,
+              12
+            ],
+            [
+              40,
+              4
+            ]
+          ],
+          "discard": [],
+          "deckCount": 30,
+          "phase": "action",
+          "seat": 0,
+          "over": false,
+          "winners": [],
+          "options": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 40,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 30,
+          "seed": 1
+        },
+        "description": "Bob must draw but the deck is empty, so the game ends and Carol, with the most unicorns, takes the pot.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0,
+          "u3": 30
+        },
+        "expected_state": {
+          "deck": [],
+          "discard": [
+            31,
+            7
+          ],
+          "hands": [
+            [
+              0,
+              3,
+              8,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            [
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ],
+            [
+              30,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ]
+          ],
+          "over": true,
+          "phase": "draw",
+          "seat": 1,
+          "stables": [
+            [
+              40,
+              1,
+              2
+            ],
+            [
+              40,
+              5
+            ],
+            [
+              40,
+              4,
+              6,
+              9
+            ]
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "hand": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "stables": [
+            [
+              40,
+              1,
+              2
+            ],
+            [
+              40,
+              5
+            ],
+            [
+              40,
+              4,
+              6,
+              9
+            ]
+          ],
+          "discard": [
+            31,
+            7
+          ],
+          "deckCount": 0,
+          "phase": "draw",
+          "seat": 1,
+          "over": true,
+          "winners": [
+            2
+          ],
+          "options": []
+        },
+        "expected_view_of_other": {
+          "hand": [
+            0,
+            3,
+            8,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "stables": [
+            [
+              40,
+              1,
+              2
+            ],
+            [
+              40,
+              5
+            ],
+            [
+              40,
+              4,
+              6,
+              9
+            ]
+          ],
+          "discard": [
+            31,
+            7
+          ],
+          "deckCount": 0,
+          "phase": "draw",
+          "seat": 1,
+          "over": true,
+          "winners": [
+            2
+          ],
+          "options": []
+        },
+        "images": [
+          {
+            "caption": "Before the move",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"88\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"128\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"128\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"128\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"142\" cy=\"128\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"218\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 234 272.88 L 230.16 263.68 L 237.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"234\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"256\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 272 272.88 L 268.16 263.68 L 275.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"272\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"294\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 310 272.88 L 306.16 263.68 L 313.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"310\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"332\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 348 272.88 L 344.16 263.68 L 351.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"348\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"370\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 386 272.88 L 382.16 263.68 L 389.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"386\" cy=\"286.68\" r=\"6.4\" fill=\"#ea580c\"/><rect x=\"408\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 424 272.88 L 420.16 263.68 L 427.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"424\" cy=\"286.68\" r=\"6.4\" fill=\"#ea580c\"/></svg>"
+          },
+          {
+            "caption": "Before, from the table",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"88\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"128\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"128\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"128\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"142\" cy=\"128\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"218\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 234 272.88 L 230.16 263.68 L 237.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"234\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"256\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 272 272.88 L 268.16 263.68 L 275.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"272\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"294\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 310 272.88 L 306.16 263.68 L 313.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"310\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"332\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 348 272.88 L 344.16 263.68 L 351.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"348\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"370\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 386 272.88 L 382.16 263.68 L 389.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"386\" cy=\"286.68\" r=\"6.4\" fill=\"#ea580c\"/><rect x=\"408\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 424 272.88 L 420.16 263.68 L 427.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"424\" cy=\"286.68\" r=\"6.4\" fill=\"#ea580c\"/></svg>"
+          },
+          {
+            "caption": "After the move",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"88\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"128\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"128\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"128\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"142\" cy=\"128\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"218\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 234 272.88 L 230.16 263.68 L 237.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"234\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"256\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 272 272.88 L 268.16 263.68 L 275.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"272\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"294\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 310 272.88 L 306.16 263.68 L 313.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"310\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"332\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 348 272.88 L 344.16 263.68 L 351.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"348\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"370\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 386 272.88 L 382.16 263.68 L 389.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"386\" cy=\"286.68\" r=\"6.4\" fill=\"#ea580c\"/><rect x=\"408\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 424 272.88 L 420.16 263.68 L 427.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"424\" cy=\"286.68\" r=\"6.4\" fill=\"#ea580c\"/></svg>"
+          },
+          {
+            "caption": "After, from the table",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"40\" cy=\"48\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"48\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"88\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"88\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"128\" r=\"12\" fill=\"#ec4899\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"128\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"108\" cy=\"128\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><circle cx=\"142\" cy=\"128\" r=\"12\" fill=\"#7c3aed\" stroke=\"#fffdf6\" stroke-width=\"2\"/><rect x=\"28\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 44 272.88 L 40.16 263.68 L 47.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"44\" cy=\"286.68\" r=\"6.4\" fill=\"#7c3aed\"/><rect x=\"66\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 82 272.88 L 78.16 263.68 L 85.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"82\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"104\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 120 272.88 L 116.16 263.68 L 123.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"120\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"142\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 158 272.88 L 154.16 263.68 L 161.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"158\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"180\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 196 272.88 L 192.16 263.68 L 199.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"196\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"218\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 234 272.88 L 230.16 263.68 L 237.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"234\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"256\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 272 272.88 L 268.16 263.68 L 275.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"272\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"294\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 310 272.88 L 306.16 263.68 L 313.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"310\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"332\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 348 272.88 L 344.16 263.68 L 351.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"348\" cy=\"286.68\" r=\"6.4\" fill=\"#16a34a\"/><rect x=\"370\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 386 272.88 L 382.16 263.68 L 389.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"386\" cy=\"286.68\" r=\"6.4\" fill=\"#ea580c\"/><rect x=\"408\" y=\"260\" width=\"32\" height=\"46\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 424 272.88 L 420.16 263.68 L 427.84 263.68 Z\" fill=\"#d4af37\"/><circle cx=\"424\" cy=\"286.68\" r=\"6.4\" fill=\"#ea580c\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "draw": true
+        },
+        "name": "Empty deck ends the game",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "deck": [],
+          "discard": [
+            31,
+            7
+          ],
+          "hands": [
+            [
+              0,
+              3,
+              8,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            [
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29
+            ],
+            [
+              30,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39
+            ]
+          ],
+          "over": false,
+          "phase": "draw",
+          "seat": 1,
+          "stables": [
+            [
+              40,
+              1,
+              2
+            ],
+            [
+              40,
+              5
+            ],
+            [
+              40,
+              4,
+              6,
+              9
+            ]
+          ]
+        },
+        "view_of_mover": {
+          "hand": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ],
+          "stables": [
+            [
+              40,
+              1,
+              2
+            ],
+            [
+              40,
+              5
+            ],
+            [
+              40,
+              4,
+              6,
+              9
+            ]
+          ],
+          "discard": [
+            31,
+            7
+          ],
+          "deckCount": 0,
+          "phase": "draw",
+          "seat": 1,
+          "over": false,
+          "winners": [],
+          "options": [
+            {
+              "draw": true
+            }
+          ]
+        },
+        "view_of_other": {
+          "hand": [
+            0,
+            3,
+            8,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "stables": [
+            [
+              40,
+              1,
+              2
+            ],
+            [
+              40,
+              5
+            ],
+            [
+              40,
+              4,
+              6,
+              9
+            ]
+          ],
+          "discard": [
+            31,
+            7
+          ],
+          "deckCount": 0,
+          "phase": "draw",
+          "seat": 1,
+          "over": false,
+          "winners": [],
+          "options": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u3"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "card": {
+          "maximum": 39,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "pass": {
+          "type": "boolean"
+        },
+        "target": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "deck": {
+          "items": {
+            "maximum": 39,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 40,
+          "minItems": 0,
+          "type": "array"
+        },
+        "discard": {
+          "items": {
+            "maximum": 39,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 40,
+          "minItems": 0,
+          "type": "array"
+        },
+        "hands": {
+          "items": {
+            "items": {
+              "maximum": 39,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 40,
+            "minItems": 0,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "phase": {
+          "enum": [
+            "draw",
+            "action"
+          ],
+          "type": "string"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stables": {
+          "items": {
+            "items": {
+              "maximum": 40,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "deck",
+        "discard",
+        "hands",
+        "stables",
+        "phase",
+        "seat",
+        "over"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "deckCount": {
+          "maximum": 40,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "discard": {
+          "items": {
+            "maximum": 39,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 40,
+          "minItems": 0,
+          "type": "array"
+        },
+        "hand": {
+          "items": {
+            "maximum": 39,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 40,
+          "minItems": 0,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "phase": {
+          "enum": [
+            "draw",
+            "action"
+          ],
+          "type": "string"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stables": {
+          "items": {
+            "items": {
+              "maximum": 40,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "winners": {
+          "items": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "card": {
+                "maximum": 39,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "draw": {
+                "type": "boolean"
+              },
+              "pass": {
+                "type": "boolean"
+              },
+              "target": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "maxItems": 160
+        }
+      },
+      "required": [
+        "hand",
+        "stables",
+        "discard",
+        "deckCount",
+        "phase",
+        "seat",
+        "over",
+        "winners"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><h1>How to play Unstable Unicorns</h1><p>Draw a card, then play one card from your hand: a unicorn joins your stable, and a magic card uses its effect.</p><p>Steal takes a unicorn from a rival's stable. Destroy sends a rival's unicorn to the discard pile.</p><p>The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins.</p><p>Play with 2 to 4 players. Each player starts with 5 cards and a Baby Unicorn.</p>",
+    "text": "Draw a card, play a unicorn or a magic card, and be the first to 5 unicorns in your stable."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#5b21b6\"/><rect x=\"100\" y=\"80\" width=\"1400\" height=\"740\" rx=\"40\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"8\"/><circle cx=\"800\" cy=\"820\" r=\"520\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"30\"/><circle cx=\"800\" cy=\"820\" r=\"484\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"30\"/><circle cx=\"800\" cy=\"820\" r=\"448\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"30\"/><circle cx=\"800\" cy=\"820\" r=\"412\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"30\"/><circle cx=\"800\" cy=\"820\" r=\"376\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"30\"/><circle cx=\"800\" cy=\"820\" r=\"340\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"30\"/><rect x=\"350\" y=\"300\" width=\"160\" height=\"220\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 430 361.6 L 410.8 317.6 L 449.2 317.6 Z\" fill=\"#d4af37\"/><circle cx=\"430\" cy=\"427.6\" r=\"32\" fill=\"#7c3aed\"/><rect x=\"570\" y=\"300\" width=\"160\" height=\"220\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 650 361.6 L 630.8 317.6 L 669.2 317.6 Z\" fill=\"#d4af37\"/><circle cx=\"650\" cy=\"427.6\" r=\"32\" fill=\"#16a34a\"/><rect x=\"790\" y=\"300\" width=\"160\" height=\"220\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 870 361.6 L 850.8 317.6 L 889.2 317.6 Z\" fill=\"#d4af37\"/><circle cx=\"870\" cy=\"427.6\" r=\"32\" fill=\"#ea580c\"/><rect x=\"1010\" y=\"300\" width=\"160\" height=\"220\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 1090 361.6 L 1070.8 317.6 L 1109.2 317.6 Z\" fill=\"#d4af37\"/><circle cx=\"1090\" cy=\"427.6\" r=\"32\" fill=\"#dc2626\"/><circle cx=\"400\" cy=\"700\" r=\"28\" fill=\"#d4af37\" stroke=\"#a67c00\" stroke-width=\"3\"/><circle cx=\"470\" cy=\"700\" r=\"28\" fill=\"#d4af37\" stroke=\"#a67c00\" stroke-width=\"3\"/><circle cx=\"540\" cy=\"700\" r=\"28\" fill=\"#d4af37\" stroke=\"#a67c00\" stroke-width=\"3\"/><circle cx=\"610\" cy=\"700\" r=\"28\" fill=\"#d4af37\" stroke=\"#a67c00\" stroke-width=\"3\"/><circle cx=\"680\" cy=\"700\" r=\"28\" fill=\"#d4af37\" stroke=\"#a67c00\" stroke-width=\"3\"/><circle cx=\"750\" cy=\"700\" r=\"28\" fill=\"#d4af37\" stroke=\"#a67c00\" stroke-width=\"3\"/></svg>"
+    },
+    {
+      "caption": "A hand of cards",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><rect x=\"28\" y=\"140\" width=\"60\" height=\"88\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 58 164.64 L 50.8 147.04 L 65.2 147.04 Z\" fill=\"#d4af37\"/><circle cx=\"58\" cy=\"191.04\" r=\"12\" fill=\"#7c3aed\"/><rect x=\"98\" y=\"140\" width=\"60\" height=\"88\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 128 164.64 L 120.8 147.04 L 135.2 147.04 Z\" fill=\"#d4af37\"/><circle cx=\"128\" cy=\"191.04\" r=\"12\" fill=\"#7c3aed\"/><rect x=\"168\" y=\"140\" width=\"60\" height=\"88\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 198 164.64 L 190.8 147.04 L 205.2 147.04 Z\" fill=\"#d4af37\"/><circle cx=\"198\" cy=\"191.04\" r=\"12\" fill=\"#16a34a\"/><rect x=\"238\" y=\"140\" width=\"60\" height=\"88\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 268 164.64 L 260.8 147.04 L 275.2 147.04 Z\" fill=\"#d4af37\"/><circle cx=\"268\" cy=\"191.04\" r=\"12\" fill=\"#ea580c\"/><rect x=\"308\" y=\"140\" width=\"60\" height=\"88\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 338 164.64 L 330.8 147.04 L 345.2 147.04 Z\" fill=\"#d4af37\"/><circle cx=\"338\" cy=\"191.04\" r=\"12\" fill=\"#dc2626\"/></svg>"
+    },
+    {
+      "caption": "A stable",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><rect x=\"28\" y=\"140\" width=\"60\" height=\"88\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 58 164.64 L 50.8 147.04 L 65.2 147.04 Z\" fill=\"#d4af37\"/><circle cx=\"58\" cy=\"191.04\" r=\"12\" fill=\"#ec4899\"/><rect x=\"98\" y=\"140\" width=\"60\" height=\"88\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 128 164.64 L 120.8 147.04 L 135.2 147.04 Z\" fill=\"#d4af37\"/><circle cx=\"128\" cy=\"191.04\" r=\"12\" fill=\"#7c3aed\"/><rect x=\"168\" y=\"140\" width=\"60\" height=\"88\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 198 164.64 L 190.8 147.04 L 205.2 147.04 Z\" fill=\"#d4af37\"/><circle cx=\"198\" cy=\"191.04\" r=\"12\" fill=\"#7c3aed\"/><rect x=\"238\" y=\"140\" width=\"60\" height=\"88\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 268 164.64 L 260.8 147.04 L 275.2 147.04 Z\" fill=\"#d4af37\"/><circle cx=\"268\" cy=\"191.04\" r=\"12\" fill=\"#7c3aed\"/><rect x=\"308\" y=\"140\" width=\"60\" height=\"88\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 338 164.64 L 330.8 147.04 L 345.2 147.04 Z\" fill=\"#d4af37\"/><circle cx=\"338\" cy=\"191.04\" r=\"12\" fill=\"#16a34a\"/></svg>"
+    },
+    {
+      "caption": "End of game",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#5b21b6\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"368\" rx=\"24\" fill=\"#7c3aed\" stroke=\"#d4af37\" stroke-width=\"4\"/><circle cx=\"200\" cy=\"130\" r=\"48\" fill=\"#d4af37\" stroke=\"#a67c00\" stroke-width=\"4\"/><rect x=\"188\" y=\"178\" width=\"24\" height=\"60\" fill=\"#d4af37\" stroke=\"#a67c00\" stroke-width=\"3\"/><rect x=\"150\" y=\"238\" width=\"100\" height=\"24\" fill=\"#d4af37\" stroke=\"#a67c00\" stroke-width=\"3\"/><rect x=\"80\" y=\"290\" width=\"60\" height=\"80\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 110 312.4 L 102.8 296.4 L 117.2 296.4 Z\" fill=\"#d4af37\"/><circle cx=\"110\" cy=\"336.4\" r=\"12\" fill=\"#ec4899\"/><rect x=\"170\" y=\"290\" width=\"60\" height=\"80\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 200 312.4 L 192.8 296.4 L 207.2 296.4 Z\" fill=\"#d4af37\"/><circle cx=\"200\" cy=\"336.4\" r=\"12\" fill=\"#16a34a\"/><rect x=\"260\" y=\"290\" width=\"60\" height=\"80\" rx=\"6\" fill=\"#fffdf6\" stroke=\"#9aa79b\" stroke-width=\"2\"/><path d=\"M 290 312.4 L 282.8 296.4 L 297.2 296.4 Z\" fill=\"#d4af37\"/><circle cx=\"290\" cy=\"336.4\" r=\"12\" fill=\"#ea580c\"/></svg>"
+    }
+  ],
+  "server_code": "\"use strict\";\n\n// Unstable Unicorns (simplified) for BuildPlay, 2-4 players.\n// A 40-card deck: cards 0-19 are Basic Unicorns, 20-27 are the magic\n// card \"Draw Two\", 28-33 are the magic card \"Steal\", 34-39 are the\n// magic card \"Destroy\". Card 40 is the Baby Unicorn every player\n// starts with in their stable: it counts as one unicorn and cannot be\n// stolen or destroyed. The deck is shuffled deterministically at the\n// start of every match from the players' ids and the pot (FNV-1a hash\n// + LCG Fisher-Yates), so newMatch never draws from ctx.random().\n// Each player starts with 5 cards in hand and the Baby Unicorn.\n// A turn has two phases: draw (draw the top card of the deck) and\n// action (play one card from hand, or pass). Unicorn cards go into\n// your stable. Draw Two draws two cards. Steal takes a non-baby\n// unicorn from a rival's stable into yours. Destroy sends a non-baby\n// unicorn from a rival's stable to the discard pile. The first player\n// to have 5 unicorns in their stable wins at once. If the deck is\n// empty when a player must draw, the game ends and the player(s) with\n// the most unicorns win. This BuildPlay version plays 2 to 4 players\n// (the table game plays 2 to 8), has no instant cards, no upgrades\n// or downgrades, and no hand limit.\n// State: { deck: [40], discard: [n], hands: [[n]], stables: [[n]],\n//   phase: \"draw\"|\"action\", seat: 0..n-1, over: bool }.\n// The deck order and other players' hands are hidden: viewFor only\n// shows the viewer's own hand, everyone's stables, the discard pile\n// and the number of cards left in the deck.\n\nconst TARGET_UNICORNS = 5;\nconst BABY = 40;\n\nfunction shuffledDeck(ctx) {\n  const deck = [];\n  for (let i = 0; i < 40; i++) deck.push(i);\n  for (let i = 39; i > 0; i--) {\n    const j = Math.floor(ctx.random() * (i + 1));\n    const tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;\n  }\n  return deck;\n}\n\nfunction cardType(card) {\n  if (card < 20) return \"unicorn\";\n  if (card < 28) return \"drawtwo\";\n  if (card < 34) return \"steal\";\n  return \"destroy\";\n}\n\nfunction unicornCount(stable) {\n  return stable.length;\n}\n\nfunction winnersOf(state) {\n  let best = -1;\n  for (let i = 0; i < state.stables.length; i++) {\n    if (unicornCount(state.stables[i]) > best) best = unicornCount(state.stables[i]);\n  }\n  const w = [];\n  for (let i = 0; i < state.stables.length; i++) {\n    if (unicornCount(state.stables[i]) === best) w.push(i);\n  }\n  return w;\n}\n\nfunction endPayouts(state, ctx) {\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  const winners = winnersOf(state);\n  const humanWinners = [];\n  for (let i = 0; i < winners.length; i++) {\n    if (ctx.players[winners[i]] && ctx.players[winners[i]].kind === \"human\") {\n      humanWinners.push(ctx.players[winners[i]]);\n    }\n  }\n  const recipients = humanWinners.length > 0 ? humanWinners : humans;\n  const payouts = {};\n  for (let i = 0; i < humans.length; i++) payouts[humans[i].id] = 0;\n  const share = Math.floor(ctx.pot / recipients.length);\n  for (let i = 0; i < recipients.length; i++) {\n    payouts[recipients[i].id] =\n      share + (i < ctx.pot - share * recipients.length ? 1 : 0);\n  }\n  return payouts;\n}\n\n// The first non-baby unicorn in a stable, or -1 when there is none.\nfunction firstStealable(stable) {\n  for (let i = 0; i < stable.length; i++) {\n    if (stable[i] !== BABY) return i;\n  }\n  return -1;\n}\n\n// Every legal move for the player to move in this state, in a fixed\n// order. Used by randomMove and computerMove.\nfunction legalMoves(state, seat) {\n  const moves = [];\n  if (state.phase === \"draw\") {\n    moves.push({ draw: true });\n    return moves;\n  }\n  const hand = state.hands[seat];\n  for (let i = 0; i < hand.length; i++) {\n    const card = hand[i];\n    const type = cardType(card);\n    if (type === \"unicorn\" || type === \"drawtwo\") {\n      moves.push({ card: card });\n    } else {\n      for (let t = 0; t < state.stables.length; t++) {\n        if (t === seat) continue;\n        if (firstStealable(state.stables[t]) !== -1) {\n          moves.push({ card: card, target: t });\n        }\n      }\n    }\n  }\n  moves.push({ pass: true });\n  return moves;\n}\n\nfunction copyState(state) {\n  return {\n    deck: state.deck.slice(),\n    discard: state.discard.slice(),\n    hands: state.hands.map(function (h) { return h.slice(); }),\n    stables: state.stables.map(function (s) { return s.slice(); }),\n    phase: state.phase,\n    seat: state.seat,\n    over: state.over,\n  };\n}\n\nconst game = {\n  newMatch: function (ctx) {\n    const deck = shuffledDeck(ctx);\n    const n = ctx.players.length;\n    const hands = [];\n    for (let s = 0; s < n; s++) hands.push([]);\n    for (let i = 0; i < 5 * n; i++) hands[i % n].push(deck[i]);\n    for (let s = 0; s < n; s++) hands[s].sort(function (a, b) { return a - b; });\n    const stables = [];\n    for (let s = 0; s < n; s++) stables.push([BABY]);\n    return {\n      state: {\n        deck: deck.slice(5 * n),\n        discard: [],\n        hands: hands,\n        stables: stables,\n        phase: \"draw\",\n        seat: 0,\n        over: false,\n      },\n      turn: [ctx.players[0].id],\n    };\n  },\n\n  applyMove: function (state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a card to play, a draw, or a pass\");\n    }\n    const keys = Object.keys(move);\n    const hasDraw = keys.indexOf(\"draw\") !== -1;\n    const hasCard = keys.indexOf(\"card\") !== -1;\n    const hasPass = keys.indexOf(\"pass\") !== -1;\n    const hasTarget = keys.indexOf(\"target\") !== -1;\n    const shapeOk = keys.length >= 1 && keys.length <= 2\n      && (hasDraw ? keys.length === 1 : true)\n      && (hasPass ? keys.length === 1 : true)\n      && (hasCard ? (keys.length === 1 || (keys.length === 2 && hasTarget)) : true)\n      && ((hasDraw ? 1 : 0) + (hasCard ? 1 : 0) + (hasPass ? 1 : 0) === 1);\n    if (!shapeOk || (hasDraw && move.draw !== true) || (hasPass && move.pass !== true)) {\n      throw new InvalidMove(\"send a card to play, a draw, or a pass\");\n    }\n    if (hasCard && (!Number.isInteger(move.card) || move.card < 0 || move.card > 39)) {\n      throw new InvalidMove(\"send a card to play, a draw, or a pass\");\n    }\n    if (hasTarget && (!Number.isInteger(move.target) || move.target < 0 || move.target >= ctx.players.length)) {\n      throw new InvalidMove(\"send a card to play, a draw, or a pass\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n\n    const next = copyState(state);\n    const n = ctx.players.length;\n\n    if (hasDraw) {\n      if (state.phase !== \"draw\") throw new InvalidMove(\"you have already drawn\");\n      if (next.deck.length === 0) {\n        // The deck ran out: the game ends, most unicorns win.\n        next.over = true;\n        return { state: next, turn: null, payouts: endPayouts(next, ctx) };\n      }\n      next.hands[seat].push(next.deck[0]);\n      next.hands[seat].sort(function (a, b) { return a - b; });\n      next.deck = next.deck.slice(1);\n      next.phase = \"action\";\n      return { state: next, turn: [ctx.players[seat].id] };\n    }\n\n    if (hasPass) {\n      if (state.phase !== \"action\") throw new InvalidMove(\"you must draw first\");\n      next.phase = \"draw\";\n      next.seat = (seat + 1) % n;\n      return { state: next, turn: [ctx.players[next.seat].id] };\n    }\n\n    // Playing a card.\n    if (state.phase !== \"action\") throw new InvalidMove(\"you must draw first\");\n    const hand = next.hands[seat];\n    const idx = hand.indexOf(move.card);\n    if (idx === -1) throw new InvalidMove(\"that card is not in your hand\");\n    const type = cardType(move.card);\n    if ((type === \"steal\" || type === \"destroy\") && !hasTarget) {\n      throw new InvalidMove(\"that card needs a target\");\n    }\n    if ((type === \"unicorn\" || type === \"drawtwo\") && hasTarget) {\n      throw new InvalidMove(\"that card needs no target\");\n    }\n    if (hasTarget && move.target === seat) {\n      throw new InvalidMove(\"you cannot target yourself\");\n    }\n    if (type === \"steal\" && firstStealable(next.stables[move.target]) === -1) {\n      throw new InvalidMove(\"that player has no unicorn to steal\");\n    }\n    if (type === \"destroy\" && firstStealable(next.stables[move.target]) === -1) {\n      throw new InvalidMove(\"that player has no unicorn to destroy\");\n    }\n\n    hand.splice(idx, 1);\n    let won = false;\n    if (type === \"unicorn\") {\n      next.stables[seat].push(move.card);\n      if (unicornCount(next.stables[seat]) >= TARGET_UNICORNS) won = true;\n    } else if (type === \"drawtwo\") {\n      next.discard.push(move.card);\n      for (let k = 0; k < 2 && next.deck.length > 0; k++) {\n        next.hands[seat].push(next.deck[0]);\n        next.deck = next.deck.slice(1);\n      }\n      next.hands[seat].sort(function (a, b) { return a - b; });\n    } else if (type === \"steal\") {\n      next.discard.push(move.card);\n      const pos = firstStealable(next.stables[move.target]);\n      const stolen = next.stables[move.target][pos];\n      next.stables[move.target].splice(pos, 1);\n      next.stables[seat].push(stolen);\n      if (unicornCount(next.stables[seat]) >= TARGET_UNICORNS) won = true;\n    } else {\n      next.discard.push(move.card);\n      const pos = firstStealable(next.stables[move.target]);\n      const destroyed = next.stables[move.target][pos];\n      next.stables[move.target].splice(pos, 1);\n      next.discard.push(destroyed);\n    }\n\n    if (won) {\n      next.over = true;\n      return { state: next, turn: null, payouts: endPayouts(next, ctx) };\n    }\n    next.phase = \"draw\";\n    next.seat = (seat + 1) % n;\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  },\n\n  computerMove: function (state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const moves = legalMoves(state, seat);\n    if (state.phase === \"draw\") return { draw: true };\n    // Prefer playing a unicorn, then stealing from the leader, then\n    // destroying the leader's unicorn, then drawing two, then pass.\n    let best = null;\n    let bestScore = -1;\n    for (let i = 0; i < moves.length; i++) {\n      const mv = moves[i];\n      let score = 0;\n      if (mv.pass) score = 1;\n      else if (cardType(mv.card) === \"drawtwo\") score = 2;\n      else if (cardType(mv.card) === \"destroy\") score = 3;\n      else if (cardType(mv.card) === \"steal\") score = 4;\n      else score = 5;\n      if (score > bestScore) { bestScore = score; best = mv; }\n    }\n    return best;\n  },\n\n  randomMove: function (state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const moves = legalMoves(state, seat);\n    return moves[Math.floor(ctx.random() * moves.length)];\n  },\n\n  viewFor: function (state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    return {\n      hand: seat === -1 ? [] : state.hands[seat].slice(),\n      stables: state.stables.map(function (s) { return s.slice(); }),\n      discard: state.discard.slice(),\n      deckCount: state.deck.length,\n      phase: state.phase,\n      seat: state.seat,\n      over: state.over,\n      winners: state.over ? winnersOf(state) : [],\n      options: seat===state.seat && !state.over ? legalMoves(state,seat) : [],\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(winnersOf(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Unstable Unicorns",
+      "short_description": "اسحب البطاقات، والعب وحيدات القرن في إسطبلتك، واستخدم البطاقات السحرية لسرقة وحيدات قرن المنافسين أو تدميرها. أول من يجمع 5 وحيدات قرن يفوز.",
+      "game_logic_rules": "Unstable Unicorns لعبة ورق تدور حول بناء جيش من وحيدات القرن، وتُلعب هنا في صيغة مبسطة لعدد 2 إلى 4 لاعبين (أما لعبة الطاولة فتدعم 2 إلى 8 لاعبين). تتكون المجموعة من 40 بطاقة: 20 وحيد قرن أساسيًا، و8 بطاقات سحرية «اسحب بطاقتين»، و6 بطاقات سحرية «اسرق»، و6 بطاقات سحرية «دمّر». يبدأ كل لاعب بـ 5 بطاقات في يده ووحيد قرن صغير في إسطبله. ويُحتسب وحيد القرن الصغير وحيد قرن واحد ولا يمكن سرقته أو تدميره. ويتكون كل دور من مرحلتين. في مرحلة السحب، يسحب اللاعب البطاقة العليا من المجموعة؛ وإذا كانت المجموعة فارغة عندما يجب على لاعب أن يسحب، تنتهي اللعبة فورًا ويفوز اللاعب أو اللاعبون الذين لديهم أكبر عدد من وحيدات القرن في إسطبله. وفي مرحلة الإجراء، يلعب اللاعب بطاقة واحدة من يده أو يمرّر. ويذهب وحيد القرن الأساسي إلى إسطبلتك. وبطاقة «اسحب بطاقتين» تسحب بطاقتين من المجموعة. وبطاقة «اسرق» تأخذ وحيد قرن ليس وحيد قرن صغير من إسطببل منافس إلى إسطبلتك. وبطاقة «دمّر» ترسل وحيد قرن ليس وحيد قرن صغير من إسطببل منافس إلى كومة المهملات. وأول لاعب يجمع 5 وحيدات قرن في إسطبله يفوز فورًا. ويُقسم الوعاء بالتساوي بين اللاعبين البشريين الذين لديهم أكبر عدد من وحيدات القرن؛ وإذا لم يكن أي لاعب بشري بين الفائزين، يُعاد الوعاء إلى اللاعبين البشريين. ولا توجد في هذه النسخة بطاقات فورية ولا ترقيات ولا تخفيضات ولا حد لليد.",
+      "game_ui_rules": "طاولة بطاقات بنفسجية. يُعرض إسطببل كل لاعب كصف من رقائق وحيد القرن مع عدد وحيدات القرن التي يملكها، وزر لاستهداف ذلك الإسطببل عندما تختار بطاقة «اسرق» أو «دمّر». وتُعرض يدك كصف من أزرار البطاقات؛ المس وحيد قرن أو بطاقة «اسحب بطاقتين» للعبها فورًا، أو المس بطاقة «اسرق» أو «دمّر» ثم المس إسطببل منافس لاستهدافه. ويسحب زر «اسحب» بطاقة في مرحلة السحب، ويمرّر زر «إنهاء الدور» في مرحلة الإجراء. ويُعرض عدد البطاقات المتبقية في المجموعة وفي كومة المهملات، إلى جانب المرحلة الحالية ومن دوره. ويمكن قراءتها على الهواتف والأجهزة اللوحية وأجهزة الكمبيوتر المحمولة، في الوضعين العمودي والأفقي.",
+      "tutorial_strings": {
+        "Draw a card, then play one card from your hand: a unicorn joins your stable, and a magic card uses its effect.": "اسحب بطاقة، ثم العب بطاقة من يدك: ينضم وحيد قرن إلى إسطبلتك، وتستخدم البطاقة السحرية تأثيرها.",
+        "How to play Unstable Unicorns": "كيفية لعب Unstable Unicorns",
+        "Play with 2 to 4 players. Each player starts with 5 cards and a Baby Unicorn.": "العب مع 2 إلى 4 لاعبين. يبدأ كل لاعب بـ 5 بطاقات ووحيد قرن صغير.",
+        "Steal takes a unicorn from a rival's stable. Destroy sends a rival's unicorn to the discard pile.": "السرقة تأخذ وحيد قرن من إسطببل منافس. والتدمير يرسل وحيد قرن لمنافس إلى كومة المهملات.",
+        "The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins.": "أول لاعب يجمع 5 وحيدات قرن في إسطبله يفوز. وإذا نفدت المجموعة، يفوز اللاعب صاحب أكبر عدد من وحيدات القرن."
+      },
+      "client_strings": {
+        "card_baby": "وحيد قرن صغير",
+        "card_destroy": "دمّر وحيد قرن",
+        "card_draw_two": "اسحب بطاقتين",
+        "card_steal": "اسرق وحيد قرن",
+        "card_unicorn": "وحيد قرن أساسي",
+        "deck_label": "المجموعة: {count} بطاقات",
+        "discard_label": "كومة المهملات: {count} بطاقات",
+        "draw_button": "اسحب بطاقة",
+        "hand_label": "أوراقك",
+        "no_cards": "لا توجد أوراق في يدك",
+        "over": "انتهت المباراة.",
+        "pass_button": "إنهاء الدور",
+        "phase_action": "مرحلة الإجراء",
+        "phase_draw": "مرحلة السحب",
+        "player_label": "{name}",
+        "replay": "عرض النقلة {index} من {total} · للقراءة فقط",
+        "select_target": "اختر منافسًا لاستهدافه.",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_send_a_card_to_play_a_draw_or_a_pass": "أرسل بطاقة للعب أو سحبًا أو تمريرًا",
+        "server_that_card_is_not_in_your_hand": "هذه البطاقة ليست في يدك",
+        "server_that_card_needs_a_target": "هذه البطاقة تحتاج إلى هدف",
+        "server_that_card_needs_no_target": "هذه البطاقة لا تحتاج إلى هدف",
+        "server_that_player_has_no_unicorn_to_destroy": "هذا اللاعب ليس لديه وحيد قرن لتدميره",
+        "server_that_player_has_no_unicorn_to_steal": "هذا اللاعب ليس لديه وحيد قرن لسرقته",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "server_you_are_not_in_this_match": "أنت لست في هذه المباراة",
+        "server_you_cannot_target_yourself": "لا يمكنك استهداف نفسك",
+        "server_you_have_already_drawn": "لقد سحبت بالفعل",
+        "server_you_must_draw_first": "يجب أن تسحب أولًا",
+        "stable_label": "{name}: {count} وحيدات قرن",
+        "target_button": "استهدف {name}",
+        "tie": "تعادل.",
+        "title": "Unstable Unicorns",
+        "waiting_for": "في انتظار {names}.",
+        "waiting_platform": "في انتظار المنصة…",
+        "wins": "{name} يفوز!",
+        "your_draw": "دورك في السحب، {name}.",
+        "your_move": "دورك، {name}: العب بطاقة أو أنهِ دورك.",
+        "collect_wins": "فاز {name}",
+        "collect_draw": "تعادل",
+        "collect_turn": "دورك",
+        "collect_wait": "بانتظار {name}",
+        "collect_queens": "نقاط الملكات · {n}",
+        "collect_stable": "وحيدات القرن · {n}",
+        "collect_sets": "{n} مجموعات · البنك {cash}",
+        "collect_sleeping": "الملكات النائمات · {n}",
+        "collect_deck": "الأوراق المتبقية · {n}",
+        "collect_hand": "يدك",
+        "collect_previous": "الأوراق السابقة",
+        "collect_more": "أوراق أخرى",
+        "collect_play": "العب {card}",
+        "collect_pair": "استبعد زوج {card}",
+        "collect_target": "استهدف {name}",
+        "collect_take": "خذ {card} من {name}",
+        "collect_money": "ورقة نقدية {n}"
+      }
+    },
+    "de": {
+      "display_name": "Unstable Unicorns",
+      "short_description": "Ziehe Karten, spiele Einhörner in deinen Stall und nutze Magiekarten, um rivalisierende Einhörner zu stehlen oder zu zerstören. Wer zuerst 5 Einhörner hat, gewinnt.",
+      "game_logic_rules": "Unstable Unicorns ist ein Kartenspiel, in dem man eine Einhornarmee aufbaut, hier in einer vereinfachten Form für 2 bis 4 Spieler (das Tischspiel spielt man zu 2 bis 8). Der Stapel hat 40 Karten: 20 Basis-Einhörner, 8 Magiekarten „Zwei ziehen“, 6 Magiekarten „Stehlen“ und 6 Magiekarten „Zerstören“. Jeder Spieler beginnt mit 5 Karten auf der Hand und einem Baby-Einhorn in seinem Stall. Das Baby-Einhorn zählt als ein Einhorn und kann weder gestohlen noch zerstört werden. Jeder Zug hat zwei Phasen. In der Ziehphase zieht der Spieler die oberste Karte des Stapels; ist der Stapel leer, wenn ein Spieler ziehen muss, endet die Partie sofort, und der oder die Spieler mit den meisten Einhörnern in ihrem Stall gewinnen. In der Aktionsphase spielt der Spieler eine Karte von der Hand oder passt. Ein Basis-Einhorn kommt in deinen Stall. „Zwei ziehen“ zieht zwei Karten vom Stapel. „Stehlen“ nimmt ein Einhorn, das kein Baby-Einhorn ist, aus dem Stall eines Rivalen in deinen eigenen Stall. „Zerstören“ schickt ein Einhorn, das kein Baby-Einhorn ist, aus dem Stall eines Rivalen auf den Ablagestapel. Der erste Spieler mit 5 Einhörnern in seinem Stall gewinnt sofort. Der Topf wird zu gleichen Teilen unter den menschlichen Spielern mit den meisten Einhörnern aufgeteilt; ist kein menschlicher Spieler unter den Gewinnern, geht der Topf an die Menschen zurück. Diese Version hat keine Sofortkarten, keine Verbesserungen oder Nachteile und kein Handkartenlimit.",
+      "game_ui_rules": "Ein lila Kartentisch. Der Stall jedes Spielers wird als Reihe von Einhorn-Chips mit der Anzahl seiner Einhörner gezeigt, dazu ein Knopf, um diesen Stall als Ziel zu wählen, wenn du eine Stehlen- oder Zerstören-Karte gewählt hast. Deine Hand wird als Reihe von Kartenknöpfen gezeigt; tippe ein Einhorn oder eine „Zwei ziehen“-Karte an, um sie sofort zu spielen, oder tippe eine Stehlen- oder Zerstören-Karte an und dann den Stall eines Rivalen, um ihn als Ziel zu wählen. Ein Ziehen-Knopf zieht in der Ziehphase eine Karte, und ein Zug-beenden-Knopf passt in der Aktionsphase. Die Anzahl der übrigen Karten im Stapel und auf dem Ablagestapel wird gezeigt, dazu die aktuelle Phase und wer am Zug ist. Lesbar auf Telefonen, Tablets und Laptops, im Hoch- und Querformat.",
+      "tutorial_strings": {
+        "Draw a card, then play one card from your hand: a unicorn joins your stable, and a magic card uses its effect.": "Ziehe eine Karte und spiele dann eine Karte von deiner Hand: Ein Einhorn kommt in deinen Stall, und eine Magiekarte nutzt ihren Effekt.",
+        "How to play Unstable Unicorns": "So spielt man Unstable Unicorns",
+        "Play with 2 to 4 players. Each player starts with 5 cards and a Baby Unicorn.": "Spiele mit 2 bis 4 Spielern. Jeder Spieler beginnt mit 5 Karten und einem Baby-Einhorn.",
+        "Steal takes a unicorn from a rival's stable. Destroy sends a rival's unicorn to the discard pile.": "Stehlen nimmt einem Rivalen ein Einhorn aus dem Stall. Zerstören schickt ein Einhorn eines Rivalen auf den Ablagestapel.",
+        "The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins.": "Der erste Spieler mit 5 Einhörnern in seinem Stall gewinnt. Wenn der Stapel leer ist, gewinnt der Spieler mit den meisten Einhörnern."
+      },
+      "client_strings": {
+        "card_baby": "Baby-Einhorn",
+        "card_destroy": "Ein Einhorn zerstören",
+        "card_draw_two": "Zwei ziehen",
+        "card_steal": "Ein Einhorn stehlen",
+        "card_unicorn": "Basis-Einhorn",
+        "deck_label": "Stapel: {count} Karten",
+        "discard_label": "Ablagestapel: {count} Karten",
+        "draw_button": "Eine Karte ziehen",
+        "hand_label": "Deine Hand",
+        "no_cards": "Keine Karten auf der Hand",
+        "over": "Die Partie ist vorbei.",
+        "pass_button": "Zug beenden",
+        "phase_action": "Aktionsphase",
+        "phase_draw": "Ziehphase",
+        "player_label": "{name}",
+        "replay": "Zug {index} von {total} wird angezeigt · nur lesen",
+        "select_target": "Wähle einen Rivalen als Ziel.",
+        "server_it_is_not_your_turn": "du bist nicht am Zug",
+        "server_send_a_card_to_play_a_draw_or_a_pass": "sende eine Karte zum Spielen, ein Ziehen oder ein Passen",
+        "server_that_card_is_not_in_your_hand": "diese Karte ist nicht in deiner Hand",
+        "server_that_card_needs_a_target": "diese Karte braucht ein Ziel",
+        "server_that_card_needs_no_target": "diese Karte braucht kein Ziel",
+        "server_that_player_has_no_unicorn_to_destroy": "dieser Spieler hat kein Einhorn zum Zerstören",
+        "server_that_player_has_no_unicorn_to_steal": "dieser Spieler hat kein Einhorn zum Stehlen",
+        "server_the_game_is_over": "die Partie ist vorbei",
+        "server_you_are_not_in_this_match": "du bist nicht in dieser Partie",
+        "server_you_cannot_target_yourself": "du kannst dich nicht selbst als Ziel wählen",
+        "server_you_have_already_drawn": "du hast bereits gezogen",
+        "server_you_must_draw_first": "du musst zuerst ziehen",
+        "stable_label": "{name}: {count} Einhörner",
+        "target_button": "{name} als Ziel wählen",
+        "tie": "Es ist ein Unentschieden.",
+        "title": "Unstable Unicorns",
+        "waiting_for": "Warten auf {names}.",
+        "waiting_platform": "Warten auf die Plattform…",
+        "wins": "{name} gewinnt!",
+        "your_draw": "Du musst ziehen, {name}.",
+        "your_move": "Du bist am Zug, {name}: Spiele eine Karte oder beende deinen Zug.",
+        "collect_wins": "{name} gewinnt",
+        "collect_draw": "Unentschieden",
+        "collect_turn": "Du bist dran",
+        "collect_wait": "Warte auf {name}",
+        "collect_queens": "Königinnenpunkte · {n}",
+        "collect_stable": "Einhörner · {n}",
+        "collect_sets": "{n} Sätze · Bank {cash}",
+        "collect_sleeping": "Schlafende Königinnen · {n}",
+        "collect_deck": "Übrige Karten · {n}",
+        "collect_hand": "Deine Hand",
+        "collect_previous": "Vorherige Karten",
+        "collect_more": "Weitere Karten",
+        "collect_play": "{card} spielen",
+        "collect_pair": "{card}-Paar abwerfen",
+        "collect_target": "{name} wählen",
+        "collect_take": "{card} von {name} nehmen",
+        "collect_money": "Geldschein {n}"
+      }
+    },
+    "es": {
+      "display_name": "Unstable Unicorns",
+      "short_description": "Roba cartas, juega unicornios en tu establo y usa cartas mágicas para robar o destruir los unicornios rivales. El primero en reunir 5 unicornios gana.",
+      "game_logic_rules": "Unstable Unicorns es un juego de cartas sobre construir un ejército de unicornios, jugado aquí en una forma simplificada para 2 a 4 jugadores (el juego de mesa admite de 2 a 8). El mazo tiene 40 cartas: 20 unicornios básicos, 8 cartas mágicas de Robar dos, 6 cartas mágicas de Robar y 6 cartas mágicas de Destruir. Cada jugador empieza con 5 cartas en mano y un unicornio bebé en su establo. El unicornio bebé cuenta como un unicornio y no puede ser robado ni destruido. Cada turno tiene dos fases. En la fase de robo, el jugador roba la carta superior del mazo; si el mazo está vacío cuando un jugador debe robar, la partida termina de inmediato y gana el jugador o los jugadores con más unicornios en su establo. En la fase de acción, el jugador juega una carta de su mano o pasa. Un unicornio básico va a tu establo. Robar dos roba dos cartas del mazo. Robar quita un unicornio que no sea un unicornio bebé del establo de un rival y lo pone en tu propio establo. Destruir envía un unicornio que no sea un unicornio bebé del establo de un rival a la pila de descartes. El primer jugador en tener 5 unicornios en su establo gana de inmediato. El bote se reparte por igual entre los jugadores humanos con más unicornios; si ningún jugador humano está entre los ganadores, el bote se devuelve a los humanos. Esta versión no tiene cartas instantáneas, ni mejoras ni penalizaciones, ni límite de mano.",
+      "game_ui_rules": "Una mesa de cartas morada. El establo de cada jugador se muestra como una fila de fichas de unicornio con el número de unicornios que tiene, y un botón para apuntar a ese establo cuando has elegido una carta de Robar o Destruir. Tu mano se muestra como una fila de botones de cartas; toca un unicornio o una carta de Robar dos para jugarla de inmediato, o toca una carta de Robar o Destruir y luego toca el establo de un rival para apuntarlo. Un botón de Robar roba una carta en la fase de robo y un botón de Terminar turno pasa en la fase de acción. Se muestra el número de cartas que quedan en el mazo y en la pila de descartes, junto con la fase actual y de quién es el turno. Legible en teléfonos, tabletas y portátiles, en vertical y horizontal.",
+      "tutorial_strings": {
+        "Draw a card, then play one card from your hand: a unicorn joins your stable, and a magic card uses its effect.": "Roba una carta y luego juega una carta de tu mano: un unicornio se une a tu establo y una carta mágica usa su efecto.",
+        "How to play Unstable Unicorns": "Cómo jugar a Unstable Unicorns",
+        "Play with 2 to 4 players. Each player starts with 5 cards and a Baby Unicorn.": "Juega con 2 a 4 jugadores. Cada jugador empieza con 5 cartas y un unicornio bebé.",
+        "Steal takes a unicorn from a rival's stable. Destroy sends a rival's unicorn to the discard pile.": "Robar quita un unicornio del establo de un rival. Destruir envía un unicornio de un rival a la pila de descartes.",
+        "The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins.": "El primer jugador con 5 unicornios en su establo gana. Si el mazo se agota, gana el jugador con más unicornios."
+      },
+      "client_strings": {
+        "card_baby": "Unicornio bebé",
+        "card_destroy": "Destruir un unicornio",
+        "card_draw_two": "Robar dos",
+        "card_steal": "Robar un unicornio",
+        "card_unicorn": "Unicornio básico",
+        "deck_label": "Mazo: {count} cartas",
+        "discard_label": "Pila de descartes: {count} cartas",
+        "draw_button": "Robar una carta",
+        "hand_label": "Tu mano",
+        "no_cards": "Sin cartas en la mano",
+        "over": "La partida ha terminado.",
+        "pass_button": "Terminar turno",
+        "phase_action": "Fase de acción",
+        "phase_draw": "Fase de robo",
+        "player_label": "{name}",
+        "replay": "Viendo el movimiento {index} de {total} · solo lectura",
+        "select_target": "Elige un rival como objetivo.",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_send_a_card_to_play_a_draw_or_a_pass": "envía una carta para jugar, un robo o un pase",
+        "server_that_card_is_not_in_your_hand": "esa carta no está en tu mano",
+        "server_that_card_needs_a_target": "esa carta necesita un objetivo",
+        "server_that_card_needs_no_target": "esa carta no necesita objetivo",
+        "server_that_player_has_no_unicorn_to_destroy": "ese jugador no tiene unicornios para destruir",
+        "server_that_player_has_no_unicorn_to_steal": "ese jugador no tiene unicornios para robar",
+        "server_the_game_is_over": "la partida ha terminado",
+        "server_you_are_not_in_this_match": "no estás en esta partida",
+        "server_you_cannot_target_yourself": "no puedes apuntarte a ti mismo",
+        "server_you_have_already_drawn": "ya has robado",
+        "server_you_must_draw_first": "primero debes robar",
+        "stable_label": "{name}: {count} unicornios",
+        "target_button": "Apuntar a {name}",
+        "tie": "Es un empate.",
+        "title": "Unstable Unicorns",
+        "waiting_for": "Esperando a {names}.",
+        "waiting_platform": "Esperando a la plataforma…",
+        "wins": "¡{name} gana!",
+        "your_draw": "Tu turno de robar, {name}.",
+        "your_move": "Tu turno, {name}: juega una carta o termina tu turno.",
+        "collect_wins": "Gana {name}",
+        "collect_draw": "Empate",
+        "collect_turn": "Tu turno",
+        "collect_wait": "Esperando a {name}",
+        "collect_queens": "Puntos de reinas · {n}",
+        "collect_stable": "Unicornios · {n}",
+        "collect_sets": "{n} grupos · banco {cash}",
+        "collect_sleeping": "Reinas dormidas · {n}",
+        "collect_deck": "Quedan {n} cartas",
+        "collect_hand": "Tu mano",
+        "collect_previous": "Cartas anteriores",
+        "collect_more": "Más cartas",
+        "collect_play": "Jugar {card}",
+        "collect_pair": "Descartar pareja de {card}",
+        "collect_target": "Elegir a {name}",
+        "collect_take": "Tomar {card} de {name}",
+        "collect_money": "Billete {n}"
+      }
+    },
+    "fr": {
+      "display_name": "Unstable Unicorns",
+      "short_description": "Piochez des cartes, jouez des licornes dans votre étable et utilisez des cartes magiques pour voler ou détruire les licornes rivales. Le premier à réunir 5 licornes gagne.",
+      "game_logic_rules": "Unstable Unicorns est un jeu de cartes qui consiste à construire une armée de licornes, joué ici dans une forme simplifiée pour 2 à 4 joueurs (le jeu de table en accepte 2 à 8). Le paquet compte 40 cartes : 20 licornes de base, 8 cartes magiques Piocher deux, 6 cartes magiques Voler et 6 cartes magiques Détruire. Chaque joueur commence avec 5 cartes en main et un bébé licorne dans son étable. Le bébé licorne compte comme une licorne et ne peut être ni volé ni détruit. Chaque tour comporte deux phases. Pendant la phase de pioche, le joueur pioche la carte du dessus de la pioche ; si la pioche est vide quand un joueur doit piocher, la partie se termine aussitôt et le ou les joueurs avec le plus de licornes dans leur étable gagnent. Pendant la phase d'action, le joueur joue une carte de sa main ou passe. Une licorne de base va dans votre étable. Piocher deux fait piocher deux cartes de la pioche. Voler prend une licorne autre qu'un bébé licorne dans l'étable d'un rival et la met dans votre propre étable. Détruire envoie une licorne autre qu'un bébé licorne de l'étable d'un rival à la défausse. Le premier joueur à avoir 5 licornes dans son étable gagne immédiatement. La cagnotte est partagée à parts égales entre les joueurs humains avec le plus de licornes ; si aucun joueur humain ne fait partie des gagnants, la cagnotte est rendue aux humains. Cette version n'a pas de cartes instantanées, ni d'améliorations ni de malus, ni de limite de main.",
+      "game_ui_rules": "Une table de cartes violette. L'étable de chaque joueur est affichée comme une rangée de jetons licorne avec le nombre de licornes qu'il détient, et un bouton pour cibler cette étable quand vous avez choisi une carte Voler ou Détruire. Votre main est affichée comme une rangée de boutons de cartes ; touchez une licorne ou une carte Piocher deux pour la jouer aussitôt, ou touchez une carte Voler ou Détruire puis touchez l'étable d'un rival pour la cibler. Un bouton Piocher pioche une carte pendant la phase de pioche et un bouton Terminer le tour passe pendant la phase d'action. Le nombre de cartes restantes dans la pioche et dans la défausse est affiché, ainsi que la phase en cours et à qui c'est le tour. Lisible sur téléphone, tablette et ordinateur portable, en portrait et en paysage.",
+      "tutorial_strings": {
+        "Draw a card, then play one card from your hand: a unicorn joins your stable, and a magic card uses its effect.": "Piochez une carte, puis jouez une carte de votre main : une licorne rejoint votre étable et une carte magique utilise son effet.",
+        "How to play Unstable Unicorns": "Comment jouer à Unstable Unicorns",
+        "Play with 2 to 4 players. Each player starts with 5 cards and a Baby Unicorn.": "Jouez avec 2 à 4 joueurs. Chaque joueur commence avec 5 cartes et un bébé licorne.",
+        "Steal takes a unicorn from a rival's stable. Destroy sends a rival's unicorn to the discard pile.": "Voler prend une licorne dans l'étable d'un rival. Détruire envoie une licorne d'un rival à la défausse.",
+        "The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins.": "Le premier joueur avec 5 licornes dans son étable gagne. Si la pioche s'épuise, le joueur avec le plus de licornes gagne."
+      },
+      "client_strings": {
+        "card_baby": "Bébé licorne",
+        "card_destroy": "Détruire une licorne",
+        "card_draw_two": "Piocher deux",
+        "card_steal": "Voler une licorne",
+        "card_unicorn": "Licorne de base",
+        "deck_label": "Pioche : {count} cartes",
+        "discard_label": "Défausse : {count} cartes",
+        "draw_button": "Piocher une carte",
+        "hand_label": "Votre main",
+        "no_cards": "Aucune carte en main",
+        "over": "La partie est terminée.",
+        "pass_button": "Terminer le tour",
+        "phase_action": "Phase d'action",
+        "phase_draw": "Phase de pioche",
+        "player_label": "{name}",
+        "replay": "Coup {index} sur {total} affiché · lecture seule",
+        "select_target": "Choisissez un rival à cibler.",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_send_a_card_to_play_a_draw_or_a_pass": "envoyez une carte à jouer, une pioche ou une passe",
+        "server_that_card_is_not_in_your_hand": "cette carte n'est pas dans votre main",
+        "server_that_card_needs_a_target": "cette carte a besoin d'une cible",
+        "server_that_card_needs_no_target": "cette carte n'a pas besoin de cible",
+        "server_that_player_has_no_unicorn_to_destroy": "ce joueur n'a pas de licorne à détruire",
+        "server_that_player_has_no_unicorn_to_steal": "ce joueur n'a pas de licorne à voler",
+        "server_the_game_is_over": "la partie est terminée",
+        "server_you_are_not_in_this_match": "vous n'êtes pas dans cette partie",
+        "server_you_cannot_target_yourself": "vous ne pouvez pas vous cibler vous-même",
+        "server_you_have_already_drawn": "vous avez déjà pioché",
+        "server_you_must_draw_first": "vous devez d'abord piocher",
+        "stable_label": "{name} : {count} licornes",
+        "target_button": "Cibler {name}",
+        "tie": "C'est une égalité.",
+        "title": "Unstable Unicorns",
+        "waiting_for": "En attente de {names}.",
+        "waiting_platform": "En attente de la plateforme…",
+        "wins": "{name} gagne !",
+        "your_draw": "À vous de piocher, {name}.",
+        "your_move": "À vous de jouer, {name} : jouez une carte ou terminez votre tour.",
+        "collect_wins": "{name} gagne",
+        "collect_draw": "Match nul",
+        "collect_turn": "À vous",
+        "collect_wait": "En attente de {name}",
+        "collect_queens": "Points des reines · {n}",
+        "collect_stable": "Licornes · {n}",
+        "collect_sets": "{n} séries · banque {cash}",
+        "collect_sleeping": "Reines endormies · {n}",
+        "collect_deck": "Cartes restantes · {n}",
+        "collect_hand": "Votre main",
+        "collect_previous": "Cartes précédentes",
+        "collect_more": "Autres cartes",
+        "collect_play": "Jouer {card}",
+        "collect_pair": "Défausser la paire de {card}",
+        "collect_target": "Viser {name}",
+        "collect_take": "Prendre {card} à {name}",
+        "collect_money": "Billet {n}"
+      }
+    },
+    "hi": {
+      "display_name": "Unstable Unicorns",
+      "short_description": "पत्ते निकालें, अपने अस्तबल में यूनिकॉर्न खेलें, और जादुई पत्तों से प्रतिद्वंद्वियों के यूनिकॉर्न चुराएँ या नष्ट करें। 5 यूनिकॉर्न इकट्ठा करने वाला पहला खिलाड़ी जीतता है।",
+      "game_logic_rules": "Unstable Unicorns यूनिकॉर्न की सेना बनाने वाला एक ताश का खेल है, जो यहाँ 2 से 4 खिलाड़ियों के लिए सरल रूप में खेला जाता है (मेज़ वाला खेल 2 से 8 खिलाड़ियों का होता है)। गड्डी में 40 पत्ते हैं: 20 बुनियादी यूनिकॉर्न, 8 जादुई पत्ते “दो निकालें”, 6 जादुई पत्ते “चुराएँ” और 6 जादुई पत्ते “नष्ट करें”। हर खिलाड़ी 5 पत्तों और अपने अस्तबल में एक बच्चे यूनिकॉर्न के साथ शुरू करता है। बच्चा यूनिकॉर्न एक यूनिकॉर्न गिना जाता है और उसे न तो चुराया जा सकता है और न ही नष्ट किया जा सकता है। हर बारी के दो चरण होते हैं। निकालने के चरण में खिलाड़ी गड्डी के ऊपर का पत्ता निकालता है; यदि किसी खिलाड़ी को निकालना हो और गड्डी खाली हो, तो खेल तुरंत समाप्त हो जाता है और अपने अस्तबल में सबसे ज़्यादा यूनिकॉर्न वाला खिलाड़ी या खिलाड़ी जीतते हैं। क्रिया के चरण में खिलाड़ी अपने हाथ से एक पत्ता खेलता है या छोड़ देता है। बुनियादी यूनिकॉर्न आपके अस्तबल में जाता है। “दो निकालें” गड्डी से दो पत्ते निकालता है। “चुराएँ” प्रतिद्वंद्वी के अस्तबल से बच्चे यूनिकॉर्न के अलावा एक यूनिकॉर्न लेकर आपके अपने अस्तबल में डाल देता है। “नष्ट करें” प्रतिद्वंद्वी के अस्तबल से बच्चे यूनिकॉर्न के अलावा एक यूनिकॉर्न को फेंके गए पत्तों के ढेर में भेज देता है। अपने अस्तबल में 5 यूनिकॉर्न वाला पहला खिलाड़ी तुरंत जीत जाता है। पॉट सबसे ज़्यादा यूनिकॉर्न वाले मानव खिलाड़ियों में बराबर बाँटा जाता है; यदि विजेताओं में कोई मानव खिलाड़ी नहीं है, तो पॉट मनुष्यों को वापस कर दिया जाता है। इस संस्करण में कोई तत्काल पत्ते, कोई उन्नयन या अवनयन और कोई हाथ की सीमा नहीं है।",
+      "game_ui_rules": "एक बैंगनी ताश की मेज़। हर खिलाड़ी का अस्तबल यूनिकॉर्न चिप्स की एक पंक्ति के रूप में दिखाया जाता है, जिसमें उसके पास मौजूद यूनिकॉर्न की संख्या होती है, और जब आपने चुराएँ या नष्ट करें पत्ता चुना हो तो उस अस्तबल को लक्ष्य बनाने का एक बटन होता है। आपका हाथ पत्तों के बटनों की एक पंक्ति के रूप में दिखाया जाता है; यूनिकॉर्न या “दो निकालें” पत्ते को तुरंत खेलने के लिए उसे छुएँ, या चुराएँ या नष्ट करें पत्ते को छुएँ और फिर लक्ष्य बनाने के लिए किसी प्रतिद्वंद्वी के अस्तबल को छुएँ। निकालने के चरण में “निकालें” बटन एक पत्ता निकालता है और क्रिया के चरण में “बारी समाप्त करें” बटन छोड़ देता है। गड्डी और फेंके गए पत्तों के ढेर में बचे पत्तों की संख्या, मौजूदा चरण और किसकी बारी है, यह दिखाया जाता है। फ़ोन, टैबलेट और लैपटॉप पर, खड़े और आड़े दोनों तरह से पढ़ा जा सकता है।",
+      "tutorial_strings": {
+        "Draw a card, then play one card from your hand: a unicorn joins your stable, and a magic card uses its effect.": "एक पत्ता निकालें, फिर अपने हाथ से एक पत्ता खेलें: एक यूनिकॉर्न आपके अस्तबल में शामिल हो जाता है, और एक जादुई पत्ता अपना असर दिखाता है।",
+        "How to play Unstable Unicorns": "Unstable Unicorns कैसे खेलें",
+        "Play with 2 to 4 players. Each player starts with 5 cards and a Baby Unicorn.": "2 से 4 खिलाड़ियों के साथ खेलें। हर खिलाड़ी 5 पत्तों और एक बच्चे यूनिकॉर्न के साथ शुरू करता है।",
+        "Steal takes a unicorn from a rival's stable. Destroy sends a rival's unicorn to the discard pile.": "चुराना प्रतिद्वंद्वी के अस्तबल से एक यूनिकॉर्न ले लेता है। नष्ट करना प्रतिद्वंद्वी के एक यूनिकॉर्न को फेंके गए पत्तों के ढेर में भेज देता है।",
+        "The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins.": "अपने अस्तबल में 5 यूनिकॉर्न वाला पहला खिलाड़ी जीतता है। यदि गड्डी खत्म हो जाए, तो सबसे ज़्यादा यूनिकॉर्न वाला खिलाड़ी जीतता है।"
+      },
+      "client_strings": {
+        "card_baby": "बच्चा यूनिकॉर्न",
+        "card_destroy": "एक यूनिकॉर्न नष्ट करें",
+        "card_draw_two": "दो पत्ते निकालें",
+        "card_steal": "एक यूनिकॉर्न चुराएँ",
+        "card_unicorn": "बुनियादी यूनिकॉर्न",
+        "deck_label": "गड्डी: {count} पत्ते",
+        "discard_label": "फेंके गए पत्तों का ढेर: {count} पत्ते",
+        "draw_button": "एक पत्ता निकालें",
+        "hand_label": "आपके पत्ते",
+        "no_cards": "हाथ में कोई पत्ते नहीं हैं",
+        "over": "मैच समाप्त हो गया है।",
+        "pass_button": "बारी समाप्त करें",
+        "phase_action": "क्रिया का चरण",
+        "phase_draw": "निकालने का चरण",
+        "player_label": "{name}",
+        "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ने के लिए",
+        "select_target": "लक्ष्य के लिए एक प्रतिद्वंद्वी चुनें।",
+        "server_it_is_not_your_turn": "आपकी बारी नहीं है",
+        "server_send_a_card_to_play_a_draw_or_a_pass": "खेलने के लिए एक पत्ता, निकालना या छोड़ना भेजें",
+        "server_that_card_is_not_in_your_hand": "वह पत्ता आपके हाथ में नहीं है",
+        "server_that_card_needs_a_target": "उस पत्ते को लक्ष्य चाहिए",
+        "server_that_card_needs_no_target": "उस पत्ते को लक्ष्य नहीं चाहिए",
+        "server_that_player_has_no_unicorn_to_destroy": "उस खिलाड़ी के पास नष्ट करने लायक कोई यूनिकॉर्न नहीं है",
+        "server_that_player_has_no_unicorn_to_steal": "उस खिलाड़ी के पास चुराने लायक कोई यूनिकॉर्न नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "server_you_are_not_in_this_match": "आप इस मैच में नहीं हैं",
+        "server_you_cannot_target_yourself": "आप खुद को लक्ष्य नहीं बना सकते",
+        "server_you_have_already_drawn": "आप पहले ही पत्ता निकाल चुके हैं",
+        "server_you_must_draw_first": "आपको पहले पत्ता निकालना होगा",
+        "stable_label": "{name}: {count} यूनिकॉर्न",
+        "target_button": "{name} को लक्ष्य बनाएँ",
+        "tie": "बराबरी है।",
+        "title": "Unstable Unicorns",
+        "waiting_for": "{names} की प्रतीक्षा हो रही है।",
+        "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा हो रही है…",
+        "wins": "{name} जीत गया!",
+        "your_draw": "आपकी बारी है, {name}: पत्ता निकालें।",
+        "your_move": "आपकी बारी है, {name}: एक पत्ता खेलें या अपनी बारी समाप्त करें।",
+        "collect_wins": "{name} जीते",
+        "collect_draw": "ड्रॉ",
+        "collect_turn": "आपकी बारी",
+        "collect_wait": "{name} की प्रतीक्षा",
+        "collect_queens": "क्वीन अंक · {n}",
+        "collect_stable": "यूनिकॉर्न · {n}",
+        "collect_sets": "{n} सेट · बैंक {cash}",
+        "collect_sleeping": "सोई रानियाँ · {n}",
+        "collect_deck": "बाकी पत्ते · {n}",
+        "collect_hand": "आपके पत्ते",
+        "collect_previous": "पिछले पत्ते",
+        "collect_more": "और पत्ते",
+        "collect_play": "{card} खेलें",
+        "collect_pair": "{card} की जोड़ी छोड़ें",
+        "collect_target": "{name} को चुनें",
+        "collect_take": "{name} से {card} लें",
+        "collect_money": "नोट {n}"
+      }
+    },
+    "pt": {
+      "display_name": "Unstable Unicorns",
+      "short_description": "Compre cartas, jogue unicórnios no seu estábulo e use cartas mágicas para roubar ou destruir os unicórnios rivais. O primeiro a reunir 5 unicórnios vence.",
+      "game_logic_rules": "Unstable Unicorns é um jogo de cartas sobre construir um exército de unicórnios, jogado aqui em forma simplificada para 2 a 4 jogadores (o jogo de mesa admite 2 a 8). O baralho tem 40 cartas: 20 unicórnios básicos, 8 cartas mágicas de Comprar duas, 6 cartas mágicas de Roubar e 6 cartas mágicas de Destruir. Cada jogador começa com 5 cartas na mão e um unicórnio bebê no seu estábulo. O unicórnio bebê conta como um unicórnio e não pode ser roubado nem destruído. Cada turno tem duas fases. Na fase de compra, o jogador compra a carta do topo do baralho; se o baralho estiver vazio quando um jogador precisar comprar, a partida termina de imediato e vence o jogador ou os jogadores com mais unicórnios no seu estábulo. Na fase de ação, o jogador joga uma carta da mão ou passa. Um unicórnio básico vai para o seu estábulo. Comprar duas compra duas cartas do baralho. Roubar tira um unicórnio que não seja um unicórnio bebê do estábulo de um rival e o coloca no seu próprio estábulo. Destruir envia um unicórnio que não seja um unicórnio bebê do estábulo de um rival para a pilha de descarte. O primeiro jogador a ter 5 unicórnios no seu estábulo vence imediatamente. O pote é dividido igualmente entre os jogadores humanos com mais unicórnios; se nenhum jogador humano estiver entre os vencedores, o pote é devolvido aos humanos. Esta versão não tem cartas instantâneas, nem melhorias nem penalidades, nem limite de mão.",
+      "game_ui_rules": "Uma mesa de cartas roxa. O estábulo de cada jogador é mostrado como uma fileira de fichas de unicórnio com o número de unicórnios que ele tem, e um botão para mirar naquele estábulo quando você escolheu uma carta de Roubar ou Destruir. Sua mão é mostrada como uma fileira de botões de cartas; toque em um unicórnio ou em uma carta de Comprar duas para jogá-la de imediato, ou toque em uma carta de Roubar ou Destruir e depois toque no estábulo de um rival para mirá-lo. Um botão de Comprar compra uma carta na fase de compra e um botão de Terminar o turno passa na fase de ação. O número de cartas restantes no baralho e na pilha de descarte é mostrado, junto com a fase atual e de quem é a vez. Legível em telefones, tablets e laptops, em vertical e horizontal.",
+      "tutorial_strings": {
+        "Draw a card, then play one card from your hand: a unicorn joins your stable, and a magic card uses its effect.": "Compre uma carta e depois jogue uma carta da sua mão: um unicórnio entra no seu estábulo e uma carta mágica usa seu efeito.",
+        "How to play Unstable Unicorns": "Como jogar Unstable Unicorns",
+        "Play with 2 to 4 players. Each player starts with 5 cards and a Baby Unicorn.": "Jogue com 2 a 4 jogadores. Cada jogador começa com 5 cartas e um unicórnio bebê.",
+        "Steal takes a unicorn from a rival's stable. Destroy sends a rival's unicorn to the discard pile.": "Roubar tira um unicórnio do estábulo de um rival. Destruir envia um unicórnio de um rival para a pilha de descarte.",
+        "The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins.": "O primeiro jogador com 5 unicórnios no seu estábulo vence. Se o baralho acabar, vence o jogador com mais unicórnios."
+      },
+      "client_strings": {
+        "card_baby": "Unicórnio bebê",
+        "card_destroy": "Destruir um unicórnio",
+        "card_draw_two": "Comprar duas",
+        "card_steal": "Roubar um unicórnio",
+        "card_unicorn": "Unicórnio básico",
+        "deck_label": "Baralho: {count} cartas",
+        "discard_label": "Pilha de descarte: {count} cartas",
+        "draw_button": "Comprar uma carta",
+        "hand_label": "Sua mão",
+        "no_cards": "Sem cartas na mão",
+        "over": "A partida terminou.",
+        "pass_button": "Terminar o turno",
+        "phase_action": "Fase de ação",
+        "phase_draw": "Fase de compra",
+        "player_label": "{name}",
+        "replay": "Vendo a jogada {index} de {total} · somente leitura",
+        "select_target": "Escolha um rival como alvo.",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_send_a_card_to_play_a_draw_or_a_pass": "envie uma carta para jogar, uma compra ou uma passagem",
+        "server_that_card_is_not_in_your_hand": "essa carta não está na sua mão",
+        "server_that_card_needs_a_target": "essa carta precisa de um alvo",
+        "server_that_card_needs_no_target": "essa carta não precisa de alvo",
+        "server_that_player_has_no_unicorn_to_destroy": "esse jogador não tem unicórnio para destruir",
+        "server_that_player_has_no_unicorn_to_steal": "esse jogador não tem unicórnio para roubar",
+        "server_the_game_is_over": "a partida terminou",
+        "server_you_are_not_in_this_match": "você não está nesta partida",
+        "server_you_cannot_target_yourself": "você não pode mirar em si mesmo",
+        "server_you_have_already_drawn": "você já comprou",
+        "server_you_must_draw_first": "você deve comprar primeiro",
+        "stable_label": "{name}: {count} unicórnios",
+        "target_button": "Mirar em {name}",
+        "tie": "É um empate.",
+        "title": "Unstable Unicorns",
+        "waiting_for": "Aguardando {names}.",
+        "waiting_platform": "Aguardando a plataforma…",
+        "wins": "{name} vence!",
+        "your_draw": "Sua vez de comprar, {name}.",
+        "your_move": "Sua vez, {name}: jogue uma carta ou termine seu turno.",
+        "collect_wins": "{name} vence",
+        "collect_draw": "Empate",
+        "collect_turn": "Sua vez",
+        "collect_wait": "Esperando {name}",
+        "collect_queens": "Pontos de rainhas · {n}",
+        "collect_stable": "Unicórnios · {n}",
+        "collect_sets": "{n} conjuntos · banco {cash}",
+        "collect_sleeping": "Rainhas dormindo · {n}",
+        "collect_deck": "Cartas restantes · {n}",
+        "collect_hand": "Sua mão",
+        "collect_previous": "Cartas anteriores",
+        "collect_more": "Mais cartas",
+        "collect_play": "Jogar {card}",
+        "collect_pair": "Descartar par de {card}",
+        "collect_target": "Escolher {name}",
+        "collect_take": "Pegar {card} de {name}",
+        "collect_money": "Nota {n}"
+      }
+    },
+    "zh": {
+      "display_name": "Unstable Unicorns",
+      "short_description": "抽牌，把独角兽放进马厩，并用魔法牌偷取或摧毁对手的独角兽。第一个集齐 5 只独角兽的玩家获胜。",
+      "game_logic_rules": "Unstable Unicorns 是一款组建独角兽军队的卡牌游戏，在此以简化形式进行，适合 2 至 4 名玩家（桌面版支持 2 至 8 名）。牌库共有 40 张牌：20 张基础独角兽、8 张魔法牌“抽两张”、6 张魔法牌“偷取”和 6 张魔法牌“摧毁”。每位玩家开始时手中有 5 张牌，马厩中有一只独角兽宝宝。独角兽宝宝算作一只独角兽，不能被偷取或摧毁。每回合有两个阶段。在抽牌阶段，玩家抽取牌库顶的一张牌；如果玩家必须抽牌时牌库已空，游戏立即结束，马厩中独角兽最多的玩家获胜。在行动阶段，玩家从手中打出一张牌或跳过。基础独角兽进入你的马厩。“抽两张”从牌库抽两张牌。“偷取”把对手马厩中一只非独角兽宝宝的独角兽拿到自己的马厩。“摧毁”把对手马厩中一只非独角兽宝宝的独角兽送入弃牌堆。第一个在马厩中拥有 5 只独角兽的玩家立即获胜。奖池由独角兽最多的人类玩家平分；如果获胜者中没有人类玩家，奖池退还给人类玩家。本版本没有即时牌、没有升级或降级牌，也没有手牌上限。",
+      "game_ui_rules": "一张紫色的牌桌。每位玩家的马厩显示为一排独角兽筹码，标明其拥有的独角兽数量；当你选了一张“偷取”或“摧毁”牌时，还会出现一个按钮，用于以该马厩为目标。你的手牌显示为一排卡牌按钮；点一下独角兽或“抽两张”牌可立即打出，或点一下“偷取”或“摧毁”牌，再点对手的马厩来选定目标。“抽牌”按钮在抽牌阶段抽一张牌，“结束回合”按钮在行动阶段跳过。界面会显示牌库和弃牌堆中剩余的牌数，以及当前阶段和轮到谁行动。在手机、平板和笔记本电脑上，无论竖屏还是横屏都清晰可读。",
+      "tutorial_strings": {
+        "Draw a card, then play one card from your hand: a unicorn joins your stable, and a magic card uses its effect.": "抽一张牌，然后从手中打出一张牌：独角兽加入你的马厩，魔法牌则发动效果。",
+        "How to play Unstable Unicorns": "如何玩 Unstable Unicorns",
+        "Play with 2 to 4 players. Each player starts with 5 cards and a Baby Unicorn.": "2 至 4 名玩家。每位玩家开始时有 5 张牌和一只独角兽宝宝。",
+        "Steal takes a unicorn from a rival's stable. Destroy sends a rival's unicorn to the discard pile.": "偷取会从对手的马厩中拿走一只独角兽。摧毁会把对手的一只独角兽送入弃牌堆。",
+        "The first player with 5 unicorns in their stable wins. If the deck runs out, the player with the most unicorns wins.": "第一个在马厩中拥有 5 只独角兽的玩家获胜。如果牌库耗尽，拥有最多独角兽的玩家获胜。"
+      },
+      "client_strings": {
+        "card_baby": "独角兽宝宝",
+        "card_destroy": "摧毁一只独角兽",
+        "card_draw_two": "抽两张牌",
+        "card_steal": "偷一只独角兽",
+        "card_unicorn": "基础独角兽",
+        "deck_label": "牌库：{count} 张牌",
+        "discard_label": "弃牌堆：{count} 张牌",
+        "draw_button": "抽一张牌",
+        "hand_label": "你的手牌",
+        "no_cards": "手里没有牌",
+        "over": "比赛已结束。",
+        "pass_button": "结束回合",
+        "phase_action": "行动阶段",
+        "phase_draw": "抽牌阶段",
+        "player_label": "{name}",
+        "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
+        "select_target": "选择一个对手作为目标。",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_send_a_card_to_play_a_draw_or_a_pass": "请发送要出的牌、抽牌或跳过",
+        "server_that_card_is_not_in_your_hand": "这张牌不在你手中",
+        "server_that_card_needs_a_target": "这张牌需要一个目标",
+        "server_that_card_needs_no_target": "这张牌不需要目标",
+        "server_that_player_has_no_unicorn_to_destroy": "该玩家没有可摧毁的独角兽",
+        "server_that_player_has_no_unicorn_to_steal": "该玩家没有可偷的独角兽",
+        "server_the_game_is_over": "比赛已结束",
+        "server_you_are_not_in_this_match": "你不在这场比赛中",
+        "server_you_cannot_target_yourself": "你不能以自己为目标",
+        "server_you_have_already_drawn": "你已经抽过牌了",
+        "server_you_must_draw_first": "你必须先抽牌",
+        "stable_label": "{name}：{count} 只独角兽",
+        "target_button": "以{name}为目标",
+        "tie": "平局。",
+        "title": "Unstable Unicorns",
+        "waiting_for": "等待{names}。",
+        "waiting_platform": "正在等待平台…",
+        "wins": "{name}获胜！",
+        "your_draw": "轮到你抽牌了，{name}。",
+        "your_move": "轮到你了，{name}：出一张牌或结束回合。",
+        "collect_wins": "{name} 获胜",
+        "collect_draw": "平局",
+        "collect_turn": "轮到你",
+        "collect_wait": "等待 {name}",
+        "collect_queens": "王后得分 · {n}",
+        "collect_stable": "独角兽 · {n}",
+        "collect_sets": "{n} 套 · 银行 {cash}",
+        "collect_sleeping": "沉睡王后 · {n}",
+        "collect_deck": "剩余牌 · {n}",
+        "collect_hand": "你的手牌",
+        "collect_previous": "上一页牌",
+        "collect_more": "更多牌",
+        "collect_play": "打出 {card}",
+        "collect_pair": "弃掉一对 {card}",
+        "collect_target": "选择 {name}",
+        "collect_take": "从 {name} 拿走 {card}",
+        "collect_money": "钞票 {n}"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-unstable_unicorns",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 608
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 608,
+        "color": "#273945",
+        "line_color": "#4b6271"
+      },
+      {
+        "id": "collections",
+        "kind": "zone",
+        "x": 12,
+        "y": 110,
+        "width": 596,
+        "height": 243,
+        "color": "#394f5b",
+        "line_color": "#627a84"
+      }
+    ],
+    "piece_types": {
+      "selected": {
+        "shape": "rect",
+        "width": 88,
+        "height": 86,
+        "color": "#ffde8e"
+      },
+      "card_0": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#b99479",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_0": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#b99479",
+        "font_size": 15,
+        "text_color": "#253740"
+      },
+      "card_1": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#9bcbd5",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_1": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#9bcbd5",
+        "font_size": 15,
+        "text_color": "#253740"
+      },
+      "card_2": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#d99cae",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_2": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#d99cae",
+        "font_size": 15,
+        "text_color": "#253740"
+      },
+      "card_3": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#ead0a5",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_3": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#ead0a5",
+        "font_size": 15,
+        "text_color": "#253740"
+      },
+      "card_4": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#dd9492",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_4": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#dd9492",
+        "font_size": 15,
+        "text_color": "#253740"
+      },
+      "card_5": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#f1d58b",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_5": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#f1d58b",
+        "font_size": 15,
+        "text_color": "#253740"
+      },
+      "card_6": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#a8c7a0",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_6": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#a8c7a0",
+        "font_size": 15,
+        "text_color": "#253740"
+      },
+      "card_7": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#9da9ce",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_7": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#9da9ce",
+        "font_size": 15,
+        "text_color": "#253740"
+      }
+    },
+    "strings": {
+      "title": "Unstable Unicorns",
+      "waiting_platform": "Waiting for the platform…",
+      "replay": "Viewing move {index} of {total} · read only",
+      "wins": "{name} wins!",
+      "tie": "It's a tie.",
+      "over": "The match is over.",
+      "your_move": "Your move, {name}: play a card or end your turn.",
+      "your_draw": "Your turn to draw, {name}.",
+      "waiting_for": "Waiting for {names}.",
+      "player_label": "{name}",
+      "stable_label": "{name}: {count} unicorns",
+      "hand_label": "Your hand",
+      "draw_button": "Draw a card",
+      "pass_button": "End turn",
+      "select_target": "Choose a rival to target.",
+      "deck_label": "Deck: {count} cards",
+      "discard_label": "Discard pile: {count} cards",
+      "target_button": "Target {name}",
+      "card_unicorn": "Basic Unicorn",
+      "card_draw_two": "Draw Two",
+      "card_steal": "Steal a Unicorn",
+      "card_destroy": "Destroy a Unicorn",
+      "card_baby": "Baby Unicorn",
+      "phase_draw": "Draw phase",
+      "phase_action": "Action phase",
+      "no_cards": "No cards in hand",
+      "server_the_game_is_over": "the game is over",
+      "server_send_a_card_to_play_a_draw_or_a_pass": "send a card to play, a draw, or a pass",
+      "server_you_are_not_in_this_match": "you are not in this match",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_you_must_draw_first": "you must draw first",
+      "server_you_have_already_drawn": "you have already drawn",
+      "server_that_card_is_not_in_your_hand": "that card is not in your hand",
+      "server_that_card_needs_a_target": "that card needs a target",
+      "server_that_card_needs_no_target": "that card needs no target",
+      "server_you_cannot_target_yourself": "you cannot target yourself",
+      "server_that_player_has_no_unicorn_to_steal": "that player has no unicorn to steal",
+      "server_that_player_has_no_unicorn_to_destroy": "that player has no unicorn to destroy",
+      "collect_wins": "{name} wins",
+      "collect_draw": "Draw",
+      "collect_turn": "Your turn",
+      "collect_wait": "Waiting for {name}",
+      "collect_queens": "Queen points · {n}",
+      "collect_stable": "Unicorns · {n}",
+      "collect_sets": "{n} sets · bank {cash}",
+      "collect_sleeping": "Sleeping queens · {n}",
+      "collect_deck": "Cards left · {n}",
+      "collect_hand": "Your hand",
+      "collect_previous": "Previous cards",
+      "collect_more": "More cards",
+      "collect_play": "Play {card}",
+      "collect_pair": "Discard the {card} pair",
+      "collect_target": "Target {name}",
+      "collect_take": "Take {card} from {name}",
+      "collect_money": "Banknote {n}"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"unicorns\"};\nconst WORDS = {\"title\": \"Unstable Unicorns\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"wins\": \"{name} wins!\", \"tie\": \"It's a tie.\", \"over\": \"The match is over.\", \"your_move\": \"Your move, {name}: play a card or end your turn.\", \"your_draw\": \"Your turn to draw, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"{name}\", \"stable_label\": \"{name}: {count} unicorns\", \"hand_label\": \"Your hand\", \"draw_button\": \"Draw a card\", \"pass_button\": \"End turn\", \"select_target\": \"Choose a rival to target.\", \"deck_label\": \"Deck: {count} cards\", \"discard_label\": \"Discard pile: {count} cards\", \"target_button\": \"Target {name}\", \"card_unicorn\": \"Basic Unicorn\", \"card_draw_two\": \"Draw Two\", \"card_steal\": \"Steal a Unicorn\", \"card_destroy\": \"Destroy a Unicorn\", \"card_baby\": \"Baby Unicorn\", \"phase_draw\": \"Draw phase\", \"phase_action\": \"Action phase\", \"no_cards\": \"No cards in hand\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_card_to_play_a_draw_or_a_pass\": \"send a card to play, a draw, or a pass\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_you_must_draw_first\": \"you must draw first\", \"server_you_have_already_drawn\": \"you have already drawn\", \"server_that_card_is_not_in_your_hand\": \"that card is not in your hand\", \"server_that_card_needs_a_target\": \"that card needs a target\", \"server_that_card_needs_no_target\": \"that card needs no target\", \"server_you_cannot_target_yourself\": \"you cannot target yourself\", \"server_that_player_has_no_unicorn_to_steal\": \"that player has no unicorn to steal\", \"server_that_player_has_no_unicorn_to_destroy\": \"that player has no unicorn to destroy\", \"collect_wins\": \"{name} wins\", \"collect_draw\": \"Draw\", \"collect_turn\": \"Your turn\", \"collect_wait\": \"Waiting for {name}\", \"collect_queens\": \"Queen points · {n}\", \"collect_stable\": \"Unicorns · {n}\", \"collect_sets\": \"{n} sets · bank {cash}\", \"collect_sleeping\": \"Sleeping queens · {n}\", \"collect_deck\": \"Cards left · {n}\", \"collect_hand\": \"Your hand\", \"collect_previous\": \"Previous cards\", \"collect_more\": \"More cards\", \"collect_play\": \"Play {card}\", \"collect_pair\": \"Discard the {card} pair\", \"collect_target\": \"Target {name}\", \"collect_take\": \"Take {card} from {name}\", \"collect_money\": \"Banknote {n}\"};\n\nconst gameUI = {\n  reduce(message,previous) {\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view;\n    const s={...WORDS,...state.strings};\n    const t=(id,args={})=>(s[id]??id).replace(/\\{(\\w+)\\}/g,(_,k)=>args[k]??'');\n    const game=BOARD.kind;\n    const queens=game==='queens';\n    const unicorns=game==='unicorns';\n    const seat=state.acting_for_player_index;\n    const turn=state.turn_of_player_indices?.[0];\n    const active=state.status==='ongoing'&&!state.replay&&seat!=null&&seat===turn;\n    const hand=v.hand??[];\n    const options=active?v.options:[];\n    const names=state.players.map(p=>Array.from(p.name).slice(0,14).join(''));\n    const key=state.move_count+':'+seat;\n    let {page,picked}=previous?.key===key?previous:{page:0,picked:null};\n    const tap=event?.type==='tap'?event.id:'';\n    const maxPage=Math.max(0,Math.ceil(hand.length/12)-1);\n    if(tap==='earlier')page=Math.max(0,page-1);\n    if(tap==='later')page=Math.min(maxPage,page+1);\n    const selection=/^hand_(\\d+)$/.exec(tap);\n    const cardKey=i=>unicorns?hand[i]:i;\n    if(active&&selection) {\n      const i=Number(selection[1]);\n      if(i<hand.length&&options.some(o=>o.card===cardKey(i)))picked=picked===i?null:i;\n    }\n    const scene={pieces:[],labels:[],controls:[],targets:[]};\n    const commands=new Map();\n    const label=(id,text,x,y,font_size=19,color='#f8ead6')=>scene.labels.push({id,text,x,y,font_size,color});\n    const button=(id,label,move)=>{scene.controls.push({id,label,kind:'button'});if(move)commands.set(id,move);};\n    const piece=(id,type,x,y,text)=>scene.pieces.push({id,type,board:'main',position:{x,y},text,actions:[]});\n    const target=(id,x,y,aria_label)=>scene.targets.push({id,board:'main',position:{x,y},aria_label,\n      hit_area:{x:-44,y:-43,width:88,height:86},color:'#00000000'});\n    const propertyNames=t('color_names').split('|');\n    const queenNames=t('card_names').split('|');\n    const magicName=card=>card<20?'card_unicorn':card<28?'card_draw_two':card<34?'card_steal':card<40?'card_destroy':'card_baby';\n    const descriptor=card=>{\n      if(queens)return card<100?[String(card),String(card),'card_5']:\n        [queenNames[card-100],['♛','⚔','⬟','✦','◈'][card-100],'card_'+(card-100)];\n      if(unicorns)return [t(magicName(card)),card<20||card===40?'✦':card<28?'Ⅱ':card<34?'⇄':'×',\n        'card_'+(card<20||card===40?0:card<28?1:card<34?2:3)];\n      if(card<8)return [propertyNames[card],String(card+1),'card_'+card];\n      if(card<20)return [t('collect_money',{n:card-10}),String(card-10),'card_5'];\n      return [t(card===20?'rent_word':'steal_word'),card===20?'↗':'⇄','card_'+(card-20)];\n    };\n    const over=state.status==='over';\n    const winner=v.winner??(v.winners?.length===1?v.winners[0]:null);\n    const status=over?winner==null?t('collect_draw'):t('collect_wins',{name:names[winner]}):\n      active?t('collect_turn'):t('collect_wait',{name:names[turn]});\n    label('title',t('title'),24,16,32);\n    label('status',status,24,57,20,'#c0d9da');\n    let score;\n    if(queens)score=v.points;\n    else if(unicorns)score=v.stables.map(stable=>stable.length);\n    else score=v.sets;\n    for(const [i,name] of names.entries()){\n      const x=25+i%2*298,y=122+Math.floor(i/2)*102;\n      label('name_'+i,name,x,y,19,i===turn?'#f1ca8d':'#faeadc');\n      const count=queens?v.queens[i].length:unicorns?v.stables[i].length:0;\n      if(queens||unicorns) {\n        label('progress_'+i,t(queens?'collect_queens':'collect_stable',{n:queens?score[i]:count}),x,y+28,16,'#c0d9da');\n        if(queens&&count)label('tiles_'+i,v.queens[i].join(' · '),x,y+51,15);\n      } else {\n        const cash=v.banks[i].reduce((a,b)=>a+b,0);\n        label('progress_'+i,t('collect_sets',{n:score[i],cash}),x,y+28,16,'#c0d9da');\n        const counts=Array.from({length:8},(_,color)=>v.tables[i].filter(c=>c===color).length);\n        counts.forEach((n,color)=>{if(n)piece('property_'+i+'_'+color,'dot_'+color,x+14+color*33,y+68,String(n));});\n      }\n    }\n    if(queens)label('stock',t('collect_sleeping',{n:v.sleeping_left}),25,320,20,'#f1ca8d');\n    if(unicorns)label('stock',t('collect_deck',{n:v.deckCount}),25,320,20,'#f1ca8d');\n    label('hand',t('collect_hand'),25,369,20,'#c0d9da');\n    hand.slice(page*12,(page+1)*12).forEach((card,i)=>{\n      const index=page*12+i;\n      const [name,symbol,color]=descriptor(card);\n      const x=58+i%6*100,y=448+Math.floor(i/6)*100;\n      if(picked===index)piece('edge_'+index,'selected',x,y);\n      piece('card_'+index,color,x,y,symbol);\n      label('caption_'+index,Array.from(name??'').slice(0,16).join(''),x-40,y+45,12);\n      if(options.some(o=>o.card===cardKey(index)))target('hand_'+index,x,y,name??String(card));\n    });\n    if(page>0)button('earlier',t('collect_previous'));\n    if(page<maxPage)button('later',t('collect_more'));\n    if(active&&unicorns&&options.some(o=>o.draw))button('draw',t('draw_button'),{draw:true});\n    if(active&&(unicorns&&options.some(o=>o.pass)||!queens&&!unicorns)) {\n      button('pass',t(unicorns?'pass_button':'pass_word'),unicorns?{pass:true}:{card:-1,target:-1,take:-1});\n    }\n    if(picked!=null&&hand[picked]!=null) {\n      const choices=options.filter(o=>o.card===cardKey(picked));\n      const card=hand[picked];\n      choices.forEach((move,i)=>{\n        let action=t('collect_play',{card:descriptor(card)[0]});\n        if(move.card2>=0)action=t('collect_pair',{card:descriptor(card)[0]});\n        else if(move.target>=0)action=unicorns||queens?t('collect_target',{name:names[move.target]}):\n          t('collect_take',{name:names[move.target],card:descriptor(v.tables[move.target][move.take])[0]});\n        button('action_'+i,action,move);\n      });\n    }\n    const move=active?commands.get(tap):null;\n    return {scene,local_state:{key,page,picked},...(move?{make_move:move}:{})};\n  },\n};\n"
+  }
+}

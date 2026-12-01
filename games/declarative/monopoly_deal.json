@@ -1,0 +1,1725 @@
+{
+  "name": "Monopoly Deal",
+  "description": "Monopoly Deal: the card game — bank money, lay down properties, charge rent, and be first to complete three full property sets.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Everyone starts with five cards. On your turn you first draw two cards, then you may play at most one card — or none. A property card goes on your table in its colour; a money card goes into your bank at its face value; a Rent card makes every other player pay you 2 from their bank, smallest notes first, and a player with an empty bank pays nothing; a Sly Deal steals one property card from another player's table. A colour set is complete at two brown or light blue cards, three pink, orange, red or yellow, or four green or dark blue. The first player to hold three complete sets at the end of their turn wins at once. When the deck runs out, the most sets win, with banked money breaking a tie; a remaining tie is drawn. If 300 turns pass, the same count decides.",
+  "ui_instructions": "The board lists each player's sets and table, and your own hand in words. Each button plays one card; the pass button plays nothing.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Two cards are drawn, and one comes down on the table.",
+        "expected_state": {
+          "banks": [
+            [],
+            []
+          ],
+          "draw": false,
+          "hands": [
+            [
+              15,
+              14,
+              3,
+              13,
+              0,
+              7
+            ],
+            [
+              6,
+              13,
+              3,
+              6,
+              2
+            ]
+          ],
+          "over": false,
+          "plies": 1,
+          "ptr": 12,
+          "seat": 1,
+          "tables": [
+            [
+              4
+            ],
+            []
+          ],
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "banks": [
+            [],
+            []
+          ],
+          "draw": false,
+          "hand": [
+            15,
+            14,
+            3,
+            13,
+            0,
+            7
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 299,
+          "seat": 1,
+          "sets": [
+            0,
+            0
+          ],
+          "sizes": [
+            6,
+            5
+          ],
+          "tables": [
+            [
+              4
+            ],
+            []
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "banks": [
+            [],
+            []
+          ],
+          "draw": false,
+          "hand": [
+            6,
+            13,
+            3,
+            6,
+            2
+          ],
+          "options": [
+            {
+              "card": -1,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 0,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 1,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 2,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 3,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 4,
+              "take": -1,
+              "target": -1
+            }
+          ],
+          "over": false,
+          "plies_left": 299,
+          "seat": 1,
+          "sets": [
+            0,
+            0
+          ],
+          "sizes": [
+            6,
+            5
+          ],
+          "tables": [
+            [
+              4
+            ],
+            []
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "card": 2,
+          "take": -1,
+          "target": -1
+        },
+        "name": "First card",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "banks": [
+            [],
+            []
+          ],
+          "draw": false,
+          "hands": [
+            [
+              15,
+              14,
+              4,
+              3,
+              13
+            ],
+            [
+              6,
+              13,
+              3,
+              6,
+              2
+            ]
+          ],
+          "over": false,
+          "plies": 0,
+          "ptr": 10,
+          "seat": 0,
+          "tables": [
+            [],
+            []
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "banks": [
+            [],
+            []
+          ],
+          "draw": false,
+          "hand": [
+            15,
+            14,
+            4,
+            3,
+            13
+          ],
+          "options": [
+            {
+              "card": -1,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 0,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 1,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 2,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 3,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 4,
+              "take": -1,
+              "target": -1
+            }
+          ],
+          "over": false,
+          "plies_left": 300,
+          "seat": 0,
+          "sets": [
+            0,
+            0
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "tables": [
+            [],
+            []
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "banks": [
+            [],
+            []
+          ],
+          "draw": false,
+          "hand": [
+            6,
+            13,
+            3,
+            6,
+            2
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 300,
+          "seat": 0,
+          "sets": [
+            0,
+            0
+          ],
+          "sizes": [
+            5,
+            5
+          ],
+          "tables": [
+            [],
+            []
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 16,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "A Rent card sends the other player's two small notes across the table.",
+        "expected_state": {
+          "banks": [
+            [
+              1,
+              1
+            ],
+            []
+          ],
+          "draw": false,
+          "hands": [
+            [
+              3,
+              5,
+              20
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "over": false,
+          "plies": 1,
+          "ptr": 22,
+          "seat": 1,
+          "tables": [
+            [],
+            []
+          ],
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "banks": [
+            [
+              1,
+              1
+            ],
+            []
+          ],
+          "draw": false,
+          "hand": [
+            3,
+            5,
+            20
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 299,
+          "seat": 1,
+          "sets": [
+            0,
+            0
+          ],
+          "sizes": [
+            3,
+            2
+          ],
+          "tables": [
+            [],
+            []
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "banks": [
+            [
+              1,
+              1
+            ],
+            []
+          ],
+          "draw": false,
+          "hand": [
+            5,
+            6
+          ],
+          "options": [
+            {
+              "card": -1,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 0,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 1,
+              "take": -1,
+              "target": -1
+            }
+          ],
+          "over": false,
+          "plies_left": 299,
+          "seat": 1,
+          "sets": [
+            0,
+            0
+          ],
+          "sizes": [
+            3,
+            2
+          ],
+          "tables": [
+            [],
+            []
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "card": 0,
+          "take": -1,
+          "target": -1
+        },
+        "name": "Rent day",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "banks": [
+            [],
+            [
+              1,
+              1
+            ]
+          ],
+          "draw": false,
+          "hands": [
+            [
+              20,
+              3
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "over": false,
+          "plies": 0,
+          "ptr": 20,
+          "seat": 0,
+          "tables": [
+            [],
+            []
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "banks": [
+            [],
+            [
+              1,
+              1
+            ]
+          ],
+          "draw": false,
+          "hand": [
+            20,
+            3
+          ],
+          "options": [
+            {
+              "card": -1,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 0,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 1,
+              "take": -1,
+              "target": -1
+            }
+          ],
+          "over": false,
+          "plies_left": 300,
+          "seat": 0,
+          "sets": [
+            0,
+            0
+          ],
+          "sizes": [
+            2,
+            2
+          ],
+          "tables": [
+            [],
+            []
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "banks": [
+            [],
+            [
+              1,
+              1
+            ]
+          ],
+          "draw": false,
+          "hand": [
+            5,
+            6
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 300,
+          "seat": 0,
+          "sets": [
+            0,
+            0
+          ],
+          "sizes": [
+            2,
+            2
+          ],
+          "tables": [
+            [],
+            []
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 24,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "One more pink property completes the third set, and the game ends on the spot.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "banks": [
+            [],
+            []
+          ],
+          "draw": false,
+          "hands": [
+            [
+              7,
+              5,
+              20
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "over": true,
+          "plies": 1,
+          "ptr": 22,
+          "seat": 0,
+          "tables": [
+            [
+              0,
+              0,
+              1,
+              1,
+              2,
+              2,
+              2
+            ],
+            []
+          ],
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "banks": [
+            [],
+            []
+          ],
+          "draw": false,
+          "hand": [
+            7,
+            5,
+            20
+          ],
+          "options": [],
+          "over": true,
+          "plies_left": 299,
+          "seat": 0,
+          "sets": [
+            3,
+            0
+          ],
+          "sizes": [
+            3,
+            2
+          ],
+          "tables": [
+            [
+              0,
+              0,
+              1,
+              1,
+              2,
+              2,
+              2
+            ],
+            []
+          ],
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "banks": [
+            [],
+            []
+          ],
+          "draw": false,
+          "hand": [
+            0,
+            1
+          ],
+          "options": [],
+          "over": true,
+          "plies_left": 299,
+          "seat": 0,
+          "sets": [
+            3,
+            0
+          ],
+          "sizes": [
+            3,
+            2
+          ],
+          "tables": [
+            [
+              0,
+              0,
+              1,
+              1,
+              2,
+              2,
+              2
+            ],
+            []
+          ],
+          "winner": 0,
+          "winner_name": "Alice",
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "card": 0,
+          "take": -1,
+          "target": -1
+        },
+        "name": "The third set",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "banks": [
+            [],
+            []
+          ],
+          "draw": false,
+          "hands": [
+            [
+              2,
+              7
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "over": false,
+          "plies": 0,
+          "ptr": 20,
+          "seat": 0,
+          "tables": [
+            [
+              0,
+              0,
+              1,
+              1,
+              2,
+              2
+            ],
+            []
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "banks": [
+            [],
+            []
+          ],
+          "draw": false,
+          "hand": [
+            2,
+            7
+          ],
+          "options": [
+            {
+              "card": -1,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 0,
+              "take": -1,
+              "target": -1
+            },
+            {
+              "card": 1,
+              "take": -1,
+              "target": -1
+            }
+          ],
+          "over": false,
+          "plies_left": 300,
+          "seat": 0,
+          "sets": [
+            2,
+            0
+          ],
+          "sizes": [
+            2,
+            2
+          ],
+          "tables": [
+            [
+              0,
+              0,
+              1,
+              1,
+              2,
+              2
+            ],
+            []
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "banks": [
+            [],
+            []
+          ],
+          "draw": false,
+          "hand": [
+            0,
+            1
+          ],
+          "options": [],
+          "over": false,
+          "plies_left": 300,
+          "seat": 0,
+          "sets": [
+            2,
+            0
+          ],
+          "sizes": [
+            2,
+            2
+          ],
+          "tables": [
+            [
+              0,
+              0,
+              1,
+              1,
+              2,
+              2
+            ],
+            []
+          ],
+          "winner": null,
+          "winner_name": null,
+          "your_seat": 1
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "card": {
+          "maximum": 51,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "take": {
+          "maximum": 29,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "target": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "card",
+        "target",
+        "take"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "banks": {
+          "items": {
+            "items": {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 12,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "hands": {
+          "items": {
+            "items": {
+              "maximum": 21,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 52,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ptr": {
+          "maximum": 52,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tables": {
+          "items": {
+            "items": {
+              "maximum": 7,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 30,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "hidden_deck": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 104
+          },
+          "minItems": 52,
+          "maxItems": 52
+        }
+      },
+      "required": [
+        "hands",
+        "tables",
+        "banks",
+        "ptr",
+        "seat",
+        "winner",
+        "over",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "banks": {
+          "items": {
+            "items": {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 12,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "hand": {
+          "items": {
+            "maximum": 21,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 52,
+          "type": "array"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "card": {
+                "maximum": 51,
+                "minimum": -1,
+                "type": "integer"
+              },
+              "take": {
+                "maximum": 29,
+                "minimum": -1,
+                "type": "integer"
+              },
+              "target": {
+                "maximum": 3,
+                "minimum": -1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "card",
+              "target",
+              "take"
+            ],
+            "type": "object"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "plies_left": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sets": {
+          "items": {
+            "maximum": 8,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "sizes": {
+          "items": {
+            "maximum": 52,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "tables": {
+          "items": {
+            "items": {
+              "maximum": 7,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 30,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "hand",
+        "tables",
+        "banks",
+        "sets",
+        "sizes",
+        "seat",
+        "your_seat",
+        "winner",
+        "winner_name",
+        "over",
+        "draw",
+        "plies_left",
+        "options"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Rent is paid in small notes first — a fat bank can still bleed slowly.</p>",
+    "text": "Rent is paid in small notes first — a fat bank can still bleed slowly."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#eef3ea\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#1e2b1e\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#b3552e\" opacity=\"0.55\"/><rect x=\"350\" y=\"620\" width=\"900\" height=\"70\"/><rect x=\"500\" y=\"480\" width=\"650\" height=\"70\" opacity=\"0.75\"/><rect x=\"640\" y=\"340\" width=\"420\" height=\"70\" opacity=\"0.55\"/><rect x=\"740\" y=\"210\" width=\"240\" height=\"70\" opacity=\"0.4\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><rect x=\"60\" y=\"170\" width=\"280\" height=\"34\"/><rect x=\"110\" y=\"110\" width=\"190\" height=\"34\" opacity=\"0.7\"/><rect x=\"155\" y=\"52\" width=\"110\" height=\"34\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#b3552e\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#b3552e\"/></svg>"
+    }
+  ],
+  "server_code": "\nconst BUDGET = 300;\nconst NEED = [2, 2, 3, 3, 3, 3, 4, 4];\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction shuffled(n, seedText, secureRandom) {\n  let seed = hashStr(seedText);\n  const ids = [];\n  for (let i = 0; i < n; i++) ids.push(i);\n  const next = () => {\n    seed = (seed + 0x6D2B79F5) >>> 0;\n    let t = seed;\n    t = Math.imul(t ^ (t >>> 15), t | 1);\n    t ^= (t + Math.imul(t ^ (t >>> 7), t | 61)) >>> 0;\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n  for (let i = n - 1; i > 0; i--) {\n    const j = Math.floor((secureRandom ?? next)() * (i + 1));\n    const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;\n  }\n  return ids;\n}\nfunction deckOf(ctx, random) {\n  const base = [];\n  [2, 2, 4, 4, 4, 4, 5, 5].forEach((count, c) => { for (let k = 0; k < count; k++) base.push(c); });\n  [[11, 3], [12, 3], [13, 2], [14, 2], [15, 2], [20, 6], [21, 4]].forEach(([code, count]) => { for (let k = 0; k < count; k++) base.push(code); });\n  const perm = shuffled(52, ctx.players.map((p) => p.id).join(\"|\"), random);\n  return perm.map((i) => base[i]);\n}\nfunction setsOf(table) {\n  let n = 0;\n  for (let c = 0; c < 8; c++) if (table.filter((x) => x === c).length >= NEED[c]) n++;\n  return n;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const seat = state.seat;\n  const hand = state.hands[seat];\n  const moves = [{ card: -1, target: -1, take: -1 }];\n  hand.forEach((code, i) => {\n    if (code === 21) {\n      state.hands.forEach((h, s) => {\n        if (s !== seat) state.tables[s].forEach((t, k) => moves.push({ card: i, target: s, take: k }));\n      });\n      moves.push({ card: i, target: -1, take: -1 });\n    } else {\n      moves.push({ card: i, target: -1, take: -1 });\n    }\n  });\n  return moves;\n}\nfunction sameMove(a, b) { return a.card === b.card && a.target === b.target && a.take === b.take; }\nfunction finishScore(st, ctx) {\n  const sets = st.tables.map(setsOf);\n  const top = Math.max(...sets);\n  let cands = sets.map((v, i) => (v === top ? i : -1)).filter((i) => i >= 0);\n  if (cands.length > 1) {\n    const sums = cands.map((i) => st.banks[i].reduce((a, b) => a + b, 0));\n    const best = Math.max(...sums);\n    cands = cands.filter((c, i) => sums[i] === best);\n  }\n  st.over = true;\n  if (cands.length > 1) {\n    st.draw = true;\n    return { state: st, turn: null, payouts: settle(null, ctx) };\n  }\n  st.winner = cands[0];\n  return { state: st, turn: null, payouts: settle(ctx.players[cands[0]].id, ctx) };\n}\nconst game = {\n  newMatch(ctx) {\n    const deck = deckOf(ctx, ctx.random);\n    return { state: { hidden_deck:deck, hands: ctx.players.map((p, i) => deck.slice(i * 5, i * 5 + 5)), tables: ctx.players.map(() => []), banks: ctx.players.map(() => []), ptr: ctx.players.length * 5, seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      hand: yourSeat >= 0 ? state.hands[yourSeat] : [],\n      tables: state.tables, banks: state.banks,\n      sets: state.tables.map(setsOf),\n      sizes: state.hands.map((h) => h.length),\n      seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: yourSeat === state.seat ? legalMoves(state) : []\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const deck = state.hidden_deck ?? deckOf(ctx);\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    const hand = st.hands[seat];\n    for (let k = 0; k < 2; k++) {\n      if (st.ptr < 52) { hand.push(deck[st.ptr]); st.ptr += 1; }\n    }\n    if (move.card >= 0) {\n      const code = hand[move.card];\n      hand.splice(move.card, 1);\n      if (code < 8) st.tables[seat].push(code);\n      else if (code >= 11 && code <= 15) st.banks[seat].push(code - 10);\n      else if (code === 20) {\n        ctx.players.forEach((p, s) => {\n          if (s === seat) return;\n          let owed = 2;\n          while (owed > 0 && st.banks[s].length) {\n            const smallest = Math.min(...st.banks[s]);\n            st.banks[s].splice(st.banks[s].indexOf(smallest), 1);\n            st.banks[seat].push(smallest);\n            owed -= smallest;\n          }\n        });\n      } else if (code === 21 && move.target >= 0) {\n        const prop = st.tables[move.target].splice(move.take, 1)[0];\n        st.tables[seat].push(prop);\n      }\n    }\n    if (setsOf(st.tables[seat]) >= 3) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.ptr >= 52) return finishScore(st, ctx);\n    st.seat = (seat + 1) % ctx.players.length;\n    if (st.plies >= BUDGET) return finishScore(st, ctx);\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    const hand = state.hands[state.seat];\n    const prop = opts.find((m) => m.card >= 0 && hand[m.card] < 8);\n    return prop || opts[opts.length - 1];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "صفقة الاحتكار",
+      "short_description": "صفقة الاحتكار: لعبة الأوراق — ضع المال في المصرف، وانشر العقارات، واجبِ الإيجار، وكن أول من يكمل ثلاث مجموعات عقارية كاملة.",
+      "game_logic_rules": "يبدأ الجميع بخمس أوراق. ففي دورك تسحب أولاً ورقتين، ثم يمكنك أن تلعب ورقة واحدة على الأكثر — أو لا شيء. فتذهب ورقة العقار إلى طاولتك بلونها؛ وتذهب ورقة المال إلى مصرفك بقيمتها الاسمية؛ وتجعل ورقة الإيجار كل لاعب آخر يدفع لك 2 من مصرفه، أصغر الأوراق أولاً، واللاعب ذو المصرف الخالي لا يدفع شيئاً؛ وتسرق الصفقة الماكرة ورقة عقار واحدة من طاولة لاعب آخر. وتكتمل مجموعة اللون بورقتين بنيتين أو زرقاوين فاتحتين، أو ثلاث وردية أو برتقالية أو حمراء أو صفراء، أو أربع خضراء أو زرقاء غامقة. وأول لاعب يحمل ثلاث مجموعات كاملة في نهاية دوره يفوز فوراً. ومتى نفدت المجموعة، فازت أكبر المجموعات، ومال المصرف يكسر التعادل؛ والتعادل الباقي تعادل. وإن مرّت 300 دور، حسم العدّ نفسه الأمر.",
+      "game_ui_rules": "يسرد اللوح مجموعات كل لاعب وطاولته، ويدك الخاصة بالكلمات. وكل زر يلعب ورقة واحدة؛ وزر التمرير لا يلعب شيئاً.",
+      "tutorial_strings": {
+        "How to play": "كيفية اللعب",
+        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "يُدفع الإيجار بالأوراق الصغيرة أولاً — فالمصرف الممتلئ قد ينزف ببطء أيضاً."
+      },
+      "client_strings": {
+        "color_names": "بني|أزرق فاتح|وردي|برتقالي|أحمر|أصفر|أخضر|أزرق غامق",
+        "draw": "إنه تعادل.",
+        "money_label": "{n} مليون",
+        "pass_word": "لا تلعب شيئاً",
+        "play_label": "العب {thing}",
+        "rent_word": "إيجار",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "sets_label": "{name}: {n} مجموعات",
+        "steal_label": "اسرق {thing} من {name}",
+        "steal_word": "صفقة ماكرة",
+        "title": "صفقة الاحتكار",
+        "waiting_for": "في انتظار {name}.",
+        "wins": "{name} يفوز!",
+        "your_move": "دورك.",
+        "collect_wins": "فاز {name}",
+        "collect_draw": "تعادل",
+        "collect_turn": "دورك",
+        "collect_wait": "بانتظار {name}",
+        "collect_queens": "نقاط الملكات · {n}",
+        "collect_stable": "وحيدات القرن · {n}",
+        "collect_sets": "{n} مجموعات · البنك {cash}",
+        "collect_sleeping": "الملكات النائمات · {n}",
+        "collect_deck": "الأوراق المتبقية · {n}",
+        "collect_hand": "يدك",
+        "collect_previous": "الأوراق السابقة",
+        "collect_more": "أوراق أخرى",
+        "collect_play": "العب {card}",
+        "collect_pair": "استبعد زوج {card}",
+        "collect_target": "استهدف {name}",
+        "collect_take": "خذ {card} من {name}",
+        "collect_money": "ورقة نقدية {n}"
+      }
+    },
+    "de": {
+      "display_name": "Monopoly Deal",
+      "short_description": "Monopoly Deal: das Kartenspiel — lege Geld auf die Bank, lege Grundstücke aus, kassiere Miete, und vervollständige als Erster drei volle Grundstückssätze.",
+      "game_logic_rules": "Jeder beginnt mit fünf Karten. In deinem Zug ziehst du zuerst zwei Karten, dann darfst du höchstens eine Karte spielen — oder keine. Eine Grundstückskarte kommt in ihrer Farbe auf deinen Tisch; eine Geldkarte kommt mit ihrem Nennwert auf deine Bank; eine Mietekarte lässt jeden anderen Spieler 2 aus seiner Bank an dich zahlen, kleinste Scheine zuerst, und ein Spieler mit leerer Bank zahlt nichts; ein Listiger Handel stiehlt eine Grundstückskarte vom Tisch eines anderen Spielers. Ein Farbsatz ist vollständig bei zwei braunen oder hellblauen Karten, drei rosa, orangen, roten oder gelben, oder vier grünen oder dunkelblauen. Wer am Ende seines Zugs zuerst drei vollständige Sätze hält, gewinnt sofort. Geht das Deck aus, gewinnen die meisten Sätze, wobei Bankgeld einen Gleichstand bricht; ein verbleibender Gleichstand ist unentschieden. Vergehen 300 Züge, entscheidet dieselbe Zählung.",
+      "game_ui_rules": "Das Brett listet die Sätze und den Tisch jedes Spielers auf, und deine eigene Hand in Worten. Jeder Knopf spielt eine Karte; der Passen-Knopf spielt nichts.",
+      "tutorial_strings": {
+        "How to play": "So wird gespielt",
+        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "Miete wird zuerst in kleinen Scheinen gezahlt — eine dicke Bank kann trotzdem langsam bluten."
+      },
+      "client_strings": {
+        "color_names": "braun|hellblau|rosa|orange|rot|gelb|grün|dunkelblau",
+        "draw": "Unentschieden.",
+        "money_label": "{n} Mio.$",
+        "pass_word": "Nichts spielen",
+        "play_label": "{thing} spielen",
+        "rent_word": "Miete",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "sets_label": "{name}: {n} Sätze",
+        "steal_label": "{thing} von {name} stehlen",
+        "steal_word": "Listiger Handel",
+        "title": "Monopoly Deal",
+        "waiting_for": "Warten auf {name}.",
+        "wins": "{name} gewinnt!",
+        "your_move": "Du bist dran.",
+        "collect_wins": "{name} gewinnt",
+        "collect_draw": "Unentschieden",
+        "collect_turn": "Du bist dran",
+        "collect_wait": "Warte auf {name}",
+        "collect_queens": "Königinnenpunkte · {n}",
+        "collect_stable": "Einhörner · {n}",
+        "collect_sets": "{n} Sätze · Bank {cash}",
+        "collect_sleeping": "Schlafende Königinnen · {n}",
+        "collect_deck": "Übrige Karten · {n}",
+        "collect_hand": "Deine Hand",
+        "collect_previous": "Vorherige Karten",
+        "collect_more": "Weitere Karten",
+        "collect_play": "{card} spielen",
+        "collect_pair": "{card}-Paar abwerfen",
+        "collect_target": "{name} wählen",
+        "collect_take": "{card} von {name} nehmen",
+        "collect_money": "Geldschein {n}"
+      }
+    },
+    "es": {
+      "display_name": "Monopoly Deal",
+      "short_description": "Monopoly Deal: el juego de cartas — guarda dinero, coloca propiedades, cobra alquileres, y sé el primero en completar tres conjuntos de propiedades.",
+      "game_logic_rules": "Todos empiezan con cinco cartas. En tu turno primero robas dos cartas, luego puedes jugar como máximo una carta — o ninguna. Una carta de propiedad va a tu mesa en su color; una carta de dinero va a tu banco por su valor; una carta de Alquiler hace que cada otro jugador te pague 2 de su banco, billetes pequeños primero, y un jugador con el banco vacío no paga nada; un Trato Astuto roba una carta de propiedad de la mesa de otro jugador. Un conjunto de color está completo con dos cartas marrones o azul claro, tres rosas, naranjas, rojas o amarillas, o cuatro verdes o azul oscuro. El primer jugador que tenga tres conjuntos completos al final de su turno gana al instante. Cuando el mazo se acaba, ganan los mayores conjuntos, con el dinero del banco desempatando; un empate restante es tablas. Si pasan 300 turnos, decide el mismo recuento.",
+      "game_ui_rules": "El tablero enumera los conjuntos y la mesa de cada jugador, y tu propia mano en palabras. Cada botón juega una carta; el botón de pasar no juega nada.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "El alquiler se paga primero en billetes pequeños — un banco gordo aún puede sangrar despacio."
+      },
+      "client_strings": {
+        "color_names": "marrón|azul claro|rosa|naranja|rojo|amarillo|verde|azul oscuro",
+        "draw": "Es un empate.",
+        "money_label": "{n} M$",
+        "pass_word": "No jugar nada",
+        "play_label": "Jugar {thing}",
+        "rent_word": "Alquiler",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "sets_label": "{name}: {n} conjuntos",
+        "steal_label": "Robar {thing} de {name}",
+        "steal_word": "Trato astuto",
+        "title": "Monopoly Deal",
+        "waiting_for": "Esperando a {name}.",
+        "wins": "¡{name} gana!",
+        "your_move": "Tu turno.",
+        "collect_wins": "Gana {name}",
+        "collect_draw": "Empate",
+        "collect_turn": "Tu turno",
+        "collect_wait": "Esperando a {name}",
+        "collect_queens": "Puntos de reinas · {n}",
+        "collect_stable": "Unicornios · {n}",
+        "collect_sets": "{n} grupos · banco {cash}",
+        "collect_sleeping": "Reinas dormidas · {n}",
+        "collect_deck": "Quedan {n} cartas",
+        "collect_hand": "Tu mano",
+        "collect_previous": "Cartas anteriores",
+        "collect_more": "Más cartas",
+        "collect_play": "Jugar {card}",
+        "collect_pair": "Descartar pareja de {card}",
+        "collect_target": "Elegir a {name}",
+        "collect_take": "Tomar {card} de {name}",
+        "collect_money": "Billete {n}"
+      }
+    },
+    "fr": {
+      "display_name": "Monopoly Deal",
+      "short_description": "Monopoly Deal : le jeu de cartes — mettez de l'argent en banque, posez des propriétés, faites payer des loyers, et soyez le premier à compléter trois séries de propriétés.",
+      "game_logic_rules": "Chacun commence avec cinq cartes. À votre tour, vous piochez d'abord deux cartes, puis vous pouvez jouer au plus une carte — ou aucune. Une carte de propriété va sur votre table dans sa couleur ; une carte d'argent va dans votre banque à sa valeur ; une carte de Loyer fait payer 2 par chaque autre joueur depuis sa banque, petits billets d'abord, et un joueur à la banque vide ne paie rien ; une Affaire Rusée vole une carte de propriété de la table d'un autre joueur. Une série de couleur est complète à deux cartes marron ou bleu clair, trois roses, orange, rouges ou jaunes, ou quatre vertes ou bleu foncé. Le premier joueur à tenir trois séries complètes à la fin de son tour gagne aussitôt. Quand le paquet s'épuise, le plus de séries gagne, l'argent en banque départageant ; une égalité restante est nulle. Si 300 tours passent, le même compte décide.",
+      "game_ui_rules": "Le plateau liste les séries et la table de chaque joueur, et votre propre main en mots. Chaque bouton joue une carte ; le bouton passer ne joue rien.",
+      "tutorial_strings": {
+        "How to play": "Comment jouer",
+        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "Le loyer se paie d'abord en petits billets — une banque bien pleine peut quand même saigner lentement."
+      },
+      "client_strings": {
+        "color_names": "marron|bleu clair|rose|orange|rouge|jaune|vert|bleu foncé",
+        "draw": "Match nul.",
+        "money_label": "{n} M$",
+        "pass_word": "Ne rien jouer",
+        "play_label": "Jouer {thing}",
+        "rent_word": "Loyer",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "sets_label": "{name} : {n} séries",
+        "steal_label": "Voler {thing} à {name}",
+        "steal_word": "Affaire rusée",
+        "title": "Monopoly Deal",
+        "waiting_for": "En attente de {name}.",
+        "wins": "{name} gagne !",
+        "your_move": "À vous de jouer.",
+        "collect_wins": "{name} gagne",
+        "collect_draw": "Match nul",
+        "collect_turn": "À vous",
+        "collect_wait": "En attente de {name}",
+        "collect_queens": "Points des reines · {n}",
+        "collect_stable": "Licornes · {n}",
+        "collect_sets": "{n} séries · banque {cash}",
+        "collect_sleeping": "Reines endormies · {n}",
+        "collect_deck": "Cartes restantes · {n}",
+        "collect_hand": "Votre main",
+        "collect_previous": "Cartes précédentes",
+        "collect_more": "Autres cartes",
+        "collect_play": "Jouer {card}",
+        "collect_pair": "Défausser la paire de {card}",
+        "collect_target": "Viser {name}",
+        "collect_take": "Prendre {card} à {name}",
+        "collect_money": "Billet {n}"
+      }
+    },
+    "hi": {
+      "display_name": "मोनोपोली डील",
+      "short_description": "मोनोपोली डील: पत्तों का खेल — पैसे बैंक में रखें, संपत्तियाँ बिछाएँ, किराया वसूलें, और तीन पूरे संपत्ति सेट पहले पूरे करें।",
+      "game_logic_rules": "हर कोई पाँच पत्तों से शुरू करता है। अपनी बारी पर पहले दो पत्ते खींचते हैं, फिर आप अधिकतम एक पत्ता खेल सकते हैं — या कोई नहीं। संपत्ति पत्ता अपने रंग में आपकी मेज़ पर जाता है; धन पत्ता अपने अंकित मूल्य पर आपके बैंक में जाता है; किराया पत्ता हर अन्य खिलाड़ी से उनके बैंक से 2 दिलवाता है, पहले छोटे नोट, और खाली बैंक वाला खिलाड़ी कुछ नहीं देता; चालाक सौदा किसी अन्य खिलाड़ी की मेज़ से एक संपत्ति पत्ता चुराता है। रंग सेट दो भूरे या हल्के नीले पत्तों, तीन गुलाबी, नारंगी, लाल या पीले, या चार हरे या गहरे नीले पर पूरा होता है। अपनी बारी के अंत में तीन पूरे सेट रखने वाला पहला खिलाड़ी तुरंत जीतता है। जब डेक खत्म हो जाए, तो सबसे ज़्यादा सेट जीतते हैं, बैंक का पैसा बराबरी तोड़ता है; शेष बराबरी ड्रॉ होती है। यदि 300 बारी बीत जाएँ, तो वही गिनती तय करती है।",
+      "game_ui_rules": "बोर्ड हर खिलाड़ी के सेट और मेज़, और आपका अपना हाथ शब्दों में सूचीबद्ध करता है। हर बटन एक पत्ता खेलता है; पास बटन कुछ नहीं खेलता।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "किराया पहले छोटे नोटों में दिया जाता है — मोटा बैंक भी धीरे-धीरे खाली हो सकता है।"
+      },
+      "client_strings": {
+        "color_names": "भूरा|हल्का नीला|गुलाबी|नारंगी|लाल|पीला|हरा|गहरा नीला",
+        "draw": "यह बराबरी है।",
+        "money_label": "{n} मिलियन",
+        "pass_word": "कुछ न खेलें",
+        "play_label": "{thing} खेलें",
+        "rent_word": "किराया",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "sets_label": "{name}: {n} सेट",
+        "steal_label": "{name} से {thing} चुराएँ",
+        "steal_word": "चालाक सौदा",
+        "title": "मोनोपोली डील",
+        "waiting_for": "{name} की प्रतीक्षा है।",
+        "wins": "{name} जीता!",
+        "your_move": "आपकी बारी।",
+        "collect_wins": "{name} जीते",
+        "collect_draw": "ड्रॉ",
+        "collect_turn": "आपकी बारी",
+        "collect_wait": "{name} की प्रतीक्षा",
+        "collect_queens": "क्वीन अंक · {n}",
+        "collect_stable": "यूनिकॉर्न · {n}",
+        "collect_sets": "{n} सेट · बैंक {cash}",
+        "collect_sleeping": "सोई रानियाँ · {n}",
+        "collect_deck": "बाकी पत्ते · {n}",
+        "collect_hand": "आपके पत्ते",
+        "collect_previous": "पिछले पत्ते",
+        "collect_more": "और पत्ते",
+        "collect_play": "{card} खेलें",
+        "collect_pair": "{card} की जोड़ी छोड़ें",
+        "collect_target": "{name} को चुनें",
+        "collect_take": "{name} से {card} लें",
+        "collect_money": "नोट {n}"
+      }
+    },
+    "pt": {
+      "display_name": "Monopoly Deal",
+      "short_description": "Monopoly Deal: o jogo de cartas — guarde dinheiro, baixe propriedades, cobre rendas, e seja o primeiro a completar três conjuntos completos de propriedades.",
+      "game_logic_rules": "Todos começam com cinco cartas. Na sua vez, primeiro compra duas cartas, depois pode jogar no máximo uma carta — ou nenhuma. Uma carta de propriedade vai para a sua mesa na sua cor; uma carta de dinheiro vai para o seu banco pelo seu valor; uma carta de Renda faz cada outro jogador pagar-lhe 2 do seu banco, notas pequenas primeiro, e um jogador com o banco vazio não paga nada; um Negócio Astuto rouba uma carta de propriedade da mesa de outro jogador. Um conjunto de cor está completo com duas cartas castanhas ou azul claro, três cor-de-rosa, laranja, vermelhas ou amarelas, ou quatro verdes ou azul escuro. O primeiro jogador a ter três conjuntos completos no fim da sua vez vence de imediato. Quando o baralho acaba, os maiores conjuntos vencem, com o dinheiro do banco a desempatar; um empate restante é empate. Se passarem 300 turnos, a mesma contagem decide.",
+      "game_ui_rules": "O tabuleiro lista os conjuntos e a mesa de cada jogador, e a sua própria mão em palavras. Cada botão joga uma carta; o botão de passar não joga nada.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "A renda paga-se primeiro em notas pequenas — um banco cheio ainda pode sangrar devagar."
+      },
+      "client_strings": {
+        "color_names": "castanho|azul claro|rosa|laranja|vermelho|amarelo|verde|azul escuro",
+        "draw": "É um empate.",
+        "money_label": "{n} M$",
+        "pass_word": "Não jogar nada",
+        "play_label": "Jogar {thing}",
+        "rent_word": "Renda",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "sets_label": "{name}: {n} conjuntos",
+        "steal_label": "Roubar {thing} de {name}",
+        "steal_word": "Negócio astuto",
+        "title": "Monopoly Deal",
+        "waiting_for": "Aguardando {name}.",
+        "wins": "{name} vence!",
+        "your_move": "Sua vez.",
+        "collect_wins": "{name} vence",
+        "collect_draw": "Empate",
+        "collect_turn": "Sua vez",
+        "collect_wait": "Esperando {name}",
+        "collect_queens": "Pontos de rainhas · {n}",
+        "collect_stable": "Unicórnios · {n}",
+        "collect_sets": "{n} conjuntos · banco {cash}",
+        "collect_sleeping": "Rainhas dormindo · {n}",
+        "collect_deck": "Cartas restantes · {n}",
+        "collect_hand": "Sua mão",
+        "collect_previous": "Cartas anteriores",
+        "collect_more": "Mais cartas",
+        "collect_play": "Jogar {card}",
+        "collect_pair": "Descartar par de {card}",
+        "collect_target": "Escolher {name}",
+        "collect_take": "Pegar {card} de {name}",
+        "collect_money": "Nota {n}"
+      }
+    },
+    "zh": {
+      "display_name": "地产大亨卡牌版",
+      "short_description": "地产大亨卡牌版：存钱、放置地产、收取租金，率先集齐三套完整地产获胜。",
+      "game_logic_rules": "每人开局五张牌。轮到你时，先抽两张牌，然后最多打出一张牌——也可以不出。地产牌按其颜色放到你的桌面上；金钱牌按面值存入你的银行；租金牌让每位其他玩家从银行付你 2，先付小额钞票，银行为空的玩家无需支付；狡猾交易从另一位玩家的桌上偷走一张地产牌。一个颜色套装的完整数量为：棕色或浅蓝色两张，粉色、橙色、红色或黄色三张，绿色或深蓝色四张。率先在回合结束时持有三套完整套装的玩家立即获胜。当牌堆抽完时，套装多者获胜，银行存款用于打破平手；仍平手则平局。若 300 个回合过去，按同样的计数决定。",
+      "game_ui_rules": "棋盘列出每位玩家的套装和桌面，以及你自己的手牌文字。每个按钮打出一张牌；跳过按钮则不出牌。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "租金先付小额钞票——银行再厚也会慢慢失血。"
+      },
+      "client_strings": {
+        "color_names": "棕色|浅蓝色|粉色|橙色|红色|黄色|绿色|深蓝色",
+        "draw": "平局。",
+        "money_label": "{n}百万",
+        "pass_word": "不出牌",
+        "play_label": "打出{thing}",
+        "rent_word": "租金",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "sets_label": "{name}：{n}套",
+        "steal_label": "从{name}那里偷{thing}",
+        "steal_word": "狡猾交易",
+        "title": "地产大亨卡牌版",
+        "waiting_for": "等待{name}。",
+        "wins": "{name}获胜！",
+        "your_move": "轮到你了。",
+        "collect_wins": "{name} 获胜",
+        "collect_draw": "平局",
+        "collect_turn": "轮到你",
+        "collect_wait": "等待 {name}",
+        "collect_queens": "王后得分 · {n}",
+        "collect_stable": "独角兽 · {n}",
+        "collect_sets": "{n} 套 · 银行 {cash}",
+        "collect_sleeping": "沉睡王后 · {n}",
+        "collect_deck": "剩余牌 · {n}",
+        "collect_hand": "你的手牌",
+        "collect_previous": "上一页牌",
+        "collect_more": "更多牌",
+        "collect_play": "打出 {card}",
+        "collect_pair": "弃掉一对 {card}",
+        "collect_target": "选择 {name}",
+        "collect_take": "从 {name} 拿走 {card}",
+        "collect_money": "钞票 {n}"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-monopoly_deal",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 608
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 608,
+        "color": "#273945",
+        "line_color": "#4b6271"
+      },
+      {
+        "id": "collections",
+        "kind": "zone",
+        "x": 12,
+        "y": 110,
+        "width": 596,
+        "height": 243,
+        "color": "#394f5b",
+        "line_color": "#627a84"
+      }
+    ],
+    "piece_types": {
+      "selected": {
+        "shape": "rect",
+        "width": 88,
+        "height": 86,
+        "color": "#ffde8e"
+      },
+      "card_0": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#b99479",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_0": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#b99479",
+        "font_size": 15,
+        "text_color": "#253740"
+      },
+      "card_1": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#9bcbd5",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_1": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#9bcbd5",
+        "font_size": 15,
+        "text_color": "#253740"
+      },
+      "card_2": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#d99cae",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_2": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#d99cae",
+        "font_size": 15,
+        "text_color": "#253740"
+      },
+      "card_3": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#ead0a5",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_3": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#ead0a5",
+        "font_size": 15,
+        "text_color": "#253740"
+      },
+      "card_4": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#dd9492",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_4": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#dd9492",
+        "font_size": 15,
+        "text_color": "#253740"
+      },
+      "card_5": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#f1d58b",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_5": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#f1d58b",
+        "font_size": 15,
+        "text_color": "#253740"
+      },
+      "card_6": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#a8c7a0",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_6": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#a8c7a0",
+        "font_size": 15,
+        "text_color": "#253740"
+      },
+      "card_7": {
+        "shape": "rect",
+        "width": 80,
+        "height": 78,
+        "color": "#9da9ce",
+        "font_size": 35,
+        "text_color": "#273843"
+      },
+      "dot_7": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#9da9ce",
+        "font_size": 15,
+        "text_color": "#253740"
+      }
+    },
+    "strings": {
+      "title": "Monopoly Deal",
+      "your_move": "Your move.",
+      "waiting_for": "Waiting for {name}.",
+      "wins": "{name} wins!",
+      "color_names": "brown|light blue|pink|orange|red|yellow|green|dark blue",
+      "money_label": "${n}M",
+      "rent_word": "Rent",
+      "steal_word": "Sly Deal",
+      "sets_label": "{name}: {n} sets",
+      "play_label": "Play {thing}",
+      "steal_label": "Steal {thing} from {name}",
+      "pass_word": "Play nothing",
+      "draw": "It's a draw.",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "collect_wins": "{name} wins",
+      "collect_draw": "Draw",
+      "collect_turn": "Your turn",
+      "collect_wait": "Waiting for {name}",
+      "collect_queens": "Queen points · {n}",
+      "collect_stable": "Unicorns · {n}",
+      "collect_sets": "{n} sets · bank {cash}",
+      "collect_sleeping": "Sleeping queens · {n}",
+      "collect_deck": "Cards left · {n}",
+      "collect_hand": "Your hand",
+      "collect_previous": "Previous cards",
+      "collect_more": "More cards",
+      "collect_play": "Play {card}",
+      "collect_pair": "Discard the {card} pair",
+      "collect_target": "Target {name}",
+      "collect_take": "Take {card} from {name}",
+      "collect_money": "Banknote {n}"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"properties\"};\nconst WORDS = {\"title\": \"Monopoly Deal\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"color_names\": \"brown|light blue|pink|orange|red|yellow|green|dark blue\", \"money_label\": \"${n}M\", \"rent_word\": \"Rent\", \"steal_word\": \"Sly Deal\", \"sets_label\": \"{name}: {n} sets\", \"play_label\": \"Play {thing}\", \"steal_label\": \"Steal {thing} from {name}\", \"pass_word\": \"Play nothing\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"collect_wins\": \"{name} wins\", \"collect_draw\": \"Draw\", \"collect_turn\": \"Your turn\", \"collect_wait\": \"Waiting for {name}\", \"collect_queens\": \"Queen points · {n}\", \"collect_stable\": \"Unicorns · {n}\", \"collect_sets\": \"{n} sets · bank {cash}\", \"collect_sleeping\": \"Sleeping queens · {n}\", \"collect_deck\": \"Cards left · {n}\", \"collect_hand\": \"Your hand\", \"collect_previous\": \"Previous cards\", \"collect_more\": \"More cards\", \"collect_play\": \"Play {card}\", \"collect_pair\": \"Discard the {card} pair\", \"collect_target\": \"Target {name}\", \"collect_take\": \"Take {card} from {name}\", \"collect_money\": \"Banknote {n}\"};\n\nconst gameUI = {\n  reduce(message,previous) {\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view;\n    const s={...WORDS,...state.strings};\n    const t=(id,args={})=>(s[id]??id).replace(/\\{(\\w+)\\}/g,(_,k)=>args[k]??'');\n    const game=BOARD.kind;\n    const queens=game==='queens';\n    const unicorns=game==='unicorns';\n    const seat=state.acting_for_player_index;\n    const turn=state.turn_of_player_indices?.[0];\n    const active=state.status==='ongoing'&&!state.replay&&seat!=null&&seat===turn;\n    const hand=v.hand??[];\n    const options=active?v.options:[];\n    const names=state.players.map(p=>Array.from(p.name).slice(0,14).join(''));\n    const key=state.move_count+':'+seat;\n    let {page,picked}=previous?.key===key?previous:{page:0,picked:null};\n    const tap=event?.type==='tap'?event.id:'';\n    const maxPage=Math.max(0,Math.ceil(hand.length/12)-1);\n    if(tap==='earlier')page=Math.max(0,page-1);\n    if(tap==='later')page=Math.min(maxPage,page+1);\n    const selection=/^hand_(\\d+)$/.exec(tap);\n    const cardKey=i=>unicorns?hand[i]:i;\n    if(active&&selection) {\n      const i=Number(selection[1]);\n      if(i<hand.length&&options.some(o=>o.card===cardKey(i)))picked=picked===i?null:i;\n    }\n    const scene={pieces:[],labels:[],controls:[],targets:[]};\n    const commands=new Map();\n    const label=(id,text,x,y,font_size=19,color='#f8ead6')=>scene.labels.push({id,text,x,y,font_size,color});\n    const button=(id,label,move)=>{scene.controls.push({id,label,kind:'button'});if(move)commands.set(id,move);};\n    const piece=(id,type,x,y,text)=>scene.pieces.push({id,type,board:'main',position:{x,y},text,actions:[]});\n    const target=(id,x,y,aria_label)=>scene.targets.push({id,board:'main',position:{x,y},aria_label,\n      hit_area:{x:-44,y:-43,width:88,height:86},color:'#00000000'});\n    const propertyNames=t('color_names').split('|');\n    const queenNames=t('card_names').split('|');\n    const magicName=card=>card<20?'card_unicorn':card<28?'card_draw_two':card<34?'card_steal':card<40?'card_destroy':'card_baby';\n    const descriptor=card=>{\n      if(queens)return card<100?[String(card),String(card),'card_5']:\n        [queenNames[card-100],['♛','⚔','⬟','✦','◈'][card-100],'card_'+(card-100)];\n      if(unicorns)return [t(magicName(card)),card<20||card===40?'✦':card<28?'Ⅱ':card<34?'⇄':'×',\n        'card_'+(card<20||card===40?0:card<28?1:card<34?2:3)];\n      if(card<8)return [propertyNames[card],String(card+1),'card_'+card];\n      if(card<20)return [t('collect_money',{n:card-10}),String(card-10),'card_5'];\n      return [t(card===20?'rent_word':'steal_word'),card===20?'↗':'⇄','card_'+(card-20)];\n    };\n    const over=state.status==='over';\n    const winner=v.winner??(v.winners?.length===1?v.winners[0]:null);\n    const status=over?winner==null?t('collect_draw'):t('collect_wins',{name:names[winner]}):\n      active?t('collect_turn'):t('collect_wait',{name:names[turn]});\n    label('title',t('title'),24,16,32);\n    label('status',status,24,57,20,'#c0d9da');\n    let score;\n    if(queens)score=v.points;\n    else if(unicorns)score=v.stables.map(stable=>stable.length);\n    else score=v.sets;\n    for(const [i,name] of names.entries()){\n      const x=25+i%2*298,y=122+Math.floor(i/2)*102;\n      label('name_'+i,name,x,y,19,i===turn?'#f1ca8d':'#faeadc');\n      const count=queens?v.queens[i].length:unicorns?v.stables[i].length:0;\n      if(queens||unicorns) {\n        label('progress_'+i,t(queens?'collect_queens':'collect_stable',{n:queens?score[i]:count}),x,y+28,16,'#c0d9da');\n        if(queens&&count)label('tiles_'+i,v.queens[i].join(' · '),x,y+51,15);\n      } else {\n        const cash=v.banks[i].reduce((a,b)=>a+b,0);\n        label('progress_'+i,t('collect_sets',{n:score[i],cash}),x,y+28,16,'#c0d9da');\n        const counts=Array.from({length:8},(_,color)=>v.tables[i].filter(c=>c===color).length);\n        counts.forEach((n,color)=>{if(n)piece('property_'+i+'_'+color,'dot_'+color,x+14+color*33,y+68,String(n));});\n      }\n    }\n    if(queens)label('stock',t('collect_sleeping',{n:v.sleeping_left}),25,320,20,'#f1ca8d');\n    if(unicorns)label('stock',t('collect_deck',{n:v.deckCount}),25,320,20,'#f1ca8d');\n    label('hand',t('collect_hand'),25,369,20,'#c0d9da');\n    hand.slice(page*12,(page+1)*12).forEach((card,i)=>{\n      const index=page*12+i;\n      const [name,symbol,color]=descriptor(card);\n      const x=58+i%6*100,y=448+Math.floor(i/6)*100;\n      if(picked===index)piece('edge_'+index,'selected',x,y);\n      piece('card_'+index,color,x,y,symbol);\n      label('caption_'+index,Array.from(name??'').slice(0,16).join(''),x-40,y+45,12);\n      if(options.some(o=>o.card===cardKey(index)))target('hand_'+index,x,y,name??String(card));\n    });\n    if(page>0)button('earlier',t('collect_previous'));\n    if(page<maxPage)button('later',t('collect_more'));\n    if(active&&unicorns&&options.some(o=>o.draw))button('draw',t('draw_button'),{draw:true});\n    if(active&&(unicorns&&options.some(o=>o.pass)||!queens&&!unicorns)) {\n      button('pass',t(unicorns?'pass_button':'pass_word'),unicorns?{pass:true}:{card:-1,target:-1,take:-1});\n    }\n    if(picked!=null&&hand[picked]!=null) {\n      const choices=options.filter(o=>o.card===cardKey(picked));\n      const card=hand[picked];\n      choices.forEach((move,i)=>{\n        let action=t('collect_play',{card:descriptor(card)[0]});\n        if(move.card2>=0)action=t('collect_pair',{card:descriptor(card)[0]});\n        else if(move.target>=0)action=unicorns||queens?t('collect_target',{name:names[move.target]}):\n          t('collect_take',{name:names[move.target],card:descriptor(v.tables[move.target][move.take])[0]});\n        button('action_'+i,action,move);\n      });\n    }\n    const move=active?commands.get(tap):null;\n    return {scene,local_state:{key,page,picked},...(move?{make_move:move}:{})};\n  },\n};\n"
+  }
+}
