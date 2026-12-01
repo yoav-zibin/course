@@ -7,23 +7,28 @@ from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 GAMES = {
     "casino_war_duel": "war", "three_card_brag": "three_card_brag",
     "faro": "faro", "brag": "stay", "guts": "stay", "sette_e_mezzo_single_deal": "indexed",
-    "red_dog": "indexed", "trente_et_quarante": "indexed", "baccarat": "baccarat", "five_card_draw": "five_card_draw",
+    "red_dog": "indexed", "trente_et_quarante": "indexed",
+    "sette_e_mezzo": "sette", "oicho_kabu": "oicho", "blackjack_dealer_duel": "blackjack", "baccarat": "baccarat", "five_card_draw": "five_card_draw",
 }
 DISCARD = ("Mark {card}", "Marcar {card}", "Marquer {card}", "{card} markieren",
            "Marcar {card}", "标记 {card}", "{card} चिह्नित करें", "حدّد {card}")
 
 
+DEALER_CONFIRM = ("Reveal and resolve", "Revelar y resolver", "Révéler et résoudre", "Aufdecken und auswerten",
+                  "Revelar e resolver", "翻牌并结算", "पत्ता खोलें और नतीजा देखें", "اكشف الأوراق واحسم النتيجة")
 LAST_REVEAL = ("Last reveal", "Última revelación", "Dernier tirage", "Letzte Aufdeckung", "Última revelação",
                "上次翻牌", "पिछला खुलासा", "آخر كشف")
 
 
 def rebuild(kind, package, source):
     english = package["declarative_ui"]["strings"]
-    if GAMES[kind] in {"five_card_draw", "stay", "indexed"}:
+    if GAMES[kind] in {"five_card_draw", "stay", "indexed", "blackjack"}:
         for i, locale in enumerate(LOCALES):
             words = english if locale == "en" else package["translations"][locale]["client_strings"]
             if kind == "five_card_draw":
                 words["draw_card"] = DISCARD[i]
+            elif kind == "blackjack_dealer_duel":
+                words["dealer_confirm"] = DEALER_CONFIRM[i]
             else:
                 if kind == "red_dog":
                     words["red_dog_revealed"] = LAST_REVEAL[i]

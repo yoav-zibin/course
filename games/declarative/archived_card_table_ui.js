@@ -36,6 +36,9 @@ const gameUI = {
     };
     const displayCard = value => {
       if (value == null) return '';
+      if (typeof value === 'string') {
+        return value.slice(0,-1) + ({S:'♠', H:'♥', D:'♦', C:'♣'}[value.slice(-1)] || value.slice(-1));
+      }
       if (typeof value === 'object') return rankText(value.rank) + SUITS[value.suit];
       if (indexed) {
         const rank = value % 20 + 1;
@@ -74,7 +77,9 @@ const gameUI = {
           t('showdown_win', {name: winner, hand: category ? t('cat_' + category) : ''}) : t('draw');
       } else if (customStatus) status = winner ? t('board_wins', {name: winner}) :
         winners.length ? t('winners', {names: winners.map(name).join(' · ')}) : t('board_draw');
-      else status = winner ? t('wins', {name: winner}) : t(kind === 'war' ? 'draw' : 'tie');
+      else status = winner ? t('wins', {name: winner}) : t(
+        kind === 'war' ? 'draw' : kind === 'blackjack' ? 'push_result' :
+          kind === 'sette' || kind === 'oicho' ? 'drawn' : 'tie');
     }
     label('title', t('title'), 24, 15, 32);
     if (status) label('status', status, 25, 60, 21);
@@ -116,6 +121,56 @@ const gameUI = {
       if (active) {
         control('call', 'call_button', {action: 'call'});
         control('fold', 'fold_button', {action: 'fold'});
+      }
+    } else if (kind === 'blackjack') {
+      for (const [i, [hand, total]] of [
+        [view.playerHand || [], view.playerTotal],
+        [view.dealerHand || [view.dealerUp, null], view.dealerTotal],
+      ].entries()) {
+        label('player_' + i, name(i), 25, 127 + i * 169, 21);
+        if (total != null) label('total_' + i, t('total_line', {total}), 451, 130 + i * 169, 18);
+        row('hand_' + i, hand, 211 + i * 169);
+      }
+      if (active && view.phase === 'dealer') control('stand', 'dealer_confirm', {stand: true});
+      else if (active) {
+        control('hit', 'hit_button', {hit: true});
+        control('stand', 'stand_button', {stand: true});
+      }
+    } else if (kind === 'oicho') {
+      const dealer = view.dealer;
+      if (dealer != null) {
+        label('round_note', t('round_info', {round: view.round, dealer: name(dealer)}), 25, 105, 18, '#ebcb94');
+        label('role_a', t('player_role', {name: name(1-dealer)}), 25, 151, 20);
+        label('role_b', t('dealer_role', {name: name(dealer)}), 25, 303, 20);
+        row('player', view.player_cards || [], 225);
+        row('dealer', view.dealer_value == null ? Array(view.dealer_card_count || 1).fill(null) : view.dealer_cards || [], 374);
+        label('value_a', t('hand_value',{value: view.player_value}), 445, 151, 19);
+        if (view.dealer_value != null) label('value_b', t('hand_value',{value: view.dealer_value}), 445, 303, 19);
+        const score = view.round_wins || [0,0];
+        label('rounds_won', t('rounds_score', {mine: score[0], theirs: score[1]}), 24, 439, 18);
+      }
+      if (active) {
+        const value = view.player_value;
+        const playerTurn = view.phase === 'player';
+        if (!playerTurn || (value !== 7 && value !== 8)) control('draw', 'draw_button', {action:'draw'});
+        if (!playerTurn || value > 3) control('stand', 'stand_button', {action:'stand'});
+      }
+    } else if (kind === 'sette') {
+      if (view.banker != null) label('round_note', t('round_info', {number: view.round, total: view.rounds_total,
+        banker: name(view.banker)}), 25, 105, 18, '#ebcb94');
+      (view.hands || []).forEach((hand, i) => {
+        label('role_' + i, t(i === view.banker ? 'player_banker' : 'player_plain', {name: name(i)}), 25, 154 + i * 151, 20);
+        row('hand_' + i, hand, 225 + i * 151);
+        const total = i === seat ? view.my_total : view.totals?.[i];
+        if (total != null) label('total_' + i, t('your_total', {total}), 430, 154 + i * 151, 18);
+      });
+      const score = view.rounds_won || [0,0];
+      label('rounds_won', t('rounds_score', {mine: score[0], theirs: score[1]}), 25, 439, 19);
+      if (active) {
+        if (view.deck_count > 0) control('hit', 'hit_button', {action:'hit'});
+        if (!view.matta_options) control('stand', 'stand_button', {action:'stand'});
+        else view.matta_options.forEach(({value,total},i) =>
+          control('wild_' + i, 'matta_option', {action:'stand',matta:value}, {value,total}));
       }
     } else if (staying) {
       if (view.hand?.length) row('hand', view.hand, 267);

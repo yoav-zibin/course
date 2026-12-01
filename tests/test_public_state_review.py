@@ -33,6 +33,7 @@ HIDDEN_FIXTURES.update({
     "labyrinth", "rock_paper_scissors", "tombola",
     "baccarat", "casino_war_duel", "faro", "five_card_draw", "three_card_brag",
     "brag", "guts", "red_dog", "sette_e_mezzo_single_deal", "trente_et_quarante",
+    "blackjack_dealer_duel", "oicho_kabu", "sette_e_mezzo",
     "anagrams", "categories_elimination", "geography", "shiritori",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",
