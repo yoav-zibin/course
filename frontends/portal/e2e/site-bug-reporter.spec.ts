@@ -119,7 +119,8 @@ test('same-origin embedded pages forward their errors and show one parent icon; 
 test('manual report drafts survive capture and upload failures while the icon remains above a browser modal',async({page})=>{
   await page.addInitScript(()=>{Reflect.deleteProperty(Array.prototype,'at');});
   let requests=0;
-  await page.route('**/bug-reports',route=>++requests===1?route.fulfill({status:503,json:{detail:'Temporary failure'}}):route.fulfill({status:201,json:{id:'manual-retry'}}));
+  // Retryable server errors queue the report. A rejected report keeps the draft open.
+  await page.route('**/bug-reports',route=>++requests===1?route.fulfill({status:422,json:{detail:'Report rejected'}}):route.fulfill({status:201,json:{id:'manual-retry'}}));
   await page.goto('/site-bug-fixture');
   await page.evaluate(()=>{
     (window as any).SiteBugReporter.registerCapture(()=>Promise.reject(new Error('Capture unavailable for this device')));
