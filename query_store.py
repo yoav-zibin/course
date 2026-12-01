@@ -108,6 +108,7 @@ TOKEN_MOVEMENT_ADAPTER = TypeAdapter(TokenMovement)
 logger = logging.getLogger(__name__)
 SCHEMA = 1
 LEGACY_LIMIT = 100
+GAME_CATALOG_REFRESH_SECONDS = 180
 
 
 def _copy_game_metadata(value):
@@ -234,7 +235,8 @@ class QueryStore:
             max_bytes=256 * 1024 * 1024, refresh_seconds=float('inf'),
             copy_value=_copy_game_metadata)
         self._game_catalog_cache = ReadCache(
-            max_bytes=128 * 1024 * 1024, refresh_seconds=15 * 60, copy_value=lambda value: value
+            max_bytes=128 * 1024 * 1024, refresh_seconds=GAME_CATALOG_REFRESH_SECONDS,
+            copy_value=lambda value: value,
         )
         self._game_catalog_lock = threading.Lock()
         self.translation_memory = TranslationMemory(_BundleBackend(self))
@@ -372,7 +374,15 @@ class QueryStore:
     def _cache_committed(self, path, data):
         self._cache.put(("doc", path), data)
         kind = self._kind_for_path(path)
-        if kind == "games":
+        # Ordinary publications/edits may appear in the shared public catalog
+        # on its next background refresh. Clearing it for every game write
+        # makes all carousel requests wait on another full Firestore reload.
+        # Visibility removals still invalidate immediately, including any
+        # refresh already in flight, so a hidden game cannot be restored.
+        if kind == "games" and (
+            data is None or data.get("tombstone") or data.get("deleted")
+            or not data.get("published", False)
+        ):
             self._invalidate_game_catalog()
         if kind is None:
             self._cache.drop_where(lambda k: k[0] == "query")
@@ -1495,6 +1505,12 @@ class QueryStore:
         return self._list_all("games", filters, detail=False)
 
     def game_catalog(self):
+        """Shared carousel data; serve stale after three minutes while refreshing.
+
+        The read cache coalesces background refreshes and retains the last
+        successful catalog on refresh failure. Only an empty cache waits for
+        the first Firestore read; pagination and user headers do not fork it.
+        """
         from game_platform.game_catalog import GameCatalog
 
         def build():
