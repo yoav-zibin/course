@@ -59,10 +59,16 @@ def offered_events(scene, move=None):
                for control in scene.get("controls", [])
                if control.get("kind", "button") == "button" and not control.get("disabled")]
     if isinstance(move, dict):
-        events += [{"type": "change", "id": control["id"], "value": move[control["id"]]}
-                   for control in scene.get("controls", [])
-                   if control.get("kind") == "text" and not control.get("disabled")
-                   and isinstance(move.get(control["id"]), str)]
+        for control in scene.get("controls", ()):
+            identifier = control["id"]
+            value = move.get(identifier)
+            if control.get("disabled"):
+                continue
+            text = control.get("kind") == "text" and isinstance(value, str)
+            number = (control.get("kind") == "number" and type(value) in (int, float)
+                      and control.get("min", value) <= value <= control.get("max", value))
+            if text or number:
+                events.append({"type": "change", "id": identifier, "value": value})
     events += [{"type": "tap", "id": item["id"]} for item in pieces
                if "tap" in item.get("actions", [])]
     for piece in pieces:
