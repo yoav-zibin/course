@@ -25,6 +25,7 @@ HIDDEN_FIXTURES = {"battleship", "catan", "crazy_eights", "go_fish", "guess_who"
 HIDDEN_FIXTURES.update({
     "brandeln", "forty_five", "rook", "swedish_whist",
     "maharajah_and_the_sepoys", "seirawan_chess",
+    "carrot_dash",
     "anagrams", "categories_elimination", "geography", "shiritori",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",
