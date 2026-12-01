@@ -14,7 +14,7 @@ import {AccountDeletionBanner} from './ui/AccountDeletion';
 import {BugReporter} from './ui/BugReporter';
 import {BugButton} from './ui/BugButton';
 import {NativeGestureRoot} from './ui/NativeGestureRoot';
-import {MATCH_HISTORY_HEIGHT} from './ui/bugPosition';
+import {MATCH_DOCK_CLEARANCE} from './ui/bugPosition';
 import {diagnosticPath,recordDiagnosticPage,recordDiagnosticEvent,rememberDiagnosticSecrets} from './core/diagnostics';
 import {installWebApp,updatePortalAnalytics} from './ui/webApp';
 import {BACKGAMMON_GAME_ID} from './game/backgammonMatchPresentation';
@@ -64,7 +64,7 @@ function AppLoginHandoff({session, accountName, onLogin, complete}: {
   </Card>;
 }
 
-function PortalApp({p,boardVisible,matchMenuOpen,onCloseMatchMenu,history}: {p:ReturnType<typeof usePortal>;boardVisible:boolean;matchMenuOpen:boolean;onCloseMatchMenu:()=>void;history:MatchHistoryController}) {
+function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,history}: {p:ReturnType<typeof usePortal>;boardVisible:boolean;matchFocused:boolean;matchMenuOpen:boolean;onCloseMatchMenu:()=>void;history:MatchHistoryController}) {
   const {width,height} = useWindowDimensions();
   const fittedBoard=boardVisible&&!p.selectedMatch?.awaitingHandoff;
   const backgammonStage=fittedBoard&&p.selectedMatch?.game_id===BACKGAMMON_GAME_ID;
@@ -297,8 +297,9 @@ function PortalApp({p,boardVisible,matchMenuOpen,onCloseMatchMenu,history}: {p:R
     <SafeAreaView style={[s.safe,{direction:getDirection()}]} edges={['top','bottom','left','right']}>
       <StatusBar style="light" />
       {showDetails&&header}
+      {boardVisible&&!matchFocused&&<View style={s.matchDockSpace}/>}
       <View style={{flex:1,flexDirection:'row',minHeight:0}}>
-        {backgammonStage||fillBoard?<View style={[s.boardFrame,!fillBoard&&s.historyClearance]}>{contentBody}</View>:
+        {backgammonStage||fillBoard?<View style={s.boardFrame}>{contentBody}</View>:
         <ScrollView ref={content} key={contentKey} style={{flex:1,minWidth:0}} scrollEnabled={!fittedBoard} contentContainerStyle={[s.content,gameVisible&&{maxWidth:1500},fittedBoard?s.fittedBoard:{padding:gameVisible?0:width<600?14:28}]} keyboardShouldPersistTaps="handled">
           {contentBody}
         </ScrollView>}
@@ -312,28 +313,44 @@ export default function App() {
   const p=usePortal();
   const history=useMatchHistory(p);
   const [menuMatch,setMenuMatch]=useState<string|null>(null);
-  const boardVisible=Boolean(p.ready&&p.selectedMatch&&p.selectedMatch.status!=='waiting_for_players');
-  const matchKey=JSON.stringify([p.baseUrl,p.account?.id,p.selectedMatch?.id]);
+  const [focusedMatch,setFocusedMatch]=useState<string|null>(null);
+  const match=p.selectedMatch;
+  const boardVisible=Boolean(p.ready&&match&&match.status!=='waiting_for_players');
+  const matchKey=JSON.stringify([p.baseUrl,p.account?.id,match?.id]);
   const matchMenuOpen=boardVisible&&menuMatch===matchKey;
-  useEffect(()=>{setMenuMatch(null);},[p.baseUrl,p.account?.id,p.selectedMatch?.id]);
+  const matchFocused=boardVisible&&focusedMatch===matchKey;
+  useEffect(()=>{setMenuMatch(null);setFocusedMatch(null);},[matchKey]);
   const toggleMatchMenu=()=>{if(!matchMenuOpen)history.stopPlayback();setMenuMatch(matchMenuOpen?null:matchKey);recordDiagnosticEvent('match_menu',{expanded:!matchMenuOpen});};
+  const toggleMatchFocus=useCallback(()=>{
+    if(!matchFocused){history.stopPlayback();setMenuMatch(null);}
+    setFocusedMatch(matchFocused?null:matchKey);
+    recordDiagnosticEvent('match_focus',{expanded:!matchFocused});
+  },[history.stopPlayback,matchFocused,matchKey]);
+  const turnNames=match?.turn_of_player_indices?.map(index=>{
+    const player=match.players.find(seat=>seat.player_index===index);
+    return player?.name||(player?.user_id?p.profiles[player.user_id]?.display_name:undefined)||
+      copyText(player?.kind==='computer'?'Computer {v0}':'Player {v0}',{v0:index+1});
+  })?.join(', ');
+  const matchStatus=p.replayIndex!==null?copyText('Move {v0} of {v1}',{v0:history.controls.position,v1:history.controls.total}):
+    match?.status==='over'?copyText('Finished'):turnNames?`${copyText('Current turn')} · ${turnNames}`:copyText('Waiting for a move');
   const embedded=Platform.OS==='web'?document.getElementById('declarative-spec'):null;
   const EmbeddedGameHost=embedded?(require('./game/EmbeddedGameHost') as typeof import('./game/EmbeddedGameHost')).EmbeddedGameHost:null;
   return <NativeGestureRoot>
     <SafeAreaProvider>
       <ErrorBoundary>
         {EmbeddedGameHost&&embedded?<EmbeddedGameHost spec={JSON.parse(embedded.textContent||'null')}/>:
-          <PortalApp p={p} boardVisible={boardVisible} matchMenuOpen={matchMenuOpen} onCloseMatchMenu={()=>setMenuMatch(null)} history={history}/>}
+          <PortalApp p={p} boardVisible={boardVisible} matchFocused={matchFocused} matchMenuOpen={matchMenuOpen} onCloseMatchMenu={()=>setMenuMatch(null)} history={history}/>}
       </ErrorBoundary>
       <BugReporter key={JSON.stringify([p.baseUrl,p.account?.id??'visitor'])} p={p} screen={p.selectedMatch?'match':p.selectedGameId?'game':'portal'}/>
       <BugButton onMenuPress={boardVisible&&!embedded?toggleMatchMenu:undefined} menuExpanded={matchMenuOpen}
+        focused={matchFocused} matchStatus={matchStatus} onToggleFocus={boardVisible&&!embedded?toggleMatchFocus:undefined}
         history={boardVisible&&!embedded?{...history.controls,disabled:history.controls.disabled||matchMenuOpen}:undefined}/>
     </SafeAreaProvider>
   </NativeGestureRoot>;
 }
 const s = StyleSheet.create({
   safe:{flex:1,backgroundColor:colors.background},
-  boardFrame:{flex:1,minWidth:0,minHeight:0},historyClearance:{paddingBottom:MATCH_HISTORY_HEIGHT+2},
-  fittedBoard:{height:'100%',maxWidth:'100%',gap:0,paddingBottom:MATCH_HISTORY_HEIGHT+2},
+  boardFrame:{flex:1,minWidth:0,minHeight:0},matchDockSpace:{height:MATCH_DOCK_CLEARANCE},
+  fittedBoard:{height:'100%',maxWidth:'100%',gap:0},
   content:{width:'100%',maxWidth:1240,alignSelf:'center',gap:22,flexGrow:1},loading:{minHeight:300,alignItems:'center',justifyContent:'center',gap:20},
 });

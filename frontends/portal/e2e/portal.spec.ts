@@ -134,7 +134,7 @@ test('empty fitted board space does not scroll or pan and retains real piece tap
   const remote=page.getByTestId('match-floating-controls');
   await expect.poll(async()=>{
     const [boardBox,remoteBox]=await Promise.all([board.boundingBox(),remote.boundingBox()]);
-    return Boolean(boardBox&&remoteBox&&boardBox.y+boardBox.height<=remoteBox.y+1);
+    return Boolean(boardBox&&remoteBox&&remoteBox.y+remoteBox.height<=boardBox.y+1);
   }).toBe(true);
   const bounds=(await board.boundingBox())!;
   const startY=Math.floor(bounds.y+bounds.height-5);
@@ -274,7 +274,7 @@ test('full localized instructions remain available between public turns, at game
   const svg=await page.getByTestId('game-stage').locator('svg').first().elementHandle();
   await page.getByRole('button',{name:'How to play',exact:true}).click();await expect(page.getByTestId('game-instructions')).toContainText(created.game_ui_rules);
   await page.getByRole('button',{name:'Close dialog',exact:true}).click();expect(await svg!.evaluate(node=>node===document.querySelector('[data-testid="game-stage"] svg'))).toBe(true);
-  await ensureMatchMenuClosed(page);await page.getByRole('button',{name:'Previous move',exact:true}).click();await expect(page.getByTestId('history-status')).toHaveText('Replay · move 4 of 5');
+  await ensureMatchMenuClosed(page);await page.getByRole('button',{name:'Previous move',exact:true}).click();await expect(page.getByTestId('history-status')).toHaveText('Move 4 of 5');
   await ensureMatchMenuOpen(page);
   await page.getByRole('button',{name:'How to play',exact:true}).click();await expect(page.getByTestId('game-instructions')).toContainText(created.game_logic_rules);
   await expect(page.getByTestId('game-stage').locator('[role="button"][aria-disabled="false"]')).toHaveCount(0);
@@ -445,8 +445,8 @@ test('bundled public-state game is playable offline without handoffs, persists, 
   await expect(page.getByTestId('match-outcome')).toHaveText('Player 1 won');
   await ensureMatchMenuOpen(page);
   await expect(page.getByTestId('match-outcome')).toHaveText('Player 1 won');
-  await ensureMatchMenuClosed(page);await page.getByRole('button',{name:'Previous move',exact:true}).click();await expect(page.getByTestId('history-status')).toHaveText('Replay · move 4 of 5');
-  await page.getByRole('button',{name:'Play history',exact:true}).click();await expect(page.getByTestId('history-status')).toHaveText('Live board');await expect(page.getByRole('button',{name:'Play history',exact:true})).toBeVisible();
+  await ensureMatchMenuClosed(page);await page.getByRole('button',{name:'Previous move',exact:true}).click();await expect(page.getByTestId('history-status')).toHaveText('Move 4 of 5');
+  await page.getByRole('button',{name:'Play history',exact:true}).click();await expect(page.getByTestId('history-status')).toHaveText(/^Current turn|Finished$/);await expect(page.getByRole('button',{name:'Play history',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Go to end',exact:true})).toBeDisabled();
   await context.setOffline(false);
   await page.goto('/portal#local');

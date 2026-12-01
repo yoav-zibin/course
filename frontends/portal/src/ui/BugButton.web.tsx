@@ -3,24 +3,29 @@ import {createPortal} from 'react-dom';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {BugGlyph} from './BugGlyph';
 import {MenuGlyph} from './MenuGlyph';
+import {FocusGlyph} from './FocusGlyph';
 import {HistoryGlyph,historyButtons} from './HistoryGlyph';
-import type {MatchHistoryControls} from './matchHistory';
 import {copyText} from '../platform/i18n';
-import {bugButtonLabel,openBugReport} from './bugControl';
-import {BUG_HEIGHT,BUG_WIDTH,bugBounds,clampBugPoint,isBugDrag,matchControlsSize,normalizedBugPoint,resolveBugPoint,setBugPosition,useBugPosition,type BugPoint} from './bugPosition';
+import {bugButtonLabel,focusButtonLabel,openBugReport,type BugButtonProps} from './bugControl';
+import {BUG_HEIGHT,BUG_WIDTH,bugBounds,clampBugPoint,isBugDrag,matchControlsSize,matchDockButtonWidth,matchDockSize,normalizedBugPoint,resolveBugPoint,setBugPosition,useBugPosition,type BugPoint} from './bugPosition';
 import {recordDiagnosticEvent} from '../core/diagnostics';
 import {createDragFrames} from '../core/dragFrames';
 /** A manual popover participates in the browser top layer. A z-index alone
  * cannot rise above fullscreen content or a modal dialog. */
-export function BugButton({onMenuPress,menuExpanded=false,history}:{onMenuPress?:()=>void;menuExpanded?:boolean;history?:MatchHistoryControls}={}){
+export function BugButton({onMenuPress,menuExpanded=false,history,matchStatus,focused=false,onToggleFocus}:BugButtonProps={}){
   const [host,setHost]=useState<HTMLDivElement|null>(null);
   const [modalOpen,setModalOpen]=useState(false);
   const insets=useSafeAreaInsets(),saved=useBugPosition();
   const viewport=()=>({width:window.visualViewport?.width??window.innerWidth,height:window.visualViewport?.height??window.innerHeight,
     x:window.visualViewport?.offsetLeft??0,y:window.visualViewport?.offsetTop??0});
   const [screen,setScreen]=useState(viewport);
-  const grouped=Boolean(onMenuPress),size=grouped?matchControlsSize(screen.width,insets,Boolean(history)):{width:BUG_WIDTH,height:BUG_HEIGHT},controlWidth=size.width,controlHeight=size.height;
-  const bounds=bugBounds(screen.width,screen.height,insets,screen,{width:controlWidth,height:controlHeight}),point=resolveBugPoint(saved??(grouped?{x:1,y:1}:null),bounds);
+  const grouped=Boolean(onToggleFocus),docked=grouped&&!focused;
+  const compact=matchControlsSize(screen.width,insets);
+  const size=docked?matchDockSize(screen.width,insets):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
+  const {width:controlWidth,height:controlHeight}=size;
+  const bounds=bugBounds(screen.width,screen.height,insets,screen,size);
+  const point=resolveBugPoint(docked?null:saved??(grouped?{x:1,y:1}:null),bounds);
+  const buttons=docked&&history?historyButtons({...history,disabled:history.disabled||modalOpen}):[];
   const current=useRef({bounds,point});current.current={bounds,point};
   const drag=useRef<{id:number;start:BugPoint;origin:BugPoint;next?:BugPoint}|null>(null),suppressClick=useRef(false);
   const control=useRef<HTMLDivElement>(null);
@@ -87,7 +92,10 @@ export function BugButton({onMenuPress,menuExpanded=false,history}:{onMenuPress?
       drag.current=null;suppressClick.current=true;event.preventDefault();
       dragFrames.finish('released');
       if(value.next||isBugDrag(dx,dy)){
-        const final=placeControl({x:value.origin.x+dx,y:value.origin.y+dy});
+        const floatingBounds=bugBounds(screen.width,screen.height,insets,screen,compact);
+        const final=docked?clampBugPoint({x:event.clientX-compact.width/2,y:event.clientY-compact.height/2},floatingBounds)
+          :placeControl({x:value.origin.x+dx,y:value.origin.y+dy});
+        if(docked){setBugPosition(normalizedBugPoint(final,floatingBounds));onToggleFocus?.();}
         recordDiagnosticEvent('bug_control_moved',{x:Math.round(final.x),y:Math.round(final.y)});
       }else{
         // Touch gestures inside another modal do not always produce a browser
@@ -102,17 +110,20 @@ export function BugButton({onMenuPress,menuExpanded=false,history}:{onMenuPress?
       const value=drag.current;if(value?.id!==event.pointerId)return;
       drag.current=null;suppressClick.current=true;
       dragFrames.finish('cancelled');
-      if(value.next)placeControl(value.next);
+      if(docked)moveControl(point);
+      else if(value.next)placeControl(value.next);
     },
     onClick:(event:React.MouseEvent<HTMLButtonElement>)=>{if(disabled||suppressClick.current&&event.detail!==0){suppressClick.current=false;event.preventDefault();event.stopPropagation();return;}activate();},
   });
-  const buttonStyle:React.CSSProperties={flex:1,minWidth:0,height:grouped&&history?42:'100%',padding:0,display:'flex',alignItems:'center',justifyContent:'center',background:'var(--press-background, transparent)',border:0,borderRadius:7,cursor:'grab',touchAction:'none',userSelect:'none'};
-  return host?createPortal(<div ref={control} data-testid={grouped?'match-floating-controls':undefined} dir="ltr"
+  const slotWidth=matchDockButtonWidth(controlWidth,buttons.length+2+Number(Boolean(onMenuPress)));
+  const buttonStyle:React.CSSProperties={flex:docked?'0 0 auto':1,width:docked?slotWidth:undefined,minWidth:0,height:'100%',padding:0,display:'flex',alignItems:'center',justifyContent:'center',background:'var(--press-background, transparent)',border:0,borderRadius:7,cursor:'grab',touchAction:'none',userSelect:'none'};
+  return host?createPortal(<div ref={control} data-testid={grouped?'match-floating-controls':undefined} data-match-controls={docked?'docked':grouped?'focused':undefined} dir="ltr"
     style={{position:'absolute',top:0,left:0,width:controlWidth,height:controlHeight,boxSizing:'border-box',display:'flex',background:'#171c2a',border:'1px solid #3b4760',borderRadius:8,pointerEvents:'auto',zIndex:2147483647}}>
     <button type="button" data-testid="bug-report-button" aria-label={bugButtonLabel()} title={bugButtonLabel()} {...pointerHandlers(openBugReport)} style={buttonStyle}><BugGlyph/></button>
-    {onMenuPress&&<button type="button" data-testid="match-menu-button" aria-label={copyText('Match menu')} title={copyText('Match menu')} aria-expanded={menuExpanded} {...pointerHandlers(onMenuPress)} style={buttonStyle}><MenuGlyph/></button>}
-    {grouped&&history&&historyButtons({...history,disabled:history.disabled||modalOpen}).map(control=><button key={control.id} type="button" data-testid={control.id} aria-label={control.label} title={control.label} disabled={control.disabled}
+    {onToggleFocus&&<button type="button" data-testid="match-focus-button" aria-label={focusButtonLabel(focused)} title={focusButtonLabel(focused)} {...pointerHandlers(onToggleFocus)} style={buttonStyle}><FocusGlyph focused={focused}/></button>}
+    {docked&&onMenuPress&&<button type="button" data-testid="match-menu-button" aria-label={copyText('Match menu')} title={copyText('Match menu')} aria-expanded={menuExpanded} {...pointerHandlers(onMenuPress)} style={buttonStyle}><MenuGlyph/></button>}
+    {buttons.map(control=><button key={control.id} type="button" data-testid={control.id} aria-label={control.label} title={control.label} disabled={control.disabled}
       {...pointerHandlers(()=>{recordDiagnosticEvent('press',{label:control.label});control.onPress();},control.disabled)} style={{...buttonStyle,opacity:control.disabled?.35:1,cursor:control.disabled?'default':'grab'}}><HistoryGlyph kind={control.kind}/></button>)}
-    {grouped&&history&&<span data-testid="history-status" aria-live="polite" style={{position:'absolute',left:4,right:4,bottom:2,height:17,fontSize:11,lineHeight:'16px',textAlign:'center',color:'#b8c2d5',pointerEvents:'none',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{history.atEnd?copyText('Live board'):copyText('Replay · move {v0} of {v1}',{v0:history.position,v1:history.total})}</span>}
+    {docked&&matchStatus&&<span data-testid="history-status" aria-live="polite" title={matchStatus} dir="auto" style={{flex:1,alignSelf:'center',minWidth:0,marginInline:6,fontSize:13,lineHeight:'16px',textAlign:'right',color:'#d7e0ed',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',overflow:'hidden'}}>{matchStatus}</span>}
   </div>,host):null;
 }

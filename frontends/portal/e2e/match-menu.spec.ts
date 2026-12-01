@@ -34,7 +34,7 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   const menu=page.getByTestId('match-menu-button'),group=page.getByTestId('match-floating-controls');
   const title=page.getByRole('heading',{name:game.name,exact:true});
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
-  await expect(group).toHaveCount(1);await expect(group.getByRole('button')).toHaveCount(7);
+  await expect(group).toHaveCount(1);await expect(group.getByRole('button')).toHaveCount(8);
   await expect(page.getByText('Your turn',{exact:true})).toHaveCount(0);
   await expect(page.getByText('Game in progress',{exact:true})).toHaveCount(0);
   await expect(menu).toHaveAccessibleName('Match menu');await expect(menu).toHaveAttribute('aria-expanded','false');
@@ -89,21 +89,21 @@ test('floating history remote disables empty history, seeks frames and returns t
     const control=page.getByTestId(id);await expect(control).toHaveAccessibleName(labels[index]);await expect(control).toBeDisabled();
     await control.evaluate(node=>(node as HTMLButtonElement).click());
   }
-  await expect(page.getByText('Live board',{exact:true})).toBeVisible();
+  await expect(page.getByTestId('history-status')).toHaveText(/^Current turn|Finished$/);
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
   for(const cell of [1,4,2]){
     const target=page.getByRole('button',{name:`Cell ${cell}`,exact:true});await target.click();await expect(target).toHaveCount(0);
   }
   await expect(page.getByTestId('history-start')).toBeEnabled();await expect(page.getByTestId('history-previous')).toBeEnabled();
   await expect(page.getByTestId('history-next')).toBeDisabled();await expect(page.getByTestId('history-end')).toBeDisabled();
-  await page.getByTestId('history-start').click();await expect(page.getByText('Replay · move 0 of 3',{exact:true})).toBeVisible();
+  await page.getByTestId('history-start').click();await expect(page.getByText('Move 0 of 3',{exact:true})).toBeVisible();
   await expect(page.getByTestId('history-start')).toBeDisabled();await expect(page.getByTestId('history-previous')).toBeDisabled();
   await expect(page.getByTestId('game-stage').getByRole('img',{name:'X',exact:true})).toHaveCount(0);
-  await page.getByTestId('history-next').click();await expect(page.getByText('Replay · move 1 of 3',{exact:true})).toBeVisible();
+  await page.getByTestId('history-next').click();await expect(page.getByText('Move 1 of 3',{exact:true})).toBeVisible();
   await expect(page.getByTestId('game-stage').getByRole('img',{name:'X',exact:true})).toHaveCount(1);
-  await page.getByTestId('history-next').click();await expect(page.getByText('Replay · move 2 of 3',{exact:true})).toBeVisible();
-  await page.getByTestId('history-previous').click();await expect(page.getByText('Replay · move 1 of 3',{exact:true})).toBeVisible();
-  await page.getByTestId('history-end').click();await expect(page.getByText('Live board',{exact:true})).toBeVisible();
+  await page.getByTestId('history-next').click();await expect(page.getByText('Move 2 of 3',{exact:true})).toBeVisible();
+  await page.getByTestId('history-previous').click();await expect(page.getByText('Move 1 of 3',{exact:true})).toBeVisible();
+  await page.getByTestId('history-end').click();await expect(page.getByTestId('history-status')).toHaveText(/^Current turn|Finished$/);
   await expect(page.getByTestId('history-end')).toBeDisabled();await expect(page.getByRole('button',{name:'Cell 3',exact:true})).toBeVisible();
   const nextMove=page.getByRole('button',{name:'Cell 3',exact:true});
   await nextMove.click();await expect(nextMove).toHaveCount(0);
@@ -111,7 +111,7 @@ test('floating history remote disables empty history, seeks frames and returns t
   await page.getByTestId('history-play').click();await expect(page.getByTestId('history-play')).toHaveAccessibleName('Play history');
   await page.getByTestId('history-play').click();
   await expect(page.getByTestId('history-play')).toHaveAccessibleName('Pause history');
-  await expect(page.getByText('Live board',{exact:true})).toBeVisible({timeout:15000});
+  await expect(page.getByTestId('history-status')).toHaveText(/^Current turn|Finished$/,{timeout:15000});
   await expect(page.getByTestId('history-play')).toHaveAccessibleName('Play history');
   await expect(page.getByTestId('history-end')).toBeDisabled();await expect(page.getByRole('button',{name:'Cell 5',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:/^(?:← Previous|Next →|Live board)$/})).toHaveCount(0);

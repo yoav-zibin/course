@@ -4,13 +4,16 @@ The bug icon is available on every BuildPlay web HTML page, including admin and
 sign-in pages, and in the native Portal. It opens a manual bug or feature report.
 The Portal's persistent icon replaces the old feedback category picker and
 its game, match, user and footer entry points. The icon floats at the top left
-outside matches. When a match board is showing, it shares one floating capsule
-with the match menu and a history remote at the bottom right. The remote provides
-start, previous move, play/pause, next move and end controls, with a position
-readout. End returns to the live board, and controls are disabled when they have
-no effect. The closable menu dialog contains the game name, players, current
-turn, instructions, navigation and leaving controls. Opening it preserves the
-board's size and position. The capsule can be dragged clear of other controls.
+outside matches. Each match starts with a top row containing the bug control,
+full screen, match menu and history controls. The row reserves its own space
+above the board. Its status shows whose turn it is, when the match is finished,
+or the move number during replay. End returns to the live position, and history
+controls are disabled when they have no effect. Drag the row or use Full screen
+to free that space for the board. The floating control then shows the bug and
+Exit full screen buttons and can be dragged clear of other controls. The
+closable menu dialog contains the game name, players, current turn,
+instructions, navigation and leaving controls. Opening it preserves the
+board's size and position.
 Its position stays within the visible screen and follows the user across app
 screens and dialogs during the session. The bug icon captures the
 current screen before opening the reporting dialog. The dialog previews the

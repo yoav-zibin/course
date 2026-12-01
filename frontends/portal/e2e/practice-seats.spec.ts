@@ -145,7 +145,7 @@ test('pass-and-play replay keeps each private hand attributed to its frame viewe
   for(let frame=3;frame>=0;frame--){
     const previous=page.getByRole('button',{name:'Previous move',exact:true});
     if(isMobile)await previous.tap();else await previous.click();
-    await expect(page.getByText(`Replay · move ${frame} of 4`,{exact:true})).toBeVisible();
+    await expect(page.getByText(`Move ${frame} of 4`,{exact:true})).toBeVisible();
     await expect(page.getByText(`Your seat ${frame+1}`,{exact:true})).toBeVisible();
     await expect(page.getByText(`Hand belongs to local-player-${frame}`,{exact:true})).toBeVisible();
     await expect(page.getByRole('button',{name:'Advance',exact:true})).toHaveCount(0);
@@ -182,7 +182,7 @@ for(const count of [2,4])for(const humanSeat of [0,count-1])test(`computer pract
   expect((await savedMatch(page,id)).move_count).toBe(count);
   await reloadMatch(page,id);await ensureMatchMenuOpen(page);await expect(page.getByTestId('match-outcome')).toHaveText(humanSeat===count-1?'You won':'You lost');
   expect((await savedMatch(page,id)).players[humanSeat].kind).toBe('human');
-  await ensureMatchMenuClosed(page);await page.getByRole('button',{name:'Previous move',exact:true}).click();await expect(page.getByText(`Replay · move ${count-1} of ${count}`,{exact:true})).toBeVisible();
+  await ensureMatchMenuClosed(page);await page.getByRole('button',{name:'Previous move',exact:true}).click();await expect(page.getByText(`Move ${count-1} of ${count}`,{exact:true})).toBeVisible();
   await expect(page.getByText(`Your seat ${humanSeat+1}`,{exact:true})).toBeVisible();
   await expect(page.getByText(`Hand belongs to local-player-${humanSeat}`,{exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Advance',exact:true})).toHaveCount(0);expect((await savedMatch(page,id)).move_count).toBe(count);

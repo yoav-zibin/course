@@ -998,23 +998,32 @@
     "hi": "इस मैच का सहेजा हुआ खेल संस्करण लोड हो रहा है…",
     "ar": "جارٍ تحميل إصدار اللعبة المحفوظ لهذه المباراة…"
   },
-  "Live board": {
-    "es": "Tablero en directo",
-    "fr": "Plateau en direct",
-    "de": "Aktuelles Brett",
-    "pt": "Tabuleiro ao vivo",
-    "zh": "实时棋盘",
-    "hi": "लाइव बोर्ड",
-    "ar": "اللوحة الحالية"
+  "Full screen": {
+    "es": "Pantalla completa",
+    "fr": "Plein écran",
+    "de": "Vollbild",
+    "pt": "Tela cheia",
+    "zh": "全屏",
+    "ar": "ملء الشاشة",
+    "hi": "पूर्ण स्क्रीन"
   },
-  "Replay · move {v0} of {v1}": {
-    "es": "Repetición · jugada {v0} de {v1}",
-    "fr": "Relecture · coup {v0} sur {v1}",
-    "de": "Wiedergabe · Zug {v0} von {v1}",
-    "pt": "Repetição · jogada {v0} de {v1}",
-    "zh": "回放 · 第 {v0} 步，共 {v1} 步",
-    "hi": "रीप्ले · चाल {v0}, कुल {v1}",
-    "ar": "إعادة العرض · النقلة {v0} من {v1}"
+  "Exit full screen": {
+    "es": "Salir de pantalla completa",
+    "fr": "Quitter le plein écran",
+    "de": "Vollbild beenden",
+    "pt": "Sair da tela cheia",
+    "zh": "退出全屏",
+    "ar": "الخروج من ملء الشاشة",
+    "hi": "पूर्ण स्क्रीन से बाहर निकलें"
+  },
+  "Move {v0} of {v1}": {
+    "es": "Jugada {v0} de {v1}",
+    "fr": "Coup {v0} sur {v1}",
+    "de": "Zug {v0} von {v1}",
+    "pt": "Jogada {v0} de {v1}",
+    "zh": "第 {v0} 步，共 {v1} 步",
+    "ar": "النقلة {v0} من {v1}",
+    "hi": "चाल {v0} / {v1}"
   },
   "Pause history": {
     "es": "Pausar historial",
