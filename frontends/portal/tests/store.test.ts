@@ -529,6 +529,45 @@ for (const publicState of [false, undefined, 'true']) test(`private or unknown s
     assert.equal(restarted.getSnapshot().selectedMatch!.awaitingHandoff, true);
   } finally { restore(); }
 });
+test('the outgoing seat can read its own turn feedback before showing the pass screen', async () => {
+  browserStorage(true);
+  const fixture = {
+    ...JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json', import.meta.url), 'utf8')),
+    id: 'private-turn-feedback',
+    all_state_public: false,
+  };
+  const restore = mockedFetch(url => url.pathname.startsWith('/games/private-turn-feedback') ? fixture : undefined);
+  const runtime = testRuntime();
+  const feedback = {kind:'card_drawn', card:'7♥'};
+  const store = new PortalStore(async (...args) => {
+    const result = await runtime(...args);
+    return args[1] === 'applyMove' ? {...result,local_turn_feedback:feedback} : result;
+  });
+  try {
+    await store.bootstrap('https://local.test');
+    await store.actions.startPractice(fixture.id, {humans:2, computers:0});
+    await store.actions.submitMove({cell:0});
+    assert.deepEqual(store.actions.localTurnFeedback(), feedback);
+    assert.equal(store.actions.presentationMessage().acting_for_player_index, null);
+    assert.equal(store.actions.presentationMessage().local_play_mode, 'pass');
+    await store.actions.revealLocal();
+    assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff, true);
+
+    const restarted = new PortalStore(testRuntime());
+    await restarted.bootstrap('https://local.test');
+    assert.equal(restarted.getSnapshot().selectedMatch!.awaitingHandoff, true);
+    assert.equal(restarted.actions.localTurnFeedback(), null);
+
+    store.actions.dismissLocalTurnFeedback();
+    store.actions.dismissLocalTurnFeedback();
+    assert.equal(store.actions.localTurnFeedback(), null);
+    assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff, true);
+    await store.actions.revealLocal();
+    assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff, false);
+    assert.equal(store.actions.presentationMessage().acting_for_player_index, 1);
+  } finally { restore(); }
+});
+
 for (const gameId of ['bundled-tictactoe', 'downloaded-public']) test(`${gameId} matches with a saved pending handoff immediately allow play and history after restart`, async () => {
   browserStorage(true);
   const fixture = { ...JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json', import.meta.url), 'utf8')), id: gameId, all_state_public: true };

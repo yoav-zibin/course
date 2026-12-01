@@ -78,6 +78,25 @@ const game = {
 | `ctx.move_count` | How many moves were made so far |
 | `ctx.estimateWinChance(state, playerId, turn?)` | Platform helper: Monte-Carlo estimate of a player's chance of winning, for `playerLeft` payouts. Plays the game out from `state` with `randomMove` (up to 100 walks of up to 200 moves) and returns the fraction of walks the player wins — a walk is won when the player's final payout is the largest (ties share the win). `turn` says who may move first; without it, the first mover is discovered by trying each player. Like everything else, the estimate is deterministic for a given call |
 
+### Local turn feedback
+
+In an ongoing private pass-and-play match, `applyMove` may return
+`local_turn_feedback` when the move advances to another seat. This is a short
+receipt for the player who just moved. The Portal shows it before that player
+passes the device, then presents the regular privacy screen. The receipt is
+not saved, included in history or rendered to an online player. Supported
+values are:
+
+- `{kind: "card_drawn", card: "7♥"}` for a newly drawn card, with rank and suit.
+- `{kind: "question_answered", answer: true}` for a yes/no question.
+- `{kind: "memory_mismatch", first: 1, second: 2}` for two distinct card faces
+  in the range 1–8.
+
+Include only values the outgoing player is entitled to see. The Portal still
+uses the ordinary next-player view after the second player confirms readiness.
+Presentation reducers can read `local_play_mode` with the value `"pass"` to
+specialize that local device experience while preserving online presentation.
+
 ### Errors
 
 - The platform defines a global class `InvalidMove extends Error`.

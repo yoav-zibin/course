@@ -68,6 +68,10 @@ export function MatchStage({menuOpen=false,onCloseMenu,menuHeader,menuExtras,his
   const turns=match.turn_of_player_indices||[],yourTurn=participant&&Boolean(seat&&turns.includes(seat.player_index));
   const conflict=p.conflicts[match.id],pending=match.pending||0;
   const message=p.actions.presentationMessage();
+  const feedback = p.actions.localTurnFeedback();
+  const feedbackText = feedback?.kind === 'card_drawn' ? copyText("You drew {card}.", {card:feedback.card})
+    : feedback?.kind === 'question_answered' ? (feedback.answer ? copyText("The answer is yes.") : copyText("The answer is no."))
+    : feedback?.kind === 'memory_mismatch' ? copyText("You flipped {first} and {second}.", feedback) : null;
   const handoffNotice=match.awaitingHandoff&&p.replayIndex===null&&message
     ?matchHandoffNotice(message.view?.handoff_notice,{...game?.declarative_ui?.strings,...message.strings},message.players)
     :undefined;
@@ -117,6 +121,10 @@ export function MatchStage({menuOpen=false,onCloseMenu,menuHeader,menuExtras,his
     {waiting&&details}
     {singlePlayer&&waiting?<Card><Copy muted>{copyText('Private to your account')}</Copy>{owner&&<Button disabled={p.loading||Boolean(match.cloud_pending)||!p.network||!game?.allowed_player_counts.includes(activePlayers)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}</Card>
       :!singlePlayer&&waiting?<Card><Title small>{owner?copyText("Your lobby is ready"):copyText("Waiting for the host")}</Title><Copy muted>{owner?copyText("Share the match with a friend. Start when the required number of players has joined."):copyText("Join an open seat, then the host can start the game.")}</Copy>{owner&&!game?.allowed_player_counts.includes(match.players.length)&&<Copy small muted>{copyText("This game needs")} {game?.allowed_player_counts.join(', ')} {copyText("players.")}</Copy>}</Card>
+      :match.awaitingHandoff&&feedbackText?<Card style={{alignItems:'center',padding:40}}>
+        <Title small>{feedbackText}</Title>
+        <Button onPress={p.actions.dismissLocalTurnFeedback}>{copyText("Pass the device")}</Button>
+      </Card>
       :match.awaitingHandoff?<Card style={{alignItems:'center',padding:40}}><Title small>{copyText("Pass the device")}</Title>{handoffNotice&&<Copy>{handoffNotice}</Copy>}<Copy muted>{copyText("The next player’s board stays hidden until they are ready.")}</Copy><Button onPress={()=>run(()=>p.actions.revealLocal())}>{copyText("I’m ready")}</Button></Card>
       :game?.declarative_ui&&message?<View testID="game-stage" style={[{backgroundColor:colors.surface,width:'100%',minWidth:0},fittedBoard&&{flex:1,minHeight:0}]} onLayout={event=>{if(fittedBoard)setFrameHeight(event.nativeEvent.layout.height);}}><GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} showDestinationsAfterSelection={backgammon||chessDrag||checkersDrag} publicView={game.all_state_public===true} omitPieceId={backgammon&&hasInstructions?'help':undefined} boardPresentation={boardPresentation} frameHeight={fittedBoard?frameHeight:undefined} fillFrame={fillBoard&&backgammon} presentationHistory={p.actions.presentationHistory()} contextKey={`${p.account?.id||'visitor'}:${match.id}:${game.version}`} onMove={submit} onAnimationStateChange={history.onAnimationStateChange} onScene={history.onScene} onError={error=>{history.stopPlayback();setRendererError(error.message);reportClientIssue('game_error',error);}}/></View>
       :<Empty>{copyText("Loading the match’s saved game version…")}</Empty>}
