@@ -811,7 +811,10 @@ test('visitors load an unpublished match’s pinned package and keep it for offl
     const saved=await new AccountRepository('https://local.test').read('visitor');assert.equal(saved.responses[`/games/${game.id}/versions/7`].id,game.id);
     const before=paths.length,offline=new PortalStore(testRuntime());await offline.bootstrap('https://local.test',true);await offline.actions.selectMatch(match.id);
     assert.equal(offline.getSnapshot().game!.version,7);assert.equal(paths.length,before);
-    const packageCalls=paths.filter(path=>path===`/matches/${match.id}/game`).length;await assert.rejects(store.actions.selectGame(game.id),/Game version not found/);
+    const packageCalls=paths.filter(path=>path===`/matches/${match.id}/game`).length;
+    await store.actions.selectGame(game.id);
+    assert.equal(store.getSnapshot().selectedGameId,null);
+    assert.match(store.getSnapshot().error ?? '',/This game is unavailable/);
     assert.equal(paths.filter(path=>path===`/matches/${match.id}/game`).length,packageCalls);
   }finally{restore();}
 });
