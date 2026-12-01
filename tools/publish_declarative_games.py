@@ -314,6 +314,25 @@ def _capture_cards_event(ui, message, frame, move):
     return frame if frame and frame.get("make_move") == move else None
 
 
+def _segment_event(ui, message, frame, move):
+    """Follow the endpoints of the indicated segment."""
+    segment = move.get("segment")
+    match = next((entry for entry in message["view"]["legal"] if entry[0] == segment), None)
+    if match is None:
+        return None
+    _, start, end, _ = match
+    steps = [f"segment_from_{start}", f"segment_to_{end}"]
+    if (frame.get("local_state") or {}).get("from") is not None:
+        steps.insert(0, "clear")
+    for identifier in steps:
+        event = {"type": "tap", "id": identifier}
+        if event not in offered_events(frame["scene"]):
+            return None
+        frame = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                          frame.get("local_state"))
+    return frame if frame.get("make_move") == move else None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -346,6 +365,11 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     if isinstance(move, dict) and any(target["id"].startswith("capture_hand_")
                                      for target in frame["scene"].get("targets", ())):
         match = _capture_cards_event(ui, message, frame, move)
+        if match is not None:
+            return match
+    if isinstance(move, dict) and "segment" in move and any(
+            target["id"].startswith(("segment_from_", "segment_to_")) for target in frame["scene"].get("targets", ())):
+        match = _segment_event(ui, message, frame, move)
         if match is not None:
             return match
     likely_ids = set()
