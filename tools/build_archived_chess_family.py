@@ -24,9 +24,12 @@ LETTER_CHESS = {
 NUMERIC_CHESS = {
     "chancellor_chess": (9, 9), "circe_chess": (8, 8), "dunsanys_chess": (8, 8),
     "gothic_chess": (10, 8), "madrasi_chess": (8, 8), "minichess": (5, 5),
-    "patrol_chess": (8, 8),
+    "patrol_chess": (8, 8), "maharajah_and_the_sepoys": (8, 8), "seirawan_chess": (8, 8),
 }
-OTHER_BOARDS = {"bashni": (8, 8), "halma": (10, 10), "game_of_the_amazons": (10, 10)}
+OTHER_BOARDS = {
+    "bashni": (8, 8), "halma": (10, 10), "game_of_the_amazons": (10, 10),
+    "kharbaga": (5, 5), "terrace": (8, 8),
+}
 DRAW_CONTROLS = {"embassy_chess": "embassy", "los_alamos_chess": "los", "three_check_chess": "three"}
 GEOMETRY = {"circular_chess": "ring", "hexagonal_chess": "hex"}
 GAMES = {**DRAUGHTS, **LETTER_CHESS, **NUMERIC_CHESS, **OTHER_BOARDS}
@@ -54,6 +57,15 @@ ARROW_LABEL = ("Shoot at {square}", "Disparar a {square}", "Tirer sur {square}",
 ARROW_PROMPT = ("Choose the arrow’s target", "Elige el blanco de la flecha", "Choisissez la cible de la flèche",
                 "Wähle das Ziel des Pfeils", "Escolha o alvo da flecha", "选择射箭目标",
                 "तीर का निशाना चुनें", "اختر هدف السهم")
+SEIRAWAN_TEXT = {
+    "chess_elephant": ("Elephant", "Elefante", "Éléphant", "Elefant", "Elefante", "象", "हाथी", "فيل"),
+    "chess_hawk": ("Hawk", "Halcón", "Faucon", "Falke", "Falcão", "鹰", "बाज़", "صقر"),
+    "chess_gate": ("Deploy {piece}", "Desplegar {piece}", "Déployer {piece}", "{piece} einsetzen",
+                   "Posicionar {piece}", "部署{piece}", "{piece} उतारें", "انشر {piece}"),
+    "chess_reserves": ("Reserves · {pieces}", "Reserva · {pieces}", "Réserve · {pieces}", "Reserve · {pieces}",
+                       "Reserva · {pieces}", "后备 · {pieces}", "आरक्षित मोहरे · {pieces}", "الاحتياط · {pieces}"),
+}
+TERRACE_PALETTE = ("#606b65", "#75857c", "#8a9a85", "#a4a889", "#bbba94", "#c6bd9a", "#d6c9a4", "#e2d4ae")
 RESIGN = ("Confirm resignation", "Confirmar abandono", "Confirmer l’abandon", "Aufgabe bestätigen", "Confirmar desistência", "确认认输", "हार मानने की पुष्टि करें", "أكّد الاستسلام")
 CHESS_INSTRUCTIONS = (
     "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
@@ -81,6 +93,10 @@ def rebuild(kind, package, source, assets):
     columns, rows = GAMES[kind]
     mode = ("draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else
             "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
+    if kind == "kharbaga":
+        mode = "lattice"
+    elif kind == "terrace":
+        mode = "terrace"
     geometry = GEOMETRY.get(kind)
     unit = 39 if geometry == "ring" else min(72, 552 // columns)
     board_width = 552 if geometry == "ring" else columns * unit
@@ -89,7 +105,7 @@ def rebuild(kind, package, source, assets):
     tables = [{"x": 25, "y": 95}]
     if kind == "alice_chess":
         tables.append({"x": 25, "y": 95 + rows * unit + 57})
-    height = tables[-1]["y"] + board_height + 56
+    height = tables[-1]["y"] + board_height + (80 if kind == "seirawan_chess" else 56)
     colors = ("#e1be91", "#73515b") if mode == "draughts" else ("#dbc6a4", "#526c6b")
     if mode == "amazons":
         colors = ("#dccaa2", "#527767")
@@ -98,9 +114,10 @@ def rebuild(kind, package, source, assets):
     boards = [
         {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
          "color": "#26313b", "line_color": "#26313b"},
-        *({"id": f"board_{i}", "kind": "free" if geometry else "grid", **table,
+        *({"id": f"board_{i}", "kind": "free" if geometry or mode in {"lattice", "terrace"} else "grid", **table,
            "width": board_width, "height": board_height,
-           **({"color": "#26313b", "line_color": "#26313b"} if geometry else
+           **({"color": "#26313b", "line_color": "#26313b"} if geometry or mode == "terrace" else
+              {"color": "#c6ab83", "line_color": "#735e54"} if mode == "lattice" else
               {"rows": rows, "columns": columns, "color": colors[0], "alternate_color": colors[1],
                "line_color": "#405150"})} for i, table in enumerate(tables)),
     ]
@@ -115,6 +132,11 @@ def rebuild(kind, package, source, assets):
         "black_fairy": piece("circle", unit * 0.72, "#2d3042", "#f8e3b2"),
         "chess_piece": {"shape": "image", "width": unit * 0.92, "height": unit * 0.92},
     }
+    if mode == "terrace":
+        types.update({f"terrace_{i}": piece("rect", unit, color) for i, color in enumerate(TERRACE_PALETTE)})
+        for prefix, color, outline in (("ivory", "#f9e5b8", "#443b45"), ("slate", "#34434f", "#f3dcaa")):
+            types.update({f"{prefix}_{size}": piece("circle", unit * (0.30 + size * 0.12), color, outline)
+                          for size in range(1, 5)})
     selector = package["declarative_ui"]["strings"]
     retained = sorted(key for key in selector if kind in DRAW_CONTROLS or key.startswith("server_") or key == "title")
     instructions = DRAUGHTS_INSTRUCTIONS if mode in {"draughts", "tower", "runners"} else CHESS_INSTRUCTIONS
@@ -128,6 +150,8 @@ def rebuild(kind, package, source, assets):
             strings["chess_resign_confirm"] = RESIGN[i]
         if mode == "amazons":
             strings.update(arrow_target=ARROW_LABEL[i], arrow_prompt=ARROW_PROMPT[i])
+        if kind == "seirawan_chess":
+            strings.update({key: words[i] for key, words in SEIRAWAN_TEXT.items()})
         if loc == "en":
             source_strings = strings
         else:
@@ -136,6 +160,8 @@ def rebuild(kind, package, source, assets):
     package["ui_instructions"] = instructions[0]
     settings = {"mode": mode, "columns": columns, "rows": rows, "unit": unit,
                 "reverseRanks": mode == "letters", "tables": tables, "height": height}
+    if kind == "seirawan_chess":
+        settings["reserves"] = True
     if geometry:
         settings["geometry"] = geometry
         shape = "circle" if geometry == "ring" else "hex"

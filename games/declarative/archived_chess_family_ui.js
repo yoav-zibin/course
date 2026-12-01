@@ -77,6 +77,9 @@ const gameUI = {
     const coordinate = point => geometry === 'ring' ? `${String.fromCharCode(97 + Math.floor(point / 4))}${1 + point % 4}` :
       String.fromCharCode(97 + point % columns) +
         (reverseRanks ? Math.floor(point / columns) + 1 : rows - Math.floor(point / columns));
+    const numericSymbols = BOARD.reserves ? '.PNBRQKEH' : '.PNBRQKCAM';
+    const canDeploy = view.reserves?.[seat];
+    const reserveName = gate => text(gate === 7 ? 'chess_elephant' : 'chess_hawk');
     const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);
     const winnerName = state.players?.[winner]?.name;
     const turn = state.turn_of_player_indices?.[0];
@@ -89,6 +92,10 @@ const gameUI = {
       label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 54);
     }
 
+    if (BOARD.reserves && canDeploy) {
+      const names = [7, 8].filter(gate => canDeploy & (1 << (gate - 7))).map(reserveName);
+      label('reserves', text('chess_reserves', {pieces: names.join(' · ')}), 22, height - 40, 17);
+    }
     const sourceCells = tables.map((_, board) => new Set(boardMoves.filter(move => boardFor(move) === board)
       .map(move => pathFor(move)[0])));
     const routes = local.path.length ? matching(local.board, local.path) : [];
@@ -108,6 +115,26 @@ const gameUI = {
         label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),
           table.y + row * unit + unit / 2 - 7, 14);
       }
+      if (mode === 'lattice') {
+        const line = (from, to) => {
+          const points = [from, to].map(index => {
+            const pos = position(index);
+            return {x: table.x + pos.x, y: table.y + pos.y};
+          });
+          scene.paths.push({id: `lattice_${from}_${to}`, color: '#705342', width: 2, points});
+        };
+        for (let i = 0; i < rows; i++) {
+          line(i * columns, i * columns + columns - 1);
+          line(i, (rows - 1) * columns + i);
+        }
+        for (let r = 0; r < rows - 1; r++) {
+          for (let c = 0; c < columns - 1; c++) {
+            const from = r * columns + c;
+            line(from, from + columns + 1);
+            line(from + 1, from + columns);
+          }
+        }
+      }
       for (const [point, original] of boardState.entries()) {
         const aiming = mode === 'amazons' && local.path.length === 2;
         const value = aiming && point === local.path[0] ? 0 :
@@ -118,6 +145,13 @@ const gameUI = {
           const tone = geometry === 'hex' ? (point % columns + 2 * Math.floor(point / columns)) % 3 :
             (point + Math.floor(point / 4)) % 2;
           piece(`surface_${point}`, 'surface_' + tone, board, pos);
+        }
+        if (mode === 'terrace') {
+          const row = Math.floor(point / columns), col = point % columns;
+          const level = 7 - Math.min(Math.max(col, 7 - row), Math.max(7 - col, row));
+          piece(`terrace_${point}`, 'terrace_' + level, board, pos);
+          label(`level_${point}`, String(level), table.x + pos.x - unit * .42,
+            table.y + pos.y - unit * .43, 13, '#243038');
         }
         const destination = selectedBoard && destinationCells.has(point);
         const source = sourceCells[boardIndex].has(point) && local.path.length < 2;
@@ -135,11 +169,15 @@ const gameUI = {
             if (value === 3) piece(`block_${point}`, 'arrow_block', board, pos, {text: '×'});
             else piece(`queen_${aiming && point === local.path[1] ? local.path[0] : point}`,
               'chess_piece', board, pos, {asset: value === 1 ? 'white_5' : 'black_5'});
-          } else if (mode === 'draughts') {
+          } else if (mode === 'terrace') {
+            const royal = value % 10 === 5;
+            piece(`man_${point}`, (value < 20 ? 'ivory_' : 'slate_') + (royal ? 1 : value % 10),
+              board, pos, royal ? {text: 'T'} : {});
+          } else if (mode === 'draughts' || mode === 'lattice') {
             piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,
               value % 2 === 0 ? {text: '◆'} : {});
           } else {
-            const token = mode === 'numeric' ? '.PNBRQKCA'[Math.abs(value)] : value.toUpperCase();
+            const token = mode === 'numeric' ? numericSymbols[Math.abs(value)] : value.toUpperCase();
             const white = mode === 'numeric' ? value > 0 : value === token;
             const color = white ? 'white' : 'black';
             const standard = '.PNBRQK'.indexOf(token);
@@ -165,7 +203,9 @@ const gameUI = {
       for (const [i, move] of complete.entries()) {
         const code = move.promo || (typeof move.promote === 'string' ? move.promote :
           move.promote ? '.PNBRQKCA'[move.promote] : '');
-        control(`choose_${i}`, code ? text('chess_promote', {piece: code}) : text('chess_play'));
+        const choice = move.gate ? text('chess_gate', {piece: reserveName(move.gate)}) :
+          code ? text('chess_promote', {piece: code}) : text('chess_play');
+        control(`choose_${i}`, choice);
       }
       if (destinationCells.size) label('continue', text(mode === 'amazons' ? 'arrow_prompt' : 'chess_continue'), 22, height - 29, 18);
     }
