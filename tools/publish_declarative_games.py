@@ -48,14 +48,21 @@ def ui_message(logic, result, ctx, seat, seed):
     }
 
 
-def offered_events(scene):
+def offered_events(scene, move=None):
     """Every event a player can send from this scene, including rotate/flip tools."""
     pieces = [piece for piece in scene.get("pieces", []) if not piece.get("hidden")]
     events = [{"type": "drop", "id": p["id"], "piece_id": p["id"], "target_id": target}
               for p in pieces for target in p.get("move_targets", [])]
     events += [{"type": "tap", "id": item["id"]}
-               for group in ("controls", "targets") for item in scene.get(group, [])
-               if not item.get("disabled")]
+               for item in scene.get("targets", []) if not item.get("disabled")]
+    events += [{"type": "tap", "id": control["id"]}
+               for control in scene.get("controls", [])
+               if control.get("kind", "button") == "button" and not control.get("disabled")]
+    if isinstance(move, dict):
+        events += [{"type": "change", "id": control["id"], "value": move[control["id"]]}
+                   for control in scene.get("controls", [])
+                   if control.get("kind") == "text" and not control.get("disabled")
+                   and isinstance(move.get(control["id"]), str)]
     events += [{"type": "tap", "id": item["id"]} for item in pieces
                if "tap" in item.get("actions", [])]
     for piece in pieces:
@@ -255,7 +262,7 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     while frontier:
         frontier.sort(key=lambda item: item[0])
         _, path, current = frontier.pop(0)
-        events = sorted(offered_events(current["scene"]), key=relevance)
+        events = sorted(offered_events(current["scene"], move), key=relevance)
         for event in events:
             if calls >= budget:
                 break
