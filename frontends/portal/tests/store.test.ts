@@ -718,12 +718,52 @@ test('opening a game URL synchronously detaches the restored match before its pa
     const restarted = new PortalStore(testRuntime()); await restarted.bootstrap('https://local.test'); assert.equal(restarted.getSnapshot().selectedMatch, null);
   } finally { restore(); }
 });
-test('failed game-package fetch cannot pair an old match with a newly selected game', async () => {
+test('an unavailable game link returns to the catalog after detaching an old match', async () => {
   browserStorage(true); const restore = mockedFetch(url => { if (url.pathname === '/games/missing') throw new ApiError(404, 'Game not found'); });
   try {
     const store = new PortalStore(testRuntime()); await store.bootstrap('https://local.test'); await store.actions.startPractice('bundled-tictactoe', { humans: 2, computers: 0 });
-    await assert.rejects(store.actions.selectGame('missing'), /Game not found/);
-    assert.equal(store.getSnapshot().selectedMatch, null); assert.equal(store.getSnapshot().game, null); assert.equal(store.getSnapshot().selectedGameId, 'missing'); assert.equal(store.getSnapshot().history, null); assert.equal((await new AccountRepository('https://local.test').read('visitor')).selectedId, null);
+    await store.actions.selectGame('missing');
+    const snapshot = store.getSnapshot();
+    assert.match(snapshot.error ?? '', /This game is unavailable/);
+    assert.equal(snapshot.selectedMatch, null); assert.equal(snapshot.game, null); assert.equal(snapshot.selectedGameId, null); assert.equal(snapshot.history, null); assert.equal((await new AccountRepository('https://local.test').read('visitor')).selectedId, null);
+  } finally { restore(); }
+});
+test('a missing version of a remembered match cannot block cold-start readiness', async () => {
+  browserStorage();
+  const base = 'https://local.test', repository = new AccountRepository(base);
+  const match = {id:'remembered',game_id:'withdrawn',game_version:4,players:[],status:'ongoing',move_count:0};
+  const packagePath = '/games/withdrawn/versions/4';
+  await repository.mutate('visitor', data => {
+    data.selectedId = match.id;
+    data.responses['/matches/remembered'] = match;
+    data.responses[packagePath] = {id:'withdrawn',version:4};
+  });
+  let available = false;
+  const source = JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json',import.meta.url),'utf8'));
+  const catalog = [{id:'another-game',name:'Another game',version:1}];
+  const restore = mockedFetch(url => {
+    if(url.pathname === '/matches/remembered') return match;
+    if(url.pathname === packagePath || url.pathname === '/matches/remembered/game') {
+      if(available) return {...source,id:'withdrawn',version:4};
+      throw new ApiError(404,'game version not found');
+    }
+    if(url.pathname === '/games') return catalog;
+  });
+  try {
+    const store = new PortalStore(testRuntime());
+    await store.bootstrap(base);
+    const snapshot = store.getSnapshot();
+    assert.equal(snapshot.ready,true);
+    assert.equal(snapshot.account,null);
+    assert.equal(snapshot.selectedMatch,null);
+    assert.equal(snapshot.selectedGameId,null);
+    assert.deepEqual(snapshot.games.map(game => game.id),['another-game']);
+    assert.match(snapshot.error ?? '', /This game is unavailable/);
+    assert.deepEqual((await repository.read('visitor')).responses['/matches/remembered'],match);
+    available = true;
+    await store.actions.selectMatch(match.id);
+    assert.equal(store.getSnapshot().game?.version,4);
+    assert.equal(store.getSnapshot().error,null);
   } finally { restore(); }
 });
 test('match polling reuses prepared artwork until the pinned game version changes',async()=>{

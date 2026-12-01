@@ -312,7 +312,7 @@ export default function App() {
   const p=usePortal();
   const history=useMatchHistory(p);
   const [menuMatch,setMenuMatch]=useState<string|null>(null);
-  const boardVisible=Boolean(p.selectedMatch&&p.selectedMatch.status!=='waiting_for_players');
+  const boardVisible=Boolean(p.ready&&p.selectedMatch&&p.selectedMatch.status!=='waiting_for_players');
   const matchKey=JSON.stringify([p.baseUrl,p.account?.id,p.selectedMatch?.id]);
   const matchMenuOpen=boardVisible&&menuMatch===matchKey;
   useEffect(()=>{setMenuMatch(null);},[p.baseUrl,p.account?.id,p.selectedMatch?.id]);

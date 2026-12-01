@@ -480,8 +480,8 @@ export class PortalStore {
           // The stored package is the author's original. Restore through the
           // same presentation repair as an explicit open before mounting SVG.
           if (this.exactPackage(match.game_id,match.game_version)) {
-            const game=await this.pinnedGame(match.game_id,match.game_version,match.localMode?undefined:match.id);
-            guard();if(token===this.selection)this.patch({game});
+            const game=await this.loadSelectedGame(token,match.game_id,match.game_version,match.localMode?undefined:match.id);
+            guard();if(game&&token===this.selection)this.patch({game});
           }
         }
       }
@@ -667,7 +667,9 @@ export class PortalStore {
     else match = await this.read(`/matches/${encodeURIComponent(selected.id)}`);
     await this.reloadData();guard(); if (token !== this.selection || removedSavedMatch(this.data,selected.id)) return;
     this.patch({ selectedMatch: this.decorate(match) });
-    const game = await this.pinnedGame(match.game_id, match.game_version,match.localMode?undefined:match.id); await this.reloadData();guard(); if (token !== this.selection || removedSavedMatch(this.data,selected.id)) return;
+    const game = await this.loadSelectedGame(token,match.game_id,match.game_version,match.localMode?undefined:match.id);
+    if (!game) return;
+    await this.reloadData();guard(); if (token !== this.selection || removedSavedMatch(this.data,selected.id)) return;
     this.patch({ game, selectedGameId: game.id }); await this.loadProfiles().catch(() => {}); guard(); if (token !== this.selection) return;
     await this.recoverPresentation(match, selected).catch(() => {});
     if (match.status !== selected.status || match.token_pot !== selected.token_pot || !equal(match.token_payouts, selected.token_payouts)) await this.refreshProfile().catch(() => {});
@@ -688,6 +690,20 @@ export class PortalStore {
     }).finally(()=>this.pendingPackages.delete(key));
     this.pendingPackages.set(key,pending);
     return pending;
+  }
+  private async loadSelectedGame(token: number, id: string, version?: number, matchId?: string, prefetched?: Promise<Game|undefined>): Promise<Game|undefined> {
+    const guard = this.capture();
+    try {
+      return await this.pinnedGame(id,version,matchId,prefetched);
+    } catch (error) {
+      if (!(error instanceof ApiError) || error.status !== 404) throw error;
+      guard();
+      if (token === this.selection) {
+        this.clearGame();
+        this.patch({error:copyText('This game is unavailable. Open it again to retry, or choose another game.')});
+      }
+      return undefined;
+    }
   }
   private async loadPinnedGame(id: string, version?: number, matchId?: string, prefetched?:Promise<Game|undefined>): Promise<Game> {
     if (id === bundled.id) return localizeGame(bundled as Game);
@@ -752,7 +768,7 @@ export class PortalStore {
     try { await this.repository.mutate(owner, data => { guard(); if (token === this.selection) data.selectedId = null; },{optionalCache:true}); }
     catch (error) { guard(); reportCacheFailure('selection',error); }
     guard(); if (token !== this.selection) return;
-    const game = await this.pinnedGame(id); guard(); if (token === this.selection) this.patch({ selectedGameId: id, game }); return game;
+    const game = await this.loadSelectedGame(token,id); guard(); if (game && token === this.selection) this.patch({ selectedGameId: id, game }); return game;
   }
   private async rememberAttribution(url:string){const target=playerLink(url,this.state.baseUrl);this.requestedLink=target&&(target.kind==='match'||target.kind==='invite')?{kind:target.kind,id:target.id}:null;await rememberUrlAttribution(url,this.state.baseUrl,this.state.accounts);}
   async openInvite(token: string) {
@@ -803,7 +819,9 @@ export class PortalStore {
     guard(); if (token !== this.selection) return;
     this.patch({ selectedMatch: this.decorate(match), game: packageMatches ? this.state.game : null, selectedGameId: match.game_id, replayIndex: null, history: null });
     this.repository.protectGame(this.identity(),match.game_id,match.game_version);
-    const game = await this.pinnedGame(match.game_id, match.game_version,match.localMode?undefined:match.id,prefetched); await this.reloadData();guard(); if (token !== this.selection || removedSavedMatch(this.data,id)) return;
+    const game = await this.loadSelectedGame(token,match.game_id,match.game_version,match.localMode?undefined:match.id,prefetched);
+    if (!game) return;
+    await this.reloadData();guard(); if (token !== this.selection || removedSavedMatch(this.data,id)) return;
     this.patch({ game, selectedGameId: game.id });
     await this.loadProfiles().catch(() => {});
     if (token === this.selection) await this.recoverPresentation(match).catch(() => {});

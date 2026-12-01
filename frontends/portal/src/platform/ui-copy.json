@@ -1520,6 +1520,15 @@
     "hi": "प्रस्ताव भेजें",
     "ar": "إرسال الاقتراح"
   },
+  "This game is unavailable. Open it again to retry, or choose another game.": {
+    "es": "Este juego no está disponible. Ábrelo de nuevo para reintentar o elige otro juego.",
+    "fr": "Ce jeu est indisponible. Ouvrez-le à nouveau pour réessayer ou choisissez un autre jeu.",
+    "de": "Dieses Spiel ist nicht verfügbar. Öffne es erneut oder wähle ein anderes Spiel.",
+    "pt": "Este jogo não está disponível. Abra-o novamente para tentar de novo ou escolha outro jogo.",
+    "zh": "此游戏暂不可用。请重新打开以重试，或选择其他游戏。",
+    "hi": "यह गेम उपलब्ध नहीं है। फिर से कोशिश करने के लिए इसे दोबारा खोलें या कोई दूसरा गेम चुनें।",
+    "ar": "هذه اللعبة غير متاحة. افتحها مجددًا لإعادة المحاولة أو اختر لعبة أخرى."
+  },
   "Loading game…": {
     "es": "Cargando el juego…",
     "fr": "Chargement du jeu…",
