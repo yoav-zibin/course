@@ -342,6 +342,9 @@ def _marked_items_event(ui, message, frame, move):
     elif (isinstance(move.get("guess"), list)
           and {"type": "tap", "id": "guess_mode"} in available):
         ids = ["guess_mode", *(f"guess_cell_{item}" for item in move["guess"]), "confirm_guess"]
+    elif (isinstance(move.get("cards"), list)
+          and any(event["id"].startswith("set_card_") for event in available)):
+        ids = [*(f"set_card_{item}" for item in move["cards"]), "claim"]
     else:
         return None
     for ident in ids:
@@ -361,7 +364,7 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     best-first search over distinct local states. Events whose IDs mention the
     move's values are tried first; the reducer must still emit the exact move.
     """
-    if isinstance(move, dict) and ("recall" in move or isinstance(move.get("guess"), list)):
+    if isinstance(move, dict) and any(isinstance(move.get(key), list) for key in ("recall", "guess", "cards")):
         result = _marked_items_event(ui, message, frame, move)
         if result is not None:
             return result

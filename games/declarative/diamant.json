@@ -1,0 +1,1742 @@
+{
+  "name": "Diamant",
+  "description": "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.",
+  "language": "en",
+  "allowed_player_counts": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.",
+  "ui_instructions": "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "carry": [
+            0,
+            0,
+            0
+          ],
+          "claimed": 0,
+          "decisions": [
+            0,
+            -1,
+            -1
+          ],
+          "deck": [
+            5,
+            17,
+            13,
+            -3,
+            -4,
+            2,
+            9,
+            15,
+            -5,
+            -1,
+            -5,
+            4,
+            -1,
+            -2,
+            5,
+            11,
+            7,
+            -3,
+            -5,
+            -3,
+            3,
+            14,
+            -4,
+            -4,
+            -2,
+            7,
+            1,
+            -2,
+            11,
+            -1
+          ],
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 0,
+          "path": [
+            0
+          ],
+          "relicCount": 1,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "seat": 1,
+          "trailRelics": 1,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "carry": [
+            0,
+            0,
+            0
+          ],
+          "claimed": 0,
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 0,
+          "path": [
+            0
+          ],
+          "relicCount": 1,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            -1,
+            -1
+          ],
+          "seat": 1,
+          "trailRelics": 1,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "carry": [
+            0,
+            0,
+            0
+          ],
+          "claimed": 0,
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 0,
+          "path": [
+            0
+          ],
+          "relicCount": 1,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 0,
+          "scores": [
+            -1,
+            0,
+            -1
+          ],
+          "seat": 1,
+          "trailRelics": 1,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "leave": false
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "carry": [
+            0,
+            0,
+            0
+          ],
+          "claimed": 0,
+          "decisions": [
+            -1,
+            -1,
+            -1
+          ],
+          "deck": [
+            5,
+            17,
+            13,
+            -3,
+            -4,
+            2,
+            9,
+            15,
+            -5,
+            -1,
+            -5,
+            4,
+            -1,
+            -2,
+            5,
+            11,
+            7,
+            -3,
+            -5,
+            -3,
+            3,
+            14,
+            -4,
+            -4,
+            -2,
+            7,
+            1,
+            -2,
+            11,
+            -1
+          ],
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 0,
+          "path": [
+            0
+          ],
+          "relicCount": 1,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            0,
+            0
+          ],
+          "seat": 0,
+          "trailRelics": 1,
+          "winners": []
+        },
+        "view_of_mover": {
+          "carry": [
+            0,
+            0,
+            0
+          ],
+          "claimed": 0,
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 0,
+          "path": [
+            0
+          ],
+          "relicCount": 1,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 0,
+          "scores": [
+            0,
+            -1,
+            -1
+          ],
+          "seat": 0,
+          "trailRelics": 1,
+          "winners": []
+        },
+        "view_of_other": {
+          "carry": [
+            0,
+            0,
+            0
+          ],
+          "claimed": 0,
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 0,
+          "path": [
+            0
+          ],
+          "relicCount": 1,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 0,
+          "scores": [
+            -1,
+            0,
+            -1
+          ],
+          "seat": 0,
+          "trailRelics": 1,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 30,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "carry": [
+            3,
+            3,
+            3
+          ],
+          "claimed": 0,
+          "decisions": [
+            0,
+            -1,
+            -1
+          ],
+          "deck": [
+            5,
+            15,
+            -4,
+            13,
+            2,
+            9,
+            11,
+            -1,
+            11,
+            -3,
+            17,
+            -5,
+            0,
+            -3,
+            -1,
+            0,
+            4,
+            -5,
+            0,
+            -5,
+            7,
+            -2,
+            3,
+            1,
+            -2,
+            14,
+            -3,
+            -1,
+            -4
+          ],
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 3,
+          "path": [
+            -2,
+            7,
+            5,
+            -4
+          ],
+          "relicCount": 3,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 2,
+          "scores": [
+            13,
+            13,
+            13
+          ],
+          "seat": 1,
+          "trailRelics": 0,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "carry": [
+            3,
+            3,
+            3
+          ],
+          "claimed": 0,
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 3,
+          "path": [
+            -2,
+            7,
+            5,
+            -4
+          ],
+          "relicCount": 3,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 2,
+          "scores": [
+            13,
+            -1,
+            -1
+          ],
+          "seat": 1,
+          "trailRelics": 0,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "carry": [
+            3,
+            3,
+            3
+          ],
+          "claimed": 0,
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 3,
+          "path": [
+            -2,
+            7,
+            5,
+            -4
+          ],
+          "relicCount": 3,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 2,
+          "scores": [
+            -1,
+            13,
+            -1
+          ],
+          "seat": 1,
+          "trailRelics": 0,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "leave": false
+        },
+        "name": "intermediate move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "carry": [
+            3,
+            3,
+            3
+          ],
+          "claimed": 0,
+          "decisions": [
+            -1,
+            -1,
+            -1
+          ],
+          "deck": [
+            5,
+            15,
+            -4,
+            13,
+            2,
+            9,
+            11,
+            -1,
+            11,
+            -3,
+            17,
+            -5,
+            0,
+            -3,
+            -1,
+            0,
+            4,
+            -5,
+            0,
+            -5,
+            7,
+            -2,
+            3,
+            1,
+            -2,
+            14,
+            -3,
+            -1,
+            -4
+          ],
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 3,
+          "path": [
+            -2,
+            7,
+            5,
+            -4
+          ],
+          "relicCount": 3,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 2,
+          "scores": [
+            13,
+            13,
+            13
+          ],
+          "seat": 0,
+          "trailRelics": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "carry": [
+            3,
+            3,
+            3
+          ],
+          "claimed": 0,
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 3,
+          "path": [
+            -2,
+            7,
+            5,
+            -4
+          ],
+          "relicCount": 3,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 2,
+          "scores": [
+            13,
+            -1,
+            -1
+          ],
+          "seat": 0,
+          "trailRelics": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "carry": [
+            3,
+            3,
+            3
+          ],
+          "claimed": 0,
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 3,
+          "path": [
+            -2,
+            7,
+            5,
+            -4
+          ],
+          "relicCount": 3,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 2,
+          "scores": [
+            -1,
+            13,
+            -1
+          ],
+          "seat": 0,
+          "trailRelics": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 59,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0,
+          "u3": 0
+        },
+        "expected_state": {
+          "carry": [
+            0,
+            0,
+            0
+          ],
+          "claimed": 0,
+          "decisions": [
+            1,
+            1,
+            1
+          ],
+          "deck": [
+            5,
+            2,
+            0,
+            4,
+            -5,
+            -4,
+            -1,
+            5,
+            -5,
+            0,
+            -1,
+            15,
+            -3,
+            -4,
+            1,
+            0,
+            -1,
+            11,
+            -3,
+            -2,
+            14,
+            17,
+            3,
+            13,
+            0,
+            0,
+            -2,
+            -3,
+            -5,
+            7,
+            -2,
+            9
+          ],
+          "explorers": [],
+          "loose": 0,
+          "path": [
+            -4,
+            11,
+            7
+          ],
+          "relicCount": 5,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 5,
+          "scores": [
+            39,
+            39,
+            39
+          ],
+          "seat": 2,
+          "trailRelics": 0,
+          "winners": [
+            0,
+            1,
+            2
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "carry": [
+            0,
+            0,
+            0
+          ],
+          "claimed": 0,
+          "explorers": [],
+          "loose": 0,
+          "path": [
+            -4,
+            11,
+            7
+          ],
+          "relicCount": 5,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 5,
+          "scores": [
+            39,
+            39,
+            39
+          ],
+          "seat": 2,
+          "trailRelics": 0,
+          "winners": [
+            0,
+            1,
+            2
+          ]
+        },
+        "expected_view_of_other": {
+          "carry": [
+            0,
+            0,
+            0
+          ],
+          "claimed": 0,
+          "explorers": [],
+          "loose": 0,
+          "path": [
+            -4,
+            11,
+            7
+          ],
+          "relicCount": 5,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 5,
+          "scores": [
+            39,
+            39,
+            39
+          ],
+          "seat": 2,
+          "trailRelics": 0,
+          "winners": [
+            0,
+            1,
+            2
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "leave": true
+        },
+        "name": "terminal move",
+        "other_player_id": "u1",
+        "player_id": "u3",
+        "state": {
+          "carry": [
+            5,
+            5,
+            5
+          ],
+          "claimed": 0,
+          "decisions": [
+            1,
+            1,
+            -1
+          ],
+          "deck": [
+            5,
+            2,
+            0,
+            4,
+            -5,
+            -4,
+            -1,
+            5,
+            -5,
+            0,
+            -1,
+            15,
+            -3,
+            -4,
+            1,
+            0,
+            -1,
+            11,
+            -3,
+            -2,
+            14,
+            17,
+            3,
+            13,
+            0,
+            0,
+            -2,
+            -3,
+            -5,
+            7,
+            -2,
+            9
+          ],
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 3,
+          "path": [
+            -4,
+            11,
+            7
+          ],
+          "relicCount": 5,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 4,
+          "scores": [
+            33,
+            33,
+            33
+          ],
+          "seat": 2,
+          "trailRelics": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "carry": [
+            5,
+            5,
+            5
+          ],
+          "claimed": 0,
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 3,
+          "path": [
+            -4,
+            11,
+            7
+          ],
+          "relicCount": 5,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 4,
+          "scores": [
+            -1,
+            -1,
+            33
+          ],
+          "seat": 2,
+          "trailRelics": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "carry": [
+            5,
+            5,
+            5
+          ],
+          "claimed": 0,
+          "explorers": [
+            0,
+            1,
+            2
+          ],
+          "loose": 3,
+          "path": [
+            -4,
+            11,
+            7
+          ],
+          "relicCount": 5,
+          "removed": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "round": 4,
+          "scores": [
+            33,
+            -1,
+            -1
+          ],
+          "seat": 2,
+          "trailRelics": 0,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "draw"
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "leave": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "leave"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "carry": {
+          "items": {
+            "maximum": 130,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "claimed": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "decisions": {
+          "items": {
+            "maximum": 1,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "deck": {
+          "items": {
+            "maximum": 17,
+            "minimum": -5,
+            "type": "integer"
+          },
+          "maxItems": 35,
+          "type": "array"
+        },
+        "explorers": {
+          "items": {
+            "maximum": 7,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "loose": {
+          "maximum": 130,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "items": {
+            "maximum": 17,
+            "minimum": -5,
+            "type": "integer"
+          },
+          "maxItems": 35,
+          "type": "array"
+        },
+        "relicCount": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "removed": {
+          "items": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "round": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scores": {
+          "items": {
+            "maximum": 700,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "trailRelics": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 7,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "secure_deck": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "round",
+        "seat",
+        "scores",
+        "removed",
+        "relicCount",
+        "claimed",
+        "winners",
+        "explorers",
+        "path",
+        "loose",
+        "trailRelics",
+        "carry",
+        "deck",
+        "decisions"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "carry": {
+          "items": {
+            "maximum": 130,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "claimed": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "explorers": {
+          "items": {
+            "maximum": 7,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "loose": {
+          "maximum": 130,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "items": {
+            "maximum": 17,
+            "minimum": -5,
+            "type": "integer"
+          },
+          "maxItems": 35,
+          "type": "array"
+        },
+        "relicCount": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "removed": {
+          "items": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "round": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scores": {
+          "items": {
+            "maximum": 700,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "trailRelics": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 7,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "type": "array"
+        }
+      },
+      "required": [
+        "round",
+        "seat",
+        "scores",
+        "removed",
+        "relicCount",
+        "claimed",
+        "winners",
+        "explorers",
+        "path",
+        "loose",
+        "trailRelics",
+        "carry"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.</p>",
+    "text": "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "server_code": "const treasures=[1,2,3,4,5,5,7,7,9,11,11,13,14,15,17];\nfunction deckFor(removed,relicCount,round,players,random){\n  const deck=[...treasures,...Array.from({length:5},(_,i)=>Array(3-removed[i]).fill(-i-1)).flat(),...Array(relicCount).fill(0)];\n  let seed=2166136261^round;\n  for(const p of players)for(const c of p.id)seed=Math.imul(seed^c.charCodeAt(0),16777619);\n  for(let i=deck.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=random ? Math.floor(random()*(i+1)) : seed%(i+1);[deck[i],deck[j]]=[deck[j],deck[i]];}\n  return deck;\n}\nfunction payout(s,ctx){\n  const high=Math.max(...s.scores);\n  const winners=s.scores.flatMap((score,i)=>score===high?[i]:[]);\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const eligible=humans.filter(p=>winners.includes(ctx.players.indexOf(p)));\n  const paid=eligible.length?eligible:humans;\n  return {state:{...s,winners},turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n}\nfunction enter(s,ctx){\n  const n=ctx.players.length;\n  if(s.round===5)return payout(s,ctx);\n  const explorers=ctx.players.map((_,i)=>i);\n  const removed=s.removed;\n  const relicCount=s.relicCount+1;\n  const deck=deckFor(removed,relicCount,s.round,ctx.players,s.secure_deck ? ctx.random.bind(ctx) : null);\n  return reveal({...s,explorers,deck,seat:s.round%n,path:[],loose:0,trailRelics:0,\n    relicCount,carry:explorers.map(()=>0),decisions:explorers.map(()=>-1)},ctx);\n}\nfunction reveal(s,ctx){\n  if(!s.deck.length){\n    const scores=s.scores.map((score,i)=>score+s.carry[i]);\n    return enter({...s,scores,round:s.round+1},ctx);\n  }\n  const card=s.deck[0];\n  const path=[...s.path,card], deck=s.deck.slice(1);\n  const next={...s,path,deck};\n  if(card<0&&s.path.includes(card)){\n    const removed=[...s.removed];\n    removed[-card-1]++;\n    return enter({...next,removed,round:s.round+1},ctx);\n  }\n  if(card>0){\n    const share=Math.floor(card/s.explorers.length);\n    next.loose+=card%s.explorers.length;\n    next.carry=s.carry.map((amount,i)=>s.explorers.includes(i)?amount+share:amount);\n  }\n  if(card===0)next.trailRelics++;\n  return {state:next,turn:[ctx.players[next.seat].id]};\n}\nconst game={\n  newMatch(ctx){\n    return enter({secure_deck:true,round:0,scores:ctx.players.map(()=>0),removed:[0,0,0,0,0],relicCount:0,claimed:0,winners:[]},ctx);\n  },\n  applyMove(s,id,m,ctx){\n    if(s.winners.length||ctx.players[s.seat].id!==id||!m||Object.keys(m).length!==1||\n      (m.leave!==true&&m.leave!==false))throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const decisions=[...s.decisions];\n    decisions[s.seat]=Number(m.leave);\n    const next={...s,decisions};\n    const waiting=s.explorers.filter(i=>decisions[i]===-1);\n    if(waiting.length){\n      next.seat=waiting[0];\n      return {state:next,turn:[ctx.players[next.seat].id]};\n    }\n    const leaving=s.explorers.filter(i=>decisions[i]===1);\n    if(leaving.length){\n      const share=Math.floor(s.loose/leaving.length);\n      let relicPoints=0;\n      if(leaving.length===1){\n        for(let i=0;i<s.trailRelics;i++)relicPoints+=next.claimed++<3?5:10;\n        next.relicCount-=s.trailRelics;\n        next.trailRelics=0;\n      }\n      next.scores=s.scores.map((score,i)=>leaving.includes(i)?score+s.carry[i]+share+relicPoints:score);\n      next.carry=s.carry.map((amount,i)=>leaving.includes(i)?0:amount);\n      next.loose=s.loose%leaving.length;\n      next.explorers=s.explorers.filter(i=>!leaving.includes(i));\n    }\n    if(!next.explorers.length)return enter({...next,round:s.round+1},ctx);\n    next.seat=next.explorers[0];\n    next.decisions=s.decisions.map(()=>-1);\n    return reveal(next,ctx);\n  },\n  viewFor(s,id,ctx){\n    const {deck,decisions,scores,secure_deck,...view}=s;\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {...view,scores:scores.map((score,i)=>i===seat||s.winners.length?score:-1)};\n  },\n  computerMove(s){return {leave:s.carry[s.seat]>=5||s.loose>=s.explorers.length*3||s.trailRelics>0&&s.explorers.length===1};},\n  randomMove(s,id,ctx){return {leave:ctx.random()<.3};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Diamant",
+      "short_description": "في خمس رحلات اختر سراً العودة أو الاستكشاف. تحفظ العودة الياقوت وتقسم ياقوت الطريق. يأخذ العائد وحده الآثار. يفقد الفخ المتكرر الياقوت غير المحفوظ. يفوز أعلى مجموع.",
+      "game_logic_rules": "في خمس رحلات اختر سراً العودة أو الاستكشاف. تحفظ العودة الياقوت وتقسم ياقوت الطريق. يأخذ العائد وحده الآثار. يفقد الفخ المتكرر الياقوت غير المحفوظ. يفوز أعلى مجموع.",
+      "game_ui_rules": "في خمس رحلات اختر سراً العودة أو الاستكشاف. تحفظ العودة الياقوت وتقسم ياقوت الطريق. يأخذ العائد وحده الآثار. يفقد الفخ المتكرر الياقوت غير المحفوظ. يفوز أعلى مجموع.",
+      "tutorial_strings": {
+        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "في خمس رحلات اختر سراً العودة أو الاستكشاف. تحفظ العودة الياقوت وتقسم ياقوت الطريق. يأخذ العائد وحده الآثار. يفقد الفخ المتكرر الياقوت غير المحفوظ. يفوز أعلى مجموع."
+      },
+      "client_strings": {
+        "cards": "البطاقات: {cards}",
+        "explore": "استكشف",
+        "leave": "عد",
+        "pile": "الكومة: {cards}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "title": "Diamant",
+        "turn": "دور {name}",
+        "winners": "الفائز: {names}",
+        "set_card": "{n} رموز · الشكل {shape} · اللون {color} · الخلفية {shade}",
+        "claim": "أعلن المجموعة",
+        "reset": "امسح التحديد",
+        "stock": "البطاقات المتبقية · {n}",
+        "invalid_set": "يجب أن تتطابق كل سمة في البطاقات الثلاث أو تختلف في كل بطاقة.",
+        "expedition": "الرحلة {n}",
+        "loose": "على الطريق · {n} جواهر · {relics} آثار",
+        "keep": "احتفظ بالنرد {n} الذي يعرض {face}",
+        "unbanked": "النقاط غير المثبتة · {n}"
+      }
+    },
+    "de": {
+      "display_name": "Diamant",
+      "short_description": "Entscheide in fünf Expeditionen verdeckt, ob du gehst oder weitergehst. Beim Gehen sicherst du Rubine und teilst lose Rubine. Wer allein geht, nimmt Reliquien. Eine zweite gleiche Falle vernichtet ungesicherte Rubine. Die höchste Punktzahl gewinnt.",
+      "game_logic_rules": "Entscheide in fünf Expeditionen verdeckt, ob du gehst oder weitergehst. Beim Gehen sicherst du Rubine und teilst lose Rubine. Wer allein geht, nimmt Reliquien. Eine zweite gleiche Falle vernichtet ungesicherte Rubine. Die höchste Punktzahl gewinnt.",
+      "game_ui_rules": "Entscheide in fünf Expeditionen verdeckt, ob du gehst oder weitergehst. Beim Gehen sicherst du Rubine und teilst lose Rubine. Wer allein geht, nimmt Reliquien. Eine zweite gleiche Falle vernichtet ungesicherte Rubine. Die höchste Punktzahl gewinnt.",
+      "tutorial_strings": {
+        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "Entscheide in fünf Expeditionen verdeckt, ob du gehst oder weitergehst. Beim Gehen sicherst du Rubine und teilst lose Rubine. Wer allein geht, nimmt Reliquien. Eine zweite gleiche Falle vernichtet ungesicherte Rubine. Die höchste Punktzahl gewinnt."
+      },
+      "client_strings": {
+        "cards": "Karten: {cards}",
+        "explore": "Erkunden",
+        "leave": "Verlassen",
+        "pile": "Stapel: {cards}",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "title": "Diamant",
+        "turn": "{name} ist am Zug",
+        "winners": "Gewonnen: {names}",
+        "set_card": "{n} Symbole · Form {shape} · Farbe {color} · Schattierung {shade}",
+        "claim": "Set beanspruchen",
+        "reset": "Auswahl aufheben",
+        "stock": "Übrige Karten · {n}",
+        "invalid_set": "Jedes Merkmal muss auf allen drei Karten gleich oder auf jeder anders sein.",
+        "expedition": "Expedition {n}",
+        "loose": "Auf dem Weg · {n} Edelsteine · {relics} Relikte",
+        "keep": "Würfel {n} mit {face} behalten",
+        "unbanked": "Ungesicherte Punkte · {n}"
+      }
+    },
+    "es": {
+      "display_name": "Diamant",
+      "short_description": "En cinco expediciones, elige en secreto salir o explorar. Salir guarda rubíes y reparte los sueltos. Quien sale solo toma las reliquias. Una trampa repetida elimina los rubíes sin guardar. Gana la puntuación mayor.",
+      "game_logic_rules": "En cinco expediciones, elige en secreto salir o explorar. Salir guarda rubíes y reparte los sueltos. Quien sale solo toma las reliquias. Una trampa repetida elimina los rubíes sin guardar. Gana la puntuación mayor.",
+      "game_ui_rules": "En cinco expediciones, elige en secreto salir o explorar. Salir guarda rubíes y reparte los sueltos. Quien sale solo toma las reliquias. Una trampa repetida elimina los rubíes sin guardar. Gana la puntuación mayor.",
+      "tutorial_strings": {
+        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "En cinco expediciones, elige en secreto salir o explorar. Salir guarda rubíes y reparte los sueltos. Quien sale solo toma las reliquias. Una trampa repetida elimina los rubíes sin guardar. Gana la puntuación mayor."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "explore": "Explorar",
+        "leave": "Salir",
+        "pile": "Pila: {cards}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "title": "Diamant",
+        "turn": "Turno de {name}",
+        "winners": "Gana: {names}",
+        "set_card": "{n} símbolos · forma {shape} · color {color} · fondo {shade}",
+        "claim": "Reclamar el trío",
+        "reset": "Borrar selección",
+        "stock": "Cartas restantes · {n}",
+        "invalid_set": "Cada rasgo debe coincidir en las tres cartas o ser distinto en cada una.",
+        "expedition": "Expedición {n}",
+        "loose": "En el camino · {n} gemas · {relics} reliquias",
+        "keep": "Guardar dado {n} con {face}",
+        "unbanked": "Puntos pendientes · {n}"
+      }
+    },
+    "fr": {
+      "display_name": "Diamant",
+      "short_description": "Dans cinq expéditions, choisissez en secret de sortir ou d’explorer. Sortir met les rubis à l’abri et partage ceux du chemin. Un sortant seul prend les reliques. Un piège répété fait perdre les rubis non protégés. Le plus haut score gagne.",
+      "game_logic_rules": "Dans cinq expéditions, choisissez en secret de sortir ou d’explorer. Sortir met les rubis à l’abri et partage ceux du chemin. Un sortant seul prend les reliques. Un piège répété fait perdre les rubis non protégés. Le plus haut score gagne.",
+      "game_ui_rules": "Dans cinq expéditions, choisissez en secret de sortir ou d’explorer. Sortir met les rubis à l’abri et partage ceux du chemin. Un sortant seul prend les reliques. Un piège répété fait perdre les rubis non protégés. Le plus haut score gagne.",
+      "tutorial_strings": {
+        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "Dans cinq expéditions, choisissez en secret de sortir ou d’explorer. Sortir met les rubis à l’abri et partage ceux du chemin. Un sortant seul prend les reliques. Un piège répété fait perdre les rubis non protégés. Le plus haut score gagne."
+      },
+      "client_strings": {
+        "cards": "Cartes : {cards}",
+        "explore": "Explorer",
+        "leave": "Sortir",
+        "pile": "Pile : {cards}",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "title": "Diamant",
+        "turn": "Tour de {name}",
+        "winners": "Victoire : {names}",
+        "set_card": "{n} symboles · forme {shape} · couleur {color} · fond {shade}",
+        "claim": "Valider le trio",
+        "reset": "Effacer la sélection",
+        "stock": "Cartes restantes · {n}",
+        "invalid_set": "Chaque attribut doit être identique sur les trois cartes ou différent sur chacune.",
+        "expedition": "Expédition {n}",
+        "loose": "Sur le chemin · {n} gemmes · {relics} reliques",
+        "keep": "Garder le dé {n} sur {face}",
+        "unbanked": "Points à sécuriser · {n}"
+      }
+    },
+    "hi": {
+      "display_name": "Diamant",
+      "short_description": "पाँच अभियानों में गुप्त रूप से तय करें कि लौटना है या आगे बढ़ना है। लौटने पर रूबी जमा होते हैं और रास्ते के रूबी बँटते हैं। अकेला लौटने वाला अवशेष लेता है। दोहराया जाल बिना जमा रूबी मिटाता है। सबसे अधिक अंक जीतते हैं।",
+      "game_logic_rules": "पाँच अभियानों में गुप्त रूप से तय करें कि लौटना है या आगे बढ़ना है। लौटने पर रूबी जमा होते हैं और रास्ते के रूबी बँटते हैं। अकेला लौटने वाला अवशेष लेता है। दोहराया जाल बिना जमा रूबी मिटाता है। सबसे अधिक अंक जीतते हैं।",
+      "game_ui_rules": "पाँच अभियानों में गुप्त रूप से तय करें कि लौटना है या आगे बढ़ना है। लौटने पर रूबी जमा होते हैं और रास्ते के रूबी बँटते हैं। अकेला लौटने वाला अवशेष लेता है। दोहराया जाल बिना जमा रूबी मिटाता है। सबसे अधिक अंक जीतते हैं।",
+      "tutorial_strings": {
+        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "पाँच अभियानों में गुप्त रूप से तय करें कि लौटना है या आगे बढ़ना है। लौटने पर रूबी जमा होते हैं और रास्ते के रूबी बँटते हैं। अकेला लौटने वाला अवशेष लेता है। दोहराया जाल बिना जमा रूबी मिटाता है। सबसे अधिक अंक जीतते हैं।"
+      },
+      "client_strings": {
+        "cards": "पत्ते: {cards}",
+        "explore": "खोजें",
+        "leave": "लौटें",
+        "pile": "ढेर: {cards}",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "title": "Diamant",
+        "turn": "{name} की बारी",
+        "winners": "विजेता: {names}",
+        "set_card": "{n} चिह्न · आकार {shape} · रंग {color} · छाया {shade}",
+        "claim": "सेट का दावा करें",
+        "reset": "चयन हटाएँ",
+        "stock": "बचे पत्ते · {n}",
+        "invalid_set": "हर विशेषता तीनों पत्तों पर समान होनी चाहिए या हर पत्ते पर अलग।",
+        "expedition": "अभियान {n}",
+        "loose": "रास्ते पर · {n} रत्न · {relics} अवशेष",
+        "keep": "{face} दिखाने वाला पासा {n} रखें",
+        "unbanked": "अभी जमा नहीं हुए अंक · {n}"
+      }
+    },
+    "pt": {
+      "display_name": "Diamant",
+      "short_description": "Em cinco expedições, decide em segredo sair ou explorar. Sair guarda rubis e divide os que ficaram no caminho. Quem sai sozinho leva relíquias. Uma armadilha repetida faz perder rubis não guardados. Vence a maior pontuação.",
+      "game_logic_rules": "Em cinco expedições, decide em segredo sair ou explorar. Sair guarda rubis e divide os que ficaram no caminho. Quem sai sozinho leva relíquias. Uma armadilha repetida faz perder rubis não guardados. Vence a maior pontuação.",
+      "game_ui_rules": "Em cinco expedições, decide em segredo sair ou explorar. Sair guarda rubis e divide os que ficaram no caminho. Quem sai sozinho leva relíquias. Uma armadilha repetida faz perder rubis não guardados. Vence a maior pontuação.",
+      "tutorial_strings": {
+        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "Em cinco expedições, decide em segredo sair ou explorar. Sair guarda rubis e divide os que ficaram no caminho. Quem sai sozinho leva relíquias. Uma armadilha repetida faz perder rubis não guardados. Vence a maior pontuação."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "explore": "Explorar",
+        "leave": "Sair",
+        "pile": "Pilha: {cards}",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "title": "Diamant",
+        "turn": "Vez de {name}",
+        "winners": "Vitória: {names}",
+        "set_card": "{n} símbolos · forma {shape} · cor {color} · fundo {shade}",
+        "claim": "Confirmar o trio",
+        "reset": "Limpar seleção",
+        "stock": "Cartas restantes · {n}",
+        "invalid_set": "Cada característica deve ser igual nas três cartas ou diferente em cada uma.",
+        "expedition": "Expedição {n}",
+        "loose": "Na trilha · {n} gemas · {relics} relíquias",
+        "keep": "Guardar o dado {n} com {face}",
+        "unbanked": "Pontos pendentes · {n}"
+      }
+    },
+    "zh": {
+      "display_name": "Diamant",
+      "short_description": "五次探险中秘密选择撤离或继续。撤离存入红宝石并平分路上宝石。独自撤离可收走遗物。重复陷阱使未存入宝石丢失。总分最高者获胜。",
+      "game_logic_rules": "五次探险中秘密选择撤离或继续。撤离存入红宝石并平分路上宝石。独自撤离可收走遗物。重复陷阱使未存入宝石丢失。总分最高者获胜。",
+      "game_ui_rules": "五次探险中秘密选择撤离或继续。撤离存入红宝石并平分路上宝石。独自撤离可收走遗物。重复陷阱使未存入宝石丢失。总分最高者获胜。",
+      "tutorial_strings": {
+        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "五次探险中秘密选择撤离或继续。撤离存入红宝石并平分路上宝石。独自撤离可收走遗物。重复陷阱使未存入宝石丢失。总分最高者获胜。"
+      },
+      "client_strings": {
+        "cards": "手牌：{cards}",
+        "explore": "继续探险",
+        "leave": "撤离",
+        "pile": "牌堆：{cards}",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "title": "Diamant",
+        "turn": "轮到 {name}",
+        "winners": "获胜：{names}",
+        "set_card": "{n} 个符号 · 形状 {shape} · 颜色 {color} · 底色 {shade}",
+        "claim": "确认组合",
+        "reset": "取消选择",
+        "stock": "剩余牌数 · {n}",
+        "invalid_set": "每种特征必须在三张牌上全部相同或全部不同。",
+        "expedition": "第 {n} 次探险",
+        "loose": "路径上 · {n} 宝石 · {relics} 遗物",
+        "keep": "保留显示 {face} 的第 {n} 个骰子",
+        "unbanked": "未存分数 · {n}"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-diamant",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 636,
+      "height": 581
+    },
+    "boards": [
+      {
+        "id": "table",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 636,
+        "height": 581,
+        "color": "#283d48",
+        "line_color": "#5d7781"
+      },
+      {
+        "id": "scores",
+        "kind": "zone",
+        "x": 13,
+        "y": 101,
+        "width": 610,
+        "height": 99,
+        "color": "#354f59",
+        "line_color": "#5d7781"
+      }
+    ],
+    "piece_types": {
+      "dice": {
+        "shape": "dice",
+        "width": 74,
+        "height": 74,
+        "color": "#f1dcb6",
+        "font_size": 44,
+        "text_color": "#304548"
+      },
+      "cube": {
+        "shape": "rect",
+        "width": 76,
+        "height": 76,
+        "color": "#a8d7cc",
+        "font_size": 45,
+        "text_color": "#263845"
+      },
+      "relic": {
+        "shape": "rect",
+        "width": 55,
+        "height": 55,
+        "color": "#edcb8c",
+        "font_size": 32,
+        "text_color": "#3f3541"
+      },
+      "treasure": {
+        "shape": "rect",
+        "width": 55,
+        "height": 55,
+        "color": "#8ccab8",
+        "font_size": 32,
+        "text_color": "#29423c"
+      },
+      "hazard_1": {
+        "shape": "rect",
+        "width": 55,
+        "height": 55,
+        "color": "#c88479",
+        "font_size": 32,
+        "text_color": "#263845"
+      },
+      "hazard_2": {
+        "shape": "rect",
+        "width": 55,
+        "height": 55,
+        "color": "#b4a0dc",
+        "font_size": 32,
+        "text_color": "#263845"
+      },
+      "hazard_3": {
+        "shape": "rect",
+        "width": 55,
+        "height": 55,
+        "color": "#c69c71",
+        "font_size": 32,
+        "text_color": "#263845"
+      },
+      "hazard_4": {
+        "shape": "rect",
+        "width": 55,
+        "height": 55,
+        "color": "#91bfd4",
+        "font_size": 32,
+        "text_color": "#263845"
+      },
+      "hazard_5": {
+        "shape": "rect",
+        "width": 55,
+        "height": 55,
+        "color": "#adb58c",
+        "font_size": 32,
+        "text_color": "#263845"
+      },
+      "set_0_0": {
+        "shape": "rect",
+        "width": 86,
+        "height": 62,
+        "color": "#fff2de",
+        "font_size": 22,
+        "text_color": "#863744"
+      },
+      "set_0_1": {
+        "shape": "rect",
+        "width": 86,
+        "height": 62,
+        "color": "#d7dfd7",
+        "font_size": 22,
+        "text_color": "#863744"
+      },
+      "set_0_2": {
+        "shape": "rect",
+        "width": 86,
+        "height": 62,
+        "color": "#cfb888",
+        "font_size": 22,
+        "text_color": "#863744"
+      },
+      "set_1_0": {
+        "shape": "rect",
+        "width": 86,
+        "height": 62,
+        "color": "#fff2de",
+        "font_size": 22,
+        "text_color": "#226146"
+      },
+      "set_1_1": {
+        "shape": "rect",
+        "width": 86,
+        "height": 62,
+        "color": "#d7dfd7",
+        "font_size": 22,
+        "text_color": "#226146"
+      },
+      "set_1_2": {
+        "shape": "rect",
+        "width": 86,
+        "height": 62,
+        "color": "#cfb888",
+        "font_size": 22,
+        "text_color": "#226146"
+      },
+      "set_2_0": {
+        "shape": "rect",
+        "width": 86,
+        "height": 62,
+        "color": "#fff2de",
+        "font_size": 22,
+        "text_color": "#534087"
+      },
+      "set_2_1": {
+        "shape": "rect",
+        "width": 86,
+        "height": 62,
+        "color": "#d7dfd7",
+        "font_size": 22,
+        "text_color": "#534087"
+      },
+      "set_2_2": {
+        "shape": "rect",
+        "width": 86,
+        "height": 62,
+        "color": "#cfb888",
+        "font_size": 22,
+        "text_color": "#534087"
+      }
+    },
+    "strings": {
+      "title": "Diamant",
+      "explore": "Explore",
+      "leave": "Leave",
+      "cards": "Cards: {cards}",
+      "pile": "Pile: {cards}",
+      "turn": "Player {name}'s turn",
+      "winners": "{names} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "set_card": "{n} symbols · shape {shape} · color {color} · shade {shade}",
+      "claim": "Claim the set",
+      "reset": "Clear selection",
+      "stock": "Cards remaining · {n}",
+      "invalid_set": "Each feature must match across all three cards or differ on every card.",
+      "expedition": "Expedition {n}",
+      "loose": "On the trail · {n} gems · {relics} relics",
+      "keep": "Keep die {n} showing {face}",
+      "unbanked": "Unbanked points · {n}"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"diamant\", \"hazards\": [\"✕\", \"♠\", \"▲\", \"☠\", \"✦\"]};\nconst WORDS = {\"title\": \"Diamant\", \"explore\": \"Explore\", \"leave\": \"Leave\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"set_card\": \"{n} symbols · shape {shape} · color {color} · shade {shade}\", \"claim\": \"Claim the set\", \"reset\": \"Clear selection\", \"stock\": \"Cards remaining · {n}\", \"invalid_set\": \"Each feature must match across all three cards or differ on every card.\", \"expedition\": \"Expedition {n}\", \"loose\": \"On the trail · {n} gems · {relics} relics\", \"keep\": \"Keep die {n} showing {face}\", \"unbanked\": \"Unbanked points · {n}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const mode = BOARD.mode;\n    const set = mode === 'set';\n    const expedition = mode === 'diamant';\n    const bar = mode === 'bar';\n    const over = state.status === 'over' || view.winners?.length > 0;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat;\n    let selected = active && key === previous?.key ? previous.selected : [];\n    let mask = active && key === previous?.key ? previous.mask : 0;\n    const card = /^set_card_(\\d+)$/.exec(event);\n    if (active && set && card) {\n      const id=Number(card[1]);\n      if (selected.includes(id)) selected=selected.filter(n=>n!==id);\n      else if (selected.length<3) selected=[...selected,id];\n    }\n    const die = /^keep_([0-4])$/.exec(event);\n    if (active && bar && die && view.dice.includes(1) && view.rolls<3) mask^=1<<Number(die[1]);\n    if (event==='reset') selected=[];\n    const w = {...WORDS,...state.strings};\n    const t = (key,args={}) => w[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names = state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene = {labels:[],pieces:[],targets:[],controls:[]};\n    const moves = new Map();\n    const label=(id,text,x,y,font_size,color='#f4ecdf')=>scene.labels.push({id,text,x,y,font_size,color});\n    const tile=(id,type,x,y,extra)=>scene.pieces.push({id,type,board:'table',position:{x,y},...extra});\n    const target=(id,x,y,aria_label,width,height)=>scene.targets.push({\n      id,board:'table',position:{x,y},aria_label,color:'#f6df8c60',\n      hit_area:{x:-width/2,y:-height/2,width,height},\n    });\n    const control=(id,label,move,disabled=false)=>{\n      scene.controls.push({id,label,kind:'button',disabled});\n      if (move&&!disabled) moves.set(id,move);\n    };\n    const top = Math.max(...view.scores);\n    const winners = view.winners?.length ? view.winners :\n      view.scores.flatMap((score,i)=>score===top?[i]:[]);\n    const who = names[view.seat];\n    const status = over ? t(set||expedition?'winners':'winner',{names:winners.map(i=>names[i]).join(' · ')}) :\n      t('turn',{name:who,rolls:view.rolls ?? ''});\n    label('title',t('title'),25,19,32);\n    label('status',status,25,61,19,'#c6dfd6');\n    view.scores.forEach((score,i)=>{\n      const x=24+i%3*208,y=114+Math.floor(i/3)*46;\n      let number=score>=0 ? String(score) : '—';\n      if (expedition && view.explorers.includes(i)) number+=' · +'+view.carry[i];\n      label('score_'+i,names[i]+' · '+number,x,y,17,i===view.seat&&!over?'#f9d897':'#ede8d9');\n    });\n    if (set) {\n      const attrs = id=>[1,3,9,27].map(divisor=>Math.floor(id/divisor)%3);\n      view.table.forEach((id,i)=>{\n        const [n,shape,ink,background]=attrs(id);\n        const x=62+i%6*101,y=246+Math.floor(i/6)*80;\n        tile('patterns_'+id,'set_'+ink+'_'+background,x,y,\n          {text:['◆','●','▲'][shape].repeat(n+1), selected:selected.includes(id)});\n        if (active) target('set_card_'+id,x,y,t('set_card',{n:n+1,shape:shape+1,color:ink+1,shade:background+1}),82,58);\n      });\n      label('stock',t('stock',{n:view.remaining}),25,177,17,'#c6dfd6');\n      const valid = selected.length===3 && [1,3,9,27].every(divisor =>\n        selected.reduce((sum,id)=>sum+Math.floor(id/divisor)%3,0)%3===0);\n      if (active) {\n        control('claim',t('claim'),{cards:selected},!valid);\n        if (selected.length) control('reset',t('reset'));\n        if (selected.length===3&&!valid) label('invalid',t('invalid_set'),25,562,16,'#f3c3a0');\n      }\n    } else if (expedition) {\n      label('round',t('expedition',{n:Math.min(5,view.round+1)}),24,220,18,'#f5d494');\n      label('trail',t('loose',{n:view.loose,relics:view.trailRelics}),24,249,17,'#c6dfd6');\n      view.path.forEach((card,i)=>{\n        const x=54+(i%9)*67,y=315+Math.floor(i/9)*63;\n        tile('trail_'+i,card===0?'relic':card>0?'treasure':'hazard_'+(-card),x,y,\n          {text:card===0?'★':card>0?String(card):BOARD.hazards[-card-1]});\n      });\n      if (active) {\n        control('explore',t('explore'),{leave:false});\n        control('leave',t('leave'),{leave:true});\n      }\n    } else {\n      const count=view.dice.length;\n      label('hint',t('hint'),25,222,16,'#c6dfd6');\n      if (!bar) label('unbanked',t('unbanked',{n:view.points}),25,256,17,'#f5d494');\n      view.dice.forEach((value,i)=>{\n        const x=316+(i-(count-1)/2)*106,y=342;\n        const selected=!!(mask&(1<<i));\n        tile('die_'+i,bar?'dice':'cube',x,y,bar?{die_value:value,selected}:{text:value===0?'★':String(value)});\n        if (active&&bar&&view.dice.includes(1)&&view.rolls<3)\n          target('keep_'+i,x,y,t('keep',{n:i+1,face:value}),75,73);\n      });\n      if (active&&bar) {\n        control('roll',t('roll'),{keep:mask},view.rolls>=3||mask===31);\n        control('bank',t('bank'),{bank:true},view.rolls===0);\n      } else if (active) {\n        const canBank=!view.forced&&view.points>=(view.scores[view.seat]?5:35);\n        control('roll',t('roll'),{roll:true});\n        control('bank',t('bank'),{bank:true},!canBank);\n      }\n    }\n    const move=active ? moves.get(event) : null;\n    return {scene,local_state:{key,selected,mask},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}
