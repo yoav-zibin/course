@@ -1,0 +1,1164 @@
+{
+  "name": "Parqués",
+  "description": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+  "ui_instructions": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.</p>",
+    "text": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "dice": [],
+          "pawns": [
+            [
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "round": 1,
+          "seat": 1,
+          "seed": 1050644082,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "choices": [],
+          "dice": [],
+          "pawns": [
+            [
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "round": 1,
+          "seat": 1,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "choices": [
+            {
+              "roll": 1
+            }
+          ],
+          "dice": [],
+          "pawns": [
+            [
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "round": 1,
+          "seat": 1,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "roll": 1
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "dice": [],
+          "pawns": [
+            [
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "round": 0,
+          "seat": 0,
+          "seed": 2218279744,
+          "winners": []
+        },
+        "view_of_mover": {
+          "choices": [
+            {
+              "roll": 1
+            }
+          ],
+          "dice": [],
+          "pawns": [
+            [
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "round": 0,
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "choices": [],
+          "dice": [],
+          "pawns": [
+            [
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "round": 0,
+          "seat": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 33,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "dice": [
+            1
+          ],
+          "pawns": [
+            [
+              32,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "round": 14,
+          "seat": 0,
+          "seed": 1363193854,
+          "winners": []
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "choices": [
+            {
+              "step": 0
+            },
+            {
+              "step": 2
+            }
+          ],
+          "dice": [
+            1
+          ],
+          "pawns": [
+            [
+              32,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "round": 14,
+          "seat": 0,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "choices": [],
+          "dice": [
+            1
+          ],
+          "pawns": [
+            [
+              32,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "round": 14,
+          "seat": 0,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "step": 1
+        },
+        "name": "intermediate move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "dice": [
+            1,
+            5
+          ],
+          "pawns": [
+            [
+              27,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "round": 14,
+          "seat": 0,
+          "seed": 1363193854,
+          "winners": []
+        },
+        "view_of_mover": {
+          "choices": [
+            {
+              "step": 0
+            },
+            {
+              "step": 1
+            },
+            {
+              "step": 2
+            },
+            {
+              "step": 3
+            }
+          ],
+          "dice": [
+            1,
+            5
+          ],
+          "pawns": [
+            [
+              27,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "round": 14,
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "choices": [],
+          "dice": [
+            1,
+            5
+          ],
+          "pawns": [
+            [
+              27,
+              0
+            ],
+            [
+              34,
+              0
+            ]
+          ],
+          "round": 14,
+          "seat": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 66,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u2": 0
+        },
+        "expected_state": {
+          "dice": [
+            6
+          ],
+          "pawns": [
+            [
+              36,
+              30
+            ],
+            [
+              36,
+              36
+            ]
+          ],
+          "round": 25,
+          "seat": 1,
+          "seed": 1118653028,
+          "winners": [
+            1
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "choices": [],
+          "dice": [
+            6
+          ],
+          "pawns": [
+            [
+              36,
+              30
+            ],
+            [
+              36,
+              36
+            ]
+          ],
+          "round": 25,
+          "seat": 1,
+          "winners": [
+            1
+          ]
+        },
+        "expected_view_of_other": {
+          "choices": [],
+          "dice": [
+            6
+          ],
+          "pawns": [
+            [
+              36,
+              30
+            ],
+            [
+              36,
+              36
+            ]
+          ],
+          "round": 25,
+          "seat": 1,
+          "winners": [
+            1
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "step": 2
+        },
+        "name": "terminal move",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "dice": [
+            3,
+            6
+          ],
+          "pawns": [
+            [
+              36,
+              30
+            ],
+            [
+              36,
+              33
+            ]
+          ],
+          "round": 25,
+          "seat": 1,
+          "seed": 1118653028,
+          "winners": []
+        },
+        "view_of_mover": {
+          "choices": [
+            {
+              "step": 2
+            }
+          ],
+          "dice": [
+            3,
+            6
+          ],
+          "pawns": [
+            [
+              36,
+              30
+            ],
+            [
+              36,
+              33
+            ]
+          ],
+          "round": 25,
+          "seat": 1,
+          "winners": []
+        },
+        "view_of_other": {
+          "choices": [],
+          "dice": [
+            3,
+            6
+          ],
+          "pawns": [
+            [
+              36,
+              30
+            ],
+            [
+              36,
+              33
+            ]
+          ],
+          "round": 25,
+          "seat": 1,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u2"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "roll": {
+              "const": 1
+            }
+          },
+          "required": [
+            "roll"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "pass": {
+              "const": 1
+            }
+          },
+          "required": [
+            "pass"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "step": {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "step"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "dice": {
+          "items": {
+            "maximum": 6,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "pawns": {
+          "items": {
+            "items": {
+              "maximum": 36,
+              "minimum": -1,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "round": {
+          "maximum": 64,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seed": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "winners",
+        "pawns",
+        "dice",
+        "round",
+        "seed"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choices": {
+          "items": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "roll": {
+                    "const": 1
+                  }
+                },
+                "required": [
+                  "roll"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "pass": {
+                    "const": 1
+                  }
+                },
+                "required": [
+                  "pass"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "step": {
+                    "maximum": 3,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "step"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 216,
+          "type": "array"
+        },
+        "dice": {
+          "items": {
+            "maximum": 6,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "pawns": {
+          "items": {
+            "items": {
+              "maximum": 36,
+              "minimum": -1,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "type": "array"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "round": {
+          "maximum": 64,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "winners",
+        "pawns",
+        "dice",
+        "round",
+        "choices"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "\nfunction result(s,ctx,scores){\n const top=Math.max(...scores);\n s.winners=scores.flatMap((v,i)=>v===top?[i]:[]);\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n const paid=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n const payees=paid.length?paid:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(payees.map((p,i)=>[p.id,Math.floor(ctx.pot/payees.length)+Number(i<ctx.pot%payees.length)]))};\n}\nconst turn=(s,ctx)=>({state:s,turn:[ctx.players[s.seat].id]});\nfunction assertMove(s,id,m,ctx,options){\n if(!m||s.winners.length||ctx.players[s.seat].id!==id||Object.keys(m).length!==1||!options.some(x=>Object.keys(x).every(k=>x[k]===m[k])))throw new InvalidMove(\"Choose a legal move on your turn.\");\n}\n\nconst HOME=36, TRACK=32;\nfunction choices(s){\n if(!s.dice.length)return [{roll:1}];\n const out=[];\n s.pawns[s.seat].forEach((p,k)=>s.dice.forEach((d,j)=>{\n if(p>=0&&p<HOME&&p+d<=HOME)out.push({step:k*2+j});\n }));\n return out.length?out:[{pass:1}];\n}\nconst game={\n newMatch(ctx){const seed = Math.floor(ctx.random() * 2 ** 32);return turn({seat:0,pawns:ctx.players.map(()=>[-1,-1]),dice:[],round:0,seed:seed>>>0,winners:[]},ctx);},\n applyMove(s,id,m,ctx){\n assertMove(s,id,m,ctx,choices(s));\n const state={...s,dice:[...s.dice],pawns:s.pawns.map(p=>[...p])},p=state.pawns[s.seat];\n const finishTurn=()=>{state.seat=(s.seat+1)%s.pawns.length;state.round++;};\n if(m.roll){\n state.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;const a=1+(state.seed>>>16)%6;\n state.seed=(Math.imul(state.seed,1664525)+1013904223)>>>0;const b=1+(state.seed>>>16)%6;\n if(a===b&&p.includes(-1))p[p.indexOf(-1)]=0;\n else if(p.some(v=>v>=0&&v<HOME))state.dice=[a,b];\n if(!state.dice.length)finishTurn();\n }else{\n if(m.pass)state.dice=[];\n else{\n const k=Math.floor(m.step/2),j=m.step%2;\n p[k]+=state.dice.splice(j,1)[0];\n const square=(p[k]+s.seat*8)%TRACK;\n if(p[k]<TRACK&&square%8!==0&&square%8!==4){\n state.pawns.forEach((ps,i)=>{if(i!==s.seat)ps.forEach((v,k)=>{if(v>=0&&v<TRACK&&(v+i*8)%TRACK===square)ps[k]=-1;});});\n }\n }\n if(!state.dice.length)finishTurn();\n }\n if(p.every(v=>v===HOME)||state.round===64)return result(state,ctx,state.pawns.map(p=>p.reduce((a,v)=>a+(v===HOME?100:v),0)));\n return turn(state,ctx);\n },\n viewFor(s,id,ctx){const {seed,...pub}=s;return {...pub,choices:ctx.players[s.seat].id===id&&!s.winners.length?choices(s):[]};},\n computerMove(s){return choices(s).sort((a,b)=>(b.step===undefined?0:s.pawns[s.seat][b.step>>1]+s.dice[b.step%2])-(a.step===undefined?0:s.pawns[s.seat][a.step>>1]+s.dice[a.step%2]))[0];},\n randomMove(s){return this.computerMove(s);}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Parqués",
+      "short_description": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "game_logic_rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "game_ui_rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "tutorial_strings": {
+        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+      },
+      "client_strings": {
+        "cards": "البطاقات: {cards}",
+        "pass": "مرر",
+        "pile": "الكومة: {cards}",
+        "roll": "اسحب بطاقة",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "title": "Parqués",
+        "turn": "دور {name}",
+        "winners": "الفائز: {names}",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
+        "board_draw": "تعادل",
+        "circuit_roll": "ارمِ النرد",
+        "circuit_pass": "مرّر",
+        "circuit_throw": "النرد · {dice}",
+        "circuit_home": "{name} · وصلت {count}",
+        "circuit_advance": "حرّك القطعة {pawn} · {die}"
+      }
+    },
+    "de": {
+      "display_name": "Parqués",
+      "short_description": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "game_logic_rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "game_ui_rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "tutorial_strings": {
+        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+      },
+      "client_strings": {
+        "cards": "Karten: {cards}",
+        "pass": "Passen",
+        "pile": "Stapel: {cards}",
+        "roll": "Ziehen",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "title": "Parqués",
+        "turn": "{name} ist am Zug",
+        "winners": "Gewonnen: {names}",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
+        "board_draw": "Unentschieden",
+        "circuit_roll": "Würfeln",
+        "circuit_pass": "Passen",
+        "circuit_throw": "Würfel · {dice}",
+        "circuit_home": "{name} · Ziel {count}",
+        "circuit_advance": "Figur {pawn} ziehen · {die}"
+      }
+    },
+    "es": {
+      "display_name": "Parqués",
+      "short_description": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "game_logic_rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "game_ui_rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "tutorial_strings": {
+        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "pass": "Pasar",
+        "pile": "Pila: {cards}",
+        "roll": "Robar",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "title": "Parqués",
+        "turn": "Turno de {name}",
+        "winners": "Gana: {names}",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
+        "board_draw": "Empate",
+        "circuit_roll": "Tirar los dados",
+        "circuit_pass": "Pasar",
+        "circuit_throw": "Dados · {dice}",
+        "circuit_home": "{name} · Meta {count}",
+        "circuit_advance": "Mover peón {pawn} · {die}"
+      }
+    },
+    "fr": {
+      "display_name": "Parqués",
+      "short_description": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "game_logic_rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "game_ui_rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "tutorial_strings": {
+        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+      },
+      "client_strings": {
+        "cards": "Cartes : {cards}",
+        "pass": "Passer",
+        "pile": "Pile : {cards}",
+        "roll": "Piocher",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "title": "Parqués",
+        "turn": "Tour de {name}",
+        "winners": "Victoire : {names}",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
+        "board_draw": "Match nul",
+        "circuit_roll": "Lancer les dés",
+        "circuit_pass": "Passer",
+        "circuit_throw": "Dés · {dice}",
+        "circuit_home": "{name} · Arrivées {count}",
+        "circuit_advance": "Jouer le pion {pawn} · {die}"
+      }
+    },
+    "hi": {
+      "display_name": "Parqués",
+      "short_description": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "game_logic_rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "game_ui_rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "tutorial_strings": {
+        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+      },
+      "client_strings": {
+        "cards": "पत्ते: {cards}",
+        "pass": "पास",
+        "pile": "ढेर: {cards}",
+        "roll": "पत्ता खींचें",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "title": "Parqués",
+        "turn": "{name} की बारी",
+        "winners": "विजेता: {names}",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
+        "board_draw": "बराबरी",
+        "circuit_roll": "पासे फेंकें",
+        "circuit_pass": "पास",
+        "circuit_throw": "पासे · {dice}",
+        "circuit_home": "{name} · घर {count}",
+        "circuit_advance": "गोटी {pawn} चलाएँ · {die}"
+      }
+    },
+    "pt": {
+      "display_name": "Parqués",
+      "short_description": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "game_logic_rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "game_ui_rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "tutorial_strings": {
+        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "pass": "Passar",
+        "pile": "Pilha: {cards}",
+        "roll": "Comprar",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "title": "Parqués",
+        "turn": "Vez de {name}",
+        "winners": "Vitória: {names}",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
+        "board_draw": "Empate",
+        "circuit_roll": "Lançar os dados",
+        "circuit_pass": "Passar",
+        "circuit_throw": "Dados · {dice}",
+        "circuit_home": "{name} · Chegada {count}",
+        "circuit_advance": "Mover peça {pawn} · {die}"
+      }
+    },
+    "zh": {
+      "display_name": "Parqués",
+      "short_description": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "game_logic_rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "game_ui_rules": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+      "tutorial_strings": {
+        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+      },
+      "client_strings": {
+        "cards": "手牌：{cards}",
+        "pass": "退出竞拍",
+        "pile": "牌堆：{cards}",
+        "roll": "摸牌",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "title": "Parqués",
+        "turn": "轮到 {name}",
+        "winners": "获胜：{names}",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
+        "board_draw": "平局",
+        "circuit_roll": "掷骰子",
+        "circuit_pass": "跳过",
+        "circuit_throw": "骰子 · {dice}",
+        "circuit_home": "{name} · 到家 {count}",
+        "circuit_advance": "移动棋子 {pawn} · {die}"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 600,
+      "height": 707,
+      "camera_controls": false
+    },
+    "boards": [
+      {
+        "id": "background",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 600,
+        "height": 707,
+        "color": "#313543",
+        "line_color": "#313543"
+      },
+      {
+        "id": "circuit",
+        "kind": "free",
+        "x": 24,
+        "y": 126,
+        "width": 552,
+        "height": 552,
+        "color": "#4b4a5c",
+        "line_color": "#8a7975"
+      }
+    ],
+    "piece_types": {
+      "track_a": {
+        "shape": "rect",
+        "width": 59.333333333333336,
+        "height": 59.333333333333336,
+        "color": "#a2846d",
+        "font_size": 15,
+        "text_color": "#342e38"
+      },
+      "track_b": {
+        "shape": "rect",
+        "width": 59.333333333333336,
+        "height": 59.333333333333336,
+        "color": "#927566",
+        "font_size": 15,
+        "text_color": "#342e38"
+      },
+      "safe": {
+        "shape": "rect",
+        "width": 59.333333333333336,
+        "height": 59.333333333333336,
+        "color": "#e7ba75",
+        "font_size": 15,
+        "text_color": "#342e38"
+      },
+      "pawn_0": {
+        "shape": "circle",
+        "width": 27,
+        "height": 27,
+        "color": "#f2cb83",
+        "font_size": 14,
+        "text_color": "#2f2e41"
+      },
+      "stack_0": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#f2cb83",
+        "font_size": 14,
+        "text_color": "#2f2e41"
+      },
+      "lane_0": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#f2cb83",
+        "font_size": 14,
+        "text_color": "#2f2e41"
+      },
+      "pawn_1": {
+        "shape": "circle",
+        "width": 27,
+        "height": 27,
+        "color": "#9cd7c1",
+        "font_size": 14,
+        "text_color": "#2f2e41"
+      },
+      "stack_1": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#9cd7c1",
+        "font_size": 14,
+        "text_color": "#2f2e41"
+      },
+      "lane_1": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#9cd7c1",
+        "font_size": 14,
+        "text_color": "#2f2e41"
+      },
+      "pawn_2": {
+        "shape": "circle",
+        "width": 27,
+        "height": 27,
+        "color": "#ef9e96",
+        "font_size": 14,
+        "text_color": "#2f2e41"
+      },
+      "stack_2": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#ef9e96",
+        "font_size": 14,
+        "text_color": "#2f2e41"
+      },
+      "lane_2": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#ef9e96",
+        "font_size": 14,
+        "text_color": "#2f2e41"
+      },
+      "pawn_3": {
+        "shape": "circle",
+        "width": 27,
+        "height": 27,
+        "color": "#bfbee7",
+        "font_size": 14,
+        "text_color": "#2f2e41"
+      },
+      "stack_3": {
+        "shape": "circle",
+        "width": 23,
+        "height": 23,
+        "color": "#bfbee7",
+        "font_size": 14,
+        "text_color": "#2f2e41"
+      },
+      "lane_3": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#bfbee7",
+        "font_size": 14,
+        "text_color": "#2f2e41"
+      }
+    },
+    "strings": {
+      "title": "Parqués",
+      "pass": "Pass",
+      "roll": "Draw stock",
+      "cards": "Cards: {cards}",
+      "pile": "Pile: {cards}",
+      "turn": "Player {name}'s turn",
+      "winners": "{names} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "board_draw": "Draw",
+      "circuit_roll": "Roll the dice",
+      "circuit_pass": "Pass",
+      "circuit_throw": "Dice · {dice}",
+      "circuit_home": "{name} · Home {count}",
+      "circuit_advance": "Move pawn {pawn} · {die}"
+    },
+    "ui_code": "const BOARD = {\"length\": 32, \"home\": 36, \"span\": 8, \"unit\": 61.333333333333336, \"safe\": [0, 4, 8, 12, 16, 20, 24, 28], \"starts\": [0, 8, 16, 24], \"roll\": true, \"colors\": [\"#f2cb83\", \"#9cd7c1\", \"#ef9e96\", \"#bfbee7\"]};\nconst WORDS = {\"title\": \"Parqués\", \"pass\": \"Pass\", \"roll\": \"Draw stock\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"circuit_roll\": \"Roll the dice\", \"circuit_pass\": \"Pass\", \"circuit_throw\": \"Dice · {dice}\", \"circuit_home\": \"{name} · Home {count}\", \"circuit_advance\": \"Move pawn {pawn} · {die}\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const slot = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(slot);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {pieces: [], labels: [], controls: [], targets: []};\n    const label = (id, value, x, y, font_size, color = '#f6e7ce') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, position, text) => scene.pieces.push({id, type, position, board: 'circuit',\n      ...(text === undefined ? {} : {text})});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const pawns = view.pieces || view.pawns || [];\n    const dice = BOARD.roll ? view.dice || [] : view.die == null ? [] : [view.die];\n    const steps = active ? view.choices || view.options || [] : [];\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const {length, home, unit, span, safe, starts} = BOARD;\n    const position = index => {\n      const edge = Math.floor(index / span), offset = index % span;\n      const [col, row] = [[offset,0], [span,offset], [span-offset,span], [0,span-offset]][edge];\n      return {x: (col + .5) * unit, y: (row + .5) * unit};\n    };\n    const physical = (seat, progress) => (starts[seat] + progress) % length;\n    const ordered = pawns.flatMap((row, seat) => row.map((progress, index) => ({seat, index, progress})));\n    const spot = pawn => {\n      if (pawn.progress >= 0 && pawn.progress < length) return position(physical(pawn.seat, pawn.progress));\n      const blockX = 89 + 244 * (pawn.seat % 2), blockY = 116 + 206 * Math.floor(pawn.seat / 2);\n      const offsetY = pawn.progress < 0 ? 0 : pawn.progress >= home ? 84 : 42;\n      return {x: blockX + 38 * pawn.index, y: blockY + offsetY};\n    };\n    const name = i => state.players?.[i]?.name;\n    const currentName = name(state.turn_of_player_indices?.[0]);\n    const winner = name(view.winner ?? (view.winners?.length === 1 ? view.winners[0] : undefined));\n    label('title', text('title'), 25, 14, 31);\n    label('status', state.status === 'over' ? winner ? text('board_wins', {name: winner}) : text('board_draw') :\n      active ? text('board_turn') : currentName ? text('board_wait', {name: currentName}) : '', 25, 58, 21);\n    if (dice.length) {\n      const diceText = dice.join(' · ');\n      label('dice', text('circuit_throw', {dice: diceText}), 25, 93, 18, '#f0ce8d');\n    }\n    for (let index = 0; index < length; index++) {\n      const type = safe.includes(index) ? 'safe' : index % 2 ? 'track_a' : 'track_b';\n      piece('tile_' + index, type, position(index), starts.includes(index) ? '✦' : undefined);\n    }\n    for (const [i, row] of pawns.entries()) {\n      const base = spot({index: 0, seat: i, progress: -1});\n      const count = row.filter(progress => progress >= home).length;\n      label('player_' + i, text('circuit_home', {name: name(i), count}), 24 + base.x - 15,\n        126 + base.y - 53, 16, BOARD.colors[i]);\n    }\n    const stacks = new Map();\n    for (const pawn of ordered) {\n      const position = spot(pawn);\n      const key = position.x + ':' + position.y;\n      const count = stacks.get(key) || 0;\n      stacks.set(key, count + 1);\n      const lane = pawn.progress >= length && pawn.progress < home;\n      const type = lane ? 'lane_' : pawn.progress >= 0 && pawn.progress < length && count > 0 ? 'stack_' : 'pawn_';\n      const caption = lane ? `${pawn.index + 1}·${home - pawn.progress}` : String(pawn.index + 1);\n      const offset = count ? Math.min(3, count) * 3 : 0;\n      piece(`pawn_${pawn.seat}_${pawn.index}`, type + pawn.seat,\n        {x: position.x + offset, y: position.y - offset}, caption);\n    }\n    let makeMove;\n    for (const [index, move] of steps.entries()) {\n      const id = 'option_' + index;\n      let title;\n      if (move.roll) title = text('circuit_roll');\n      else if (move.pass) title = text('circuit_pass');\n      else {\n        const pawn = move.piece ?? Math.floor(move.step / 2);\n        const die = move.piece !== undefined ? dice[0] : dice[move.step % 2];\n        title = text('circuit_advance', {pawn: pawn + 1, die});\n      }\n      control(id, title);\n      if (event === id) makeMove = move;\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "motion": {
+      "move_ms": 200
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-parques"
+}
