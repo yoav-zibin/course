@@ -1,0 +1,1165 @@
+{
+  "name": "Beggar-My-Neighbour",
+  "description": "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.",
+  "ui_instructions": "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.</p>",
+    "text": "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "debt": 2,
+          "hands": [
+            [
+              4,
+              44,
+              33,
+              8,
+              25,
+              6,
+              34,
+              14,
+              7,
+              42,
+              31,
+              28,
+              21,
+              46,
+              24,
+              32,
+              40,
+              20,
+              45,
+              26,
+              9,
+              0,
+              47,
+              43,
+              30
+            ],
+            [
+              12,
+              27,
+              38,
+              29,
+              5,
+              35,
+              16,
+              13,
+              15,
+              19,
+              10,
+              17,
+              2,
+              11,
+              48,
+              49,
+              22,
+              23,
+              1,
+              41,
+              50,
+              51,
+              37,
+              39,
+              18,
+              3
+            ]
+          ],
+          "moves": 1,
+          "pile": [
+            36
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "counts": [
+            25,
+            26
+          ],
+          "debt": 2,
+          "moves": 1,
+          "pileCount": 1,
+          "seat": 1,
+          "top": 36,
+          "winner": null
+        },
+        "expected_view_of_other": {
+          "counts": [
+            25,
+            26
+          ],
+          "debt": 2,
+          "moves": 1,
+          "pileCount": 1,
+          "seat": 1,
+          "top": 36,
+          "winner": null
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "flip": true
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "debt": 0,
+          "hands": [
+            [
+              36,
+              4,
+              44,
+              33,
+              8,
+              25,
+              6,
+              34,
+              14,
+              7,
+              42,
+              31,
+              28,
+              21,
+              46,
+              24,
+              32,
+              40,
+              20,
+              45,
+              26,
+              9,
+              0,
+              47,
+              43,
+              30
+            ],
+            [
+              12,
+              27,
+              38,
+              29,
+              5,
+              35,
+              16,
+              13,
+              15,
+              19,
+              10,
+              17,
+              2,
+              11,
+              48,
+              49,
+              22,
+              23,
+              1,
+              41,
+              50,
+              51,
+              37,
+              39,
+              18,
+              3
+            ]
+          ],
+          "moves": 0,
+          "pile": [],
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "counts": [
+            26,
+            26
+          ],
+          "debt": 0,
+          "moves": 0,
+          "pileCount": 0,
+          "seat": 0,
+          "top": null,
+          "winner": null
+        },
+        "view_of_other": {
+          "counts": [
+            26,
+            26
+          ],
+          "debt": 0,
+          "moves": 0,
+          "pileCount": 0,
+          "seat": 0,
+          "top": null,
+          "winner": null
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 22,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "debt": 0,
+          "hands": [
+            [
+              24,
+              32,
+              40,
+              20,
+              45,
+              26,
+              9,
+              0,
+              47,
+              43,
+              30
+            ],
+            [
+              15,
+              19,
+              10,
+              17,
+              2,
+              11,
+              48,
+              49,
+              22,
+              23,
+              1,
+              41,
+              50,
+              51,
+              37,
+              39,
+              18,
+              3,
+              36,
+              12,
+              4,
+              44,
+              33,
+              8,
+              27,
+              25,
+              38,
+              6,
+              34,
+              14,
+              7,
+              29,
+              42,
+              5,
+              31,
+              35,
+              28
+            ]
+          ],
+          "moves": 23,
+          "pile": [
+            16,
+            21,
+            13,
+            46
+          ],
+          "seat": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "counts": [
+            11,
+            37
+          ],
+          "debt": 0,
+          "moves": 23,
+          "pileCount": 4,
+          "seat": 1,
+          "top": 46,
+          "winner": null
+        },
+        "expected_view_of_other": {
+          "counts": [
+            11,
+            37
+          ],
+          "debt": 0,
+          "moves": 23,
+          "pileCount": 4,
+          "seat": 1,
+          "top": 46,
+          "winner": null
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "flip": true
+        },
+        "name": "intermediate move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "debt": 0,
+          "hands": [
+            [
+              46,
+              24,
+              32,
+              40,
+              20,
+              45,
+              26,
+              9,
+              0,
+              47,
+              43,
+              30
+            ],
+            [
+              15,
+              19,
+              10,
+              17,
+              2,
+              11,
+              48,
+              49,
+              22,
+              23,
+              1,
+              41,
+              50,
+              51,
+              37,
+              39,
+              18,
+              3,
+              36,
+              12,
+              4,
+              44,
+              33,
+              8,
+              27,
+              25,
+              38,
+              6,
+              34,
+              14,
+              7,
+              29,
+              42,
+              5,
+              31,
+              35,
+              28
+            ]
+          ],
+          "moves": 22,
+          "pile": [
+            16,
+            21,
+            13
+          ],
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "counts": [
+            12,
+            37
+          ],
+          "debt": 0,
+          "moves": 22,
+          "pileCount": 3,
+          "seat": 0,
+          "top": 13,
+          "winner": null
+        },
+        "view_of_other": {
+          "counts": [
+            12,
+            37
+          ],
+          "debt": 0,
+          "moves": 22,
+          "pileCount": 3,
+          "seat": 0,
+          "top": 13,
+          "winner": null
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 44,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u2": 0
+        },
+        "expected_state": {
+          "debt": 2,
+          "hands": [
+            [],
+            [
+              1,
+              41,
+              50,
+              51,
+              37,
+              39,
+              18,
+              3,
+              36,
+              12,
+              4,
+              44,
+              33,
+              8,
+              27,
+              25,
+              38,
+              6,
+              34,
+              14,
+              7,
+              29,
+              42,
+              5,
+              31,
+              35,
+              28,
+              16,
+              21,
+              13,
+              46,
+              15,
+              24,
+              19,
+              10,
+              32,
+              40,
+              17,
+              20,
+              2,
+              45,
+              11,
+              26,
+              9,
+              48,
+              0,
+              49,
+              47,
+              43,
+              22,
+              30
+            ]
+          ],
+          "moves": 45,
+          "pile": [
+            23
+          ],
+          "seat": 0,
+          "winner": 1
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "counts": [
+            0,
+            51
+          ],
+          "debt": 2,
+          "moves": 45,
+          "pileCount": 1,
+          "seat": 0,
+          "top": 23,
+          "winner": 1
+        },
+        "expected_view_of_other": {
+          "counts": [
+            0,
+            51
+          ],
+          "debt": 2,
+          "moves": 45,
+          "pileCount": 1,
+          "seat": 0,
+          "top": 23,
+          "winner": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "flip": true
+        },
+        "name": "terminal move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "debt": 2,
+          "hands": [
+            [],
+            [
+              1,
+              41,
+              50,
+              51,
+              37,
+              39,
+              18,
+              3,
+              36,
+              12,
+              4,
+              44,
+              33,
+              8,
+              27,
+              25,
+              38,
+              6,
+              34,
+              14,
+              7,
+              29,
+              42,
+              5,
+              31,
+              35,
+              28,
+              16,
+              21,
+              13,
+              46,
+              15,
+              24,
+              19,
+              10,
+              32,
+              40,
+              17,
+              20,
+              2,
+              45,
+              11,
+              26,
+              9,
+              48,
+              0,
+              49,
+              47,
+              43,
+              22,
+              30
+            ]
+          ],
+          "moves": 44,
+          "pile": [
+            23
+          ],
+          "seat": 0,
+          "winner": null
+        },
+        "view_of_mover": {
+          "counts": [
+            0,
+            51
+          ],
+          "debt": 2,
+          "moves": 44,
+          "pileCount": 1,
+          "seat": 0,
+          "top": 23,
+          "winner": null
+        },
+        "view_of_other": {
+          "counts": [
+            0,
+            51
+          ],
+          "debt": 2,
+          "moves": 44,
+          "pileCount": 1,
+          "seat": 0,
+          "top": 23,
+          "winner": null
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u2"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "flip": {
+          "const": true
+        }
+      },
+      "required": [
+        "flip"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "debt": {
+          "maximum": 4,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hands": {
+          "items": {
+            "items": {
+              "maximum": 51,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 52,
+            "type": "array"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "moves": {
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pile": {
+          "items": {
+            "maximum": 51,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 52,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winner": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "seat",
+        "moves",
+        "debt",
+        "winner",
+        "hands",
+        "pile"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "counts": {
+          "items": {
+            "maximum": 52,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "debt": {
+          "maximum": 4,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "moves": {
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pileCount": {
+          "maximum": 52,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "top": {
+          "anyOf": [
+            {
+              "maximum": 51,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "winner": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "seat",
+        "moves",
+        "debt",
+        "winner",
+        "counts",
+        "pileCount",
+        "top"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "const payment = card => card % 13 === 12 ? 4 : Math.max(0, card % 13 - 8);\nconst game = {\n  newMatch(ctx) {\n    const cards = Array.from({length:52}, (_,i)=>i);\n    for (let i=51;i>0;i--) {\n    \n      const j=Math.floor(ctx.random() * (i + 1));\n      [cards[i],cards[j]]=[cards[j],cards[i]];\n    }\n    return {state:{hands:[cards.slice(0,26),cards.slice(26)],pile:[],seat:0,debt:0,moves:0,winner:null},turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx) {\n    if(s.winner!==null||s.moves===500||ctx.players[s.seat].id!==id||!m||\n       Object.keys(m).length!==1||m.flip!==true) throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const hands=s.hands.map(hand=>[...hand]);\n    let pile=[...s.pile],seat=s.seat,debt=s.debt,winner=null;\n    if(!hands[seat].length) winner=1-seat;\n    else {\n      const card=hands[seat].shift();\n      pile.push(card);\n      const pay=payment(card);\n      if(pay){debt=pay;seat=1-seat;}\n      else if(debt===1){seat=1-seat;hands[seat].push(...pile);pile=[];debt=0;}\n      else if(debt>1)debt--;\n      else seat=1-seat;\n    }\n    const moves=s.moves+1;\n    const state={hands,pile,seat,debt,moves,winner};\n    if(winner===null&&moves<500)return {state,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const winningHuman=winner!==null&&humans.includes(ctx.players[winner])?ctx.players[winner]:null;\n    const paid=winningHuman?[winningHuman]:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(s){return {counts:s.hands.map(h=>h.length),top:s.pile[s.pile.length-1]??null,pileCount:s.pile.length,seat:s.seat,debt:s.debt,moves:s.moves,winner:s.winner};},\n  computerMove(){return {flip:true};},\n  randomMove(){return {flip:true};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Beggar-My-Neighbour",
+      "short_description": "اقلب أعلى بطاقة. يطلب الولد والملكة والملك والآس من الخصم قلب بطاقة أو اثنتين أو ثلاث أو أربع. تعكس بطاقة تحد جديدة الدور. بعد اكتمال الدفع يأخذ المتحدي الكومة. من يعجز عن القلب يخسر. بعد 500 قلب يكون التعادل.",
+      "game_logic_rules": "اقلب أعلى بطاقة. يطلب الولد والملكة والملك والآس من الخصم قلب بطاقة أو اثنتين أو ثلاث أو أربع. تعكس بطاقة تحد جديدة الدور. بعد اكتمال الدفع يأخذ المتحدي الكومة. من يعجز عن القلب يخسر. بعد 500 قلب يكون التعادل.",
+      "game_ui_rules": "اقلب أعلى بطاقة. يطلب الولد والملكة والملك والآس من الخصم قلب بطاقة أو اثنتين أو ثلاث أو أربع. تعكس بطاقة تحد جديدة الدور. بعد اكتمال الدفع يأخذ المتحدي الكومة. من يعجز عن القلب يخسر. بعد 500 قلب يكون التعادل.",
+      "tutorial_strings": {
+        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "اقلب أعلى بطاقة. يطلب الولد والملكة والملك والآس من الخصم قلب بطاقة أو اثنتين أو ثلاث أو أربع. تعكس بطاقة تحد جديدة الدور. بعد اكتمال الدفع يأخذ المتحدي الكومة. من يعجز عن القلب يخسر. بعد 500 قلب يكون التعادل."
+      },
+      "client_strings": {
+        "cards": "البطاقات: {cards}",
+        "flip": "اقلب",
+        "pile": "الكومة: {cards}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "tie": "تعادل",
+        "title": "Beggar-My-Neighbour",
+        "turn": "دور {name}",
+        "winners": "الفائز: {names}",
+        "sets": "المجموعات {n}",
+        "your_cards": "أوراقك",
+        "choose_card": "اختر ورقة لطلبها",
+        "request_card": "اطلب {card}",
+        "blind_draw": "اسحب من {name}",
+        "owe": "الأوراق المطلوبة · {n}",
+        "board_draw": "تعادل"
+      }
+    },
+    "de": {
+      "display_name": "Beggar-My-Neighbour",
+      "short_description": "Decke die oberste Karte auf. Bube, Dame, König und Ass verlangen vom Gegner eine, zwei, drei oder vier Karten. Eine neue Strafkarte kehrt die Forderung um. Nach vollständiger Zahlung erhält der Fordernde den Stapel. Wer nicht aufdecken kann, verliert. Nach 500 Karten endet die Partie unentschieden.",
+      "game_logic_rules": "Decke die oberste Karte auf. Bube, Dame, König und Ass verlangen vom Gegner eine, zwei, drei oder vier Karten. Eine neue Strafkarte kehrt die Forderung um. Nach vollständiger Zahlung erhält der Fordernde den Stapel. Wer nicht aufdecken kann, verliert. Nach 500 Karten endet die Partie unentschieden.",
+      "game_ui_rules": "Decke die oberste Karte auf. Bube, Dame, König und Ass verlangen vom Gegner eine, zwei, drei oder vier Karten. Eine neue Strafkarte kehrt die Forderung um. Nach vollständiger Zahlung erhält der Fordernde den Stapel. Wer nicht aufdecken kann, verliert. Nach 500 Karten endet die Partie unentschieden.",
+      "tutorial_strings": {
+        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Decke die oberste Karte auf. Bube, Dame, König und Ass verlangen vom Gegner eine, zwei, drei oder vier Karten. Eine neue Strafkarte kehrt die Forderung um. Nach vollständiger Zahlung erhält der Fordernde den Stapel. Wer nicht aufdecken kann, verliert. Nach 500 Karten endet die Partie unentschieden."
+      },
+      "client_strings": {
+        "cards": "Karten: {cards}",
+        "flip": "Aufdecken",
+        "pile": "Stapel: {cards}",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "tie": "Unentschieden",
+        "title": "Beggar-My-Neighbour",
+        "turn": "{name} ist am Zug",
+        "winners": "Gewonnen: {names}",
+        "sets": "Sätze {n}",
+        "your_cards": "Deine Karten",
+        "choose_card": "Wähle eine Karte zum Erfragen",
+        "request_card": "{card} erfragen",
+        "blind_draw": "Von {name} ziehen",
+        "owe": "Ausstehende Karten · {n}",
+        "board_draw": "Unentschieden"
+      }
+    },
+    "es": {
+      "display_name": "Beggar-My-Neighbour",
+      "short_description": "Voltea tu primera carta. J, Q, K y A obligan al rival a voltear una, dos, tres o cuatro cartas. Otra figura invierte el reto. Si se completa el pago, quien retó toma la pila. Pierde quien no puede voltear. Tras 500 cartas hay empate.",
+      "game_logic_rules": "Voltea tu primera carta. J, Q, K y A obligan al rival a voltear una, dos, tres o cuatro cartas. Otra figura invierte el reto. Si se completa el pago, quien retó toma la pila. Pierde quien no puede voltear. Tras 500 cartas hay empate.",
+      "game_ui_rules": "Voltea tu primera carta. J, Q, K y A obligan al rival a voltear una, dos, tres o cuatro cartas. Otra figura invierte el reto. Si se completa el pago, quien retó toma la pila. Pierde quien no puede voltear. Tras 500 cartas hay empate.",
+      "tutorial_strings": {
+        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Voltea tu primera carta. J, Q, K y A obligan al rival a voltear una, dos, tres o cuatro cartas. Otra figura invierte el reto. Si se completa el pago, quien retó toma la pila. Pierde quien no puede voltear. Tras 500 cartas hay empate."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "flip": "Voltear",
+        "pile": "Pila: {cards}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "tie": "Empate",
+        "title": "Beggar-My-Neighbour",
+        "turn": "Turno de {name}",
+        "winners": "Gana: {names}",
+        "sets": "Grupos {n}",
+        "your_cards": "Tus cartas",
+        "choose_card": "Elige una carta para pedir",
+        "request_card": "Pedir {card}",
+        "blind_draw": "Roba de {name}",
+        "owe": "Cartas pendientes · {n}",
+        "board_draw": "Empate"
+      }
+    },
+    "fr": {
+      "display_name": "Beggar-My-Neighbour",
+      "short_description": "Retournez la première carte. Valet, dame, roi et as imposent un, deux, trois ou quatre retournements. Une autre carte de ce type inverse le défi. Quand le paiement est terminé, le lanceur prend la pile. Qui ne peut jouer perd. Après 500 cartes, égalité.",
+      "game_logic_rules": "Retournez la première carte. Valet, dame, roi et as imposent un, deux, trois ou quatre retournements. Une autre carte de ce type inverse le défi. Quand le paiement est terminé, le lanceur prend la pile. Qui ne peut jouer perd. Après 500 cartes, égalité.",
+      "game_ui_rules": "Retournez la première carte. Valet, dame, roi et as imposent un, deux, trois ou quatre retournements. Une autre carte de ce type inverse le défi. Quand le paiement est terminé, le lanceur prend la pile. Qui ne peut jouer perd. Après 500 cartes, égalité.",
+      "tutorial_strings": {
+        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Retournez la première carte. Valet, dame, roi et as imposent un, deux, trois ou quatre retournements. Une autre carte de ce type inverse le défi. Quand le paiement est terminé, le lanceur prend la pile. Qui ne peut jouer perd. Après 500 cartes, égalité."
+      },
+      "client_strings": {
+        "cards": "Cartes : {cards}",
+        "flip": "Retourner",
+        "pile": "Pile : {cards}",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "tie": "Égalité",
+        "title": "Beggar-My-Neighbour",
+        "turn": "Tour de {name}",
+        "winners": "Victoire : {names}",
+        "sets": "Familles {n}",
+        "your_cards": "Vos cartes",
+        "choose_card": "Choisissez une carte à demander",
+        "request_card": "Demander {card}",
+        "blind_draw": "Piocher chez {name}",
+        "owe": "Cartes dues · {n}",
+        "board_draw": "Match nul"
+      }
+    },
+    "hi": {
+      "display_name": "Beggar-My-Neighbour",
+      "short_description": "ऊपर का पत्ता पलटें। गुलाम, रानी, राजा और इक्का दूसरे खिलाड़ी से एक, दो, तीन या चार पत्ते पलटवाते हैं। नया चुनौती वाला पत्ता चुनौती उलट देता है। भुगतान पूरा होने पर चुनौती देने वाला ढेर लेता है। पत्ता न हो तो हार है। 500 पलटों के बाद बराबरी है।",
+      "game_logic_rules": "ऊपर का पत्ता पलटें। गुलाम, रानी, राजा और इक्का दूसरे खिलाड़ी से एक, दो, तीन या चार पत्ते पलटवाते हैं। नया चुनौती वाला पत्ता चुनौती उलट देता है। भुगतान पूरा होने पर चुनौती देने वाला ढेर लेता है। पत्ता न हो तो हार है। 500 पलटों के बाद बराबरी है।",
+      "game_ui_rules": "ऊपर का पत्ता पलटें। गुलाम, रानी, राजा और इक्का दूसरे खिलाड़ी से एक, दो, तीन या चार पत्ते पलटवाते हैं। नया चुनौती वाला पत्ता चुनौती उलट देता है। भुगतान पूरा होने पर चुनौती देने वाला ढेर लेता है। पत्ता न हो तो हार है। 500 पलटों के बाद बराबरी है।",
+      "tutorial_strings": {
+        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "ऊपर का पत्ता पलटें। गुलाम, रानी, राजा और इक्का दूसरे खिलाड़ी से एक, दो, तीन या चार पत्ते पलटवाते हैं। नया चुनौती वाला पत्ता चुनौती उलट देता है। भुगतान पूरा होने पर चुनौती देने वाला ढेर लेता है। पत्ता न हो तो हार है। 500 पलटों के बाद बराबरी है।"
+      },
+      "client_strings": {
+        "cards": "पत्ते: {cards}",
+        "flip": "पलटें",
+        "pile": "ढेर: {cards}",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "tie": "बराबरी",
+        "title": "Beggar-My-Neighbour",
+        "turn": "{name} की बारी",
+        "winners": "विजेता: {names}",
+        "sets": "सेट {n}",
+        "your_cards": "आपके पत्ते",
+        "choose_card": "माँगने के लिए एक पत्ता चुनें",
+        "request_card": "{card} माँगें",
+        "blind_draw": "{name} से पत्ता लें",
+        "owe": "बकाया पत्ते · {n}",
+        "board_draw": "बराबरी"
+      }
+    },
+    "pt": {
+      "display_name": "Beggar-My-Neighbour",
+      "short_description": "Vira a primeira carta. Valete, dama, rei e ás obrigam o rival a virar uma, duas, três ou quatro cartas. Outra dessas cartas inverte o desafio. Após o pagamento, quem desafiou leva a pilha. Quem não pode virar perde. Após 500 cartas há empate.",
+      "game_logic_rules": "Vira a primeira carta. Valete, dama, rei e ás obrigam o rival a virar uma, duas, três ou quatro cartas. Outra dessas cartas inverte o desafio. Após o pagamento, quem desafiou leva a pilha. Quem não pode virar perde. Após 500 cartas há empate.",
+      "game_ui_rules": "Vira a primeira carta. Valete, dama, rei e ás obrigam o rival a virar uma, duas, três ou quatro cartas. Outra dessas cartas inverte o desafio. Após o pagamento, quem desafiou leva a pilha. Quem não pode virar perde. Após 500 cartas há empate.",
+      "tutorial_strings": {
+        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Vira a primeira carta. Valete, dama, rei e ás obrigam o rival a virar uma, duas, três ou quatro cartas. Outra dessas cartas inverte o desafio. Após o pagamento, quem desafiou leva a pilha. Quem não pode virar perde. Após 500 cartas há empate."
+      },
+      "client_strings": {
+        "cards": "Cartas: {cards}",
+        "flip": "Virar",
+        "pile": "Pilha: {cards}",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "tie": "Empate",
+        "title": "Beggar-My-Neighbour",
+        "turn": "Vez de {name}",
+        "winners": "Vitória: {names}",
+        "sets": "Grupos {n}",
+        "your_cards": "Suas cartas",
+        "choose_card": "Escolha uma carta para pedir",
+        "request_card": "Pedir {card}",
+        "blind_draw": "Compre de {name}",
+        "owe": "Cartas devidas · {n}",
+        "board_draw": "Empate"
+      }
+    },
+    "zh": {
+      "display_name": "Beggar-My-Neighbour",
+      "short_description": "翻开牌库顶牌。J、Q、K、A 分别要求对手翻一、二、三、四张牌。翻出新的挑战牌会反转挑战。付完后发起挑战者收走牌堆。轮到翻牌时无牌则输。500 次后平局。",
+      "game_logic_rules": "翻开牌库顶牌。J、Q、K、A 分别要求对手翻一、二、三、四张牌。翻出新的挑战牌会反转挑战。付完后发起挑战者收走牌堆。轮到翻牌时无牌则输。500 次后平局。",
+      "game_ui_rules": "翻开牌库顶牌。J、Q、K、A 分别要求对手翻一、二、三、四张牌。翻出新的挑战牌会反转挑战。付完后发起挑战者收走牌堆。轮到翻牌时无牌则输。500 次后平局。",
+      "tutorial_strings": {
+        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "翻开牌库顶牌。J、Q、K、A 分别要求对手翻一、二、三、四张牌。翻出新的挑战牌会反转挑战。付完后发起挑战者收走牌堆。轮到翻牌时无牌则输。500 次后平局。"
+      },
+      "client_strings": {
+        "cards": "手牌：{cards}",
+        "flip": "翻牌",
+        "pile": "牌堆：{cards}",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "tie": "平局",
+        "title": "Beggar-My-Neighbour",
+        "turn": "轮到 {name}",
+        "winners": "获胜：{names}",
+        "sets": "组合 {n}",
+        "your_cards": "你的手牌",
+        "choose_card": "选择要索取的牌",
+        "request_card": "索取 {card}",
+        "blind_draw": "从 {name} 处抽牌",
+        "owe": "尚需翻牌 · {n}",
+        "board_draw": "平局"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-beggar_my_neighbour",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 648,
+      "height": 463
+    },
+    "boards": [
+      {
+        "id": "table",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 648,
+        "height": 463,
+        "color": "#193a37",
+        "line_color": "#42665f"
+      },
+      {
+        "id": "scoreboard",
+        "kind": "zone",
+        "x": 13,
+        "y": 101,
+        "width": 622,
+        "height": 70,
+        "color": "#264c44",
+        "line_color": "#446f61"
+      }
+    ],
+    "piece_types": {
+      "face": {
+        "shape": "rect",
+        "width": 39,
+        "height": 48,
+        "color": "#f6e7cd",
+        "font_size": 15,
+        "text_color": "#253e3c"
+      },
+      "face_large": {
+        "shape": "rect",
+        "width": 82,
+        "height": 109,
+        "color": "#f6e7cd",
+        "font_size": 33,
+        "text_color": "#253e3c"
+      },
+      "red": {
+        "shape": "rect",
+        "width": 39,
+        "height": 48,
+        "color": "#f6e7cd",
+        "font_size": 15,
+        "text_color": "#9b3548"
+      },
+      "back": {
+        "shape": "rect",
+        "width": 39,
+        "height": 48,
+        "color": "#426c68",
+        "font_size": 15,
+        "text_color": "#dfc58d"
+      },
+      "back_large": {
+        "shape": "rect",
+        "width": 82,
+        "height": 109,
+        "color": "#426c68",
+        "font_size": 33,
+        "text_color": "#dfc58d"
+      }
+    },
+    "strings": {
+      "title": "Beggar-My-Neighbour",
+      "flip": "Flip",
+      "cards": "Cards: {cards}",
+      "pile": "Pile: {cards}",
+      "turn": "Player {name}'s turn",
+      "tie": "Draw",
+      "winners": "{names} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "sets": "Sets {n}",
+      "your_cards": "Your cards",
+      "choose_card": "Choose a card to request",
+      "request_card": "Request {card}",
+      "blind_draw": "Draw from {name}",
+      "owe": "Cards owed · {n}",
+      "board_draw": "Draw"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"beggar\"};\nconst WORDS = {\"title\": \"Beggar-My-Neighbour\", \"flip\": \"Flip\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"tie\": \"Draw\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"sets\": \"Sets {n}\", \"your_cards\": \"Your cards\", \"choose_card\": \"Choose a card to request\", \"request_card\": \"Request {card}\", \"blind_draw\": \"Draw from {name}\", \"owe\": \"Cards owed · {n}\", \"board_draw\": \"Draw\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const family = mode === 'family';\n    const fish = mode === 'fish';\n    const peter = mode === 'peter';\n    const maid = mode === 'maid';\n    const war = mode === 'war';\n    const beggar = mode === 'beggar';\n    const seat = view.turnSeat ?? view.seat;\n    const viewer = state.acting_for_player_index ?? state.my_player_index;\n    const active = state.status === 'ongoing' && !state.replay && viewer != null && seat === viewer;\n    const over = state.status === 'over' || view.winner != null || view.loser != null ||\n      view.draw || view.winners?.length > 0;\n    const key = state.move_count + ':' + viewer;\n    let selected = active && key === previous?.key ? previous.selected : null;\n    const cardTap = /^pick_(\\d+)$/.exec(event);\n    if (family && cardTap && view.choices.some(move => move.card === Number(cardTap[1]))) {\n      const card = Number(cardTap[1]);\n      selected = selected === card ? null : card;\n    }\n    const w = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => w[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    const rank = n => ['2','3','4','5','6','7','8','9','10','J','Q','K','A'][n-2] ?? '·';\n    const suit = ['♣','♦','♥','♠'];\n    const layout = {labels:[],pieces:[],targets:[],controls:[]};\n    const moves = new Map();\n    const label = (id, text, x, y, font_size, color = '#fbefdf') =>\n      layout.labels.push({id,text,x,y,font_size,color});\n    const tile = (id, type, x, y, text, chosen = false) =>\n      layout.pieces.push({id,type,board:'table',position:{x,y},text,selected:chosen});\n    const tap = (id, x, y, aria_label, move, width = 42) => {\n      layout.targets.push({id,board:'table',position:{x,y},color:'#ffda8b99',aria_label,\n        hit_area:{x:-width/2,y:-25,width,height:50}});\n      if (move) moves.set(id,move);\n    };\n    const action = (id, label, move) => {\n      layout.controls.push({id,kind:'button',label});\n      moves.set(id,move);\n    };\n    const counts = view.counts;\n    const publicCount = count => t('cards', {count,cards:count});\n    const status = () => {\n      if (over) {\n        if (peter && view.loser != null) return t('loser', {name:names[view.loser]});\n        if (family && view.winners?.length) return t('winners', {names:view.winners.map(i => names[i]).join(' · ')});\n        if (view.winner == null) return t(peter || beggar ? 'tie' : 'board_draw');\n        if (beggar) return t('winners', {names:names[view.winner]});\n        if (maid && view.capped) return t('capped_win', {name:names[view.winner]});\n        return t('wins', {name:names[view.winner],loser:names[1-view.winner]});\n      }\n      if (family || peter || beggar) return t('turn', {name:names[seat]});\n      return active ? t('your_move',{name:names[seat]}) : t('waiting_for',{names:names[seat]});\n    };\n    label('title',t('title'),24,18,31);\n    label('status',status(),24,62,18,'#b9dcd2');\n    counts.forEach((count,i) => {\n      const x = 25 + (i % 3) * 207;\n      const y = 112 + Math.floor(i/3) * 57;\n      label('who_' + i,names[i],x,y,17,i === seat && !over ? '#ffe0a0' : '#fbefdf');\n      const book = family ? ' · ' + t('sets', {n:view.scores[i]}) :\n        fish ? ' · ' + t('books_line',{books:view.books[i].map(rank).join(' ') || t('books_none')}) : '';\n      label('details_' + i,publicCount(count)+book,x,y+23,15,'#b9dcd2');\n    });\n\n    if (fish) {\n      const ev = view.lastEvent;\n      if (ev) label('last',t(ev.got > 0 ? 'ev_got' : ev.fished && ev.fishMatched ? 'ev_fish_match' : 'ev_fish_miss',\n        {asker:names[ev.actor],other:names[1-ev.actor],rank:rank(ev.asked),count:ev.got}),25,185,17);\n      label('pond',t('pond',{count:view.pond}),25,233,18,'#eaca92');\n      const ranks = [...new Set(view.hand)].sort((a,b)=>a-b);\n      ranks.forEach((n,i) => {\n        const count = view.hand.filter(card => card === n).length;\n        const x = 47 + i*45;\n        tile('rank_' + n,'face',x,376,rank(n));\n        label('rank_count_' + n,'×' + count,x-7,409,13,'#b9dcd2');\n        if (active && !over) tap('ask_' + n,x,376,rank(n),{rank:n});\n      });\n      if (ranks.length) label('prompt', t(active ? 'ask_prompt' : 'your_hand'),25,304,18);\n    } else if (family || peter || maid) {\n      const privateHand = view.hand ?? [];\n      if (privateHand.length) label('hand_title',t('your_cards'),25,237,18,'#eaca92');\n      privateHand.forEach((card,i) => {\n        const x = 48 + (i%13)*46, y = 289 + Math.floor(i/13)*58;\n        const value = family ? Math.floor(card/4)+1+'·'+(card%4+1) : maid ?\n          rank(card.rank)+['♠','♥','♦','♣'][card.suit] : rank(card%13+2)+suit[Math.floor(card/13)];\n        const red = maid ? card.suit === 1 || card.suit === 2 : !family && [1,2].includes(Math.floor(card/13));\n        tile('private_' + i,red ? 'red' : 'face',x,y,value);\n      });\n      if (family && active && !over) {\n        const choices = [...new Set(view.choices.map(move => move.card))].sort((a,b)=>a-b);\n        if (choices.length) label('choose',t('choose_card'),25,459,18,'#eaca92');\n        choices.forEach((card,i) => {\n          const x = 47 + (i%13)*46, y = 514 + Math.floor(i/13)*56;\n          const value = Math.floor(card/4)+1+'·'+(card%4+1);\n          tile('request_' + card,'face',x,y,value,selected===card);\n          tap('pick_' + card,x,y,t('request_card',{card:value}),null);\n        });\n        if (selected !== null) {\n          const shown = Math.floor(selected/4)+1+'·'+(selected%4+1);\n          for (const move of view.choices.filter(move => move.card===selected)) {\n            action('ask_' + move.target,t('ask',{name:names[move.target],card:shown}),move);\n          }\n        }\n      }\n      if ((peter || maid) && !over) {\n        const other = peter ? view.from : viewer == null ? 1-seat : 1-viewer;\n        if (other >= 0 && counts[other]) {\n          label('blind', t('blind_draw',{name:names[other]}),25,408,18,'#eaca92');\n          for (let i=0; i<counts[other]; i++) {\n            const x = 46 + i%13*46, y = 459 + Math.floor(i/13)*57;\n            tile('back_' + i,'back',x,y,'✦');\n            if (active) tap('draw_' + i,x,y,peter ? t('draw',{number:i+1}) : t('card_back'),\n              peter ? {index:i} : {draw:i});\n          }\n        }\n        if (maid) label('pairs',t('pairs',{count:view.pairs}),25,173,16,'#b9dcd2');\n        if (maid && view.lastAction) label('last',t(view.lastAction.pair ? 'drew_pair' : 'drew',\n          {name:names[view.lastAction.seat]}),25,197,16);\n      }\n    } else {\n      if (war) {\n        (view.shown ?? view.battle).forEach((card,i) => tile('battle_' + i,card == null ? 'back_large' : 'face_large',\n          185 + 250*i,285,card == null ? '✦' : rank(card)));\n        label('pile',t('pile',{count:view.spoils + view.battle.filter(card => card != null).length}),\n          25,198,18,'#eaca92');\n        if (view.lastResult) label('result',view.lastResult === 'war' ?\n          t('war_declared') : t('collects',{name:names[view.lastResult === 'p0' ? 0 : 1]}),25,373,17);\n      } else {\n        const card = view.top;\n        tile('top','face_large',310,284,card == null ? '·' : rank(card%13+2)+suit[Math.floor(card/13)]);\n        label('pile',t('pile',{cards:view.pileCount}),25,191,18,'#eaca92');\n        if (view.debt > 0) label('debt',t('owe',{n:view.debt}),25,390,17,'#eaca92');\n      }\n      if (active && !over) action('flip',t('flip'),war ? {type:'flip'} : {flip:true});\n    }\n    const move = active && !over ? moves.get(event) : null;\n    return {scene:layout,local_state:{key,selected},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}

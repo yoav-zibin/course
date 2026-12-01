@@ -1,0 +1,1773 @@
+{
+  "name": "Authors",
+  "description": "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.",
+  "language": "en",
+  "allowed_player_counts": [
+    3,
+    4,
+    5
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.",
+  "ui_instructions": "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.</p>",
+    "text": "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "hands": [
+            [
+              0,
+              48,
+              25,
+              36,
+              16,
+              37,
+              26,
+              24,
+              29,
+              15,
+              11,
+              50,
+              34,
+              23,
+              12,
+              19,
+              14,
+              51
+            ],
+            [
+              10,
+              28,
+              8,
+              4,
+              49,
+              6,
+              22,
+              30,
+              3,
+              38,
+              35,
+              18,
+              17,
+              13,
+              27,
+              33,
+              21
+            ],
+            [
+              2,
+              20,
+              32,
+              31,
+              39,
+              9,
+              5,
+              7,
+              1
+            ]
+          ],
+          "scores": [
+            0,
+            0,
+            2
+          ],
+          "seat": 1,
+          "turns": 1,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "choices": [],
+          "counts": [
+            18,
+            17,
+            9
+          ],
+          "hand": [
+            0,
+            48,
+            25,
+            36,
+            16,
+            37,
+            26,
+            24,
+            29,
+            15,
+            11,
+            50,
+            34,
+            23,
+            12,
+            19,
+            14,
+            51
+          ],
+          "scores": [
+            0,
+            0,
+            2
+          ],
+          "seat": 1,
+          "turns": 1,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "choices": [
+            {
+              "card": 9,
+              "target": 0
+            },
+            {
+              "card": 9,
+              "target": 2
+            },
+            {
+              "card": 11,
+              "target": 0
+            },
+            {
+              "card": 11,
+              "target": 2
+            },
+            {
+              "card": 29,
+              "target": 0
+            },
+            {
+              "card": 29,
+              "target": 2
+            },
+            {
+              "card": 31,
+              "target": 0
+            },
+            {
+              "card": 31,
+              "target": 2
+            },
+            {
+              "card": 5,
+              "target": 0
+            },
+            {
+              "card": 5,
+              "target": 2
+            },
+            {
+              "card": 7,
+              "target": 0
+            },
+            {
+              "card": 7,
+              "target": 2
+            },
+            {
+              "card": 48,
+              "target": 0
+            },
+            {
+              "card": 48,
+              "target": 2
+            },
+            {
+              "card": 50,
+              "target": 0
+            },
+            {
+              "card": 50,
+              "target": 2
+            },
+            {
+              "card": 51,
+              "target": 0
+            },
+            {
+              "card": 51,
+              "target": 2
+            },
+            {
+              "card": 20,
+              "target": 0
+            },
+            {
+              "card": 20,
+              "target": 2
+            },
+            {
+              "card": 23,
+              "target": 0
+            },
+            {
+              "card": 23,
+              "target": 2
+            },
+            {
+              "card": 0,
+              "target": 0
+            },
+            {
+              "card": 0,
+              "target": 2
+            },
+            {
+              "card": 1,
+              "target": 0
+            },
+            {
+              "card": 1,
+              "target": 2
+            },
+            {
+              "card": 2,
+              "target": 0
+            },
+            {
+              "card": 2,
+              "target": 2
+            },
+            {
+              "card": 36,
+              "target": 0
+            },
+            {
+              "card": 36,
+              "target": 2
+            },
+            {
+              "card": 37,
+              "target": 0
+            },
+            {
+              "card": 37,
+              "target": 2
+            },
+            {
+              "card": 39,
+              "target": 0
+            },
+            {
+              "card": 39,
+              "target": 2
+            },
+            {
+              "card": 32,
+              "target": 0
+            },
+            {
+              "card": 32,
+              "target": 2
+            },
+            {
+              "card": 34,
+              "target": 0
+            },
+            {
+              "card": 34,
+              "target": 2
+            },
+            {
+              "card": 16,
+              "target": 0
+            },
+            {
+              "card": 16,
+              "target": 2
+            },
+            {
+              "card": 19,
+              "target": 0
+            },
+            {
+              "card": 19,
+              "target": 2
+            },
+            {
+              "card": 12,
+              "target": 0
+            },
+            {
+              "card": 12,
+              "target": 2
+            },
+            {
+              "card": 14,
+              "target": 0
+            },
+            {
+              "card": 14,
+              "target": 2
+            },
+            {
+              "card": 15,
+              "target": 0
+            },
+            {
+              "card": 15,
+              "target": 2
+            },
+            {
+              "card": 24,
+              "target": 0
+            },
+            {
+              "card": 24,
+              "target": 2
+            },
+            {
+              "card": 25,
+              "target": 0
+            },
+            {
+              "card": 25,
+              "target": 2
+            },
+            {
+              "card": 26,
+              "target": 0
+            },
+            {
+              "card": 26,
+              "target": 2
+            }
+          ],
+          "counts": [
+            18,
+            17,
+            9
+          ],
+          "hand": [
+            10,
+            28,
+            8,
+            4,
+            49,
+            6,
+            22,
+            30,
+            3,
+            38,
+            35,
+            18,
+            17,
+            13,
+            27,
+            33,
+            21
+          ],
+          "scores": [
+            0,
+            0,
+            2
+          ],
+          "seat": 1,
+          "turns": 1,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "card": 39,
+          "target": 1
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "hands": [
+            [
+              0,
+              48,
+              25,
+              36,
+              16,
+              37,
+              26,
+              24,
+              29,
+              15,
+              11,
+              50,
+              34,
+              23,
+              12,
+              19,
+              14,
+              51
+            ],
+            [
+              10,
+              28,
+              8,
+              4,
+              49,
+              6,
+              22,
+              30,
+              3,
+              38,
+              35,
+              18,
+              17,
+              13,
+              27,
+              33,
+              21
+            ],
+            [
+              2,
+              20,
+              32,
+              31,
+              39,
+              9,
+              5,
+              7,
+              1
+            ]
+          ],
+          "scores": [
+            0,
+            0,
+            2
+          ],
+          "seat": 0,
+          "turns": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "choices": [
+            {
+              "card": 1,
+              "target": 1
+            },
+            {
+              "card": 1,
+              "target": 2
+            },
+            {
+              "card": 2,
+              "target": 1
+            },
+            {
+              "card": 2,
+              "target": 2
+            },
+            {
+              "card": 3,
+              "target": 1
+            },
+            {
+              "card": 3,
+              "target": 2
+            },
+            {
+              "card": 49,
+              "target": 1
+            },
+            {
+              "card": 49,
+              "target": 2
+            },
+            {
+              "card": 27,
+              "target": 1
+            },
+            {
+              "card": 27,
+              "target": 2
+            },
+            {
+              "card": 38,
+              "target": 1
+            },
+            {
+              "card": 38,
+              "target": 2
+            },
+            {
+              "card": 39,
+              "target": 1
+            },
+            {
+              "card": 39,
+              "target": 2
+            },
+            {
+              "card": 17,
+              "target": 1
+            },
+            {
+              "card": 17,
+              "target": 2
+            },
+            {
+              "card": 18,
+              "target": 1
+            },
+            {
+              "card": 18,
+              "target": 2
+            },
+            {
+              "card": 28,
+              "target": 1
+            },
+            {
+              "card": 28,
+              "target": 2
+            },
+            {
+              "card": 30,
+              "target": 1
+            },
+            {
+              "card": 30,
+              "target": 2
+            },
+            {
+              "card": 31,
+              "target": 1
+            },
+            {
+              "card": 31,
+              "target": 2
+            },
+            {
+              "card": 13,
+              "target": 1
+            },
+            {
+              "card": 13,
+              "target": 2
+            },
+            {
+              "card": 8,
+              "target": 1
+            },
+            {
+              "card": 8,
+              "target": 2
+            },
+            {
+              "card": 9,
+              "target": 1
+            },
+            {
+              "card": 9,
+              "target": 2
+            },
+            {
+              "card": 10,
+              "target": 1
+            },
+            {
+              "card": 10,
+              "target": 2
+            },
+            {
+              "card": 32,
+              "target": 1
+            },
+            {
+              "card": 32,
+              "target": 2
+            },
+            {
+              "card": 33,
+              "target": 1
+            },
+            {
+              "card": 33,
+              "target": 2
+            },
+            {
+              "card": 35,
+              "target": 1
+            },
+            {
+              "card": 35,
+              "target": 2
+            },
+            {
+              "card": 20,
+              "target": 1
+            },
+            {
+              "card": 20,
+              "target": 2
+            },
+            {
+              "card": 21,
+              "target": 1
+            },
+            {
+              "card": 21,
+              "target": 2
+            },
+            {
+              "card": 22,
+              "target": 1
+            },
+            {
+              "card": 22,
+              "target": 2
+            }
+          ],
+          "counts": [
+            18,
+            17,
+            9
+          ],
+          "hand": [
+            0,
+            48,
+            25,
+            36,
+            16,
+            37,
+            26,
+            24,
+            29,
+            15,
+            11,
+            50,
+            34,
+            23,
+            12,
+            19,
+            14,
+            51
+          ],
+          "scores": [
+            0,
+            0,
+            2
+          ],
+          "seat": 0,
+          "turns": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "choices": [],
+          "counts": [
+            18,
+            17,
+            9
+          ],
+          "hand": [
+            10,
+            28,
+            8,
+            4,
+            49,
+            6,
+            22,
+            30,
+            3,
+            38,
+            35,
+            18,
+            17,
+            13,
+            27,
+            33,
+            21
+          ],
+          "scores": [
+            0,
+            0,
+            2
+          ],
+          "seat": 0,
+          "turns": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 80,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "hands": [
+            [
+              16,
+              15,
+              11,
+              12,
+              19,
+              14
+            ],
+            [
+              10,
+              30,
+              3,
+              18,
+              17,
+              13,
+              31,
+              29,
+              0
+            ],
+            [
+              2,
+              9,
+              1,
+              28,
+              8
+            ]
+          ],
+          "scores": [
+            1,
+            3,
+            4
+          ],
+          "seat": 0,
+          "turns": 81,
+          "winners": []
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "choices": [],
+          "counts": [
+            6,
+            9,
+            5
+          ],
+          "hand": [
+            2,
+            9,
+            1,
+            28,
+            8
+          ],
+          "scores": [
+            1,
+            3,
+            4
+          ],
+          "seat": 0,
+          "turns": 81,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "choices": [
+            {
+              "card": 17,
+              "target": 1
+            },
+            {
+              "card": 17,
+              "target": 2
+            },
+            {
+              "card": 18,
+              "target": 1
+            },
+            {
+              "card": 18,
+              "target": 2
+            },
+            {
+              "card": 13,
+              "target": 1
+            },
+            {
+              "card": 13,
+              "target": 2
+            },
+            {
+              "card": 8,
+              "target": 1
+            },
+            {
+              "card": 8,
+              "target": 2
+            },
+            {
+              "card": 9,
+              "target": 1
+            },
+            {
+              "card": 9,
+              "target": 2
+            },
+            {
+              "card": 10,
+              "target": 1
+            },
+            {
+              "card": 10,
+              "target": 2
+            }
+          ],
+          "counts": [
+            6,
+            9,
+            5
+          ],
+          "hand": [
+            16,
+            15,
+            11,
+            12,
+            19,
+            14
+          ],
+          "scores": [
+            1,
+            3,
+            4
+          ],
+          "seat": 0,
+          "turns": 81,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "card": 10,
+          "target": 0
+        },
+        "name": "intermediate move",
+        "other_player_id": "u1",
+        "player_id": "u3",
+        "state": {
+          "hands": [
+            [
+              16,
+              15,
+              11,
+              12,
+              19,
+              14
+            ],
+            [
+              10,
+              30,
+              3,
+              18,
+              17,
+              13,
+              31,
+              29,
+              0
+            ],
+            [
+              2,
+              9,
+              1,
+              28,
+              8
+            ]
+          ],
+          "scores": [
+            1,
+            3,
+            4
+          ],
+          "seat": 2,
+          "turns": 80,
+          "winners": []
+        },
+        "view_of_mover": {
+          "choices": [
+            {
+              "card": 0,
+              "target": 0
+            },
+            {
+              "card": 0,
+              "target": 1
+            },
+            {
+              "card": 3,
+              "target": 0
+            },
+            {
+              "card": 3,
+              "target": 1
+            },
+            {
+              "card": 10,
+              "target": 0
+            },
+            {
+              "card": 10,
+              "target": 1
+            },
+            {
+              "card": 11,
+              "target": 0
+            },
+            {
+              "card": 11,
+              "target": 1
+            },
+            {
+              "card": 29,
+              "target": 0
+            },
+            {
+              "card": 29,
+              "target": 1
+            },
+            {
+              "card": 30,
+              "target": 0
+            },
+            {
+              "card": 30,
+              "target": 1
+            },
+            {
+              "card": 31,
+              "target": 0
+            },
+            {
+              "card": 31,
+              "target": 1
+            }
+          ],
+          "counts": [
+            6,
+            9,
+            5
+          ],
+          "hand": [
+            2,
+            9,
+            1,
+            28,
+            8
+          ],
+          "scores": [
+            1,
+            3,
+            4
+          ],
+          "seat": 2,
+          "turns": 80,
+          "winners": []
+        },
+        "view_of_other": {
+          "choices": [],
+          "counts": [
+            6,
+            9,
+            5
+          ],
+          "hand": [
+            16,
+            15,
+            11,
+            12,
+            19,
+            14
+          ],
+          "scores": [
+            1,
+            3,
+            4
+          ],
+          "seat": 2,
+          "turns": 80,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 159,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u2": 0,
+          "u3": 0
+        },
+        "expected_state": {
+          "hands": [
+            [
+              16,
+              19
+            ],
+            [
+              10,
+              3,
+              18,
+              17,
+              0,
+              11
+            ],
+            [
+              2,
+              9,
+              1,
+              8
+            ]
+          ],
+          "scores": [
+            2,
+            4,
+            4
+          ],
+          "seat": 1,
+          "turns": 160,
+          "winners": [
+            1,
+            2
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "choices": [],
+          "counts": [
+            2,
+            6,
+            4
+          ],
+          "hand": [
+            16,
+            19
+          ],
+          "scores": [
+            2,
+            4,
+            4
+          ],
+          "seat": 1,
+          "turns": 160,
+          "winners": [
+            1,
+            2
+          ]
+        },
+        "expected_view_of_other": {
+          "choices": [],
+          "counts": [
+            2,
+            6,
+            4
+          ],
+          "hand": [
+            10,
+            3,
+            18,
+            17,
+            0,
+            11
+          ],
+          "scores": [
+            2,
+            4,
+            4
+          ],
+          "seat": 1,
+          "turns": 160,
+          "winners": [
+            1,
+            2
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "card": 17,
+          "target": 2
+        },
+        "name": "terminal move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "hands": [
+            [
+              16,
+              19
+            ],
+            [
+              10,
+              3,
+              18,
+              17,
+              0,
+              11
+            ],
+            [
+              2,
+              9,
+              1,
+              8
+            ]
+          ],
+          "scores": [
+            2,
+            4,
+            4
+          ],
+          "seat": 0,
+          "turns": 159,
+          "winners": []
+        },
+        "view_of_mover": {
+          "choices": [
+            {
+              "card": 17,
+              "target": 1
+            },
+            {
+              "card": 17,
+              "target": 2
+            },
+            {
+              "card": 18,
+              "target": 1
+            },
+            {
+              "card": 18,
+              "target": 2
+            }
+          ],
+          "counts": [
+            2,
+            6,
+            4
+          ],
+          "hand": [
+            16,
+            19
+          ],
+          "scores": [
+            2,
+            4,
+            4
+          ],
+          "seat": 0,
+          "turns": 159,
+          "winners": []
+        },
+        "view_of_other": {
+          "choices": [],
+          "counts": [
+            2,
+            6,
+            4
+          ],
+          "hand": [
+            10,
+            3,
+            18,
+            17,
+            0,
+            11
+          ],
+          "scores": [
+            2,
+            4,
+            4
+          ],
+          "seat": 0,
+          "turns": 159,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "draw"
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "card": {
+          "maximum": 51,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "target": {
+          "maximum": 4,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "target",
+        "card"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "hands": {
+          "items": {
+            "items": {
+              "maximum": 51,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 52,
+            "type": "array"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "scores": {
+          "items": {
+            "maximum": 13,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "turns": {
+          "maximum": 160,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "turns",
+        "scores",
+        "winners",
+        "hands"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choices": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "card": {
+                "maximum": 51,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "target": {
+                "maximum": 4,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "target",
+              "card"
+            ],
+            "type": "object"
+          },
+          "maxItems": 208,
+          "type": "array"
+        },
+        "counts": {
+          "items": {
+            "maximum": 52,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "hand": {
+          "items": {
+            "maximum": 51,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 52,
+          "type": "array"
+        },
+        "scores": {
+          "items": {
+            "maximum": 13,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "turns": {
+          "maximum": 160,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "turns",
+        "scores",
+        "winners",
+        "hand",
+        "counts",
+        "choices"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "function asks(s) {\n  const hand = s.hands[s.seat], families = new Set(hand.map(c => c >> 2));\n  const targets = s.hands.flatMap((cards,i)=>i!==s.seat&&cards.length?[i]:[]);\n  return [...families].flatMap(f=>Array.from({length:4},(_,i)=>4*f+i)\n    .filter(c=>!hand.includes(c)).flatMap(card=>targets.map(target=>({target,card}))));\n}\nconst game={\n  newMatch(ctx){\n    const deck=Array.from({length:52},(_,i)=>i);\n    for(let i=deck.length-1;i>0;i--){\n    const j=Math.floor(ctx.random() * (i + 1));\n      [deck[i],deck[j]]=[deck[j],deck[i]];\n    }\n    const hands=ctx.players.map((_,i)=>deck.filter((_,j)=>j%ctx.players.length===i));\n    const scores=hands.map(()=>0);\n    for(let i=0;i<hands.length;i++) for(let family=0;family<13;family++){\n      if(hands[i].filter(c=>(c>>2)===family).length===4){\n        hands[i]=hands[i].filter(c=>(c>>2)!==family);scores[i]++;\n      }\n    }\n    const seat = hands.findIndex(hand => hand.length > 0);\n    return {state:{hands,scores,seat,turns:0,winners:[]},turn:[ctx.players[seat].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||Object.keys(m).length!==2||s.winners.length||id!==ctx.players[s.seat].id||\n       !asks(s).some(a=>a.target===m.target&&a.card===m.card))throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const hands=s.hands.map(h=>[...h]),scores=[...s.scores],turns=s.turns+1;\n    let seat=s.seat;\n    const from=hands[m.target],index=from.indexOf(m.card);\n    if(index>=0){\n      from.splice(index,1);\n      hands[seat].push(m.card);\n      const family=m.card>>2;\n      if(hands[seat].filter(c=>(c>>2)===family).length===4){\n        scores[seat]++;\n        hands[seat]=hands[seat].filter(c=>(c>>2)!==family);\n      }\n    }else seat=(seat+1)%hands.length;\n    if(hands.some(h=>h.length))while(!hands[seat].length)seat=(seat+1)%hands.length;\n    const terminal=scores.reduce((a,b)=>a+b,0)===13||turns===160;\n    const best=Math.max(...scores),winners=terminal?scores.flatMap((n,i)=>n===best?[i]:[]):[];\n    const state={hands,scores,seat,turns,winners};\n    if(!terminal)return {state,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const eligible=humans.filter(p=>winners.includes(ctx.players.indexOf(p)));\n    const paid=eligible.length?eligible:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(s,id,ctx){\n    const viewer=ctx.players.findIndex(p=>p.id===id);\n    return {seat:s.seat,scores:s.scores,turns:s.turns,winners:s.winners,counts:s.hands.map(h=>h.length),\n      hand:s.hands[viewer]??[],choices:viewer===s.seat&&!s.winners.length?asks(s):[]};\n  },\n  computerMove(s,id,ctx){return this.randomMove(s,id,ctx);},\n  randomMove(s,id,ctx){const choices=asks(s);return choices[Math.floor(ctx.random()*choices.length)];}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Authors",
+      "short_description": "اطلب بطاقة محددة من رتبة لديك. إذا حصلت عليها فاطلب ثانية. اجمع أربع بطاقات من الرتبة نفسها. يفوز صاحب أكبر عدد من المجموعات عند اكتمال الثلاث عشرة أو بعد 160 طلباً.",
+      "game_logic_rules": "اطلب بطاقة محددة من رتبة لديك. إذا حصلت عليها فاطلب ثانية. اجمع أربع بطاقات من الرتبة نفسها. يفوز صاحب أكبر عدد من المجموعات عند اكتمال الثلاث عشرة أو بعد 160 طلباً.",
+      "game_ui_rules": "اطلب بطاقة محددة من رتبة لديك. إذا حصلت عليها فاطلب ثانية. اجمع أربع بطاقات من الرتبة نفسها. يفوز صاحب أكبر عدد من المجموعات عند اكتمال الثلاث عشرة أو بعد 160 طلباً.",
+      "tutorial_strings": {
+        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "اطلب بطاقة محددة من رتبة لديك. إذا حصلت عليها فاطلب ثانية. اجمع أربع بطاقات من الرتبة نفسها. يفوز صاحب أكبر عدد من المجموعات عند اكتمال الثلاث عشرة أو بعد 160 طلباً."
+      },
+      "client_strings": {
+        "ask": "اطلب {card} من {name}",
+        "cards": "البطاقات: {cards}",
+        "hand": "يدك: {cards}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "title": "Authors",
+        "turn": "دور {name}",
+        "winners": "الفائز: {names}",
+        "sets": "المجموعات {n}",
+        "your_cards": "أوراقك",
+        "choose_card": "اختر ورقة لطلبها",
+        "request_card": "اطلب {card}",
+        "blind_draw": "اسحب من {name}",
+        "owe": "الأوراق المطلوبة · {n}",
+        "board_draw": "تعادل"
+      }
+    },
+    "de": {
+      "display_name": "Authors",
+      "short_description": "Bitte einen Mitspieler um eine bestimmte Karte eines Rangs, den du hältst. Bei Erfolg fragst du erneut. Sammle Vierergruppen gleicher Ränge. Nach allen dreizehn Gruppen oder 160 Fragen gewinnt, wer am meisten hat.",
+      "game_logic_rules": "Bitte einen Mitspieler um eine bestimmte Karte eines Rangs, den du hältst. Bei Erfolg fragst du erneut. Sammle Vierergruppen gleicher Ränge. Nach allen dreizehn Gruppen oder 160 Fragen gewinnt, wer am meisten hat.",
+      "game_ui_rules": "Bitte einen Mitspieler um eine bestimmte Karte eines Rangs, den du hältst. Bei Erfolg fragst du erneut. Sammle Vierergruppen gleicher Ränge. Nach allen dreizehn Gruppen oder 160 Fragen gewinnt, wer am meisten hat.",
+      "tutorial_strings": {
+        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Bitte einen Mitspieler um eine bestimmte Karte eines Rangs, den du hältst. Bei Erfolg fragst du erneut. Sammle Vierergruppen gleicher Ränge. Nach allen dreizehn Gruppen oder 160 Fragen gewinnt, wer am meisten hat."
+      },
+      "client_strings": {
+        "ask": "Bitte {name} um {card}",
+        "cards": "Karten: {cards}",
+        "hand": "Deine Hand: {cards}",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "title": "Authors",
+        "turn": "{name} ist am Zug",
+        "winners": "Gewonnen: {names}",
+        "sets": "Sätze {n}",
+        "your_cards": "Deine Karten",
+        "choose_card": "Wähle eine Karte zum Erfragen",
+        "request_card": "{card} erfragen",
+        "blind_draw": "Von {name} ziehen",
+        "owe": "Ausstehende Karten · {n}",
+        "board_draw": "Unentschieden"
+      }
+    },
+    "es": {
+      "display_name": "Authors",
+      "short_description": "Pide a otro jugador una carta exacta de un valor que tengas. Si aciertas, vuelve a pedir. Completa grupos de cuatro del mismo valor. Gana quien tenga más grupos al completar los trece o tras 160 peticiones.",
+      "game_logic_rules": "Pide a otro jugador una carta exacta de un valor que tengas. Si aciertas, vuelve a pedir. Completa grupos de cuatro del mismo valor. Gana quien tenga más grupos al completar los trece o tras 160 peticiones.",
+      "game_ui_rules": "Pide a otro jugador una carta exacta de un valor que tengas. Si aciertas, vuelve a pedir. Completa grupos de cuatro del mismo valor. Gana quien tenga más grupos al completar los trece o tras 160 peticiones.",
+      "tutorial_strings": {
+        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Pide a otro jugador una carta exacta de un valor que tengas. Si aciertas, vuelve a pedir. Completa grupos de cuatro del mismo valor. Gana quien tenga más grupos al completar los trece o tras 160 peticiones."
+      },
+      "client_strings": {
+        "ask": "Pide {card} a {name}",
+        "cards": "Cartas: {cards}",
+        "hand": "Tu mano: {cards}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "title": "Authors",
+        "turn": "Turno de {name}",
+        "winners": "Gana: {names}",
+        "sets": "Grupos {n}",
+        "your_cards": "Tus cartas",
+        "choose_card": "Elige una carta para pedir",
+        "request_card": "Pedir {card}",
+        "blind_draw": "Roba de {name}",
+        "owe": "Cartas pendientes · {n}",
+        "board_draw": "Empate"
+      }
+    },
+    "fr": {
+      "display_name": "Authors",
+      "short_description": "Demandez une carte précise d’un rang que vous possédez. Si vous réussissez, rejouez. Formez des groupes de quatre cartes de même rang. Le plus de groupes gagne quand les treize sont formés ou après 160 demandes.",
+      "game_logic_rules": "Demandez une carte précise d’un rang que vous possédez. Si vous réussissez, rejouez. Formez des groupes de quatre cartes de même rang. Le plus de groupes gagne quand les treize sont formés ou après 160 demandes.",
+      "game_ui_rules": "Demandez une carte précise d’un rang que vous possédez. Si vous réussissez, rejouez. Formez des groupes de quatre cartes de même rang. Le plus de groupes gagne quand les treize sont formés ou après 160 demandes.",
+      "tutorial_strings": {
+        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Demandez une carte précise d’un rang que vous possédez. Si vous réussissez, rejouez. Formez des groupes de quatre cartes de même rang. Le plus de groupes gagne quand les treize sont formés ou après 160 demandes."
+      },
+      "client_strings": {
+        "ask": "Demander {card} à {name}",
+        "cards": "Cartes : {cards}",
+        "hand": "Votre main : {cards}",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "title": "Authors",
+        "turn": "Tour de {name}",
+        "winners": "Victoire : {names}",
+        "sets": "Familles {n}",
+        "your_cards": "Vos cartes",
+        "choose_card": "Choisissez une carte à demander",
+        "request_card": "Demander {card}",
+        "blind_draw": "Piocher chez {name}",
+        "owe": "Cartes dues · {n}",
+        "board_draw": "Match nul"
+      }
+    },
+    "hi": {
+      "display_name": "Authors",
+      "short_description": "किसी दूसरे खिलाड़ी से उस अंक का एक खास पत्ता माँगें जो आपके पास हो। मिलने पर फिर माँगें। समान अंक के चार पत्ते जुटाएँ। तेरह समूह पूरे होने या 160 माँगों के बाद सबसे अधिक समूह जीतते हैं।",
+      "game_logic_rules": "किसी दूसरे खिलाड़ी से उस अंक का एक खास पत्ता माँगें जो आपके पास हो। मिलने पर फिर माँगें। समान अंक के चार पत्ते जुटाएँ। तेरह समूह पूरे होने या 160 माँगों के बाद सबसे अधिक समूह जीतते हैं।",
+      "game_ui_rules": "किसी दूसरे खिलाड़ी से उस अंक का एक खास पत्ता माँगें जो आपके पास हो। मिलने पर फिर माँगें। समान अंक के चार पत्ते जुटाएँ। तेरह समूह पूरे होने या 160 माँगों के बाद सबसे अधिक समूह जीतते हैं।",
+      "tutorial_strings": {
+        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "किसी दूसरे खिलाड़ी से उस अंक का एक खास पत्ता माँगें जो आपके पास हो। मिलने पर फिर माँगें। समान अंक के चार पत्ते जुटाएँ। तेरह समूह पूरे होने या 160 माँगों के बाद सबसे अधिक समूह जीतते हैं।"
+      },
+      "client_strings": {
+        "ask": "{name} से {card} माँगें",
+        "cards": "पत्ते: {cards}",
+        "hand": "आपके पत्ते: {cards}",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "title": "Authors",
+        "turn": "{name} की बारी",
+        "winners": "विजेता: {names}",
+        "sets": "सेट {n}",
+        "your_cards": "आपके पत्ते",
+        "choose_card": "माँगने के लिए एक पत्ता चुनें",
+        "request_card": "{card} माँगें",
+        "blind_draw": "{name} से पत्ता लें",
+        "owe": "बकाया पत्ते · {n}",
+        "board_draw": "बराबरी"
+      }
+    },
+    "pt": {
+      "display_name": "Authors",
+      "short_description": "Pede uma carta exata de um valor que tens. Se conseguires, pede outra. Forma grupos de quatro cartas do mesmo valor. Vence quem tiver mais grupos ao completar os treze ou após 160 pedidos.",
+      "game_logic_rules": "Pede uma carta exata de um valor que tens. Se conseguires, pede outra. Forma grupos de quatro cartas do mesmo valor. Vence quem tiver mais grupos ao completar os treze ou após 160 pedidos.",
+      "game_ui_rules": "Pede uma carta exata de um valor que tens. Se conseguires, pede outra. Forma grupos de quatro cartas do mesmo valor. Vence quem tiver mais grupos ao completar os treze ou após 160 pedidos.",
+      "tutorial_strings": {
+        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Pede uma carta exata de um valor que tens. Se conseguires, pede outra. Forma grupos de quatro cartas do mesmo valor. Vence quem tiver mais grupos ao completar os treze ou após 160 pedidos."
+      },
+      "client_strings": {
+        "ask": "Pede {card} a {name}",
+        "cards": "Cartas: {cards}",
+        "hand": "A tua mão: {cards}",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "title": "Authors",
+        "turn": "Vez de {name}",
+        "winners": "Vitória: {names}",
+        "sets": "Grupos {n}",
+        "your_cards": "Suas cartas",
+        "choose_card": "Escolha uma carta para pedir",
+        "request_card": "Pedir {card}",
+        "blind_draw": "Compre de {name}",
+        "owe": "Cartas devidas · {n}",
+        "board_draw": "Empate"
+      }
+    },
+    "zh": {
+      "display_name": "Authors",
+      "short_description": "向其他玩家索要自己持有点数的一张指定牌。索要成功可以继续问。同点数四张组成一组。集齐十三组或问满 160 次时，组数最多者获胜。",
+      "game_logic_rules": "向其他玩家索要自己持有点数的一张指定牌。索要成功可以继续问。同点数四张组成一组。集齐十三组或问满 160 次时，组数最多者获胜。",
+      "game_ui_rules": "向其他玩家索要自己持有点数的一张指定牌。索要成功可以继续问。同点数四张组成一组。集齐十三组或问满 160 次时，组数最多者获胜。",
+      "tutorial_strings": {
+        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "向其他玩家索要自己持有点数的一张指定牌。索要成功可以继续问。同点数四张组成一组。集齐十三组或问满 160 次时，组数最多者获胜。"
+      },
+      "client_strings": {
+        "ask": "向 {name} 要 {card}",
+        "cards": "手牌：{cards}",
+        "hand": "你的手牌：{cards}",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "title": "Authors",
+        "turn": "轮到 {name}",
+        "winners": "获胜：{names}",
+        "sets": "组合 {n}",
+        "your_cards": "你的手牌",
+        "choose_card": "选择要索取的牌",
+        "request_card": "索取 {card}",
+        "blind_draw": "从 {name} 处抽牌",
+        "owe": "尚需翻牌 · {n}",
+        "board_draw": "平局"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-authors",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 648,
+      "height": 674
+    },
+    "boards": [
+      {
+        "id": "table",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 648,
+        "height": 674,
+        "color": "#193a37",
+        "line_color": "#42665f"
+      },
+      {
+        "id": "scoreboard",
+        "kind": "zone",
+        "x": 13,
+        "y": 101,
+        "width": 622,
+        "height": 119,
+        "color": "#264c44",
+        "line_color": "#446f61"
+      }
+    ],
+    "piece_types": {
+      "face": {
+        "shape": "rect",
+        "width": 39,
+        "height": 48,
+        "color": "#f6e7cd",
+        "font_size": 15,
+        "text_color": "#253e3c"
+      },
+      "face_large": {
+        "shape": "rect",
+        "width": 82,
+        "height": 109,
+        "color": "#f6e7cd",
+        "font_size": 33,
+        "text_color": "#253e3c"
+      },
+      "red": {
+        "shape": "rect",
+        "width": 39,
+        "height": 48,
+        "color": "#f6e7cd",
+        "font_size": 15,
+        "text_color": "#9b3548"
+      },
+      "back": {
+        "shape": "rect",
+        "width": 39,
+        "height": 48,
+        "color": "#426c68",
+        "font_size": 15,
+        "text_color": "#dfc58d"
+      },
+      "back_large": {
+        "shape": "rect",
+        "width": 82,
+        "height": 109,
+        "color": "#426c68",
+        "font_size": 33,
+        "text_color": "#dfc58d"
+      }
+    },
+    "strings": {
+      "title": "Authors",
+      "hand": "Your hand: {cards}",
+      "ask": "Ask {name} for {card}",
+      "cards": "Cards: {cards}",
+      "turn": "Player {name}'s turn",
+      "winners": "{names} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "sets": "Sets {n}",
+      "your_cards": "Your cards",
+      "choose_card": "Choose a card to request",
+      "request_card": "Request {card}",
+      "blind_draw": "Draw from {name}",
+      "owe": "Cards owed · {n}",
+      "board_draw": "Draw"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"family\"};\nconst WORDS = {\"title\": \"Authors\", \"hand\": \"Your hand: {cards}\", \"ask\": \"Ask {name} for {card}\", \"cards\": \"Cards: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"sets\": \"Sets {n}\", \"your_cards\": \"Your cards\", \"choose_card\": \"Choose a card to request\", \"request_card\": \"Request {card}\", \"blind_draw\": \"Draw from {name}\", \"owe\": \"Cards owed · {n}\", \"board_draw\": \"Draw\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const family = mode === 'family';\n    const fish = mode === 'fish';\n    const peter = mode === 'peter';\n    const maid = mode === 'maid';\n    const war = mode === 'war';\n    const beggar = mode === 'beggar';\n    const seat = view.turnSeat ?? view.seat;\n    const viewer = state.acting_for_player_index ?? state.my_player_index;\n    const active = state.status === 'ongoing' && !state.replay && viewer != null && seat === viewer;\n    const over = state.status === 'over' || view.winner != null || view.loser != null ||\n      view.draw || view.winners?.length > 0;\n    const key = state.move_count + ':' + viewer;\n    let selected = active && key === previous?.key ? previous.selected : null;\n    const cardTap = /^pick_(\\d+)$/.exec(event);\n    if (family && cardTap && view.choices.some(move => move.card === Number(cardTap[1]))) {\n      const card = Number(cardTap[1]);\n      selected = selected === card ? null : card;\n    }\n    const w = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => w[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    const rank = n => ['2','3','4','5','6','7','8','9','10','J','Q','K','A'][n-2] ?? '·';\n    const suit = ['♣','♦','♥','♠'];\n    const layout = {labels:[],pieces:[],targets:[],controls:[]};\n    const moves = new Map();\n    const label = (id, text, x, y, font_size, color = '#fbefdf') =>\n      layout.labels.push({id,text,x,y,font_size,color});\n    const tile = (id, type, x, y, text, chosen = false) =>\n      layout.pieces.push({id,type,board:'table',position:{x,y},text,selected:chosen});\n    const tap = (id, x, y, aria_label, move, width = 42) => {\n      layout.targets.push({id,board:'table',position:{x,y},color:'#ffda8b99',aria_label,\n        hit_area:{x:-width/2,y:-25,width,height:50}});\n      if (move) moves.set(id,move);\n    };\n    const action = (id, label, move) => {\n      layout.controls.push({id,kind:'button',label});\n      moves.set(id,move);\n    };\n    const counts = view.counts;\n    const publicCount = count => t('cards', {count,cards:count});\n    const status = () => {\n      if (over) {\n        if (peter && view.loser != null) return t('loser', {name:names[view.loser]});\n        if (family && view.winners?.length) return t('winners', {names:view.winners.map(i => names[i]).join(' · ')});\n        if (view.winner == null) return t(peter || beggar ? 'tie' : 'board_draw');\n        if (beggar) return t('winners', {names:names[view.winner]});\n        if (maid && view.capped) return t('capped_win', {name:names[view.winner]});\n        return t('wins', {name:names[view.winner],loser:names[1-view.winner]});\n      }\n      if (family || peter || beggar) return t('turn', {name:names[seat]});\n      return active ? t('your_move',{name:names[seat]}) : t('waiting_for',{names:names[seat]});\n    };\n    label('title',t('title'),24,18,31);\n    label('status',status(),24,62,18,'#b9dcd2');\n    counts.forEach((count,i) => {\n      const x = 25 + (i % 3) * 207;\n      const y = 112 + Math.floor(i/3) * 57;\n      label('who_' + i,names[i],x,y,17,i === seat && !over ? '#ffe0a0' : '#fbefdf');\n      const book = family ? ' · ' + t('sets', {n:view.scores[i]}) :\n        fish ? ' · ' + t('books_line',{books:view.books[i].map(rank).join(' ') || t('books_none')}) : '';\n      label('details_' + i,publicCount(count)+book,x,y+23,15,'#b9dcd2');\n    });\n\n    if (fish) {\n      const ev = view.lastEvent;\n      if (ev) label('last',t(ev.got > 0 ? 'ev_got' : ev.fished && ev.fishMatched ? 'ev_fish_match' : 'ev_fish_miss',\n        {asker:names[ev.actor],other:names[1-ev.actor],rank:rank(ev.asked),count:ev.got}),25,185,17);\n      label('pond',t('pond',{count:view.pond}),25,233,18,'#eaca92');\n      const ranks = [...new Set(view.hand)].sort((a,b)=>a-b);\n      ranks.forEach((n,i) => {\n        const count = view.hand.filter(card => card === n).length;\n        const x = 47 + i*45;\n        tile('rank_' + n,'face',x,376,rank(n));\n        label('rank_count_' + n,'×' + count,x-7,409,13,'#b9dcd2');\n        if (active && !over) tap('ask_' + n,x,376,rank(n),{rank:n});\n      });\n      if (ranks.length) label('prompt', t(active ? 'ask_prompt' : 'your_hand'),25,304,18);\n    } else if (family || peter || maid) {\n      const privateHand = view.hand ?? [];\n      if (privateHand.length) label('hand_title',t('your_cards'),25,237,18,'#eaca92');\n      privateHand.forEach((card,i) => {\n        const x = 48 + (i%13)*46, y = 289 + Math.floor(i/13)*58;\n        const value = family ? Math.floor(card/4)+1+'·'+(card%4+1) : maid ?\n          rank(card.rank)+['♠','♥','♦','♣'][card.suit] : rank(card%13+2)+suit[Math.floor(card/13)];\n        const red = maid ? card.suit === 1 || card.suit === 2 : !family && [1,2].includes(Math.floor(card/13));\n        tile('private_' + i,red ? 'red' : 'face',x,y,value);\n      });\n      if (family && active && !over) {\n        const choices = [...new Set(view.choices.map(move => move.card))].sort((a,b)=>a-b);\n        if (choices.length) label('choose',t('choose_card'),25,459,18,'#eaca92');\n        choices.forEach((card,i) => {\n          const x = 47 + (i%13)*46, y = 514 + Math.floor(i/13)*56;\n          const value = Math.floor(card/4)+1+'·'+(card%4+1);\n          tile('request_' + card,'face',x,y,value,selected===card);\n          tap('pick_' + card,x,y,t('request_card',{card:value}),null);\n        });\n        if (selected !== null) {\n          const shown = Math.floor(selected/4)+1+'·'+(selected%4+1);\n          for (const move of view.choices.filter(move => move.card===selected)) {\n            action('ask_' + move.target,t('ask',{name:names[move.target],card:shown}),move);\n          }\n        }\n      }\n      if ((peter || maid) && !over) {\n        const other = peter ? view.from : viewer == null ? 1-seat : 1-viewer;\n        if (other >= 0 && counts[other]) {\n          label('blind', t('blind_draw',{name:names[other]}),25,408,18,'#eaca92');\n          for (let i=0; i<counts[other]; i++) {\n            const x = 46 + i%13*46, y = 459 + Math.floor(i/13)*57;\n            tile('back_' + i,'back',x,y,'✦');\n            if (active) tap('draw_' + i,x,y,peter ? t('draw',{number:i+1}) : t('card_back'),\n              peter ? {index:i} : {draw:i});\n          }\n        }\n        if (maid) label('pairs',t('pairs',{count:view.pairs}),25,173,16,'#b9dcd2');\n        if (maid && view.lastAction) label('last',t(view.lastAction.pair ? 'drew_pair' : 'drew',\n          {name:names[view.lastAction.seat]}),25,197,16);\n      }\n    } else {\n      if (war) {\n        (view.shown ?? view.battle).forEach((card,i) => tile('battle_' + i,card == null ? 'back_large' : 'face_large',\n          185 + 250*i,285,card == null ? '✦' : rank(card)));\n        label('pile',t('pile',{count:view.spoils + view.battle.filter(card => card != null).length}),\n          25,198,18,'#eaca92');\n        if (view.lastResult) label('result',view.lastResult === 'war' ?\n          t('war_declared') : t('collects',{name:names[view.lastResult === 'p0' ? 0 : 1]}),25,373,17);\n      } else {\n        const card = view.top;\n        tile('top','face_large',310,284,card == null ? '·' : rank(card%13+2)+suit[Math.floor(card/13)]);\n        label('pile',t('pile',{cards:view.pileCount}),25,191,18,'#eaca92');\n        if (view.debt > 0) label('debt',t('owe',{n:view.debt}),25,390,17,'#eaca92');\n      }\n      if (active && !over) action('flip',t('flip'),war ? {type:'flip'} : {flip:true});\n    }\n    const move = active && !over ? moves.get(event) : null;\n    return {scene:layout,local_state:{key,selected},...(move ? {make_move:move} : {})};\n  },\n};\n"
+  }
+}
