@@ -8,7 +8,7 @@ const gameUI = {
       state.turn_of_player_indices?.includes(seat);
     const options = active ? (TABLE.choice_table ? view.choices : view.options || view.playable?.map(card => ({card})) ||
       view.legal?.map(card => ({card})) || []) : [];
-    const cards = view.hand || view.your_hand || [];
+    const cards = Array.isArray(view.hand) ? view.hand : view.handCards || view.your_hand || [];
     const strings = {...WORDS, ...state.strings};
     const exchange = TABLE.exchange && view.phase === 0;
     const selecting = active && (TABLE.multi_discard && view.phase < 3 ||
@@ -21,7 +21,7 @@ const gameUI = {
     if (uiTap === 'earlier') page = Math.max(0, page - 1);
     if (uiTap === 'later') page = Math.min(pages - 1, page + 1);
     const text = (key, args = {}) => strings[key].replace(/\{(\w+)\}/g, (token, name) => args[name] ?? token);
-    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★'};
+    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★', A: '⚜', L: '❧', B: '♢'};
     const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];
     const cardFace = card => {
       if (typeof card === 'string') {
@@ -37,7 +37,7 @@ const gameUI = {
     const scene = {pieces: [], targets: [], controls: [], labels: []};
     const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>
       scene.labels.push({id, text: content, x, y, font_size, color});
-    const handCard = move => move.card ?? move.discard ?? (TABLE.contract ? move.swap : undefined);
+    const handCard = move => move.card ?? move.discard ?? move.rob ?? (TABLE.contract ? move.swap : undefined);
     const permitted = new Map();
     for (const move of options) {
       const value = handCard(move);
@@ -46,6 +46,27 @@ const gameUI = {
     const describeAction = move => {
       const [rank, symbol] = cardFace(move.card);
       const face = rank === undefined ? '' : String(rank) + symbol;
+      if (TABLE.archived_table) {
+        if (move.type === 'ready') return text('ready');
+        if (move.type === 'next') return text(TABLE.archived_table === 'bisca' ? 'next_deal' : 'next');
+        if (move.type === 'contra' || move.type === 're') return text(move.type);
+        if (move.action === 'schlag') return (strings.schlag_rank || 'Schlag') + ' · ' + move.rank;
+        if (move.action === 'suit') return text('table_trump', {suit:suit(move.suit)});
+        if (['bet','see','fold','put'].includes(move.action)) return text(move.action+'_button');
+        if (move.call) return text('call_button') + ' · ' + face;
+        if (move.king !== undefined) return text('call_button',{suit:suit(move.king)});
+        if (Object.prototype.hasOwnProperty.call(move,'rob')) {
+          if (move.rob === null) return text('rob_keep');
+          const [robRank,robSuit] = cardFace(move.rob);
+          return text('rob_swap',{card:robRank+robSuit});
+        }
+        if (move.exchange || move.close || move.marry) {
+          const details = [move.exchange ? text('exchange_seven') : '',
+            move.close ? text('close_stock') : '',
+            move.marry ? text('declare_marriage',{suit:suit(move.marry)}) : ''];
+          return [...details.filter(Boolean),face].join(' · ');
+        }
+      }
       if (move.ask) return text('table_reveal_play', {card: face});
       if (move.declare === true || move.meld !== undefined) {
         const declaration = move.meld === 'amour' ? text('declare_amour') :
@@ -93,7 +114,7 @@ const gameUI = {
     const winner = view.winner_team ?? view.winner;
     const winners = view.winners || (Number.isInteger(winner) && winner >= 0 ? [winner] : []);
     if (state.status === 'over') {
-      const winning = TABLE.choice_table && TABLE.team && winners.length === 1 ?
+      const winning = (TABLE.choice_table && TABLE.team) && winners.length === 1 ?
         state.players.flatMap((_, i) => i % 2 === winners[0] ? [i] : []) :
         TABLE.team && !TABLE.contract ? [] : winners;
       const tied = TABLE.shared_outcome || TABLE.auction || TABLE.contract ? winners.length === state.players.length : winners.length > 1;
@@ -115,8 +136,14 @@ const gameUI = {
     });
     const currentTrump = suit(view.trump ?? view.trump_suit ??
       (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));
-    const trumpCard = view.trump_card ?? view.upcard ?? view.up;
+    const trumpCard = view.trump_card ?? view.trumpCard ?? view.upcard ?? view.up;
     if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');
+    if (TABLE.archived_table === 'koenigrufen' && view.called >= 0) {
+      label('called', text('called_label',{suit:suit(view.called)}), 24, 146, 19, '#f3d183');
+    }
+    if (TABLE.archived_table === 'watten' && view.schlag) {
+      label('schlag', text('schlag_only_info',{schlag:view.schlag}).split(' · ')[0], 232, 147, 17, '#f3d183');
+    }
     if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});
     const bidLabel = bid => TABLE.bid_names?.[bid] || text('table_bid', {n: bid});
     const currentBid = view.high_bid ?? view.bid ?? view.contract?.bid;
@@ -161,7 +188,9 @@ const gameUI = {
     if (page + 1 < pages && TABLE.action_table) control('later', text('table_cards_after'));
     for (const [index, move] of options.entries()) {
       const value = handCard(move);
-      if (value !== undefined && (!TABLE.action_table || permitted.get(value) === move)) continue;
+      if (value !== undefined && (!TABLE.action_table || permitted.get(value) === move)) {
+        if (!TABLE.archived_table || cards.includes(value)) continue;
+      }
       const label = (TABLE.action_table && describeAction(move)) || (move.trump !== undefined ? move.trump === 4 && TABLE.auction ? text('table_no_trump') :
         text('table_trump', {suit: suit(move.trump)}) :
         move.accept === true ? text('table_accept') : move.dark ? text('table_dark') :

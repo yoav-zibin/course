@@ -48,6 +48,7 @@ HIDDEN_FIXTURES.update({
     "crazy_eights_two_player", "daifugo", "makao", "paskahousu",
     "president_duel", "president_rounds", "tien_len", "vandtia",
     "egyptian_rat_screw", "spoons", "war_open_battle",
+    "bierkopf", "bisca", "briscan", "gaigel", "koenigrufen", "put", "triomphe", "watten",
     "anagrams", "categories_elimination", "categories_two_player", "geography", "shiritori",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",
