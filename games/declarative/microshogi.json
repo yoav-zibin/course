@@ -1,0 +1,1522 @@
+{
+  "name": "Microshogi",
+  "description": "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": true,
+  "alternative_names": [],
+  "rules": "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.",
+  "ui_instructions": "Tap a piece on the board or in your reserve, then tap a highlighted destination. Choose whether to promote when asked.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.</p>",
+    "text": "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "board": [
+            -1,
+            -4,
+            -3,
+            -2,
+            -5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            5,
+            0,
+            3,
+            4,
+            1
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "history": [
+            "1/-1,-4,-3,-2,-5,0,0,0,0,0,0,0,2,0,0,5,0,3,4,1//"
+          ],
+          "over": false,
+          "seat": 1,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "board": [
+            -1,
+            -4,
+            -3,
+            -2,
+            -5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            5,
+            0,
+            3,
+            4,
+            1
+          ],
+          "check": false,
+          "hands": [
+            [],
+            []
+          ],
+          "legal": [],
+          "seat": 1,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "board": [
+            -1,
+            -4,
+            -3,
+            -2,
+            -5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            5,
+            0,
+            3,
+            4,
+            1
+          ],
+          "check": false,
+          "hands": [
+            [],
+            []
+          ],
+          "legal": [
+            {
+              "from": 0,
+              "piece": 0,
+              "to": 5
+            },
+            {
+              "from": 2,
+              "piece": 0,
+              "to": 5
+            },
+            {
+              "from": 1,
+              "piece": 0,
+              "to": 6
+            },
+            {
+              "from": 2,
+              "piece": 0,
+              "to": 6
+            },
+            {
+              "from": 3,
+              "piece": 0,
+              "to": 6
+            },
+            {
+              "from": 2,
+              "piece": 0,
+              "to": 7
+            },
+            {
+              "from": 3,
+              "piece": 0,
+              "to": 7
+            },
+            {
+              "from": 4,
+              "piece": 0,
+              "to": 8
+            },
+            {
+              "from": 1,
+              "piece": 0,
+              "to": 11
+            }
+          ],
+          "seat": 1,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "from": 16,
+          "piece": 0,
+          "to": 12
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "board": [
+            -1,
+            -4,
+            -3,
+            -2,
+            -5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            2,
+            3,
+            4,
+            1
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "history": [],
+          "over": false,
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "board": [
+            -1,
+            -4,
+            -3,
+            -2,
+            -5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            2,
+            3,
+            4,
+            1
+          ],
+          "check": false,
+          "hands": [
+            [],
+            []
+          ],
+          "legal": [
+            {
+              "from": 18,
+              "piece": 0,
+              "to": 8
+            },
+            {
+              "from": 15,
+              "piece": 0,
+              "to": 11
+            },
+            {
+              "from": 16,
+              "piece": 0,
+              "to": 12
+            },
+            {
+              "from": 17,
+              "piece": 0,
+              "to": 12
+            },
+            {
+              "from": 16,
+              "piece": 0,
+              "to": 13
+            },
+            {
+              "from": 17,
+              "piece": 0,
+              "to": 13
+            },
+            {
+              "from": 18,
+              "piece": 0,
+              "to": 13
+            },
+            {
+              "from": 17,
+              "piece": 0,
+              "to": 14
+            },
+            {
+              "from": 19,
+              "piece": 0,
+              "to": 14
+            }
+          ],
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "board": [
+            -1,
+            -4,
+            -3,
+            -2,
+            -5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            2,
+            3,
+            4,
+            1
+          ],
+          "check": false,
+          "hands": [
+            [],
+            []
+          ],
+          "legal": [],
+          "seat": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 16,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "board": [
+            0,
+            -4,
+            -6,
+            -2,
+            -1,
+            0,
+            0,
+            -3,
+            0,
+            0,
+            -9,
+            0,
+            3,
+            0,
+            1,
+            5,
+            0,
+            0,
+            4,
+            0
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "history": [
+            "1/-1,-4,-3,-2,-5,0,0,0,0,0,0,0,2,0,0,5,0,3,4,1//",
+            "0/0,-4,-3,-2,-5,-1,0,0,0,0,0,0,2,0,0,5,0,3,4,1//",
+            "1/0,-4,-3,-2,-5,-1,0,0,0,0,0,0,2,3,0,5,0,0,4,1//",
+            "0/-1,-4,-3,-2,-5,0,0,0,0,0,0,0,2,3,0,5,0,0,4,1//",
+            "1/-1,-4,-3,-2,-5,0,0,0,0,2,0,0,0,3,0,5,0,0,4,1//",
+            "0/-1,-4,0,-2,-5,0,0,-3,0,2,0,0,0,3,0,5,0,0,4,1//",
+            "1/-1,-4,0,-2,6,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1/5/",
+            "0/0,-4,0,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1/5/2",
+            "1/0,-4,5,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//2",
+            "0/-2,-4,5,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//",
+            "1/-2,-4,5,-2,-1,0,0,-3,0,0,0,0,3,0,0,5,0,0,4,1//",
+            "0/0,-4,5,-2,-1,-2,0,-3,0,0,0,0,3,0,0,5,0,0,4,1//",
+            "1/0,-4,5,-2,-1,-2,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//",
+            "0/0,-4,-6,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//5",
+            "1/0,-4,-6,-2,-1,0,0,-3,0,0,0,0,3,0,0,5,0,0,4,1//5",
+            "0/0,-4,-6,-2,-1,0,0,-3,0,0,-9,0,3,0,0,5,0,0,4,1//",
+            "1/0,-4,-6,-2,-1,0,0,-3,0,0,-9,0,3,0,1,5,0,0,4,0//"
+          ],
+          "over": false,
+          "seat": 1,
+          "winners": []
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "board": [
+            0,
+            -4,
+            -6,
+            -2,
+            -1,
+            0,
+            0,
+            -3,
+            0,
+            0,
+            -9,
+            0,
+            3,
+            0,
+            1,
+            5,
+            0,
+            0,
+            4,
+            0
+          ],
+          "check": false,
+          "hands": [
+            [],
+            []
+          ],
+          "legal": [],
+          "seat": 1,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "board": [
+            0,
+            -4,
+            -6,
+            -2,
+            -1,
+            0,
+            0,
+            -3,
+            0,
+            0,
+            -9,
+            0,
+            3,
+            0,
+            1,
+            5,
+            0,
+            0,
+            4,
+            0
+          ],
+          "check": false,
+          "hands": [
+            [],
+            []
+          ],
+          "legal": [
+            {
+              "from": 4,
+              "piece": 0,
+              "to": 0
+            },
+            {
+              "from": 4,
+              "piece": 0,
+              "to": 5
+            },
+            {
+              "from": 1,
+              "piece": 0,
+              "to": 6
+            },
+            {
+              "from": 2,
+              "piece": 0,
+              "to": 6
+            },
+            {
+              "from": 3,
+              "piece": 0,
+              "to": 6
+            },
+            {
+              "from": 7,
+              "piece": 0,
+              "to": 6
+            },
+            {
+              "from": 1,
+              "piece": 0,
+              "to": 11
+            },
+            {
+              "from": 7,
+              "piece": 0,
+              "to": 11
+            },
+            {
+              "from": 10,
+              "piece": 0,
+              "to": 17
+            },
+            {
+              "from": 10,
+              "piece": 0,
+              "to": 19
+            }
+          ],
+          "seat": 1,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "from": 19,
+          "piece": 0,
+          "to": 14
+        },
+        "name": "intermediate move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "board": [
+            0,
+            -4,
+            -6,
+            -2,
+            -1,
+            0,
+            0,
+            -3,
+            0,
+            0,
+            -9,
+            0,
+            3,
+            0,
+            0,
+            5,
+            0,
+            0,
+            4,
+            1
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "history": [
+            "1/-1,-4,-3,-2,-5,0,0,0,0,0,0,0,2,0,0,5,0,3,4,1//",
+            "0/0,-4,-3,-2,-5,-1,0,0,0,0,0,0,2,0,0,5,0,3,4,1//",
+            "1/0,-4,-3,-2,-5,-1,0,0,0,0,0,0,2,3,0,5,0,0,4,1//",
+            "0/-1,-4,-3,-2,-5,0,0,0,0,0,0,0,2,3,0,5,0,0,4,1//",
+            "1/-1,-4,-3,-2,-5,0,0,0,0,2,0,0,0,3,0,5,0,0,4,1//",
+            "0/-1,-4,0,-2,-5,0,0,-3,0,2,0,0,0,3,0,5,0,0,4,1//",
+            "1/-1,-4,0,-2,6,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1/5/",
+            "0/0,-4,0,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1/5/2",
+            "1/0,-4,5,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//2",
+            "0/-2,-4,5,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//",
+            "1/-2,-4,5,-2,-1,0,0,-3,0,0,0,0,3,0,0,5,0,0,4,1//",
+            "0/0,-4,5,-2,-1,-2,0,-3,0,0,0,0,3,0,0,5,0,0,4,1//",
+            "1/0,-4,5,-2,-1,-2,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//",
+            "0/0,-4,-6,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//5",
+            "1/0,-4,-6,-2,-1,0,0,-3,0,0,0,0,3,0,0,5,0,0,4,1//5",
+            "0/0,-4,-6,-2,-1,0,0,-3,0,0,-9,0,3,0,0,5,0,0,4,1//"
+          ],
+          "over": false,
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "board": [
+            0,
+            -4,
+            -6,
+            -2,
+            -1,
+            0,
+            0,
+            -3,
+            0,
+            0,
+            -9,
+            0,
+            3,
+            0,
+            0,
+            5,
+            0,
+            0,
+            4,
+            1
+          ],
+          "check": true,
+          "hands": [
+            [],
+            []
+          ],
+          "legal": [
+            {
+              "from": 19,
+              "piece": 0,
+              "to": 14
+            }
+          ],
+          "seat": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "board": [
+            0,
+            -4,
+            -6,
+            -2,
+            -1,
+            0,
+            0,
+            -3,
+            0,
+            0,
+            -9,
+            0,
+            3,
+            0,
+            0,
+            5,
+            0,
+            0,
+            4,
+            1
+          ],
+          "check": true,
+          "hands": [
+            [],
+            []
+          ],
+          "legal": [],
+          "seat": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 31,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0
+        },
+        "expected_state": {
+          "board": [
+            -1,
+            0,
+            -6,
+            -2,
+            0,
+            0,
+            -4,
+            -3,
+            3,
+            0,
+            -9,
+            0,
+            0,
+            0,
+            1,
+            5,
+            0,
+            0,
+            4,
+            0
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "history": [
+            "1/-1,-4,-3,-2,-5,0,0,0,0,0,0,0,2,0,0,5,0,3,4,1//",
+            "0/0,-4,-3,-2,-5,-1,0,0,0,0,0,0,2,0,0,5,0,3,4,1//",
+            "1/0,-4,-3,-2,-5,-1,0,0,0,0,0,0,2,3,0,5,0,0,4,1//",
+            "0/-1,-4,-3,-2,-5,0,0,0,0,0,0,0,2,3,0,5,0,0,4,1//",
+            "1/-1,-4,-3,-2,-5,0,0,0,0,2,0,0,0,3,0,5,0,0,4,1//",
+            "0/-1,-4,0,-2,-5,0,0,-3,0,2,0,0,0,3,0,5,0,0,4,1//",
+            "1/-1,-4,0,-2,6,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1/5/",
+            "0/0,-4,0,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1/5/2",
+            "1/0,-4,5,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//2",
+            "0/-2,-4,5,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//",
+            "1/-2,-4,5,-2,-1,0,0,-3,0,0,0,0,3,0,0,5,0,0,4,1//",
+            "0/0,-4,5,-2,-1,-2,0,-3,0,0,0,0,3,0,0,5,0,0,4,1//",
+            "1/0,-4,5,-2,-1,-2,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//",
+            "0/0,-4,-6,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//5",
+            "1/0,-4,-6,-2,-1,0,0,-3,0,0,0,0,3,0,0,5,0,0,4,1//5",
+            "0/0,-4,-6,-2,-1,0,0,-3,0,0,-9,0,3,0,0,5,0,0,4,1//",
+            "1/0,-4,-6,-2,-1,0,0,-3,0,0,-9,0,3,0,1,5,0,0,4,0//",
+            "0/-1,-4,-6,-2,0,0,0,-3,0,0,-9,0,3,0,1,5,0,0,4,0//",
+            "1/-1,-4,-6,-2,0,0,0,-3,3,0,-9,0,0,0,1,5,0,0,4,0//",
+            "0/-1,0,-6,-2,0,0,-4,-3,3,0,-9,0,0,0,1,5,0,0,4,0//",
+            "1/-1,0,-6,-2,0,0,-4,-3,3,0,-9,0,0,1,0,5,0,0,4,0//",
+            "0/0,-1,-6,-2,0,0,-4,-3,3,0,-9,0,0,1,0,5,0,0,4,0//",
+            "1/0,-1,-6,-2,0,0,-4,-3,3,0,-9,0,0,0,1,5,0,0,4,0//",
+            "0/-1,0,-6,-2,0,0,-4,-3,3,0,-9,0,0,0,1,5,0,0,4,0//",
+            "1/-1,0,-6,-2,0,0,-4,-3,3,0,-9,0,0,1,0,5,0,0,4,0//",
+            "0/0,-1,-6,-2,0,0,-4,-3,3,0,-9,0,0,1,0,5,0,0,4,0//",
+            "1/0,-1,-6,-2,0,0,-4,-3,3,0,-9,0,0,0,1,5,0,0,4,0//",
+            "0/-1,0,-6,-2,0,0,-4,-3,3,0,-9,0,0,0,1,5,0,0,4,0//",
+            "1/-1,0,-6,-2,0,0,-4,-3,3,0,-9,0,0,1,0,5,0,0,4,0//",
+            "0/0,-1,-6,-2,0,0,-4,-3,3,0,-9,0,0,1,0,5,0,0,4,0//",
+            "1/0,-1,-6,-2,0,0,-4,-3,3,0,-9,0,0,0,1,5,0,0,4,0//",
+            "0/-1,0,-6,-2,0,0,-4,-3,3,0,-9,0,0,0,1,5,0,0,4,0//"
+          ],
+          "over": true,
+          "seat": 0,
+          "winners": []
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "board": [
+            -1,
+            0,
+            -6,
+            -2,
+            0,
+            0,
+            -4,
+            -3,
+            3,
+            0,
+            -9,
+            0,
+            0,
+            0,
+            1,
+            5,
+            0,
+            0,
+            4,
+            0
+          ],
+          "check": false,
+          "hands": [
+            [],
+            []
+          ],
+          "legal": [],
+          "seat": 0,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "board": [
+            -1,
+            0,
+            -6,
+            -2,
+            0,
+            0,
+            -4,
+            -3,
+            3,
+            0,
+            -9,
+            0,
+            0,
+            0,
+            1,
+            5,
+            0,
+            0,
+            4,
+            0
+          ],
+          "check": false,
+          "hands": [
+            [],
+            []
+          ],
+          "legal": [],
+          "seat": 0,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "from": 1,
+          "piece": 0,
+          "to": 0
+        },
+        "name": "terminal move",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "board": [
+            0,
+            -1,
+            -6,
+            -2,
+            0,
+            0,
+            -4,
+            -3,
+            3,
+            0,
+            -9,
+            0,
+            0,
+            0,
+            1,
+            5,
+            0,
+            0,
+            4,
+            0
+          ],
+          "hands": [
+            [],
+            []
+          ],
+          "history": [
+            "1/-1,-4,-3,-2,-5,0,0,0,0,0,0,0,2,0,0,5,0,3,4,1//",
+            "0/0,-4,-3,-2,-5,-1,0,0,0,0,0,0,2,0,0,5,0,3,4,1//",
+            "1/0,-4,-3,-2,-5,-1,0,0,0,0,0,0,2,3,0,5,0,0,4,1//",
+            "0/-1,-4,-3,-2,-5,0,0,0,0,0,0,0,2,3,0,5,0,0,4,1//",
+            "1/-1,-4,-3,-2,-5,0,0,0,0,2,0,0,0,3,0,5,0,0,4,1//",
+            "0/-1,-4,0,-2,-5,0,0,-3,0,2,0,0,0,3,0,5,0,0,4,1//",
+            "1/-1,-4,0,-2,6,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1/5/",
+            "0/0,-4,0,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1/5/2",
+            "1/0,-4,5,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//2",
+            "0/-2,-4,5,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//",
+            "1/-2,-4,5,-2,-1,0,0,-3,0,0,0,0,3,0,0,5,0,0,4,1//",
+            "0/0,-4,5,-2,-1,-2,0,-3,0,0,0,0,3,0,0,5,0,0,4,1//",
+            "1/0,-4,5,-2,-1,-2,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//",
+            "0/0,-4,-6,-2,-1,0,0,-3,0,0,0,0,0,3,0,5,0,0,4,1//5",
+            "1/0,-4,-6,-2,-1,0,0,-3,0,0,0,0,3,0,0,5,0,0,4,1//5",
+            "0/0,-4,-6,-2,-1,0,0,-3,0,0,-9,0,3,0,0,5,0,0,4,1//",
+            "1/0,-4,-6,-2,-1,0,0,-3,0,0,-9,0,3,0,1,5,0,0,4,0//",
+            "0/-1,-4,-6,-2,0,0,0,-3,0,0,-9,0,3,0,1,5,0,0,4,0//",
+            "1/-1,-4,-6,-2,0,0,0,-3,3,0,-9,0,0,0,1,5,0,0,4,0//",
+            "0/-1,0,-6,-2,0,0,-4,-3,3,0,-9,0,0,0,1,5,0,0,4,0//",
+            "1/-1,0,-6,-2,0,0,-4,-3,3,0,-9,0,0,1,0,5,0,0,4,0//",
+            "0/0,-1,-6,-2,0,0,-4,-3,3,0,-9,0,0,1,0,5,0,0,4,0//",
+            "1/0,-1,-6,-2,0,0,-4,-3,3,0,-9,0,0,0,1,5,0,0,4,0//",
+            "0/-1,0,-6,-2,0,0,-4,-3,3,0,-9,0,0,0,1,5,0,0,4,0//",
+            "1/-1,0,-6,-2,0,0,-4,-3,3,0,-9,0,0,1,0,5,0,0,4,0//",
+            "0/0,-1,-6,-2,0,0,-4,-3,3,0,-9,0,0,1,0,5,0,0,4,0//",
+            "1/0,-1,-6,-2,0,0,-4,-3,3,0,-9,0,0,0,1,5,0,0,4,0//",
+            "0/-1,0,-6,-2,0,0,-4,-3,3,0,-9,0,0,0,1,5,0,0,4,0//",
+            "1/-1,0,-6,-2,0,0,-4,-3,3,0,-9,0,0,1,0,5,0,0,4,0//",
+            "0/0,-1,-6,-2,0,0,-4,-3,3,0,-9,0,0,1,0,5,0,0,4,0//",
+            "1/0,-1,-6,-2,0,0,-4,-3,3,0,-9,0,0,0,1,5,0,0,4,0//"
+          ],
+          "over": false,
+          "seat": 1,
+          "winners": []
+        },
+        "view_of_mover": {
+          "board": [
+            0,
+            -1,
+            -6,
+            -2,
+            0,
+            0,
+            -4,
+            -3,
+            3,
+            0,
+            -9,
+            0,
+            0,
+            0,
+            1,
+            5,
+            0,
+            0,
+            4,
+            0
+          ],
+          "check": false,
+          "hands": [
+            [],
+            []
+          ],
+          "legal": [
+            {
+              "from": 1,
+              "piece": 0,
+              "to": 0
+            },
+            {
+              "from": 6,
+              "piece": 0,
+              "to": 9
+            },
+            {
+              "from": 6,
+              "piece": 0,
+              "to": 11
+            },
+            {
+              "from": 7,
+              "piece": 0,
+              "to": 11
+            },
+            {
+              "from": 6,
+              "piece": 0,
+              "to": 12
+            },
+            {
+              "from": 10,
+              "piece": 0,
+              "to": 17
+            },
+            {
+              "from": 10,
+              "piece": 0,
+              "to": 19
+            }
+          ],
+          "seat": 1,
+          "winners": []
+        },
+        "view_of_other": {
+          "board": [
+            0,
+            -1,
+            -6,
+            -2,
+            0,
+            0,
+            -4,
+            -3,
+            3,
+            0,
+            -9,
+            0,
+            0,
+            0,
+            1,
+            5,
+            0,
+            0,
+            4,
+            0
+          ],
+          "check": false,
+          "hands": [
+            [],
+            []
+          ],
+          "legal": [],
+          "seat": 1,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "draw"
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "maximum": 19,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "piece": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "to": {
+          "maximum": 19,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "piece"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "board": {
+          "items": {
+            "maximum": 9,
+            "minimum": -9,
+            "type": "integer"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "hands": {
+          "items": {
+            "items": {
+              "maximum": 5,
+              "minimum": 2,
+              "type": "integer"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "history": {
+          "items": {
+            "maxLength": 95,
+            "type": "string"
+          },
+          "maxItems": 120,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "board",
+        "seat",
+        "hands",
+        "winners",
+        "history",
+        "over"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "board": {
+          "items": {
+            "maximum": 9,
+            "minimum": -9,
+            "type": "integer"
+          },
+          "maxItems": 20,
+          "type": "array"
+        },
+        "check": {
+          "type": "boolean"
+        },
+        "hands": {
+          "items": {
+            "items": {
+              "maximum": 5,
+              "minimum": 2,
+              "type": "integer"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "legal": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "maximum": 19,
+                "minimum": -1,
+                "type": "integer"
+              },
+              "piece": {
+                "maximum": 9,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "to": {
+                "maximum": 19,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "piece"
+            ],
+            "type": "object"
+          },
+          "maxItems": 240,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "board",
+        "seat",
+        "hands",
+        "winners",
+        "check",
+        "legal"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "const flip=[0,1,6,7,8,9,2,3,4,5];\nconst base=k=>k>5?flip[k]:k;\nconst owner=p=>p>0?0:1;\nfunction reaches(board,from,to){\n  const p=board[from],kind=Math.abs(p),sign=Math.sign(p);\n  const dx=to%4-from%4,dy=Math.floor(to/4)-Math.floor(from/4);\n  const x=Math.abs(dx),y=Math.abs(dy),forward=dy===-sign;\n  if(!x&&!y)return false;\n  if(kind===1)return x<=1&&y<=1;\n  if(kind===2)return x<=1&&y===1&&(forward||x===1);\n  if(kind===3||kind===8)return x<=1&&y<=1&&(forward||!x||!y);\n  if(kind===5)return !x&&forward;\n  if(kind===9)return x===1&&dy===-2*sign;\n  if(kind===6&&(x||dy*sign>=0)||kind===7&&x&&y||kind===4&&x!==y)return false;\n  const step=Math.sign(dx)+4*Math.sign(dy);\n  for(let i=from+step;i!==to;i+=step)if(board[i])return false;\n  return true;\n}\nfunction checked(board,seat){\n  const king=board.indexOf(seat===0?1:-1);\n  return board.some((p,i)=>p&&owner(p)!==seat&&reaches(board,i,king));\n}\nfunction nextBoard(board,move,seat){\n  const next=[...board];\n  const sign=seat===0?1:-1;\n  if(move.from<0)next[move.to]=move.piece*sign;\n  else{\n    const p=next[move.from];\n    next[move.to]=next[move.to]?flip[Math.abs(p)]*sign:p;\n    next[move.from]=0;\n  }\n  return next;\n}\nfunction legal(board,hand,seat){\n  const moves=[];\n  for(let to=0;to<20;to++){\n    if(board[to]&&(owner(board[to])===seat||Math.abs(board[to])===1))continue;\n    for(let from=0;from<20;from++){\n      if(board[from]&&owner(board[from])===seat&&reaches(board,from,to)){\n        const move={from,to,piece:0};\n        if(!checked(nextBoard(board,move,seat),seat))moves.push(move);\n      }\n    }\n    if(!board[to])for(const k of new Set(hand))for(const piece of [k,flip[k]]){\n      const move={from:-1,to,piece};\n      if(!checked(nextBoard(board,move,seat),seat))moves.push(move);\n    }\n  }\n  return moves;\n}\nconst game={\n  newMatch(ctx){\n    const board=[-1,-4,-3,-2,-5,0,0,0,0,0,0,0,0,0,0,5,2,3,4,1];\n    return {state:{board,seat:0,hands:[[],[]],history:[],winners:[],over:false},turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||Object.keys(m).length!==3||s.over||ctx.players[s.seat].id!==id||\n      !legal(s.board,s.hands[s.seat],s.seat).some(n=>n.from===m.from&&n.to===m.to&&n.piece===m.piece))\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const board=nextBoard(s.board,m,s.seat),seat=1-s.seat,hands=s.hands.map(h=>[...h]);\n    if(m.from<0)hands[s.seat].splice(hands[s.seat].indexOf(base(m.piece)),1);\n    else if(s.board[m.to])hands[s.seat].push(base(Math.abs(s.board[m.to])));\n    const key=[seat,board.join(\",\"),...hands.map(h=>[...h].sort().join(\",\"))].join(\"/\");\n    const history=[...s.history,key];\n    const state={board,seat,hands,history,winners:[],over:false};\n    if(!legal(board,hands[seat],seat).length){state.over=true;state.winners=[s.seat];}\n    else if(history.length>=120||history.filter(k=>k===key).length>=4)state.over=true;\n    if(!state.over)return {state,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n    const paid=winners.length?winners:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n      Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n  },\n  viewFor(s,id,ctx){\n    return {board:s.board,seat:s.seat,hands:s.hands,winners:s.winners,check:checked(s.board,s.seat),\n      legal:!s.over&&id===ctx.players[s.seat].id?legal(s.board,s.hands[s.seat],s.seat):[]};\n  },\n  computerMove(s){\n    const options=legal(s.board,s.hands[s.seat],s.seat);\n    const score=m=>{\n      const n=nextBoard(s.board,m,s.seat);\n      const check=checked(n,1-s.seat);\n      return (s.board[m.to]?18:0)+Number(check)*9+(m.from<0?2:0)-\n        12*Number(n.some((p,i)=>p&&owner(p)!==s.seat&&reaches(n,i,m.to)));\n    };\n    return options.map(m=>[m,score(m)]).sort((a,b)=>b[1]-a[1])[0][0];\n  },\n  randomMove(s,id,ctx){\n    const options=legal(s.board,s.hands[s.seat],s.seat);\n    return options[Math.floor(ctx.random()*options.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 460,
+      "height": 682,
+      "camera_controls": false
+    },
+    "boards": [
+      {
+        "id": "background",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 460,
+        "height": 682,
+        "color": "#28363c",
+        "line_color": "#28363c"
+      },
+      {
+        "id": "board_0",
+        "kind": "grid",
+        "x": 70.0,
+        "y": 163,
+        "width": 320,
+        "height": 400,
+        "rows": 5,
+        "columns": 4,
+        "color": "#d5aa74",
+        "alternate_color": "#c49a68",
+        "line_color": "#865c46"
+      }
+    ],
+    "piece_types": {
+      "piece": {
+        "shape": "rect",
+        "width": 63.2,
+        "height": 63.2,
+        "color": "#f9e3b6",
+        "font_size": 37,
+        "text_color": "#252931"
+      },
+      "opponent": {
+        "shape": "rect",
+        "width": 63.2,
+        "height": 63.2,
+        "color": "#cbdbae",
+        "font_size": 37,
+        "text_color": "#252931"
+      },
+      "selected": {
+        "shape": "rect",
+        "width": 78,
+        "height": 78,
+        "color": "#efcd80",
+        "font_size": 46,
+        "text_color": "#231f27"
+      },
+      "hint": {
+        "shape": "circle",
+        "width": 53.6,
+        "height": 53.6,
+        "color": "#87bb9c",
+        "font_size": 32,
+        "text_color": "#231f27"
+      },
+      "hand": {
+        "shape": "rect",
+        "width": 34,
+        "height": 34,
+        "color": "#edd3a5",
+        "font_size": 20,
+        "text_color": "#231f27"
+      },
+      "hand_selected": {
+        "shape": "rect",
+        "width": 34,
+        "height": 34,
+        "color": "#8cc6a3",
+        "font_size": 20,
+        "text_color": "#231f27"
+      }
+    },
+    "strings": {
+      "server_illegal": "Choose a legal move on your turn.",
+      "title": "Microshogi",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "shogi_from": "Select piece on {square}",
+      "shogi_to": "Move to {square}",
+      "shogi_clear": "Clear selection",
+      "shogi_drop": "Select {piece} from hand",
+      "shogi_promote": "Promote",
+      "shogi_plain": "Keep current rank"
+    },
+    "ui_code": "const BOARD = {\"columns\": 4, \"rows\": 5, \"unit\": 80, \"width\": 460, \"height\": 682, \"left\": 70.0, \"top\": 163, \"names\": [\"\", \"K\", \"S\", \"G\", \"B\", \"P\", \"L\", \"R\", \"+P\", \"N\"], \"countedHands\": false};\nconst WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Microshogi\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"shogi_from\": \"Select piece on {square}\", \"shogi_to\": \"Move to {square}\", \"shogi_clear\": \"Clear selection\", \"shogi_drop\": \"Select {piece} from hand\", \"shogi_promote\": \"Promote\", \"shogi_plain\": \"Keep current rank\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {columns, rows, unit, width, height, left, top, names, countedHands} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const options = active ? (view.choices || view.legal || view.options || []) : [];\n    const drop = choice => choice.type === 'drop' || choice.from === -1;\n    const code = choice => choice.piece ?? choice.drop;\n    const keyFor = choice => drop(choice) ? `drop_${code(choice)}` : `from_0_${choice.from}`;\n    const slides = options.filter(choice => Number.isInteger(choice.to));\n    const sources = new Set(slides.map(keyFor));\n    const prior = previous?.turn === state.move_count && previous?.seat === seat ? previous : null;\n    const local = {turn: state.move_count, seat,\n      source: sources.has(prior?.source) ? prior.source : null,\n      destination: sources.has(prior?.source) ? prior.destination : null, resign: prior?.resign === true};\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    let makeMove;\n    if (sources.has(event)) {\n      local.source = local.source === event ? null : event;\n      local.destination = null;\n      local.resign = false;\n    }\n    const sourceMoves = slides.filter(choice => keyFor(choice) === local.source);\n    const destination = /^to_0_(\\d+)$/.exec(event);\n    if (destination) {\n      const choices = sourceMoves.filter(choice => choice.to === Number(destination[1]));\n      if (choices.length) {\n        local.destination = Number(destination[1]);\n        if (choices.length === 1) makeMove = choices[0];\n      }\n    }\n    if (event === 'clear') {\n      local.source = null;\n      local.destination = null;\n      local.resign = false;\n    }\n    const choices = sourceMoves.filter(choice => choice.to === local.destination);\n    if (/^choose_\\d+$/.test(event)) makeMove = choices[Number(event.slice(7))];\n\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 20, color = '#f3ead9') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const piece = (id, type, board, position, text, rotation) =>\n      scene.pieces.push({id, type, board, position, ...(text ? {text} : {}),\n        ...(rotation ? {rotation} : {})});\n    const target = (id, board, position, size, aria_label) =>\n      scene.targets.push({id, board, position, hit_area: {x: 0, y: 0, width: size, height: size},\n        color: '#00000000', aria_label});\n    const position = point => ({x: (point % columns + 0.5) * unit,\n      y: (Math.floor(point / columns) + 0.5) * unit});\n    const coordinate = point => String.fromCharCode(97 + point % columns) + (rows - Math.floor(point / columns));\n    const valueName = value => typeof value === 'string' ? value : names[Math.abs(value)] || String(value);\n    label('title', text('title'), 22, 18, 30);\n    const name = state.players?.[state.turn_of_player_indices?.[0]]?.name;\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    const winnerName = state.players?.[winner]?.name;\n    if (state.status === 'over') {\n      label('status', winnerName ? text('board_wins', {name: winnerName}) :\n        text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 56);\n    } else if (active || name) {\n      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 56);\n    }\n    const destinations = new Set(sourceMoves.map(choice => choice.to));\n    for (const [point, raw] of (view.cells || view.board || []).entries()) {\n      const pos = position(point);\n      const source = `from_0_${point}`;\n      const landing = destinations.has(point);\n      if (local.source === source || local.destination === point) piece('selected_' + point, 'selected', 'board_0', pos);\n      if (landing) piece('hint_' + point, 'hint', 'board_0', pos);\n      if (raw) {\n        const owner = typeof raw === 'string' ? Number(raw[0]) : raw > 0 ? 0 : 1;\n        const value = typeof raw === 'string' ? raw.slice(1) : raw;\n        piece('piece_' + point, owner ? 'opponent' : 'piece', 'board_0', pos, valueName(value), owner ? 180 : 0);\n      }\n      if (landing || sources.has(source)) {\n        target(landing ? `to_0_${point}` : source, 'board_0', pos, unit - 1,\n          text(landing ? 'shogi_to' : 'shogi_from', {square: coordinate(point)}));\n      }\n    }\n    for (let i = 0; i < columns; i++) {\n      label('file_' + i, String.fromCharCode(97 + i), left + (i + 0.5) * unit - 3, top + rows * unit + 5, 13);\n    }\n    const hands = (view.hands || []).map(values => {\n      const types = new Map();\n      for (const [i, value] of values.entries()) {\n        if (countedHands) {\n          if (value > 0) types.set(i + 2, value);\n        } else types.set(value, (types.get(value) || 0) + 1);\n      }\n      return [...types.entries()];\n    });\n    for (const [owner, hand] of hands.entries()) {\n      const belongs = owner === seat;\n      const y = owner ? 109 : height - 44;\n      hand.forEach(([value, count], index) => {\n        const pos = {x: 25 + 22 + (index % 11) * ((width - 55) / 11),\n          y: y + (owner ? 1 : -1) * Math.floor(index / 11) * 36};\n        const source = `drop_${value}`;\n        const signedSource = typeof value === 'number' && owner === 1 ? `drop_${-value}` : source;\n        const action = sources.has(source) ? source : signedSource;\n        const chosen = local.source === action && belongs;\n        piece(`hand_${owner}_${index}`, chosen ? 'hand_selected' : 'hand', 'background', pos,\n          valueName(value) + (count > 1 ? `·${count}` : ''));\n        if (belongs && sources.has(action)) target(action, 'background', pos, 36,\n          text('shogi_drop', {piece: valueName(value)}));\n      });\n    }\n    if (choices.length > 1) choices.forEach((choice, i) =>\n      control('choose_' + i, text(choice.promote ? 'shogi_promote' : 'shogi_plain')));\n    if (local.source || local.resign) control('clear', text('shogi_clear'));\n    for (const choice of options.filter(choice => !Number.isInteger(choice.to))) {\n      if (!strings[choice.type]) continue;\n      if (choice.type === 'resign') {\n        if (event === 'resign') local.resign = true;\n        if (event === 'confirm' && local.resign) makeMove = choice;\n        control(local.resign ? 'confirm' : 'resign', text(local.resign ? 'confirm' : 'resign'));\n      } else {\n        control(choice.type, text(choice.type));\n        if (event === choice.type) makeMove = choice;\n      }\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "motion": {
+      "move_ms": 230,
+      "turn_pause_ms": 0
+    }
+  },
+  "translations": {
+    "ar": {
+      "display_name": "Microshogi",
+      "short_description": "حرّك أو أسقط قطعة على رقعة أربعة في خمسة. عند الأسر تُقلب القطعة المتحركة. يمكن إسقاط القطع المأسورة على أي وجه. يخسر من لا يجد نقلة قانونية. التكرار أربع مرات أو 120 نقلة تعادل.",
+      "game_logic_rules": "حرّك أو أسقط قطعة على رقعة أربعة في خمسة. عند الأسر تُقلب القطعة المتحركة. يمكن إسقاط القطع المأسورة على أي وجه. يخسر من لا يجد نقلة قانونية. التكرار أربع مرات أو 120 نقلة تعادل.",
+      "game_ui_rules": "اضغط على قطعة في اللوحة أو في احتياطك ثم اضغط على وجهة مميزة. اختر الترقية عند ظهور الخيار.",
+      "tutorial_strings": {
+        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "حرّك أو أسقط قطعة على رقعة أربعة في خمسة. عند الأسر تُقلب القطعة المتحركة. يمكن إسقاط القطع المأسورة على أي وجه. يخسر من لا يجد نقلة قانونية. التكرار أربع مرات أو 120 نقلة تعادل."
+      },
+      "client_strings": {
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "title": "Microshogi",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
+        "shogi_from": "حدد القطعة على {square}",
+        "shogi_to": "انتقل إلى {square}",
+        "shogi_clear": "امسح التحديد",
+        "shogi_drop": "اختر {piece} من اليد",
+        "shogi_promote": "رقِّ القطعة",
+        "shogi_plain": "احتفظ بالرتبة الحالية"
+      }
+    },
+    "de": {
+      "display_name": "Microshogi",
+      "short_description": "Ziehe oder setze eine Figur auf dem 4-mal-5-Brett. Beim Schlagen wird die ziehende Figur gewendet. Geschlagene Figuren dürfen mit beiden Seiten eingesetzt werden. Wer nicht ziehen kann, verliert. Vier Wiederholungen oder 120 Züge ergeben Remis.",
+      "game_logic_rules": "Ziehe oder setze eine Figur auf dem 4-mal-5-Brett. Beim Schlagen wird die ziehende Figur gewendet. Geschlagene Figuren dürfen mit beiden Seiten eingesetzt werden. Wer nicht ziehen kann, verliert. Vier Wiederholungen oder 120 Züge ergeben Remis.",
+      "game_ui_rules": "Tippe auf eine Figur auf dem Brett oder in deinem Vorrat und dann auf ein markiertes Ziel. Wähle eine Beförderung, wenn sie angeboten wird.",
+      "tutorial_strings": {
+        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "Ziehe oder setze eine Figur auf dem 4-mal-5-Brett. Beim Schlagen wird die ziehende Figur gewendet. Geschlagene Figuren dürfen mit beiden Seiten eingesetzt werden. Wer nicht ziehen kann, verliert. Vier Wiederholungen oder 120 Züge ergeben Remis."
+      },
+      "client_strings": {
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "title": "Microshogi",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
+        "shogi_from": "Figur auf {square} auswählen",
+        "shogi_to": "Nach {square} ziehen",
+        "shogi_clear": "Auswahl aufheben",
+        "shogi_drop": "{piece} aus der Hand auswählen",
+        "shogi_promote": "Befördern",
+        "shogi_plain": "Aktuellen Rang behalten"
+      }
+    },
+    "es": {
+      "display_name": "Microshogi",
+      "short_description": "Mueve o coloca una pieza en el tablero de 4 por 5. Al capturar, la pieza que se mueve se voltea. Las piezas capturadas pueden colocarse por cualquiera de sus caras. Pierde quien no pueda mover. Cuatro repeticiones o 120 jugadas son tablas.",
+      "game_logic_rules": "Mueve o coloca una pieza en el tablero de 4 por 5. Al capturar, la pieza que se mueve se voltea. Las piezas capturadas pueden colocarse por cualquiera de sus caras. Pierde quien no pueda mover. Cuatro repeticiones o 120 jugadas son tablas.",
+      "game_ui_rules": "Toca una pieza del tablero o de tu reserva y luego un destino resaltado. Elige si quieres promocionar cuando se indique.",
+      "tutorial_strings": {
+        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "Mueve o coloca una pieza en el tablero de 4 por 5. Al capturar, la pieza que se mueve se voltea. Las piezas capturadas pueden colocarse por cualquiera de sus caras. Pierde quien no pueda mover. Cuatro repeticiones o 120 jugadas son tablas."
+      },
+      "client_strings": {
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "title": "Microshogi",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
+        "shogi_from": "Seleccionar pieza en {square}",
+        "shogi_to": "Mover a {square}",
+        "shogi_clear": "Borrar selección",
+        "shogi_drop": "Seleccionar {piece} de la mano",
+        "shogi_promote": "Promocionar",
+        "shogi_plain": "Mantener el rango actual"
+      }
+    },
+    "fr": {
+      "display_name": "Microshogi",
+      "short_description": "Déplacez ou parachutez une pièce sur le plateau de 4 par 5. Une prise retourne la pièce qui joue. Les pièces prises peuvent être parachutées sur l’une ou l’autre face. Qui ne peut jouer perd. Quatre répétitions ou 120 coups donnent la nulle.",
+      "game_logic_rules": "Déplacez ou parachutez une pièce sur le plateau de 4 par 5. Une prise retourne la pièce qui joue. Les pièces prises peuvent être parachutées sur l’une ou l’autre face. Qui ne peut jouer perd. Quatre répétitions ou 120 coups donnent la nulle.",
+      "game_ui_rules": "Touchez une pièce du plateau ou de votre réserve, puis une destination en surbrillance. Choisissez une promotion si elle est proposée.",
+      "tutorial_strings": {
+        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "Déplacez ou parachutez une pièce sur le plateau de 4 par 5. Une prise retourne la pièce qui joue. Les pièces prises peuvent être parachutées sur l’une ou l’autre face. Qui ne peut jouer perd. Quatre répétitions ou 120 coups donnent la nulle."
+      },
+      "client_strings": {
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "title": "Microshogi",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
+        "shogi_from": "Choisir la pièce en {square}",
+        "shogi_to": "Déplacer en {square}",
+        "shogi_clear": "Effacer la sélection",
+        "shogi_drop": "Choisir {piece} dans la réserve",
+        "shogi_promote": "Promouvoir",
+        "shogi_plain": "Garder le rang actuel"
+      }
+    },
+    "hi": {
+      "display_name": "Microshogi",
+      "short_description": "4 गुणा 5 पट पर मोहरा चलाएँ या रखें। मारने पर चलने वाला मोहरा पलटता है। पकड़े मोहरे किसी भी तरफ से रख सकते हैं। कानूनी चाल न बचे तो हार। चार दोहराव या 120 चालों पर बराबरी।",
+      "game_logic_rules": "4 गुणा 5 पट पर मोहरा चलाएँ या रखें। मारने पर चलने वाला मोहरा पलटता है। पकड़े मोहरे किसी भी तरफ से रख सकते हैं। कानूनी चाल न बचे तो हार। चार दोहराव या 120 चालों पर बराबरी।",
+      "game_ui_rules": "बोर्ड या अपनी आरक्षित गोटियों से गोटी चुनें, फिर चमकते गंतव्य पर टैप करें। पूछे जाने पर पदोन्नति चुनें।",
+      "tutorial_strings": {
+        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "4 गुणा 5 पट पर मोहरा चलाएँ या रखें। मारने पर चलने वाला मोहरा पलटता है। पकड़े मोहरे किसी भी तरफ से रख सकते हैं। कानूनी चाल न बचे तो हार। चार दोहराव या 120 चालों पर बराबरी।"
+      },
+      "client_strings": {
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "title": "Microshogi",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
+        "shogi_from": "{square} की गोटी चुनें",
+        "shogi_to": "{square} पर चलें",
+        "shogi_clear": "चयन हटाएँ",
+        "shogi_drop": "हाथ से {piece} चुनें",
+        "shogi_promote": "पदोन्नति",
+        "shogi_plain": "मौजूदा श्रेणी रखें"
+      }
+    },
+    "pt": {
+      "display_name": "Microshogi",
+      "short_description": "Move ou larga uma peça no tabuleiro de 4 por 5. Uma captura vira a peça que se move. Podes largar peças capturadas em qualquer face. Quem ficar sem lance perde. Quatro repetições ou 120 lances empatam.",
+      "game_logic_rules": "Move ou larga uma peça no tabuleiro de 4 por 5. Uma captura vira a peça que se move. Podes largar peças capturadas em qualquer face. Quem ficar sem lance perde. Quatro repetições ou 120 lances empatam.",
+      "game_ui_rules": "Toque numa peça do tabuleiro ou da sua reserva e depois num destino destacado. Escolha se deseja promover quando solicitado.",
+      "tutorial_strings": {
+        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "Move ou larga uma peça no tabuleiro de 4 por 5. Uma captura vira a peça que se move. Podes largar peças capturadas em qualquer face. Quem ficar sem lance perde. Quatro repetições ou 120 lances empatam."
+      },
+      "client_strings": {
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "title": "Microshogi",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
+        "shogi_from": "Selecionar peça em {square}",
+        "shogi_to": "Mover para {square}",
+        "shogi_clear": "Limpar seleção",
+        "shogi_drop": "Selecionar {piece} da mão",
+        "shogi_promote": "Promover",
+        "shogi_plain": "Manter o valor atual"
+      }
+    },
+    "zh": {
+      "display_name": "Microshogi",
+      "short_description": "在 4×5 棋盘上走子或打入棋子。吃子会翻转走动棋子的正反面。打入吃到的棋子时可选任一面。无合法着法的一方输。四次重复或 120 步则和局。",
+      "game_logic_rules": "在 4×5 棋盘上走子或打入棋子。吃子会翻转走动棋子的正反面。打入吃到的棋子时可选任一面。无合法着法的一方输。四次重复或 120 步则和局。",
+      "game_ui_rules": "点击棋盘上或手中的己方棋子，再点击高亮目的地。出现提示时选择是否升变。",
+      "tutorial_strings": {
+        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "在 4×5 棋盘上走子或打入棋子。吃子会翻转走动棋子的正反面。打入吃到的棋子时可选任一面。无合法着法的一方输。四次重复或 120 步则和局。"
+      },
+      "client_strings": {
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "title": "Microshogi",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
+        "shogi_from": "选择 {square} 上的棋子",
+        "shogi_to": "移到 {square}",
+        "shogi_clear": "清除选择",
+        "shogi_drop": "从手中选择 {piece}",
+        "shogi_promote": "升变",
+        "shogi_plain": "保留当前等级"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-microshogi"
+}

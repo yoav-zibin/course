@@ -38,7 +38,8 @@ ARCHIVED_HTML_KINDS = ('mau_mau','dos','kisolo','thirty_one','gobblet','chutes_l
                        'cucumber', 'sedma', 'barbut', 'bau_cua', 'beetle', 'cho_han',
                        'choboichi', 'chuck_a_luck', 'cosmic_wimpout', 'crown_and_anchor',
                        'dreidel', 'hazard', 'keno', 'kitsune_bakuchi', 'macao', 'mexico',
-                       'pass_the_pigs', 'poker_dice', 'sic_bo')
+                       'pass_the_pigs', 'poker_dice', 'sic_bo', 'annan_shogi', 'dai_shogi',
+                       'heian_shogi', 'judkins_shogi', 'microshogi', 'minishogi', 'sho_shogi')
 
 
 def load(kind):
