@@ -27,6 +27,7 @@ HIDDEN_FIXTURES.update({
     "maharajah_and_the_sepoys", "seirawan_chess",
     "carrot_dash",
     "cuarenta", "escoba",
+    "basra", "tablanet",
     "parques",
     "hangman", "lingo",
     "anagrams", "categories_elimination", "geography", "shiritori",

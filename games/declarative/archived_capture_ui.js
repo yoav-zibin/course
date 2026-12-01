@@ -19,11 +19,14 @@ const gameUI = {
     const strings = {...WORDS, ...state.strings};
     const t = (key, args = {}) => strings[key].replace(/\{(\w+)\}/g, (token, name) => args[name] ?? token);
     const escoba = TABLE.kind === 'escoba';
-    const value = card => TABLE.values[rank(card)] || 0;
+    const partition = TABLE.partition;
+    const mandatory = TABLE.mandatory;
+    const value = card => partition ? (mandatory ? valueOf(card) : minValue(card)) || 0 :
+      TABLE.values[rank(card)] || 0;
     const suits = escoba ? SPANISH_SUITS : FRENCH_SUITS;
     const face = card => rank(card) + suits[card.slice(-1)];
     const hand = view.hand || [];
-    const table = view.table || [];
+    const table = view.table || view.floor || [];
     const key = state.move_count + ':' + seat;
     const local = active && key === previous?.key ? {...previous} : {key, card: null, picks: [], page: 0};
     const pageSize = 14;
@@ -40,13 +43,19 @@ const gameUI = {
       local.card = null;
       local.picks = [];
     }
+    const sweep = local.card && mandatory && isSweeper(local.card);
+    const suggested = local.card && partition && !sweep ? findCapture(table, local.card) : null;
+    if (event === 'capture_suggest' && suggested) local.picks = suggested.slice();
     const goal = local.card ? escoba ? 15 - value(local.card) : value(local.card) : 0;
     const valid = picks => {
       if (!local.card || !picks.length) return false;
+      if (partition) return !sweep && partitionOk(local.card, picks) &&
+        (!mandatory || !moreCapturable(table, local.card, picks));
       if (!escoba && picks.length === 1 && rank(picks[0]) === rank(local.card)) return true;
       return (escoba || picks.length >= 2) && goal > 0 && picks.every(value) && sum(picks.map(value)) === goal;
     };
     const couldCapture = picks => {
+      if (partition) return !sweep;
       if (valid(picks)) return true;
       const partial = picks.map(value);
       const rest = table.filter(card => !picks.includes(card));
@@ -57,8 +66,8 @@ const gameUI = {
       if (local.picks.includes(cardTap)) local.picks = local.picks.filter(card => card !== cardTap);
       else if (couldCapture([...local.picks, cardTap])) local.picks = [...local.picks, cardTap];
     }
-    const picked = table.filter(card => local.picks.includes(card));
-    const canTrail = local.card && (!escoba || !reaches(table.map(value), goal));
+    const picked = local.picks.filter(card => table.includes(card));
+    const canTrail = local.card && (!escoba || !reaches(table.map(value), goal)) && (!mandatory || !suggested);
     let makeMove;
     if (event === 'capture_confirm' && valid(picked)) makeMove = {card: local.card, take: picked};
     if (event === 'capture_trail' && canTrail) makeMove = {card: local.card};
@@ -80,13 +89,16 @@ const gameUI = {
     const turn = name(state.turn_of_player_indices?.[0]);
     const winner = name(view.winner);
     label('title', t('title'), 23, 14, 32);
-    label('status', state.status === 'over' ? winner ? t('wins', {name: winner}) : t('draw') :
+    label('status', state.status === 'over' ? winner ? t('wins', {name: winner}) : t(partition ? 'drawn' : 'draw') :
       active ? t('your_move', {name: turn}) : turn ? t('waiting_for', {names: turn}) : t('spectating'), 24, 55, 20);
-    const info = view.scores ? t('scores', {mine: view.scores[0], theirs: view.scores[1]}) :
+    const info = partition && view.captured_counts ? t('counts', {
+      mine: view.captured_counts[0], theirs: view.captured_counts[1], mybasras: view.basras?.[0],
+      theirbasras: view.basras?.[1], mytablas: view.tablas?.[0], theirtablas: view.tablas?.[1],
+    }) : view.scores ? t('scores', {mine: view.scores[0], theirs: view.scores[1]}) :
       view.escobas ? t('escobas', {mine: view.escobas[0], theirs: view.escobas[1]}) : '';
     if (info) label('score', info, 24, 88, 17, '#ecd192');
     if (view.stock_count !== undefined) label('stock', t('stock', {count: view.stock_count}), 420, 88, 16);
-    label('table', t('table_label'), 25, 125, 19);
+    label('table', t(mandatory ? 'floor_label' : 'table_label'), 25, 125, 19);
     table.slice(local.page * pageSize, (local.page + 1) * pageSize).forEach((value, i) =>
       card('capture_take_' + value, value, {x: 61 + i % 7 * 83, y: 192 + Math.floor(i / 7) * 83},
         Boolean(local.card && (picked.includes(value) || couldCapture([...picked, value]))), picked.includes(value), 'take_card'));
@@ -97,10 +109,11 @@ const gameUI = {
       active, local.card === value, 'play_card'));
     if (local.card) {
       if (valid(picked)) control('capture_confirm', 'capture_button');
-      if (canTrail) control('capture_trail', 'trail_button');
+      if (canTrail) control('capture_trail', partition ? (sweep ? 'sweep_button' : 'play_button') : 'trail_button');
+      if (suggested && !valid(picked)) control('capture_suggest', 'pile_suggest');
       control('clear_selection', 'pile_cancel');
       if (escoba) label('need', t('need_label', {card: face(local.card), need: goal}), 25, 480, 18);
-      if (picked.length) label('selection', t('selected_label', {sum: sum(picked.map(value))}), 25, 512, 16);
+      if (picked.length) label('selection', t(partition ? 'selected_sum' : 'selected_label', {sum: sum(picked.map(value))}), 25, 512, 16);
     }
     return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};
   }

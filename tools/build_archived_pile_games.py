@@ -1,11 +1,14 @@
 """Rebuild archived card-shedding and capturing tables."""
 import argparse
 import json
+import re
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS
 
-CHOICE_GAMES = {"escoba", "cuarenta"}
+PARTITION_GAMES = {"basra", "tablanet"}
+CHOICE_GAMES = {"escoba", "cuarenta"} | PARTITION_GAMES
 GAMES = {"escoba": ("escoba", None), "cuarenta": ("cuarenta", None),
+         "basra": ("basra", None), "tablanet": ("tablanet", None),
          "bastra": ("capture", None), "last_card": ("shed", 12), "macau": ("shed", 12),
          "one_card": ("shed", 5), "tablanette": ("capture", None), "whot": ("whot", None),
          "zwickern": ("capture", None)}
@@ -20,9 +23,31 @@ TEXT = {
     "pile_cancel": ("Cancel selection", "Cancelar selección", "Annuler la sélection", "Auswahl abbrechen", "Cancelar seleção", "取消选择", "चयन रद्द करें", "ألغِ التحديد"),
     "pile_cards_prev": ("Previous cards", "Cartas anteriores", "Cartes précédentes", "Vorherige Karten", "Cartas anteriores", "上一组牌", "पिछले पत्ते", "الأوراق السابقة"),
     "pile_cards_next": ("More cards", "Más cartas", "Plus de cartes", "Weitere Karten", "Mais cartas", "更多牌", "और पत्ते", "أوراق أخرى"),
+    "pile_suggest": ("Select a capture", "Seleccionar una captura", "Sélectionner une prise", "Einen Fang auswählen",
+                     "Selecionar uma captura", "选择一种吃牌", "एक पकड़ चुनें", "اختر مجموعة للأخذ"),
     "pile_table_prev": ("Earlier table cards", "Cartas anteriores de la mesa", "Cartes précédentes de la table", "Frühere Tischkarten", "Cartas anteriores na mesa", "上组桌面牌", "मेज़ के पिछले पत्ते", "أوراق الطاولة السابقة"),
     "pile_table_next": ("More table cards", "Más cartas de la mesa", "Autres cartes de la table", "Weitere Tischkarten", "Mais cartas na mesa", "更多桌面牌", "मेज़ के और पत्ते", "المزيد من أوراق الطاولة"),
 }
+
+
+def capture_helpers(code, kind):
+    # Keep the pure selection rules identical to the server without bringing
+    # private deck, match state, scoring, or random functions into the client.
+    constant = re.search(r"^const VALUE = .*;$", code, re.MULTILINE)[0]
+    names = {"rankOf", "findCapture", "partitionOk"}
+    if kind == "basra":
+        names.update(("isJack", "isSevenDiamonds", "isSweeper", "valueOf", "findSumGroup",
+                      "subsetSumExists", "moreCapturable"))
+    else:
+        names.update(("valuesOf", "minValue", "pointValue", "sumPossible", "partitionWithValue", "findGroup"))
+    functions = {}
+    pattern = r"^function (\w+)\([^\n]*\) \{(?:[^\n]*\}$|\n.*?^\})"
+    for match in re.finditer(pattern, code, re.MULTILINE | re.DOTALL):
+        if match[1] in names:
+            functions[match[1]] = match[0]
+    if functions.keys() != names:
+        raise ValueError(f"Missing capture functions for {kind}: {names - functions.keys()}")
+    return "\n".join([constant, *functions.values()])
 
 
 def rebuild(kind, package, source):
@@ -33,7 +58,10 @@ def rebuild(kind, package, source):
         strings.update({key: entries[i] for key, entries in TEXT.items()})
     height = 563 if mode == "capture" else 552 if kind in CHOICE_GAMES else 491
     settings = {"kind": mode, "wild": wild}
-    if kind in CHOICE_GAMES:
+    if kind in PARTITION_GAMES:
+        settings.update(partition=True, mandatory=kind == "basra")
+        source = capture_helpers(package["server_code"], kind) + "\n\n" + source
+    elif kind in CHOICE_GAMES:
         rank_values = dict(zip("1234567JHK" if kind == "escoba" else "A234567",
                                range(1, 11 if kind == "escoba" else 8), strict=True))
         settings.update(values=rank_values)

@@ -297,7 +297,7 @@ def _capture_cards_event(ui, message, frame, move):
     frame = tap(frame, "capture_hand_" + card)
     if frame is None:
         return None
-    table = message["view"]["table"]
+    table = message["view"].get("table", message["view"].get("floor", []))
     for target in move.get("take", []):
         if target not in table:
             return None
