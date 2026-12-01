@@ -98,6 +98,7 @@ match winner.
 | Junqi | 5 | `f39c5a1c-99cd-4e45-abf0-2c396dd18972` |
 | Senet | 6 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
 | Crownfields | 3 | `3aa17272-bb44-48a2-8396-f59b3fe66304` |
+| Crazy Eights | 4 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
