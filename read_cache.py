@@ -176,6 +176,30 @@ class ReadCache:
         with self._lock:
             self._put_locked(key, value, size)
 
+    def update_if_present(self, key, update):
+        """Patch a cached value without fetching or extending its freshness.
+
+        [update] must be a pure function: a concurrent write/refresh may make
+        it retry with a newer value. Replacing the entry also prevents a
+        refresh already in flight from restoring the pre-update snapshot.
+        """
+        while True:
+            with self._lock:
+                entry = self._entries.get(key)
+                if entry is None:
+                    return False
+            value = update(self._copy_value(entry.value))
+            size = estimate_size(value)
+            with self._lock:
+                if self._entries.get(key) is not entry:
+                    continue
+                self._put_locked(key, value, size)
+                patched = self._entries.get(key)
+                if patched is not None:
+                    patched.fresh_until = entry.fresh_until
+                    patched.refresh_after = entry.refresh_after
+                return True
+
     def _put_locked(self, key, value, size):
         """Store a value while holding _lock, including conditional refreshes."""
         old = self._entries.pop(key, None)

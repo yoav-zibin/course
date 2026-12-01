@@ -9,6 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from game_platform import main
+from game_platform.game_catalog import GameCatalog
 from game_platform.json_file_store import JsonFileStore
 
 
@@ -65,16 +66,24 @@ def test_firestore_in_default_database_needs_deliberate_opt_in(
         )
     )
     store = JsonFileStore(tmp_path / "isolated.json")
+    startup = []
+
+    def warm_catalog():
+        startup.append('warm')
+        return GameCatalog({}, {})
+
     with (
         patch("sys.argv", ["game_platform.main", "--config", str(config)]),
         patch("google.cloud.firestore.Client") as client,
         patch("game_platform.query_store.QueryStore", return_value=store) as query,
-        patch.object(main.uvicorn, "run"),
+        patch.object(main.GamePlatform, "game_catalog", side_effect=warm_catalog),
+        patch.object(main.uvicorn, "run", side_effect=lambda *args, **kwargs: startup.append('serve')),
     ):
         if allow_production:
             main.main()
             assert query.call_args.kwargs["namespace"] == "production_v1"
             assert client.call_args.kwargs["database"] == "(default)"
+            assert startup == ['warm', 'serve']
         else:
             with pytest.raises(ValueError, match="opt-in"):
                 main.main()

@@ -6,6 +6,9 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from unittest.mock import patch
 
+import pytest
+
+from game_platform.game_catalog import GameCatalog, game_categories
 from game_platform.tests.fake_firestore import query_store
 from game_platform.tests.helpers import Api
 
@@ -99,22 +102,86 @@ def test_failed_carousel_refresh_retains_the_last_response_and_retries_later():
         store.close()
 
 
-def test_carousel_visibility_removals_clear_even_an_expired_snapshot():
-    for action in ('unpublish', 'delete'):
-        store, api, _, game, clock, jobs = setup_catalog()
-        try:
-            path = '/v2/games/carousels/miscellaneous'
-            assert api.ok('GET', path)['items']
+def remove_game(store, game_id, action):
+    if action == 'unpublish':
+        store.set_game_published(game_id, False)
+    elif action == 'delete':
+        store.delete_game(game_id)
+    elif action == 'tombstone':
+        store._delete('games', game_id)
+    else:
+        with store.atomic():
+            store.raw_put(store.ref('games', game_id), None)
+
+
+@pytest.mark.parametrize('action', ['unpublish', 'delete', 'tombstone', 'hard_delete'])
+@pytest.mark.parametrize('recent', [False, True])
+def test_visibility_removals_patch_lists_without_reloading_or_delaying_refresh(action, recent):
+    store, api, _, kept, clock, jobs = setup_catalog()
+    try:
+        category = next(row for row in game_categories() if row.game_ids)
+        hidden = replace(kept, id=category.game_ids[0], name='Remove this game',
+                         created_at=api.platform._clock() - dt.timedelta(hours=1)
+                         if recent else kept.created_at)
+        store.put_game_version(hidden)
+        original = store.game_catalog()
+        path = '/v2/games/carousels/' + ('new' if recent else category.id)
+        assert hidden.id in {item['id'] for item in api.ok('GET', path)['items']}
+        clock[0] = 179
+        with patch.object(store, '_run_query', wraps=store._run_query) as query:
+            remove_game(store, hidden.id, action)
+            catalog = store.game_catalog()
+            assert hidden.id not in catalog.games
+            assert kept.id in catalog.games
+            assert hidden.id in original.games  # Existing readers' snapshots are immutable.
+            for row in catalog.rows:
+                page = api.ok('GET', '/v2/games/carousels/' + row)
+                assert hidden.id not in {item['id'] for item in page['items']}
+            assert not jobs
             clock[0] = 181
-            assert api.ok('GET', path)['items']
-            assert len(jobs) == 1
-            if action == 'unpublish':
-                store.set_game_published(game.id, False)
-            else:
-                store.delete_game(game.id)
             assert api.ok('GET', path)['items'] == []
-            jobs.pop()()
+            assert len(jobs) == 1  # Deletion did not restart the three-minute timer.
+            query.assert_not_called()
+        jobs.pop()()
+        assert hidden.id not in store.game_catalog().games
+    finally:
+        api.client.close()
+        store.close()
+
+
+@pytest.mark.parametrize('action', ['unpublish', 'delete'])
+def test_inflight_catalog_refresh_cannot_restore_a_removed_game(action):
+    store, api, _, game, clock, jobs = setup_catalog()
+    try:
+        path = '/v2/games/carousels/miscellaneous'
+        assert api.ok('GET', path)['items']
+        clock[0] = 181
+        assert api.ok('GET', path)['items']
+        loading, release = threading.Event(), threading.Event()
+        build = GameCatalog.build
+
+        def paused_build(games):
+            snapshot = build(games)
+            loading.set()
+            assert release.wait(5)
+            return snapshot
+
+        with patch.object(GameCatalog, 'build', side_effect=paused_build):
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                refresh = pool.submit(jobs.pop())
+                assert loading.wait(5)
+                try:
+                    with patch.object(store, '_run_query', wraps=store._run_query) as query:
+                        remove_game(store, game.id, action)
+                        assert api.ok('GET', path)['items'] == []
+                        query.assert_not_called()
+                finally:
+                    release.set()
+                refresh.result(timeout=5)
+        with patch.object(store, '_run_query', wraps=store._run_query) as query:
             assert api.ok('GET', path)['items'] == []
-        finally:
-            api.client.close()
-            store.close()
+            query.assert_not_called()
+        assert not jobs
+    finally:
+        api.client.close()
+        store.close()

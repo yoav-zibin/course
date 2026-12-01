@@ -126,6 +126,55 @@ def test_put_writes_through():
     assert cache.get_or_fetch("k", lambda: {"v": 3}) == {"v": 2}
 
 
+def test_update_does_not_fill_a_cold_cache_or_extend_freshness():
+    cache, clock, jobs = make_cache()
+    assert not cache.update_if_present("k", lambda value: pytest.fail("cold update"))
+    cache.put("k", {"ids": ["a", "b"]})
+    clock.now = 0.9
+    assert cache.update_if_present("k", lambda value: {"ids": value["ids"][1:]})
+    assert cache.get_or_fetch("k", lambda: pytest.fail("unexpected reload")) == {"ids": ["b"]}
+    clock.now = 1.1
+    assert cache.get_or_fetch("k", lambda: {"ids": ["b", "c"]}) == {"ids": ["b"]}
+    assert len(jobs) == 1
+    drain(jobs)
+    assert cache.get_or_fetch("k", lambda: pytest.fail("unexpected reload")) == {"ids": ["b", "c"]}
+
+
+@pytest.mark.parametrize("batched", [False, True])
+def test_refresh_cannot_restore_values_removed_by_an_update(batched):
+    cache, clock, jobs = make_cache()
+    cache.put("k", {"ids": ["a", "b"]})
+    clock.now = 2
+
+    def fetch():
+        cache.update_if_present("k", lambda value: {"ids": value["ids"][1:]})
+        return {"ids": ["a", "b"]}
+
+    if batched:
+        cache.get_or_fetch_many(["k"], lambda keys: {"k": fetch()})
+    else:
+        cache.get_or_fetch("k", fetch)
+    drain(jobs)
+    assert cache.get_or_fetch("k", lambda: pytest.fail("unexpected reload")) == {"ids": ["b"]}
+    assert jobs == []
+
+
+def test_update_retries_against_a_concurrent_write():
+    cache, _, _ = make_cache()
+    cache.put("k", {"ids": ["a", "b"]})
+    seen = []
+
+    def remove(value):
+        seen.append(value)
+        if len(seen) == 1:
+            cache.put("k", {"ids": ["a", "b", "c"]})
+        return {"ids": [item for item in value["ids"] if item != "a"]}
+
+    assert cache.update_if_present("k", remove)
+    assert len(seen) == 2
+    assert cache.get_or_fetch("k", lambda: pytest.fail("unexpected reload")) == {"ids": ["b", "c"]}
+
+
 def test_lru_eviction_by_bytes():
     cache, clock, jobs = make_cache(max_bytes=estimate_size({"s": "x" * 100}) * 2)
     calls = {"a": 0, "b": 0, "c": 0}

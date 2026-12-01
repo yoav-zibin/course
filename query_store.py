@@ -371,20 +371,31 @@ class QueryStore:
         with self._game_catalog_lock:
             self._game_catalog_cache.clear()
 
+    def _remove_game_from_catalog(self, document_id):
+        def remove(catalog):
+            # Firestore document IDs are hashes, including for hard deletes
+            # and tombstones that no longer carry the original game ID.
+            game_id = next((game_id for game_id in catalog.games
+                            if key(game_id) == document_id), None)
+            return catalog.without_game(game_id) if game_id is not None else catalog
+
+        with self._game_catalog_lock:
+            self._game_catalog_cache.update_if_present("catalog", remove)
+
     def _cache_committed(self, path, data):
         self._cache.put(("doc", path), data)
         kind = self._kind_for_path(path)
         # Ordinary publications/edits may appear in the shared public catalog
         # on its next background refresh. Clearing it for every game write
         # makes all carousel requests wait on another full Firestore reload.
-        # Visibility removals still invalidate immediately, including any
-        # refresh already in flight, so a hidden game cannot be restored.
+        # Visibility removals patch only that game out of the warm catalog.
+        # Keep every other game available, even while a refresh is in flight.
         game_header = kind == "games" and path.split("/")[-2] == self.namespace + "_games"
         if game_header and (
             data is None or data.get("tombstone") or data.get("deleted")
             or not data.get("published", False)
         ):
-            self._invalidate_game_catalog()
+            self._remove_game_from_catalog(path.rsplit("/", 1)[-1])
         if kind is None:
             self._cache.drop_where(lambda k: k[0] == "query")
         else:

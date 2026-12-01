@@ -33,6 +33,16 @@ class GameCatalog:
     games: dict[str, Game]
     rows: dict[str, tuple[str, ...]]
 
+    def without_game(self, game_id: str) -> "GameCatalog":
+        """Remove a hidden/deleted game from every row without a storage read."""
+        if game_id not in self.games:
+            return self
+        return GameCatalog(
+            {key: game for key, game in self.games.items() if key != game_id},
+            {key: tuple(item for item in ids if item != game_id)
+             for key, ids in self.rows.items()},
+        )
+
     def category_ids(self, category: str, *, now: datetime) -> tuple[str, ...]:
         cutoff = now - NEW_GAMES_WINDOW
 
