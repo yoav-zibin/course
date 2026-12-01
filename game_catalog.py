@@ -34,15 +34,19 @@ class GameCatalog:
     rows: dict[str, tuple[str, ...]]
 
     def category_ids(self, category: str, *, now: datetime) -> tuple[str, ...]:
-        if category != NEW_GAMES_CATEGORY:
-            return self.rows[category]
         cutoff = now - NEW_GAMES_WINDOW
+
+        def is_new(game_id: str) -> bool:
+            return cutoff < self.games[game_id].created_at <= now
+
+        if category != NEW_GAMES_CATEGORY:
+            return tuple(game_id for game_id in self.rows[category] if not is_new(game_id))
         newest = sorted(
-            (game for game in self.games.values() if cutoff < game.created_at <= now),
-            key=lambda game: (game.created_at, game.id),
+            (game_id for game_id in self.games if is_new(game_id)),
+            key=lambda game_id: (self.games[game_id].created_at, game_id),
             reverse=True,
         )
-        return tuple(game.id for game in newest)
+        return tuple(newest)
 
     @classmethod
     def build(cls, games):
@@ -57,13 +61,14 @@ class GameCatalog:
             for game in games
             if game.is_declarative and game.published and not game.deleted
         }
-        rows = {
-            row.id: tuple(game_id for game_id in row.game_ids if game_id in playable)
-            for row in game_categories()
-        }
-        assigned = {game_id for row in rows.values() for game_id in row}
+        remaining = set(playable)
+        rows = {}
+        for row in game_categories():
+            ids = tuple(game_id for game_id in row.game_ids if game_id in remaining)
+            rows[row.id] = ids
+            remaining.difference_update(ids)
         unassigned = sorted(
-            (game for game_id, game in playable.items() if game_id not in assigned),
+            (playable[game_id] for game_id in remaining),
             key=lambda game: (game.name.casefold(), game.id),
         )
         rows["miscellaneous"] += tuple(game.id for game in unassigned)

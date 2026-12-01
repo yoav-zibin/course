@@ -250,6 +250,7 @@ def test_carousel_pages_share_catalog_reads_and_invalidate_on_visibility_change(
     try:
         owner = api.new_user('carousel owner')
         template = store.get_game(api.new_game(owner=owner))
+        api.platform._clock = lambda: template.created_at + dt.timedelta(days=7)
         categories = game_categories()
         board_category = next(row for row in categories if row.id == 'board')
         featured = board_category.game_ids[:3]
@@ -301,15 +302,18 @@ def test_carousel_pages_share_catalog_reads_and_invalidate_on_visibility_change(
         store.close()
 
 
-def test_new_games_pages_by_creation_date_and_expires_on_a_warm_catalog():
+def test_new_games_pages_by_creation_date_and_returns_games_to_regular_categories():
+    from game_platform.game_catalog import game_categories
+
     store = query_store()
     api = Api(store=store)
     try:
         owner = api.new_user('new games owner')
         template = store.get_game(api.new_game(owner=owner))
         now = template.created_at + dt.timedelta(days=7)
+        featured = next(row for row in game_categories() if row.id == 'board').game_ids[0]
         for game_id, age in (
-            ('newest', dt.timedelta(hours=1)),
+            (featured, dt.timedelta(hours=1)),
             ('expiring', dt.timedelta(days=7, seconds=-1)),
             ('edited-today', dt.timedelta(days=7)),
             ('future', dt.timedelta(seconds=-1)),
@@ -324,16 +328,24 @@ def test_new_games_pages_by_creation_date_and_expires_on_a_warm_catalog():
         store.set_game_published('unpublished', False)
         store.delete_game('deleted')
         api.platform._clock = lambda: now
-        path = '/v2/games/carousels/new'
+        root = '/v2/games/carousels'
+        path = f'{root}/new'
         with patch.object(store, '_run_query', wraps=store._run_query) as query:
             first = api.ok('GET', path, params={'limit': 1})
-            assert [game['id'] for game in first['items']] == ['newest']
+            assert [game['id'] for game in first['items']] == [featured]
             second = api.ok('GET', path, params={'cursor': first['next_cursor']})
             assert [game['id'] for game in second['items']] == ['expiring']
             assert second['next_cursor'] is None
+            assert api.ok('GET', f'{root}/board')['items'] == []
+            miscellaneous = api.ok('GET', f'{root}/miscellaneous')['items']
+            assert 'expiring' not in {game['id'] for game in miscellaneous}
 
             now += dt.timedelta(days=7, seconds=2)
             assert api.ok('GET', path) == {'items': [], 'next_cursor': None}
+            board = api.ok('GET', f'{root}/board')['items']
+            assert [game['id'] for game in board] == [featured]
+            miscellaneous = api.ok('GET', f'{root}/miscellaneous')['items']
+            assert 'expiring' in {game['id'] for game in miscellaneous}
             assert sum(call.args[0] == 'games' for call in query.call_args_list) == 1
     finally:
         api.client.close()

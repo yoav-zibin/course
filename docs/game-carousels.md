@@ -3,11 +3,11 @@
 [game_carousels.json](../game_carousels.json) is the display order for the public
 Portal carousels. The order of the rows and of the entries within each row
 matters. Use IDs as the keys and current catalog names as the labels for
-reviewers. A game belongs in one curated row. Published playable games missing
-from the file appear alphabetically at the end of Miscellaneous, the last row.
-The first category, New Games, also shows published playable games created in
-the past seven days, newest first. It uses the original creation date and has
-no curated entries. The Portal hides the row when the window is empty.
+reviewers. A game appears in one public category at a time. For its first
+seven days after creation, it appears in New Games, sorted newest first. It
+then moves to its assigned category. If no category is assigned, it appears
+alphabetically at the end of Miscellaneous, the last row. The Portal hides
+New Games when the window is empty.
 
 Rank new titles against their neighbors using online play where available.
 Prefer comparable plays, active players, or tournaments on the same platform
