@@ -1,0 +1,63 @@
+"""Rebuild accessible draw, meld, and discard tables for archived rummy games."""
+import argparse
+import json
+
+from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS
+
+GAMES = {"biriba": 104, "continental_rummy": 104, "remigio": 104, "samba": 156}
+TEXT = {
+    **{key: STRINGS[key] for key in ("board_turn", "board_wait")},
+    "rummy_hand": ("Your hand", "Tu mano", "Votre main", "Deine Hand", "Sua mão", "你的手牌", "आपके पत्ते", "أوراقك"),
+    "rummy_melds": ("Melds on the table", "Combinaciones en la mesa", "Combinaisons sur la table", "Meldungen auf dem Tisch", "Combinações na mesa", "桌上的组合", "मेज़ पर मेल", "المجموعات على الطاولة"),
+    "rummy_select": ("Select {card}", "Seleccionar {card}", "Sélectionner {card}", "{card} auswählen", "Selecionar {card}", "选择 {card}", "{card} चुनें", "اختر {card}"),
+    "rummy_reset": ("Clear selection", "Borrar selección", "Effacer la sélection", "Auswahl aufheben", "Limpar seleção", "清除选择", "चयन हटाएँ", "امسح التحديد"),
+    "rummy_hand_prev": ("Previous cards", "Cartas anteriores", "Cartes précédentes", "Vorherige Karten", "Cartas anteriores", "上一组牌", "पिछले पत्ते", "الأوراق السابقة"),
+    "rummy_hand_next": ("More cards", "Más cartas", "Plus de cartes", "Weitere Karten", "Mais cartas", "更多牌", "और पत्ते", "أوراق أخرى"),
+    "rummy_melds_prev": ("Previous melds", "Combinaciones anteriores", "Combinaisons précédentes", "Vorherige Meldungen", "Combinações anteriores", "上一组组合", "पिछले मेल", "المجموعات السابقة"),
+    "rummy_melds_next": ("More melds", "Más combinaciones", "Autres combinaisons", "Weitere Meldungen", "Mais combinações", "更多组合", "और मेल", "مجموعات أخرى"),
+}
+
+
+def rebuild(kind, package, source):
+    english = package["declarative_ui"]["strings"]
+    for i, locale in enumerate(LOCALES):
+        strings = english if locale == "en" else package["translations"][locale]["client_strings"]
+        strings.update({key: versions[i] for key, versions in TEXT.items()})
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": 620, "height": 547},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 620, "height": 547,
+             "color": "#20332c", "line_color": "#20332c"},
+            {"id": "felt", "kind": "zone", "x": 16, "y": 135, "width": 588, "height": 151,
+             "color": "#3a5140", "line_color": "#817250"},
+        ],
+        "piece_types": {
+            "red": {"shape": "card", "width": 68, "height": 82, "font_size": 24,
+                    "color": "#fff2d7", "text_color": "#912d3b"},
+            "dark": {"shape": "card", "width": 68, "height": 82, "font_size": 24,
+                     "color": "#fff2d7", "text_color": "#28333e"},
+            "halo": {"shape": "rect", "width": 76, "height": 90, "color": "#f0c770"},
+        },
+        "strings": english,
+        "ui_code": f'const TABLE = {json.dumps({"jokers": GAMES[kind]})};\n'
+                   f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games", nargs="*", default=list(GAMES))
+    args = parser.parse_args()
+    source = (PACKAGES / "archived_rummy_ui.js").read_text(encoding="utf-8")
+    for kind in args.games:
+        if kind not in GAMES:
+            parser.error(f"Unknown game: {kind}")
+        path = PACKAGES / f"{kind}.json"
+        package = json.loads(path.read_text(encoding="utf-8"))
+        rebuild(kind, package, source)
+        path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

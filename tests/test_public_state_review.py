@@ -24,6 +24,7 @@ HIDDEN_FIXTURES = {"battleship", "catan", "crazy_eights", "go_fish", "guess_who"
 # server random seeds, fog-of-war boards, and the archived panel engine.
 HIDDEN_FIXTURES.update({
     "anagrams", "categories_elimination", "geography", "shiritori",
+    "biriba", "continental_rummy", "remigio", "samba",
     "1000_blank_white_cards", "1989_dawn_of_freedom", "a_house_divided", "agram",
     "aluette", "anti_monopoly", "asara", "auf_achse", "bagels", "barbut",
     "barrel_of_monkeys", "bashni", "battle_cry", "battle_dice", "bau_cua",

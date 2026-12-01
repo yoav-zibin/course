@@ -234,6 +234,47 @@ def _peg_code_event(ui, message, frame, move):
     return frame if frame.get("make_move") == move else None
 
 
+def _rummy_event(ui, message, frame, move):
+    """Follow the actual hand pages and select the cards used by this move."""
+    cards = move.get("cards", [])
+    if "append" in move:
+        cards = move["append"][1:2]
+    for key in ("close", "discard"):
+        if key in move:
+            cards = [move[key]]
+    hand = message["view"]["hand"]
+
+    def tap(current, ident):
+        event = {"type": "tap", "id": ident}
+        if event not in offered_events(current["scene"]):
+            return None
+        return ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                         current.get("local_state"))
+
+    if frame.get("local_state", {}).get("picked"):
+        frame = tap(frame, "rummy_reset")
+        if frame is None:
+            return None
+    for card in cards:
+        if card not in hand:
+            return None
+        current_page = frame["local_state"]["page"]
+        wanted_page = hand.index(card) // 14
+        for _ in range(abs(wanted_page - current_page)):
+            frame = tap(frame, "rummy_next" if wanted_page > current_page else "rummy_prev")
+            if frame is None:
+                return None
+        frame = tap(frame, f"rummy_pick_{card}")
+        if frame is None:
+            return None
+    for event in offered_events(frame["scene"]):
+        if event["id"].startswith("rummy_action_"):
+            chosen = tap(frame, event["id"])
+            if chosen.get("make_move") == move:
+                return chosen
+    return None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -248,6 +289,11 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     if isinstance(move, dict) and any(target["id"].startswith("guess_peg_")
                                      for target in frame["scene"].get("targets", ())):
         result = _peg_code_event(ui, message, frame, move)
+        if result is not None:
+            return result
+    if isinstance(move, dict) and any(target["id"].startswith("rummy_pick_")
+                                     for target in frame["scene"].get("targets", ())):
+        result = _rummy_event(ui, message, frame, move)
         if result is not None:
             return result
     if (isinstance(move, dict) and move.get("type") == "match" and

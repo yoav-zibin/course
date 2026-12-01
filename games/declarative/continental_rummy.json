@@ -1,0 +1,2519 @@
+{
+  "name": "Continental Rummy",
+  "description": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+  "language": "en",
+  "allowed_player_counts": [
+    3,
+    4,
+    5
+  ],
+  "allows_leave_mid_match": false,
+  "allows_join_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+  "ui_instructions": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.</p>",
+    "text": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/></svg>"
+    },
+    {
+      "caption": "Opening",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Turn",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    },
+    {
+      "caption": "Result",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+    }
+  ],
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "hands": [
+            [
+              16,
+              50,
+              74,
+              46,
+              6,
+              89,
+              0,
+              101,
+              2,
+              105,
+              20,
+              18
+            ],
+            [
+              62,
+              22,
+              14,
+              27,
+              94,
+              58,
+              53,
+              48,
+              87,
+              24,
+              44
+            ],
+            [
+              25,
+              45,
+              32,
+              1,
+              38,
+              40,
+              26,
+              84,
+              69,
+              15,
+              104
+            ]
+          ],
+          "melds": [
+            [],
+            [],
+            []
+          ],
+          "phase": 1,
+          "pile": [
+            36
+          ],
+          "reserve": [
+            [],
+            [],
+            []
+          ],
+          "seat": 0,
+          "stock": [
+            51,
+            68,
+            77,
+            34,
+            65,
+            96,
+            78,
+            8,
+            103,
+            13,
+            37,
+            54,
+            52,
+            10,
+            57,
+            12,
+            72,
+            86,
+            102,
+            92,
+            60,
+            4,
+            5,
+            82,
+            90,
+            55,
+            70,
+            59,
+            95,
+            97,
+            41,
+            35,
+            99,
+            49,
+            43,
+            31,
+            93,
+            91,
+            33,
+            56,
+            83,
+            64,
+            29,
+            23,
+            85,
+            76,
+            17,
+            42,
+            71,
+            61,
+            47,
+            88,
+            39,
+            75,
+            73,
+            67,
+            11,
+            66,
+            100,
+            80,
+            98,
+            30,
+            107,
+            106,
+            3,
+            63,
+            21,
+            81,
+            7,
+            28,
+            9,
+            79,
+            19
+          ],
+          "turns": 1,
+          "winners": []
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "choices": [
+            {
+              "discard": 16
+            },
+            {
+              "discard": 50
+            },
+            {
+              "discard": 74
+            },
+            {
+              "discard": 46
+            },
+            {
+              "discard": 6
+            },
+            {
+              "discard": 89
+            },
+            {
+              "discard": 0
+            },
+            {
+              "discard": 101
+            },
+            {
+              "discard": 2
+            },
+            {
+              "discard": 105
+            },
+            {
+              "discard": 20
+            },
+            {
+              "discard": 18
+            }
+          ],
+          "counts": [
+            12,
+            11,
+            11
+          ],
+          "hand": [
+            16,
+            50,
+            74,
+            46,
+            6,
+            89,
+            0,
+            101,
+            2,
+            105,
+            20,
+            18
+          ],
+          "melds": [
+            [],
+            [],
+            []
+          ],
+          "phase": 1,
+          "seat": 0,
+          "top": 36,
+          "turns": 1,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "choices": [],
+          "counts": [
+            12,
+            11,
+            11
+          ],
+          "hand": [
+            62,
+            22,
+            14,
+            27,
+            94,
+            58,
+            53,
+            48,
+            87,
+            24,
+            44
+          ],
+          "melds": [
+            [],
+            [],
+            []
+          ],
+          "phase": 1,
+          "seat": 0,
+          "top": 36,
+          "turns": 1,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "draw": 0
+        },
+        "name": "initial move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "hands": [
+            [
+              16,
+              50,
+              74,
+              46,
+              6,
+              89,
+              0,
+              101,
+              2,
+              105,
+              20
+            ],
+            [
+              62,
+              22,
+              14,
+              27,
+              94,
+              58,
+              53,
+              48,
+              87,
+              24,
+              44
+            ],
+            [
+              25,
+              45,
+              32,
+              1,
+              38,
+              40,
+              26,
+              84,
+              69,
+              15,
+              104
+            ]
+          ],
+          "melds": [
+            [],
+            [],
+            []
+          ],
+          "phase": 0,
+          "pile": [
+            36
+          ],
+          "reserve": [
+            [],
+            [],
+            []
+          ],
+          "seat": 0,
+          "stock": [
+            18,
+            51,
+            68,
+            77,
+            34,
+            65,
+            96,
+            78,
+            8,
+            103,
+            13,
+            37,
+            54,
+            52,
+            10,
+            57,
+            12,
+            72,
+            86,
+            102,
+            92,
+            60,
+            4,
+            5,
+            82,
+            90,
+            55,
+            70,
+            59,
+            95,
+            97,
+            41,
+            35,
+            99,
+            49,
+            43,
+            31,
+            93,
+            91,
+            33,
+            56,
+            83,
+            64,
+            29,
+            23,
+            85,
+            76,
+            17,
+            42,
+            71,
+            61,
+            47,
+            88,
+            39,
+            75,
+            73,
+            67,
+            11,
+            66,
+            100,
+            80,
+            98,
+            30,
+            107,
+            106,
+            3,
+            63,
+            21,
+            81,
+            7,
+            28,
+            9,
+            79,
+            19
+          ],
+          "turns": 0,
+          "winners": []
+        },
+        "view_of_mover": {
+          "choices": [
+            {
+              "draw": 0
+            },
+            {
+              "draw": 1
+            }
+          ],
+          "counts": [
+            11,
+            11,
+            11
+          ],
+          "hand": [
+            16,
+            50,
+            74,
+            46,
+            6,
+            89,
+            0,
+            101,
+            2,
+            105,
+            20
+          ],
+          "melds": [
+            [],
+            [],
+            []
+          ],
+          "phase": 0,
+          "seat": 0,
+          "top": 36,
+          "turns": 0,
+          "winners": []
+        },
+        "view_of_other": {
+          "choices": [],
+          "counts": [
+            11,
+            11,
+            11
+          ],
+          "hand": [
+            62,
+            22,
+            14,
+            27,
+            94,
+            58,
+            53,
+            48,
+            87,
+            24,
+            44
+          ],
+          "melds": [
+            [],
+            [],
+            []
+          ],
+          "phase": 0,
+          "seat": 0,
+          "top": 36,
+          "turns": 0,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 50,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_state": {
+          "hands": [
+            [
+              16,
+              50,
+              74,
+              46,
+              6,
+              89,
+              0,
+              101,
+              2,
+              105,
+              20
+            ],
+            [
+              62,
+              94,
+              58,
+              24,
+              44
+            ],
+            [
+              25,
+              5
+            ]
+          ],
+          "melds": [
+            [],
+            [
+              [
+                14,
+                27,
+                53
+              ],
+              [
+                22,
+                48,
+                87
+              ]
+            ],
+            [
+              [
+                1,
+                40,
+                104,
+                92
+              ],
+              [
+                45,
+                32,
+                84
+              ],
+              [
+                69,
+                15,
+                68
+              ]
+            ]
+          ],
+          "phase": 1,
+          "pile": [
+            36,
+            18,
+            51,
+            26,
+            77,
+            34,
+            65,
+            96,
+            78,
+            8,
+            103,
+            13,
+            37,
+            54,
+            52,
+            10,
+            57,
+            12,
+            72,
+            86,
+            102,
+            38,
+            60,
+            4
+          ],
+          "reserve": [
+            [],
+            [],
+            []
+          ],
+          "seat": 2,
+          "stock": [
+            82,
+            90,
+            55,
+            70,
+            59,
+            95,
+            97,
+            41,
+            35,
+            99,
+            49,
+            43,
+            31,
+            93,
+            91,
+            33,
+            56,
+            83,
+            64,
+            29,
+            23,
+            85,
+            76,
+            17,
+            42,
+            71,
+            61,
+            47,
+            88,
+            39,
+            75,
+            73,
+            67,
+            11,
+            66,
+            100,
+            80,
+            98,
+            30,
+            107,
+            106,
+            3,
+            63,
+            21,
+            81,
+            7,
+            28,
+            9,
+            79,
+            19
+          ],
+          "turns": 51,
+          "winners": []
+        },
+        "expected_turn": [
+          "u3"
+        ],
+        "expected_view_of_mover": {
+          "choices": [
+            {
+              "discard": 25
+            },
+            {
+              "discard": 5
+            }
+          ],
+          "counts": [
+            11,
+            5,
+            2
+          ],
+          "hand": [
+            25,
+            5
+          ],
+          "melds": [
+            [],
+            [
+              [
+                14,
+                27,
+                53
+              ],
+              [
+                22,
+                48,
+                87
+              ]
+            ],
+            [
+              [
+                1,
+                40,
+                104,
+                92
+              ],
+              [
+                45,
+                32,
+                84
+              ],
+              [
+                69,
+                15,
+                68
+              ]
+            ]
+          ],
+          "phase": 1,
+          "seat": 2,
+          "top": 4,
+          "turns": 51,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "choices": [],
+          "counts": [
+            11,
+            5,
+            2
+          ],
+          "hand": [
+            16,
+            50,
+            74,
+            46,
+            6,
+            89,
+            0,
+            101,
+            2,
+            105,
+            20
+          ],
+          "melds": [
+            [],
+            [
+              [
+                14,
+                27,
+                53
+              ],
+              [
+                22,
+                48,
+                87
+              ]
+            ],
+            [
+              [
+                1,
+                40,
+                104,
+                92
+              ],
+              [
+                45,
+                32,
+                84
+              ],
+              [
+                69,
+                15,
+                68
+              ]
+            ]
+          ],
+          "phase": 1,
+          "seat": 2,
+          "top": 4,
+          "turns": 51,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "draw": 0
+        },
+        "name": "intermediate move",
+        "other_player_id": "u1",
+        "player_id": "u3",
+        "state": {
+          "hands": [
+            [
+              16,
+              50,
+              74,
+              46,
+              6,
+              89,
+              0,
+              101,
+              2,
+              105,
+              20
+            ],
+            [
+              62,
+              94,
+              58,
+              24,
+              44
+            ],
+            [
+              25
+            ]
+          ],
+          "melds": [
+            [],
+            [
+              [
+                14,
+                27,
+                53
+              ],
+              [
+                22,
+                48,
+                87
+              ]
+            ],
+            [
+              [
+                1,
+                40,
+                104,
+                92
+              ],
+              [
+                45,
+                32,
+                84
+              ],
+              [
+                69,
+                15,
+                68
+              ]
+            ]
+          ],
+          "phase": 0,
+          "pile": [
+            36,
+            18,
+            51,
+            26,
+            77,
+            34,
+            65,
+            96,
+            78,
+            8,
+            103,
+            13,
+            37,
+            54,
+            52,
+            10,
+            57,
+            12,
+            72,
+            86,
+            102,
+            38,
+            60,
+            4
+          ],
+          "reserve": [
+            [],
+            [],
+            []
+          ],
+          "seat": 2,
+          "stock": [
+            5,
+            82,
+            90,
+            55,
+            70,
+            59,
+            95,
+            97,
+            41,
+            35,
+            99,
+            49,
+            43,
+            31,
+            93,
+            91,
+            33,
+            56,
+            83,
+            64,
+            29,
+            23,
+            85,
+            76,
+            17,
+            42,
+            71,
+            61,
+            47,
+            88,
+            39,
+            75,
+            73,
+            67,
+            11,
+            66,
+            100,
+            80,
+            98,
+            30,
+            107,
+            106,
+            3,
+            63,
+            21,
+            81,
+            7,
+            28,
+            9,
+            79,
+            19
+          ],
+          "turns": 50,
+          "winners": []
+        },
+        "view_of_mover": {
+          "choices": [
+            {
+              "draw": 0
+            },
+            {
+              "draw": 1
+            }
+          ],
+          "counts": [
+            11,
+            5,
+            1
+          ],
+          "hand": [
+            25
+          ],
+          "melds": [
+            [],
+            [
+              [
+                14,
+                27,
+                53
+              ],
+              [
+                22,
+                48,
+                87
+              ]
+            ],
+            [
+              [
+                1,
+                40,
+                104,
+                92
+              ],
+              [
+                45,
+                32,
+                84
+              ],
+              [
+                69,
+                15,
+                68
+              ]
+            ]
+          ],
+          "phase": 0,
+          "seat": 2,
+          "top": 4,
+          "turns": 50,
+          "winners": []
+        },
+        "view_of_other": {
+          "choices": [],
+          "counts": [
+            11,
+            5,
+            1
+          ],
+          "hand": [
+            16,
+            50,
+            74,
+            46,
+            6,
+            89,
+            0,
+            101,
+            2,
+            105,
+            20
+          ],
+          "melds": [
+            [],
+            [
+              [
+                14,
+                27,
+                53
+              ],
+              [
+                22,
+                48,
+                87
+              ]
+            ],
+            [
+              [
+                1,
+                40,
+                104,
+                92
+              ],
+              [
+                45,
+                32,
+                84
+              ],
+              [
+                69,
+                15,
+                68
+              ]
+            ]
+          ],
+          "phase": 0,
+          "seat": 2,
+          "top": 4,
+          "turns": 50,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 99,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Apply the selected legal card move.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0,
+          "u3": 0
+        },
+        "expected_state": {
+          "hands": [
+            [
+              16,
+              74,
+              6,
+              0
+            ],
+            [
+              62,
+              94,
+              58,
+              24,
+              44
+            ],
+            [
+              25
+            ]
+          ],
+          "melds": [
+            [
+              [
+                46,
+                20,
+                33,
+                85
+              ],
+              [
+                50,
+                89,
+                105
+              ]
+            ],
+            [
+              [
+                14,
+                27,
+                53
+              ],
+              [
+                22,
+                48,
+                87
+              ]
+            ],
+            [
+              [
+                1,
+                40,
+                104,
+                92
+              ],
+              [
+                45,
+                32,
+                84
+              ],
+              [
+                69,
+                15,
+                68
+              ]
+            ]
+          ],
+          "phase": 0,
+          "pile": [
+            36,
+            18,
+            51,
+            26,
+            77,
+            34,
+            65,
+            96,
+            78,
+            8,
+            103,
+            13,
+            37,
+            54,
+            52,
+            10,
+            57,
+            12,
+            72,
+            86,
+            102,
+            38,
+            60,
+            4,
+            5,
+            82,
+            90,
+            55,
+            70,
+            59,
+            95,
+            97,
+            41,
+            35,
+            99,
+            49,
+            43,
+            31,
+            93,
+            91,
+            2,
+            56,
+            83,
+            64,
+            29,
+            23,
+            101,
+            76
+          ],
+          "reserve": [
+            [],
+            [],
+            []
+          ],
+          "seat": 2,
+          "stock": [
+            17,
+            42,
+            71,
+            61,
+            47,
+            88,
+            39,
+            75,
+            73,
+            67,
+            11,
+            66,
+            100,
+            80,
+            98,
+            30,
+            107,
+            106,
+            3,
+            63,
+            21,
+            81,
+            7,
+            28,
+            9,
+            79,
+            19
+          ],
+          "turns": 100,
+          "winners": []
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "choices": [],
+          "counts": [
+            4,
+            5,
+            1
+          ],
+          "hand": [
+            62,
+            94,
+            58,
+            24,
+            44
+          ],
+          "melds": [
+            [
+              [
+                46,
+                20,
+                33,
+                85
+              ],
+              [
+                50,
+                89,
+                105
+              ]
+            ],
+            [
+              [
+                14,
+                27,
+                53
+              ],
+              [
+                22,
+                48,
+                87
+              ]
+            ],
+            [
+              [
+                1,
+                40,
+                104,
+                92
+              ],
+              [
+                45,
+                32,
+                84
+              ],
+              [
+                69,
+                15,
+                68
+              ]
+            ]
+          ],
+          "phase": 0,
+          "seat": 2,
+          "top": 76,
+          "turns": 100,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "choices": [],
+          "counts": [
+            4,
+            5,
+            1
+          ],
+          "hand": [
+            16,
+            74,
+            6,
+            0
+          ],
+          "melds": [
+            [
+              [
+                46,
+                20,
+                33,
+                85
+              ],
+              [
+                50,
+                89,
+                105
+              ]
+            ],
+            [
+              [
+                14,
+                27,
+                53
+              ],
+              [
+                22,
+                48,
+                87
+              ]
+            ],
+            [
+              [
+                1,
+                40,
+                104,
+                92
+              ],
+              [
+                45,
+                32,
+                84
+              ],
+              [
+                69,
+                15,
+                68
+              ]
+            ]
+          ],
+          "phase": 0,
+          "seat": 2,
+          "top": 76,
+          "turns": 100,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "discard": 76
+        },
+        "name": "terminal move",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "hands": [
+            [
+              16,
+              74,
+              6,
+              0
+            ],
+            [
+              62,
+              94,
+              58,
+              24,
+              44,
+              76
+            ],
+            [
+              25
+            ]
+          ],
+          "melds": [
+            [
+              [
+                46,
+                20,
+                33,
+                85
+              ],
+              [
+                50,
+                89,
+                105
+              ]
+            ],
+            [
+              [
+                14,
+                27,
+                53
+              ],
+              [
+                22,
+                48,
+                87
+              ]
+            ],
+            [
+              [
+                1,
+                40,
+                104,
+                92
+              ],
+              [
+                45,
+                32,
+                84
+              ],
+              [
+                69,
+                15,
+                68
+              ]
+            ]
+          ],
+          "phase": 1,
+          "pile": [
+            36,
+            18,
+            51,
+            26,
+            77,
+            34,
+            65,
+            96,
+            78,
+            8,
+            103,
+            13,
+            37,
+            54,
+            52,
+            10,
+            57,
+            12,
+            72,
+            86,
+            102,
+            38,
+            60,
+            4,
+            5,
+            82,
+            90,
+            55,
+            70,
+            59,
+            95,
+            97,
+            41,
+            35,
+            99,
+            49,
+            43,
+            31,
+            93,
+            91,
+            2,
+            56,
+            83,
+            64,
+            29,
+            23,
+            101
+          ],
+          "reserve": [
+            [],
+            [],
+            []
+          ],
+          "seat": 1,
+          "stock": [
+            17,
+            42,
+            71,
+            61,
+            47,
+            88,
+            39,
+            75,
+            73,
+            67,
+            11,
+            66,
+            100,
+            80,
+            98,
+            30,
+            107,
+            106,
+            3,
+            63,
+            21,
+            81,
+            7,
+            28,
+            9,
+            79,
+            19
+          ],
+          "turns": 99,
+          "winners": []
+        },
+        "view_of_mover": {
+          "choices": [
+            {
+              "discard": 62
+            },
+            {
+              "discard": 94
+            },
+            {
+              "discard": 58
+            },
+            {
+              "discard": 24
+            },
+            {
+              "discard": 44
+            },
+            {
+              "discard": 76
+            }
+          ],
+          "counts": [
+            4,
+            6,
+            1
+          ],
+          "hand": [
+            62,
+            94,
+            58,
+            24,
+            44,
+            76
+          ],
+          "melds": [
+            [
+              [
+                46,
+                20,
+                33,
+                85
+              ],
+              [
+                50,
+                89,
+                105
+              ]
+            ],
+            [
+              [
+                14,
+                27,
+                53
+              ],
+              [
+                22,
+                48,
+                87
+              ]
+            ],
+            [
+              [
+                1,
+                40,
+                104,
+                92
+              ],
+              [
+                45,
+                32,
+                84
+              ],
+              [
+                69,
+                15,
+                68
+              ]
+            ]
+          ],
+          "phase": 1,
+          "seat": 1,
+          "top": 101,
+          "turns": 99,
+          "winners": []
+        },
+        "view_of_other": {
+          "choices": [],
+          "counts": [
+            4,
+            6,
+            1
+          ],
+          "hand": [
+            16,
+            74,
+            6,
+            0
+          ],
+          "melds": [
+            [
+              [
+                46,
+                20,
+                33,
+                85
+              ],
+              [
+                50,
+                89,
+                105
+              ]
+            ],
+            [
+              [
+                14,
+                27,
+                53
+              ],
+              [
+                22,
+                48,
+                87
+              ]
+            ],
+            [
+              [
+                1,
+                40,
+                104,
+                92
+              ],
+              [
+                45,
+                32,
+                84
+              ],
+              [
+                69,
+                15,
+                68
+              ]
+            ]
+          ],
+          "phase": 1,
+          "seat": 1,
+          "top": 101,
+          "turns": 99,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "draw"
+        }
+      }
+    ],
+    "move_schema": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "cards": {
+              "items": {
+                "maximum": 107,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 6,
+              "type": "array"
+            }
+          },
+          "required": [
+            "cards"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "discard": {
+              "maximum": 107,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "discard"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "close": {
+              "maximum": 107,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "close"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "draw": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "draw"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "append": {
+              "items": {
+                "maximum": 107,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "append"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "extend": {
+              "maximum": 36,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "extend"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "pass": {
+              "const": true
+            }
+          },
+          "required": [
+            "pass"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "hands": {
+          "items": {
+            "items": {
+              "maximum": 107,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 108,
+            "type": "array"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "melds": {
+          "items": {
+            "items": {
+              "items": {
+                "maximum": 107,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 108,
+              "type": "array"
+            },
+            "maxItems": 36,
+            "type": "array"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "phase": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pile": {
+          "items": {
+            "maximum": 107,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 108,
+          "type": "array"
+        },
+        "reserve": {
+          "items": {
+            "items": {
+              "maximum": 107,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 11,
+            "type": "array"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "stock": {
+          "items": {
+            "maximum": 107,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 108,
+          "type": "array"
+        },
+        "turns": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "phase",
+        "turns",
+        "winners",
+        "melds",
+        "hands",
+        "stock",
+        "pile",
+        "reserve"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choices": {
+          "items": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "cards": {
+                    "items": {
+                      "maximum": 107,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "maxItems": 6,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "cards"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "discard": {
+                    "maximum": 107,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "discard"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "close": {
+                    "maximum": 107,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "close"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "draw": {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "draw"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "append": {
+                    "items": {
+                      "maximum": 107,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "maxItems": 2,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "append"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "extend": {
+                    "maximum": 36,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "extend"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "pass": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "pass"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 5000,
+          "type": "array"
+        },
+        "counts": {
+          "items": {
+            "maximum": 108,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "hand": {
+          "items": {
+            "maximum": 107,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 108,
+          "type": "array"
+        },
+        "melds": {
+          "items": {
+            "items": {
+              "items": {
+                "maximum": 107,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 108,
+              "type": "array"
+            },
+            "maxItems": 36,
+            "type": "array"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "phase": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "top": {
+          "maximum": 107,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "turns": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "winners": {
+          "items": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "seat",
+        "phase",
+        "turns",
+        "winners",
+        "melds",
+        "hand",
+        "counts",
+        "top",
+        "choices"
+      ],
+      "type": "object"
+    }
+  },
+  "server_code": "const mode=\"continental-rummy\", conquian=mode===\"conquian\", continental=mode===\"continental-rummy\", biriba=mode===\"biriba\";\nconst size=biriba||continental?11:10;\nconst rank=c=>c>=104?-1:c%13;\nconst suit=c=>Math.floor(c%52/13);\nconst wild=c=>c>=104||(biriba&&rank(c)===0);\nfunction meld(cards){\n if(cards.length<3)return false;\n const natural=cards.filter(c=>!wild(c)),w=cards.length-natural.length;\n if(natural.length<2||w>(biriba?1:natural.length))return false;\n if(natural.every(c=>rank(c)===rank(natural[0])))return !conquian||new Set(natural.map(suit)).size===natural.length;\n if(!natural.every(c=>suit(c)===suit(natural[0])))return false;\n for(const lowAce of [false,true]){\n  const ranks=natural.map(c=>rank(c)===12&&lowAce?-1:conquian&&rank(c)>=9?rank(c)-3:rank(c));\n  if(new Set(ranks).size===ranks.length&&Math.max(...ranks)-Math.min(...ranks)<cards.length&&cards.length<=13)return true;\n }\n return false;\n}\nfunction groups(hand){\n const out=[];\n for(let a=0;a<hand.length;a++)for(let b=a+1;b<hand.length;b++)for(let c=b+1;c<hand.length;c++){\n  const group=[hand[a],hand[b],hand[c]];\n  if(meld(group))out.push(group);\n }\n return out;\n}\nfunction layout(hand){\n if(!hand.length)return [];\n for(let mask=1;mask<2**hand.length;mask+=2){\n  const group=hand.filter((_,i)=>mask&(1<<i));\n  if(!meld(group))continue;\n  const rest=layout(hand.filter((_,i)=>!(mask&(1<<i))));\n  if(rest)return [group,...rest];\n }\n return null;\n}\nfunction finish(s,ctx,winner){\n s.winners=winner>=0?[winner]:[];\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n const paid=winner>=0&&humans.includes(ctx.players[winner])?[ctx.players[winner]]:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nfunction moves(s){\n const hand=s.hands[s.seat], pile=s.pile, top=pile[pile.length-1];\n if(s.phase===0){\n  if(conquian){\n   const options=groups([...hand,top]).filter(g=>g.includes(top)).map(cards=>({cards}));\n   s.melds[s.seat].forEach((g,i)=>{if(meld([...g,top]))options.push({extend:i});});\n   return [...options,{pass:true}];\n  }\n  return [{draw:0},...(pile.length?[{draw:1}]:[])];\n }\n if(!continental&&!biriba&&!conquian){\n  const close=hand.find(c=>layout(hand.filter(x=>x!==c)));\n  return [...(close===undefined?[]:[{close}]),...hand.map(discard=>({discard}))];\n }\n const options=hand.map(discard=>({discard}));\n if(continental&&!s.melds[s.seat].length){\n  const sets=groups(hand).filter(g=>g.filter(c=>!wild(c)).every(c=>rank(c)===rank(g.find(c=>!wild(c)))));\n  for(const a of sets)for(const b of sets)if(a[0]<b[0]&&a.every(c=>!b.includes(c)))options.unshift({cards:[...a,...b]});\n }else if(!conquian){\n  for(const cards of groups(hand))options.unshift({cards});\n  s.melds[s.seat].forEach((g,i)=>hand.forEach(c=>{if(meld([...g,c]))options.unshift({append:[i,c]});}));\n }\n return options;\n}\nconst game={\n newMatch(ctx){\n  const deck=Array.from({length:conquian?52:108},(_,i)=>i).filter(c=>!conquian||![6,7,8].includes(rank(c)));\n  for(let i=deck.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n  const hands=ctx.players.map((_,i)=>deck.slice(i*size,i*size+size)),stock=deck.slice(hands.length*size);\n  const reserve=biriba?hands.map(()=>stock.splice(0,11)):hands.map(()=>[]);\n  return {state:{hands,stock,reserve,pile:[stock.shift()],melds:hands.map(()=>[]),seat:0,phase:0,turns:0,winners:[]},turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[s.seat].id!==id)fail();\n  const i=s.seat;\n  const options=moves(s);\n  if(!options.some(o=>JSON.stringify(o)===JSON.stringify(m)))fail();\n  const state={...s,hands:s.hands.map(h=>[...h]),stock:[...s.stock],pile:[...s.pile],reserve:s.reserve.map(h=>[...h]),melds:s.melds.map(gs=>gs.map(g=>[...g])),turns:s.turns+1};\n  let hand=state.hands[i];\n  if(m.pass){\n   if(!state.stock.length)return finish(state,ctx,-1);\n   state.pile=[state.stock.shift()];state.seat=1-i;\n  }else if(m.draw!==undefined){\n   if(m.draw===0&&!state.stock.length)return finish(state,ctx,-1);\n   if(m.draw&&biriba)hand.push(...state.pile.splice(0));\n   else hand.push(m.draw?state.pile.pop():state.stock.shift());\n   state.phase=1;\n  }else if(m.close!==undefined)return finish(state,ctx,i);\n  else if(m.discard!==undefined){\n   hand.splice(hand.indexOf(m.discard),1);state.pile.push(m.discard);\n   state.phase=0;state.seat=(i+1)%state.hands.length;\n  }else{\n   if(conquian){\n    const up=state.pile.pop();\n    if(m.extend!==undefined)state.melds[i][m.extend].push(up);\n    else {state.melds[i].push(m.cards);hand=state.hands[i]=hand.filter(c=>!m.cards.includes(c));}\n    state.phase=1;\n   }else if(m.append){\n    const [group,c]=m.append;state.melds[i][group].push(c);hand.splice(hand.indexOf(c),1);\n   }else{\n    state.melds[i].push(...(m.cards.length===6?[m.cards.slice(0,3),m.cards.slice(3)]:[m.cards]));\n    hand=state.hands[i]=hand.filter(c=>!m.cards.includes(c));\n   }\n  }\n  if(conquian&&state.melds[i].flat().length>=11)return finish(state,ctx,i);\n  if(!hand.length&&!conquian){\n   if(state.reserve[i].length){state.hands[i]=state.reserve[i];state.reserve[i]=[];}\n   else if(!biriba||state.melds[i].some(g=>g.length>=7))return finish(state,ctx,i);\n   else return finish(state,ctx,-1);\n  }\n  if(state.turns>=100)return finish(state,ctx,-1);\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n  const {hands,stock,reserve,pile,...visible}=s,i=ctx.players.findIndex(p=>p.id===id);\n  return {...visible,hand:hands[i]??[],counts:hands.map(h=>h.length),top:pile[pile.length-1]??-1,choices:i===s.seat?moves(s):[]};\n },\n computerMove(s){\n  const options=moves(s);\n  if(conquian)return options[0];\n  if(s.phase===0)return {draw:0};\n  return options.find(m=>m.cards||m.append||m.close!==undefined)??options[options.length-1];\n },\n randomMove(s){return this.computerMove(s);}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "Continental Rummy",
+      "short_description": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "game_logic_rules": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "game_ui_rules": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "tutorial_strings": {
+        "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins."
+      },
+      "client_strings": {
+        "append": "أضف {card} إلى المجموعة {number}",
+        "cards": "البطاقات: {cards}",
+        "close": "أغلق باستخدام {card}",
+        "discard": "ارمِ {card}",
+        "meld": "ادمج {cards}",
+        "pass": "مرر",
+        "pile": "الكومة: {cards}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "stock": "اسحب بطاقة",
+        "take": "خذ البطاقة المرمية",
+        "tie": "تعادل",
+        "title": "Continental Rummy",
+        "turn": "دور {name}",
+        "winners": "الفائز: {names}",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "rummy_hand": "أوراقك",
+        "rummy_melds": "المجموعات على الطاولة",
+        "rummy_select": "اختر {card}",
+        "rummy_reset": "امسح التحديد",
+        "rummy_hand_prev": "الأوراق السابقة",
+        "rummy_hand_next": "أوراق أخرى",
+        "rummy_melds_prev": "المجموعات السابقة",
+        "rummy_melds_next": "مجموعات أخرى"
+      }
+    },
+    "de": {
+      "display_name": "Continental Rummy",
+      "short_description": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "game_logic_rules": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "game_ui_rules": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "tutorial_strings": {
+        "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins."
+      },
+      "client_strings": {
+        "append": "{card} an Gruppe {number} legen",
+        "cards": "Karten: {cards}",
+        "close": "Mit {card} schließen",
+        "discard": "{card} ablegen",
+        "meld": "{cards} auslegen",
+        "pass": "Passen",
+        "pile": "Stapel: {cards}",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "stock": "Ziehen",
+        "take": "Ablage nehmen",
+        "tie": "Unentschieden",
+        "title": "Continental Rummy",
+        "turn": "{name} ist am Zug",
+        "winners": "Gewonnen: {names}",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "rummy_hand": "Deine Hand",
+        "rummy_melds": "Meldungen auf dem Tisch",
+        "rummy_select": "{card} auswählen",
+        "rummy_reset": "Auswahl aufheben",
+        "rummy_hand_prev": "Vorherige Karten",
+        "rummy_hand_next": "Weitere Karten",
+        "rummy_melds_prev": "Vorherige Meldungen",
+        "rummy_melds_next": "Weitere Meldungen"
+      }
+    },
+    "es": {
+      "display_name": "Continental Rummy",
+      "short_description": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "game_logic_rules": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "game_ui_rules": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "tutorial_strings": {
+        "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins."
+      },
+      "client_strings": {
+        "append": "Añadir {card} al grupo {number}",
+        "cards": "Cartas: {cards}",
+        "close": "Cerrar con {card}",
+        "discard": "Descartar {card}",
+        "meld": "Combinar {cards}",
+        "pass": "Pasar",
+        "pile": "Pila: {cards}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "stock": "Robar",
+        "take": "Tomar descarte",
+        "tie": "Empate",
+        "title": "Continental Rummy",
+        "turn": "Turno de {name}",
+        "winners": "Gana: {names}",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "rummy_hand": "Tu mano",
+        "rummy_melds": "Combinaciones en la mesa",
+        "rummy_select": "Seleccionar {card}",
+        "rummy_reset": "Borrar selección",
+        "rummy_hand_prev": "Cartas anteriores",
+        "rummy_hand_next": "Más cartas",
+        "rummy_melds_prev": "Combinaciones anteriores",
+        "rummy_melds_next": "Más combinaciones"
+      }
+    },
+    "fr": {
+      "display_name": "Continental Rummy",
+      "short_description": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "game_logic_rules": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "game_ui_rules": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "tutorial_strings": {
+        "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins."
+      },
+      "client_strings": {
+        "append": "Ajouter {card} au groupe {number}",
+        "cards": "Cartes : {cards}",
+        "close": "Fermer avec {card}",
+        "discard": "Défausser {card}",
+        "meld": "Combiner {cards}",
+        "pass": "Passer",
+        "pile": "Pile : {cards}",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "stock": "Piocher",
+        "take": "Prendre la défausse",
+        "tie": "Égalité",
+        "title": "Continental Rummy",
+        "turn": "Tour de {name}",
+        "winners": "Victoire : {names}",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "rummy_hand": "Votre main",
+        "rummy_melds": "Combinaisons sur la table",
+        "rummy_select": "Sélectionner {card}",
+        "rummy_reset": "Effacer la sélection",
+        "rummy_hand_prev": "Cartes précédentes",
+        "rummy_hand_next": "Plus de cartes",
+        "rummy_melds_prev": "Combinaisons précédentes",
+        "rummy_melds_next": "Autres combinaisons"
+      }
+    },
+    "hi": {
+      "display_name": "Continental Rummy",
+      "short_description": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "game_logic_rules": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "game_ui_rules": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "tutorial_strings": {
+        "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins."
+      },
+      "client_strings": {
+        "append": "{card} समूह {number} में जोड़ें",
+        "cards": "पत्ते: {cards}",
+        "close": "{card} से बंद करें",
+        "discard": "{card} छोड़ें",
+        "meld": "{cards} मिलाएँ",
+        "pass": "पास",
+        "pile": "ढेर: {cards}",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "stock": "पत्ता खींचें",
+        "take": "छोड़ा पत्ता लें",
+        "tie": "बराबरी",
+        "title": "Continental Rummy",
+        "turn": "{name} की बारी",
+        "winners": "विजेता: {names}",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "rummy_hand": "आपके पत्ते",
+        "rummy_melds": "मेज़ पर मेल",
+        "rummy_select": "{card} चुनें",
+        "rummy_reset": "चयन हटाएँ",
+        "rummy_hand_prev": "पिछले पत्ते",
+        "rummy_hand_next": "और पत्ते",
+        "rummy_melds_prev": "पिछले मेल",
+        "rummy_melds_next": "और मेल"
+      }
+    },
+    "pt": {
+      "display_name": "Continental Rummy",
+      "short_description": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "game_logic_rules": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "game_ui_rules": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.",
+      "tutorial_strings": {
+        "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.": "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins."
+      },
+      "client_strings": {
+        "append": "Juntar {card} ao grupo {number}",
+        "cards": "Cartas: {cards}",
+        "close": "Fechar com {card}",
+        "discard": "Descartar {card}",
+        "meld": "Combinar {cards}",
+        "pass": "Passar",
+        "pile": "Pilha: {cards}",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "stock": "Comprar",
+        "take": "Tomar descarte",
+        "tie": "Empate",
+        "title": "Continental Rummy",
+        "turn": "Vez de {name}",
+        "winners": "Vitória: {names}",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "rummy_hand": "Sua mão",
+        "rummy_melds": "Combinações na mesa",
+        "rummy_select": "Selecionar {card}",
+        "rummy_reset": "Limpar seleção",
+        "rummy_hand_prev": "Cartas anteriores",
+        "rummy_hand_next": "Mais cartas",
+        "rummy_melds_prev": "Combinações anteriores",
+        "rummy_melds_next": "Mais combinações"
+      }
+    },
+    "zh": {
+      "display_name": "Continental Rummy",
+      "short_description": "玩首轮合约，两组三张同点牌。摸牌后同时摆出两组，之后可添牌或摆出同点组和顺子。弃牌结束回合，先出完牌者获胜。",
+      "game_logic_rules": "玩首轮合约，两组三张同点牌。摸牌后同时摆出两组，之后可添牌或摆出同点组和顺子。弃牌结束回合，先出完牌者获胜。",
+      "game_ui_rules": "玩首轮合约，两组三张同点牌。摸牌后同时摆出两组，之后可添牌或摆出同点组和顺子。弃牌结束回合，先出完牌者获胜。",
+      "tutorial_strings": {
+        "Play the opening contract of two sets of three. Draw, lay down both sets together, then on later turns add cards or make sets and runs. Discard to end your turn. First to empty their hand wins.": "玩首轮合约，两组三张同点牌。摸牌后同时摆出两组，之后可添牌或摆出同点组和顺子。弃牌结束回合，先出完牌者获胜。"
+      },
+      "client_strings": {
+        "append": "把 {card} 加入第 {number} 组",
+        "cards": "手牌：{cards}",
+        "close": "以 {card} 结束",
+        "discard": "弃掉 {card}",
+        "meld": "组合 {cards}",
+        "pass": "退出竞拍",
+        "pile": "牌堆：{cards}",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "stock": "摸牌",
+        "take": "取弃牌",
+        "tie": "平局",
+        "title": "Continental Rummy",
+        "turn": "轮到 {name}",
+        "winners": "获胜：{names}",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "rummy_hand": "你的手牌",
+        "rummy_melds": "桌上的组合",
+        "rummy_select": "选择 {card}",
+        "rummy_reset": "清除选择",
+        "rummy_hand_prev": "上一组牌",
+        "rummy_hand_next": "更多牌",
+        "rummy_melds_prev": "上一组组合",
+        "rummy_melds_next": "更多组合"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 620,
+      "height": 547
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 620,
+        "height": 547,
+        "color": "#20332c",
+        "line_color": "#20332c"
+      },
+      {
+        "id": "felt",
+        "kind": "zone",
+        "x": 16,
+        "y": 135,
+        "width": 588,
+        "height": 151,
+        "color": "#3a5140",
+        "line_color": "#817250"
+      }
+    ],
+    "piece_types": {
+      "red": {
+        "shape": "card",
+        "width": 68,
+        "height": 82,
+        "font_size": 24,
+        "color": "#fff2d7",
+        "text_color": "#912d3b"
+      },
+      "dark": {
+        "shape": "card",
+        "width": 68,
+        "height": 82,
+        "font_size": 24,
+        "color": "#fff2d7",
+        "text_color": "#28333e"
+      },
+      "halo": {
+        "shape": "rect",
+        "width": 76,
+        "height": 90,
+        "color": "#f0c770"
+      }
+    },
+    "strings": {
+      "title": "Continental Rummy",
+      "stock": "Draw stock",
+      "take": "Take discard",
+      "meld": "Meld {cards}",
+      "discard": "Discard {card}",
+      "close": "Close with {card}",
+      "append": "Add {card} to group {number}",
+      "pass": "Pass",
+      "cards": "Cards: {cards}",
+      "pile": "Pile: {cards}",
+      "turn": "Player {name}'s turn",
+      "tie": "Draw",
+      "winners": "{names} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "rummy_hand": "Your hand",
+      "rummy_melds": "Melds on the table",
+      "rummy_select": "Select {card}",
+      "rummy_reset": "Clear selection",
+      "rummy_hand_prev": "Previous cards",
+      "rummy_hand_next": "More cards",
+      "rummy_melds_prev": "Previous melds",
+      "rummy_melds_next": "More melds"
+    },
+    "ui_code": "const TABLE = {\"jokers\": 104};\nconst WORDS = {\"title\": \"Continental Rummy\", \"stock\": \"Draw stock\", \"take\": \"Take discard\", \"meld\": \"Meld {cards}\", \"discard\": \"Discard {card}\", \"close\": \"Close with {card}\", \"append\": \"Add {card} to group {number}\", \"pass\": \"Pass\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"tie\": \"Draw\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"rummy_hand\": \"Your hand\", \"rummy_melds\": \"Melds on the table\", \"rummy_select\": \"Select {card}\", \"rummy_reset\": \"Clear selection\", \"rummy_hand_prev\": \"Previous cards\", \"rummy_hand_next\": \"More cards\", \"rummy_melds_prev\": \"Previous melds\", \"rummy_melds_next\": \"More melds\"};\n\nfunction face(card) {\n  if (card >= TABLE.jokers) return '★';\n  const ranks = '23456789TJQKA';\n  const rank = ranks[card % 13];\n  return (rank === 'T' ? '10' : rank) + '♣♦♥♠'[Math.floor(card % 52 / 13)];\n}\n\nfunction cardsUsed(move) {\n  if (move.cards) return move.cards;\n  if (move.append) return [move.append[1]];\n  if (move.discard !== undefined) return [move.discard];\n  if (move.close !== undefined) return [move.close];\n  return [];\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg] ?? ''));\n    const over = state.status === 'over' || view.winners.length > 0;\n    const seat = state.acting_for_player_index;\n    const active = !over && state.status === 'ongoing' && !state.replay && seat === view.seat;\n    const choices = active ? view.choices : [];\n    const key = view.turns + ':' + seat;\n    const local = previous?.key === key ? previous : {key, picked: [], page: 0, table: 0};\n    const hand = view.hand;\n    const pageCount = Math.max(1, Math.ceil(hand.length / 14));\n    const rows = view.melds.flatMap((groups, player) => groups.map((group, index) => ({group, player, index})));\n    const tableCount = Math.max(1, Math.ceil(rows.length / 4));\n    let page = Math.min(local.page, pageCount - 1);\n    let table = Math.min(local.table, tableCount - 1);\n    let picked = active ? local.picked : [];\n    const allUsable = new Set(choices.flatMap(cardsUsed));\n    if (event?.type === 'tap') {\n      if (event.id === 'rummy_next') page = Math.min(page + 1, pageCount - 1);\n      if (event.id === 'rummy_prev') page = Math.max(page - 1, 0);\n      if (event.id === 'melds_next') table = Math.min(table + 1, tableCount - 1);\n      if (event.id === 'melds_prev') table = Math.max(table - 1, 0);\n      if (event.id === 'rummy_reset') picked = [];\n      const match = /^rummy_pick_(\\d+)$/.exec(event.id);\n      if (match && allUsable.has(Number(match[1]))) {\n        const card = Number(match[1]);\n        if (picked.includes(card)) picked = picked.filter(value => value !== card);\n        else if (choices.some(move => [card, ...picked].every(value => cardsUsed(move).includes(value)))) {\n          picked = [...picked, card];\n        } else picked = [card];\n      }\n    }\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const commands = new Map();\n    const label = (id, text, x, y, font_size = 18, color = '#fff2d6') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const button = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (move) commands.set(id, move);\n    };\n    const piece = (id, type, position, text) =>\n      scene.pieces.push({id, type, board: 'main', position, text, actions: []});\n    const card = (id, value, x, y, highlight = false) => {\n      const text = face(value);\n      const type = text.endsWith('♥') || text.endsWith('♦') ? 'red' : 'dark';\n      const position = {x, y};\n      if (highlight) piece('highlight_' + id, 'halo', position);\n      piece(id, type, position, text);\n      return position;\n    };\n    const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    label('title', t('title'), 25, 16, 30);\n    label('status', over ? view.winners.length ? t('winners', {names: view.winners.map(i => names[i]).join(', ')}) :\n      t('tie') : active ? t('board_turn') : t('board_wait', {name: names[view.seat]}), 25, 56, 19, '#b0e0c8');\n    view.counts.forEach((count, i) => label('count_' + i, names[i] + ' · ' + count,\n      25 + (i % 3) * 193, 92 + Math.floor(i / 3) * 23, 15));\n    label('pool', t('pile', {cards: view.top >= 0 ? face(view.top) : '—'}), 25, 147, 19, '#efd19a');\n    if (view.top >= 0) card('discard_pile', view.top, 62, 218);\n    if (rows.length) {\n      label('meld_title', t('rummy_melds'), 132, 147, 19, '#efd19a');\n      rows.slice(table * 4, (table + 1) * 4).forEach((row, i) => {\n        let text = names[row.player] + ' · ' + (row.index + 1) + '   ' + row.group.map(face).join(' ');\n        if (text.length > 50) text = text.slice(0, 49) + '…';\n        label('meld_' + i, text, 132, 179 + i * 26, 17);\n      });\n    }\n    if (hand.length) label('hand', t('rummy_hand'), 25, 306, 20, '#b0e0c8');\n    hand.slice(page * 14, (page + 1) * 14).forEach((value, i) => {\n      const position = card('hand_' + value, value, 59 + (i % 7) * 83, 384 + Math.floor(i / 7) * 96,\n        picked.includes(value));\n      if (allUsable.has(value)) scene.targets.push({\n        id: 'rummy_pick_' + value, board: 'main', position, aria_label: t('rummy_select', {card: face(value)}),\n        color: '#00000000', hit_area: {x: 0, y: 0, width: 75, height: 88},\n      });\n    });\n\n    if (page > 0) button('rummy_prev', t('rummy_hand_prev'));\n    if (page + 1 < pageCount) button('rummy_next', t('rummy_hand_next'));\n    if (table > 0) button('melds_prev', t('rummy_melds_prev'));\n    if (table + 1 < tableCount) button('melds_next', t('rummy_melds_next'));\n    if (picked.length) button('rummy_reset', t('rummy_reset'));\n    choices.forEach((move, index) => {\n      const attached = cardsUsed(move);\n      if (attached.length && (attached.length !== picked.length || !picked.every(value => attached.includes(value)))) return;\n      let label;\n      if (move.draw !== undefined) label = t(move.draw === 0 ? 'stock' : 'take');\n      else if (move.append) label = t('append', {card: face(move.append[1]), number: move.append[0] + 1});\n      else if (move.close !== undefined) label = t('close', {card: face(move.close)});\n      else if (move.discard !== undefined) label = t('discard', {card: face(move.discard)});\n      else if (move.cards) label = t('meld', {cards: move.cards.map(face).join(' ')});\n      else if (move.pass) label = t('pass');\n      if (label) button('rummy_action_' + index, label, move);\n    });\n    const move = active && event?.type === 'tap' ? commands.get(event.id) : null;\n    return {scene, local_state: {key, picked, page, table}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-continental_rummy"
+}
