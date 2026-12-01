@@ -1,0 +1,1740 @@
+{
+  "name": "Spyfall",
+  "description": "Spyfall: everyone knows the secret location except one spy. Type one-word hints, then vote the spy out before the spy guesses where you are.",
+  "language": "en",
+  "allowed_player_counts": [
+    3,
+    4
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "One player is secretly the spy; everyone else is shown the same secret location (places like the Beach or the Space Station). In turn, each player types a one-word hint about the location, twice around the table. Hints should prove you know the place without giving it away. Then everyone votes in turn for who they think the spy is. If the spy alone gets the most votes, the others win together. At their voting turn the spy may instead reveal themselves and type a guess at the location: a right guess makes the spy win at once, a wrong guess loses at once. Any tie for the most votes lets the spy escape and win.",
+  "ui_instructions": "Type your hint in the box. In the vote, click a name to accuse, or, if you are the spy, type the location instead.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dave",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The first player types a one-word hint about the secret location.",
+        "expected_state": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            }
+          ],
+          "location": "Castle",
+          "over": false,
+          "phase": "hint",
+          "plies": 1,
+          "seat": 1,
+          "spy": 0,
+          "spy_won": false,
+          "votes": [],
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            }
+          ],
+          "location": null,
+          "options": [],
+          "over": false,
+          "phase": "hint",
+          "seat": 1,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "text_entry": false,
+          "votes": [],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": true,
+          "your_location": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            }
+          ],
+          "location": null,
+          "options": [],
+          "over": false,
+          "phase": "hint",
+          "seat": 1,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "text_entry": true,
+          "votes": [],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_location": "Castle",
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "hint": "warm"
+        },
+        "name": "The first hint",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "hints": [],
+          "location": "Castle",
+          "over": false,
+          "phase": "hint",
+          "plies": 0,
+          "seat": 0,
+          "spy": 0,
+          "spy_won": false,
+          "votes": [],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "hints": [],
+          "location": null,
+          "options": [],
+          "over": false,
+          "phase": "hint",
+          "seat": 0,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "text_entry": true,
+          "votes": [],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": true,
+          "your_location": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "draw": false,
+          "hints": [],
+          "location": null,
+          "options": [],
+          "over": false,
+          "phase": "hint",
+          "seat": 0,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "text_entry": false,
+          "votes": [],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_location": "Castle",
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 8,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dave",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Hinting is done; the first player votes for the suspected spy.",
+        "expected_state": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            },
+            {
+              "seat": 1,
+              "word": "loud"
+            },
+            {
+              "seat": 2,
+              "word": "bright"
+            },
+            {
+              "seat": 3,
+              "word": "relaxing"
+            },
+            {
+              "seat": 0,
+              "word": "bright"
+            },
+            {
+              "seat": 1,
+              "word": "relaxing"
+            },
+            {
+              "seat": 2,
+              "word": "tickets"
+            },
+            {
+              "seat": 3,
+              "word": "uniforms"
+            }
+          ],
+          "location": "Castle",
+          "over": false,
+          "phase": "vote",
+          "plies": 9,
+          "seat": 1,
+          "spy": 0,
+          "spy_won": false,
+          "votes": [
+            {
+              "seat": 0,
+              "vote": 1
+            }
+          ],
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            },
+            {
+              "seat": 1,
+              "word": "loud"
+            },
+            {
+              "seat": 2,
+              "word": "bright"
+            },
+            {
+              "seat": 3,
+              "word": "relaxing"
+            },
+            {
+              "seat": 0,
+              "word": "bright"
+            },
+            {
+              "seat": 1,
+              "word": "relaxing"
+            },
+            {
+              "seat": 2,
+              "word": "tickets"
+            },
+            {
+              "seat": 3,
+              "word": "uniforms"
+            }
+          ],
+          "location": null,
+          "options": [],
+          "over": false,
+          "phase": "vote",
+          "seat": 1,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "text_entry": false,
+          "votes": [
+            {
+              "seat": 0,
+              "vote": 1
+            }
+          ],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": true,
+          "your_location": null,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            },
+            {
+              "seat": 1,
+              "word": "loud"
+            },
+            {
+              "seat": 2,
+              "word": "bright"
+            },
+            {
+              "seat": 3,
+              "word": "relaxing"
+            },
+            {
+              "seat": 0,
+              "word": "bright"
+            },
+            {
+              "seat": 1,
+              "word": "relaxing"
+            },
+            {
+              "seat": 2,
+              "word": "tickets"
+            },
+            {
+              "seat": 3,
+              "word": "uniforms"
+            }
+          ],
+          "location": null,
+          "options": [],
+          "over": false,
+          "phase": "vote",
+          "seat": 1,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "text_entry": true,
+          "votes": [
+            {
+              "seat": 0,
+              "vote": 1
+            }
+          ],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_location": "Castle",
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "vote": 1
+        },
+        "name": "The first vote",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            },
+            {
+              "seat": 1,
+              "word": "loud"
+            },
+            {
+              "seat": 2,
+              "word": "bright"
+            },
+            {
+              "seat": 3,
+              "word": "relaxing"
+            },
+            {
+              "seat": 0,
+              "word": "bright"
+            },
+            {
+              "seat": 1,
+              "word": "relaxing"
+            },
+            {
+              "seat": 2,
+              "word": "tickets"
+            },
+            {
+              "seat": 3,
+              "word": "uniforms"
+            }
+          ],
+          "location": "Castle",
+          "over": false,
+          "phase": "vote",
+          "plies": 8,
+          "seat": 0,
+          "spy": 0,
+          "spy_won": false,
+          "votes": [],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            },
+            {
+              "seat": 1,
+              "word": "loud"
+            },
+            {
+              "seat": 2,
+              "word": "bright"
+            },
+            {
+              "seat": 3,
+              "word": "relaxing"
+            },
+            {
+              "seat": 0,
+              "word": "bright"
+            },
+            {
+              "seat": 1,
+              "word": "relaxing"
+            },
+            {
+              "seat": 2,
+              "word": "tickets"
+            },
+            {
+              "seat": 3,
+              "word": "uniforms"
+            }
+          ],
+          "location": null,
+          "options": [],
+          "over": false,
+          "phase": "vote",
+          "seat": 0,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "text_entry": true,
+          "votes": [],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": true,
+          "your_location": null,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            },
+            {
+              "seat": 1,
+              "word": "loud"
+            },
+            {
+              "seat": 2,
+              "word": "bright"
+            },
+            {
+              "seat": 3,
+              "word": "relaxing"
+            },
+            {
+              "seat": 0,
+              "word": "bright"
+            },
+            {
+              "seat": 1,
+              "word": "relaxing"
+            },
+            {
+              "seat": 2,
+              "word": "tickets"
+            },
+            {
+              "seat": 3,
+              "word": "uniforms"
+            }
+          ],
+          "location": null,
+          "options": [],
+          "over": false,
+          "phase": "vote",
+          "seat": 0,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "text_entry": false,
+          "votes": [],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_location": "Castle",
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 11,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dave",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The final vote settles whether the spy is caught.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0,
+          "u3": 0,
+          "u4": 0
+        },
+        "expected_state": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            },
+            {
+              "seat": 1,
+              "word": "loud"
+            },
+            {
+              "seat": 2,
+              "word": "bright"
+            },
+            {
+              "seat": 3,
+              "word": "relaxing"
+            },
+            {
+              "seat": 0,
+              "word": "bright"
+            },
+            {
+              "seat": 1,
+              "word": "relaxing"
+            },
+            {
+              "seat": 2,
+              "word": "tickets"
+            },
+            {
+              "seat": 3,
+              "word": "uniforms"
+            }
+          ],
+          "location": "Castle",
+          "over": true,
+          "phase": "vote",
+          "plies": 12,
+          "seat": 3,
+          "spy": 0,
+          "spy_won": true,
+          "votes": [
+            {
+              "seat": 0,
+              "vote": 1
+            },
+            {
+              "seat": 1,
+              "vote": 2
+            },
+            {
+              "seat": 2,
+              "vote": 3
+            },
+            {
+              "seat": 3,
+              "vote": 0
+            }
+          ],
+          "winner": 0
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            },
+            {
+              "seat": 1,
+              "word": "loud"
+            },
+            {
+              "seat": 2,
+              "word": "bright"
+            },
+            {
+              "seat": 3,
+              "word": "relaxing"
+            },
+            {
+              "seat": 0,
+              "word": "bright"
+            },
+            {
+              "seat": 1,
+              "word": "relaxing"
+            },
+            {
+              "seat": 2,
+              "word": "tickets"
+            },
+            {
+              "seat": 3,
+              "word": "uniforms"
+            }
+          ],
+          "location": "Castle",
+          "options": [],
+          "over": true,
+          "phase": "vote",
+          "seat": 3,
+          "spy": 0,
+          "spy_name": "Alice",
+          "spy_won": true,
+          "text_entry": false,
+          "votes": [
+            {
+              "seat": 0,
+              "vote": 1
+            },
+            {
+              "seat": 1,
+              "vote": 2
+            },
+            {
+              "seat": 2,
+              "vote": 3
+            },
+            {
+              "seat": 3,
+              "vote": 0
+            }
+          ],
+          "winner": 0,
+          "winner_name": "Alice",
+          "you_are_spy": false,
+          "your_location": "Castle",
+          "your_seat": 3
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            },
+            {
+              "seat": 1,
+              "word": "loud"
+            },
+            {
+              "seat": 2,
+              "word": "bright"
+            },
+            {
+              "seat": 3,
+              "word": "relaxing"
+            },
+            {
+              "seat": 0,
+              "word": "bright"
+            },
+            {
+              "seat": 1,
+              "word": "relaxing"
+            },
+            {
+              "seat": 2,
+              "word": "tickets"
+            },
+            {
+              "seat": 3,
+              "word": "uniforms"
+            }
+          ],
+          "location": "Castle",
+          "options": [],
+          "over": true,
+          "phase": "vote",
+          "seat": 3,
+          "spy": 0,
+          "spy_name": "Alice",
+          "spy_won": true,
+          "text_entry": false,
+          "votes": [
+            {
+              "seat": 0,
+              "vote": 1
+            },
+            {
+              "seat": 1,
+              "vote": 2
+            },
+            {
+              "seat": 2,
+              "vote": 3
+            },
+            {
+              "seat": 3,
+              "vote": 0
+            }
+          ],
+          "winner": 0,
+          "winner_name": "Alice",
+          "you_are_spy": true,
+          "your_location": null,
+          "your_seat": 0
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "vote": 0
+        },
+        "name": "The last vote",
+        "other_player_id": "u1",
+        "player_id": "u4",
+        "state": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            },
+            {
+              "seat": 1,
+              "word": "loud"
+            },
+            {
+              "seat": 2,
+              "word": "bright"
+            },
+            {
+              "seat": 3,
+              "word": "relaxing"
+            },
+            {
+              "seat": 0,
+              "word": "bright"
+            },
+            {
+              "seat": 1,
+              "word": "relaxing"
+            },
+            {
+              "seat": 2,
+              "word": "tickets"
+            },
+            {
+              "seat": 3,
+              "word": "uniforms"
+            }
+          ],
+          "location": "Castle",
+          "over": false,
+          "phase": "vote",
+          "plies": 11,
+          "seat": 3,
+          "spy": 0,
+          "spy_won": false,
+          "votes": [
+            {
+              "seat": 0,
+              "vote": 1
+            },
+            {
+              "seat": 1,
+              "vote": 2
+            },
+            {
+              "seat": 2,
+              "vote": 3
+            }
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            },
+            {
+              "seat": 1,
+              "word": "loud"
+            },
+            {
+              "seat": 2,
+              "word": "bright"
+            },
+            {
+              "seat": 3,
+              "word": "relaxing"
+            },
+            {
+              "seat": 0,
+              "word": "bright"
+            },
+            {
+              "seat": 1,
+              "word": "relaxing"
+            },
+            {
+              "seat": 2,
+              "word": "tickets"
+            },
+            {
+              "seat": 3,
+              "word": "uniforms"
+            }
+          ],
+          "location": null,
+          "options": [],
+          "over": false,
+          "phase": "vote",
+          "seat": 3,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "text_entry": true,
+          "votes": [
+            {
+              "seat": 0,
+              "vote": 1
+            },
+            {
+              "seat": 1,
+              "vote": 2
+            },
+            {
+              "seat": 2,
+              "vote": 3
+            }
+          ],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_location": "Castle",
+          "your_seat": 3
+        },
+        "view_of_other": {
+          "draw": false,
+          "hints": [
+            {
+              "seat": 0,
+              "word": "warm"
+            },
+            {
+              "seat": 1,
+              "word": "loud"
+            },
+            {
+              "seat": 2,
+              "word": "bright"
+            },
+            {
+              "seat": 3,
+              "word": "relaxing"
+            },
+            {
+              "seat": 0,
+              "word": "bright"
+            },
+            {
+              "seat": 1,
+              "word": "relaxing"
+            },
+            {
+              "seat": 2,
+              "word": "tickets"
+            },
+            {
+              "seat": 3,
+              "word": "uniforms"
+            }
+          ],
+          "location": null,
+          "options": [],
+          "over": false,
+          "phase": "vote",
+          "seat": 3,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "text_entry": false,
+          "votes": [
+            {
+              "seat": 0,
+              "vote": 1
+            },
+            {
+              "seat": 1,
+              "vote": 2
+            },
+            {
+              "seat": 2,
+              "vote": 3
+            }
+          ],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": true,
+          "your_location": null,
+          "your_seat": 0
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "guess_location": {
+          "maxLength": 40,
+          "type": "string"
+        },
+        "hint": {
+          "maxLength": 40,
+          "type": "string"
+        },
+        "vote": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "draw": {
+          "type": "boolean"
+        },
+        "hints": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "seat": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "word": {
+                "maxLength": 40,
+                "type": "string"
+              }
+            },
+            "required": [
+              "seat",
+              "word"
+            ],
+            "type": "object"
+          },
+          "maxItems": 12,
+          "type": "array"
+        },
+        "location": {
+          "maxLength": 20,
+          "type": "string"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "phase": {
+          "enum": [
+            "hint",
+            "vote"
+          ]
+        },
+        "plies": {
+          "maximum": 30,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "spy": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "spy_won": {
+          "type": "boolean"
+        },
+        "votes": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "guess": {
+                "maxLength": 40,
+                "type": "string"
+              },
+              "seat": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "vote": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat"
+            ],
+            "type": "object"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "location",
+        "spy",
+        "phase",
+        "hints",
+        "votes",
+        "seat",
+        "over",
+        "winner",
+        "spy_won",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "draw": {
+          "type": "boolean"
+        },
+        "hints": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "seat": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "word": {
+                "maxLength": 40,
+                "type": "string"
+              }
+            },
+            "required": [
+              "seat",
+              "word"
+            ],
+            "type": "object"
+          },
+          "maxItems": 12,
+          "type": "array"
+        },
+        "location": {
+          "maxLength": 20,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "options": {
+          "maxItems": 0,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "phase": {
+          "enum": [
+            "hint",
+            "vote"
+          ]
+        },
+        "seat": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "spy": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "spy_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "spy_won": {
+          "type": "boolean"
+        },
+        "text_entry": {
+          "type": "boolean"
+        },
+        "votes": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "guess": {
+                "maxLength": 40,
+                "type": "string"
+              },
+              "seat": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "vote": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat"
+            ],
+            "type": "object"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "you_are_spy": {
+          "type": "boolean"
+        },
+        "your_location": {
+          "maxLength": 20,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 5,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "your_seat",
+        "seat",
+        "phase",
+        "your_location",
+        "you_are_spy",
+        "location",
+        "spy",
+        "hints",
+        "votes",
+        "over",
+        "winner",
+        "winner_name",
+        "spy_name",
+        "spy_won",
+        "draw",
+        "options",
+        "text_entry"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Hint like an insider, vote like a detective, and never say the location out loud.</p>",
+    "text": "One player is secretly the spy; everyone else is shown the same secret location (places like the Beach or the Space Station). In turn, each player types a one-word hint about the location, twice around the table. Hints should prove you know the place without giving it away. Then everyone votes in turn for who they think the spy is. If the spy alone gets the most votes, the others win together. At their voting turn the spy may instead reveal themselves and type a guess at the location: a right guess makes the spy win at once, a wrong guess loses at once. Any tie for the most votes lets the spy escape and win."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#1b1035\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#f3e8ff\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#ab47bc\" opacity=\"0.55\"/><circle cx=\"640\" cy=\"450\" r=\"170\" fill=\"none\" stroke-width=\"46\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"790\" y=\"420\" width=\"420\" height=\"60\"/><rect x=\"1090\" y=\"480\" width=\"55\" height=\"130\"/><rect x=\"1190\" y=\"480\" width=\"55\" height=\"110\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1b1035\"/><circle cx=\"150\" cy=\"120\" r=\"58\" fill=\"none\" stroke-width=\"18\" stroke=\"#ffffff\" opacity=\"0.6\"/><rect x=\"198\" y=\"106\" width=\"140\" height=\"26\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#ab47bc\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#ab47bc\"/></svg>"
+    }
+  ],
+  "server_code": "\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\n\nfunction settleTeam(teamSeats, ctx) {\n  const hs = activeHumans(ctx).filter((p) => teamSeats.includes(ctx.players.findIndex((q) => q.id === p.id)));\n  const out = {};\n  for (const p of activeHumans(ctx)) out[p.id] = 0;\n  if (!hs.length) return settle(null, ctx);\n  const base = Math.floor(ctx.pot / hs.length);\n  let rem = ctx.pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem -= 1; }\n  return out;\n}\n\nconst LOCATIONS = [\"Beach\", \"Casino\", \"Circus Tent\", \"School\", \"Hospital\", \"Restaurant\", \"Airport\", \"Museum\", \"Theater\", \"Zoo\", \"Bank\", \"Hotel\", \"Farm\", \"Space Station\", \"Pirate Ship\", \"Ski Resort\", \"Library\", \"Bakery\", \"Gym\", \"Castle\"];\nconst HINTS = [\"warm\", \"busy\", \"loud\", \"quiet\", \"bright\", \"crowded\", \"relaxing\", \"expensive\", \"tickets\", \"waiting\", \"uniforms\", \"animals\", \"water\", \"food\", \"music\", \"high\", \"wooden\", \"golden\", \"early\", \"late\", \"indoor\", \"outdoor\", \"formal\", \"wild\"];\nfunction stream(key) { let h = hashStr(key); return () => { h = (Math.imul(h, 1103515245) + 12345) >>> 0; return h; }; }\nfunction normName(s) { return String(s).toLowerCase().trim().replace(/\\s+/g, \" \"); }\nconst game = {\n  newMatch(ctx) {\n    const loc = LOCATIONS[Math.floor(ctx.random()*LOCATIONS.length)];\n    const spy = Math.floor(ctx.random()*ctx.players.length);\n    const state = { location: loc, spy, phase: \"hint\", hints: [], votes: [], seat: 0,\n      over: false, winner: null, spy_won: false, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const s = JSON.parse(JSON.stringify(state));\n    const n = ctx.players.length;\n    s.plies += 1;\n    if (s.phase === \"hint\") {\n      if (typeof move.hint !== \"string\" || !move.hint.trim() || move.hint.trim().split(/\\s+/).length > 3) throw new InvalidMove(\"that move is not allowed\");\n      s.hints.push({ seat, word: move.hint.trim() });\n      if (s.hints.length >= 2 * n) { s.phase = \"vote\"; s.seat = 0; }\n      else s.seat = (seat + 1) % n;\n      return { state: s, turn: [ctx.players[s.seat].id] };\n    }\n    if (typeof move.guess_location === \"string\" && seat === s.spy) {\n      const ok = normName(move.guess_location) === normName(s.location);\n      s.votes.push({ seat, guess: move.guess_location.trim() });\n      s.over = true; s.spy_won = ok;\n      if (ok) { s.winner = s.spy; return { state: s, turn: null, payouts: settle(ctx.players[s.spy].id, ctx) }; }\n      const team = ctx.players.map((_, i) => i).filter((i) => i !== s.spy);\n      return { state: s, turn: null, payouts: settleTeam(team, ctx) };\n    }\n    if (!Number.isInteger(move.vote) || move.vote < 0 || move.vote >= n || move.vote === seat) throw new InvalidMove(\"that move is not allowed\");\n    s.votes.push({ seat, vote: move.vote });\n    if (s.votes.length >= n) {\n      s.over = true;\n      const tally = new Array(n).fill(0);\n      for (const v of s.votes) if (v.vote !== undefined) tally[v.vote] += 1;\n      const top = Math.max(...tally);\n      const caught = tally[s.spy] === top && tally.filter((x) => x === top).length === 1;\n      s.spy_won = !caught;\n      if (s.spy_won) { s.winner = s.spy; return { state: s, turn: null, payouts: settle(ctx.players[s.spy].id, ctx) }; }\n      const team = ctx.players.map((_, i) => i).filter((i) => i !== s.spy);\n      return { state: s, turn: null, payouts: settleTeam(team, ctx) };\n    }\n    s.seat = (seat + 1) % n;\n    return { state: s, turn: [ctx.players[s.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.phase === \"hint\") return { hint: HINTS[Math.floor(ctx.random() * HINTS.length)] };\n    if (seat === state.spy && ctx.random() < 0.3) return { guess_location: LOCATIONS[Math.floor(ctx.random() * LOCATIONS.length)] };\n    let v = Math.floor(ctx.random() * ctx.players.length);\n    if (v === seat) v = (v + 1) % ctx.players.length;\n    return { vote: v };\n  },\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.phase === \"hint\") return { hint: HINTS[Math.floor(ctx.random() * HINTS.length)] };\n    if (seat === state.spy && ctx.random() < 0.2) return { guess_location: LOCATIONS[Math.floor(ctx.random() * LOCATIONS.length)] };\n    let v = Math.floor(ctx.random() * ctx.players.length);\n    if (v === seat) v = (v + 1) % ctx.players.length;\n    return { vote: v };\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const over = state.over;\n    const isSpy = seat === state.spy;\n    return {\n      your_seat: seat,\n      seat: state.seat,\n      phase: state.phase,\n      your_location: seat < 0 ? null : (isSpy ? null : state.location),\n      you_are_spy: seat >= 0 ? isSpy : false,\n      location: over ? state.location : null,\n      spy: over ? state.spy : null,\n      hints: state.hints,\n      votes: state.votes,\n      over,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      spy_name: over ? ctx.players[state.spy].display_name : null,\n      spy_won: state.spy_won,\n      draw: state.draw,\n      options: [],\n      text_entry: !over && seat === state.seat,\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.draw ? {kind:\"draw\"} : win(state.spy_won ? [state.spy] : roster.flatMap((_,i)=>i===state.spy?[]:[i]));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "سقوط الجاسوس",
+      "short_description": "سقوط الجاسوس: يعرف الجميع المكان السري ما عدا جاسوسًا واحدًا. اكتب تلميحات من كلمة واحدة ثم صوّت لإخراج الجاسوس قبل أن يخمن مكانكم.",
+      "game_logic_rules": "أحد اللاعبين هو الجاسوس سرًا؛ ويُعرض على الباقين المكان السري نفسه (أماكن مثل الشاطئ أو محطة الفضاء). يكتب كل لاعب بدوره تلميحًا من كلمة واحدة عن المكان، على مدار جولتين. يجب أن تثبت التلميحات أنك تعرف المكان دون كشفه. ثم يصوت الجميع بالتناوب على من يظنونه الجاسوس. إذا نال الجاسوس وحده أكبر عدد من الأصوات فاز الآخرون معًا. وفي دوره في التصويت يستطيع الجاسوس أن يكشف نفسه ويكتب تخمينًا للمكان: إن أصاب فاز فورًا، وإن أخطأ خسر فورًا. أي تعادل في الصدارة يتيح للجاسوس الهرب والفوز.",
+      "game_ui_rules": "اكتب تلميحك في المربع. في التصويت انقر اسمًا للاتهام، أو اكتب المكان إن كنت الجاسوس.",
+      "tutorial_strings": {
+        "Hint like an insider, vote like a detective, and never say the location out loud.": "لمّح كعارف، وصوّت كمحقق، ولا تقل المكان بصوت عالٍ أبدًا.",
+        "How to play": "كيفية اللعب"
+      },
+      "client_strings": {
+        "group_wins": "أُمسك بالجاسوس، {name}!",
+        "hint_line": "لمّح {name}: {word}",
+        "hint_turn": "دورك. اكتب تلميحًا من كلمة واحدة عن المكان.",
+        "placeholder_guess": "خمّن المكان",
+        "placeholder_hint": "تلميح من كلمة واحدة",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "spy_guess_line": "يكشف {name} أنه الجاسوس ويخمن: {loc}",
+        "spy_wins": "هرب الجاسوس، {name}!",
+        "submit_guess": "خمّن",
+        "submit_hint": "لمّح",
+        "title": "سقوط الجاسوس",
+        "vote_line": "صوّت {name} لـ{target}",
+        "vote_turn": "صوّت: من الجاسوس؟ (إذا كنت الجاسوس، يمكنك تخمين المكان بدلًا من ذلك.)",
+        "waiting_hint": "{name} يعطي تلميحًا.",
+        "waiting_vote": "{name} يصوّت.",
+        "you_are_spy": "أنت الجاسوس. تظاهر بأنك منهم!",
+        "your_location": "المكان هو: {loc}. لست الجاسوس.",
+        "board_draw": "تعادل",
+        "night_wait": "مرحلة الليل",
+        "name_mafia": "المافيا",
+        "name_detective": "المحقق",
+        "name_villager": "قروي"
+      }
+    },
+    "de": {
+      "display_name": "Spyfall",
+      "short_description": "Spyfall: Alle kennen den geheimen Ort bis auf einen Spion. Tippe Ein-Wort-Hinweise und stimme den Spion raus, bevor er errät, wo ihr seid.",
+      "game_logic_rules": "Ein Spieler ist heimlich der Spion; alle anderen sehen denselben geheimen Ort (Orte wie der Strand oder die Raumstation). Reihum tippt jeder einen Ein-Wort-Hinweis auf den Ort, zwei Runden lang. Hinweise sollen beweisen, dass du den Ort kennst, ohne ihn zu verraten. Dann stimmt jeder reihum ab, wer der Spion ist. Erhält der Spion allein die meisten Stimmen, gewinnen die anderen gemeinsam. In seiner Abstimmungsrunde kann der Spion sich stattdessen enttarnen und einen Ort tippen: richtig, gewinnt er sofort; falsch, verliert er sofort. Jedes Unentschieden an der Spitze lässt den Spion entkommen und gewinnen.",
+      "game_ui_rules": "Tippe deinen Hinweis in das Feld. Bei der Abstimmung klicke einen Namen, um anzuklagen, oder tippe als Spion den Ort.",
+      "tutorial_strings": {
+        "Hint like an insider, vote like a detective, and never say the location out loud.": "Deute an wie ein Eingeweihter, stimme ab wie ein Detektiv und sprich den Ort nie laut aus.",
+        "How to play": "So wird gespielt"
+      },
+      "client_strings": {
+        "group_wins": "Der Spion, {name}, ist gefasst!",
+        "hint_line": "{name} deutete an: {word}",
+        "hint_turn": "Du bist dran. Tippe einen Ein-Wort-Hinweis auf den Ort.",
+        "placeholder_guess": "Ort raten",
+        "placeholder_hint": "Ein-Wort-Hinweis",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "spy_guess_line": "{name} gibt sich als Spion zu erkennen und rät: {loc}",
+        "spy_wins": "Der Spion, {name}, entkommt!",
+        "submit_guess": "Raten",
+        "submit_hint": "Hinweis",
+        "title": "Spyfall",
+        "vote_line": "{name} stimmte für {target}",
+        "vote_turn": "Stimme ab: Wer ist der Spion? (Wenn du der Spion bist, kannst du stattdessen den Ort raten.)",
+        "waiting_hint": "{name} gibt einen Hinweis.",
+        "waiting_vote": "{name} stimmt ab.",
+        "you_are_spy": "Du bist der Spion. Tarn dich!",
+        "your_location": "Der Ort ist: {loc}. Du bist nicht der Spion.",
+        "board_draw": "Unentschieden",
+        "night_wait": "Nachtphase",
+        "name_mafia": "Mafia",
+        "name_detective": "Detektiv",
+        "name_villager": "Dorfbewohner"
+      }
+    },
+    "es": {
+      "display_name": "Spyfall",
+      "short_description": "Spyfall: todos conocen el lugar secreto excepto un espía. Escribe pistas de una palabra y votad al espía antes de que adivine dónde estáis.",
+      "game_logic_rules": "Un jugador es en secreto el espía; a todos los demás se les muestra el mismo lugar secreto (lugares como la Playa o la Estación Espacial). Por turnos, cada jugador escribe una pista de una palabra sobre el lugar, dos rondas completas. Las pistas deben demostrar que conoces el lugar sin revelarlo. Después todos votan por turnos quién creen que es el espía. Si el espía es el único con más votos, los demás ganan juntos. En su turno de voto, el espía puede revelarse y escribir una apuesta por el lugar: acertar le da la victoria al instante; fallar le hace perder al instante. Cualquier empate en el primer puesto deja escapar al espía, que gana.",
+      "game_ui_rules": "Escribe tu pista en la casilla. En la votación, haz clic en un nombre para acusar o, si eres el espía, escribe el lugar.",
+      "tutorial_strings": {
+        "Hint like an insider, vote like a detective, and never say the location out loud.": "Insinúa como un enterado, vota como un detective y nunca digas el lugar en voz alta.",
+        "How to play": "Cómo jugar"
+      },
+      "client_strings": {
+        "group_wins": "¡El espía, {name}, es atrapado!",
+        "hint_line": "{name} insinuó: {word}",
+        "hint_turn": "Tu turno. Escribe una pista de una palabra sobre el lugar.",
+        "placeholder_guess": "Adivina el lugar",
+        "placeholder_hint": "Pista de una palabra",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida ha terminado",
+        "spy_guess_line": "{name} se revela como el espía y adivina: {loc}",
+        "spy_wins": "¡El espía, {name}, escapa!",
+        "submit_guess": "Adivinar",
+        "submit_hint": "Pista",
+        "title": "Spyfall",
+        "vote_line": "{name} votó por {target}",
+        "vote_turn": "Vota: ¿quién es el espía? (Si eres el espía, puedes adivinar el lugar.)",
+        "waiting_hint": "{name} está dando una pista.",
+        "waiting_vote": "{name} está votando.",
+        "you_are_spy": "Eres el espía. ¡Disimula!",
+        "your_location": "El lugar es: {loc}. No eres el espía.",
+        "board_draw": "Empate",
+        "night_wait": "Fase nocturna",
+        "name_mafia": "Mafia",
+        "name_detective": "Detective",
+        "name_villager": "Aldeano"
+      }
+    },
+    "fr": {
+      "display_name": "Spyfall",
+      "short_description": "Spyfall : tout le monde connaît le lieu secret sauf un espion. Tapez des indices d'un mot, puis votez l'espion dehors avant qu'il devine où vous êtes.",
+      "game_logic_rules": "Un joueur est secrètement l'espion ; tous les autres voient le même lieu secret (des endroits comme la Plage ou la Station spatiale). À tour de rôle, chacun tape un indice d'un mot sur le lieu, deux fois le tour de table. Les indices doivent prouver que vous connaissez l'endroit sans le livrer. Ensuite chacun vote à son tour pour celui qu'il croit être l'espion. Si l'espion est seul à recueillir le plus de voix, les autres gagnent ensemble. À son tour de vote, l'espion peut plutôt se révéler et taper un lieu : juste, il gagne aussitôt ; faux, il perd aussitôt. Toute égalité en tête laisse l'espion s'échapper et gagner.",
+      "game_ui_rules": "Tapez votre indice dans la case. Au vote, cliquez sur un nom pour accuser ou, si vous êtes l'espion, tapez le lieu.",
+      "tutorial_strings": {
+        "Hint like an insider, vote like a detective, and never say the location out loud.": "Insinuez en initié, votez en détective, et ne dites jamais le lieu à voix haute.",
+        "How to play": "Comment jouer"
+      },
+      "client_strings": {
+        "group_wins": "L'espion, {name}, est attrapé !",
+        "hint_line": "{name} a insinué : {word}",
+        "hint_turn": "À vous. Tapez un indice d'un mot sur le lieu.",
+        "placeholder_guess": "Deviner le lieu",
+        "placeholder_hint": "Indice d'un mot",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "spy_guess_line": "{name} se révèle comme l'espion et devine : {loc}",
+        "spy_wins": "L'espion, {name}, s'échappe !",
+        "submit_guess": "Deviner",
+        "submit_hint": "Indice",
+        "title": "Spyfall",
+        "vote_line": "{name} a voté pour {target}",
+        "vote_turn": "Votez : qui est l'espion ? (Si vous êtes l'espion, vous pouvez deviner le lieu.)",
+        "waiting_hint": "{name} donne un indice.",
+        "waiting_vote": "{name} vote.",
+        "you_are_spy": "Vous êtes l'espion. Fondez-vous dans le décor !",
+        "your_location": "Le lieu est : {loc}. Vous n'êtes pas l'espion.",
+        "board_draw": "Match nul",
+        "night_wait": "Phase nocturne",
+        "name_mafia": "Mafia",
+        "name_detective": "Détective",
+        "name_villager": "Villageois"
+      }
+    },
+    "hi": {
+      "display_name": "स्पायफॉल",
+      "short_description": "स्पायफॉल: एक जासूस को छोड़कर सभी को गुप्त जगह पता है। एक शब्द के संकेत लिखें और जासूस के जगह पहचानने से पहले उसे वोट देकर बाहर करें।",
+      "game_logic_rules": "एक खिलाड़ी गुप्त रूप से जासूस होता है; बाकी सभी को एक ही गुप्त जगह दिखाई जाती है (जैसे समुद्र तट या अंतरिक्ष स्टेशन)। बारी-बारी से हर खिलाड़ी जगह के बारे में एक शब्द का संकेत लिखता है, दो चक्कर तक। संकेतों से यह साबित होना चाहिए कि आप जगह जानते हैं, बिना उसे बताए। फिर सभी बारी से वोट देते हैं कि जासूस कौन है। यदि जासूस अकेले सबसे अधिक वोट पाए तो बाकी सब एक साथ जीतते हैं। अपने वोट की बारी पर जासूस खुद को प्रकट करके जगह का अनुमान लिख सकता है: सही अनुमान पर वह तुरंत जीतता है, गलत पर तुरंत हारता है। शीर्ष पर किसी भी बराबरी से जासूस बच निकलता है और जीतता है।",
+      "game_ui_rules": "बॉक्स में अपना संकेत लिखें। वोट में आरोप लगाने के लिए नाम पर क्लिक करें, या यदि आप जासूस हैं तो जगह लिखें।",
+      "tutorial_strings": {
+        "Hint like an insider, vote like a detective, and never say the location out loud.": "जानकार की तरह संकेत दें, जासूस की तरह वोट दें और जगह कभी ज़ोर से न कहें।",
+        "How to play": "कैसे खेलें"
+      },
+      "client_strings": {
+        "group_wins": "जासूस, {name}, पकड़ा गया!",
+        "hint_line": "{name} ने संकेत दिया: {word}",
+        "hint_turn": "आपकी बारी। जगह के बारे में एक शब्द का संकेत लिखें।",
+        "placeholder_guess": "जगह का अनुमान",
+        "placeholder_hint": "एक शब्द का संकेत",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमति नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "spy_guess_line": "{name} जासूस के रूप में खुलकर अनुमान लगाता है: {loc}",
+        "spy_wins": "जासूस, {name}, भाग निकला!",
+        "submit_guess": "अनुमान",
+        "submit_hint": "संकेत",
+        "title": "स्पायफॉल",
+        "vote_line": "{name} ने {target} को वोट दिया",
+        "vote_turn": "वोट दें: जासूस कौन है? (यदि आप जासूस हैं, तो जगह का अनुमान लगा सकते हैं।)",
+        "waiting_hint": "{name} संकेत दे रहा है।",
+        "waiting_vote": "{name} वोट दे रहा है।",
+        "you_are_spy": "आप जासूस हैं। घुल-मिल जाइए!",
+        "your_location": "जगह है: {loc}। आप जासूस नहीं हैं।",
+        "board_draw": "बराबरी",
+        "night_wait": "रात का चरण",
+        "name_mafia": "माफ़िया",
+        "name_detective": "जासूस",
+        "name_villager": "गाँववाला"
+      }
+    },
+    "pt": {
+      "display_name": "Spyfall",
+      "short_description": "Spyfall: todos conhecem o local secreto, menos um espião. Digite dicas de uma palavra e vote para expulsar o espião antes que ele adivinhe onde vocês estão.",
+      "game_logic_rules": "Um jogador é secretamente o espião; todos os outros veem o mesmo local secreto (lugares como a Praia ou a Estação Espacial). Em turnos, cada jogador digita uma dica de uma palavra sobre o local, por duas rodadas. As dicas devem provar que você conhece o lugar sem entregá-lo. Depois todos votam em turnos em quem acham que é o espião. Se o espião sozinho tiver mais votos, os outros vencem juntos. Em sua vez de votar, o espião pode se revelar e digitar um palpite do local: acertar faz o espião vencer na hora; errar faz perder na hora. Qualquer empate no topo deixa o espião escapar e vencer.",
+      "game_ui_rules": "Digite sua dica na caixa. Na votação, clique em um nome para acusar ou, se você for o espião, digite o local.",
+      "tutorial_strings": {
+        "Hint like an insider, vote like a detective, and never say the location out loud.": "Dê dicas como um insider, vote como um detetive e nunca diga o local em voz alta.",
+        "How to play": "Como jogar"
+      },
+      "client_strings": {
+        "group_wins": "O espião, {name}, é pego!",
+        "hint_line": "{name} insinuou: {word}",
+        "hint_turn": "Sua vez. Digite uma dica de uma palavra sobre o local.",
+        "placeholder_guess": "Adivinhe o local",
+        "placeholder_hint": "Dica de uma palavra",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse lance não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "spy_guess_line": "{name} se revela como o espião e adivinha: {loc}",
+        "spy_wins": "O espião, {name}, escapa!",
+        "submit_guess": "Adivinhar",
+        "submit_hint": "Dica",
+        "title": "Spyfall",
+        "vote_line": "{name} votou em {target}",
+        "vote_turn": "Vote: quem é o espião? (Se você for o espião, pode adivinhar o local.)",
+        "waiting_hint": "{name} está dando uma dica.",
+        "waiting_vote": "{name} está votando.",
+        "you_are_spy": "Você é o espião. Disfarce-se!",
+        "your_location": "O local é: {loc}. Você não é o espião.",
+        "board_draw": "Empate",
+        "night_wait": "Fase noturna",
+        "name_mafia": "Máfia",
+        "name_detective": "Detetive",
+        "name_villager": "Aldeão"
+      }
+    },
+    "zh": {
+      "display_name": "间谍危机",
+      "short_description": "间谍危机：除了一名间谍，所有人都知道秘密地点。输入一个词的提示，然后在间谍猜出地点之前把间谍投出去。",
+      "game_logic_rules": "一名玩家是秘密间谍；其他所有人看到同一个秘密地点（如海滩或空间站）。玩家轮流输入一个词的地点提示，共两轮。提示应能证明你知道这个地方，但不能直接泄露。随后大家轮流投票选出自认的间谍。若间谍单独获得最多票，其他人共同获胜。在投票轮次中，间谍可以选择亮明身份并输入对地点的猜测：猜对立即获胜，猜错立即失败。若最高票并列，间谍逃脱并获胜。",
+      "game_ui_rules": "在输入框中输入你的提示。投票时点击名字进行指控；如果你是间谍，则输入地点。",
+      "tutorial_strings": {
+        "Hint like an insider, vote like a detective, and never say the location out loud.": "像知情者一样给提示，像侦探一样投票，永远不要大声说出地点。",
+        "How to play": "玩法"
+      },
+      "client_strings": {
+        "group_wins": "间谍 {name} 被抓住了！",
+        "hint_line": "{name} 提示：{word}",
+        "hint_turn": "轮到你了，输入一个词作为地点的提示。",
+        "placeholder_guess": "猜地点",
+        "placeholder_hint": "一个词的提示",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "这一步不允许",
+        "server_the_game_is_over": "游戏已结束",
+        "spy_guess_line": "{name} 亮明间谍身份并猜测：{loc}",
+        "spy_wins": "间谍 {name} 逃脱了！",
+        "submit_guess": "猜",
+        "submit_hint": "提示",
+        "title": "间谍危机",
+        "vote_line": "{name} 投给了 {target}",
+        "vote_turn": "投票：谁是间谍？（如果你是间谍，可以改为猜地点。）",
+        "waiting_hint": "{name} 正在给提示。",
+        "waiting_vote": "{name} 正在投票。",
+        "you_are_spy": "你是间谍，要伪装好！",
+        "your_location": "地点是：{loc}。你不是间谍。",
+        "board_draw": "平局",
+        "night_wait": "夜晚阶段",
+        "name_mafia": "黑手党",
+        "name_detective": "侦探",
+        "name_villager": "村民"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-spyfall",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 642,
+      "height": 528
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 642,
+        "height": 528,
+        "color": "#2c3d4d",
+        "line_color": "#5d7890"
+      },
+      {
+        "id": "field",
+        "kind": "zone",
+        "x": 13,
+        "y": 143,
+        "width": 616,
+        "height": 120,
+        "color": "#394f60",
+        "line_color": "#657c8c"
+      }
+    ],
+    "piece_types": {
+      "badge": {
+        "shape": "circle",
+        "width": 64,
+        "height": 64,
+        "color": "#a4c7c0",
+        "font_size": 38,
+        "text_color": "#283e43"
+      },
+      "selected": {
+        "shape": "circle",
+        "width": 64,
+        "height": 64,
+        "color": "#edca8a",
+        "font_size": 38,
+        "text_color": "#3c3b41"
+      },
+      "dim": {
+        "shape": "circle",
+        "width": 64,
+        "height": 64,
+        "color": "#74838a",
+        "font_size": 38,
+        "text_color": "#293e43"
+      },
+      "seal": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24,
+        "color": "#e6dfa7",
+        "font_size": 14,
+        "text_color": "#243d43"
+      },
+      "word": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#ddd2be",
+        "font_size": 15,
+        "text_color": "#253a46"
+      },
+      "word_0": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#e5a096",
+        "font_size": 15,
+        "text_color": "#253a46"
+      },
+      "word_1": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#a3c8df",
+        "font_size": 15,
+        "text_color": "#253a46"
+      },
+      "word_2": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#c7c0aa",
+        "font_size": 15,
+        "text_color": "#253a46"
+      },
+      "word_3": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#8396a4",
+        "font_size": 15,
+        "text_color": "#253a46"
+      }
+    },
+    "strings": {
+      "your_location": "The location is: {loc}. You are not the spy.",
+      "you_are_spy": "You are the spy. Blend in!",
+      "hint_turn": "Your turn. Type a one-word hint about the location.",
+      "waiting_hint": "{name} is giving a hint.",
+      "vote_turn": "Vote: who is the spy? (If you are the spy, you may guess the location instead.)",
+      "waiting_vote": "{name} is voting.",
+      "hint_line": "{name} hinted: {word}",
+      "vote_line": "{name} voted for {target}",
+      "spy_guess_line": "{name} reveals as the spy and guesses: {loc}",
+      "spy_wins": "The spy, {name}, escapes!",
+      "group_wins": "The spy, {name}, is caught!",
+      "placeholder_hint": "One-word hint",
+      "submit_hint": "Hint",
+      "placeholder_guess": "Guess the location",
+      "submit_guess": "Guess",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "title": "Spyfall",
+      "board_draw": "Draw",
+      "night_wait": "Night phase",
+      "name_mafia": "Mafia",
+      "name_detective": "Detective",
+      "name_villager": "Villager"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"spyfall\"};\nconst WORDS = {\"your_location\": \"The location is: {loc}. You are not the spy.\", \"you_are_spy\": \"You are the spy. Blend in!\", \"hint_turn\": \"Your turn. Type a one-word hint about the location.\", \"waiting_hint\": \"{name} is giving a hint.\", \"vote_turn\": \"Vote: who is the spy? (If you are the spy, you may guess the location instead.)\", \"waiting_vote\": \"{name} is voting.\", \"hint_line\": \"{name} hinted: {word}\", \"vote_line\": \"{name} voted for {target}\", \"spy_guess_line\": \"{name} reveals as the spy and guesses: {loc}\", \"spy_wins\": \"The spy, {name}, escapes!\", \"group_wins\": \"The spy, {name}, is caught!\", \"placeholder_hint\": \"One-word hint\", \"submit_hint\": \"Hint\", \"placeholder_guess\": \"Guess the location\", \"submit_guess\": \"Guess\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"title\": \"Spyfall\", \"board_draw\": \"Draw\", \"night_wait\": \"Night phase\", \"name_mafia\": \"Mafia\", \"name_detective\": \"Detective\", \"name_villager\": \"Villager\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const input = message.event;\n    const event = input?.type === 'tap' ? input.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const code = mode === 'codenames';\n    const mafia = mode === 'mafia';\n    const spy = mode === 'spyfall';\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat + ':' + view.phase;\n    let draft = active && key === previous?.key ? previous.draft : '';\n    const field = code ? 'clue_text' : view.phase === 'hint' ? 'hint' : 'guess_location';\n    if (input?.type === 'change' && input.id === field && active) draft=String(input.value).slice(0,code?30:40);\n    const w={...WORDS,...state.strings};\n    const t=(key,args={})=>w[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names=state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene={labels:[],pieces:[],targets:[],controls:[]};\n    const moves=new Map();\n    const label=(id,text,x,y,font_size,color='#f1e9de')=>scene.labels.push({id,text,x,y,font_size,color});\n    const tile=(id,type,x,y,text)=>scene.pieces.push({id,type,board:'main',position:{x,y},text});\n    const target=(id,x,y,aria_label,move,width=100,height=55)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#f7d99358',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      moves.set(id,move);\n    };\n    const control=(id,label,move,disabled=false)=>{\n      scene.controls.push({id,label,kind:'button',disabled});\n      if (!disabled) moves.set(id,move);\n    };\n    const textbox=(caption,submit)=>{\n      scene.controls.push({id:field,kind:'text',label:t(caption),value:draft});\n      control('submit',t(submit),{[field]:draft.trim()},!draft.trim());\n    };\n    const team=n=>t(n===0?'team_red':'team_blue');\n    const role=(n,sty)=>label('role',n,25,94,17,sty ?? '#f3d38e');\n    const placeNames=()=>names.forEach((name,i)=>{\n      const x=107+i*143,y=202;\n      tile('seat_'+i,mafia && !view.alive[i]?'dim':i===view.seat?'selected':'badge',x,y,String(i+1));\n      label('name_'+i,name,x-53,y+40,15);\n    });\n    label('title',t('title'),25,18,32);\n    let status;\n    if (over) {\n      if (view.draw) status=t('board_draw');\n      else if (code) status=t('won_line',{team:team(view.winner_team)});\n      else if (mafia) status=t(view.mafia_won?'mafia_wins':'village_wins',{name:view.mafia_name});\n      else status=t(view.spy_won?'spy_wins':spy?'group_wins':'resistance_wins',{name:view.spy_name ?? names[view.spy]});\n    } else {\n      if (code) status=active?t(view.phase==='clue'?'clue_turn':'guess_turn'):t('waiting',{name:names[view.seat]});\n      else if (mafia) status=active?t(view.phase+'_turn'):view.phase.startsWith('night')?t('night_wait'):t('waiting',{name:names[view.seat]});\n      else if (spy) status=t(active?view.phase+'_turn':'waiting_'+view.phase,{name:names[view.seat]});\n      else status=active?t(view.phase+'_turn'):t('waiting',{name:names[view.seat]});\n    }\n    label('status',status,25,61,17,'#bfdbd6');\n    if (code) {\n      if (view.your_team!=null) role(t('your_team',{team:team(view.your_team)})+' · '+\n        t(view.you_are_spymaster?'role_spymaster':'role_operative'));\n      label('remaining',t('remaining_label',{red:view.remaining[0],blue:view.remaining[1]}),25,126,17);\n      if (view.clue) label('clue',t('clue_line',{word:view.clue.word,count:view.clue.count}),25,156,20,'#f3d38e');\n      const choices=new Map((active?view.options:[]).filter(m=>m.guess!==undefined).map(m=>[m.guess,m]));\n      for (const [i,word] of view.words.entries()) {\n        const x=75+(i%5)*123,y=225+Math.floor(i/5)*65;\n        const color=(view.key??view.key_masked)?.[i];\n        tile('word_'+i,color==null?'word':'word_'+color,x,y,word);\n        if (view.revealed[i]) tile('revealed_'+i,'seal',x+42,y-16,'✓');\n        if (choices.has(i)) target('guess_'+i,x,y,word,choices.get(i),112,48);\n      }\n      if (active && view.phase==='clue') textbox('placeholder','submit');\n      if (active && view.options.some(move=>move.pass)) control('pass',t('pass_label'),{pass:true});\n    } else if (mafia) {\n      if (view.your_role) role(t('role_'+view.your_role));\n      placeNames();\n      if (view.last_night_victim!=null) label('night',t('night_result',{name:names[view.last_night_victim]}),25,300,16);\n      if (view.last_day) {\n        const eliminated=view.last_day.eliminated;\n        const desc=eliminated==null?t('day_result_tie'):t('day_result_eliminated',\n          {name:names[eliminated],role:t('name_'+view.last_day.role)});\n        label('day',desc,25,330,16);\n      }\n      const history=view.investigations.slice(-5);\n      history.forEach((result,i)=>label('case_'+i,t('investigation_line',\n        {name:names[result.seat],result:t(result.mafia??result.is_mafia?'result_mafia':'result_not_mafia')}),\n        25,365+i*24,16,'#e5cd9a'));\n      if (active) for (const move of view.options) {\n        target('pick_'+move.pick,107+move.pick*143,202,names[move.pick],move,84,65);\n      }\n    } else if (spy) {\n      if (view.you_are_spy) role(t('you_are_spy'));\n      else if (view.your_location) role(t('your_location',{loc:view.your_location}));\n      placeNames();\n      view.hints.slice(-6).forEach((hint,i)=>label('hint_'+i,t('hint_line',\n        {name:names[hint.seat],word:hint.hint??hint.word}),25,287+i*28,16,'#ebd4a4'));\n      if (active && view.text_entry) textbox(view.phase==='hint'?'placeholder_hint':'placeholder_guess',\n        view.phase==='hint'?'submit_hint':'submit_guess');\n      if (active) for (const move of view.options) {\n        if (move.vote!==undefined) target('vote_'+move.vote,107+move.vote*143,202,names[move.vote],move,84,65);\n      }\n    } else {\n      if (view.your_seat>=0) role(t(view.you_are_spy?'your_role_spy':'your_role_resistance'));\n      placeNames();\n      label('mission',t('mission_label',{n:view.mission+1,size:view.mission_size,\n        results:view.results.map(x=>x?'✓':'×').join(' ')||'—'}),25,291,17,'#e5cd9a');\n      label('team',t('team_label',{names:view.team.map(i=>names[i]).join(' · ')||'—'}),25,329,17);\n      view.votes.forEach((vote,i)=>label('vote_'+i,t('vote_line',{name:names[vote.seat],\n        vote:t(vote.approve?'approve':'reject')}),25,371+i*24,16,'#bfdbd6'));\n      if (active) for (const move of view.options) {\n        if (move.pick!==undefined) target('pick_'+move.pick,107+move.pick*143,202,names[move.pick],move,84,65);\n        else if (move.approve!==undefined) {\n          const id=move.approve?'approve':'reject';\n          control(id,t(id),move);\n        } else if (move.card) control(move.card,t(move.card+'_card'),move);\n      }\n    }\n    const move=active?moves.get(event):null;\n    return {scene,local_state:{key,draft},...(move?{make_move:move}:{})};\n  },\n};\n"
+  }
+}

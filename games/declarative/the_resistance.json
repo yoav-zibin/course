@@ -1,0 +1,1758 @@
+{
+  "name": "The Resistance",
+  "description": "The Resistance: one of the four of you is a hidden spy. Propose mission teams, vote on them, and play success or fail cards in secret.",
+  "language": "en",
+  "allowed_player_counts": [
+    4
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Four players: three Resistance members and one secret Spy. There are up to five missions needing teams of 2, 2, 3, 3 and 3 members. The leader proposes a team one member at a time; everyone then votes to approve or reject it, and a strict majority approves. Five rejected proposals in a row fail the mission automatically. On an approved mission, each team member secretly plays a Success or Fail card; Resistance members may only play Success, the Spy may play either. One Fail card fails the mission. The Resistance wins by completing three missions; the Spy wins by wrecking three.",
+  "ui_instructions": "As leader, click names to build the team. Vote with Approve or Reject. On a mission, click Success, or Fail if you dare. Mission results stay on screen.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dave",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The leader starts proposing the first mission team.",
+        "expected_state": {
+          "draw": false,
+          "last_mission": null,
+          "leader": 0,
+          "mission": 0,
+          "mission_cards": [],
+          "over": false,
+          "phase": "propose",
+          "plies": 1,
+          "proposals_failed": 0,
+          "results": [],
+          "seat": 0,
+          "spy": 3,
+          "spy_won": false,
+          "team": [
+            0
+          ],
+          "votes": [],
+          "winner": null
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "draw": false,
+          "last_mission": null,
+          "leader": 0,
+          "mission": 0,
+          "mission_played": 0,
+          "mission_size": 2,
+          "options": [],
+          "over": false,
+          "phase": "propose",
+          "proposals_failed": 0,
+          "results": [],
+          "seat": 0,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "team": [
+            0
+          ],
+          "votes": [],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "last_mission": null,
+          "leader": 0,
+          "mission": 0,
+          "mission_played": 0,
+          "mission_size": 2,
+          "options": [],
+          "over": false,
+          "phase": "propose",
+          "proposals_failed": 0,
+          "results": [],
+          "seat": 0,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "team": [
+            0
+          ],
+          "votes": [],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#e53935\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#e53935\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#e53935\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#e53935\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "pick": 0
+        },
+        "name": "The first pick",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "last_mission": null,
+          "leader": 0,
+          "mission": 0,
+          "mission_cards": [],
+          "over": false,
+          "phase": "propose",
+          "plies": 0,
+          "proposals_failed": 0,
+          "results": [],
+          "seat": 0,
+          "spy": 3,
+          "spy_won": false,
+          "team": [],
+          "votes": [],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "last_mission": null,
+          "leader": 0,
+          "mission": 0,
+          "mission_played": 0,
+          "mission_size": 2,
+          "options": [],
+          "over": false,
+          "phase": "propose",
+          "proposals_failed": 0,
+          "results": [],
+          "seat": 0,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "team": [],
+          "votes": [],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "draw": false,
+          "last_mission": null,
+          "leader": 0,
+          "mission": 0,
+          "mission_played": 0,
+          "mission_size": 2,
+          "options": [],
+          "over": false,
+          "phase": "propose",
+          "proposals_failed": 0,
+          "results": [],
+          "seat": 0,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "team": [],
+          "votes": [],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 6,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dave",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The approved team plays its mission cards in secret.",
+        "expected_state": {
+          "draw": false,
+          "last_mission": null,
+          "leader": 0,
+          "mission": 0,
+          "mission_cards": [
+            {
+              "card": "success",
+              "seat": 0
+            }
+          ],
+          "over": false,
+          "phase": "mission",
+          "plies": 7,
+          "proposals_failed": 0,
+          "results": [],
+          "seat": 1,
+          "spy": 3,
+          "spy_won": false,
+          "team": [
+            0,
+            1
+          ],
+          "votes": [
+            {
+              "approve": true,
+              "seat": 0
+            },
+            {
+              "approve": true,
+              "seat": 1
+            },
+            {
+              "approve": true,
+              "seat": 2
+            },
+            {
+              "approve": true,
+              "seat": 3
+            }
+          ],
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "draw": false,
+          "last_mission": null,
+          "leader": 0,
+          "mission": 0,
+          "mission_played": 1,
+          "mission_size": 2,
+          "options": [],
+          "over": false,
+          "phase": "mission",
+          "proposals_failed": 0,
+          "results": [],
+          "seat": 1,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "team": [
+            0,
+            1
+          ],
+          "votes": [
+            {
+              "approve": true,
+              "seat": 0
+            },
+            {
+              "approve": true,
+              "seat": 1
+            },
+            {
+              "approve": true,
+              "seat": 2
+            },
+            {
+              "approve": true,
+              "seat": 3
+            }
+          ],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "last_mission": null,
+          "leader": 0,
+          "mission": 0,
+          "mission_played": 1,
+          "mission_size": 2,
+          "options": [],
+          "over": false,
+          "phase": "mission",
+          "proposals_failed": 0,
+          "results": [],
+          "seat": 1,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "team": [
+            0,
+            1
+          ],
+          "votes": [
+            {
+              "approve": true,
+              "seat": 0
+            },
+            {
+              "approve": true,
+              "seat": 1
+            },
+            {
+              "approve": true,
+              "seat": 2
+            },
+            {
+              "approve": true,
+              "seat": 3
+            }
+          ],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#e53935\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#e53935\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#e53935\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#e53935\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "card": "success"
+        },
+        "name": "A mission card",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "draw": false,
+          "last_mission": null,
+          "leader": 0,
+          "mission": 0,
+          "mission_cards": [],
+          "over": false,
+          "phase": "mission",
+          "plies": 6,
+          "proposals_failed": 0,
+          "results": [],
+          "seat": 0,
+          "spy": 3,
+          "spy_won": false,
+          "team": [
+            0,
+            1
+          ],
+          "votes": [
+            {
+              "approve": true,
+              "seat": 0
+            },
+            {
+              "approve": true,
+              "seat": 1
+            },
+            {
+              "approve": true,
+              "seat": 2
+            },
+            {
+              "approve": true,
+              "seat": 3
+            }
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "last_mission": null,
+          "leader": 0,
+          "mission": 0,
+          "mission_played": 0,
+          "mission_size": 2,
+          "options": [],
+          "over": false,
+          "phase": "mission",
+          "proposals_failed": 0,
+          "results": [],
+          "seat": 0,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "team": [
+            0,
+            1
+          ],
+          "votes": [
+            {
+              "approve": true,
+              "seat": 0
+            },
+            {
+              "approve": true,
+              "seat": 1
+            },
+            {
+              "approve": true,
+              "seat": 2
+            },
+            {
+              "approve": true,
+              "seat": 3
+            }
+          ],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "draw": false,
+          "last_mission": null,
+          "leader": 0,
+          "mission": 0,
+          "mission_played": 0,
+          "mission_size": 2,
+          "options": [],
+          "over": false,
+          "phase": "mission",
+          "proposals_failed": 0,
+          "results": [],
+          "seat": 0,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "team": [
+            0,
+            1
+          ],
+          "votes": [
+            {
+              "approve": true,
+              "seat": 0
+            },
+            {
+              "approve": true,
+              "seat": 1
+            },
+            {
+              "approve": true,
+              "seat": 2
+            },
+            {
+              "approve": true,
+              "seat": 3
+            }
+          ],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 25,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dave",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The last mission card decides the game.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0,
+          "u3": 0,
+          "u4": 0
+        },
+        "expected_state": {
+          "draw": false,
+          "last_mission": {
+            "fails": 0,
+            "rejected": false,
+            "team": [
+              0,
+              1,
+              2
+            ]
+          },
+          "leader": 2,
+          "mission": 2,
+          "mission_cards": [
+            {
+              "card": "success",
+              "seat": 0
+            },
+            {
+              "card": "success",
+              "seat": 1
+            },
+            {
+              "card": "success",
+              "seat": 2
+            }
+          ],
+          "over": true,
+          "phase": "mission",
+          "plies": 26,
+          "proposals_failed": 0,
+          "results": [
+            true,
+            true,
+            true
+          ],
+          "seat": 2,
+          "spy": 3,
+          "spy_won": false,
+          "team": [
+            0,
+            1,
+            2
+          ],
+          "votes": [
+            {
+              "approve": true,
+              "seat": 0
+            },
+            {
+              "approve": true,
+              "seat": 1
+            },
+            {
+              "approve": true,
+              "seat": 2
+            },
+            {
+              "approve": true,
+              "seat": 3
+            }
+          ],
+          "winner": null
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "draw": false,
+          "last_mission": {
+            "fails": 0,
+            "rejected": false,
+            "team": [
+              0,
+              1,
+              2
+            ]
+          },
+          "leader": 2,
+          "mission": 2,
+          "mission_played": 3,
+          "mission_size": 3,
+          "options": [],
+          "over": true,
+          "phase": "mission",
+          "proposals_failed": 0,
+          "results": [
+            true,
+            true,
+            true
+          ],
+          "seat": 2,
+          "spy": 3,
+          "spy_name": "Dave",
+          "spy_won": false,
+          "team": [
+            0,
+            1,
+            2
+          ],
+          "votes": [
+            {
+              "approve": true,
+              "seat": 0
+            },
+            {
+              "approve": true,
+              "seat": 1
+            },
+            {
+              "approve": true,
+              "seat": 2
+            },
+            {
+              "approve": true,
+              "seat": 3
+            }
+          ],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_seat": 2
+        },
+        "expected_view_of_other": {
+          "draw": false,
+          "last_mission": {
+            "fails": 0,
+            "rejected": false,
+            "team": [
+              0,
+              1,
+              2
+            ]
+          },
+          "leader": 2,
+          "mission": 2,
+          "mission_played": 3,
+          "mission_size": 3,
+          "options": [],
+          "over": true,
+          "phase": "mission",
+          "proposals_failed": 0,
+          "results": [
+            true,
+            true,
+            true
+          ],
+          "seat": 2,
+          "spy": 3,
+          "spy_name": "Dave",
+          "spy_won": false,
+          "team": [
+            0,
+            1,
+            2
+          ],
+          "votes": [
+            {
+              "approve": true,
+              "seat": 0
+            },
+            {
+              "approve": true,
+              "seat": 1
+            },
+            {
+              "approve": true,
+              "seat": 2
+            },
+            {
+              "approve": true,
+              "seat": 3
+            }
+          ],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": true,
+          "your_seat": 3
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#e53935\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#e53935\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"318\" r=\"11\" fill=\"#e53935\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"318\" r=\"11\" fill=\"#e53935\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "card": "success"
+        },
+        "name": "The deciding card",
+        "other_player_id": "u4",
+        "player_id": "u3",
+        "state": {
+          "draw": false,
+          "last_mission": {
+            "fails": 0,
+            "rejected": false,
+            "team": [
+              0,
+              1
+            ]
+          },
+          "leader": 2,
+          "mission": 2,
+          "mission_cards": [
+            {
+              "card": "success",
+              "seat": 0
+            },
+            {
+              "card": "success",
+              "seat": 1
+            }
+          ],
+          "over": false,
+          "phase": "mission",
+          "plies": 25,
+          "proposals_failed": 0,
+          "results": [
+            true,
+            true
+          ],
+          "seat": 2,
+          "spy": 3,
+          "spy_won": false,
+          "team": [
+            0,
+            1,
+            2
+          ],
+          "votes": [
+            {
+              "approve": true,
+              "seat": 0
+            },
+            {
+              "approve": true,
+              "seat": 1
+            },
+            {
+              "approve": true,
+              "seat": 2
+            },
+            {
+              "approve": true,
+              "seat": 3
+            }
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "draw": false,
+          "last_mission": {
+            "fails": 0,
+            "rejected": false,
+            "team": [
+              0,
+              1
+            ]
+          },
+          "leader": 2,
+          "mission": 2,
+          "mission_played": 2,
+          "mission_size": 3,
+          "options": [],
+          "over": false,
+          "phase": "mission",
+          "proposals_failed": 0,
+          "results": [
+            true,
+            true
+          ],
+          "seat": 2,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "team": [
+            0,
+            1,
+            2
+          ],
+          "votes": [
+            {
+              "approve": true,
+              "seat": 0
+            },
+            {
+              "approve": true,
+              "seat": 1
+            },
+            {
+              "approve": true,
+              "seat": 2
+            },
+            {
+              "approve": true,
+              "seat": 3
+            }
+          ],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": false,
+          "your_seat": 2
+        },
+        "view_of_other": {
+          "draw": false,
+          "last_mission": {
+            "fails": 0,
+            "rejected": false,
+            "team": [
+              0,
+              1
+            ]
+          },
+          "leader": 2,
+          "mission": 2,
+          "mission_played": 2,
+          "mission_size": 3,
+          "options": [],
+          "over": false,
+          "phase": "mission",
+          "proposals_failed": 0,
+          "results": [
+            true,
+            true
+          ],
+          "seat": 2,
+          "spy": null,
+          "spy_name": null,
+          "spy_won": false,
+          "team": [
+            0,
+            1,
+            2
+          ],
+          "votes": [
+            {
+              "approve": true,
+              "seat": 0
+            },
+            {
+              "approve": true,
+              "seat": 1
+            },
+            {
+              "approve": true,
+              "seat": 2
+            },
+            {
+              "approve": true,
+              "seat": 3
+            }
+          ],
+          "winner": null,
+          "winner_name": null,
+          "you_are_spy": true,
+          "your_seat": 3
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1",
+            "u2",
+            "u3"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "approve": {
+          "type": "boolean"
+        },
+        "card": {
+          "enum": [
+            "success",
+            "fail"
+          ]
+        },
+        "pick": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "draw": {
+          "type": "boolean"
+        },
+        "last_mission": {
+          "additionalProperties": false,
+          "properties": {
+            "fails": {
+              "maximum": 4,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rejected": {
+              "type": "boolean"
+            },
+            "team": {
+              "items": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 4,
+              "type": "array"
+            }
+          },
+          "required": [
+            "team",
+            "fails",
+            "rejected"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "leader": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mission": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mission_cards": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "card": {
+                "enum": [
+                  "success",
+                  "fail"
+                ]
+              },
+              "seat": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat",
+              "card"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "phase": {
+          "enum": [
+            "propose",
+            "vote",
+            "mission"
+          ]
+        },
+        "plies": {
+          "maximum": 400,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "proposals_failed": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "results": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "spy": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "spy_won": {
+          "type": "boolean"
+        },
+        "team": {
+          "items": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "votes": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "approve": {
+                "type": "boolean"
+              },
+              "seat": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat",
+              "approve"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "spy",
+        "leader",
+        "mission",
+        "proposals_failed",
+        "phase",
+        "team",
+        "votes",
+        "mission_cards",
+        "last_mission",
+        "results",
+        "seat",
+        "over",
+        "winner",
+        "spy_won",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "draw": {
+          "type": "boolean"
+        },
+        "last_mission": {
+          "additionalProperties": false,
+          "properties": {
+            "fails": {
+              "maximum": 4,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rejected": {
+              "type": "boolean"
+            },
+            "team": {
+              "items": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 4,
+              "type": "array"
+            }
+          },
+          "required": [
+            "team",
+            "fails",
+            "rejected"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "leader": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mission": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mission_played": {
+          "maximum": 4,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mission_size": {
+          "maximum": 4,
+          "minimum": 2,
+          "type": "integer"
+        },
+        "options": {
+          "maxItems": 0,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "phase": {
+          "enum": [
+            "propose",
+            "vote",
+            "mission"
+          ]
+        },
+        "proposals_failed": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "results": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "spy": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "spy_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "spy_won": {
+          "type": "boolean"
+        },
+        "team": {
+          "items": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "votes": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "approve": {
+                "type": "boolean"
+              },
+              "seat": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat",
+              "approve"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "winner_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "you_are_spy": {
+          "type": "boolean"
+        },
+        "your_seat": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "your_seat",
+        "seat",
+        "phase",
+        "you_are_spy",
+        "spy",
+        "leader",
+        "mission",
+        "mission_size",
+        "proposals_failed",
+        "team",
+        "votes",
+        "mission_played",
+        "last_mission",
+        "results",
+        "over",
+        "winner",
+        "winner_name",
+        "spy_name",
+        "spy_won",
+        "draw",
+        "options"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Watch who proposes whom, and who votes how: the cards are secret, the politics are not.</p>",
+    "text": "Four players: three Resistance members and one secret Spy. There are up to five missions needing teams of 2, 2, 3, 3 and 3 members. The leader proposes a team one member at a time; everyone then votes to approve or reject it, and a strict majority approves. Five rejected proposals in a row fail the mission automatically. On an approved mission, each team member secretly plays a Success or Fail card; Resistance members may only play Success, the Spy may play either. One Fail card fails the mission. The Resistance wins by completing three missions; the Spy wins by wrecking three."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#230f0f\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#ffebee\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#e53935\" opacity=\"0.55\"/><rect x=\"770\" y=\"480\" width=\"60\" height=\"300\"/><path d=\"M800 180 C 900 300 880 380 800 470 C 720 380 700 300 800 180 Z\" opacity=\"0.85\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#e53935\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#230f0f\"/><rect x=\"188\" y=\"120\" width=\"24\" height=\"110\"/><path d=\"M200 30 C 240 70 232 105 200 128 C 168 105 160 70 200 30 Z\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#e53935\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#e53935\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#e53935\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#e53935\"/></svg>"
+    }
+  ],
+  "server_code": "\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\n\nfunction settleTeam(teamSeats, ctx) {\n  const hs = activeHumans(ctx).filter((p) => teamSeats.includes(ctx.players.findIndex((q) => q.id === p.id)));\n  const out = {};\n  for (const p of activeHumans(ctx)) out[p.id] = 0;\n  if (!hs.length) return settle(null, ctx);\n  const base = Math.floor(ctx.pot / hs.length);\n  let rem = ctx.pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem -= 1; }\n  return out;\n}\n\nconst SIZES = [2, 2, 3, 3, 3];\nfunction stream(key) { let h = hashStr(key); return () => { h = (Math.imul(h, 1103515245) + 12345) >>> 0; return h; }; }\nfunction finishGame(s, ctx, spyWon) {\n  s.over = true;\n  s.spy_won = spyWon;\n  if (spyWon) { s.winner = s.spy; return { state: s, turn: null, payouts: settle(ctx.players[s.spy].id, ctx) }; }\n  const team = ctx.players.map((_, i) => i).filter((i) => i !== s.spy);\n  return { state: s, turn: null, payouts: settleTeam(team, ctx) };\n}\nfunction afterMission(s, ctx) {\n  const succ = s.results.filter(Boolean).length;\n  const fail = s.results.length - succ;\n  if (succ >= 3) return finishGame(s, ctx, false);\n  if (fail >= 3) return finishGame(s, ctx, true);\n  s.mission += 1;\n  s.proposals_failed = 0;\n  s.leader = (s.leader + 1) % ctx.players.length;\n  s.team = [];\n  s.phase = \"propose\";\n  s.seat = s.leader;\n  return { state: s, turn: [ctx.players[s.seat].id] };\n}\nconst game = {\n  newMatch(ctx) {\n    const spy = Math.floor(ctx.random()*ctx.players.length);\n    const state = { spy, leader: 0, mission: 0, proposals_failed: 0, phase: \"propose\", team: [],\n      votes: [], mission_cards: [], last_mission: null, results: [], seat: 0,\n      over: false, winner: null, spy_won: false, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const s = JSON.parse(JSON.stringify(state));\n    const n = ctx.players.length;\n    s.plies += 1;\n    if (s.phase === \"propose\") {\n      if (!Number.isInteger(move.pick) || move.pick < 0 || move.pick >= n || s.team.includes(move.pick)) throw new InvalidMove(\"that move is not allowed\");\n      s.team.push(move.pick);\n      if (s.team.length >= SIZES[s.mission]) { s.phase = \"vote\"; s.votes = []; s.seat = 0; }\n      return { state: s, turn: [ctx.players[s.seat].id] };\n    }\n    if (s.phase === \"vote\") {\n      if (typeof move.approve !== \"boolean\") throw new InvalidMove(\"that move is not allowed\");\n      s.votes.push({ seat, approve: move.approve });\n      if (s.votes.length >= n) {\n        const yes = s.votes.filter((v) => v.approve).length;\n        if (yes * 2 > n) { s.phase = \"mission\"; s.mission_cards = []; s.seat = s.team[0]; }\n        else {\n          s.proposals_failed += 1;\n          if (s.proposals_failed >= 5) {\n            s.results.push(false);\n            s.last_mission = { team: s.team, fails: 0, rejected: true };\n            return afterMission(s, ctx);\n          }\n          s.leader = (s.leader + 1) % n;\n          s.team = [];\n          s.phase = \"propose\";\n          s.seat = s.leader;\n        }\n        return { state: s, turn: [ctx.players[s.seat].id] };\n      }\n      s.seat = (seat + 1) % n;\n      return { state: s, turn: [ctx.players[s.seat].id] };\n    }\n    const isSpy = seat === s.spy;\n    if (move.card !== \"success\" && move.card !== \"fail\") throw new InvalidMove(\"that move is not allowed\");\n    if (!isSpy && move.card === \"fail\") throw new InvalidMove(\"that move is not allowed\");\n    s.mission_cards.push({ seat, card: move.card });\n    if (s.mission_cards.length >= s.team.length) {\n      const fails = s.mission_cards.filter((c) => c.card === \"fail\").length;\n      s.results.push(fails === 0);\n      s.last_mission = { team: s.team, fails, rejected: false };\n      return afterMission(s, ctx);\n    }\n    s.seat = s.team[s.mission_cards.length];\n    return { state: s, turn: [ctx.players[s.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.phase === \"propose\") {\n      const pool = ctx.players.map((_, i) => i).filter((i) => !state.team.includes(i));\n      const pick = state.team.length === 0 ? seat : pool[Math.floor(ctx.random() * pool.length)];\n      return { pick };\n    }\n    if (state.phase === \"vote\") return { approve: ctx.random() < 0.8 };\n    if (seat === state.spy) return { card: ctx.random() < 0.7 ? \"fail\" : \"success\" };\n    return { card: \"success\" };\n  },\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.phase === \"propose\") {\n      const pool = ctx.players.map((_, i) => i).filter((i) => !state.team.includes(i));\n      return { pick: pool[Math.floor(ctx.random() * pool.length)] };\n    }\n    if (state.phase === \"vote\") return { approve: ctx.random() < 0.5 };\n    if (seat === state.spy && ctx.random() < 0.5) return { card: \"fail\" };\n    return { card: \"success\" };\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const over = state.over;\n    return {\n      your_seat: seat,\n      seat: state.seat,\n      phase: state.phase,\n      you_are_spy: seat >= 0 ? seat === state.spy : false,\n      spy: over ? state.spy : null,\n      leader: state.leader,\n      mission: state.mission,\n      mission_size: SIZES[Math.min(state.mission, SIZES.length - 1)],\n      proposals_failed: state.proposals_failed,\n      team: state.team,\n      votes: state.votes,\n      mission_played: state.mission_cards.length,\n      last_mission: state.last_mission,\n      results: state.results,\n      over,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      spy_name: over ? ctx.players[state.spy].display_name : null,\n      spy_won: state.spy_won,\n      draw: state.draw,\n      options: [],\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.draw ? {kind:\"draw\"} : win(state.spy_won ? [state.spy] : roster.flatMap((_,i)=>i===state.spy?[]:[i]));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "المقاومة",
+      "short_description": "المقاومة: أحدكم الأربعة جاسوس مختبئ. اقترحوا فرق المهام وصوّتوا عليها والعبوا بطاقات النجاح أو الفشل سرًا.",
+      "game_logic_rules": "أربعة لاعبين: ثلاثة من المقاومة وجاسوس سري واحد. هناك حتى خمس مهام تحتاج فرقًا من 2 و2 و3 و3 و3 أعضاء. يقترح القائد فريقًا عضوًا فعضوًا؛ ثم يصوت الجميع على القبول أو الرفض، وتُقبل الأغلبية الصارمة. خمسة اقتراحات مرفوضة على التوالي تُفشل المهمة تلقائيًا. في المهمة المقبولة يلعب كل عضو سرًا بطاقة نجاح أو فشل؛ أعضاء المقاومة لا يستطيعون إلا النجاح، والجاسوس أيًا منهما. بطاقة فشل واحدة تُغرق المهمة. تفوز المقاومة بإكمال ثلاث مهام؛ ويفوز الجاسوس بتخريب ثلاث.",
+      "game_ui_rules": "بصفتك القائد، انقر الأسماء لبناء الفريق. صوّت بموافق أو رافض. في المهمة انقر نجاح، أو فشل إن جرؤت. تبقى نتائج المهام على الشاشة.",
+      "tutorial_strings": {
+        "How to play": "كيفية اللعب",
+        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "راقب من يقترح من، ومن يصوّت كيف: البطاقات سرية، والسياسة ليست كذلك."
+      },
+      "client_strings": {
+        "approve": "موافق",
+        "fail_card": "فشل",
+        "mission_label": "المهمة {n} تحتاج {size} أعضاء. النتائج حتى الآن: {results}",
+        "mission_turn": "العب بطاقة مهمتك.",
+        "propose_turn": "أيها القائد، اختر عضوًا في فريق المهمة.",
+        "reject": "رافض",
+        "resistance_wins": "تكمل المقاومة مهامها!",
+        "result_fail": "فشلت المهمة",
+        "result_success": "نجحت المهمة",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "spy_wins": "يدمّر الجاسوس، {name}، المقاومة!",
+        "success_card": "نجاح",
+        "team_label": "الفريق المقترح: {names}",
+        "title": "المقاومة",
+        "vote_line": "صوّت {name} بـ{vote}",
+        "vote_turn": "صوّت على هذا الفريق.",
+        "waiting": "{name} يلعب.",
+        "your_role_resistance": "أنت من المقاومة. أبق المهام نظيفة.",
+        "your_role_spy": "أنت الجاسوس. خرّب المهام.",
+        "board_draw": "تعادل",
+        "night_wait": "مرحلة الليل",
+        "name_mafia": "المافيا",
+        "name_detective": "المحقق",
+        "name_villager": "قروي"
+      }
+    },
+    "de": {
+      "display_name": "Der Widerstand",
+      "short_description": "Der Widerstand: Einer von euch vier ist ein heimlicher Spion. Stelle Missionsteams zusammen, stimme über sie ab und spielt verdeckt Erfolgs- oder Misserfolgskarten.",
+      "game_logic_rules": "Vier Spieler: drei Widerstandsmitglieder und ein geheimer Spion. Bis zu fünf Missionen brauchen Teams von 2, 2, 3, 3 und 3 Mitgliedern. Der Anführer schlägt ein Team Mitglied für Mitglied vor; dann stimmen alle über Zustimmung oder Ablehnung ab, und eine strikte Mehrheit stimmt zu. Fünf abgelehnte Vorschläge in Folge lassen die Mission automatisch scheitern. In einer angenommenen Mission spielt jedes Teammitglied verdeckt eine Erfolgs- oder Misserfolgskarte; Widerstandsmitglieder dürfen nur Erfolg spielen, der Spion beides. Eine Misserfolgskarte lässt die Mission scheitern. Der Widerstand gewinnt mit drei gelungenen Missionen; der Spion mit drei zerstörten.",
+      "game_ui_rules": "Als Anführer klicke Namen, um das Team zu bilden. Stimme mit Zustimmen oder Ablehnen. In einer Mission klicke Erfolg, oder Misserfolg, wenn du dich traust. Die Ergebnisse bleiben sichtbar.",
+      "tutorial_strings": {
+        "How to play": "So wird gespielt",
+        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "Achte darauf, wer wen vorschlägt und wer wie stimmt: Die Karten sind geheim, die Politik nicht."
+      },
+      "client_strings": {
+        "approve": "Zustimmen",
+        "fail_card": "Misserfolg",
+        "mission_label": "Mission {n} braucht {size} Mitglieder. Bisherige Ergebnisse: {results}",
+        "mission_turn": "Spiele deine Missionskarte.",
+        "propose_turn": "Anführer, wähle ein Mitglied für das Missionsteam.",
+        "reject": "Ablehnen",
+        "resistance_wins": "Der Widerstand erfüllt seine Missionen!",
+        "result_fail": "Mission gescheitert",
+        "result_success": "Mission erfolgreich",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "spy_wins": "Der Spion, {name}, zerschlägt den Widerstand!",
+        "success_card": "Erfolg",
+        "team_label": "Vorgeschlagenes Team: {names}",
+        "title": "Der Widerstand",
+        "vote_line": "{name} stimmte {vote}",
+        "vote_turn": "Stimme über dieses Team ab.",
+        "waiting": "{name} spielt.",
+        "your_role_resistance": "Du bist Widerstand. Halte die Missionen sauber.",
+        "your_role_spy": "Du bist der Spion. Sabotiere die Missionen.",
+        "board_draw": "Unentschieden",
+        "night_wait": "Nachtphase",
+        "name_mafia": "Mafia",
+        "name_detective": "Detektiv",
+        "name_villager": "Dorfbewohner"
+      }
+    },
+    "es": {
+      "display_name": "La Resistencia",
+      "short_description": "La Resistencia: uno de los cuatro es un espía oculto. Propón equipos de misión, votadlos y jugad cartas de éxito o fracaso en secreto.",
+      "game_logic_rules": "Cuatro jugadores: tres miembros de la Resistencia y un Espía secreto. Hay hasta cinco misiones que necesitan equipos de 2, 2, 3, 3 y 3 miembros. El líder propone un equipo miembro a miembro; luego todos votan aprobar o rechazar, y aprueba la mayoría estricta. Cinco propuestas rechazadas seguidas hacen fracasar la misión automáticamente. En una misión aprobada, cada miembro juega en secreto una carta de Éxito o Fracaso; los de la Resistencia solo pueden jugar Éxito, el Espía cualquiera de las dos. Una carta de Fracaso hunde la misión. La Resistencia gana completando tres misiones; el Espía, destrozando tres.",
+      "game_ui_rules": "Como líder, haz clic en nombres para formar el equipo. Vota con Aprobar o Rechazar. En una misión, haz clic en Éxito, o Fracaso si te atreves. Los resultados quedan en pantalla.",
+      "tutorial_strings": {
+        "How to play": "Cómo jugar",
+        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "Observa quién propone a quién y quién vota qué: las cartas son secretas, la política no."
+      },
+      "client_strings": {
+        "approve": "Aprobar",
+        "fail_card": "Fracaso",
+        "mission_label": "La misión {n} necesita {size} miembros. Resultados: {results}",
+        "mission_turn": "Juega tu carta de misión.",
+        "propose_turn": "Líder, elige un miembro del equipo.",
+        "reject": "Rechazar",
+        "resistance_wins": "¡La Resistencia completa sus misiones!",
+        "result_fail": "La misión fracasó",
+        "result_success": "La misión tuvo éxito",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida ha terminado",
+        "spy_wins": "¡El Espía, {name}, destroza la Resistencia!",
+        "success_card": "Éxito",
+        "team_label": "Equipo propuesto: {names}",
+        "title": "La Resistencia",
+        "vote_line": "{name} votó {vote}",
+        "vote_turn": "Vota sobre este equipo.",
+        "waiting": "{name} está jugando.",
+        "your_role_resistance": "Eres de la Resistencia. Mantén limpias las misiones.",
+        "your_role_spy": "Eres el Espía. Sabotea las misiones.",
+        "board_draw": "Empate",
+        "night_wait": "Fase nocturna",
+        "name_mafia": "Mafia",
+        "name_detective": "Detective",
+        "name_villager": "Aldeano"
+      }
+    },
+    "fr": {
+      "display_name": "La Résistance",
+      "short_description": "La Résistance : l'un de vous quatre est un espion caché. Proposez des équipes de mission, votez-les, et jouez des cartes réussite ou échec en secret.",
+      "game_logic_rules": "Quatre joueurs : trois membres de la Résistance et un Espion secret. Il y a jusqu'à cinq missions demandant des équipes de 2, 2, 3, 3 et 3 membres. Le chef propose une équipe membre par membre ; chacun vote ensuite pour approuver ou rejeter, et la majorité stricte approuve. Cinq propositions rejetées de suite font échouer la mission automatiquement. En mission approuvée, chaque membre joue secrètement une carte Réussite ou Échec ; les membres de la Résistance ne peuvent jouer que Réussite, l'Espion l'une ou l'autre. Une seule carte Échec fait échouer la mission. La Résistance gagne en réussissant trois missions ; l'Espion en en sabotant trois.",
+      "game_ui_rules": "En chef, cliquez des noms pour former l'équipe. Votez avec Approuver ou Rejeter. En mission, cliquez Réussite, ou Échec si vous osez. Les résultats restent affichés.",
+      "tutorial_strings": {
+        "How to play": "Comment jouer",
+        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "Surveillez qui propose qui, et qui vote quoi : les cartes sont secrètes, la politique non."
+      },
+      "client_strings": {
+        "approve": "Approuver",
+        "fail_card": "Échec",
+        "mission_label": "La mission {n} demande {size} membres. Résultats : {results}",
+        "mission_turn": "Jouez votre carte de mission.",
+        "propose_turn": "Chef, choisissez un membre de l'équipe.",
+        "reject": "Rejeter",
+        "resistance_wins": "La Résistance accomplit ses missions !",
+        "result_fail": "La mission a échoué",
+        "result_success": "La mission a réussi",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "spy_wins": "L'Espion, {name}, anéantit la Résistance !",
+        "success_card": "Réussite",
+        "team_label": "Équipe proposée : {names}",
+        "title": "La Résistance",
+        "vote_line": "{name} a voté {vote}",
+        "vote_turn": "Votez sur cette équipe.",
+        "waiting": "{name} joue.",
+        "your_role_resistance": "Vous êtes de la Résistance. Gardez les missions propres.",
+        "your_role_spy": "Vous êtes l'Espion. Sabotez les missions.",
+        "board_draw": "Match nul",
+        "night_wait": "Phase nocturne",
+        "name_mafia": "Mafia",
+        "name_detective": "Détective",
+        "name_villager": "Villageois"
+      }
+    },
+    "hi": {
+      "display_name": "प्रतिरोध",
+      "short_description": "प्रतिरोध: आप चारों में से एक छिपा हुआ जासूस है। मिशन टीमें प्रस्तावित करें, उन पर वोट दें और गुप्त रूप से सफलता या विफलता कार्ड खेलें।",
+      "game_logic_rules": "चार खिलाड़ी: तीन प्रतिरोध सदस्य और एक गुप्त जासूस। अधिकतम पाँच मिशन होते हैं जिनके लिए 2, 2, 3, 3 और 3 सदस्यों की टीमें चाहिए। लीडर एक-एक सदस्य करके टीम प्रस्तावित करता है; फिर सभी अनुमोदन या अस्वीकृति के लिए वोट देते हैं, और कठोर बहुमत अनुमोदन करता है। लगातार पाँच प्रस्ताव अस्वीकृत होने पर मिशन स्वतः विफल हो जाता है। अनुमोदित मिशन में हर सदस्य गुप्त रूप से सफलता या विफलता कार्ड खेलता है; प्रतिरोध सदस्य केवल सफलता खेल सकते हैं, जासूस कोई भी। एक विफलता कार्ड मिशन को डुबो देता है। प्रतिरोध तीन मिशन पूरे करके जीतता है; जासूस तीन बिगाड़कर।",
+      "game_ui_rules": "लीडर के रूप में टीम बनाने के लिए नामों पर क्लिक करें। मंज़ूर या अस्वीकार से वोट दें। मिशन में सफलता पर क्लिक करें, या हिम्मत हो तो विफलता पर। परिणाम स्क्रीन पर रहते हैं।",
+      "tutorial_strings": {
+        "How to play": "कैसे खेलें",
+        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "देखिए कौन किसे प्रस्तावित करता है और कौन कैसे वोट देता है: कार्ड गुप्त हैं, राजनीति नहीं।"
+      },
+      "client_strings": {
+        "approve": "मंज़ूर",
+        "fail_card": "विफलता",
+        "mission_label": "मिशन {n} को {size} सदस्य चाहिए। अब तक के परिणाम: {results}",
+        "mission_turn": "अपना मिशन कार्ड खेलें।",
+        "propose_turn": "लीडर, मिशन टीम का एक सदस्य चुनें।",
+        "reject": "अस्वीकार",
+        "resistance_wins": "प्रतिरोध अपने मिशन पूरे करता है!",
+        "result_fail": "मिशन विफल हुआ",
+        "result_success": "मिशन सफल हुआ",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमति नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "spy_wins": "जासूस, {name}, प्रतिरोध को तोड़ देता है!",
+        "success_card": "सफलता",
+        "team_label": "प्रस्तावित टीम: {names}",
+        "title": "प्रतिरोध",
+        "vote_line": "{name} ने {vote} वोट दिया",
+        "vote_turn": "इस टीम पर वोट दें।",
+        "waiting": "{name} खेल रहा है।",
+        "your_role_resistance": "आप प्रतिरोध से हैं। मिशन साफ रखें।",
+        "your_role_spy": "आप जासूस हैं। मिशनों में तोड़फोड़ करें।",
+        "board_draw": "बराबरी",
+        "night_wait": "रात का चरण",
+        "name_mafia": "माफ़िया",
+        "name_detective": "जासूस",
+        "name_villager": "गाँववाला"
+      }
+    },
+    "pt": {
+      "display_name": "A Resistência",
+      "short_description": "A Resistência: um dos quatro é um espião oculto. Proponha equipes de missão, vote nelas e jogue cartas de sucesso ou fracasso em segredo.",
+      "game_logic_rules": "Quatro jogadores: três membros da Resistência e um Espião secreto. Há até cinco missões que precisam de equipes de 2, 2, 3, 3 e 3 membros. O líder propõe uma equipe membro a membro; todos votam então para aprovar ou rejeitar, e a maioria estrita aprova. Cinco propostas rejeitadas seguidas fazem a missão fracassar automaticamente. Em uma missão aprovada, cada membro joga secretamente uma carta de Sucesso ou Fracasso; membros da Resistência só podem jogar Sucesso, o Espião qualquer uma. Uma carta de Fracasso afunda a missão. A Resistência vence completando três missões; o Espião, destruindo três.",
+      "game_ui_rules": "Como líder, clique nos nomes para montar a equipe. Vote com Aprovar ou Rejeitar. Em uma missão, clique em Sucesso, ou Fracasso se ousar. Os resultados ficam na tela.",
+      "tutorial_strings": {
+        "How to play": "Como jogar",
+        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "Observe quem propõe quem e quem vota como: as cartas são secretas, a política não."
+      },
+      "client_strings": {
+        "approve": "Aprovar",
+        "fail_card": "Fracasso",
+        "mission_label": "A missão {n} precisa de {size} membros. Resultados: {results}",
+        "mission_turn": "Jogue sua carta de missão.",
+        "propose_turn": "Líder, escolha um membro da equipe.",
+        "reject": "Rejeitar",
+        "resistance_wins": "A Resistência completa suas missões!",
+        "result_fail": "A missão fracassou",
+        "result_success": "A missão teve sucesso",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse lance não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "spy_wins": "O Espião, {name}, destrói a Resistência!",
+        "success_card": "Sucesso",
+        "team_label": "Equipe proposta: {names}",
+        "title": "A Resistência",
+        "vote_line": "{name} votou {vote}",
+        "vote_turn": "Vote nesta equipe.",
+        "waiting": "{name} está jogando.",
+        "your_role_resistance": "Você é da Resistência. Mantenha as missões limpas.",
+        "your_role_spy": "Você é o Espião. Sabote as missões.",
+        "board_draw": "Empate",
+        "night_wait": "Fase noturna",
+        "name_mafia": "Máfia",
+        "name_detective": "Detetive",
+        "name_villager": "Aldeão"
+      }
+    },
+    "zh": {
+      "display_name": "抵抗组织",
+      "short_description": "抵抗组织：你们四人中有一名隐藏的间谍。提议任务队伍、投票表决，并秘密打出成功或失败牌。",
+      "game_logic_rules": "四名玩家：三名抵抗组织成员和一名秘密间谍。最多进行五次任务，队伍人数依次为 2、2、3、3、3。队长逐个提议队员；然后所有人投票批准或否决，严格多数才批准。连续五次提议被否决，该次任务自动失败。任务获批后，每名队员秘密打出一张成功或失败牌；抵抗成员只能打成功牌，间谍两者都可。只要有一张失败牌，任务即失败。抵抗组织完成三次任务获胜；间谍破坏三次任务获胜。",
+      "game_ui_rules": "作为队长，点击名字组建队伍。用批准或否决投票。执行任务时点击成功；若你敢，也可以点击失败。任务结果会留在屏幕上。",
+      "tutorial_strings": {
+        "How to play": "玩法",
+        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "注意谁提议谁、谁如何投票：牌是秘密的，人心不是。"
+      },
+      "client_strings": {
+        "approve": "批准",
+        "fail_card": "失败",
+        "mission_label": "任务 {n} 需要 {size} 名成员。目前结果：{results}",
+        "mission_turn": "打出你的任务牌。",
+        "propose_turn": "队长，选择一名任务队员。",
+        "reject": "否决",
+        "resistance_wins": "抵抗组织完成了任务！",
+        "result_fail": "任务失败",
+        "result_success": "任务成功",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "这一步不允许",
+        "server_the_game_is_over": "游戏已结束",
+        "spy_wins": "间谍 {name} 摧毁了抵抗组织！",
+        "success_card": "成功",
+        "team_label": "提议的队伍：{names}",
+        "title": "抵抗组织",
+        "vote_line": "{name} 投了 {vote}",
+        "vote_turn": "对这个队伍投票。",
+        "waiting": "{name} 正在行动。",
+        "your_role_resistance": "你是抵抗组织成员，让任务保持干净。",
+        "your_role_spy": "你是间谍，去破坏任务。",
+        "board_draw": "平局",
+        "night_wait": "夜晚阶段",
+        "name_mafia": "黑手党",
+        "name_detective": "侦探",
+        "name_villager": "村民"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-the_resistance",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 642,
+      "height": 528
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 642,
+        "height": 528,
+        "color": "#2c3d4d",
+        "line_color": "#5d7890"
+      },
+      {
+        "id": "field",
+        "kind": "zone",
+        "x": 13,
+        "y": 143,
+        "width": 616,
+        "height": 120,
+        "color": "#394f60",
+        "line_color": "#657c8c"
+      }
+    ],
+    "piece_types": {
+      "badge": {
+        "shape": "circle",
+        "width": 64,
+        "height": 64,
+        "color": "#a4c7c0",
+        "font_size": 38,
+        "text_color": "#283e43"
+      },
+      "selected": {
+        "shape": "circle",
+        "width": 64,
+        "height": 64,
+        "color": "#edca8a",
+        "font_size": 38,
+        "text_color": "#3c3b41"
+      },
+      "dim": {
+        "shape": "circle",
+        "width": 64,
+        "height": 64,
+        "color": "#74838a",
+        "font_size": 38,
+        "text_color": "#293e43"
+      },
+      "seal": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24,
+        "color": "#e6dfa7",
+        "font_size": 14,
+        "text_color": "#243d43"
+      },
+      "word": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#ddd2be",
+        "font_size": 15,
+        "text_color": "#253a46"
+      },
+      "word_0": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#e5a096",
+        "font_size": 15,
+        "text_color": "#253a46"
+      },
+      "word_1": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#a3c8df",
+        "font_size": 15,
+        "text_color": "#253a46"
+      },
+      "word_2": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#c7c0aa",
+        "font_size": 15,
+        "text_color": "#253a46"
+      },
+      "word_3": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#8396a4",
+        "font_size": 15,
+        "text_color": "#253a46"
+      }
+    },
+    "strings": {
+      "your_role_resistance": "You are Resistance. Keep the missions clean.",
+      "your_role_spy": "You are the Spy. Sabotage the missions.",
+      "propose_turn": "Leader, pick a mission team member.",
+      "vote_turn": "Vote on this team.",
+      "mission_turn": "Play your mission card.",
+      "waiting": "{name} is playing.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "success_card": "Success",
+      "fail_card": "Fail",
+      "team_label": "Proposed team: {names}",
+      "mission_label": "Mission {n} needs {size} members. Results so far: {results}",
+      "vote_line": "{name} voted {vote}",
+      "result_success": "Mission succeeded",
+      "result_fail": "Mission failed",
+      "spy_wins": "The Spy, {name}, wrecks the Resistance!",
+      "resistance_wins": "The Resistance completes its missions!",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "title": "The Resistance",
+      "board_draw": "Draw",
+      "night_wait": "Night phase",
+      "name_mafia": "Mafia",
+      "name_detective": "Detective",
+      "name_villager": "Villager"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"resistance\"};\nconst WORDS = {\"your_role_resistance\": \"You are Resistance. Keep the missions clean.\", \"your_role_spy\": \"You are the Spy. Sabotage the missions.\", \"propose_turn\": \"Leader, pick a mission team member.\", \"vote_turn\": \"Vote on this team.\", \"mission_turn\": \"Play your mission card.\", \"waiting\": \"{name} is playing.\", \"approve\": \"Approve\", \"reject\": \"Reject\", \"success_card\": \"Success\", \"fail_card\": \"Fail\", \"team_label\": \"Proposed team: {names}\", \"mission_label\": \"Mission {n} needs {size} members. Results so far: {results}\", \"vote_line\": \"{name} voted {vote}\", \"result_success\": \"Mission succeeded\", \"result_fail\": \"Mission failed\", \"spy_wins\": \"The Spy, {name}, wrecks the Resistance!\", \"resistance_wins\": \"The Resistance completes its missions!\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"title\": \"The Resistance\", \"board_draw\": \"Draw\", \"night_wait\": \"Night phase\", \"name_mafia\": \"Mafia\", \"name_detective\": \"Detective\", \"name_villager\": \"Villager\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const input = message.event;\n    const event = input?.type === 'tap' ? input.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const code = mode === 'codenames';\n    const mafia = mode === 'mafia';\n    const spy = mode === 'spyfall';\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat + ':' + view.phase;\n    let draft = active && key === previous?.key ? previous.draft : '';\n    const field = code ? 'clue_text' : view.phase === 'hint' ? 'hint' : 'guess_location';\n    if (input?.type === 'change' && input.id === field && active) draft=String(input.value).slice(0,code?30:40);\n    const w={...WORDS,...state.strings};\n    const t=(key,args={})=>w[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names=state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene={labels:[],pieces:[],targets:[],controls:[]};\n    const moves=new Map();\n    const label=(id,text,x,y,font_size,color='#f1e9de')=>scene.labels.push({id,text,x,y,font_size,color});\n    const tile=(id,type,x,y,text)=>scene.pieces.push({id,type,board:'main',position:{x,y},text});\n    const target=(id,x,y,aria_label,move,width=100,height=55)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#f7d99358',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      moves.set(id,move);\n    };\n    const control=(id,label,move,disabled=false)=>{\n      scene.controls.push({id,label,kind:'button',disabled});\n      if (!disabled) moves.set(id,move);\n    };\n    const textbox=(caption,submit)=>{\n      scene.controls.push({id:field,kind:'text',label:t(caption),value:draft});\n      control('submit',t(submit),{[field]:draft.trim()},!draft.trim());\n    };\n    const team=n=>t(n===0?'team_red':'team_blue');\n    const role=(n,sty)=>label('role',n,25,94,17,sty ?? '#f3d38e');\n    const placeNames=()=>names.forEach((name,i)=>{\n      const x=107+i*143,y=202;\n      tile('seat_'+i,mafia && !view.alive[i]?'dim':i===view.seat?'selected':'badge',x,y,String(i+1));\n      label('name_'+i,name,x-53,y+40,15);\n    });\n    label('title',t('title'),25,18,32);\n    let status;\n    if (over) {\n      if (view.draw) status=t('board_draw');\n      else if (code) status=t('won_line',{team:team(view.winner_team)});\n      else if (mafia) status=t(view.mafia_won?'mafia_wins':'village_wins',{name:view.mafia_name});\n      else status=t(view.spy_won?'spy_wins':spy?'group_wins':'resistance_wins',{name:view.spy_name ?? names[view.spy]});\n    } else {\n      if (code) status=active?t(view.phase==='clue'?'clue_turn':'guess_turn'):t('waiting',{name:names[view.seat]});\n      else if (mafia) status=active?t(view.phase+'_turn'):view.phase.startsWith('night')?t('night_wait'):t('waiting',{name:names[view.seat]});\n      else if (spy) status=t(active?view.phase+'_turn':'waiting_'+view.phase,{name:names[view.seat]});\n      else status=active?t(view.phase+'_turn'):t('waiting',{name:names[view.seat]});\n    }\n    label('status',status,25,61,17,'#bfdbd6');\n    if (code) {\n      if (view.your_team!=null) role(t('your_team',{team:team(view.your_team)})+' · '+\n        t(view.you_are_spymaster?'role_spymaster':'role_operative'));\n      label('remaining',t('remaining_label',{red:view.remaining[0],blue:view.remaining[1]}),25,126,17);\n      if (view.clue) label('clue',t('clue_line',{word:view.clue.word,count:view.clue.count}),25,156,20,'#f3d38e');\n      const choices=new Map((active?view.options:[]).filter(m=>m.guess!==undefined).map(m=>[m.guess,m]));\n      for (const [i,word] of view.words.entries()) {\n        const x=75+(i%5)*123,y=225+Math.floor(i/5)*65;\n        const color=(view.key??view.key_masked)?.[i];\n        tile('word_'+i,color==null?'word':'word_'+color,x,y,word);\n        if (view.revealed[i]) tile('revealed_'+i,'seal',x+42,y-16,'✓');\n        if (choices.has(i)) target('guess_'+i,x,y,word,choices.get(i),112,48);\n      }\n      if (active && view.phase==='clue') textbox('placeholder','submit');\n      if (active && view.options.some(move=>move.pass)) control('pass',t('pass_label'),{pass:true});\n    } else if (mafia) {\n      if (view.your_role) role(t('role_'+view.your_role));\n      placeNames();\n      if (view.last_night_victim!=null) label('night',t('night_result',{name:names[view.last_night_victim]}),25,300,16);\n      if (view.last_day) {\n        const eliminated=view.last_day.eliminated;\n        const desc=eliminated==null?t('day_result_tie'):t('day_result_eliminated',\n          {name:names[eliminated],role:t('name_'+view.last_day.role)});\n        label('day',desc,25,330,16);\n      }\n      const history=view.investigations.slice(-5);\n      history.forEach((result,i)=>label('case_'+i,t('investigation_line',\n        {name:names[result.seat],result:t(result.mafia??result.is_mafia?'result_mafia':'result_not_mafia')}),\n        25,365+i*24,16,'#e5cd9a'));\n      if (active) for (const move of view.options) {\n        target('pick_'+move.pick,107+move.pick*143,202,names[move.pick],move,84,65);\n      }\n    } else if (spy) {\n      if (view.you_are_spy) role(t('you_are_spy'));\n      else if (view.your_location) role(t('your_location',{loc:view.your_location}));\n      placeNames();\n      view.hints.slice(-6).forEach((hint,i)=>label('hint_'+i,t('hint_line',\n        {name:names[hint.seat],word:hint.hint??hint.word}),25,287+i*28,16,'#ebd4a4'));\n      if (active && view.text_entry) textbox(view.phase==='hint'?'placeholder_hint':'placeholder_guess',\n        view.phase==='hint'?'submit_hint':'submit_guess');\n      if (active) for (const move of view.options) {\n        if (move.vote!==undefined) target('vote_'+move.vote,107+move.vote*143,202,names[move.vote],move,84,65);\n      }\n    } else {\n      if (view.your_seat>=0) role(t(view.you_are_spy?'your_role_spy':'your_role_resistance'));\n      placeNames();\n      label('mission',t('mission_label',{n:view.mission+1,size:view.mission_size,\n        results:view.results.map(x=>x?'✓':'×').join(' ')||'—'}),25,291,17,'#e5cd9a');\n      label('team',t('team_label',{names:view.team.map(i=>names[i]).join(' · ')||'—'}),25,329,17);\n      view.votes.forEach((vote,i)=>label('vote_'+i,t('vote_line',{name:names[vote.seat],\n        vote:t(vote.approve?'approve':'reject')}),25,371+i*24,16,'#bfdbd6'));\n      if (active) for (const move of view.options) {\n        if (move.pick!==undefined) target('pick_'+move.pick,107+move.pick*143,202,names[move.pick],move,84,65);\n        else if (move.approve!==undefined) {\n          const id=move.approve?'approve':'reject';\n          control(id,t(id),move);\n        } else if (move.card) control(move.card,t(move.card+'_card'),move);\n      }\n    }\n    const move=active?moves.get(event):null;\n    return {scene,local_state:{key,draft},...(move?{make_move:move}:{})};\n  },\n};\n"
+  }
+}

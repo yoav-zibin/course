@@ -1,0 +1,1610 @@
+{
+  "name": "Mafia",
+  "description": "Mafia: a four-player village with one mafia, one detective and two villagers. Night kills, secret investigations, and a daily vote.",
+  "language": "en",
+  "allowed_player_counts": [
+    4
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Roles are dealt in secret: one Mafia, one Detective and two Villagers. Each night the Mafia secretly chooses a victim, then the Detective secretly investigates one player and learns whether they are the Mafia. The victim is announced at dawn and leaves the game. Each day the living players vote in turn to eliminate one suspect; a unique plurality is eliminated and their role is revealed, while a tie eliminates nobody. The village wins by voting the Mafia out; the Mafia wins by surviving until they are at least half of the living players. Eliminated players watch but no longer act.",
+  "ui_instructions": "At night or by day, click the name of your target. Your role, and the detective's investigation results, appear only in your own view.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dave",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Night falls; the mafia secretly chooses a victim.",
+        "expected_state": {
+          "alive": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [],
+          "last_day": null,
+          "last_night_victim": null,
+          "mafia_won": false,
+          "over": false,
+          "phase": "night_detective",
+          "plies": 1,
+          "roles": [
+            "mafia",
+            "villager",
+            "villager",
+            "detective"
+          ],
+          "seat": 3,
+          "to_act": [
+            3
+          ],
+          "victim": 1,
+          "votes": [],
+          "winner": null
+        },
+        "expected_turn": [
+          "u4"
+        ],
+        "expected_view_of_mover": {
+          "alive": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [],
+          "last_day": null,
+          "last_night_victim": null,
+          "mafia_name": null,
+          "mafia_seat": null,
+          "mafia_won": false,
+          "options": [],
+          "over": false,
+          "phase": "night_detective",
+          "roles": null,
+          "seat": 3,
+          "votes": [],
+          "winner": null,
+          "your_role": "mafia",
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "alive": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [],
+          "last_day": null,
+          "last_night_victim": null,
+          "mafia_name": null,
+          "mafia_seat": null,
+          "mafia_won": false,
+          "options": [],
+          "over": false,
+          "phase": "night_detective",
+          "roles": null,
+          "seat": 3,
+          "votes": [],
+          "winner": null,
+          "your_role": "villager",
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "pick": 1
+        },
+        "name": "The first night",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "alive": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [],
+          "last_day": null,
+          "last_night_victim": null,
+          "mafia_won": false,
+          "over": false,
+          "phase": "night_mafia",
+          "plies": 0,
+          "roles": [
+            "mafia",
+            "villager",
+            "villager",
+            "detective"
+          ],
+          "seat": 0,
+          "to_act": [
+            0
+          ],
+          "victim": null,
+          "votes": [],
+          "winner": null
+        },
+        "view_of_mover": {
+          "alive": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [],
+          "last_day": null,
+          "last_night_victim": null,
+          "mafia_name": null,
+          "mafia_seat": null,
+          "mafia_won": false,
+          "options": [],
+          "over": false,
+          "phase": "night_mafia",
+          "roles": null,
+          "seat": 0,
+          "votes": [],
+          "winner": null,
+          "your_role": "mafia",
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "alive": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [],
+          "last_day": null,
+          "last_night_victim": null,
+          "mafia_name": null,
+          "mafia_seat": null,
+          "mafia_won": false,
+          "options": [],
+          "over": false,
+          "phase": "night_mafia",
+          "roles": null,
+          "seat": 0,
+          "votes": [],
+          "winner": null,
+          "your_role": "villager",
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 2,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dave",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Day breaks; the village votes on a suspect.",
+        "expected_state": {
+          "alive": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [
+            {
+              "is_mafia": true,
+              "seat": 0
+            }
+          ],
+          "last_day": null,
+          "last_night_victim": 1,
+          "mafia_won": false,
+          "over": false,
+          "phase": "day",
+          "plies": 3,
+          "roles": [
+            "mafia",
+            "villager",
+            "villager",
+            "detective"
+          ],
+          "seat": 2,
+          "to_act": [
+            2,
+            3
+          ],
+          "victim": null,
+          "votes": [
+            {
+              "pick": 2,
+              "seat": 0
+            }
+          ],
+          "winner": null
+        },
+        "expected_turn": [
+          "u3"
+        ],
+        "expected_view_of_mover": {
+          "alive": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [],
+          "last_day": null,
+          "last_night_victim": 1,
+          "mafia_name": null,
+          "mafia_seat": null,
+          "mafia_won": false,
+          "options": [],
+          "over": false,
+          "phase": "day",
+          "roles": null,
+          "seat": 2,
+          "votes": [
+            {
+              "pick": 2,
+              "seat": 0
+            }
+          ],
+          "winner": null,
+          "your_role": "mafia",
+          "your_seat": 0
+        },
+        "expected_view_of_other": {
+          "alive": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [],
+          "last_day": null,
+          "last_night_victim": 1,
+          "mafia_name": null,
+          "mafia_seat": null,
+          "mafia_won": false,
+          "options": [],
+          "over": false,
+          "phase": "day",
+          "roles": null,
+          "seat": 2,
+          "votes": [
+            {
+              "pick": 2,
+              "seat": 0
+            }
+          ],
+          "winner": null,
+          "your_role": "villager",
+          "your_seat": 1
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "pick": 2
+        },
+        "name": "The first day vote",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "alive": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [
+            {
+              "is_mafia": true,
+              "seat": 0
+            }
+          ],
+          "last_day": null,
+          "last_night_victim": 1,
+          "mafia_won": false,
+          "over": false,
+          "phase": "day",
+          "plies": 2,
+          "roles": [
+            "mafia",
+            "villager",
+            "villager",
+            "detective"
+          ],
+          "seat": 0,
+          "to_act": [
+            0,
+            2,
+            3
+          ],
+          "victim": null,
+          "votes": [],
+          "winner": null
+        },
+        "view_of_mover": {
+          "alive": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [],
+          "last_day": null,
+          "last_night_victim": 1,
+          "mafia_name": null,
+          "mafia_seat": null,
+          "mafia_won": false,
+          "options": [],
+          "over": false,
+          "phase": "day",
+          "roles": null,
+          "seat": 0,
+          "votes": [],
+          "winner": null,
+          "your_role": "mafia",
+          "your_seat": 0
+        },
+        "view_of_other": {
+          "alive": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [],
+          "last_day": null,
+          "last_night_victim": 1,
+          "mafia_name": null,
+          "mafia_seat": null,
+          "mafia_won": false,
+          "options": [],
+          "over": false,
+          "phase": "day",
+          "roles": null,
+          "seat": 0,
+          "votes": [],
+          "winner": null,
+          "your_role": "villager",
+          "your_seat": 1
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 4,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dave",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "The final vote settles the village's fate.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 0,
+          "u3": 0,
+          "u4": 0
+        },
+        "expected_state": {
+          "alive": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [
+            {
+              "is_mafia": true,
+              "seat": 0
+            }
+          ],
+          "last_day": {
+            "eliminated": 0,
+            "role": "mafia"
+          },
+          "last_night_victim": 1,
+          "mafia_won": false,
+          "over": true,
+          "phase": "day",
+          "plies": 5,
+          "roles": [
+            "mafia",
+            "villager",
+            "villager",
+            "detective"
+          ],
+          "seat": 3,
+          "to_act": [],
+          "victim": null,
+          "votes": [
+            {
+              "pick": 2,
+              "seat": 0
+            },
+            {
+              "pick": 0,
+              "seat": 2
+            },
+            {
+              "pick": 0,
+              "seat": 3
+            }
+          ],
+          "winner": null
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "alive": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [
+            {
+              "is_mafia": true,
+              "seat": 0
+            }
+          ],
+          "last_day": {
+            "eliminated": 0,
+            "role": "mafia"
+          },
+          "last_night_victim": 1,
+          "mafia_name": "Alice",
+          "mafia_seat": 0,
+          "mafia_won": false,
+          "options": [],
+          "over": true,
+          "phase": "day",
+          "roles": [
+            "mafia",
+            "villager",
+            "villager",
+            "detective"
+          ],
+          "seat": 3,
+          "votes": [
+            {
+              "pick": 2,
+              "seat": 0
+            },
+            {
+              "pick": 0,
+              "seat": 2
+            },
+            {
+              "pick": 0,
+              "seat": 3
+            }
+          ],
+          "winner": null,
+          "your_role": "detective",
+          "your_seat": 3
+        },
+        "expected_view_of_other": {
+          "alive": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [],
+          "last_day": {
+            "eliminated": 0,
+            "role": "mafia"
+          },
+          "last_night_victim": 1,
+          "mafia_name": "Alice",
+          "mafia_seat": 0,
+          "mafia_won": false,
+          "options": [],
+          "over": true,
+          "phase": "day",
+          "roles": [
+            "mafia",
+            "villager",
+            "villager",
+            "detective"
+          ],
+          "seat": 3,
+          "votes": [
+            {
+              "pick": 2,
+              "seat": 0
+            },
+            {
+              "pick": 0,
+              "seat": 2
+            },
+            {
+              "pick": 0,
+              "seat": 3
+            }
+          ],
+          "winner": null,
+          "your_role": "mafia",
+          "your_seat": 0
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
+          },
+          {
+            "caption": "Before: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
+          },
+          {
+            "caption": "After: other viewer",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "pick": 0
+        },
+        "name": "The deciding vote",
+        "other_player_id": "u1",
+        "player_id": "u4",
+        "state": {
+          "alive": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [
+            {
+              "is_mafia": true,
+              "seat": 0
+            }
+          ],
+          "last_day": null,
+          "last_night_victim": 1,
+          "mafia_won": false,
+          "over": false,
+          "phase": "day",
+          "plies": 4,
+          "roles": [
+            "mafia",
+            "villager",
+            "villager",
+            "detective"
+          ],
+          "seat": 3,
+          "to_act": [
+            3
+          ],
+          "victim": null,
+          "votes": [
+            {
+              "pick": 2,
+              "seat": 0
+            },
+            {
+              "pick": 0,
+              "seat": 2
+            }
+          ],
+          "winner": null
+        },
+        "view_of_mover": {
+          "alive": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [
+            {
+              "is_mafia": true,
+              "seat": 0
+            }
+          ],
+          "last_day": null,
+          "last_night_victim": 1,
+          "mafia_name": null,
+          "mafia_seat": null,
+          "mafia_won": false,
+          "options": [],
+          "over": false,
+          "phase": "day",
+          "roles": null,
+          "seat": 3,
+          "votes": [
+            {
+              "pick": 2,
+              "seat": 0
+            },
+            {
+              "pick": 0,
+              "seat": 2
+            }
+          ],
+          "winner": null,
+          "your_role": "detective",
+          "your_seat": 3
+        },
+        "view_of_other": {
+          "alive": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "draw": false,
+          "investigations": [],
+          "last_day": null,
+          "last_night_victim": 1,
+          "mafia_name": null,
+          "mafia_seat": null,
+          "mafia_won": false,
+          "options": [],
+          "over": false,
+          "phase": "day",
+          "roles": null,
+          "seat": 3,
+          "votes": [
+            {
+              "pick": 2,
+              "seat": 0
+            },
+            {
+              "pick": 0,
+              "seat": 2
+            }
+          ],
+          "winner": null,
+          "your_role": "mafia",
+          "your_seat": 0
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u2",
+            "u3",
+            "u4"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "pick": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "alive": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "investigations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "is_mafia": {
+                "type": "boolean"
+              },
+              "seat": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat",
+              "is_mafia"
+            ],
+            "type": "object"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "last_day": {
+          "additionalProperties": false,
+          "properties": {
+            "eliminated": {
+              "maximum": 3,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "role": {
+              "maxLength": 10,
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "eliminated",
+            "role"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "last_night_victim": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "mafia_won": {
+          "type": "boolean"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "phase": {
+          "enum": [
+            "night_mafia",
+            "night_detective",
+            "day"
+          ]
+        },
+        "plies": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "roles": {
+          "items": {
+            "enum": [
+              "mafia",
+              "detective",
+              "villager"
+            ]
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "to_act": {
+          "items": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "victim": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "votes": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pick": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "seat": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat",
+              "pick"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "roles",
+        "alive",
+        "phase",
+        "to_act",
+        "victim",
+        "votes",
+        "investigations",
+        "last_night_victim",
+        "last_day",
+        "seat",
+        "over",
+        "winner",
+        "mafia_won",
+        "draw",
+        "plies"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "alive": {
+          "items": {
+            "type": "boolean"
+          },
+          "type": "array"
+        },
+        "draw": {
+          "type": "boolean"
+        },
+        "investigations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "is_mafia": {
+                "type": "boolean"
+              },
+              "seat": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat",
+              "is_mafia"
+            ],
+            "type": "object"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "last_day": {
+          "additionalProperties": false,
+          "properties": {
+            "eliminated": {
+              "maximum": 3,
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "role": {
+              "maxLength": 10,
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "eliminated",
+            "role"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "last_night_victim": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "mafia_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mafia_seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "mafia_won": {
+          "type": "boolean"
+        },
+        "options": {
+          "maxItems": 0,
+          "type": "array"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "phase": {
+          "enum": [
+            "night_mafia",
+            "night_detective",
+            "day"
+          ]
+        },
+        "roles": {
+          "items": {
+            "enum": [
+              "mafia",
+              "detective",
+              "villager"
+            ]
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "seat": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "votes": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pick": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "seat": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat",
+              "pick"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "winner": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "your_role": {
+          "maxLength": 10,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "your_seat": {
+          "maximum": 3,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "your_seat",
+        "seat",
+        "phase",
+        "your_role",
+        "roles",
+        "alive",
+        "votes",
+        "investigations",
+        "last_night_victim",
+        "last_day",
+        "over",
+        "winner",
+        "mafia_seat",
+        "mafia_name",
+        "mafia_won",
+        "draw",
+        "options"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Detectives: share what you know with care. Mafia: vote like an innocent.</p>",
+    "text": "Roles are dealt in secret: one Mafia, one Detective and two Villagers. Each night the Mafia secretly chooses a victim, then the Detective secretly investigates one player and learns whether they are the Mafia. The victim is announced at dawn and leaves the game. Each day the living players vote in turn to eliminate one suspect; a unique plurality is eliminated and their role is revealed, while a tie eliminates nobody. The village wins by voting the Mafia out; the Mafia wins by surviving until they are at least half of the living players. Eliminated players watch but no longer act."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#0d1021\"/><circle cx=\"800\" cy=\"450\" r=\"330\" fill=\"#e8eaf6\" opacity=\"0.25\"/><circle cx=\"800\" cy=\"450\" r=\"215\" fill=\"#5c6bc0\" opacity=\"0.55\"/><polygon points=\"800,180 885,380 1095,390 930,520 985,725 800,605 615,725 670,520 505,390 715,380\" opacity=\"0.8\"/></svg>"
+    },
+    {
+      "caption": "The board at the start",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/></svg>"
+    },
+    {
+      "caption": "The board in the middle of a match",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
+    },
+    {
+      "caption": "The board near the end",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
+    }
+  ],
+  "server_code": "\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\n\nfunction settleTeam(teamSeats, ctx) {\n  const hs = activeHumans(ctx).filter((p) => teamSeats.includes(ctx.players.findIndex((q) => q.id === p.id)));\n  const out = {};\n  for (const p of activeHumans(ctx)) out[p.id] = 0;\n  if (!hs.length) return settle(null, ctx);\n  const base = Math.floor(ctx.pot / hs.length);\n  let rem = ctx.pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem -= 1; }\n  return out;\n}\n\nfunction stream(key) { let h = hashStr(key); return () => { h = (Math.imul(h, 1103515245) + 12345) >>> 0; return h; }; }\nfunction aliveSeats(state) { return state.alive.map((a, i) => (a ? i : null)).filter((x) => x !== null); }\nfunction checkEnd(s, ctx) {\n  const alive = aliveSeats(s);\n  const mafiaAlive = alive.filter((i) => s.roles[i] === \"mafia\");\n  if (!mafiaAlive.length) {\n    s.over = true; s.mafia_won = false;\n    const team = ctx.players.map((_, i) => i).filter((i) => s.roles[i] !== \"mafia\");\n    return { state: s, turn: null, payouts: settleTeam(team, ctx) };\n  }\n  if (mafiaAlive.length >= alive.length - mafiaAlive.length) {\n    s.over = true; s.mafia_won = true;\n    const m = s.roles.indexOf(\"mafia\");\n    return { state: s, turn: null, payouts: settle(ctx.players[m].id, ctx) };\n  }\n  return null;\n}\nfunction startDay(s, ctx) {\n  s.phase = \"day\";\n  s.votes = [];\n  s.to_act = aliveSeats(s);\n  s.seat = s.to_act[0];\n}\nconst game = {\n  newMatch(ctx) {\n    const roles = [\"mafia\", \"detective\", \"villager\", \"villager\"];\n    for (let i = roles.length - 1; i > 0; i--) { const j = Math.floor(ctx.random()*(i + 1)); const t = roles[i]; roles[i] = roles[j]; roles[j] = t; }\n    const mafiaSeat = roles.indexOf(\"mafia\");\n    const state = { roles, alive: ctx.players.map(() => true), phase: \"night_mafia\", to_act: [mafiaSeat],\n      victim: null, votes: [], investigations: [], last_night_victim: null, last_day: null,\n      seat: mafiaSeat, over: false, winner: null, mafia_won: false, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[mafiaSeat].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const s = JSON.parse(JSON.stringify(state));\n    s.plies += 1;\n    if (s.phase === \"night_mafia\" || s.phase === \"night_detective\" || s.phase === \"day\") {\n      if (!Number.isInteger(move.pick) || move.pick < 0 || move.pick >= ctx.players.length\n        || !s.alive[move.pick] || move.pick === seat) throw new InvalidMove(\"that move is not allowed\");\n    } else throw new InvalidMove(\"that move is not allowed\");\n    if (s.phase === \"night_mafia\") {\n      s.victim = move.pick;\n      const det = s.roles.indexOf(\"detective\");\n      if (s.alive[det]) { s.phase = \"night_detective\"; s.seat = det; s.to_act = [det]; }\n      else {\n        s.alive[s.victim] = false;\n        s.last_night_victim = s.victim;\n        s.victim = null;\n        const end = checkEnd(s, ctx);\n        if (end) return end;\n        startDay(s, ctx);\n      }\n      return { state: s, turn: [ctx.players[s.seat].id] };\n    }\n    if (s.phase === \"night_detective\") {\n      s.investigations.push({ seat: move.pick, is_mafia: s.roles[move.pick] === \"mafia\" });\n      s.alive[s.victim] = false;\n      s.last_night_victim = s.victim;\n      s.victim = null;\n      const end = checkEnd(s, ctx);\n      if (end) return end;\n      startDay(s, ctx);\n      return { state: s, turn: [ctx.players[s.seat].id] };\n    }\n    s.votes.push({ seat, pick: move.pick });\n    s.to_act = s.to_act.slice(1);\n    if (s.to_act.length) { s.seat = s.to_act[0]; return { state: s, turn: [ctx.players[s.seat].id] }; }\n    const tally = {};\n    for (const v of s.votes) tally[v.pick] = (tally[v.pick] || 0) + 1;\n    const top = Math.max(...Object.values(tally));\n    const tops = Object.keys(tally).filter((k) => tally[k] === top);\n    if (tops.length === 1) {\n      const elim = Number(tops[0]);\n      s.alive[elim] = false;\n      s.last_day = { eliminated: elim, role: s.roles[elim] };\n    } else {\n      s.last_day = { eliminated: null, role: null };\n    }\n    const end = checkEnd(s, ctx);\n    if (end) return end;\n    const mafiaSeat = s.roles.indexOf(\"mafia\");\n    s.phase = \"night_mafia\";\n    s.victim = null;\n    s.votes = [];\n    s.to_act = [mafiaSeat];\n    s.seat = mafiaSeat;\n    return { state: s, turn: [ctx.players[s.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const alive = aliveSeats(state).filter((i) => i !== seat);\n    if (state.phase === \"day\" && state.roles[seat] === \"detective\") {\n      const known = state.investigations.find((x) => x.is_mafia);\n      if (known && state.alive[known.seat]) return { pick: known.seat };\n    }\n    return { pick: alive[Math.floor(ctx.random() * alive.length)] };\n  },\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const alive = aliveSeats(state).filter((i) => i !== seat);\n    return { pick: alive[Math.floor(ctx.random() * alive.length)] };\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const over = state.over;\n    const mafiaSeat = state.roles.indexOf(\"mafia\");\n    return {\n      your_seat: seat,\n      seat: state.seat,\n      phase: state.phase,\n      your_role: seat >= 0 ? state.roles[seat] : null,\n      roles: over ? state.roles : null,\n      alive: state.alive,\n      votes: state.votes,\n      investigations: seat >= 0 && state.roles[seat] === \"detective\" ? state.investigations : [],\n      last_night_victim: state.last_night_victim,\n      last_day: state.last_day,\n      over,\n      winner: state.winner,\n      mafia_seat: over ? mafiaSeat : null,\n      mafia_name: over ? ctx.players[mafiaSeat].display_name : null,\n      mafia_won: state.mafia_won,\n      draw: state.draw,\n      options: [],\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.draw ? {kind:\"draw\"} : win(roster.flatMap((_,i)=>(state.roles[i]===\"mafia\")===state.mafia_won?[i]:[]));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "المافيا",
+      "short_description": "المافيا: قرية من أربعة لاعبين فيها مافيا واحد ومحقق وقرويان. قتل ليلي وتحقيقات سرية وتصويت يومي.",
+      "game_logic_rules": "تُوزع الأدوار سرًا: مافيا واحد ومحقق وقرويان. كل ليلة يختار المافيا سرًا ضحية، ثم يحقق المحقق سرًا مع لاعب ويعرف ما إذا كان هو المافيا. تُعلن الضحية عند الفجر وتغادر اللعبة. وكل يوم يصوت الأحياء بالتناوب لإقصاء مشتبه فيه؛ يُقصى صاحب الأغلبية الوحيدة ويُكشف دوره، بينما لا يُقصي التعادل أحدًا. تفوز القرية بإخراج المافيا بالتصويت؛ ويفوز المافيا بالبقاء حتى يصبح نصف الأحياء على الأقل. المقصيون يشاهدون ولا يتصرفون بعد.",
+      "game_ui_rules": "في الليل أو النهار، انقر اسم هدفك. دورك ونتائج تحقيقات المحقق تظهر في مشهدك الخاص فقط.",
+      "tutorial_strings": {
+        "Detectives: share what you know with care. Mafia: vote like an innocent.": "أيها المحققون: شاركوا ما تعرفون بحذر. أيها المافيا: صوّتوا كالأبرياء.",
+        "How to play": "كيفية اللعب"
+      },
+      "client_strings": {
+        "alive_label": "الأحياء: {names}",
+        "day_result_eliminated": "أقصت القرية {name}، وكان {role}.",
+        "day_result_tie": "تعادل التصويت. لم يُقص أحد.",
+        "day_turn": "النهار. صوّت لإقصاء مشتبه فيه.",
+        "investigation_line": "حققت مع {name}: {result}",
+        "mafia_wins": "تستولي المافيا، {name}، على القرية!",
+        "night_detective_turn": "الليل. أيها المحقق، اختر من تحقق معه.",
+        "night_mafia_turn": "الليل. أيها المافيا، اختر ضحيتك.",
+        "night_result": "في الليل، أُقصي {name}.",
+        "result_mafia": "مافيا",
+        "result_not_mafia": "ليس مافيا",
+        "role_detective": "أنت المحقق. اعثر على المافيا.",
+        "role_mafia": "أنت المافيا. اقض على القرية.",
+        "role_villager": "أنت قروي. صوّت لإخراج المافيا.",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "title": "المافيا",
+        "village_wins": "وجدت القرية المافيا، {name}!",
+        "waiting": "{name} يلعب.",
+        "board_draw": "تعادل",
+        "night_wait": "مرحلة الليل",
+        "name_mafia": "المافيا",
+        "name_detective": "المحقق",
+        "name_villager": "قروي"
+      }
+    },
+    "de": {
+      "display_name": "Mafia",
+      "short_description": "Mafia: Ein Dorf mit vier Spielern: eine Mafia, ein Detektiv und zwei Dorfbewohner. Nächtliche Morde, geheime Ermittlungen und eine tägliche Abstimmung.",
+      "game_logic_rules": "Die Rollen werden geheim verteilt: eine Mafia, ein Detektiv und zwei Dorfbewohner. Jede Nacht wählt die Mafia heimlich ein Opfer, dann untersucht der Detektiv heimlich einen Spieler und erfährt, ob er die Mafia ist. Das Opfer wird bei Morgengrauen verkündet und scheidet aus. Jeden Tag stimmen die lebenden Spieler reihum ab, einen Verdächtigen zu eliminieren; eine eindeutige Mehrheit wird eliminiert und ihre Rolle offenbart, während ein Gleichstand niemanden eliminiert. Das Dorf gewinnt, indem es die Mafia herauswählt; die Mafia gewinnt, wenn sie überlebt, bis sie mindestens die Hälfte der lebenden Spieler stellt. Eliminierte schauen zu, handeln aber nicht mehr.",
+      "game_ui_rules": "Klicke nachts oder tagsüber auf den Namen deines Ziels. Deine Rolle und die Ergebnisse des Detektivs erscheinen nur in deiner eigenen Ansicht.",
+      "tutorial_strings": {
+        "Detectives: share what you know with care. Mafia: vote like an innocent.": "Detektive: Teilt euer Wissen mit Bedacht. Mafia: Stimmt ab wie ein Unschuldiger.",
+        "How to play": "So wird gespielt"
+      },
+      "client_strings": {
+        "alive_label": "Am Leben: {names}",
+        "day_result_eliminated": "Das Dorf eliminierte {name}, der {role} war.",
+        "day_result_tie": "Die Abstimmung war gleich. Niemand wurde eliminiert.",
+        "day_turn": "Tag. Stimme dafür, einen Verdächtigen zu eliminieren.",
+        "investigation_line": "Du hast {name} untersucht: {result}",
+        "mafia_wins": "Die Mafia, {name}, übernimmt das Dorf!",
+        "night_detective_turn": "Nacht. Detektiv, wähle, wen du untersuchst.",
+        "night_mafia_turn": "Nacht. Mafia, wähle dein Opfer.",
+        "night_result": "In der Nacht wurde {name} eliminiert.",
+        "result_mafia": "Mafia",
+        "result_not_mafia": "nicht Mafia",
+        "role_detective": "Du bist der Detektiv. Finde die Mafia.",
+        "role_mafia": "Du bist die Mafia. Eliminiere das Dorf.",
+        "role_villager": "Du bist ein Dorfbewohner. Stimme die Mafia raus.",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "title": "Mafia",
+        "village_wins": "Das Dorf findet die Mafia, {name}!",
+        "waiting": "{name} spielt.",
+        "board_draw": "Unentschieden",
+        "night_wait": "Nachtphase",
+        "name_mafia": "Mafia",
+        "name_detective": "Detektiv",
+        "name_villager": "Dorfbewohner"
+      }
+    },
+    "es": {
+      "display_name": "Mafia",
+      "short_description": "Mafia: un pueblo de cuatro jugadores con una mafia, un detective y dos aldeanos. Muertes nocturnas, investigaciones secretas y una votación diaria.",
+      "game_logic_rules": "Los roles se reparten en secreto: una Mafia, un Detective y dos Aldeanos. Cada noche la Mafia elige en secreto una víctima, y luego el Detective investiga en secreto a un jugador y sabe si es la Mafia. La víctima se anuncia al amanecer y deja la partida. Cada día los jugadores vivos votan por turnos eliminar a un sospechoso; la pluralidad única es eliminada y se revela su rol, mientras que un empate no elimina a nadie. El pueblo gana votando fuera a la Mafia; la Mafia gana sobreviviendo hasta ser al menos la mitad de los jugadores vivos. Los eliminados miran, pero ya no actúan.",
+      "game_ui_rules": "De noche o de día, haz clic en el nombre de tu objetivo. Tu rol, y los resultados del detective, aparecen solo en tu vista.",
+      "tutorial_strings": {
+        "Detectives: share what you know with care. Mafia: vote like an innocent.": "Detectives: compartid lo que sabéis con cuidado. Mafia: votad como inocentes.",
+        "How to play": "Cómo jugar"
+      },
+      "client_strings": {
+        "alive_label": "Vivos: {names}",
+        "day_result_eliminated": "El pueblo eliminó a {name}, que era {role}.",
+        "day_result_tie": "La votación empató. Nadie fue eliminado.",
+        "day_turn": "Día. Vota para eliminar a un sospechoso.",
+        "investigation_line": "Investigaste a {name}: {result}",
+        "mafia_wins": "¡La Mafia, {name}, se adueña del pueblo!",
+        "night_detective_turn": "Noche. Detective, elige a quién investigar.",
+        "night_mafia_turn": "Noche. Mafia, elige a tu víctima.",
+        "night_result": "En la noche, {name} fue eliminado.",
+        "result_mafia": "Mafia",
+        "result_not_mafia": "no es Mafia",
+        "role_detective": "Eres el Detective. Encuentra a la Mafia.",
+        "role_mafia": "Eres la Mafia. Elimina al pueblo.",
+        "role_villager": "Eres un Aldeano. Vota para expulsar a la Mafia.",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida ha terminado",
+        "title": "Mafia",
+        "village_wins": "¡El pueblo encuentra a la Mafia, {name}!",
+        "waiting": "{name} está jugando.",
+        "board_draw": "Empate",
+        "night_wait": "Fase nocturna",
+        "name_mafia": "Mafia",
+        "name_detective": "Detective",
+        "name_villager": "Aldeano"
+      }
+    },
+    "fr": {
+      "display_name": "Mafia",
+      "short_description": "Mafia : un village de quatre joueurs avec une mafia, un détective et deux villageois. Meurtres nocturnes, enquêtes secrètes et un vote quotidien.",
+      "game_logic_rules": "Les rôles sont distribués en secret : une Mafia, un Détective et deux Villageois. Chaque nuit, la Mafia choisit secrètement une victime, puis le Détective enquête secrètement sur un joueur et apprend s'il est la Mafia. La victime est annoncée à l'aube et quitte la partie. Chaque jour, les joueurs vivants votent à tour de rôle pour éliminer un suspect ; la pluralité unique est éliminée et son rôle est révélé, tandis qu'une égalité n'élimine personne. Le village gagne en votant la Mafia dehors ; la Mafia gagne en survivant jusqu'à former au moins la moitié des joueurs vivants. Les éliminés regardent mais n'agissent plus.",
+      "game_ui_rules": "De nuit ou de jour, cliquez le nom de votre cible. Votre rôle, et les résultats du détective, n'apparaissent que dans votre vue.",
+      "tutorial_strings": {
+        "Detectives: share what you know with care. Mafia: vote like an innocent.": "Détectives : partagez vos connaissances avec prudence. Mafia : votez comme un innocent.",
+        "How to play": "Comment jouer"
+      },
+      "client_strings": {
+        "alive_label": "En vie : {names}",
+        "day_result_eliminated": "Le village a éliminé {name}, qui était {role}.",
+        "day_result_tie": "Le vote est à égalité. Personne n'a été éliminé.",
+        "day_turn": "Jour. Votez pour éliminer un suspect.",
+        "investigation_line": "Vous avez enquêté sur {name} : {result}",
+        "mafia_wins": "La Mafia, {name}, prend le village !",
+        "night_detective_turn": "Nuit. Détective, choisissez qui enquêter.",
+        "night_mafia_turn": "Nuit. Mafia, choisissez votre victime.",
+        "night_result": "Dans la nuit, {name} a été éliminé.",
+        "result_mafia": "Mafia",
+        "result_not_mafia": "pas Mafia",
+        "role_detective": "Vous êtes le Détective. Trouvez la Mafia.",
+        "role_mafia": "Vous êtes la Mafia. Éliminez le village.",
+        "role_villager": "Vous êtes un Villageois. Votez la Mafia dehors.",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "title": "Mafia",
+        "village_wins": "Le village trouve la Mafia, {name} !",
+        "waiting": "{name} joue.",
+        "board_draw": "Match nul",
+        "night_wait": "Phase nocturne",
+        "name_mafia": "Mafia",
+        "name_detective": "Détective",
+        "name_villager": "Villageois"
+      }
+    },
+    "hi": {
+      "display_name": "माफिया",
+      "short_description": "माफिया: चार खिलाड़ियों का गाँव जिसमें एक माफिया, एक जासूस और दो ग्रामीण हैं। रात में हत्याएँ, गुप्त जाँच और रोज़ का वोट।",
+      "game_logic_rules": "भूमिकाएँ गुप्त रूप से बाँटी जाती हैं: एक माफिया, एक जासूस और दो ग्रामीण। हर रात माफिया गुप्त रूप से एक शिकार चुनता है, फिर जासूस गुप्त रूप से एक खिलाड़ी की जाँच करता है और जानता है कि वह माफिया है या नहीं। शिकार की घोषणा भोर में होती है और वह खेल से बाहर हो जाता है। हर दिन जीवित खिलाड़ी बारी से एक संदिग्ध को खत्म करने के लिए वोट देते हैं; अद्वितीय बहुमत खत्म होता है और उसकी भूमिका प्रकट होती है, जबकि बराबरी पर कोई खत्म नहीं होता। गाँव माफिया को वोट देकर बाहर करके जीतता है; माफिया तब जीतता है जब वह जीवित खिलाड़ियों का कम से कम आधा हो जाए। खत्म हुए खिलाड़ी देखते हैं पर अब कार्य नहीं करते।",
+      "game_ui_rules": "रात में या दिन में, अपने लक्ष्य के नाम पर क्लिक करें। आपकी भूमिका और जासूस की जाँच के परिणाम केवल आपकी अपनी दृश्य में दिखते हैं।",
+      "tutorial_strings": {
+        "Detectives: share what you know with care. Mafia: vote like an innocent.": "जासूस: जो जानते हैं उसे सोचकर साझा करें। माफिया: निर्दोष की तरह वोट दें।",
+        "How to play": "कैसे खेलें"
+      },
+      "client_strings": {
+        "alive_label": "जीवित: {names}",
+        "day_result_eliminated": "गाँव ने {name} को खत्म किया, जो {role} था।",
+        "day_result_tie": "वोट बराबर रहा। कोई खत्म नहीं हुआ।",
+        "day_turn": "दिन। एक संदिग्ध को खत्म करने के लिए वोट दें।",
+        "investigation_line": "आपने {name} की जाँच की: {result}",
+        "mafia_wins": "माफिया, {name}, गाँव पर कब्ज़ा कर लेता है!",
+        "night_detective_turn": "रात। जासूस, चुनें किसकी जाँच करनी है।",
+        "night_mafia_turn": "रात। माफिया, अपना शिकार चुनें।",
+        "night_result": "रात में, {name} खत्म हो गया।",
+        "result_mafia": "माफिया",
+        "result_not_mafia": "माफिया नहीं",
+        "role_detective": "आप जासूस हैं। माफिया को खोजें।",
+        "role_mafia": "आप माफिया हैं। गाँव को खत्म करें।",
+        "role_villager": "आप ग्रामीण हैं। माफिया को वोट देकर बाहर करें।",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमति नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "title": "माफिया",
+        "village_wins": "गाँव को माफिया, {name}, मिल गया!",
+        "waiting": "{name} खेल रहा है।",
+        "board_draw": "बराबरी",
+        "night_wait": "रात का चरण",
+        "name_mafia": "माफ़िया",
+        "name_detective": "जासूस",
+        "name_villager": "गाँववाला"
+      }
+    },
+    "pt": {
+      "display_name": "Máfia",
+      "short_description": "Máfia: uma vila de quatro jogadores com uma máfia, um detetive e dois aldeões. Mortes noturnas, investigações secretas e uma votação diária.",
+      "game_logic_rules": "Os papéis são distribuídos em segredo: uma Máfia, um Detetive e dois Aldeões. A cada noite a Máfia escolhe secretamente uma vítima, depois o Detetive investiga secretamente um jogador e descobre se ele é a Máfia. A vítima é anunciada ao amanhecer e sai do jogo. A cada dia os jogadores vivos votam em turnos para eliminar um suspeito; a pluralidade única é eliminada e seu papel é revelado, enquanto um empate não elimina ninguém. A vila vence votando a Máfia para fora; a Máfia vence sobrevivendo até ser pelo menos metade dos jogadores vivos. Os eliminados assistem, mas não agem mais.",
+      "game_ui_rules": "À noite ou de dia, clique no nome do seu alvo. Seu papel, e os resultados do detetive, aparecem só na sua própria vista.",
+      "tutorial_strings": {
+        "Detectives: share what you know with care. Mafia: vote like an innocent.": "Detetives: compartilhem o que sabem com cuidado. Máfia: vote como um inocente.",
+        "How to play": "Como jogar"
+      },
+      "client_strings": {
+        "alive_label": "Vivos: {names}",
+        "day_result_eliminated": "A vila eliminou {name}, que era {role}.",
+        "day_result_tie": "A votação empatou. Ninguém foi eliminado.",
+        "day_turn": "Dia. Vote para eliminar um suspeito.",
+        "investigation_line": "Você investigou {name}: {result}",
+        "mafia_wins": "A Máfia, {name}, domina a vila!",
+        "night_detective_turn": "Noite. Detetive, escolha quem investigar.",
+        "night_mafia_turn": "Noite. Máfia, escolha sua vítima.",
+        "night_result": "Durante a noite, {name} foi eliminado.",
+        "result_mafia": "Máfia",
+        "result_not_mafia": "não é Máfia",
+        "role_detective": "Você é o Detetive. Encontre a Máfia.",
+        "role_mafia": "Você é a Máfia. Elimine a vila.",
+        "role_villager": "Você é um Aldeão. Vote para expulsar a Máfia.",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse lance não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "title": "Máfia",
+        "village_wins": "A vila encontra a Máfia, {name}!",
+        "waiting": "{name} está jogando.",
+        "board_draw": "Empate",
+        "night_wait": "Fase noturna",
+        "name_mafia": "Máfia",
+        "name_detective": "Detetive",
+        "name_villager": "Aldeão"
+      }
+    },
+    "zh": {
+      "display_name": "黑手党",
+      "short_description": "黑手党：四人村庄，一名黑手党、一名侦探和两名村民。夜里杀人、秘密调查、白天投票。",
+      "game_logic_rules": "身份秘密发放：一名黑手党、一名侦探、两名村民。每晚黑手党秘密选择一名受害者，随后侦探秘密调查一名玩家并得知其是否为黑手党。黎明时公布受害者，其退出游戏。每天存活玩家轮流投票淘汰一名嫌疑人；得票唯一最高者被淘汰并公开身份，平局则无人被淘汰。村庄通过投票淘汰黑手党获胜；黑手党存活到占存活玩家至少一半时获胜。被淘汰的玩家只能旁观，不能行动。",
+      "game_ui_rules": "夜里或白天，点击你目标的名字。你的身份以及侦探的调查结果只会出现在你自己的视图中。",
+      "tutorial_strings": {
+        "Detectives: share what you know with care. Mafia: vote like an innocent.": "侦探：谨慎分享你所知道的。黑手党：要像无辜者一样投票。",
+        "How to play": "玩法"
+      },
+      "client_strings": {
+        "alive_label": "存活：{names}",
+        "day_result_eliminated": "村庄淘汰了 {name}，其身份是 {role}。",
+        "day_result_tie": "投票平局，无人被淘汰。",
+        "day_turn": "白天。投票淘汰一名嫌疑人。",
+        "investigation_line": "你调查了 {name}：{result}",
+        "mafia_wins": "黑手党 {name} 占领了村庄！",
+        "night_detective_turn": "夜晚。侦探，选择你要调查的人。",
+        "night_mafia_turn": "夜晚。黑手党，选择你的目标。",
+        "night_result": "在夜里，{name} 被淘汰了。",
+        "result_mafia": "黑手党",
+        "result_not_mafia": "不是黑手党",
+        "role_detective": "你是侦探，找出黑手党。",
+        "role_mafia": "你是黑手党，消灭村庄。",
+        "role_villager": "你是村民，投票淘汰黑手党。",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "这一步不允许",
+        "server_the_game_is_over": "游戏已结束",
+        "title": "黑手党",
+        "village_wins": "村庄找到了黑手党 {name}！",
+        "waiting": "{name} 正在行动。",
+        "board_draw": "平局",
+        "night_wait": "夜晚阶段",
+        "name_mafia": "黑手党",
+        "name_detective": "侦探",
+        "name_villager": "村民"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-mafia",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 642,
+      "height": 528
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 642,
+        "height": 528,
+        "color": "#2c3d4d",
+        "line_color": "#5d7890"
+      },
+      {
+        "id": "field",
+        "kind": "zone",
+        "x": 13,
+        "y": 143,
+        "width": 616,
+        "height": 120,
+        "color": "#394f60",
+        "line_color": "#657c8c"
+      }
+    ],
+    "piece_types": {
+      "badge": {
+        "shape": "circle",
+        "width": 64,
+        "height": 64,
+        "color": "#a4c7c0",
+        "font_size": 38,
+        "text_color": "#283e43"
+      },
+      "selected": {
+        "shape": "circle",
+        "width": 64,
+        "height": 64,
+        "color": "#edca8a",
+        "font_size": 38,
+        "text_color": "#3c3b41"
+      },
+      "dim": {
+        "shape": "circle",
+        "width": 64,
+        "height": 64,
+        "color": "#74838a",
+        "font_size": 38,
+        "text_color": "#293e43"
+      },
+      "seal": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24,
+        "color": "#e6dfa7",
+        "font_size": 14,
+        "text_color": "#243d43"
+      },
+      "word": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#ddd2be",
+        "font_size": 15,
+        "text_color": "#253a46"
+      },
+      "word_0": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#e5a096",
+        "font_size": 15,
+        "text_color": "#253a46"
+      },
+      "word_1": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#a3c8df",
+        "font_size": 15,
+        "text_color": "#253a46"
+      },
+      "word_2": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#c7c0aa",
+        "font_size": 15,
+        "text_color": "#253a46"
+      },
+      "word_3": {
+        "shape": "rect",
+        "width": 110,
+        "height": 53,
+        "color": "#8396a4",
+        "font_size": 15,
+        "text_color": "#253a46"
+      }
+    },
+    "strings": {
+      "role_mafia": "You are the Mafia. Eliminate the village.",
+      "role_detective": "You are the Detective. Find the Mafia.",
+      "role_villager": "You are a Villager. Vote the Mafia out.",
+      "night_mafia_turn": "Night. Mafia, choose your victim.",
+      "night_detective_turn": "Night. Detective, choose who to investigate.",
+      "day_turn": "Day. Vote to eliminate a suspect.",
+      "waiting": "{name} is playing.",
+      "alive_label": "Alive: {names}",
+      "night_result": "In the night, {name} was eliminated.",
+      "day_result_eliminated": "The village eliminated {name}, who was {role}.",
+      "day_result_tie": "The vote tied. Nobody was eliminated.",
+      "investigation_line": "You investigated {name}: {result}",
+      "result_mafia": "Mafia",
+      "result_not_mafia": "not Mafia",
+      "mafia_wins": "The Mafia, {name}, takes the village!",
+      "village_wins": "The village finds the Mafia, {name}!",
+      "server_the_game_is_over": "the game is over",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "title": "Mafia",
+      "board_draw": "Draw",
+      "night_wait": "Night phase",
+      "name_mafia": "Mafia",
+      "name_detective": "Detective",
+      "name_villager": "Villager"
+    },
+    "ui_code": "const BOARD = {\"mode\": \"mafia\"};\nconst WORDS = {\"role_mafia\": \"You are the Mafia. Eliminate the village.\", \"role_detective\": \"You are the Detective. Find the Mafia.\", \"role_villager\": \"You are a Villager. Vote the Mafia out.\", \"night_mafia_turn\": \"Night. Mafia, choose your victim.\", \"night_detective_turn\": \"Night. Detective, choose who to investigate.\", \"day_turn\": \"Day. Vote to eliminate a suspect.\", \"waiting\": \"{name} is playing.\", \"alive_label\": \"Alive: {names}\", \"night_result\": \"In the night, {name} was eliminated.\", \"day_result_eliminated\": \"The village eliminated {name}, who was {role}.\", \"day_result_tie\": \"The vote tied. Nobody was eliminated.\", \"investigation_line\": \"You investigated {name}: {result}\", \"result_mafia\": \"Mafia\", \"result_not_mafia\": \"not Mafia\", \"mafia_wins\": \"The Mafia, {name}, takes the village!\", \"village_wins\": \"The village finds the Mafia, {name}!\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"title\": \"Mafia\", \"board_draw\": \"Draw\", \"night_wait\": \"Night phase\", \"name_mafia\": \"Mafia\", \"name_detective\": \"Detective\", \"name_villager\": \"Villager\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const input = message.event;\n    const event = input?.type === 'tap' ? input.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const code = mode === 'codenames';\n    const mafia = mode === 'mafia';\n    const spy = mode === 'spyfall';\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat + ':' + view.phase;\n    let draft = active && key === previous?.key ? previous.draft : '';\n    const field = code ? 'clue_text' : view.phase === 'hint' ? 'hint' : 'guess_location';\n    if (input?.type === 'change' && input.id === field && active) draft=String(input.value).slice(0,code?30:40);\n    const w={...WORDS,...state.strings};\n    const t=(key,args={})=>w[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names=state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene={labels:[],pieces:[],targets:[],controls:[]};\n    const moves=new Map();\n    const label=(id,text,x,y,font_size,color='#f1e9de')=>scene.labels.push({id,text,x,y,font_size,color});\n    const tile=(id,type,x,y,text)=>scene.pieces.push({id,type,board:'main',position:{x,y},text});\n    const target=(id,x,y,aria_label,move,width=100,height=55)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#f7d99358',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      moves.set(id,move);\n    };\n    const control=(id,label,move,disabled=false)=>{\n      scene.controls.push({id,label,kind:'button',disabled});\n      if (!disabled) moves.set(id,move);\n    };\n    const textbox=(caption,submit)=>{\n      scene.controls.push({id:field,kind:'text',label:t(caption),value:draft});\n      control('submit',t(submit),{[field]:draft.trim()},!draft.trim());\n    };\n    const team=n=>t(n===0?'team_red':'team_blue');\n    const role=(n,sty)=>label('role',n,25,94,17,sty ?? '#f3d38e');\n    const placeNames=()=>names.forEach((name,i)=>{\n      const x=107+i*143,y=202;\n      tile('seat_'+i,mafia && !view.alive[i]?'dim':i===view.seat?'selected':'badge',x,y,String(i+1));\n      label('name_'+i,name,x-53,y+40,15);\n    });\n    label('title',t('title'),25,18,32);\n    let status;\n    if (over) {\n      if (view.draw) status=t('board_draw');\n      else if (code) status=t('won_line',{team:team(view.winner_team)});\n      else if (mafia) status=t(view.mafia_won?'mafia_wins':'village_wins',{name:view.mafia_name});\n      else status=t(view.spy_won?'spy_wins':spy?'group_wins':'resistance_wins',{name:view.spy_name ?? names[view.spy]});\n    } else {\n      if (code) status=active?t(view.phase==='clue'?'clue_turn':'guess_turn'):t('waiting',{name:names[view.seat]});\n      else if (mafia) status=active?t(view.phase+'_turn'):view.phase.startsWith('night')?t('night_wait'):t('waiting',{name:names[view.seat]});\n      else if (spy) status=t(active?view.phase+'_turn':'waiting_'+view.phase,{name:names[view.seat]});\n      else status=active?t(view.phase+'_turn'):t('waiting',{name:names[view.seat]});\n    }\n    label('status',status,25,61,17,'#bfdbd6');\n    if (code) {\n      if (view.your_team!=null) role(t('your_team',{team:team(view.your_team)})+' · '+\n        t(view.you_are_spymaster?'role_spymaster':'role_operative'));\n      label('remaining',t('remaining_label',{red:view.remaining[0],blue:view.remaining[1]}),25,126,17);\n      if (view.clue) label('clue',t('clue_line',{word:view.clue.word,count:view.clue.count}),25,156,20,'#f3d38e');\n      const choices=new Map((active?view.options:[]).filter(m=>m.guess!==undefined).map(m=>[m.guess,m]));\n      for (const [i,word] of view.words.entries()) {\n        const x=75+(i%5)*123,y=225+Math.floor(i/5)*65;\n        const color=(view.key??view.key_masked)?.[i];\n        tile('word_'+i,color==null?'word':'word_'+color,x,y,word);\n        if (view.revealed[i]) tile('revealed_'+i,'seal',x+42,y-16,'✓');\n        if (choices.has(i)) target('guess_'+i,x,y,word,choices.get(i),112,48);\n      }\n      if (active && view.phase==='clue') textbox('placeholder','submit');\n      if (active && view.options.some(move=>move.pass)) control('pass',t('pass_label'),{pass:true});\n    } else if (mafia) {\n      if (view.your_role) role(t('role_'+view.your_role));\n      placeNames();\n      if (view.last_night_victim!=null) label('night',t('night_result',{name:names[view.last_night_victim]}),25,300,16);\n      if (view.last_day) {\n        const eliminated=view.last_day.eliminated;\n        const desc=eliminated==null?t('day_result_tie'):t('day_result_eliminated',\n          {name:names[eliminated],role:t('name_'+view.last_day.role)});\n        label('day',desc,25,330,16);\n      }\n      const history=view.investigations.slice(-5);\n      history.forEach((result,i)=>label('case_'+i,t('investigation_line',\n        {name:names[result.seat],result:t(result.mafia??result.is_mafia?'result_mafia':'result_not_mafia')}),\n        25,365+i*24,16,'#e5cd9a'));\n      if (active) for (const move of view.options) {\n        target('pick_'+move.pick,107+move.pick*143,202,names[move.pick],move,84,65);\n      }\n    } else if (spy) {\n      if (view.you_are_spy) role(t('you_are_spy'));\n      else if (view.your_location) role(t('your_location',{loc:view.your_location}));\n      placeNames();\n      view.hints.slice(-6).forEach((hint,i)=>label('hint_'+i,t('hint_line',\n        {name:names[hint.seat],word:hint.hint??hint.word}),25,287+i*28,16,'#ebd4a4'));\n      if (active && view.text_entry) textbox(view.phase==='hint'?'placeholder_hint':'placeholder_guess',\n        view.phase==='hint'?'submit_hint':'submit_guess');\n      if (active) for (const move of view.options) {\n        if (move.vote!==undefined) target('vote_'+move.vote,107+move.vote*143,202,names[move.vote],move,84,65);\n      }\n    } else {\n      if (view.your_seat>=0) role(t(view.you_are_spy?'your_role_spy':'your_role_resistance'));\n      placeNames();\n      label('mission',t('mission_label',{n:view.mission+1,size:view.mission_size,\n        results:view.results.map(x=>x?'✓':'×').join(' ')||'—'}),25,291,17,'#e5cd9a');\n      label('team',t('team_label',{names:view.team.map(i=>names[i]).join(' · ')||'—'}),25,329,17);\n      view.votes.forEach((vote,i)=>label('vote_'+i,t('vote_line',{name:names[vote.seat],\n        vote:t(vote.approve?'approve':'reject')}),25,371+i*24,16,'#bfdbd6'));\n      if (active) for (const move of view.options) {\n        if (move.pick!==undefined) target('pick_'+move.pick,107+move.pick*143,202,names[move.pick],move,84,65);\n        else if (move.approve!==undefined) {\n          const id=move.approve?'approve':'reject';\n          control(id,t(id),move);\n        } else if (move.card) control(move.card,t(move.card+'_card'),move);\n      }\n    }\n    const move=active?moves.get(event):null;\n    return {scene,local_state:{key,draft},...(move?{make_move:move}:{})};\n  },\n};\n"
+  }
+}

@@ -1,0 +1,57 @@
+"""Rebuild the private role, voting, and clue-game presentations."""
+import argparse
+import json
+
+from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
+
+GAMES={"mafia":"mafia","spyfall":"spyfall","the_resistance":"resistance","codenames_four_players":"codenames"}
+TEXT={
+    "board_draw":STRINGS["board_draw"],
+    "night_wait":("Night phase", "Fase nocturna", "Phase nocturne", "Nachtphase",
+                  "Fase noturna", "夜晚阶段", "रात का चरण", "مرحلة الليل"),
+    "name_mafia":("Mafia","Mafia","Mafia","Mafia","Máfia","黑手党","माफ़िया","المافيا"),
+    "name_detective":("Detective","Detective","Détective","Detektiv","Detetive","侦探","जासूस","المحقق"),
+    "name_villager":("Villager","Aldeano","Villageois","Dorfbewohner","Aldeão","村民","गाँववाला","قروي"),
+}
+
+
+def rebuild(package,mode,source):
+    height=582 if mode=="codenames" else 528
+    english=package["declarative_ui"]["strings"]
+    for i,locale in enumerate(LOCALES):
+        strings=english if i==0 else package["translations"][locale]["client_strings"]
+        strings.update({key:entry[i] for key,entry in TEXT.items()})
+    types={
+        "badge":piece("circle",64,"#a4c7c0","#283e43"),
+        "selected":piece("circle",64,"#edca8a","#3c3b41"),
+        "dim":piece("circle",64,"#74838a","#293e43"),
+        "seal":piece("circle",24,"#e6dfa7","#243d43"),
+    }
+    for tone,color in (("", "#ddd2be"),("_0","#e5a096"),("_1","#a3c8df"),("_2","#c7c0aa"),("_3","#8396a4")):
+        types["word"+tone]={**piece("rect",110,color,"#253a46"),"height":53,"font_size":15}
+    package["declarative_ui"]={
+        "format":"buildplay-ui","version":1,"viewport":{"width":642,"height":height},
+        "boards":[
+            {"id":"main","kind":"free","x":0,"y":0,"width":642,"height":height,
+             "color":"#2c3d4d","line_color":"#5d7890"},
+            {"id":"field","kind":"zone","x":13,"y":184 if mode=="codenames" else 143,
+             "width":616,"height":357 if mode=="codenames" else 120,"color":"#394f60","line_color":"#657c8c"},
+        ],
+        "piece_types":types,"strings":english,
+        "ui_code":f"const BOARD = {json.dumps({'mode':mode})};\n"
+                  f"const WORDS = {json.dumps(english,ensure_ascii=False)};\n\n"+source,
+    }
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games",nargs="*",default=list(GAMES))
+    args=parser.parse_args()
+    reducer=(PACKAGES/"archived_roles_ui.js").read_text(encoding="utf-8")
+    for kind in args.games:
+        if kind not in GAMES:
+            parser.error(f"Unknown game: {kind}")
+        path=PACKAGES/f"{kind}.json"
+        package=json.loads(path.read_text(encoding="utf-8"))
+        rebuild(package,GAMES[kind],reducer)
+        path.write_text(json.dumps(package,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
