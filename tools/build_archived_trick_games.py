@@ -7,7 +7,8 @@ from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_ST
 
 ARCHIVED_TABLE_GAMES = {"bisca", "watten", "gaigel", "triomphe", "bierkopf", "briscan", "put", "koenigrufen"}
 STAGED_TABLE_GAMES = {"binokel", "bura", "ninety_nine_trick", "julepe", "ruff_and_honours", "mouche", "tarocchi"}
-ARCHIVED_TABLE_GAMES |= STAGED_TABLE_GAMES
+SEQUENCE_GAMES = {"cucu", "fox_in_the_forest", "kille_varmland", "michigan", "poch"}
+ARCHIVED_TABLE_GAMES |= STAGED_TABLE_GAMES | SEQUENCE_GAMES
 ACTION_GAMES = ARCHIVED_TABLE_GAMES | {"one_thousand_one", "mariage", "skitgubbe", "trappola", "trekort", "tute", "twenty_nine"}
 CHOICE_GAMES = ACTION_GAMES | {"auction_whist", "bid_euchre", "oh_hell", "pinochle"}
 EXCHANGE_GAMES = {"bourre", "rams"}
@@ -83,6 +84,12 @@ def rebuild(kind, package, source):
     elif kind == "bierkopf":
         suits = "ALHB"
         deck = [(suit, rank) for suit in range(4) for rank in ("A", "10", "K", "O", "U", "9")]
+    elif kind == "poch":
+        suits = "CDHS"
+        deck = [(suit, rank) for suit in range(4) for rank in ("7", "8", "9", "10", "J", "Q", "K", "A")]
+    elif kind == "kille_varmland":
+        suits = "X"
+        deck = [(0, str(card//2+1)) for card in range(42)]
     elif kind == "koenigrufen":
         suits = "SHDCT"
         deck = [(suit, rank) for suit in range(4) for rank in ("7", "8", "9", "10", "J", "Q", "K", "A")]
@@ -117,6 +124,8 @@ def rebuild(kind, package, source):
         settings.update(action_table=True, team_scores=kind in {"twenty_nine", "bisca", "bierkopf", "ruff_and_honours"})
     if kind in ARCHIVED_TABLE_GAMES:
         settings["archived_table"] = kind
+    if kind == "michigan":
+        settings["suits"] = "SHDC"
     if kind == "koenigrufen":
         settings["shared_outcome"] = True
     if kind in EXCHANGE_GAMES:
@@ -129,7 +138,7 @@ def rebuild(kind, package, source):
         settings.update(auction=True, uses_points=kind in TAROT_GAMES | {"coinche"})
     if kind == "chicago":
         settings["multi_discard"] = True
-    if kind in {"calabresella", "karnoffel", "knuffeln", "ramsch", "ristikontra"}:
+    if kind in {"calabresella", "karnoffel", "knuffeln", "ramsch", "ristikontra", "cucu", "kille_varmland", "poch"}:
         settings["shared_outcome"] = True
     selector = package["declarative_ui"]["strings"]
     retained = sorted(key for key in selector if kind in ACTION_GAMES or key.startswith("server_") or key == "title" or
@@ -142,7 +151,7 @@ def rebuild(kind, package, source):
             strings.update({key: words[index] for key, words in ACTION_TEXT.items()})
         if kind in CONTRACT_GAMES | CHOICE_GAMES:
             strings.update({key: words[index] for key, words in CONTRACT_TEXT.items()})
-        if kind in AUCTION_GAMES | CONTRACT_GAMES | EXCHANGE_GAMES | {"calabresella", "reversis", "chicago"}:
+        if kind in AUCTION_GAMES | CONTRACT_GAMES | EXCHANGE_GAMES | {"calabresella", "reversis", "chicago", "fox_in_the_forest"}:
             strings.update({key: words[index] for key, words in AUCTION_TEXT.items()})
         if kind in EXCHANGE_GAMES | {"chicago", "ristikontra"}:
             strings.update({key: words[index] for key, words in EXCHANGE_TEXT.items()})

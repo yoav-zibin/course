@@ -378,7 +378,7 @@ def _trick_selection_event(ui, message, frame, move):
     """Follow the hand pages, including copies of a card in a double deck."""
     selection = message["view"]["selection"]
     key = selection["key"]
-    values = move.get("cards" if key == "bury" else key)
+    values = move.get("cards" if key in {"bury", "swap"} else key)
     if not isinstance(values, list):
         return None
 
@@ -389,7 +389,8 @@ def _trick_selection_event(ui, message, frame, move):
         return ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
                          current.get("local_state"))
 
-    hand = message["view"].get("hand", [])
+    view = message["view"]
+    hand = view["hand"] if isinstance(view.get("hand"), list) else view["handCards"]
     chosen = set()
     for card in values:
         index = next((i for i, value in enumerate(hand) if value == card and i not in chosen), None)

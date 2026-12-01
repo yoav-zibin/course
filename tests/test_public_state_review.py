@@ -50,6 +50,7 @@ HIDDEN_FIXTURES.update({
     "egyptian_rat_screw", "spoons", "war_open_battle",
     "bierkopf", "bisca", "briscan", "gaigel", "koenigrufen", "put", "triomphe", "watten",
     "binokel", "bura", "julepe", "mouche", "ninety_nine_trick", "ruff_and_honours", "tarocchi",
+    "cucu", "fox_in_the_forest", "kille_varmland", "michigan", "poch",
     "elfer_raus", "speed", "spit",
     "cabo", "golf_face_up_columns", "schwimmen",
     "goita", "nain_jaune", "spellbinder", "the_little_orchard", "yahtzee",

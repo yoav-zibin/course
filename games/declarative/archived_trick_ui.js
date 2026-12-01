@@ -22,7 +22,7 @@ const gameUI = {
     if (uiTap === 'earlier') page = Math.max(0, page - 1);
     if (uiTap === 'later') page = Math.min(pages - 1, page + 1);
     const text = (key, args = {}) => strings[key].replace(/\{(\w+)\}/g, (token, name) => args[name] ?? token);
-    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★', A: '⚜', L: '❧', B: '♢', X:'★'};
+    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★', A: '⚜', L: '❧', B: '♢', X:'★', K:'⚿', M:'☾'};
     const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];
     const cardFace = card => {
       if (typeof card === 'string') {
@@ -38,7 +38,7 @@ const gameUI = {
     const scene = {pieces: [], targets: [], controls: [], labels: []};
     const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>
       scene.labels.push({id, text: content, x, y, font_size, color});
-    const handCard = move => move.card ?? move.discard ?? move.rob ?? (TABLE.contract ? move.swap : undefined);
+    const handCard = move => move.card ?? move.discard ?? move.rob ?? move.fox_swap ?? (TABLE.contract ? move.swap : undefined);
     const permitted = new Map();
     for (const move of options) {
       const value = handCard(move);
@@ -49,7 +49,18 @@ const gameUI = {
       const face = rank === undefined ? '' : String(rank) + symbol;
       if (TABLE.archived_table) {
         if (move.type === 'ready') return text('ready');
-        if (move.type === 'next') return text(TABLE.archived_table === 'bisca' ? 'next_deal' : 'next');
+        if (move.type === 'next') return text(['bisca','kille_varmland'].includes(TABLE.archived_table) ? 'next_deal' : 'next');
+        if (TABLE.archived_table === 'kille_varmland' && ['declare','pass'].includes(move.type)) return text(move.type);
+        if (TABLE.archived_table === 'cucu' && move.action === 'keep') return text('keep_button');
+        if (TABLE.archived_table === 'cucu' && move.action === 'swap') {
+          const next = view.swap_target;
+          return next == null ? text('swap_stock_button') : text('swap_next_button',{name:shortName(next)});
+        }
+        if (TABLE.archived_table === 'fox_in_the_forest' && move.fox_swap === null) return text('keep_decree');
+        if (TABLE.archived_table === 'fox_in_the_forest' && move.fox_swap) {
+          const [r,g] = cardFace(move.fox_swap);
+          return text('swap_card',{card:r+g});
+        }
         if (move.type === 'contra' || move.type === 're') return text(move.type);
         if (move.action === 'schlag') return (strings.schlag_rank || 'Schlag') + ' · ' + move.rank;
         if (move.action === 'suit') return text('table_trump', {suit:suit(move.suit)});
@@ -143,10 +154,14 @@ const gameUI = {
     });
     const currentTrump = suit(view.trump ?? view.trump_suit ??
       (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));
-    const trumpCard = view.trump_card ?? view.trumpCard ?? view.upcard ?? view.up;
+    const trumpCard = view.trump_card ?? view.trumpCard ?? view.upcard ?? view.up ?? view.decree;
     if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');
     if (TABLE.archived_table === 'koenigrufen' && view.called >= 0) {
       label('called', text('called_label',{suit:suit(view.called)}), 24, 146, 19, '#f3d183');
+    }
+    if (TABLE.archived_table === 'michigan' && view.needed) {
+      const [rank,symbol] = cardFace(view.needed);
+      label('needed',text('needed_card',{card:rank+symbol}),24,146,19,'#f3d183');
     }
     if (TABLE.archived_table === 'watten' && view.schlag) {
       label('schlag', text('schlag_only_info',{schlag:view.schlag}).split(' · ')[0], 232, 147, 17, '#f3d183');
@@ -199,6 +214,9 @@ const gameUI = {
       if (stage.key === 'bury') {
         ['S','H','D','C'].forEach(trump => control('stage_trump_'+trump, text('bury_button')+' · '+suit(trump),
           {type:'bury',cards:chosen,trump}));
+      } else if (stage.key === 'swap') {
+        control('stage_submit',chosen.length ? text('table_confirm_cards',{n:chosen.length}) : text('keep_all'),
+          {type:'swap',cards:chosen});
       } else {
         control('stage_submit',text('table_confirm_cards',{n:chosen.length}),{[stage.key]:chosen});
       }
