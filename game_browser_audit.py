@@ -27,7 +27,11 @@ def audit_ref(store, submission_id):
     return store.ref(game_traces.TRACE_KIND, "browser-audit:" + submission_id)
 
 
-def enqueue(store, row, *, body, version, runtime_schemas):
+def edit_audit_ref(store, game_id, version, inputs_hash):
+    return store.ref(game_traces.TRACE_KIND, f"browser-edit:{game_id}:{version}:{inputs_hash}")
+
+
+def enqueue(store, row, *, body, version, runtime_schemas, edit):
     job = {
         "kind": PENDING, "submission_id": row["submission_id"], "inputs_hash": row["inputs_hash"],
         "game_id": body.get("game_id"), "version": version, "counts": body["allowed_player_counts"],
@@ -35,6 +39,9 @@ def enqueue(store, row, *, body, version, runtime_schemas):
     if runtime_schemas is not None:
         job["runtime_schemas"] = runtime_schemas
     store.raw_put(audit_ref(store, row["submission_id"]), job)
+    if edit:
+        store.raw_put(edit_audit_ref(store, job["game_id"], version, job["inputs_hash"]),
+                      {"submission_id": row["submission_id"]})
 
 
 def evidence(store, row, *, game_id, version=None):
@@ -48,8 +55,13 @@ def evidence(store, row, *, game_id, version=None):
 
 
 def status_for(store, body, *, game_id, version=None):
+    inputs_hash = game_traces.inputs_hash(body.model_dump())
+    if game_id is not None and version is not None:
+        edit = store.raw_get(edit_audit_ref(store, game_id, version, inputs_hash))
+        if edit is not None:
+            return evidence(store, {"id": edit["submission_id"]}, game_id=game_id, version=version)
     row = game_traces.latest_submission(store, game_traces.secret_hash(body.game_addition_request_id_and_secret))
-    if row and row["inputs_hash"] == game_traces.inputs_hash(body.model_dump()):
+    if row and row["inputs_hash"] == inputs_hash:
         return evidence(store, row, game_id=game_id, version=version)
     return {"state": "missing"}
 

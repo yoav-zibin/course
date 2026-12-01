@@ -129,7 +129,8 @@ def _query_all(store, filters):
         after = docs[-1].id
 
 
-def record_submission(store, *, secret, game_name, body_dict, browser_version=None, runtime_schemas=None):
+def record_submission(store, *, secret, game_name, body_dict, browser_version=None, runtime_schemas=None,
+                      browser_edit=False):
     """Step 1: store the exact import payload under test, chunked like a
     game body, and return the submission row."""
     submission_id = secrets_module.token_hex(16)
@@ -161,7 +162,8 @@ def record_submission(store, *, secret, game_name, body_dict, browser_version=No
         store.raw_put(ref, row)
         if browser_version is not None:
             from game_platform.game_browser_audit import enqueue
-            enqueue(store, row, body=stored_body, version=browser_version, runtime_schemas=runtime_schemas)
+            enqueue(store, row, body=stored_body, version=browser_version, runtime_schemas=runtime_schemas,
+                    edit=browser_edit)
     return {"id": submission_id, **row}
 
 

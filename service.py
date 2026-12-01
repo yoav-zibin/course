@@ -2843,8 +2843,8 @@ class GamePlatform:
             self._require_user(caller_id)
             game_id = snapshot.get("game_id")
             version = snapshot.get("game_version")
-            if game_id == "bundled-tictactoe" and version == 1:
-                self._ensure_bundled_game()
+            if game_id == "bundled-tictactoe" and type(version) is int and version in (1, 2):
+                self._ensure_bundled_game(version)
             if not isinstance(game_id, str) or type(version) is not int:
                 raise InvalidRequestError("game_id and game_version are required")
             game = self._store.get_game_version(game_id, version)
@@ -2903,12 +2903,20 @@ class GamePlatform:
             self._record_recent_game_for_user(caller_id, game.id, occurred_at=match.updated_at)
             return match
 
-    def _ensure_bundled_game(self) -> None:
+    def _ensure_bundled_game(self, version: int) -> None:
         """Retain the exact trusted rules shipped in every app, once per store."""
-        if self._store.get_game_version("bundled-tictactoe", 1) is not None:
+        if self._store.get_game_version("bundled-tictactoe", version) is not None:
             return
+        if version == 2:
+            self._ensure_bundled_game(1)
         from pathlib import Path
-        package = json.loads((Path(__file__).parent / "frontends/portal/src/core/bundled-tictactoe.json").read_text())
+        source = Path(__file__).parent / "frontends/portal/src/core"
+        package = json.loads((source / "bundled-tictactoe.json").read_text())
+        if version != package["version"]:
+            update = json.loads((source / "bundled-tictactoe-outcome.json").read_text())
+            assert version == update["version"]
+            package["version"] = version
+            package["server_code"] += update["server_code_suffix"]
         now = self._clock()
         game = Game(
             id=package["id"], version=package["version"], name=package["name"],

@@ -1,0 +1,4 @@
+{
+  "version": 2,
+  "server_code_suffix": "\nconst applyBundledMove = game.applyMove;\ngame.applyMove = function (state, playerId, move, ctx) {\n  const result = applyBundledMove.call(this, state, playerId, move, ctx);\n  if (result.turn !== null) return result;\n  const winner = ctx.players[result.state.winner];\n  return { ...result, outcome: winner ? { kind: 'win', winner_ids: [winner.id] } : { kind: 'draw' } };\n};\n"
+}

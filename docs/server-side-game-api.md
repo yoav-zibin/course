@@ -70,7 +70,8 @@ const game = {
 | `move` | Game-defined JSON from the client, e.g. `{"cell": 4}` |
 | `turn` | The ids of the players who may move next (any one of them), or `null` when the match is over. Never empty |
 | `payouts` | `{playerId: tokens}`: non-negative integers for active humans only. Terminal results distribute exactly `ctx.pot`; ongoing results may distribute at most `ctx.pot`. Applies to `newMatch`, `applyMove`, `playerJoined`, and `playerLeft`. |
-| `view` | Whatever the client needs for that player, including the result once the match is over |
+| `outcome` | Optional public result for a terminal transition. See match outcomes below |
+| `view` | Whatever the client needs to render the game for that player |
 | `ctx.players` | `[{id, kind, display_name, picture_url, max_loss, active}]` in join order. In `playerJoined` it includes the joiner; in `playerLeft` it still includes the leaver |
 | `ctx.pot` | The tokens in the pot |
 | `ctx.random()` | A seeded random number in [0, 1). `Math.random` is replaced by the same generator |
@@ -107,6 +108,7 @@ and list APIs expose it as `outcome`, with seat numbers in `winner_indices`
 for wins. It works with a zero-token pot and in offline single-player
 matches. Payouts are separate and still follow the token rules below.
 Older game versions may omit the field.
+Game authors can add `expected_outcome` to a terminal unit-test example.
 
 ### Tokens
 

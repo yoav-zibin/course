@@ -441,7 +441,10 @@ function addHints(kind, source) {
   const marker = '\n// declarative-archive-view-hints';
   const existingHint = code.indexOf(marker);
   if (HINT_CODE[kind]) {
-    if (existingHint >= 0) code = code.slice(0, existingHint);
+    if (existingHint >= 0) {
+      const following = code.indexOf('\n', existingHint + marker.length + 1);
+      code = code.slice(0, existingHint) + (following < 0 ? '' : code.slice(following));
+    }
     code += `\n// declarative-archive-view-hints\n;(()=>{${HINT_CODE[kind]}})();\n`;
   }
   const tests = structuredClone(source.unit_tests);

@@ -22,7 +22,8 @@ import * as storage from '../platform/storage';
 import { loadAccounts, saveAccounts, loadCurrentAccount, currentAccountKey } from '../platform/credentials';
 import { isOnline, watchConnectivity } from '../platform/connectivity';
 import { configureI18n, setLocale, getLocale, getDirection, gameTexts, localizeGame, subscribeI18n, t, copyText } from '../platform/i18n';
-import bundled from './bundled-tictactoe.json';
+import bundledV1 from './bundled-tictactoe.json';
+import bundledUpdate from './bundled-tictactoe-outcome.json';
 import { browserLogin } from '../platform/browser-login';
 import { rememberUrlAttribution, newAccountAttribution, forgetMatchAttribution, purgePersonalAttribution,type MatchAttribution } from './attribution';
 import type { Account, AccountData, CategoryCarousel, Game, GameCarousel, GameCategory, Match, LocalMatch, ListKind, PortalState, PracticeOptions, InAppNotification } from './types';
@@ -57,6 +58,9 @@ function cachedCarousels(responses: AccountData['responses'], signedIn: boolean)
   };
 }
 const localHumanSeat = (match: Match) => match.players.find(player => player.kind === 'human' && player.active !== false)?.player_index ?? 0;
+const bundled = { ...bundledV1, version: bundledUpdate.version, server_code: bundledV1.server_code + bundledUpdate.server_code_suffix };
+const bundledPackages = [bundledV1, bundled];
+const bundledPackage = (id: string, version: number) => bundledPackages.find(game => game.id === id && game.version === version);
 const LOCAL_COMPUTER_MOVE_LIMIT = 200;
 class RemovedSavedMatchError extends Error {
   constructor(){super(copyText('This saved copy was removed from this device. Its recovery data is available in Preserved previous app data.'));}
@@ -120,7 +124,7 @@ export class PortalStore {
     for (const [path, game] of Object.entries(this.data.responses)) {
       if (/^\/games\/[^/]+\/versions\/\d+$/.test(path) && game?.id && game?.name) names[`${game.id}@${game.version}`] = game;
     }
-    names[`${bundled.id}@${bundled.version}`] = bundled;
+    for (const game of bundledPackages) names[`${game.id}@${game.version}`] = game;
     return Object.fromEntries(Object.entries(names).filter(([,game]) => game && typeof (game as Game).name === 'string').map(([key,game]) => [key,localizeGame(game as Game)]));
   }
   private async rememberMatchGame(game: Game) {
@@ -145,7 +149,7 @@ export class PortalStore {
   }
   private awaitingLocalHandoff(match: LocalMatch | undefined, data = this.data): boolean {
     if (!match?.awaitingHandoff) return false;
-    const game = match.game_id === bundled.id && match.game_version === bundled.version ? bundled : data.responses[`/games/${match.game_id}/versions/${match.game_version}`];
+    const game = bundledPackage(match.game_id, match.game_version) ?? data.responses[`/games/${match.game_id}/versions/${match.game_version}`];
     return game?.all_state_public !== true;
   }
   private decorate(match: Match | null): Match | null {
@@ -208,7 +212,7 @@ export class PortalStore {
   }
   private async cached(path: string): Promise<any> {const value=this.data.responses[path],guard=this.capture();await this.repository.touch(this.identity(),path);guard();return this.data.responses[path]??value;}
   private exactPackage(id:string,version:number):Game|undefined {
-    const game=this.data.responses[`/games/${id}/versions/${version}`]||this.data.responses[`/games/${encodeURIComponent(id)}/versions/${version}`]||(bundled.id===id&&bundled.version===version?bundled:undefined);
+    const game=this.data.responses[`/games/${id}/versions/${version}`]||this.data.responses[`/games/${encodeURIComponent(id)}/versions/${version}`]||bundledPackage(id,version);
     return game?.id===id&&game.version===version?game:undefined;
   }
   async request(method: string, path: string, body?: any,linkOpen?:boolean): Promise<any> { if (this.localOnly) throw new Error('This test launch runs entirely on this device.'); const guard = this.capture(); try { const result = await this.api.request(method, path, body, this.state.account,undefined,linkOpen); guard(); return result; } catch (error) { guard(); throw error; } }

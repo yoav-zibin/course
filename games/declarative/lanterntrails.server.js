@@ -357,3 +357,26 @@ function ltChooseTile(state, seat, ctx) {
   });
   return {tile: best.tile, rotation: best.rotation};
 }
+
+// Report the game's outcome independently of its token settlement.
+{
+  function matchOutcomeFromRules(state, ctx) {
+    const roster = ctx.players;
+    const win = winners => {
+      const ids = winners.map(winner => {
+        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);
+        if (!player) throw new Error('Match winner must be a roster player');
+        return player.id;
+      });
+      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};
+    };
+    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};
+    return tied(state.winners);
+  }
+  const applyMove = game.applyMove;
+  game.applyMove = function (state, playerId, move, ctx) {
+    const result = applyMove.call(this, state, playerId, move, ctx);
+    if (result.turn !== null || result.outcome !== undefined) return result;
+    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };
+  };
+}

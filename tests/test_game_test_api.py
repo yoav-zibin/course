@@ -583,3 +583,17 @@ def test_logic_edit_queues_merged_candidate_but_metadata_does_not(api):
     assert (candidate["id"], candidate["version"]) == (game.id, 3)
     assert candidate["declarative_ui"] == original.declarative_ui
     assert candidate["server_code"] == change["server_code"]
+    # A second edit with the same credential must not hide this audit.
+    second_change = {**credential, "server_code": original.server_code + "\n// another candidate\n"}
+    second = api.client.post(base + "/edits/" + game.id, json=second_change)
+    assert second.status_code == 202, second.text
+    first_job_path = base + "/jobs/" + response.json()["submission_id"]
+    first_job = api.client.get(first_job_path).json()
+    report = {
+        "inputs_hash": first_job["inputs_hash"], "seed": 271828, "replays": [],
+        "runs": [{"project": project, "players": 1, "actions": 8, "moves": 2, "failed": False}
+                 for project in ("chromium", "mobile")],
+    }
+    assert api.client.put(first_job_path, json=report).status_code == 204
+    assert api.client.patch(patch_path, json=second_change).status_code == 422
+    assert api.client.patch(patch_path, json=change).status_code == 200

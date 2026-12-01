@@ -139,6 +139,7 @@ def verify_examples(code, contract):
             for actual, expected in [('state','expected_state'),('turn','expected_turn')]:
                 if result.get(actual) != case[expected]: raise GameLogicError(f'{expected} differs')
             if 'expected_payouts' in case and result.get('payouts') != case['expected_payouts']: raise GameLogicError('Payouts differ')
+            if 'expected_outcome' in case and result.get('outcome') != case['expected_outcome']: raise GameLogicError('Outcomes differ')
             ctx = {**ctx, 'move_count':ctx.get('move_count', 0) + 1}
             for who, key in [('player_id','expected_view_of_mover'),('other_player_id','expected_view_of_other')]:
                 if call('viewFor',result['state'],case[who]) != case[key]: raise GameLogicError(f'{key} differs')

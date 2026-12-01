@@ -6,7 +6,7 @@
   "allowed_player_counts": [
     1
   ],
-  "server_code": "const game={newMatch(ctx){return {state:{n:0},turn:[ctx.players[0].id]};},applyMove(state,id,move,ctx){if(move.add!==1)throw new InvalidMove('Add one');const n=state.n+1;return n>=3?{state:{n},turn:null,payouts:Object.fromEntries(ctx.players.filter(p=>p.kind==='human').map(p=>[p.id,ctx.pot]))}:{state:{n},turn:[ctx.players[0].id]};},viewFor(state,id,ctx){return {n:state.n};},computerMove(){return {add:1}},randomMove(){return {add:1}}};",
+  "server_code": "const game={newMatch(ctx){return {state:{n:0},turn:[ctx.players[0].id]};},applyMove(state,id,move,ctx){if(move.add!==1)throw new InvalidMove('Add one');const n=state.n+1;return n>=3?{state:{n},turn:null,outcome:{kind:'win',winner_ids:[id]},payouts:Object.fromEntries(ctx.players.filter(p=>p.kind==='human').map(p=>[p.id,ctx.pot]))}:{state:{n},turn:[ctx.players[0].id]};},viewFor(state,id,ctx){return {n:state.n};},computerMove(){return {add:1}},randomMove(){return {add:1}}};",
   "rules": "One player adds one each turn, starting at zero. End at three. No stakes, joining or leaving.",
   "ui_instructions": "A count and Add one button; readable on phones. Use a calm blue theme.",
   "tutorial": {
@@ -259,6 +259,7 @@
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef2ff\"/><text x=\"30\" y=\"60\" fill=\"#182140\" font-size=\"28\">Count to three</text><text x=\"30\" y=\"120\" font-size=\"30\">3</text><rect x=\"30\" y=\"150\" width=\"140\" height=\"50\" rx=\"8\" fill=\"#8899ee\"/><text x=\"40\" y=\"183\" font-size=\"20\">Add one</text></svg>"
           }
         ],
+        "expected_outcome": {"kind": "win", "winner_ids": ["u1"]},
         "expected_payouts": {
           "u1": 0
         }

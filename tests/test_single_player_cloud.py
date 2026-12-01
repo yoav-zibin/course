@@ -32,6 +32,19 @@ def sync(api, owner, value, revision=0):
     return api.request("POST", "/matches/single-player-sync", as_user=owner,
                        json={"match": value, "expected_revision": revision})
 
+def test_finished_offline_save_syncs_a_computer_winner(api: Api):
+    owner = api.new_user("Owner")
+    value = snapshot(owner, "bundled-tictactoe", kind="computer", turns=1)
+    value.update(game_version=2, status="over", turn_of_player_indices=None,
+                 outcome={"kind": "win", "winner_indices": [1]})
+    value["moves"][-1]["next_turn_player_indices"] = None
+    response = sync(api, owner, value)
+    assert response.status_code == 200, response.text
+    assert response.json()["outcome"] == value["outcome"]
+    detail = api.ok("GET", f"/matches/{value['id']}", as_user=owner)
+    assert detail["single_player_state"]["outcome"] == value["outcome"]
+    assert api.ok("GET", "/matches", as_user=owner)[0]["outcome"] == value["outcome"]
+
 
 @pytest.mark.parametrize("kind", ["computer", "pass_and_play"])
 def test_private_offline_turns_save_and_restore_only_for_owner(api: Api, kind):
