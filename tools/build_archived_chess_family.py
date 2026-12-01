@@ -1,5 +1,6 @@
 """Rebuild chess and draughts presentations from the checked-in packages."""
 import argparse
+from collections import defaultdict
 import json
 import re
 
@@ -31,7 +32,7 @@ OTHER_BOARDS = {
     "bashni": (8, 8), "halma": (10, 10), "game_of_the_amazons": (10, 10),
     "kharbaga": (5, 5), "terrace": (8, 8), "epaminondas": (14, 12), "gess": (20, 20),
     "focus": (8, 8), "yote": (6, 5), "ploy": (9, 9), "agon": (11, 11),
-    "bagh_bandi": (5, 5), "fox_and_geese": (7, 7), "kamisado": (8, 8),
+    "bagh_bandi": (5, 5), "fox_and_geese": (7, 7), "kamisado": (8, 8), "bizingo": (13, 12),
 }
 DRAW_CONTROLS = {"embassy_chess": "embassy", "los_alamos_chess": "los", "three_check_chess": "three"}
 GEOMETRY = {"circular_chess": "ring", "hexagonal_chess": "hex", "agon": "hex"}
@@ -127,11 +128,62 @@ DRAUGHTS_INSTRUCTIONS = (
 )
 
 
+def triangle_board(unit, code):
+    """Build Bizingo's trimmed lattice in the move indices used by the server."""
+    removed = {
+        side: set(json.loads(re.search(r"^const REMOVED_" + side + r" = new Set\((.*)\);$", code, re.M)[1]))
+        for side in ("UP", "DOWN")
+    }
+    edges = defaultdict(set)
+    cells = []
+
+    def position(point):
+        i, j = point
+        return {"x": round((i + j * .5) * unit, 3),
+                "y": round(8 + (13 - j) * .8660254 * unit, 3)}
+
+    for row in range(13):
+        for col in range(13 - row):
+            key = f"{col},{row}"
+            up = [(col, row), (col + 1, row), (col, row + 1)]
+            down = [(col + 1, row + 1), (col + 1, row), (col, row + 1)]
+            for side, vertices in (("UP", up), ("DOWN", down)):
+                if key in removed[side] or side == "DOWN" and sum((col, row)) > 11:
+                    continue
+                cells.append(position([sum(coords) / 3 for coords in zip(*vertices)]))
+                for (a, b), (c, d) in zip(vertices, vertices[1:] + vertices[:1]):
+                    if a == c:
+                        edges["vertical", a].add(min(b, d))
+                    elif b == d:
+                        edges["horizontal", b].add(min(a, c))
+                    else:
+                        edges["diagonal", a + b].add(min(a, c))
+    if len(cells) != 157:
+        raise ValueError("Unexpected archived triangular geometry")
+
+    def endpoints(axis, line, start, end):
+        if axis == "vertical":
+            return (line, start), (line, end)
+        if axis == "horizontal":
+            return (start, line), (end, line)
+        return (start, line - start), (end, line - end)
+
+    lines = []
+    for (axis, line), offsets in edges.items():
+        first = last = min(offsets)
+        for offset in sorted(offsets - {first}) + [99]:
+            if offset != last + 1:
+                lines.append([position(p) for p in endpoints(axis, line, first, last + 1)])
+                first = offset
+            last = offset
+    return cells, lines
+
+
 def rebuild(kind, package, source, assets):
     columns, rows = GAMES[kind]
     mode = ("draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else
             "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
-    if kind in {"gess", "focus", "yote", "ploy", "agon", "bagh_bandi", "fox_and_geese", "kamisado"}:
+    if kind in {"gess", "focus", "yote", "ploy", "agon", "bagh_bandi", "fox_and_geese", "kamisado", "bizingo"}:
         mode = kind
     elif kind == "epaminondas":
         mode = "phalanx"
@@ -147,7 +199,7 @@ def rebuild(kind, package, source, assets):
     tables = [{"x": 25, "y": 95}]
     if kind == "alice_chess":
         tables.append({"x": 25, "y": 95 + rows * unit + 57})
-    height = tables[-1]["y"] + board_height + (80 if kind in {"seirawan_chess", "focus", "yote", "agon", "kamisado", "bagh_bandi", "fox_and_geese"} else 56)
+    height = tables[-1]["y"] + board_height + (80 if kind in {"seirawan_chess", "focus", "yote", "agon", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo"} else 56)
     colors = ("#e1be91", "#73515b") if mode == "draughts" else ("#dbc6a4", "#526c6b")
     if mode == "ploy":
         colors = ("#d8c8a1", "#7d826a")
@@ -158,9 +210,9 @@ def rebuild(kind, package, source, assets):
     boards = [
         {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
          "color": "#26313b", "line_color": "#26313b"},
-        *({"id": f"board_{i}", "kind": "free" if geometry or mode in {"lattice", "terrace", "focus", "fox_and_geese", "bagh_bandi"} else "grid", **table,
+        *({"id": f"board_{i}", "kind": "free" if geometry or mode in {"lattice", "terrace", "focus", "fox_and_geese", "bagh_bandi", "bizingo"} else "grid", **table,
            "width": board_width, "height": board_height,
-           **({"color": "#26313b", "line_color": "#26313b"} if geometry or mode in {"terrace", "focus"} else
+           **({"color": "#26313b", "line_color": "#26313b"} if geometry or mode in {"terrace", "focus", "bizingo"} else
               {"color": "#c6ab83", "line_color": "#735e54"} if mode in {"lattice", "fox_and_geese", "bagh_bandi"} else
               {"rows": rows, "columns": columns, "color": colors[0], "alternate_color": colors[1],
                "line_color": "#405150"})} for i, table in enumerate(tables)),
@@ -176,6 +228,13 @@ def rebuild(kind, package, source, assets):
         "black_fairy": piece("circle", unit * 0.72, "#2d3042", "#f8e3b2"),
         "chess_piece": {"shape": "image", "width": unit * 0.92, "height": unit * 0.92},
     }
+    if mode == "bizingo":
+        types.update({
+            "light_man": piece("circle", unit * .54, "#eed194", "#342e3a"),
+            "dark_man": piece("circle", unit * .54, "#526874", "#eed194"),
+            "selected": piece("circle", unit * .70, "#f1ce79"),
+            "hint": piece("circle", unit * .43, "#a4e1be"),
+        })
     if mode == "kamisado":
         colors = ("#a18168", "#81956a", "#b96a69", "#d2b870", "#c78f9b", "#977aaf", "#7296b6", "#bf9368")
         types.update({f"tower_tile_{i}": piece("rect", unit, color) for i, color in enumerate(colors)})
@@ -200,7 +259,7 @@ def rebuild(kind, package, source, assets):
             types.update({f"{prefix}_{size}": piece("circle", unit * (0.30 + size * 0.12), color, outline)
                           for size in range(1, 5)})
     selector = package["declarative_ui"]["strings"]
-    retained = sorted(key for key in selector if kind in DRAW_CONTROLS or kind in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese"} or key.startswith("server_") or key == "title")
+    retained = sorted(key for key in selector if kind in DRAW_CONTROLS or kind in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo"} or key.startswith("server_") or key == "title")
     instructions = DRAUGHTS_INSTRUCTIONS if mode in {"draughts", "tower", "runners"} else CHESS_INSTRUCTIONS
     if mode == "amazons":
         instructions = AMAZON_INSTRUCTIONS
@@ -226,9 +285,9 @@ def rebuild(kind, package, source, assets):
             source_strings = strings
         else:
             package["translations"][loc]["client_strings"] = strings
-            if mode not in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese"}:
+            if mode not in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo"}:
                 package["translations"][loc]["game_ui_rules"] = instructions[i]
-    if mode not in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese"}:
+    if mode not in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo"}:
         package["ui_instructions"] = instructions[0]
     settings = {"mode": mode, "columns": columns, "rows": rows, "unit": unit,
                 "reverseRanks": mode in {"letters", "ploy"}, "tables": tables, "height": height}
@@ -238,6 +297,9 @@ def rebuild(kind, package, source, assets):
             "C": [[0, 2, 4, 6]], "L": [[0, 1, 7], [0, 2, 6], [1, 4, 7]],
             "P": [[0, 1], [1, 7], [0, 4]], "S": [[0]],
         }
+    if mode == "bizingo":
+        settings["centers"], settings["triangle_lines"] = triangle_board(unit, package["server_code"])
+        settings["hit"] = unit * .55
     if mode == "fox_and_geese":
         points = re.search(r"^const POINTS = (\[.*?^\]);", package["server_code"], re.MULTILINE | re.DOTALL)[1]
         settings["locations"] = json.loads(re.sub(r",\s*]", "]", points))

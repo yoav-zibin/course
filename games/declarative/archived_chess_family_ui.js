@@ -76,6 +76,7 @@ const gameUI = {
       scene.pieces.push({id, type, board, position, ...extra});
     const control = (id, label) => scene.controls.push({id, label, kind: 'button'});
     const position = point => {
+      if (BOARD.centers) return BOARD.centers[point];
       if (geometry === 'ring') {
         const angle = -Math.PI / 2 + Math.PI / 8 * Math.floor(point / 4);
         const radius = 93 + 45 * (point % 4);
@@ -90,6 +91,7 @@ const gameUI = {
         y: ((reverseRanks ? rows - 1 - row : row) + 0.5) * unit};
     };
     const coordinate = point => {
+      if (BOARD.centers) return String(point + 1);
       if (geometry === 'ring') return `${String.fromCharCode(97 + Math.floor(point / 4))}${1 + point % 4}`;
       const [row, col] = BOARD.locations?.[point] || [Math.floor(point / columns), point % columns];
       return String.fromCharCode(97 + col) + (reverseRanks ? row + 1 : rows - row);
@@ -118,6 +120,9 @@ const gameUI = {
       label('dictated', text('dictated_hint', {colour: text('colour_' + color)}), 22, height - 37, 17);
     }
     if (mode === 'bagh_bandi') label('captured', text('goats_captured', {count: view.captured || 0}), 22, height - 37, 17);
+    if (mode === 'bizingo') label('captured', text('captures', {
+      light: view.captured?.[0] || 0, dark: view.captured?.[1] || 0,
+    }), 22, height - 39, 17);
     if (mode === 'fox_and_geese') label('captured', text('score_fox', {name: state.players?.[0]?.name, count: view.captured || 0}),
       22, height - 37, 17);
     if (BOARD.placement) {
@@ -167,13 +172,19 @@ const gameUI = {
       }
       const selectedBoard = boardIndex === local.board;
       if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);
-      for (let col = 0; !geometry && col < columns; col++) {
+      for (let col = 0; !geometry && !BOARD.centers && col < columns; col++) {
         label(`file_${boardIndex}_${col}`, String.fromCharCode(97 + col),
           table.x + col * unit + unit / 2 - 4, table.y + rows * unit + 5, 14);
       }
-      for (let row = 0; !geometry && row < rows; row++) {
+      for (let row = 0; !geometry && !BOARD.centers && row < rows; row++) {
         label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),
           table.y + row * unit + unit / 2 - 7, 14);
+      }
+      if (BOARD.triangle_lines) {
+        for (const [i, line] of BOARD.triangle_lines.entries()) scene.paths.push({
+          id: 'triangle_' + i, color: '#b3a085', width: 1.4,
+          points: line.map(({x, y}) => ({x: x + table.x, y: y + table.y})),
+        });
       }
       if (BOARD.links) {
         for (const [i, [from, to]] of BOARD.links.entries()) {
@@ -281,7 +292,7 @@ const gameUI = {
             const royal = value % 10 === 5;
             piece(`man_${point}`, (value < 20 ? 'ivory_' : 'slate_') + (royal ? 1 : value % 10),
               board, pos, royal ? {text: 'T'} : {});
-          } else if (['draughts', 'lattice', 'agon'].includes(mode)) {
+          } else if (['draughts', 'lattice', 'agon', 'bizingo'].includes(mode)) {
             piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,
               value % 2 === 0 ? {text: '◆'} : {});
           } else {
@@ -300,7 +311,7 @@ const gameUI = {
         }
         if (!destination && !source) continue;
         scene.targets.push({id: `${destination ? 'to' : 'from'}_${boardIndex}_${point}`,
-          board, position: pos, hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},
+          board, position: pos, hit_area: {x: 0, y: 0, width: BOARD.hit || unit - 1, height: BOARD.hit || unit - 1},
           color: '#00000000', aria_label: text(destination ? (aiming ? 'arrow_target' : choosingCapture ? 'remove_at' : 'chess_destination') : 'chess_origin',
             {square: (tables.length > 1 ? ['A ', 'B '][boardIndex] : '') + coordinate(point)})});
       }
