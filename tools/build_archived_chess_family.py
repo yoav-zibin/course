@@ -9,6 +9,7 @@ DRAUGHTS = {
     "armenian_draughts": (8, 8), "canadian_checkers": (12, 12), "czech_draughts": (8, 8),
     "frisian_draughts": (10, 10), "italian_draughts": (8, 8), "malaysian_checkers": (8, 8),
     "pool_checkers": (8, 8), "russian_draughts": (8, 8), "turkish_draughts": (8, 8),
+    "dameo": (8, 8),
 }
 LETTER_CHESS = {
     "alice_chess": (8, 8), "atomic_chess": (8, 8), "capablanca_chess": (10, 8),
@@ -17,13 +18,18 @@ LETTER_CHESS = {
     "horde_chess": (8, 8), "king_of_the_hill": (8, 8), "losing_chess": (8, 8),
     "marseillais_chess": (8, 8), "monochromatic_chess": (8, 8),
     "progressive_chess": (8, 8), "racing_kings": (8, 8),
+    "circular_chess": (8, 8), "embassy_chess": (10, 8), "hexagonal_chess": (11, 11),
+    "kriegspiel": (8, 8), "los_alamos_chess": (6, 6), "omega_chess": (12, 12), "three_check_chess": (8, 8),
 }
 NUMERIC_CHESS = {
     "chancellor_chess": (9, 9), "circe_chess": (8, 8), "dunsanys_chess": (8, 8),
     "gothic_chess": (10, 8), "madrasi_chess": (8, 8), "minichess": (5, 5),
     "patrol_chess": (8, 8),
 }
-GAMES = {**DRAUGHTS, **LETTER_CHESS, **NUMERIC_CHESS}
+OTHER_BOARDS = {"bashni": (8, 8), "halma": (10, 10)}
+DRAW_CONTROLS = {"embassy_chess": "embassy", "los_alamos_chess": "los", "three_check_chess": "three"}
+GEOMETRY = {"circular_chess": "ring", "hexagonal_chess": "hex"}
+GAMES = {**DRAUGHTS, **LETTER_CHESS, **NUMERIC_CHESS, **OTHER_BOARDS}
 TEXT = {
     **{key: BOARD_STRINGS[key] for key in ("board_turn", "board_wait", "board_wins", "board_draw", "board_finished")},
     "chess_origin": ("Select piece on {square}", "Seleccionar pieza en {square}", "Choisir la pièce en {square}", "Figur auf {square} auswählen", "Selecionar peça em {square}", "选择 {square} 上的棋子", "{square} की गोटी चुनें", "حدد القطعة على {square}"),
@@ -33,6 +39,7 @@ TEXT = {
     "chess_continue": ("Choose the next landing square", "Elige la siguiente casilla de llegada", "Choisissez la prochaine case d’arrivée", "Wähle das nächste Landefeld", "Escolha a próxima casa de chegada", "选择下一个落点", "अगला उतरने का खाना चुनें", "اختر مربع الهبوط التالي"),
     "chess_reset": ("Clear selection", "Borrar selección", "Effacer la sélection", "Auswahl aufheben", "Limpar seleção", "清除选择", "चयन हटाएँ", "امسح التحديد"),
 }
+RESIGN = ("Confirm resignation", "Confirmar abandono", "Confirmer l’abandon", "Aufgabe bestätigen", "Confirmar desistência", "确认认输", "हार मानने की पुष्टि करें", "أكّد الاستسلام")
 CHESS_INSTRUCTIONS = (
     "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
     "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
@@ -57,22 +64,28 @@ DRAUGHTS_INSTRUCTIONS = (
 
 def rebuild(kind, package, source, assets):
     columns, rows = GAMES[kind]
-    mode = "draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else "letters"
-    unit = min(72, 552 // columns)
-    width = columns * unit + 48
+    mode = ("draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else
+            "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
+    geometry = GEOMETRY.get(kind)
+    unit = 39 if geometry == "ring" else min(72, 552 // columns)
+    board_width = 552 if geometry == "ring" else columns * unit
+    board_height = 552 if geometry == "ring" else rows * unit
+    width = board_width + 48
     tables = [{"x": 25, "y": 95}]
     if kind == "alice_chess":
         tables.append({"x": 25, "y": 95 + rows * unit + 57})
-    height = tables[-1]["y"] + rows * unit + 56
+    height = tables[-1]["y"] + board_height + 56
     colors = ("#e1be91", "#73515b") if mode == "draughts" else ("#dbc6a4", "#526c6b")
     if kind == "monochromatic_chess":
         colors = ("#d6bfa0", "#73505a")
     boards = [
         {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
          "color": "#26313b", "line_color": "#26313b"},
-        *({"id": f"board_{i}", "kind": "grid", **table, "width": columns * unit, "height": rows * unit,
-           "rows": rows, "columns": columns, "color": colors[0], "alternate_color": colors[1],
-           "line_color": "#405150"} for i, table in enumerate(tables)),
+        *({"id": f"board_{i}", "kind": "free" if geometry else "grid", **table,
+           "width": board_width, "height": board_height,
+           **({"color": "#26313b", "line_color": "#26313b"} if geometry else
+              {"rows": rows, "columns": columns, "color": colors[0], "alternate_color": colors[1],
+               "line_color": "#405150"})} for i, table in enumerate(tables)),
     ]
     types = {
         "selected": piece("rect", unit - 2, "#f2ce76"),
@@ -85,12 +98,14 @@ def rebuild(kind, package, source, assets):
         "chess_piece": {"shape": "image", "width": unit * 0.92, "height": unit * 0.92},
     }
     selector = package["declarative_ui"]["strings"]
-    retained = sorted(key for key in selector if key.startswith("server_") or key == "title")
-    instructions = DRAUGHTS_INSTRUCTIONS if mode == "draughts" else CHESS_INSTRUCTIONS
+    retained = sorted(key for key in selector if kind in DRAW_CONTROLS or key.startswith("server_") or key == "title")
+    instructions = DRAUGHTS_INSTRUCTIONS if mode in {"draughts", "tower", "runners"} else CHESS_INSTRUCTIONS
     for i, loc in enumerate(LOCALES):
         previous = selector if loc == "en" else package["translations"][loc]["client_strings"]
         strings = {key: previous[key] for key in retained}
         strings.update({key: variants[i] for key, variants in TEXT.items()})
+        if kind in DRAW_CONTROLS:
+            strings["chess_resign_confirm"] = RESIGN[i]
         if loc == "en":
             source_strings = strings
         else:
@@ -99,11 +114,18 @@ def rebuild(kind, package, source, assets):
     package["ui_instructions"] = instructions[0]
     settings = {"mode": mode, "columns": columns, "rows": rows, "unit": unit,
                 "reverseRanks": mode == "letters", "tables": tables, "height": height}
+    if geometry:
+        settings["geometry"] = geometry
+        shape = "circle" if geometry == "ring" else "hex"
+        types.update({f"surface_{i}": piece(shape, unit, color)
+                      for i, color in enumerate(("#d6c2a0", "#637872", "#9a715f"))})
+    if kind in DRAW_CONTROLS:
+        settings["drawControls"] = DRAW_CONTROLS[kind]
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
         "viewport": {"width": width, "height": height, "camera_controls": columns >= 10 or len(tables) > 1},
         "boards": boards, "piece_types": types,
-        "assets": assets if mode != "draughts" else {},
+        "assets": assets if mode in {"numeric", "letters"} else {},
         "strings": source_strings,
         "ui_code": f"const BOARD = {json.dumps(settings)};\n"
                    f"const WORDS = {json.dumps(source_strings, ensure_ascii=False)};\n\n" + source,

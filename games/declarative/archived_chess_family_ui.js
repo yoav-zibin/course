@@ -4,7 +4,7 @@ const gameUI = {
   reduce(message, previous) {
     const state = message.state_changed || message;
     const view = state.view || state.state || {};
-    const {mode, columns, rows, unit, reverseRanks, tables, height} = BOARD;
+    const {mode, columns, rows, unit, reverseRanks, tables, height, geometry} = BOARD;
     const seat = state.acting_for_player_index;
     const active = state.status === 'ongoing' && !state.replay &&
       state.turn_of_player_indices?.includes(seat);
@@ -16,7 +16,9 @@ const gameUI = {
     const boardMoves = moves.filter(move => Number.isInteger(pathFor(move)[0]));
     const same = (prefix, path) => prefix.every((point, i) => point === path[i]);
     const matching = (board, prefix) => boardMoves.filter(move => boardFor(move) === board && same(prefix, pathFor(move)));
-    const local = {count: state.move_count, seat, board: 0, path: []};
+    const current = previous?.count === state.move_count && previous?.seat === seat;
+    const local = {count: state.move_count, seat, board: 0, path: [],
+      ...(BOARD.drawControls ? {offer: current && previous?.offer === true, resign: current && previous?.resign === true} : {})};
     if (previous?.count === local.count && previous?.seat === seat && previous.path?.length &&
         matching(previous.board, previous.path).length) {
       local.board = previous.board;
@@ -42,6 +44,10 @@ const gameUI = {
       }
     } else if (event === 'reset') {
       local.path = [];
+    } else if (BOARD.drawControls && event === 'offer_draw') {
+      local.offer = !local.offer;
+    } else if (BOARD.drawControls && event === 'confirm_resign') {
+      local.resign = !local.resign;
     } else if (promotion && local.path.length > 1) {
       makeMove = matching(local.board, local.path)
         .filter(move => pathFor(move).length === local.path.length)[Number(promotion[1])];
@@ -53,10 +59,23 @@ const gameUI = {
     const piece = (id, type, board, position, extra = {}) =>
       scene.pieces.push({id, type, board, position, ...extra});
     const control = (id, label) => scene.controls.push({id, label, kind: 'button'});
-    const position = point => ({x: (point % columns + 0.5) * unit,
-      y: ((reverseRanks ? rows - 1 - Math.floor(point / columns) : Math.floor(point / columns)) + 0.5) * unit});
-    const coordinate = point => String.fromCharCode(97 + point % columns) +
-      (reverseRanks ? Math.floor(point / columns) + 1 : rows - Math.floor(point / columns));
+    const position = point => {
+      if (geometry === 'ring') {
+        const angle = -Math.PI / 2 + Math.PI / 8 * Math.floor(point / 4);
+        const radius = 93 + 45 * (point % 4);
+        return {x: 276 + radius * Math.cos(angle), y: 276 + radius * Math.sin(angle)};
+      }
+      const row = Math.floor(point / columns);
+      if (geometry === 'hex') {
+        return {x: (0.5 + point % columns + (row - (rows - 1) / 2) / 2) * unit,
+          y: (1 + (rows - 1 - row) * 0.85) * unit};
+      }
+      return {x: (point % columns + 0.5) * unit,
+        y: ((reverseRanks ? rows - 1 - row : row) + 0.5) * unit};
+    };
+    const coordinate = point => geometry === 'ring' ? `${String.fromCharCode(97 + Math.floor(point / 4))}${1 + point % 4}` :
+      String.fromCharCode(97 + point % columns) +
+        (reverseRanks ? Math.floor(point / columns) + 1 : rows - Math.floor(point / columns));
     const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);
     const winnerName = state.players?.[winner]?.name;
     const turn = state.turn_of_player_indices?.[0];
@@ -76,27 +95,39 @@ const gameUI = {
     const boards = view.boards || [view.board || []];
     for (const [boardIndex, table] of tables.entries()) {
       const board = `board_${boardIndex}`;
-      const boardState = boards[boardIndex] || [];
+      const rawBoard = boards[boardIndex] || [];
+      const boardState = typeof rawBoard === 'string' ? rawBoard.split('') : rawBoard;
       const selectedBoard = boardIndex === local.board;
       if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);
-      for (let col = 0; col < columns; col++) {
+      for (let col = 0; !geometry && col < columns; col++) {
         label(`file_${boardIndex}_${col}`, String.fromCharCode(97 + col),
           table.x + col * unit + unit / 2 - 4, table.y + rows * unit + 5, 14);
       }
-      for (let row = 0; row < rows; row++) {
+      for (let row = 0; !geometry && row < rows; row++) {
         label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),
           table.y + row * unit + unit / 2 - 7, 14);
       }
       for (const [point, value] of boardState.entries()) {
+        if (geometry && value === '#') continue;
         const pos = position(point);
+        if (geometry) {
+          const tone = geometry === 'hex' ? (point % columns + 2 * Math.floor(point / columns)) % 3 :
+            (point + Math.floor(point / 4)) % 2;
+          piece(`surface_${point}`, 'surface_' + tone, board, pos);
+        }
         const destination = selectedBoard && destinationCells.has(point);
         const source = sourceCells[boardIndex].has(point) && local.path.length < 2;
         if (selectedBoard && local.path.includes(point)) piece(`selected_${boardIndex}_${point}`, 'selected', board, pos);
         if (destination) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);
         if (value === '#') {
           piece(`void_${point}`, 'void', board, pos);
-        } else if (value && value !== '.') {
-          if (mode === 'draughts') {
+        } else if (value && value !== '.' && value !== '_') {
+          if (mode === 'tower') {
+            piece(`man_${point}`, value[0].toLowerCase() === 'a' ? 'light_man' : 'dark_man', board, pos,
+              {text: (value[0] === value[0].toUpperCase() ? '◆' : '') + (value.length > 1 ? value.length : '')});
+          } else if (mode === 'runners') {
+            piece(`man_${point}`, value === 1 ? 'light_man' : 'dark_man', board, pos);
+          } else if (mode === 'draughts') {
             piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,
               value % 2 === 0 ? {text: '◆'} : {});
           } else {
@@ -124,12 +155,51 @@ const gameUI = {
       })});
       const complete = routes.filter(move => pathFor(move).length === local.path.length);
       for (const [i, move] of complete.entries()) {
-        const code = move.promo || (move.promote ? '.PNBRQKCA'[move.promote] : '');
+        const code = move.promo || (typeof move.promote === 'string' ? move.promote :
+          move.promote ? '.PNBRQKCA'[move.promote] : '');
         control(`choose_${i}`, code ? text('chess_promote', {piece: code}) : text('chess_play'));
       }
       if (destinationCells.size) label('continue', text('chess_continue'), 22, height - 29, 18);
     }
     if (local.path.length) control('reset', text('chess_reset'));
+    if (active && BOARD.drawControls) {
+      const drawActions = [];
+      const variant = BOARD.drawControls;
+      const type = (type, action) => variant === 'three' ? {action} : {type};
+      const described = move => `${coordinate(move.from)} → ${coordinate(move.to)}`;
+      if (variant === 'three') {
+        for (const claim of view.claims) {
+          const key = 'claim_' + (claim.move ? 'intended_' : 'current_') + claim.claim;
+          drawActions.push([text(key, {move: claim.move ? described(claim.move) : ''}), claim]);
+        }
+      } else {
+        if (view.claim_now) drawActions.push([text('claim'), {type: 'claim'}]);
+        for (const entry of view.claim_moves) {
+          const move = variant === 'embassy' ? view.moves[entry] : entry;
+          if (!move) continue;
+          const args = {from: coordinate(move.from), to: coordinate(move.to), promo: move.promo || move.promote || ''};
+          const intent = variant === 'embassy' ? {from: move.from, to: move.to, promote: move.promote} : move;
+          drawActions.push([text('claim_after', args), {type: 'claim', ...intent}]);
+        }
+      }
+      const plies = view.ply ?? 300 - view.plies_left;
+      if ((view.offer ?? view.draw_offer) === 1 - seat && plies >= 2) {
+        drawActions.push([text(variant === 'three' ? 'accept_draw' : 'accept'), type('accept', 'accept_draw')]);
+      }
+      if (local.resign) {
+        drawActions.push([text('chess_resign_confirm'), type('resign', 'resign')]);
+        control('confirm_resign', text('chess_reset'));
+      } else control('confirm_resign', text('resign'));
+      control('offer_draw', (local.offer ? '✓ ' : '') + text(variant === 'los' ? 'offer' : 'offer_draw'));
+      drawActions.forEach(([label, move], index) => {
+        const id = 'draw_action_' + index;
+        control(id, label);
+        if (event === id) makeMove = move;
+      });
+      if (makeMove?.from !== undefined && !makeMove.type && !makeMove.action && local.offer) {
+        makeMove = variant === 'embassy' ? {...makeMove, offer: true} : {...makeMove, offer_draw: true};
+      }
+    }
     return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};
   }
 };
