@@ -41,7 +41,7 @@ HIDDEN_FIXTURES.update({
     "coloretto", "for_sale", "high_society", "medici", "modern_art_open_auction", "no_thanks",
     "black_box", "enchanted_forest", "ghost", "kims_game",
     "careers", "clue_jr", "mall_madness", "mystery_date", "pay_day",
-    "diamant", "set_game",
+    "diamant", "set_game", "six_card_golf_duel",
     "comet", "keltis", "pit", "qin",
     "acquire", "biblios", "modern_art_painting_auction", "ra",
     "anagrams", "categories_elimination", "categories_two_player", "geography", "shiritori",
