@@ -14,12 +14,14 @@ function warPayouts(winner, ctx) {
   recipients.forEach((player, i) => { result[player.id] = Math.floor(pot / recipients.length) + (i < pot % recipients.length ? 1 : 0); });
   return result;
 }
-function warEnd(state, winner, ctx) {
+function warEnd(state, winner, ctx, reason) {
   state.winner = winner;
   state.turnIdx = 0;
   state.participants = [];
   state.acted = [];
-  return {state, turn: null, payouts: warPayouts(winner, ctx)};
+  state.last_move = {...state.last_move, end_reason: reason};
+  const outcome = winner === null ? {kind: "draw"} : {kind: "win", winner_ids: [ctx.players[winner].id]};
+  return {state, turn: null, payouts: warPayouts(winner, ctx), outcome};
 }
 function warGivePile(state, seat) {
   state.decks[seat].push(...state.pile);
@@ -27,11 +29,12 @@ function warGivePile(state, seat) {
 }
 function warStartRound(state, ctx) {
   const eligible = warEligible(state);
-  if (eligible.length === 1) return warEnd(state, eligible[0], ctx);
-  if (!eligible.length) {
-    const maximum = Math.max(...state.decks.map(d => d.length));
-    const leaders = state.decks.map((d, i) => d.length === maximum ? i : -1).filter(i => i >= 0);
-    return warEnd(state, leaders.length === 1 ? leaders[0] : null, ctx);
+  if (eligible.length <= 1) return warEnd(state, eligible[0] ?? null, ctx, "cards");
+  // Compare deck sizes only after all cards from this battle have been awarded.
+  if ((ctx.move_count || 0) + 1 >= 1000) {
+    const maximum = Math.max(...state.decks.map(deck => deck.length));
+    const leaders = eligible.filter(seat => state.decks[seat].length === maximum);
+    return warEnd(state, leaders.length === 1 ? leaders[0] : null, ctx, "limit");
   }
   state.round++;
   state.stage = "battle";
@@ -42,44 +45,41 @@ function warStartRound(state, ctx) {
   return {state, turn: [ctx.players[state.turnIdx].id]};
 }
 function warResolve(state, ctx) {
-  const ranks = state.participants.map(seat => ({seat, rank: warRank(state.faceUp[seat])}));
-  const high = Math.max(...ranks.map(x => x.rank));
-  const leaders = ranks.filter(x => x.rank === high).map(x => x.seat);
-  if (leaders.length === 1) {
-    warGivePile(state, leaders[0]);
-    return warStartRound(state, ctx);
-  }
-  state.warDepth++;
-  state.stage = "war";
-  state.participants = leaders;
-  state.acted = [];
-  state.faceUp = state.decks.map(() => null);
+  const cards = state.participants.map(seat => ({seat, card: state.faceUp[seat]}));
+  const high = Math.max(...cards.map(({card}) => warRank(card)));
+  const leaders = cards.filter(({card}) => warRank(card) === high).map(({seat}) => seat);
+  const flipped = state.last_move?.seat;
+  state.last_move = flipped == null ? {kind: "collect", cards} : {kind: "resolve", cards, flipped};
+  if (leaders.length === 1) return warAward(state, leaders[0], ctx);
+
   const able = [];
   for (const seat of leaders) {
     if (state.decks[seat].length >= 2) able.push(seat);
     else state.pile.push(...state.decks[seat].splice(0));
   }
-  if (able.length === 1) {
-    warGivePile(state, able[0]);
-    return warStartRound(state, ctx);
-  }
-  if (!able.length) return warEnd(state, null, ctx);
+  if (able.length === 1) return warAward(state, able[0], ctx);
+  state.last_move.winner = null;
+  if (!able.length) return warEnd(state, null, ctx, "war");
+
+  state.warDepth++;
+  state.stage = "war";
   state.participants = able;
+  state.acted = [];
+  state.faceUp = state.decks.map(() => null);
   state.turnIdx = able[0];
   return {state, turn: [ctx.players[state.turnIdx].id]};
 }
+function warAward(state, winner, ctx) {
+  state.last_move.winner = winner;
+  state.last_move.count = state.pile.length;
+  warGivePile(state, winner);
+  return warStartRound(state, ctx);
+}
 function warFinishPending(state, ctx) {
-  if (state.acted.length < state.participants.length) {
-    const next = state.participants.find(seat => !state.acted.includes(seat));
-    state.turnIdx = next;
-    return {state, turn: [ctx.players[next].id]};
-  }
-  const cards=state.participants.map(seat=>({seat,card:state.faceUp[seat]}));
-  const high=Math.max(...cards.map(item=>warRank(item.card))),leaders=cards.filter(item=>warRank(item.card)===high);
-  const flipped=state.last_move?.seat;
-  const result=warResolve(state,ctx);
-  result.state.last_move={kind:'resolve',cards,flipped,winner:leaders.length===1?leaders[0].seat:null};
-  return result;
+  const next = state.participants.find(seat => !state.acted.includes(seat));
+  if (next === undefined) return warResolve(state, ctx);
+  state.turnIdx = next;
+  return {state, turn: [ctx.players[next].id]};
 }
 const game = {
   newMatch(ctx) {
@@ -95,19 +95,14 @@ const game = {
     return {state, turn: [ctx.players[0].id]};
   },
   applyMove(state, playerId, move, ctx) {
-    if (state.winner !== null) throw new InvalidMove("game over");
+    if (state.winner !== null || !state.participants.length) throw new InvalidMove("game over");
     const seat = ctx.players.findIndex(p => p.id === playerId);
     if (seat < 0) throw new InvalidMove("not seated");
     if (seat !== state.turnIdx) throw new InvalidMove("not your turn");
     if (state.stage === "showdown") {
       if (!move || typeof move !== "object" || move.continue !== true || Object.keys(move).length !== 1) throw new InvalidMove("bad move");
       const resolved = {decks: state.decks.map(d => d.slice()), pile: state.pile.slice(), faceUp: state.faceUp.slice(), participants: state.participants.slice(), acted: state.acted.slice(), stage: state.showdownStage, round: state.round, warDepth: state.warDepth, turnIdx: state.turnIdx, winner: state.winner, showdownStage: null};
-      const collected = state.participants.map(i => ({seat:i,card:state.faceUp[i]}));
-      const result=warResolve(resolved,ctx);
-      const maximum=Math.max(...collected.map(c=>warRank(c.card)));
-      const leaders=collected.filter(c=>warRank(c.card)===maximum);
-      result.state.last_move={kind:'collect',cards:collected,winner:leaders.length===1?leaders[0].seat:null};
-      return result;
+      return warResolve(resolved, ctx);
     }
     if (!move || typeof move !== "object" || move.flip !== true || Object.keys(move).length !== 1) throw new InvalidMove("bad move");
     if (!state.participants.includes(seat) || state.acted.includes(seat)) throw new InvalidMove("not your turn");
@@ -123,17 +118,12 @@ const game = {
     }
     next.last_move={kind:'flip',seat,card:next.faceUp[seat]};
     next.acted.push(seat);
-    if ((ctx.move_count || 0) >= 1000) {
-      const maximum = Math.max(...next.decks.map(d => d.length));
-      const leaders = next.decks.map((d, i) => d.length === maximum ? i : -1).filter(i => i >= 0);
-      return warEnd(next, leaders.length === 1 ? leaders[0] : null, ctx);
-    }
     return warFinishPending(next, ctx);
   },
   computerMove(state) { return state.stage === "showdown" ? {continue: true} : {flip: true}; },
   randomMove(state) { return state.stage === "showdown" ? {continue: true} : {flip: true}; },
   viewFor(state, playerId, ctx) {
-    const seat = state.turnIdx;
+    const seat = ctx.players.findIndex(p => p.id === playerId);
     const legalMoves = state.winner !== null || seat !== state.turnIdx ? [] :
       state.stage === "showdown" ? [{continue: true}] :
       state.participants.includes(seat) && !state.acted.includes(seat) ? [{flip: true}] : [];

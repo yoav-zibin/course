@@ -141,6 +141,7 @@ match winner.
 | Ingenious | 5, 6, 7 | `fd0d9e26-e912-4777-a13d-d03a30f7ab24` |
 | Ticket to Ride: Europe | 5 | `12cf77d0-60a9-4e88-8ce3-e59b2dcba445` |
 | Michigan | 4, 5 | `670808aa-199f-4c78-9790-61ca5d33a02f` |
+| War | 4 | `12f59de6-21d0-4d89-a6ab-3c50345d5b68` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -236,6 +237,9 @@ Serialize the named presentation fields, unit tests and seven authored translati
 For Michigan v4, extract server and UI JavaScript, rules and UI instructions as plain text.
 Serialize the named presentation fields, unit tests and seven authored translations as sorted JSON.
 For v5, extract only the UI JavaScript. The current package is [Michigan](../declarative/card-table/michigan.json).
+For War, extract server and UI JavaScript, rules and UI instructions as plain text.
+Serialize the named presentation fields, tutorial, unit tests and seven authored
+translations as sorted JSON. The current package is [War](../declarative/card-table/war.json).
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
