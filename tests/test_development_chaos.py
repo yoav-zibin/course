@@ -2,6 +2,9 @@
 import json
 from pathlib import Path
 import runpy
+import sys
+
+import pytest
 
 from game_platform.agent_import import GameImport
 
@@ -21,3 +24,23 @@ def test_development_chaos_candidate_excludes_submission_credential():
     assert candidate['game']['server_code'] == body.server_code
     assert candidate['game']['declarative_ui'] == body.declarative_ui
     assert candidate['game']['allowed_player_counts'] == body.allowed_player_counts
+
+
+def test_invalid_development_package_does_not_print_private_payload(tmp_path, monkeypatch, capsys):
+    repo = Path(__file__).resolve().parents[1]
+    payload = json.loads((repo / 'examples/agent-game.json').read_text())
+    credential = 'private-invalid-development-package-credential'
+    payload['game_addition_request_id_and_secret'] = credential
+    payload['allowed_player_counts'] = 'invalid'
+    path = tmp_path / 'private-game.json'
+    path.write_text(json.dumps(payload))
+    monkeypatch.setattr(sys, 'argv', ['submission-browser.py', 'candidate', '--game-package', str(path)])
+    entry = runpy.run_path(str(repo / 'audit/submission-browser.py'))['main']
+
+    with pytest.raises(SystemExit) as error:
+        entry()
+
+    assert error.value.code == 2
+    output = capsys.readouterr()
+    assert 'failed validation' in output.err
+    assert credential not in output.err + output.out

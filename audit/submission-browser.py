@@ -168,7 +168,10 @@ def main():
             parser.error('candidate requires --game-package')
         from game_platform.agent_import import GameImport
 
-        body = GameImport.model_validate_json(args.game_package.read_text())
+        try:
+            body = GameImport.model_validate_json(args.game_package.read_text())
+        except ValueError:
+            parser.error('The game package failed validation; check the artifact contract.')
         report = browser_report(development_candidate(body))
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, ensure_ascii=False), encoding='utf-8')
