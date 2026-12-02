@@ -89,7 +89,7 @@ match winner.
 | Splendor | 2 | `56db43a3-4ec6-4707-aa76-cdc53c46cf5f` |
 | Aurora Stations | 3 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Zendo | 3, 5 | `a389a6e9-c04e-4ec3-a41a-4a7876108bb7` |
-| Generala | 5 | `00d3e5dd-95b6-4972-abf3-f9da0f7d6982` |
+| Generala | 5, 8 | `00d3e5dd-95b6-4972-abf3-f9da0f7d6982` |
 | Uckers | 5 | `356fb234-ea98-4051-a8b4-cac28b91f8af` |
 | Matador | 4, 6 | `d80987cb-cda0-4861-97ee-e294dded92c1` |
 | Patolli | 5 | `b3ed58bc-d084-409d-b8d7-1a8a905fd222` |
@@ -742,3 +742,21 @@ scoreless ties, rotating opener and first-to-three finish.
 [Netexl’s non-banking rules](https://www.netexl.com/howtoplay/cee-lo/) and
 [Nordic Dice Games’ variants](https://nordicdicegames.com/games/cee-lo)
 document the shared roll-off structure and common ranking and tie variants.
+
+For Generala v8, export the pinned authoring package. Extract `server.js`,
+`ui.js` and `ui_instructions.txt` as plain text. Serialize assets, boards,
+piece types, strings, viewport, approved examples and schemas
+(`unit_tests.json`), the seven authored translations, and
+`all_state_public` as sorted, two-space UTF-8 JSON. Apply
+`generala-v8.patch` to build v9.
+The scorecard aligns score and scratch buttons with their categories, marks
+the acting seat, and keeps the last score visible. Reroll submits dice holds
+with the roll and requires at least one free die. The rules report winners
+and draws in free matches, and the public scorecard stays visible in
+pass-and-play. BuildPlay keeps eleven categories, the two non-wrapping
+straights, first-roll bonuses, and the immediate win for a first-roll
+Generala while its row is open. Doble Generala requires a scored Generala,
+and five equal dice also qualify for Poker under BuildPlay's rules.
+[Bentejuego's rulebook](https://bentejuego.com/wp-content/uploads/2019/01/Instrucciones-generala-bentejuego.pdf)
+and [Portal Juegos' Generala manual](https://portaljuegos.wdfiles.com/local--files/generala/Generala-Manual.pdf)
+document the shared rules and different scoring conventions.
