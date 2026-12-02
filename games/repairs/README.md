@@ -128,6 +128,7 @@ match winner.
 | Go 9×9 | 1 | `2eae798e-0107-4bfb-b215-5e4568dd1162` |
 | Go 13×13 | 1 | `ffa5bba8-5996-48ca-87af-27d26919ef04` |
 | Snakes and Ladders | 5, 6 | `d01a55a5-c2d9-4f97-b727-efebdbe518f9` |
+| Yacht | 6 | `6823fc51-6d53-4cd9-aa72-61c370b42d26` |
 | Cee-lo | 6, 9 | `d5abb712-1eff-464a-9d1c-2dc4e9d1c15a` |
 | Aurora Stations | 5 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Aurora Stations | 6 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
