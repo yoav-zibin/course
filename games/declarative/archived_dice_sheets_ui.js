@@ -41,7 +41,7 @@ const gameUI = {
         label('setup',t('setup'),24,158,24,'#f8d799');
         label('distance',t('raven_start')+' · '+raven,24,225,21);
         label('starter',t('starter')+' · '+names[starter],24,268,21);
-        label('ranking',t(ranking?'ranking_on':'ranking_off'),24,311,21);
+        label('ranking_status',t(ranking?'ranking_on':'ranking_off'),24,311,21);
         button('raven_next',t('raven_start')+' · '+raven);
         if (names.length>1) button('leader_next',t('starter')+' · '+names[starter]);
         button('ranking',t(ranking?'ranking_on':'ranking_off'));

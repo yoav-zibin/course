@@ -2340,7 +2340,21 @@
         "hand": "Tu mano",
         "grab": "Tomar una cuchara",
         "next_round": "Repartir otra ronda",
-        "missed": "{name} se quedó sin cuchara"
+        "missed": "{name} se quedó sin cuchara",
+        "server_not_seated": "not seated",
+        "server_game_over": "game over",
+        "server_flip_to_play": "flip to play",
+        "server_already_flipped": "already flipped",
+        "server_p1_has_no_cards_to_flip": "{p1} has no cards to flip!",
+        "server_p1_ran_out_during_war": "{p1} ran out during War!",
+        "server_war_card_placed_waiting_for_p1": "War card placed. Waiting for {p1}...",
+        "server_waiting_for_p1_to_flip": "Waiting for {p1} to flip...",
+        "server_double_knockout_on_war_p1_it_s_a_draw": "Double knockout on War {p1}! It's a draw!",
+        "server_war_on_p1_s_p2_is_out_of_cards_p3_wins": "War on {p1}s! {p2} is out of cards! {p3} wins!",
+        "server_war_both_p1_s_each_places_1_down_1_up_pot_p2": "WAR! Both {p1}s! Each places 1 down + 1 up. (Pot {p2})",
+        "server_p1_wins_p2_vs_p3_and_takes_all_p4_cards_game_o": "{p1} wins {p2} vs {p3} and takes all {p4} cards — GAME OVER!",
+        "server_p1_wins_p2_p3_vs_p4_p5_p6": "{p1} wins {p2}{p3} vs {p4}{p5} (+{p6})",
+        "server_flip_limit_reached": "Flip limit reached"
       }
     },
     "fr": {
@@ -2370,7 +2384,21 @@
         "hand": "Votre main",
         "grab": "Prendre une cuillère",
         "next_round": "Distribuer la manche suivante",
-        "missed": "{name} a manqué une cuillère"
+        "missed": "{name} a manqué une cuillère",
+        "server_not_seated": "not seated",
+        "server_game_over": "game over",
+        "server_flip_to_play": "flip to play",
+        "server_already_flipped": "already flipped",
+        "server_p1_has_no_cards_to_flip": "{p1} has no cards to flip!",
+        "server_p1_ran_out_during_war": "{p1} ran out during War!",
+        "server_war_card_placed_waiting_for_p1": "War card placed. Waiting for {p1}...",
+        "server_waiting_for_p1_to_flip": "Waiting for {p1} to flip...",
+        "server_double_knockout_on_war_p1_it_s_a_draw": "Double knockout on War {p1}! It's a draw!",
+        "server_war_on_p1_s_p2_is_out_of_cards_p3_wins": "War on {p1}s! {p2} is out of cards! {p3} wins!",
+        "server_war_both_p1_s_each_places_1_down_1_up_pot_p2": "WAR! Both {p1}s! Each places 1 down + 1 up. (Pot {p2})",
+        "server_p1_wins_p2_vs_p3_and_takes_all_p4_cards_game_o": "{p1} wins {p2} vs {p3} and takes all {p4} cards — GAME OVER!",
+        "server_p1_wins_p2_p3_vs_p4_p5_p6": "{p1} wins {p2}{p3} vs {p4}{p5} (+{p6})",
+        "server_flip_limit_reached": "Flip limit reached"
       }
     },
     "de": {
@@ -2400,7 +2428,21 @@
         "hand": "Deine Hand",
         "grab": "Löffel greifen",
         "next_round": "Nächste Runde austeilen",
-        "missed": "{name} bekam keinen Löffel"
+        "missed": "{name} bekam keinen Löffel",
+        "server_not_seated": "not seated",
+        "server_game_over": "game over",
+        "server_flip_to_play": "flip to play",
+        "server_already_flipped": "already flipped",
+        "server_p1_has_no_cards_to_flip": "{p1} has no cards to flip!",
+        "server_p1_ran_out_during_war": "{p1} ran out during War!",
+        "server_war_card_placed_waiting_for_p1": "War card placed. Waiting for {p1}...",
+        "server_waiting_for_p1_to_flip": "Waiting for {p1} to flip...",
+        "server_double_knockout_on_war_p1_it_s_a_draw": "Double knockout on War {p1}! It's a draw!",
+        "server_war_on_p1_s_p2_is_out_of_cards_p3_wins": "War on {p1}s! {p2} is out of cards! {p3} wins!",
+        "server_war_both_p1_s_each_places_1_down_1_up_pot_p2": "WAR! Both {p1}s! Each places 1 down + 1 up. (Pot {p2})",
+        "server_p1_wins_p2_vs_p3_and_takes_all_p4_cards_game_o": "{p1} wins {p2} vs {p3} and takes all {p4} cards — GAME OVER!",
+        "server_p1_wins_p2_p3_vs_p4_p5_p6": "{p1} wins {p2}{p3} vs {p4}{p5} (+{p6})",
+        "server_flip_limit_reached": "Flip limit reached"
       }
     },
     "pt": {
@@ -2430,7 +2472,21 @@
         "hand": "Sua mão",
         "grab": "Pegar uma colher",
         "next_round": "Distribuir nova rodada",
-        "missed": "{name} ficou sem colher"
+        "missed": "{name} ficou sem colher",
+        "server_not_seated": "not seated",
+        "server_game_over": "game over",
+        "server_flip_to_play": "flip to play",
+        "server_already_flipped": "already flipped",
+        "server_p1_has_no_cards_to_flip": "{p1} has no cards to flip!",
+        "server_p1_ran_out_during_war": "{p1} ran out during War!",
+        "server_war_card_placed_waiting_for_p1": "War card placed. Waiting for {p1}...",
+        "server_waiting_for_p1_to_flip": "Waiting for {p1} to flip...",
+        "server_double_knockout_on_war_p1_it_s_a_draw": "Double knockout on War {p1}! It's a draw!",
+        "server_war_on_p1_s_p2_is_out_of_cards_p3_wins": "War on {p1}s! {p2} is out of cards! {p3} wins!",
+        "server_war_both_p1_s_each_places_1_down_1_up_pot_p2": "WAR! Both {p1}s! Each places 1 down + 1 up. (Pot {p2})",
+        "server_p1_wins_p2_vs_p3_and_takes_all_p4_cards_game_o": "{p1} wins {p2} vs {p3} and takes all {p4} cards — GAME OVER!",
+        "server_p1_wins_p2_p3_vs_p4_p5_p6": "{p1} wins {p2}{p3} vs {p4}{p5} (+{p6})",
+        "server_flip_limit_reached": "Flip limit reached"
       }
     },
     "zh": {
@@ -2460,7 +2516,21 @@
         "hand": "你的手牌",
         "grab": "抢勺子",
         "next_round": "开始下一轮",
-        "missed": "{name} 没抢到勺子"
+        "missed": "{name} 没抢到勺子",
+        "server_not_seated": "not seated",
+        "server_game_over": "game over",
+        "server_flip_to_play": "flip to play",
+        "server_already_flipped": "already flipped",
+        "server_p1_has_no_cards_to_flip": "{p1} has no cards to flip!",
+        "server_p1_ran_out_during_war": "{p1} ran out during War!",
+        "server_war_card_placed_waiting_for_p1": "War card placed. Waiting for {p1}...",
+        "server_waiting_for_p1_to_flip": "Waiting for {p1} to flip...",
+        "server_double_knockout_on_war_p1_it_s_a_draw": "Double knockout on War {p1}! It's a draw!",
+        "server_war_on_p1_s_p2_is_out_of_cards_p3_wins": "War on {p1}s! {p2} is out of cards! {p3} wins!",
+        "server_war_both_p1_s_each_places_1_down_1_up_pot_p2": "WAR! Both {p1}s! Each places 1 down + 1 up. (Pot {p2})",
+        "server_p1_wins_p2_vs_p3_and_takes_all_p4_cards_game_o": "{p1} wins {p2} vs {p3} and takes all {p4} cards — GAME OVER!",
+        "server_p1_wins_p2_p3_vs_p4_p5_p6": "{p1} wins {p2}{p3} vs {p4}{p5} (+{p6})",
+        "server_flip_limit_reached": "Flip limit reached"
       }
     },
     "hi": {
@@ -2490,7 +2560,21 @@
         "hand": "आपके पत्ते",
         "grab": "चम्मच लें",
         "next_round": "अगला राउंड बाँटें",
-        "missed": "{name} को चम्मच नहीं मिला"
+        "missed": "{name} को चम्मच नहीं मिला",
+        "server_not_seated": "not seated",
+        "server_game_over": "game over",
+        "server_flip_to_play": "flip to play",
+        "server_already_flipped": "already flipped",
+        "server_p1_has_no_cards_to_flip": "{p1} has no cards to flip!",
+        "server_p1_ran_out_during_war": "{p1} ran out during War!",
+        "server_war_card_placed_waiting_for_p1": "War card placed. Waiting for {p1}...",
+        "server_waiting_for_p1_to_flip": "Waiting for {p1} to flip...",
+        "server_double_knockout_on_war_p1_it_s_a_draw": "Double knockout on War {p1}! It's a draw!",
+        "server_war_on_p1_s_p2_is_out_of_cards_p3_wins": "War on {p1}s! {p2} is out of cards! {p3} wins!",
+        "server_war_both_p1_s_each_places_1_down_1_up_pot_p2": "WAR! Both {p1}s! Each places 1 down + 1 up. (Pot {p2})",
+        "server_p1_wins_p2_vs_p3_and_takes_all_p4_cards_game_o": "{p1} wins {p2} vs {p3} and takes all {p4} cards — GAME OVER!",
+        "server_p1_wins_p2_p3_vs_p4_p5_p6": "{p1} wins {p2}{p3} vs {p4}{p5} (+{p6})",
+        "server_flip_limit_reached": "Flip limit reached"
       }
     },
     "ar": {
@@ -2520,7 +2604,21 @@
         "hand": "يدك",
         "grab": "خذ ملعقة",
         "next_round": "وزّع الجولة التالية",
-        "missed": "لم يحصل {name} على ملعقة"
+        "missed": "لم يحصل {name} على ملعقة",
+        "server_not_seated": "not seated",
+        "server_game_over": "game over",
+        "server_flip_to_play": "flip to play",
+        "server_already_flipped": "already flipped",
+        "server_p1_has_no_cards_to_flip": "{p1} has no cards to flip!",
+        "server_p1_ran_out_during_war": "{p1} ran out during War!",
+        "server_war_card_placed_waiting_for_p1": "War card placed. Waiting for {p1}...",
+        "server_waiting_for_p1_to_flip": "Waiting for {p1} to flip...",
+        "server_double_knockout_on_war_p1_it_s_a_draw": "Double knockout on War {p1}! It's a draw!",
+        "server_war_on_p1_s_p2_is_out_of_cards_p3_wins": "War on {p1}s! {p2} is out of cards! {p3} wins!",
+        "server_war_both_p1_s_each_places_1_down_1_up_pot_p2": "WAR! Both {p1}s! Each places 1 down + 1 up. (Pot {p2})",
+        "server_p1_wins_p2_vs_p3_and_takes_all_p4_cards_game_o": "{p1} wins {p2} vs {p3} and takes all {p4} cards — GAME OVER!",
+        "server_p1_wins_p2_p3_vs_p4_p5_p6": "{p1} wins {p2}{p3} vs {p4}{p5} (+{p6})",
+        "server_flip_limit_reached": "Flip limit reached"
       }
     }
   },
@@ -2622,8 +2720,22 @@
       "hand": "Your hand",
       "grab": "Grab a spoon",
       "next_round": "Deal next round",
-      "missed": "{name} missed a spoon"
+      "missed": "{name} missed a spoon",
+      "server_not_seated": "not seated",
+      "server_game_over": "game over",
+      "server_flip_to_play": "flip to play",
+      "server_already_flipped": "already flipped",
+      "server_p1_has_no_cards_to_flip": "{p1} has no cards to flip!",
+      "server_p1_ran_out_during_war": "{p1} ran out during War!",
+      "server_war_card_placed_waiting_for_p1": "War card placed. Waiting for {p1}...",
+      "server_waiting_for_p1_to_flip": "Waiting for {p1} to flip...",
+      "server_double_knockout_on_war_p1_it_s_a_draw": "Double knockout on War {p1}! It's a draw!",
+      "server_war_on_p1_s_p2_is_out_of_cards_p3_wins": "War on {p1}s! {p2} is out of cards! {p3} wins!",
+      "server_war_both_p1_s_each_places_1_down_1_up_pot_p2": "WAR! Both {p1}s! Each places 1 down + 1 up. (Pot {p2})",
+      "server_p1_wins_p2_vs_p3_and_takes_all_p4_cards_game_o": "{p1} wins {p2} vs {p3} and takes all {p4} cards — GAME OVER!",
+      "server_p1_wins_p2_p3_vs_p4_p5_p6": "{p1} wins {p2}{p3} vs {p4}{p5} (+{p6})",
+      "server_flip_limit_reached": "Flip limit reached"
     },
-    "ui_code": "const BOARD = {\"kind\": \"war\"};\nconst WORDS = {\"title\": \"War (Open Battle)\", \"wins\": \"{name} wins\", \"draw\": \"Draw\", \"your_turn\": \"Your turn\", \"waiting\": \"Waiting {name}\", \"pass_card\": \"Pass {card}\", \"round\": \"Round {count}\", \"stake\": \"Cards in play · {count}\", \"war\": \"War · equal ranks\", \"flip\": \"Flip a card\", \"flip_war\": \"Play a war card\", \"slap\": \"Slap the pile\", \"bottom\": \"Bottom card\", \"challenge\": \"Attempts left · {count}\", \"spoons_left\": \"Spoons left · {count}\", \"hand\": \"Your hand\", \"grab\": \"Grab a spoon\", \"next_round\": \"Deal next round\", \"missed\": \"{name} missed a spoon\"};\n\nconst SUIT = {S:'♠', H:'♥', D:'♦', C:'♣'};\nconst RANK = {11:'J', 12:'Q', 13:'K', 14:'A'};\n\nfunction face(card) {\n  if (typeof card === 'string') return card;\n  if (card.r === 99) return '★';\n  return (RANK[card.r] ?? card.r) + (SUIT[card.s] ?? card.s);\n}\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (id,args={}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, key) => args[key] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0,13).join(''));\n    const seat = state.acting_for_player_index;\n    const turns = state.turn_of_player_indices ?? [];\n    const ongoing = state.status === 'ongoing';\n    const active = ongoing && !state.replay && turns.includes(seat);\n    const over = state.status === 'over';\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const commands = new Map();\n    const label = (id,text,x,y,font_size=20,color='#f4e7d1') =>\n      scene.labels.push({id,text,x,y,font_size,color});\n    const button = (id,label,move) => {\n      scene.controls.push({id,label,kind:'button'});\n      commands.set(id,move);\n    };\n    const piece = (id,type,x,y,text) => scene.pieces.push({id,type,board:'main',position:{x,y},text,actions:[]});\n    const card = (id,value,x,y,action = null) => {\n      const text = value == null ? '◇' : face(value);\n      const type = value == null ? 'back' : text.endsWith('♦') || text.endsWith('♥') ? 'red' : 'dark';\n      piece('body_'+id,type,x,y,text);\n      if (action) {\n        scene.targets.push({id,board:'main',position:{x,y},aria_label:t('pass_card',{card:text}),\n          color:'#00000000',hit_area:{x:-40,y:-49,width:80,height:98}});\n        commands.set(id,action);\n      }\n    };\n\n    label('title',t('title'),23,16,33);\n    const status = over ? v.winner >= 0 && v.winner != null ? t('wins',{name:names[v.winner]}) : t('draw') :\n      active ? t('your_turn') : t('waiting',{name:turns.length === 1 ? names[turns[0]] : ''});\n    label('status',status,24,58,20,'#a9d3c7');\n    const counts = v.counts ?? v.handCounts;\n    counts.forEach((count,i) => {\n      const turn = turns.includes(i);\n      const progress = v.letters?.[i];\n      const mark = v.spoons?.includes(i) ? ' ◆' : v.passed?.[i] ? ' ✓' : '';\n      const caption = names[i]+' · '+(progress || count)+mark;\n      label('player_'+i,caption,24+(i%3)*204,98+Math.floor(i/3)*25,16,turn?'#ffc879':'#eee1cb');\n    });\n\n    if (BOARD.kind === 'war') {\n      label('round',t('round',{count:v.round}),24,186,18);\n      label('stock',t('stake',{count:v.potCount}),455,186,18);\n      const shown = v.faceUp.some(Boolean) ? v.faceUp : v.lastFaceUp;\n      for (let i=0; i<2; i++) {\n        card('battle_'+i,shown?.[i],190+i*238,303);\n        label('battle_name_'+i,names[i],147+i*238,376,19);\n      }\n      if (v.warDepth) label('war',t('war'),24,414,20,'#ffc879');\n      if (active) button('flip',t(v.warDepth?'flip_war':'flip'),{flip:true});\n    } else if (BOARD.kind === 'ers') {\n      const pile = v.pile;\n      label('pile_count',t('stake',{count:pile.length}),24,186,18);\n      if (v.challenge) label('challenge',t('challenge',{count:v.challenge.left}),355,186,18);\n      const cards = pile.slice(-4);\n      if (pile.length > cards.length) {\n        card('bottom',pile[0],72,304);\n        label('bottom_label',t('bottom'),31,369,14,'#a9d3c7');\n      }\n      if (cards.length) cards.forEach((value,i) => card('pile_'+i,value,206+i*101,304));\n      else card('pile_empty',null,310,304);\n      if (v.slap) label('slap_call',t('slap'),24,404,26,'#ffc879');\n      if (active && !v.slap) button('flip',t('flip'),{type:'flip'});\n      if (active && pile.length) button('slap',t('slap'),{type:'slap'});\n    } else {\n      label('round',t('round',{count:v.round}),24,186,18);\n      label('spoons',t('spoons_left',{count:v.spoonsLeft}),410,186,18);\n      const spoons = Math.max(0,v.aliveCount-1);\n      for (let i=0; i<spoons; i++) {\n        const x = 49+i*82;\n        const color = i < v.spoons.length ? 'spoon_taken' : 'spoon';\n        piece('handle_'+i,color+'_handle',x,263);\n        piece('bowl_'+i,color+'_bowl',x,230);\n      }\n      const playerHand = v.hand ?? [];\n      if (playerHand.length) label('hand',t('hand'),24,310,19,'#a9d3c7');\n      playerHand.forEach((value,i) => card('hand_'+i,value,153+i*103,390,\n        active && v.phase === 'pass' ? {kind:'pass',card:value} : null));\n      const four = playerHand.length === 4 && playerHand.every(c=>c.slice(0,-1) === playerHand[0].slice(0,-1));\n      if (active && (v.phase === 'grab' || (v.phase === 'pass' && four))) button('grab',t('grab'),{kind:'grab'});\n      if (active && v.phase === 'roundEnd') button('next',t('next_round'),{kind:'next'});\n      if (v.phase === 'roundEnd' && v.loser != null) label('missed',t('missed',{name:names[v.loser]}),24,457,18);\n    }\n    const move = event?.type === 'tap' ? commands.get(event.id) : null;\n    return {scene,...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const BOARD = {\"kind\": \"war\"};\nconst WORDS = {\"title\": \"War (Open Battle)\", \"wins\": \"{name} wins\", \"draw\": \"Draw\", \"your_turn\": \"Your turn\", \"waiting\": \"Waiting {name}\", \"pass_card\": \"Pass {card}\", \"round\": \"Round {count}\", \"stake\": \"Cards in play · {count}\", \"war\": \"War · equal ranks\", \"flip\": \"Flip a card\", \"flip_war\": \"Play a war card\", \"slap\": \"Slap the pile\", \"bottom\": \"Bottom card\", \"challenge\": \"Attempts left · {count}\", \"spoons_left\": \"Spoons left · {count}\", \"hand\": \"Your hand\", \"grab\": \"Grab a spoon\", \"next_round\": \"Deal next round\", \"missed\": \"{name} missed a spoon\", \"server_not_seated\": \"not seated\", \"server_game_over\": \"game over\", \"server_flip_to_play\": \"flip to play\", \"server_already_flipped\": \"already flipped\", \"server_p1_has_no_cards_to_flip\": \"{p1} has no cards to flip!\", \"server_p1_ran_out_during_war\": \"{p1} ran out during War!\", \"server_war_card_placed_waiting_for_p1\": \"War card placed. Waiting for {p1}...\", \"server_waiting_for_p1_to_flip\": \"Waiting for {p1} to flip...\", \"server_double_knockout_on_war_p1_it_s_a_draw\": \"Double knockout on War {p1}! It's a draw!\", \"server_war_on_p1_s_p2_is_out_of_cards_p3_wins\": \"War on {p1}s! {p2} is out of cards! {p3} wins!\", \"server_war_both_p1_s_each_places_1_down_1_up_pot_p2\": \"WAR! Both {p1}s! Each places 1 down + 1 up. (Pot {p2})\", \"server_p1_wins_p2_vs_p3_and_takes_all_p4_cards_game_o\": \"{p1} wins {p2} vs {p3} and takes all {p4} cards — GAME OVER!\", \"server_p1_wins_p2_p3_vs_p4_p5_p6\": \"{p1} wins {p2}{p3} vs {p4}{p5} (+{p6})\", \"server_flip_limit_reached\": \"Flip limit reached\"};\n\nconst SUIT = {S:'♠', H:'♥', D:'♦', C:'♣'};\nconst RANK = {11:'J', 12:'Q', 13:'K', 14:'A'};\n\nfunction face(card) {\n  if (typeof card === 'string') return card;\n  if (card.r === 99) return '★';\n  return (RANK[card.r] ?? card.r) + (SUIT[card.s] ?? card.s);\n}\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (id,args={}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, key) => args[key] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0,13).join(''));\n    const seat = state.acting_for_player_index;\n    const turns = state.turn_of_player_indices ?? [];\n    const ongoing = state.status === 'ongoing';\n    const active = ongoing && !state.replay && turns.includes(seat);\n    const over = state.status === 'over';\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const commands = new Map();\n    const label = (id,text,x,y,font_size=20,color='#f4e7d1') =>\n      scene.labels.push({id,text,x,y,font_size,color});\n    const button = (id,label,move) => {\n      scene.controls.push({id,label,kind:'button'});\n      commands.set(id,move);\n    };\n    const piece = (id,type,x,y,text) => scene.pieces.push({id,type,board:'main',position:{x,y},text,actions:[]});\n    const card = (id,value,x,y,action = null) => {\n      const text = value == null ? '◇' : face(value);\n      const type = value == null ? 'back' : text.endsWith('♦') || text.endsWith('♥') ? 'red' : 'dark';\n      piece('body_'+id,type,x,y,text);\n      if (action) {\n        scene.targets.push({id,board:'main',position:{x,y},aria_label:t('pass_card',{card:text}),\n          color:'#00000000',hit_area:{x:-40,y:-49,width:80,height:98}});\n        commands.set(id,action);\n      }\n    };\n\n    label('title',t('title'),23,16,33);\n    const status = over ? v.winner >= 0 && v.winner != null ? t('wins',{name:names[v.winner]}) : t('draw') :\n      active ? t('your_turn') : t('waiting',{name:turns.length === 1 ? names[turns[0]] : ''});\n    label('status',status,24,58,20,'#a9d3c7');\n    const counts = v.counts ?? v.handCounts;\n    counts.forEach((count,i) => {\n      const turn = turns.includes(i);\n      const progress = v.letters?.[i];\n      const mark = v.spoons?.includes(i) ? ' ◆' : v.passed?.[i] ? ' ✓' : '';\n      const caption = names[i]+' · '+(progress || count)+mark;\n      label('player_'+i,caption,24+(i%3)*204,98+Math.floor(i/3)*25,16,turn?'#ffc879':'#eee1cb');\n    });\n\n    if (BOARD.kind === 'war') {\n      label('round',t('round',{count:v.round}),24,186,18);\n      label('stock',t('stake',{count:v.potCount}),455,186,18);\n      const shown = v.faceUp.some(Boolean) ? v.faceUp : v.lastFaceUp;\n      for (let i=0; i<2; i++) {\n        card('battle_'+i,shown?.[i],190+i*238,303);\n        label('battle_name_'+i,names[i],147+i*238,376,19);\n      }\n      if (v.warDepth) label('war',t('war'),24,414,20,'#ffc879');\n      if (active) button('flip',t(v.warDepth?'flip_war':'flip'),{flip:true});\n    } else if (BOARD.kind === 'ers') {\n      const pile = v.pile;\n      label('pile_count',t('stake',{count:pile.length}),24,186,18);\n      if (v.challenge) label('challenge',t('challenge',{count:v.challenge.left}),355,186,18);\n      const cards = pile.slice(-4);\n      if (pile.length > cards.length) {\n        card('bottom',pile[0],72,304);\n        label('bottom_label',t('bottom'),31,369,14,'#a9d3c7');\n      }\n      if (cards.length) cards.forEach((value,i) => card('pile_'+i,value,206+i*101,304));\n      else card('pile_empty',null,310,304);\n      if (v.slap) label('slap_call',t('slap'),24,404,26,'#ffc879');\n      if (active && !v.slap) button('flip',t('flip'),{type:'flip'});\n      if (active && pile.length) button('slap',t('slap'),{type:'slap'});\n    } else {\n      label('round',t('round',{count:v.round}),24,186,18);\n      label('spoons',t('spoons_left',{count:v.spoonsLeft}),410,186,18);\n      const spoons = Math.max(0,v.aliveCount-1);\n      for (let i=0; i<spoons; i++) {\n        const x = 49+i*82;\n        const color = i < v.spoons.length ? 'spoon_taken' : 'spoon';\n        piece('handle_'+i,color+'_handle',x,263);\n        piece('bowl_'+i,color+'_bowl',x,230);\n      }\n      const playerHand = v.hand ?? [];\n      if (playerHand.length) label('hand',t('hand'),24,310,19,'#a9d3c7');\n      playerHand.forEach((value,i) => card('hand_'+i,value,153+i*103,390,\n        active && v.phase === 'pass' ? {kind:'pass',card:value} : null));\n      const four = playerHand.length === 4 && playerHand.every(c=>c.slice(0,-1) === playerHand[0].slice(0,-1));\n      if (active && (v.phase === 'grab' || (v.phase === 'pass' && four))) button('grab',t('grab'),{kind:'grab'});\n      if (active && v.phase === 'roundEnd') button('next',t('next_round'),{kind:'next'});\n      if (v.phase === 'roundEnd' && v.loser != null) label('missed',t('missed',{name:names[v.loser]}),24,457,18);\n    }\n    const move = event?.type === 'tap' ? commands.get(event.id) : null;\n    return {scene,...(move ? {make_move:move} : {})};\n  },\n};\n"
   }
 }

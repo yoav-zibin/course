@@ -58,7 +58,7 @@ const gameUI = {
     });
 
     if (BOARD.kind==='golf') {
-      label('stock',t('stock_count',{count:v.stock}),24,141,17);
+      label('stock_label',t('stock_count',{count:v.stock}),24,141,17);
       if (v.stockOut) label('final',t('stock_out_line'),24,173,17,'#ffce7d');
       const layouts = v.layouts;
       const base = [v.discardTop,v.drawn?.card];
@@ -118,7 +118,7 @@ const gameUI = {
         for (let i=0;i<2;i++) label('total_'+i,names[i]+' · '+last.sums[i]+' → '+last.points[i],
           24+i*300,366,20);
       } else {
-        label('stock',t('stock_count',{count:v.stock_count}),27,324,18);
+        label('stock_label',t('stock_count',{count:v.stock_count}),27,324,18);
         label('discard_label',t('layout_discard'),238,303,16,'#b6d6c9');
         label('drawn_label',t('drawn_label'),405,303,16,'#b6d6c9');
         card('discard',v.discard_top,271,373);

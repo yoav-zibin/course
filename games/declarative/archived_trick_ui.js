@@ -26,6 +26,7 @@ const gameUI = {
     const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];
     const cardFace = card => {
       if (typeof card === 'string') {
+        if (TABLE.archived_table === 'binokel') return [card.slice(0,-2),suit(card.slice(-2,-1))];
         return [card.slice(0, -1).toUpperCase(), suit(card.slice(-1))];
       }
       const [symbol, rank] = TABLE.deck[card] || [];
