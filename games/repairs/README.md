@@ -119,6 +119,7 @@ match winner.
 | Perudo | 5, 8 | `bab54337-6139-4f65-9c98-19574479e187` |
 | Can't Stop | 7, 9, 10 | `429b0515-1cbe-4cd0-9519-e6a0242bec43` |
 | Rumis | 6 | `c5b9bbc7-9aa1-4df3-a80f-c07dc6013ad9` |
+| The Crew: The Quest for Planet Nine | 5 | `cd21eabe-2948-4a55-ba5e-306b1fb70235` |
 | Go 9×9 | 1 | `2eae798e-0107-4bfb-b215-5e4568dd1162` |
 | Go 13×13 | 1 | `ffa5bba8-5996-48ca-87af-27d26919ef04` |
 | Snakes and Ladders | 5, 6 | `d01a55a5-c2d9-4f97-b727-efebdbe518f9` |
@@ -509,3 +510,11 @@ the removed assets and motion fields as `null`. It keeps BuildPlay's text
 clues, ordered written notes and four-choice bidding format, adapted from
 the Bid-a-Note round. [FOX format](https://www.foxflash.com/shows/name-that-tune/info/) ·
 [Hasbro rules](https://www.hasbro.com/common/instruct/NAMETHAT.PDF)
+
+For The Crew v5, extract the pinned server and UI JavaScript and UI instructions
+as plain text. Serialize the boards, piece types, strings and viewport, the
+existing approved examples and their schemas, and the seven authored
+translations as sorted JSON. The patch publishes as v6 and keeps the
+three- or four-player mission with four auto-assigned tasks, the first seat
+leading, and radio signals limited to the trick leader.
+[Thames & Kosmos manual](https://cdn.shopify.com/s/files/1/0104/6331/3977/files/691868_Crew_Manual.pdf?v=1780593954)
