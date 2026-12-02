@@ -1,5 +1,5 @@
 [
-  {"id": "1b234916-bafd-4a3d-9622-211cc199a403", "name": "1000 Blank White Cards", "source": "declarative/1000_blank_white_cards.json", "previous_sha256": "8a3165c7c0a92dc1ce43c33075a430ae5c4b0b610dbdd64bc9ed64bdc4a2c517"},
+  {"id": "1b234916-bafd-4a3d-9622-211cc199a403", "name": "1000 Blank White Cards", "source": "declarative/1000_blank_white_cards.json", "previous_sha256": "fed737a2c2612de1983b8e7cba18efc07032ca5d99260356963b52219b83aff6"},
   {"id": "6b586dd4-724c-418f-a5e4-051fda8c010a", "name": "1830", "source": "declarative/railway_1830.json", "previous_sha256": "8648eca86fd92e47df40200d37210d0df78015a2afce7c1c4193813b36b53e53"},
   {"id": "967455e8-af67-4ba4-b3c3-74f639c4dd80", "name": "1989: Dawn of Freedom", "source": "declarative/1989_dawn_of_freedom.json", "previous_sha256": "4980edda7598579b80922114d66f1e0d4c7ccbba3e7746dddf32090aa0b9229d"},
   {"id": "a140bd3a-e699-4454-bc52-f58570a6c525", "name": "221B Baker Street", "source": "declarative/baker_street.json", "previous_sha256": "0c6cc4a6b6a30e8a307a08d31558221552f7ea67b29acbc278072c93222d57e4"},
