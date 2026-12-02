@@ -1035,3 +1035,20 @@ promotion, stalemate wins, one reply to a bared king when a legal move is
 available, and a 240-half-move draw limit.
 [H. J. R. Murray's A History of Chess](https://upload.wikimedia.org/wikipedia/commons/d/db/A_History_of_Chess_HJR_Murray.pdf#page=90)
 · [PyChess rules](https://www.pychess.org/variants/shatranj)
+
+For 4 player chess v5 (`9ec4c247-3a06-4099-a529-7912e53f31fa`), export the
+pinned authoring package. Extract `server.js`, `ui.js` (the package's
+`ui_code`), and `ui_instructions.txt` as plain text. Serialize the boards,
+piece types, strings, viewport, existing approved examples and schemas
+(`unit_tests.json`), and seven authored translations as sorted two-space
+UTF-8 JSON. End each file with a newline and apply
+`four-player-chess-v5.patch` with `patch -p1` to build v6.
+
+The board identifies the active player and the two teams, distinguishes legal
+moves from captures, highlights the last move and checked kings, and shows
+material, eliminated armies, and the game result. Bounds checks prevent
+pawn, knight and king attacks from wrapping between files. BuildPlay
+preserves protection of both allied kings, far-edge queen promotion,
+elimination when a seat has no legal move, and the 24-turn material result.
+[FIDE movement rules](https://handbook.fide.com/chapter/e012023) ·
+[Chess.com four-player teams rules](https://support.chess.com/en/articles/8614233-4-player-chess-4pc)
