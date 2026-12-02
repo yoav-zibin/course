@@ -104,6 +104,7 @@ match winner.
 | Dots and Boxes | 6 | `ee37f000-e93c-4454-ae5b-32bc0d215ab0` |
 | Aggravation | 6 | `51ac3ade-c79d-4e17-a57e-1d087c50453f` |
 | Chickenfoot | 5 | `bd04e481-919c-4a25-8f17-81921e5d5fbf` |
+| Chickenfoot | 6 | `bd04e481-919c-4a25-8f17-81921e5d5fbf` |
 | Machi Koro | 7 | `6c4e11ef-4ada-4fd4-b611-41b4441b6242` |
 | Dominion: Intrigue | 3 | `da81c5be-d96a-45f4-9d0c-565ea248db9b` |
 | Kismet | 6 | `75023fd2-244e-4386-bab7-ed69a743e660` |
