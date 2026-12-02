@@ -128,9 +128,26 @@ def test_push_auth_and_rejected_verification_codes_do_not_reach_logs(api: Api, c
         invalid = api.request("POST", "/auth/email/verify",
                               json={"verification_id": "fake", "code": code})
         assert invalid.status_code == 422
-        errors = _api_calls(caplog)[-1]["response_body"]["detail"]
-        assert next(row for row in errors if row["loc"][-1] == "code")["input"] == "<redacted>"
+        call = _api_calls(caplog)[-1]
+        assert call["route"] == "/auth/email/verify"
+        assert "request_body" not in call and "response_body" not in call
     assert "739251" not in caplog.text
+
+
+def test_authentication_logs_omit_contact_details_in_request_and_response(api: Api, caplog):
+    user = api.new_user("Fixture")
+    email = "private-contact@example.test"
+    api.platform.login_with_linked_account(
+        kind="email", identifier=email, display_name="Fixture", email=email, as_user_id=user,
+    )
+    profile = api.ok("GET", "/auth/me", as_user=user)
+    assert email in json.dumps(profile)
+    api.request("POST", "/auth/email/start", json={"email": email})
+
+    calls = [call for call in _api_calls(caplog) if call["route"].startswith("/auth/")]
+    assert {call["route"] for call in calls} == {"/auth/me", "/auth/email/start"}
+    assert all("request_body" not in call and "response_body" not in call for call in calls)
+    assert email not in caplog.text
 
 
 def test_timed_external_records_on_the_current_request():
