@@ -58,6 +58,7 @@ def browser_report(candidate, *, vm=False):
         # No OIDC or repository credential is inherited by the disposable server.
         env = {key: value for key, value in os.environ.items() if key in {
             "PATH", "HOME", "LANG", "TMPDIR", "CI", "PLAYWRIGHT_BROWSERS_PATH", "E2E_PYTHON",
+            "XDG_CACHE_HOME", "XDG_CONFIG_HOME",
         }}
         env.update(E2E_GAME_CATALOG=str(catalog), CHAOS_ALL_ROSTERS="1", CHAOS_SEED=str(SEED),
                    CHAOS_EXTENDED_CASES="1",
@@ -65,7 +66,8 @@ def browser_report(candidate, *, vm=False):
         command = ["npx", "--no-install", "playwright", "test", "-c", "playwright.chaos.config.ts"]
         if vm:
             env.update(CI="1", CHAOS_VM="1")
-            command.extend(["--workers=1"])
+            command = [str(REPO / "node_modules/.bin/playwright"),
+                       "test", "-c", "playwright.chaos.config.ts", "--workers=1"]
         subprocess.run(command, cwd=REPO, env=env, timeout=1140 if vm else 480,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         runs = []
@@ -140,7 +142,7 @@ def main():
         return
     if args.mode == "smoke":
         candidate = smoke_candidate()
-        report = browser_report(candidate)
+        report = browser_report(candidate, vm=True)
         if report["replays"]:
             raise SystemExit("The checked-in browser audit smoke candidate failed")
         print(f'Processed {len(report["runs"])} smoke browser runs')

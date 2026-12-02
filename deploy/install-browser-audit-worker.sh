@@ -32,9 +32,13 @@ if [[ ! -x "$tooling/node_modules/.bin/playwright" ]]; then
     (
         cd "$staging/dependencies"
         npm ci --ignore-scripts --no-audit --no-fund
-        PLAYWRIGHT_BROWSERS_PATH="$depot/browsers"             ./node_modules/.bin/playwright install --with-deps chromium
     )
     mv -T "$staging/dependencies" "$tooling"
+fi
+if [[ ! -f "$tooling/chromium-installed" ]]; then
+    PLAYWRIGHT_BROWSERS_PATH="$depot/browsers" \
+        "$tooling/node_modules/.bin/playwright" install --with-deps chromium
+    touch "$tooling/chromium-installed"
 fi
 
 release="$depot/releases/$revision"
