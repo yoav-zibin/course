@@ -114,7 +114,7 @@ match winner.
 | Can't Stop | 7 | `429b0515-1cbe-4cd0-9519-e6a0242bec43` |
 | Go 9×9 | 1 | `2eae798e-0107-4bfb-b215-5e4568dd1162` |
 | Go 13×13 | 1 | `ffa5bba8-5996-48ca-87af-27d26919ef04` |
-| Snakes and Ladders | 5 | `d01a55a5-c2d9-4f97-b727-efebdbe518f9` |
+| Snakes and Ladders | 5, 6 | `d01a55a5-c2d9-4f97-b727-efebdbe518f9` |
 | Cee-lo | 6 | `d5abb712-1eff-464a-9d1c-2dc4e9d1c15a` |
 | Aurora Stations | 5 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Aurora Stations | 6 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
@@ -162,6 +162,8 @@ and extract the UI instructions as plain text.
 For the other patches, extract the matching fields for the files listed in the diff.
 Serialize JSON with two-space indentation and unescaped Unicode.
 For the Go, Snakes and Ladders, and Cee-lo patches, sort JSON object keys.
+For Snakes and Ladders v6, omit synthesized English from the translations and
+extract the rules and UI instructions as plain text.
 When present, `rules.json` and `tutorial.json` are the authoring package's
 `rules` and `tutorial` fields.
 For Catan v12 onward, sort JSON object keys, use the authored translations without
