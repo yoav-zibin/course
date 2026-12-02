@@ -38,6 +38,7 @@ def test_user_window_counts_each_user_once_across_routes_and_expires_errors() ->
         counter.record("notifications", 401, user_id="one")
         counter.record("matches", 401, user_id="one")
     counter.record("matches", 200, user_id="two")
+    counter.record("bug_report", 499, user_id="two")
     counter.record("health", 400, user_id="probe")
     counter.record("matches", 401)
     assert counter.user_window_snapshot() == {"active": 2, "with_4xx": 1}

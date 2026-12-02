@@ -29,6 +29,8 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Any
 
+from game_platform.observability import CLIENT_CLOSED_REQUEST
+
 logger = logging.getLogger(__name__)
 
 METRIC_TYPE = "custom.googleapis.com/game_platform/api_calls"
@@ -113,7 +115,9 @@ class ApiCallCounter:
                 previous = self._users.get(user_id)
                 if previous is not None or len(self._users) < MAX_TRACKED_USERS:
                     now = self._clock()
-                    error_at = now if 400 <= status < 500 else previous[1] if previous else None
+                    error_at = previous[1] if previous else None
+                    if 400 <= status < 500 and status != CLIENT_CLOSED_REQUEST:
+                        error_at = now
                     self._users[user_id] = (now, error_at)
 
     def user_window_snapshot(self) -> dict[str, int]:

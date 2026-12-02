@@ -9,6 +9,7 @@ import os
 import uuid
 
 import pytest
+from starlette.requests import ClientDisconnect, Request
 
 from game_platform.bug_reports import MAX_REPORT_BYTES, REPORTS_PER_DAY
 from game_platform.json_file_store import JsonFileStore
@@ -62,6 +63,28 @@ def row(report_id="report-1", **changes):
 def payload(**changes):
     return {"text": "The board freezes after a move.", "screenshot": SCREENSHOT,
             "diagnostics": {"pages": ["/portal"], "logs": [{"level": "error", "message": "Illegal move"}]}, **changes}
+
+
+def test_interrupted_upload_is_logged_as_client_cancellation(monkeypatch, caplog):
+    api = Api(master_password=AUTH[1])
+
+    async def interrupted_stream(request):
+        yield b'{"text":"private partial upload'
+        raise ClientDisconnect()
+
+    caplog.set_level(logging.INFO, logger="game_platform.events")
+    with monkeypatch.context() as patch:
+        patch.setattr(Request, "stream", interrupted_stream)
+        response = api.client.post("/bug-reports", json=payload())
+
+    assert response.status_code == 499
+    assert api.client.get("/admin/bug-reports", auth=AUTH).json()["items"] == []
+    calls = [json.loads(record.getMessage().removeprefix("API_CALL "))
+             for record in caplog.records if record.getMessage().startswith("API_CALL ")]
+    call = next(call for call in calls if call["route"] == "/bug-reports")
+    assert call["status"] == 499 and not call["crashed"]
+    assert not any(getattr(record, "_alert", None) for record in caplog.records)
+    assert "private partial upload" not in caplog.text
 
 
 def test_retry_returns_original_receipt_without_spending_quota(api):

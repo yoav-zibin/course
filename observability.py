@@ -46,6 +46,7 @@ from typing import Any, Final, Literal
 from game_platform.config import MonitoringConfig
 
 logger = logging.getLogger("game_platform.events")
+CLIENT_CLOSED_REQUEST = 499
 
 Alert = Literal["minor", "major"]
 
@@ -1562,8 +1563,8 @@ class RequestLogMiddleware:
         crashed: bool = False,
     ) -> None:
         config = monitor.config
-        if crashed:
-            return  # already logged, with its stack trace
+        if crashed or status == CLIENT_CLOSED_REQUEST:
+            return  # The API call record includes the outcome.
         if status >= 500:
             monitor.count("errors_5xx_logged")
             log_event(

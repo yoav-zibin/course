@@ -16,9 +16,10 @@ import uuid
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, JsonValue, StringConstraints, field_validator, model_validator
 from starlette.concurrency import run_in_threadpool
+from starlette.requests import ClientDisconnect
 
 from game_platform import observability
 from game_platform.paging import decode_cursor, encode_cursor, page_size
@@ -316,6 +317,8 @@ def make_router(platform_dependency, master_dependency, caller_dependency, autom
                     body.extend(chunk)
         except TimeoutError:
             raise HTTPException(408, "bug report upload timed out") from None
+        except ClientDisconnect:
+            return Response(status_code=observability.CLIENT_CLOSED_REQUEST)
         try:
             report = BugReportCreate.model_validate_json(bytes(body))
         except ValueError:
