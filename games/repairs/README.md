@@ -82,6 +82,9 @@ match winner.
 | Sittuyin | 9 | `05029c9d-c266-426e-b96c-b6dac311d90c` |
 | Senet | 5 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
 | Alhambra | 9 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
+| Alhambra | 11 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
+| Alhambra | 12 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
+| Alhambra | 13 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 | Aurora Stations | 4 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Take-away Nim | 4 | `ff4a4668-8ec4-4274-b2d3-508cc64b282c` |
 | Domineering | 4 | `a5275b2a-5fab-4d10-ad98-722537e06f94` |
@@ -142,6 +145,10 @@ For Sebastopol, sort the JSON keys, omit the synthesized English translation,
 and write the description and UI instructions to `description.txt` and
 `ui_instructions.txt`. The v4 patch updates the server and the existing authoring
 examples. The v5 patch updates the table, tile faces and localized instructions.
+For the Alhambra v11, v12 and v13 metadata patches, sort JSON keys and omit
+the synthesized English translation from `translations.json`. Extract
+`assets`, `boards`, `piece_types` and `strings` from `declarative_ui`.
+Write `rules.txt` and `ui_instructions.txt` as plain text.
 For Sittuyin v8, extract `server_code` to `server.js`. For v9, extract
 `boards`, `viewport`, `piece_types`, and `strings` from `declarative_ui`
 alongside `ui.js`. Sort object keys in its JSON files and omit the synthesized
