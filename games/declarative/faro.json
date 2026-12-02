@@ -12,7 +12,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Faro is played with a standard 52-card deck and 2 to 4 players. The deck is shuffled at the start of every match. Everyone starts with 10 chips. The match lasts 13 rounds. In each round, the player to move bets 1 chip on the rank of the next card, from 2 to ace, and the next card is turned over. If the card matches the rank bet, the player wins 1 chip. If it does not match, the player loses 1 chip. Everyone can see the cards already turned over, and how many of each rank are left in the deck. After 13 rounds the player with the most chips wins. A tie splits the pot. This BuildPlay version plays 2 to 4 players, not the 2 to 10 of the classic table game.",
-  "ui_instructions": "A green card table. Thirteen rank buttons from 2 to ace, each showing how many of that rank are left in the deck. Turned-over cards are shown in a row. Each player's chips and the round number are shown. The status line tells you whose turn it is and who won. Readable on phones, tablets and laptops, in portrait and landscape.",
+  "ui_instructions": "Thirteen rank buttons from 2 to ace, each showing how many of that rank are left in the deck. Turned-over cards are shown in a row. Each player's chips and the round number are shown.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><h1>How to play Faro</h1><p>Bet on the rank of the next card, then the card is turned over.</p><p>If the card matches your rank, you win a chip. If not, you lose a chip.</p><p>After 13 rounds, the player with the most chips wins. A tie splits the pot.</p><p>Play with 2 to 4 players. Everyone starts with 10 chips.</p>",
     "text": "Bet on the next card's rank. Match it to win a chip. Most chips after 13 rounds wins."
@@ -1935,7 +1935,7 @@
       "display_name": "Faro",
       "short_description": "راهن على رتبة البطاقة التالية في الفارو، واربح الرقائق عندما تطابق البطاقة، واحتفظ بأكبر عدد من الرقائق بعد 13 جولة لتفوز.",
       "game_logic_rules": "تُلعب الفارو بمجموعة أوراق قياسية من 52 بطاقة ومع 2 إلى 4 لاعبين. تُخلط المجموعة في بداية كل مباراة. يبدأ الجميع بـ10 رقائق. تستمر المباراة 13 جولة. في كل جولة، يراهن اللاعب الذي عليه الدور برقاقة واحدة على رتبة البطاقة التالية، من 2 إلى الآس، وتُقلب البطاقة التالية. إذا طابقت البطاقة الرتبة المراهن عليها، يربح اللاعب رقاقة واحدة. وإذا لم تطابق، يخسر اللاعب رقاقة واحدة. يستطيع الجميع رؤية البطاقات التي قُلبت بالفعل، وعدد البطاقات المتبقية من كل رتبة في المجموعة. بعد 13 جولة، يفوز اللاعب صاحب أكبر عدد من الرقائق. وفي حال التعادل يُقسَّم الوعاء. تُلعب نسخة BuildPlay هذه مع 2 إلى 4 لاعبين، وليس مع 2 إلى 10 كما في لعبة الطاولة الكلاسيكية.",
-      "game_ui_rules": "طاولة بطاقات خضراء. ثلاثة عشر زرًا للرتب من 2 إلى الآس، يعرض كل منها عدد البطاقات المتبقية من تلك الرتبة في المجموعة. تُعرض البطاقات المقلوبة في صف واحد. تُعرض رقائق كل لاعب ورقم الجولة. يخبرك سطر الحالة بدور من ومن الفائز. مقروءة على الهواتف والأجهزة اللوحية وأجهزة الكمبيوتر المحمولة، في الوضعين العمودي والأفقي.",
+      "game_ui_rules": "ثلاثة عشر زرًا للرتب من 2 إلى الآس، يعرض كل منها عدد البطاقات المتبقية من تلك الرتبة في المجموعة. تُعرض البطاقات المقلوبة في صف واحد. تُعرض رقائق كل لاعب ورقم الجولة.",
       "tutorial_strings": {
         "After 13 rounds, the player with the most chips wins. A tie splits the pot.": "بعد 13 جولة، يفوز اللاعب صاحب أكبر عدد من الرقائق. وفي حال التعادل يُقسَّم الوعاء.",
         "Bet on the rank of the next card, then the card is turned over.": "راهن على رتبة البطاقة التالية، ثم تُقلب البطاقة.",
@@ -1973,7 +1973,7 @@
       "display_name": "Faro",
       "short_description": "Setze beim Faro auf den Rang der nächsten Karte, gewinne Chips, wenn die Karte passt, und habe nach 13 Runden die meisten Chips, um zu gewinnen.",
       "game_logic_rules": "Faro wird mit einem Standarddeck aus 52 Karten und 2 bis 4 Spielern gespielt. Das Deck wird zu Beginn jeder Partie gemischt. Jeder startet mit 10 Chips. Die Partie dauert 13 Runden. In jeder Runde setzt der Spieler am Zug 1 Chip auf den Rang der nächsten Karte, von 2 bis Ass, und die nächste Karte wird aufgedeckt. Passt die Karte zum gesetzten Rang, gewinnt der Spieler 1 Chip. Passt sie nicht, verliert der Spieler 1 Chip. Alle können die bereits aufgedeckten Karten sehen und wie viele von jedem Rang noch im Deck sind. Nach 13 Runden gewinnt der Spieler mit den meisten Chips. Ein Unentschieden teilt den Pot. Diese BuildPlay-Version spielt mit 2 bis 4 Spielern, nicht mit den 2 bis 10 des klassischen Tischspiels.",
-      "game_ui_rules": "Ein grüner Kartentisch. Dreizehn Rang-Buttons von 2 bis Ass, jeder zeigt, wie viele von diesem Rang noch im Deck sind. Aufgedeckte Karten werden in einer Reihe gezeigt. Die Chips jedes Spielers und die Rundennummer werden angezeigt. Die Statuszeile sagt, wer am Zug ist und wer gewonnen hat. Lesbar auf Telefonen, Tablets und Laptops, im Hoch- und Querformat.",
+      "game_ui_rules": "Dreizehn Rang-Buttons von 2 bis Ass, jeder zeigt, wie viele von diesem Rang noch im Deck sind. Aufgedeckte Karten werden in einer Reihe gezeigt. Die Chips jedes Spielers und die Rundennummer werden angezeigt.",
       "tutorial_strings": {
         "After 13 rounds, the player with the most chips wins. A tie splits the pot.": "Nach 13 Runden gewinnt der Spieler mit den meisten Chips. Ein Unentschieden teilt den Pot.",
         "Bet on the rank of the next card, then the card is turned over.": "Setze auf den Rang der nächsten Karte, dann wird die Karte aufgedeckt.",
@@ -2011,7 +2011,7 @@
       "display_name": "Faro",
       "short_description": "Apuesta por el rango de la próxima carta en Faro, gana fichas cuando la carta coincida y ten la mayor cantidad de fichas después de 13 rondas para ganar.",
       "game_logic_rules": "El faro se juega con una baraja estándar de 52 cartas y de 2 a 4 jugadores. La baraja se mezcla al comienzo de cada partida. Todos empiezan con 10 fichas. La partida dura 13 rondas. En cada ronda, el jugador en turno apuesta 1 ficha por el rango de la próxima carta, del 2 al as, y se da la vuelta a la siguiente carta. Si la carta coincide con el rango apostado, el jugador gana 1 ficha. Si no coincide, el jugador pierde 1 ficha. Todos pueden ver las cartas ya reveladas y cuántas de cada rango quedan en la baraja. Después de 13 rondas, el jugador con más fichas gana. Un empate reparte el bote. Esta versión de BuildPlay se juega con 2 a 4 jugadores, no con los 2 a 10 del juego de mesa clásico.",
-      "game_ui_rules": "Una mesa de cartas verde. Trece botones de rango del 2 al as, cada uno mostrando cuántas de ese rango quedan en la baraja. Las cartas reveladas se muestran en una fila. Se muestran las fichas de cada jugador y el número de ronda. La línea de estado indica de quién es el turno y quién ganó. Legible en teléfonos, tabletas y portátiles, en vertical y horizontal.",
+      "game_ui_rules": "Trece botones de rango del 2 al as, cada uno mostrando cuántas de ese rango quedan en la baraja. Las cartas reveladas se muestran en una fila. Se muestran las fichas de cada jugador y el número de ronda.",
       "tutorial_strings": {
         "After 13 rounds, the player with the most chips wins. A tie splits the pot.": "Después de 13 rondas, el jugador con más fichas gana. Un empate reparte el bote.",
         "Bet on the rank of the next card, then the card is turned over.": "Apuesta por el rango de la próxima carta y luego se da la vuelta a la carta.",
@@ -2049,7 +2049,7 @@
       "display_name": "Faro",
       "short_description": "Pariez sur le rang de la prochaine carte au faro, gagnez des jetons quand la carte correspond et ayez le plus de jetons après 13 manches pour gagner.",
       "game_logic_rules": "Le faro se joue avec un jeu standard de 52 cartes et de 2 à 4 joueurs. Le jeu est mélangé au début de chaque partie. Tout le monde commence avec 10 jetons. La partie dure 13 manches. À chaque manche, le joueur dont c'est le tour parie 1 jeton sur le rang de la prochaine carte, du 2 à l'as, et la carte suivante est retournée. Si la carte correspond au rang parié, le joueur gagne 1 jeton. Sinon, le joueur perd 1 jeton. Tout le monde peut voir les cartes déjà retournées et combien de chaque rang restent dans le jeu. Après 13 manches, le joueur avec le plus de jetons gagne. Une égalité partage le pot. Cette version BuildPlay se joue à 2 à 4 joueurs, et non à 2 à 10 comme le jeu de table classique.",
-      "game_ui_rules": "Une table de cartes verte. Treize boutons de rang du 2 à l'as, chacun indiquant combien de ce rang restent dans le jeu. Les cartes retournées sont affichées en rangée. Les jetons de chaque joueur et le numéro de la manche sont affichés. La ligne d'état indique à qui c'est le tour et qui a gagné. Lisible sur téléphone, tablette et ordinateur portable, en portrait et en paysage.",
+      "game_ui_rules": "Treize boutons de rang du 2 à l'as, chacun indiquant combien de ce rang restent dans le jeu. Les cartes retournées sont affichées en rangée. Les jetons de chaque joueur et le numéro de la manche sont affichés.",
       "tutorial_strings": {
         "After 13 rounds, the player with the most chips wins. A tie splits the pot.": "Après 13 manches, le joueur avec le plus de jetons gagne. Une égalité partage le pot.",
         "Bet on the rank of the next card, then the card is turned over.": "Pariez sur le rang de la prochaine carte, puis la carte est retournée.",
@@ -2087,7 +2087,7 @@
       "display_name": "Faro",
       "short_description": "फ़ारो में अगले पत्ते के रैंक पर दांव लगाएं, पत्ता मिलने पर चिप्स जीतें, और 13 राउंड के बाद सबसे ज़्यादा चिप्स रखकर जीतें।",
       "game_logic_rules": "फ़ारो 52 पत्तों की मानक गड्डी और 2 से 4 खिलाड़ियों के साथ खेला जाता है। हर मैच की शुरुआत में गड्डी फेंटी जाती है। सभी 10 चिप्स के साथ शुरू करते हैं। मैच 13 राउंड का होता है। प्रत्येक राउंड में, बारी वाला खिलाड़ी अगले पत्ते के रैंक पर 1 चिप का दांव लगाता है, 2 से इक्का तक, और अगला पत्ता पलटा जाता है। यदि पत्ता दांव वाले रैंक से मिलता है, तो खिलाड़ी 1 चिप जीतता है। यदि नहीं मिलता है, तो खिलाड़ी 1 चिप हारता है। सभी पहले से पलटे गए पत्ते देख सकते हैं, और यह भी कि गड्डी में प्रत्येक रैंक के कितने पत्ते बचे हैं। 13 राउंड के बाद सबसे ज़्यादा चिप्स वाला खिलाड़ी जीतता है। बराबरी पर पॉट बाँट दिया जाता है। यह BuildPlay संस्करण 2 से 4 खिलाड़ियों के लिए है, क्लासिक टेबल गेम के 2 से 10 खिलाड़ियों के लिए नहीं।",
-      "game_ui_rules": "एक हरी पत्तों की मेज़। 2 से इक्का तक तेरह रैंक बटन, जिनमें से प्रत्येक दिखाता है कि उस रैंक के कितने पत्ते गड्डी में बचे हैं। पलटे गए पत्ते एक पंक्ति में दिखाए जाते हैं। प्रत्येक खिलाड़ी की चिप्स और राउंड संख्या दिखाई जाती है। स्थिति पंक्ति बताती है कि किसकी बारी है और कौन जीता। फ़ोन, टैबलेट और लैपटॉप पर, पोर्ट्रेट और लैंडस्केप दोनों में पढ़ने योग्य।",
+      "game_ui_rules": "2 से इक्का तक तेरह रैंक बटन, जिनमें से प्रत्येक दिखाता है कि उस रैंक के कितने पत्ते गड्डी में बचे हैं। पलटे गए पत्ते एक पंक्ति में दिखाए जाते हैं। प्रत्येक खिलाड़ी की चिप्स और राउंड संख्या दिखाई जाती है।",
       "tutorial_strings": {
         "After 13 rounds, the player with the most chips wins. A tie splits the pot.": "13 राउंड के बाद सबसे ज़्यादा चिप्स वाला खिलाड़ी जीतता है। बराबरी पर पॉट बाँट दिया जाता है।",
         "Bet on the rank of the next card, then the card is turned over.": "अगले पत्ते के रैंक पर दांव लगाएं, फिर पत्ता पलटा जाता है।",
@@ -2125,7 +2125,7 @@
       "display_name": "Faro",
       "short_description": "Aposte no valor da próxima carta no Faro, ganhe fichas quando a carta coincidir e tenha mais fichas após 13 rodadas para vencer.",
       "game_logic_rules": "O Faro é jogado com um baralho padrão de 52 cartas e de 2 a 4 jogadores. O baralho é embaralhado no início de cada partida. Todos começam com 10 fichas. A partida dura 13 rodadas. Em cada rodada, o jogador da vez aposta 1 ficha no valor da próxima carta, do 2 ao ás, e a próxima carta é virada. Se a carta corresponder ao valor apostado, o jogador ganha 1 ficha. Se não corresponder, o jogador perde 1 ficha. Todos podem ver as cartas já viradas e quantas de cada valor restam no baralho. Após 13 rodadas, o jogador com mais fichas vence. Um empate divide o pote. Esta versão BuildPlay é jogada com 2 a 4 jogadores, e não com os 2 a 10 do jogo de mesa clássico.",
-      "game_ui_rules": "Uma mesa de cartas verde. Treze botões de valor do 2 ao ás, cada um mostrando quantos daquele valor restam no baralho. As cartas viradas são mostradas em uma fileira. As fichas de cada jogador e o número da rodada são mostrados. A linha de status informa de quem é a vez e quem venceu. Legível em telefones, tablets e laptops, em retrato e paisagem.",
+      "game_ui_rules": "Treze botões de valor do 2 ao ás, cada um mostrando quantos daquele valor restam no baralho. As cartas viradas são mostradas em uma fileira. As fichas de cada jogador e o número da rodada são mostrados.",
       "tutorial_strings": {
         "After 13 rounds, the player with the most chips wins. A tie splits the pot.": "Após 13 rodadas, o jogador com mais fichas vence. Um empate divide o pote.",
         "Bet on the rank of the next card, then the card is turned over.": "Aposte no valor da próxima carta e, em seguida, a carta é virada.",
@@ -2163,7 +2163,7 @@
       "display_name": "Faro",
       "short_description": "在法罗游戏中押下一张牌的点数，牌面相符即可赢得筹码，13轮后筹码最多者获胜。",
       "game_logic_rules": "法罗使用一副标准的52张牌，由2至4名玩家进行。每场比赛开始时洗牌。每人开始时有10个筹码。比赛共13轮。每轮中，轮到的玩家押1个筹码，猜下一张牌的点数，从2到A，然后翻开下一张牌。如果牌面与所押点数相符，玩家赢得1个筹码；如果不符，玩家失去1个筹码。每个人都能看到已翻开的牌，以及每种点数在牌堆中还剩多少。13轮后，筹码最多的玩家获胜。平局则平分奖池。此BuildPlay版本为2至4名玩家，而非经典桌面游戏的2至10名玩家。",
-      "game_ui_rules": "一张绿色牌桌。十三个点数按钮，从2到A，每个按钮显示该点数在牌堆中还剩多少张。已翻开的牌显示在一行中。显示每位玩家的筹码和轮次。状态行会告诉你轮到谁以及谁获胜。在手机、平板和笔记本电脑上均清晰可读，支持竖屏和横屏。",
+      "game_ui_rules": "十三个点数按钮，从2到A，每个按钮显示该点数在牌堆中还剩多少张。已翻开的牌显示在一行中。显示每位玩家的筹码和轮次。",
       "tutorial_strings": {
         "After 13 rounds, the player with the most chips wins. A tie splits the pot.": "13轮后，筹码最多的玩家获胜。平局则平分奖池。",
         "Bet on the rank of the next card, then the card is turned over.": "押下一张牌的点数，然后翻开这张牌。",

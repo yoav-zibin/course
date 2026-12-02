@@ -9,11 +9,11 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. The pawn side has no king and wins by checkmating the enemy king; the army side wins by capturing all 36 pawns. Pawns on their first rank may step two squares, and a horde pawn that reaches the last rank promotes as usual. If 300 half-moves pass with no winner, the match is a draw and the pot is split.",
+  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns. Pawns on their first rank may step two squares, and a horde pawn that reaches the last rank promotes as usual. The game is drawn after 300 half-moves without a winner.",
   "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Move your pieces, protect your king, and mate the enemy.</p>",
-    "text": "Move your pieces, protect your king, and mate the enemy."
+    "text": "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.",
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.</p>"
   },
   "images": [
     {
@@ -3756,11 +3756,11 @@
     "ar": {
       "display_name": "شطرنج الحشد",
       "short_description": "شطرنج الحشد يواجه جيشًا قياسيًا بملكه ضد حشد من 36 جنديًا بلا ملك على الإطلاق. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
-      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. طرف الجنود ليس لديه ملك ويفوز بكش مات ملك العدو; وطرف الجيش يفوز بأسر كل الجنود ال36. يمكن للجنود على صفهم الأول أن يخطوا خطوتين, والجندي الذي يصل إلى الصف الأخير يُرقّى كالمعتاد. إذا مرت 300 نصف حركة دون فائز, تنتهي المباراة بالتعادل وتُقسّم الجائزة.",
+      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. يبدأ الأبيض بـ36 بيدقًا ومن دون ملك. يفوز الأبيض بكش مات لملك الأسود. يفوز الأسود بأسر كل قطع الأبيض، بما فيها البيادق التي ترقّت. يمكن للجنود على صفهم الأول أن يخطوا خطوتين, والجندي الذي يصل إلى الصف الأخير يُرقّى كالمعتاد. تنتهي المباراة بالتعادل إذا مرت 300 نقلة فردية دون فائز.",
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Move your pieces, protect your king, and mate the enemy.": "حرّك قطعك، واحمِ ملكك، واهدف إلى كش مات العدو."
+        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "يبدأ الأبيض بـ36 بيدقًا ومن دون ملك. يفوز الأبيض بكش مات لملك الأسود. يفوز الأسود بأسر كل قطع الأبيض، بما فيها البيادق التي ترقّت."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3783,11 +3783,11 @@
     "de": {
       "display_name": "Hordenschach",
       "short_description": "Hordenschach lässt eine Standardarmee mit ihrem König gegen eine Horde von 36 Bauern ganz ohne König antreten. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
-      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Die Bauernseite hat keinen König und gewinnt, indem sie den feindlichen König mattsetzt; die Armeeseite gewinnt, indem sie alle 36 Bauern schlägt. Bauern auf ihrer ersten Reihe dürfen zwei Felder ziehen, und ein Hordenbauer, der die letzte Reihe erreicht, wandelt wie üblich um. Vergehen 300 Halbzüge ohne Sieger, ist die Partie unentschieden und der Pot wird geteilt.",
+      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Weiß beginnt mit 36 Bauern und ohne König. Weiß gewinnt, indem es den schwarzen König mattsetzt. Schwarz gewinnt, wenn es alle weißen Figuren einschließlich umgewandelter Bauern schlägt. Bauern auf ihrer ersten Reihe dürfen zwei Felder ziehen, und ein Hordenbauer, der die letzte Reihe erreicht, wandelt wie üblich um. Nach 300 Halbzügen ohne Sieger endet die Partie remis.",
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Move your pieces, protect your king, and mate the enemy.": "Ziehe deine Figuren, schütze deinen König und setze den Gegner matt."
+        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "Weiß beginnt mit 36 Bauern und ohne König. Weiß gewinnt, indem es den schwarzen König mattsetzt. Schwarz gewinnt, wenn es alle weißen Figuren einschließlich umgewandelter Bauern schlägt."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3810,11 +3810,11 @@
     "es": {
       "display_name": "Ajedrez de la horda",
       "short_description": "El ajedrez de la horda enfrenta a un ejército estándar con su rey contra una horda de 36 peones sin rey. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
-      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. El bando de los peones no tiene rey y gana dando jaque mate al rey enemigo; el bando del ejército gana capturando los 36 peones. Los peones en su primera fila pueden avanzar dos casillas, y un peón de la horda que llega a la última fila corona como de costumbre. Si pasan 300 medias jugadas sin ganador, la partida es empate y el bote se reparte.",
+      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Las blancas comienzan con 36 peones y sin rey. Las blancas ganan dando mate al rey negro. Las negras ganan capturando todas las piezas blancas, incluso los peones que hayan coronado. Los peones en su primera fila pueden avanzar dos casillas, y un peón de la horda que llega a la última fila corona como de costumbre. La partida acaba en tablas después de 300 medias jugadas sin ganador.",
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mueve tus piezas, protege a tu rey y da mate al enemigo."
+        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "Las blancas comienzan con 36 peones y sin rey. Las blancas ganan dando mate al rey negro. Las negras ganan capturando todas las piezas blancas, incluso los peones que hayan coronado."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3837,11 +3837,11 @@
     "fr": {
       "display_name": "Échecs de la horde",
       "short_description": "Les échecs de la horde opposent une armée classique et son roi à une horde de 36 pions sans aucun roi. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
-      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. Le camp des pions n'a pas de roi et gagne en matan le roi ennemi ; le camp de l'armée gagne en capturant les 36 pions. Les pions sur leur première rangée peuvent avancer de deux cases, et un pion de la horde qui atteint la dernière rangée est promu comme d'habitude. Si 300 demi-coups passent sans vainqueur, la partie est nulle et le pot est partagé.",
+      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Les Blancs commencent avec 36 pions et aucun roi. Ils gagnent en mettant le roi noir échec et mat. Les Noirs gagnent en prenant toutes les pièces blanches, y compris les pions promus. Les pions sur leur première rangée peuvent avancer de deux cases, et un pion de la horde qui atteint la dernière rangée est promu comme d'habitude. La partie est nulle après 300 demi-coups sans vainqueur.",
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Move your pieces, protect your king, and mate the enemy.": "Déplacez vos pièces, protégez votre roi et matez l'ennemi."
+        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "Les Blancs commencent avec 36 pions et aucun roi. Ils gagnent en mettant le roi noir échec et mat. Les Noirs gagnent en prenant toutes les pièces blanches, y compris les pions promus."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -3864,11 +3864,11 @@
     "hi": {
       "display_name": "होर्ड शतरंज",
       "short_description": "होर्ड शतरंज एक मानक सेना और उसके राजा को बिना किसी राजा वाले 36 प्यादों की भीड़ से भिड़ाता है। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
-      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। प्यादों वाले पक्ष के पास कोई राजा नहीं है और वह शत्रु राजा को शह-मात देकर जीतता है; सेना वाला पक्ष सारे 36 प्यादे मारकर जीतता है। अपनी पहली पंक्ति पर प्यादे दो घर चल सकते हैं, और आखिरी पंक्ति तक पहुँचने वाला होर्ड प्यादा हमेशा की तरह पदोन्नत होता है। यदि 300 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है और पॉट बँट जाता है।",
+      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। सफ़ेद 36 प्यादों से शुरू करता है और उसके पास राजा नहीं है। वह काले राजा को मात देकर जीतता है। काला सफ़ेद के सभी मोहरे, पदोन्नत प्यादों समेत, मारकर जीतता है। अपनी पहली पंक्ति पर प्यादे दो घर चल सकते हैं, और आखिरी पंक्ति तक पहुँचने वाला होर्ड प्यादा हमेशा की तरह पदोन्नत होता है। 300 अर्धचालों के बाद कोई विजेता न हो तो खेल ड्रॉ होता है।",
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Move your pieces, protect your king, and mate the enemy.": "अपने मोहरे चलाएँ, अपने राजा की रक्षा करें, और शत्रु को मात दें।"
+        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "सफ़ेद 36 प्यादों से शुरू करता है और उसके पास राजा नहीं है। वह काले राजा को मात देकर जीतता है। काला सफ़ेद के सभी मोहरे, पदोन्नत प्यादों समेत, मारकर जीतता है।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -3891,11 +3891,11 @@
     "pt": {
       "display_name": "Xadrez da horda",
       "short_description": "O xadrez da horda coloca um exército padrão com o seu rei contra uma horda de 36 peões sem rei nenhum. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
-      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. O lado dos peões não tem rei e ganha dando xeque-mate ao rei inimigo; o lado do exército ganha capturando os 36 peões. Os peões na sua primeira fileira podem avançar duas casas, e um peão da horda que chegue à última fileira promove como de costume. Se passarem 300 meios-lances sem vencedor, a partida empata e o pote é dividido.",
+      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. As brancas começam com 36 peões e sem rei. Vencem ao dar xeque-mate ao rei preto. As pretas vencem ao capturar todas as peças brancas, incluindo os peões promovidos. Os peões na sua primeira fileira podem avançar duas casas, e um peão da horda que chegue à última fileira promove como de costume. A partida termina empatada após 300 meios-lances sem vencedor.",
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mova as suas peças, proteja o seu rei e dê mate ao inimigo."
+        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "As brancas começam com 36 peões e sem rei. Vencem ao dar xeque-mate ao rei preto. As pretas vencem ao capturar todas as peças brancas, incluindo os peões promovidos."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3918,11 +3918,11 @@
     "zh": {
       "display_name": "部落棋",
       "short_description": "部落棋让一支带王的标准军队对抗由 36 个兵组成的、根本没有王的部落大军。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
-      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。兵的一方没有王,通过将杀对方的王获胜;军队一方通过吃掉全部 36 个兵获胜。位于第一横线的兵可以走两格,到达底线的部落兵照常升变。 若 300 半步后仍无胜者,本局平局,奖池平分。",
+      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。 白方开局有36个兵，没有王。白方将死黑王即获胜。黑方吃掉白方所有棋子（包括已升变的兵）即获胜。位于第一横线的兵可以走两格,到达底线的部落兵照常升变。 若走完300个半回合仍未分胜负，则判和。",
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Move your pieces, protect your king, and mate the enemy.": "移动棋子,保护你的王,将杀对方。"
+        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "白方开局有36个兵，没有王。白方将死黑王即获胜。黑方吃掉白方所有棋子（包括已升变的兵）即获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",

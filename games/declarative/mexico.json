@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Each player starts with four chips. Roll two dice up to three times, then keep the last roll. The leader’s rolls set the opponent’s limit. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first. The lower result loses a chip, or two if either final result is 21; ties replay. The loser leads next. Last player with chips wins.",
-  "ui_instructions": "A responsive game table with a score strip, current round, visual playing area, and legal move buttons. The server owns all rules and hidden information.",
+  "ui_instructions": "Each player starts with four chips. Roll two dice up to three times, then keep the last roll. The leader’s rolls set the opponent’s limit. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first. The lower result loses a chip, or two if either final result is 21; ties replay. The loser leads next. Last player with chips wins.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><main style=\"font:18px system-ui;max-width:48rem;margin:auto;padding:24px\"><h1>How to play</h1><p>Each player starts with four chips. Roll two dice up to three times, then keep the last roll. The leader’s rolls set the opponent’s limit. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first. The lower result loses a chip, or two if either final result is 21; ties replay. The loser leads next. Last player with chips wins.</p></main>",
     "text": "Each player starts with four chips. Roll two dice up to three times, then keep the last roll. The leader’s rolls set the opponent’s limit. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first. The lower result loses a chip, or two if either final result is 21; ties replay. The loser leads next. Last player with chips wins."
@@ -1137,7 +1137,7 @@
       "display_name": "Mexico",
       "short_description": "ابدأ بأربع قطع. ارمِ نردين حتى ثلاث مرات وتحتسب الأخيرة. القائد يحدد حد خصمه. الترتيب21 ثم المزدوجات66 إلى11 ثم الأعداد بالأكبر أولًا. الأدنى يخسر قطعة، قطعتين إذا ظهر21 نهائي؛ التعادل يعاد. الخاسر يقود. آخر من يملك قطعًا يفوز.",
       "game_logic_rules": "ابدأ بأربع قطع. ارمِ نردين حتى ثلاث مرات وتحتسب الأخيرة. القائد يحدد حد خصمه. الترتيب21 ثم المزدوجات66 إلى11 ثم الأعداد بالأكبر أولًا. الأدنى يخسر قطعة، قطعتين إذا ظهر21 نهائي؛ التعادل يعاد. الخاسر يقود. آخر من يملك قطعًا يفوز.",
-      "game_ui_rules": "طاولة متجاوبة تعرض النقاط والجولة ومنطقة اللعب وأزرار النقلات القانونية. يدير الخادم القواعد والمعلومات المخفية.",
+      "game_ui_rules": "ابدأ بأربع قطع. ارمِ نردين حتى ثلاث مرات وتحتسب الأخيرة. القائد يحدد حد خصمه. الترتيب21 ثم المزدوجات66 إلى11 ثم الأعداد بالأكبر أولًا. الأدنى يخسر قطعة، قطعتين إذا ظهر21 نهائي؛ التعادل يعاد. الخاسر يقود. آخر من يملك قطعًا يفوز.",
       "tutorial_strings": {
         "Each player starts with four chips. Roll two dice up to three times, then keep the last roll. The leader’s rolls set the opponent’s limit. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first. The lower result loses a chip, or two if either final result is 21; ties replay. The loser leads next. Last player with chips wins.": "ابدأ بأربع قطع. ارمِ نردين حتى ثلاث مرات وتحتسب الأخيرة. القائد يحدد حد خصمه. الترتيب21 ثم المزدوجات66 إلى11 ثم الأعداد بالأكبر أولًا. الأدنى يخسر قطعة، قطعتين إذا ظهر21 نهائي؛ التعادل يعاد. الخاسر يقود. آخر من يملك قطعًا يفوز.",
         "How to play": "كيفية اللعب"
@@ -1181,7 +1181,7 @@
       "display_name": "Mexico",
       "short_description": "Jeder hat vier Chips. Würfle zwei Würfel bis zu dreimal, der letzte Wurf zählt. Der Anführer setzt die Grenze. Rang:21, Pasche66–11, sonst größere Zahl zuerst. Der Schwächere verliert einen Chip, zwei bei finaler21; Gleichstand wiederholt. Verlierer führt. Letzter mit Chips gewinnt.",
       "game_logic_rules": "Jeder hat vier Chips. Würfle zwei Würfel bis zu dreimal, der letzte Wurf zählt. Der Anführer setzt die Grenze. Rang:21, Pasche66–11, sonst größere Zahl zuerst. Der Schwächere verliert einen Chip, zwei bei finaler21; Gleichstand wiederholt. Verlierer führt. Letzter mit Chips gewinnt.",
-      "game_ui_rules": "Anpassbarer Spieltisch mit Punkten, Runde, Spielfeld und erlaubten Zügen. Der Server verwaltet Regeln und geheime Informationen.",
+      "game_ui_rules": "Jeder hat vier Chips. Würfle zwei Würfel bis zu dreimal, der letzte Wurf zählt. Der Anführer setzt die Grenze. Rang:21, Pasche66–11, sonst größere Zahl zuerst. Der Schwächere verliert einen Chip, zwei bei finaler21; Gleichstand wiederholt. Verlierer führt. Letzter mit Chips gewinnt.",
       "tutorial_strings": {
         "Each player starts with four chips. Roll two dice up to three times, then keep the last roll. The leader’s rolls set the opponent’s limit. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first. The lower result loses a chip, or two if either final result is 21; ties replay. The loser leads next. Last player with chips wins.": "Jeder hat vier Chips. Würfle zwei Würfel bis zu dreimal, der letzte Wurf zählt. Der Anführer setzt die Grenze. Rang:21, Pasche66–11, sonst größere Zahl zuerst. Der Schwächere verliert einen Chip, zwei bei finaler21; Gleichstand wiederholt. Verlierer führt. Letzter mit Chips gewinnt.",
         "How to play": "Spielanleitung"
@@ -1225,7 +1225,7 @@
       "display_name": "Mexico",
       "short_description": "Empieza con cuatro fichas. Lanza dos dados hasta tres veces y guarda la última. El líder fija el límite rival. Orden: 21, dobles 66–11, otros números con dado mayor primero. El menor pierde una ficha, dos si un resultado final es21; empates repiten. El perdedor lidera. Último con fichas gana.",
       "game_logic_rules": "Empieza con cuatro fichas. Lanza dos dados hasta tres veces y guarda la última. El líder fija el límite rival. Orden: 21, dobles 66–11, otros números con dado mayor primero. El menor pierde una ficha, dos si un resultado final es21; empates repiten. El perdedor lidera. Último con fichas gana.",
-      "game_ui_rules": "Mesa adaptable con marcadores, ronda, área visual y botones de jugadas legales. El servidor controla las reglas y la información oculta.",
+      "game_ui_rules": "Empieza con cuatro fichas. Lanza dos dados hasta tres veces y guarda la última. El líder fija el límite rival. Orden: 21, dobles 66–11, otros números con dado mayor primero. El menor pierde una ficha, dos si un resultado final es21; empates repiten. El perdedor lidera. Último con fichas gana.",
       "tutorial_strings": {
         "Each player starts with four chips. Roll two dice up to three times, then keep the last roll. The leader’s rolls set the opponent’s limit. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first. The lower result loses a chip, or two if either final result is 21; ties replay. The loser leads next. Last player with chips wins.": "Empieza con cuatro fichas. Lanza dos dados hasta tres veces y guarda la última. El líder fija el límite rival. Orden: 21, dobles 66–11, otros números con dado mayor primero. El menor pierde una ficha, dos si un resultado final es21; empates repiten. El perdedor lidera. Último con fichas gana.",
         "How to play": "Cómo jugar"
@@ -1269,7 +1269,7 @@
       "display_name": "Mexico",
       "short_description": "Commencez avec quatre jetons. Lancez deux dés jusqu’à trois fois, gardez le dernier lancer. Le meneur fixe la limite adverse. Rang :21, doubles66–11, autres nombres avec grand dé devant. Le plus faible perd un jeton, deux si un résultat est21 ; égalités rejouent. Le perdant mène. Dernier avec jetons gagne.",
       "game_logic_rules": "Commencez avec quatre jetons. Lancez deux dés jusqu’à trois fois, gardez le dernier lancer. Le meneur fixe la limite adverse. Rang :21, doubles66–11, autres nombres avec grand dé devant. Le plus faible perd un jeton, deux si un résultat est21 ; égalités rejouent. Le perdant mène. Dernier avec jetons gagne.",
-      "game_ui_rules": "Table adaptative avec scores, manche, zone de jeu et boutons de coups légaux. Le serveur contrôle les règles et les informations cachées.",
+      "game_ui_rules": "Commencez avec quatre jetons. Lancez deux dés jusqu’à trois fois, gardez le dernier lancer. Le meneur fixe la limite adverse. Rang :21, doubles66–11, autres nombres avec grand dé devant. Le plus faible perd un jeton, deux si un résultat est21 ; égalités rejouent. Le perdant mène. Dernier avec jetons gagne.",
       "tutorial_strings": {
         "Each player starts with four chips. Roll two dice up to three times, then keep the last roll. The leader’s rolls set the opponent’s limit. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first. The lower result loses a chip, or two if either final result is 21; ties replay. The loser leads next. Last player with chips wins.": "Commencez avec quatre jetons. Lancez deux dés jusqu’à trois fois, gardez le dernier lancer. Le meneur fixe la limite adverse. Rang :21, doubles66–11, autres nombres avec grand dé devant. Le plus faible perd un jeton, deux si un résultat est21 ; égalités rejouent. Le perdant mène. Dernier avec jetons gagne.",
         "How to play": "Comment jouer"
@@ -1313,7 +1313,7 @@
       "display_name": "Mexico",
       "short_description": "चार चिप से शुरू करें। दो पासे अधिकतम तीन बार फेंकें; आखिरी फेंक रखें। नेता की गिनती प्रतिद्वंद्वी की सीमा है। क्रम:21, जोड़े66 से11, फिर बड़े पासे को पहले रखकर संख्या। छोटा एक चिप खोता है, किसी अंतिम21 परदो; बराबरी दोहराएँ। हारने वाला नेता। अंतिम चिप वाला जीते।",
       "game_logic_rules": "चार चिप से शुरू करें। दो पासे अधिकतम तीन बार फेंकें; आखिरी फेंक रखें। नेता की गिनती प्रतिद्वंद्वी की सीमा है। क्रम:21, जोड़े66 से11, फिर बड़े पासे को पहले रखकर संख्या। छोटा एक चिप खोता है, किसी अंतिम21 परदो; बराबरी दोहराएँ। हारने वाला नेता। अंतिम चिप वाला जीते।",
-      "game_ui_rules": "अनुकूलनीय खेल मेज़ में स्कोर, दौर, दृश्य क्षेत्र और वैध चालों के बटन हैं। सर्वर नियम और छिपी जानकारी संभालता है।",
+      "game_ui_rules": "चार चिप से शुरू करें। दो पासे अधिकतम तीन बार फेंकें; आखिरी फेंक रखें। नेता की गिनती प्रतिद्वंद्वी की सीमा है। क्रम:21, जोड़े66 से11, फिर बड़े पासे को पहले रखकर संख्या। छोटा एक चिप खोता है, किसी अंतिम21 परदो; बराबरी दोहराएँ। हारने वाला नेता। अंतिम चिप वाला जीते।",
       "tutorial_strings": {
         "Each player starts with four chips. Roll two dice up to three times, then keep the last roll. The leader’s rolls set the opponent’s limit. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first. The lower result loses a chip, or two if either final result is 21; ties replay. The loser leads next. Last player with chips wins.": "चार चिप से शुरू करें। दो पासे अधिकतम तीन बार फेंकें; आखिरी फेंक रखें। नेता की गिनती प्रतिद्वंद्वी की सीमा है। क्रम:21, जोड़े66 से11, फिर बड़े पासे को पहले रखकर संख्या। छोटा एक चिप खोता है, किसी अंतिम21 परदो; बराबरी दोहराएँ। हारने वाला नेता। अंतिम चिप वाला जीते।",
         "How to play": "कैसे खेलें"
@@ -1357,7 +1357,7 @@
       "display_name": "Mexico",
       "short_description": "Cada jogador começa com quatro fichas. Lance dois dados até três vezes; vale a última. O líder define o limite rival. Ordem:21, duplos66–11, outros com maior dado primeiro. O menor perde uma ficha, duas se houver21 final; empate repete. Perdedor lidera. Último com fichas vence.",
       "game_logic_rules": "Cada jogador começa com quatro fichas. Lance dois dados até três vezes; vale a última. O líder define o limite rival. Ordem:21, duplos66–11, outros com maior dado primeiro. O menor perde uma ficha, duas se houver21 final; empate repete. Perdedor lidera. Último com fichas vence.",
-      "game_ui_rules": "Mesa responsiva com placar, rodada, área visual e botões de jogadas válidas. O servidor controla regras e informações ocultas.",
+      "game_ui_rules": "Cada jogador começa com quatro fichas. Lance dois dados até três vezes; vale a última. O líder define o limite rival. Ordem:21, duplos66–11, outros com maior dado primeiro. O menor perde uma ficha, duas se houver21 final; empate repete. Perdedor lidera. Último com fichas vence.",
       "tutorial_strings": {
         "Each player starts with four chips. Roll two dice up to three times, then keep the last roll. The leader’s rolls set the opponent’s limit. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first. The lower result loses a chip, or two if either final result is 21; ties replay. The loser leads next. Last player with chips wins.": "Cada jogador começa com quatro fichas. Lance dois dados até três vezes; vale a última. O líder define o limite rival. Ordem:21, duplos66–11, outros com maior dado primeiro. O menor perde uma ficha, duas se houver21 final; empate repete. Perdedor lidera. Último com fichas vence.",
         "How to play": "Como jogar"
@@ -1401,7 +1401,7 @@
       "display_name": "Mexico",
       "short_description": "每人四枚筹码。两骰最多掷三次，以最后结果为准；先手次数限制后手。21最大，其次66到11对子，再按大点在前比较。较低者失一枚；任一最终结果为21则失两枚，平局重来。输者下局先手，最后有筹码者赢。",
       "game_logic_rules": "每人四枚筹码。两骰最多掷三次，以最后结果为准；先手次数限制后手。21最大，其次66到11对子，再按大点在前比较。较低者失一枚；任一最终结果为21则失两枚，平局重来。输者下局先手，最后有筹码者赢。",
-      "game_ui_rules": "自适应游戏桌显示分数、回合、游戏区和合法行动按钮。服务器管理所有规则及隐藏信息。",
+      "game_ui_rules": "每人四枚筹码。两骰最多掷三次，以最后结果为准；先手次数限制后手。21最大，其次66到11对子，再按大点在前比较。较低者失一枚；任一最终结果为21则失两枚，平局重来。输者下局先手，最后有筹码者赢。",
       "tutorial_strings": {
         "Each player starts with four chips. Roll two dice up to three times, then keep the last roll. The leader’s rolls set the opponent’s limit. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first. The lower result loses a chip, or two if either final result is 21; ties replay. The loser leads next. Last player with chips wins.": "每人四枚筹码。两骰最多掷三次，以最后结果为准；先手次数限制后手。21最大，其次66到11对子，再按大点在前比较。较低者失一枚；任一最终结果为21则失两枚，平局重来。输者下局先手，最后有筹码者赢。",
         "How to play": "玩法"

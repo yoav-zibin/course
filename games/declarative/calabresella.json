@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.</p>",
     "text": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together."
@@ -1473,7 +1473,7 @@
       "display_name": "Calabresella",
       "short_description": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.",
       "game_logic_rules": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together."
       },
@@ -1501,7 +1501,7 @@
       "display_name": "Calabresella",
       "short_description": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.",
       "game_logic_rules": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together."
       },
@@ -1529,7 +1529,7 @@
       "display_name": "Calabresella",
       "short_description": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.",
       "game_logic_rules": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together."
       },
@@ -1557,7 +1557,7 @@
       "display_name": "Calabresella",
       "short_description": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.",
       "game_logic_rules": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together."
       },
@@ -1585,7 +1585,7 @@
       "display_name": "Calabresella",
       "short_description": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.",
       "game_logic_rules": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together."
       },
@@ -1613,7 +1613,7 @@
       "display_name": "Calabresella",
       "short_description": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.",
       "game_logic_rules": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.": "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together."
       },
@@ -1641,7 +1641,7 @@
       "display_name": "Calabresella",
       "short_description": "单局 Solo 合约。独家拿四张底牌并弃四张。能跟花色就跟。3 大于 2 和 A。最后一墩拿底牌并获得奖励。独家得分超过两名对手之和即可获胜。",
       "game_logic_rules": "单局 Solo 合约。独家拿四张底牌并弃四张。能跟花色就跟。3 大于 2 和 A。最后一墩拿底牌并获得奖励。独家得分超过两名对手之和即可获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Play the Solo contract in one deal. The soloist takes the four-card monte and discards four. Follow suit. Threes beat twos and aces. The last trick takes the monte and earns a bonus. The soloist wins by outscoring both opponents together.": "单局 Solo 合约。独家拿四张底牌并弃四张。能跟花色就跟。3 大于 2 和 A。最后一墩拿底牌并获得奖励。独家得分超过两名对手之和即可获胜。"
       },

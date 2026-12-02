@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.</p>",
     "text": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
@@ -1562,7 +1562,7 @@
       "display_name": "Reversis",
       "short_description": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
       },
@@ -1590,7 +1590,7 @@
       "display_name": "Reversis",
       "short_description": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
       },
@@ -1618,7 +1618,7 @@
       "display_name": "Reversis",
       "short_description": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
       },
@@ -1646,7 +1646,7 @@
       "display_name": "Reversis",
       "short_description": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
       },
@@ -1674,7 +1674,7 @@
       "display_name": "Reversis",
       "short_description": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
       },
@@ -1702,7 +1702,7 @@
       "display_name": "Reversis",
       "short_description": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
       },
@@ -1730,7 +1730,7 @@
       "display_name": "Reversis",
       "short_description": "单局避墩变体。庄家先弃四张牌。能跟花色就跟。A 和人头牌带罚分。包揽十一墩直接获胜，否则罚分最低者赢。",
       "game_logic_rules": "单局避墩变体。庄家先弃四张牌。能跟花色就跟。A 和人头牌带罚分。包揽十一墩直接获胜，否则罚分最低者赢。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "单局避墩变体。庄家先弃四张牌。能跟花色就跟。A 和人头牌带罚分。包揽十一墩直接获胜，否则罚分最低者赢。"
       },

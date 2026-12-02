@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.",
-  "ui_instructions": "A responsive game table with a score strip, current round, visual playing area, and legal move buttons. The server owns all rules and hidden information.",
+  "ui_instructions": "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><main style=\"font:18px system-ui;max-width:48rem;margin:auto;padding:24px\"><h1>How to play</h1><p>Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.</p></main>",
     "text": "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated."
@@ -1049,7 +1049,7 @@
       "display_name": "Chō-han",
       "short_description": "توقع إن كان مجموع نردين فرديًا أم زوجيًا. التوقع الصحيح يربح قيمة الرهان والخاطئ يخسرها. نقاط افتراضية فقط. يبدأ كل لاعب بعشرين نقطة ويلعب ثمانية أدوار. يفوز أعلى مجموع؛ التعادل يقسم الوعاء. الرهان نقطة أو نقطتان أو ثلاث ما لم يذكر غير ذلك.",
       "game_logic_rules": "توقع إن كان مجموع نردين فرديًا أم زوجيًا. التوقع الصحيح يربح قيمة الرهان والخاطئ يخسرها. نقاط افتراضية فقط. يبدأ كل لاعب بعشرين نقطة ويلعب ثمانية أدوار. يفوز أعلى مجموع؛ التعادل يقسم الوعاء. الرهان نقطة أو نقطتان أو ثلاث ما لم يذكر غير ذلك.",
-      "game_ui_rules": "طاولة متجاوبة تعرض النقاط والجولة ومنطقة اللعب وأزرار النقلات القانونية. يدير الخادم القواعد والمعلومات المخفية.",
+      "game_ui_rules": "توقع إن كان مجموع نردين فرديًا أم زوجيًا. التوقع الصحيح يربح قيمة الرهان والخاطئ يخسرها. نقاط افتراضية فقط. يبدأ كل لاعب بعشرين نقطة ويلعب ثمانية أدوار. يفوز أعلى مجموع؛ التعادل يقسم الوعاء. الرهان نقطة أو نقطتان أو ثلاث ما لم يذكر غير ذلك.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "توقع إن كان مجموع نردين فرديًا أم زوجيًا. التوقع الصحيح يربح قيمة الرهان والخاطئ يخسرها. نقاط افتراضية فقط. يبدأ كل لاعب بعشرين نقطة ويلعب ثمانية أدوار. يفوز أعلى مجموع؛ التعادل يقسم الوعاء. الرهان نقطة أو نقطتان أو ثلاث ما لم يذكر غير ذلك."
@@ -1089,7 +1089,7 @@
       "display_name": "Chō-han",
       "short_description": "Sage voraus, ob die Summe zweier Würfel ungerade oder gerade ist. Richtig gewinnt den Einsatz, falsch verliert ihn. Nur virtuelle Punkte. Jeder beginnt mit 20 Punkten und spielt acht Züge. Die höchste Punktzahl gewinnt; Gleichstand teilt den Topf. Einsätze betragen 1, 2 oder 3 Punkte, sofern nicht anders angegeben.",
       "game_logic_rules": "Sage voraus, ob die Summe zweier Würfel ungerade oder gerade ist. Richtig gewinnt den Einsatz, falsch verliert ihn. Nur virtuelle Punkte. Jeder beginnt mit 20 Punkten und spielt acht Züge. Die höchste Punktzahl gewinnt; Gleichstand teilt den Topf. Einsätze betragen 1, 2 oder 3 Punkte, sofern nicht anders angegeben.",
-      "game_ui_rules": "Anpassbarer Spieltisch mit Punkten, Runde, Spielfeld und erlaubten Zügen. Der Server verwaltet Regeln und geheime Informationen.",
+      "game_ui_rules": "Sage voraus, ob die Summe zweier Würfel ungerade oder gerade ist. Richtig gewinnt den Einsatz, falsch verliert ihn. Nur virtuelle Punkte. Jeder beginnt mit 20 Punkten und spielt acht Züge. Die höchste Punktzahl gewinnt; Gleichstand teilt den Topf. Einsätze betragen 1, 2 oder 3 Punkte, sofern nicht anders angegeben.",
       "tutorial_strings": {
         "How to play": "Spielanleitung",
         "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Sage voraus, ob die Summe zweier Würfel ungerade oder gerade ist. Richtig gewinnt den Einsatz, falsch verliert ihn. Nur virtuelle Punkte. Jeder beginnt mit 20 Punkten und spielt acht Züge. Die höchste Punktzahl gewinnt; Gleichstand teilt den Topf. Einsätze betragen 1, 2 oder 3 Punkte, sofern nicht anders angegeben."
@@ -1129,7 +1129,7 @@
       "display_name": "Chō-han",
       "short_description": "Predice si la suma de dos dados será impar o par. Acertar gana tu apuesta; fallar la pierde. Solo puntos virtuales. Cada jugador empieza con 20 puntos y juega ocho turnos. Gana la mayor puntuación; un empate divide el bote. Las apuestas son de 1, 2 o 3 puntos salvo indicación contraria.",
       "game_logic_rules": "Predice si la suma de dos dados será impar o par. Acertar gana tu apuesta; fallar la pierde. Solo puntos virtuales. Cada jugador empieza con 20 puntos y juega ocho turnos. Gana la mayor puntuación; un empate divide el bote. Las apuestas son de 1, 2 o 3 puntos salvo indicación contraria.",
-      "game_ui_rules": "Mesa adaptable con marcadores, ronda, área visual y botones de jugadas legales. El servidor controla las reglas y la información oculta.",
+      "game_ui_rules": "Predice si la suma de dos dados será impar o par. Acertar gana tu apuesta; fallar la pierde. Solo puntos virtuales. Cada jugador empieza con 20 puntos y juega ocho turnos. Gana la mayor puntuación; un empate divide el bote. Las apuestas son de 1, 2 o 3 puntos salvo indicación contraria.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Predice si la suma de dos dados será impar o par. Acertar gana tu apuesta; fallar la pierde. Solo puntos virtuales. Cada jugador empieza con 20 puntos y juega ocho turnos. Gana la mayor puntuación; un empate divide el bote. Las apuestas son de 1, 2 o 3 puntos salvo indicación contraria."
@@ -1169,7 +1169,7 @@
       "display_name": "Chō-han",
       "short_description": "Prédisez si la somme de deux dés sera impaire ou paire. Une bonne prédiction gagne la mise ; une erreur la perd. Points virtuels uniquement. Chaque joueur commence avec 20 points et joue huit tours. Le meilleur score gagne ; une égalité partage le pot. Les mises sont de 1, 2 ou 3 points sauf indication contraire.",
       "game_logic_rules": "Prédisez si la somme de deux dés sera impaire ou paire. Une bonne prédiction gagne la mise ; une erreur la perd. Points virtuels uniquement. Chaque joueur commence avec 20 points et joue huit tours. Le meilleur score gagne ; une égalité partage le pot. Les mises sont de 1, 2 ou 3 points sauf indication contraire.",
-      "game_ui_rules": "Table adaptative avec scores, manche, zone de jeu et boutons de coups légaux. Le serveur contrôle les règles et les informations cachées.",
+      "game_ui_rules": "Prédisez si la somme de deux dés sera impaire ou paire. Une bonne prédiction gagne la mise ; une erreur la perd. Points virtuels uniquement. Chaque joueur commence avec 20 points et joue huit tours. Le meilleur score gagne ; une égalité partage le pot. Les mises sont de 1, 2 ou 3 points sauf indication contraire.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Prédisez si la somme de deux dés sera impaire ou paire. Une bonne prédiction gagne la mise ; une erreur la perd. Points virtuels uniquement. Chaque joueur commence avec 20 points et joue huit tours. Le meilleur score gagne ; une égalité partage le pot. Les mises sont de 1, 2 ou 3 points sauf indication contraire."
@@ -1209,7 +1209,7 @@
       "display_name": "Chō-han",
       "short_description": "दो छह-मुखी पासों का योग विषम या सम बताएं। सही अनुमान पर दांव जितने अंक मिलते हैं; गलत पर खोते हैं। केवल आभासी अंक। हर खिलाड़ी 20 अंकों से शुरू करके आठ बार खेलता है। सबसे अधिक अंतिम अंक जीतते हैं; बराबरी पर पॉट बाँटें। अन्यथा बताए बिना दांव 1, 2 या 3 अंक है।",
       "game_logic_rules": "दो छह-मुखी पासों का योग विषम या सम बताएं। सही अनुमान पर दांव जितने अंक मिलते हैं; गलत पर खोते हैं। केवल आभासी अंक। हर खिलाड़ी 20 अंकों से शुरू करके आठ बार खेलता है। सबसे अधिक अंतिम अंक जीतते हैं; बराबरी पर पॉट बाँटें। अन्यथा बताए बिना दांव 1, 2 या 3 अंक है।",
-      "game_ui_rules": "अनुकूलनीय खेल मेज़ में स्कोर, दौर, दृश्य क्षेत्र और वैध चालों के बटन हैं। सर्वर नियम और छिपी जानकारी संभालता है।",
+      "game_ui_rules": "दो छह-मुखी पासों का योग विषम या सम बताएं। सही अनुमान पर दांव जितने अंक मिलते हैं; गलत पर खोते हैं। केवल आभासी अंक। हर खिलाड़ी 20 अंकों से शुरू करके आठ बार खेलता है। सबसे अधिक अंतिम अंक जीतते हैं; बराबरी पर पॉट बाँटें। अन्यथा बताए बिना दांव 1, 2 या 3 अंक है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "दो छह-मुखी पासों का योग विषम या सम बताएं। सही अनुमान पर दांव जितने अंक मिलते हैं; गलत पर खोते हैं। केवल आभासी अंक। हर खिलाड़ी 20 अंकों से शुरू करके आठ बार खेलता है। सबसे अधिक अंतिम अंक जीतते हैं; बराबरी पर पॉट बाँटें। अन्यथा बताए बिना दांव 1, 2 या 3 अंक है।"
@@ -1249,7 +1249,7 @@
       "display_name": "Chō-han",
       "short_description": "Preveja se a soma de dois dados será ímpar ou par. Acertar ganha a aposta; errar perde. Somente pontos virtuais. Cada jogador começa com 20 pontos e joga oito turnos. A maior pontuação vence; empate divide o pote. As apostas são de 1, 2 ou 3 pontos, salvo indicação contrária.",
       "game_logic_rules": "Preveja se a soma de dois dados será ímpar ou par. Acertar ganha a aposta; errar perde. Somente pontos virtuais. Cada jogador começa com 20 pontos e joga oito turnos. A maior pontuação vence; empate divide o pote. As apostas são de 1, 2 ou 3 pontos, salvo indicação contrária.",
-      "game_ui_rules": "Mesa responsiva com placar, rodada, área visual e botões de jogadas válidas. O servidor controla regras e informações ocultas.",
+      "game_ui_rules": "Preveja se a soma de dois dados será ímpar ou par. Acertar ganha a aposta; errar perde. Somente pontos virtuais. Cada jogador começa com 20 pontos e joga oito turnos. A maior pontuação vence; empate divide o pote. As apostas são de 1, 2 ou 3 pontos, salvo indicação contrária.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Preveja se a soma de dois dados será ímpar ou par. Acertar ganha a aposta; errar perde. Somente pontos virtuais. Cada jogador começa com 20 pontos e joga oito turnos. A maior pontuação vence; empate divide o pote. As apostas são de 1, 2 ou 3 pontos, salvo indicação contrária."
@@ -1289,7 +1289,7 @@
       "display_name": "Chō-han",
       "short_description": "猜两颗六面骰子的总和为奇数还是偶数。猜中赢得等额投入，猜错失去投入。 仅使用虚拟分数。每人从20分开始，各玩八次。最终分数最高者获胜；平局平分奖池。除另有说明外，可投入1、2或3分。",
       "game_logic_rules": "猜两颗六面骰子的总和为奇数还是偶数。猜中赢得等额投入，猜错失去投入。 仅使用虚拟分数。每人从20分开始，各玩八次。最终分数最高者获胜；平局平分奖池。除另有说明外，可投入1、2或3分。",
-      "game_ui_rules": "自适应游戏桌显示分数、回合、游戏区和合法行动按钮。服务器管理所有规则及隐藏信息。",
+      "game_ui_rules": "猜两颗六面骰子的总和为奇数还是偶数。猜中赢得等额投入，猜错失去投入。 仅使用虚拟分数。每人从20分开始，各玩八次。最终分数最高者获胜；平局平分奖池。除另有说明外，可投入1、2或3分。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "猜两颗六面骰子的总和为奇数还是偶数。猜中赢得等额投入，猜错失去投入。 仅使用虚拟分数。每人从20分开始，各玩八次。最终分数最高者获胜；平局平分奖池。除另有说明外，可投入1、2或3分。"

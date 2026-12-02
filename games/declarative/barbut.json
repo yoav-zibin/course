@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.",
-  "ui_instructions": "A responsive game table with a score strip, current round, visual playing area, and legal move buttons. The server owns all rules and hidden information.",
+  "ui_instructions": "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><main style=\"font:18px system-ui;max-width:48rem;margin:auto;padding:24px\"><h1>How to play</h1><p>Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.</p></main>",
     "text": "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins."
@@ -910,7 +910,7 @@
       "display_name": "Barbut",
       "short_description": "ارمِ نردين. 3-3 أو 5-5 أو 6-6 أو 5-6 تفوز للرامي؛ 1-1 أو 2-2 أو 4-4 أو 1-2 تخسر. غير ذلك يمرر النرد. اختر vari قبل الرمي لعكس النتائج. الفائز يرمي تاليًا. ثلاث جولات تكسب المباراة.",
       "game_logic_rules": "ارمِ نردين. 3-3 أو 5-5 أو 6-6 أو 5-6 تفوز للرامي؛ 1-1 أو 2-2 أو 4-4 أو 1-2 تخسر. غير ذلك يمرر النرد. اختر vari قبل الرمي لعكس النتائج. الفائز يرمي تاليًا. ثلاث جولات تكسب المباراة.",
-      "game_ui_rules": "طاولة متجاوبة تعرض النقاط والجولة ومنطقة اللعب وأزرار النقلات القانونية. يدير الخادم القواعد والمعلومات المخفية.",
+      "game_ui_rules": "ارمِ نردين. 3-3 أو 5-5 أو 6-6 أو 5-6 تفوز للرامي؛ 1-1 أو 2-2 أو 4-4 أو 1-2 تخسر. غير ذلك يمرر النرد. اختر vari قبل الرمي لعكس النتائج. الفائز يرمي تاليًا. ثلاث جولات تكسب المباراة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "ارمِ نردين. 3-3 أو 5-5 أو 6-6 أو 5-6 تفوز للرامي؛ 1-1 أو 2-2 أو 4-4 أو 1-2 تخسر. غير ذلك يمرر النرد. اختر vari قبل الرمي لعكس النتائج. الفائز يرمي تاليًا. ثلاث جولات تكسب المباراة."
@@ -954,7 +954,7 @@
       "display_name": "Barbut",
       "short_description": "Würfle zwei Würfel. 3-3, 5-5, 6-6 oder 5-6 gewinnt; 1-1, 2-2, 4-4 oder 1-2 verliert. Sonst wechseln die Würfel. Vari kehrt Gewinne und Verluste um. Der Rundensieger würfelt weiter. Drei Rundensiege gewinnen.",
       "game_logic_rules": "Würfle zwei Würfel. 3-3, 5-5, 6-6 oder 5-6 gewinnt; 1-1, 2-2, 4-4 oder 1-2 verliert. Sonst wechseln die Würfel. Vari kehrt Gewinne und Verluste um. Der Rundensieger würfelt weiter. Drei Rundensiege gewinnen.",
-      "game_ui_rules": "Anpassbarer Spieltisch mit Punkten, Runde, Spielfeld und erlaubten Zügen. Der Server verwaltet Regeln und geheime Informationen.",
+      "game_ui_rules": "Würfle zwei Würfel. 3-3, 5-5, 6-6 oder 5-6 gewinnt; 1-1, 2-2, 4-4 oder 1-2 verliert. Sonst wechseln die Würfel. Vari kehrt Gewinne und Verluste um. Der Rundensieger würfelt weiter. Drei Rundensiege gewinnen.",
       "tutorial_strings": {
         "How to play": "Spielanleitung",
         "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "Würfle zwei Würfel. 3-3, 5-5, 6-6 oder 5-6 gewinnt; 1-1, 2-2, 4-4 oder 1-2 verliert. Sonst wechseln die Würfel. Vari kehrt Gewinne und Verluste um. Der Rundensieger würfelt weiter. Drei Rundensiege gewinnen."
@@ -998,7 +998,7 @@
       "display_name": "Barbut",
       "short_description": "Lanza dos dados. 3-3, 5-5, 6-6 o 5-6 gana la ronda; 1-1, 2-2, 4-4 o 1-2 la pierde. Otros resultados pasan los dados. Puedes elegir vari para invertir victorias y derrotas. El ganador lanza después. Tres rondas ganadas vencen.",
       "game_logic_rules": "Lanza dos dados. 3-3, 5-5, 6-6 o 5-6 gana la ronda; 1-1, 2-2, 4-4 o 1-2 la pierde. Otros resultados pasan los dados. Puedes elegir vari para invertir victorias y derrotas. El ganador lanza después. Tres rondas ganadas vencen.",
-      "game_ui_rules": "Mesa adaptable con marcadores, ronda, área visual y botones de jugadas legales. El servidor controla las reglas y la información oculta.",
+      "game_ui_rules": "Lanza dos dados. 3-3, 5-5, 6-6 o 5-6 gana la ronda; 1-1, 2-2, 4-4 o 1-2 la pierde. Otros resultados pasan los dados. Puedes elegir vari para invertir victorias y derrotas. El ganador lanza después. Tres rondas ganadas vencen.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "Lanza dos dados. 3-3, 5-5, 6-6 o 5-6 gana la ronda; 1-1, 2-2, 4-4 o 1-2 la pierde. Otros resultados pasan los dados. Puedes elegir vari para invertir victorias y derrotas. El ganador lanza después. Tres rondas ganadas vencen."
@@ -1042,7 +1042,7 @@
       "display_name": "Barbut",
       "short_description": "Lancez deux dés. 3-3, 5-5, 6-6 ou 5-6 gagne ; 1-1, 2-2, 4-4 ou 1-2 perd. Sinon, passez les dés. Choisissez vari avant de lancer pour inverser gains et pertes. Le gagnant relance. Trois manches gagnées donnent la victoire.",
       "game_logic_rules": "Lancez deux dés. 3-3, 5-5, 6-6 ou 5-6 gagne ; 1-1, 2-2, 4-4 ou 1-2 perd. Sinon, passez les dés. Choisissez vari avant de lancer pour inverser gains et pertes. Le gagnant relance. Trois manches gagnées donnent la victoire.",
-      "game_ui_rules": "Table adaptative avec scores, manche, zone de jeu et boutons de coups légaux. Le serveur contrôle les règles et les informations cachées.",
+      "game_ui_rules": "Lancez deux dés. 3-3, 5-5, 6-6 ou 5-6 gagne ; 1-1, 2-2, 4-4 ou 1-2 perd. Sinon, passez les dés. Choisissez vari avant de lancer pour inverser gains et pertes. Le gagnant relance. Trois manches gagnées donnent la victoire.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "Lancez deux dés. 3-3, 5-5, 6-6 ou 5-6 gagne ; 1-1, 2-2, 4-4 ou 1-2 perd. Sinon, passez les dés. Choisissez vari avant de lancer pour inverser gains et pertes. Le gagnant relance. Trois manches gagnées donnent la victoire."
@@ -1086,7 +1086,7 @@
       "display_name": "Barbut",
       "short_description": "दो पासे फेंकें। 3-3, 5-5, 6-6 या 5-6 फेंकने वाले को दौर जिताते हैं; 1-1, 2-2, 4-4 या 1-2 हराते हैं। अन्य पर पासे दूसरे को दें। vari से जीत-हार उलटें। विजेता फिर फेंकता है। तीन दौर जीतें।",
       "game_logic_rules": "दो पासे फेंकें। 3-3, 5-5, 6-6 या 5-6 फेंकने वाले को दौर जिताते हैं; 1-1, 2-2, 4-4 या 1-2 हराते हैं। अन्य पर पासे दूसरे को दें। vari से जीत-हार उलटें। विजेता फिर फेंकता है। तीन दौर जीतें।",
-      "game_ui_rules": "अनुकूलनीय खेल मेज़ में स्कोर, दौर, दृश्य क्षेत्र और वैध चालों के बटन हैं। सर्वर नियम और छिपी जानकारी संभालता है।",
+      "game_ui_rules": "दो पासे फेंकें। 3-3, 5-5, 6-6 या 5-6 फेंकने वाले को दौर जिताते हैं; 1-1, 2-2, 4-4 या 1-2 हराते हैं। अन्य पर पासे दूसरे को दें। vari से जीत-हार उलटें। विजेता फिर फेंकता है। तीन दौर जीतें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "दो पासे फेंकें। 3-3, 5-5, 6-6 या 5-6 फेंकने वाले को दौर जिताते हैं; 1-1, 2-2, 4-4 या 1-2 हराते हैं। अन्य पर पासे दूसरे को दें। vari से जीत-हार उलटें। विजेता फिर फेंकता है। तीन दौर जीतें।"
@@ -1130,7 +1130,7 @@
       "display_name": "Barbut",
       "short_description": "Lance dois dados. 3-3, 5-5, 6-6 ou 5-6 vence; 1-1, 2-2, 4-4 ou 1-2 perde. Outros resultados passam os dados. Vari inverte vitórias e derrotas antes de lançar. O vencedor lança depois. Três rodadas vencidas ganham.",
       "game_logic_rules": "Lance dois dados. 3-3, 5-5, 6-6 ou 5-6 vence; 1-1, 2-2, 4-4 ou 1-2 perde. Outros resultados passam os dados. Vari inverte vitórias e derrotas antes de lançar. O vencedor lança depois. Três rodadas vencidas ganham.",
-      "game_ui_rules": "Mesa responsiva com placar, rodada, área visual e botões de jogadas válidas. O servidor controla regras e informações ocultas.",
+      "game_ui_rules": "Lance dois dados. 3-3, 5-5, 6-6 ou 5-6 vence; 1-1, 2-2, 4-4 ou 1-2 perde. Outros resultados passam os dados. Vari inverte vitórias e derrotas antes de lançar. O vencedor lança depois. Três rodadas vencidas ganham.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "Lance dois dados. 3-3, 5-5, 6-6 ou 5-6 vence; 1-1, 2-2, 4-4 ou 1-2 perde. Outros resultados passam os dados. Vari inverte vitórias e derrotas antes de lançar. O vencedor lança depois. Três rodadas vencidas ganham."
@@ -1174,7 +1174,7 @@
       "display_name": "Barbut",
       "short_description": "掷两骰。3-3、5-5、6-6或5-6让投掷者赢本局；1-1、2-2、4-4或1-2让其输。其他结果交换骰子且不结算。投掷前可选vari反转胜负。局胜者继续投，先赢三局者获胜。",
       "game_logic_rules": "掷两骰。3-3、5-5、6-6或5-6让投掷者赢本局；1-1、2-2、4-4或1-2让其输。其他结果交换骰子且不结算。投掷前可选vari反转胜负。局胜者继续投，先赢三局者获胜。",
-      "game_ui_rules": "自适应游戏桌显示分数、回合、游戏区和合法行动按钮。服务器管理所有规则及隐藏信息。",
+      "game_ui_rules": "掷两骰。3-3、5-5、6-6或5-6让投掷者赢本局；1-1、2-2、4-4或1-2让其输。其他结果交换骰子且不结算。投掷前可选vari反转胜负。局胜者继续投，先赢三局者获胜。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "掷两骰。3-3、5-5、6-6或5-6让投掷者赢本局；1-1、2-2、4-4或1-2让其输。其他结果交换骰子且不结算。投掷前可选vari反转胜负。局胜者继续投，先赢三局者获胜。"

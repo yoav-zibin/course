@@ -9,11 +9,11 @@
   "allows_join_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. The four wizard squares beyond the corners are part of the board. The champion (letter C) steps one square in any direction or leaps two squares straight or diagonally, jumping over pieces. The wizard (letter W) leaps like a camel (one square one way and three the other) or steps one square diagonally. There is no castling and no en passant; pawns step two squares from their home rank and promote on the far rank. If 160 half-moves pass with no winner, the match is a draw and the pot is split.",
+  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. The four wizard squares beyond the corners are part of the board. The champion (letter C) steps one square in any direction or leaps two squares straight or diagonally, jumping over pieces. The wizard (letter W) leaps like a camel (one square one way and three the other) or steps one square diagonally. There is no castling and no en passant; pawns step two squares from their home rank and promote on the far rank. If 160 half-moves pass with no winner, the match is a draw.",
   "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Move your pieces, protect your king, and mate the enemy.</p>",
-    "text": "Move your pieces, protect your king, and mate the enemy."
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.</p>",
+    "text": "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares."
   },
   "images": [
     {
@@ -6009,11 +6009,11 @@
     "ar": {
       "display_name": "شطرنج أوميغا",
       "short_description": "شطرنج أوميغا يكبّر اللوحة إلى 10 في 10 مع أربع خانات ساحر إضافية خارج الزوايا, ويضيف قطعتين خياليتين: البطل والساحر. يقود لاعبان جيوشًا كاملة على لوحة 10 في 10 ذات خانات متناوبة.",
-      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. خانات الساحر الأربع خارج الزوايا جزء من اللوحة. البطل (الحرف C) يخطو خانة واحدة في أي اتجاه أو يقفز خانتين بشكل مستقيم أو قطري, قافزًا فوق القطع. والساحر (الحرف W) يقفز كالجمل (خانة في اتجاه وثلاث في الآخر) أو يخطو خانة واحدة قطريًا. لا قلعة ولا أسر بالمرور; يتقدم الجنود خانتين من صف بدايتهم ويُرقَّون على الصف الأخير. إذا مرت 160 نصف حركة دون فائز, تنتهي المباراة بالتعادل وتُقسّم الجائزة.",
+      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. خانات الساحر الأربع خارج الزوايا جزء من اللوحة. البطل (الحرف C) يخطو خانة واحدة في أي اتجاه أو يقفز خانتين بشكل مستقيم أو قطري, قافزًا فوق القطع. والساحر (الحرف W) يقفز كالجمل (خانة في اتجاه وثلاث في الآخر) أو يخطو خانة واحدة قطريًا. لا قلعة ولا أسر بالمرور; يتقدم الجنود خانتين من صف بدايتهم ويُرقَّون على الصف الأخير. إذا مرت 160 نصف حركة دون فائز, تنتهي المباراة بالتعادل.",
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Move your pieces, protect your king, and mate the enemy.": "حرّك قطعك، واحمِ ملكك، واهدف إلى كش مات العدو."
+        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "شطرنج أوميغا يكبّر اللوحة إلى 10 في 10 مع أربع خانات ساحر إضافية خارج الزوايا, ويضيف قطعتين خياليتين: البطل والساحر. يقود لاعبان جيوشًا كاملة على لوحة 10 في 10 ذات خانات متناوبة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -6036,11 +6036,11 @@
     "de": {
       "display_name": "Omega-Schach",
       "short_description": "Omega-Schach vergrößert das Brett auf 10 mal 10 mit vier zusätzlichen Zaubererfeldern außerhalb der Ecken und fügt zwei Feenfiguren hinzu: den Champion und den Zauberer. Zwei Spieler befehligen volle Armeen auf einem 10-mal-10-Brett mit abwechselnden Feldern.",
-      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Die vier Zaubererfelder jenseits der Ecken gehören zum Brett. Der Champion (Buchstabe C) geht ein Feld in jede Richtung oder springt zwei Felder geradeaus oder diagonal und überspringt dabei Figuren. Der Zauberer (Buchstabe W) springt wie ein Kamel (ein Feld in eine Richtung und drei in die andere) oder geht ein Feld diagonal. Keine Rochade, kein En passant; Bauern ziehen von ihrer Startreihe zwei Felder und wandeln auf der letzten Reihe um. Vergehen 160 Halbzüge ohne Sieger, ist die Partie unentschieden und der Pot wird geteilt.",
+      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Die vier Zaubererfelder jenseits der Ecken gehören zum Brett. Der Champion (Buchstabe C) geht ein Feld in jede Richtung oder springt zwei Felder geradeaus oder diagonal und überspringt dabei Figuren. Der Zauberer (Buchstabe W) springt wie ein Kamel (ein Feld in eine Richtung und drei in die andere) oder geht ein Feld diagonal. Keine Rochade, kein En passant; Bauern ziehen von ihrer Startreihe zwei Felder und wandeln auf der letzten Reihe um. Vergehen 160 Halbzüge ohne Sieger, ist die Partie unentschieden.",
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Move your pieces, protect your king, and mate the enemy.": "Ziehe deine Figuren, schütze deinen König und setze den Gegner matt."
+        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "Omega-Schach vergrößert das Brett auf 10 mal 10 mit vier zusätzlichen Zaubererfeldern außerhalb der Ecken und fügt zwei Feenfiguren hinzu: den Champion und den Zauberer. Zwei Spieler befehligen volle Armeen auf einem 10-mal-10-Brett mit abwechselnden Feldern."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -6063,11 +6063,11 @@
     "es": {
       "display_name": "Ajedrez Omega",
       "short_description": "El ajedrez omega agranda el tablero a 10 por 10 con cuatro casillas de mago extra fuera de las esquinas, y añade dos piezas mágicas: el campeón y el mago. Dos jugadores comandan ejércitos completos en un tablero de 10 por 10 de casillas alternas.",
-      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. Las cuatro casillas de mago más allá de las esquinas forman parte del tablero. El campeón (letra C) avanza una casilla en cualquier dirección o salta dos casillas en línea recta o diagonal, saltando sobre las piezas. El mago (letra W) salta como un camello (una casilla en una dirección y tres en la otra) o avanza una casilla en diagonal. No hay enroque ni captura al paso; los peones avanzan dos casillas desde su fila inicial y coronan en la última fila. Si pasan 160 medias jugadas sin ganador, la partida es empate y el bote se reparte.",
+      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. Las cuatro casillas de mago más allá de las esquinas forman parte del tablero. El campeón (letra C) avanza una casilla en cualquier dirección o salta dos casillas en línea recta o diagonal, saltando sobre las piezas. El mago (letra W) salta como un camello (una casilla en una dirección y tres en la otra) o avanza una casilla en diagonal. No hay enroque ni captura al paso; los peones avanzan dos casillas desde su fila inicial y coronan en la última fila. Si pasan 160 medias jugadas sin ganador, la partida es empate.",
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mueve tus piezas, protege a tu rey y da mate al enemigo."
+        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "El ajedrez omega agranda el tablero a 10 por 10 con cuatro casillas de mago extra fuera de las esquinas, y añade dos piezas mágicas: el campeón y el mago. Dos jugadores comandan ejércitos completos en un tablero de 10 por 10 de casillas alternas."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -6090,11 +6090,11 @@
     "fr": {
       "display_name": "Échecs Omega",
       "short_description": "Les échecs oméga agrandissent le plateau à 10 sur 10 avec quatre cases sorcier supplémentaires hors des coins, et ajoutent deux pièces féeriques : le champion et le sorcier. Deux joueurs commandent des armées complètes sur un plateau de 10 sur 10 aux cases alternées.",
-      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. Les quatre cases sorcier au-delà des coins font partie du plateau. Le champion (lettre C) avance d'une case dans toute direction ou saute de deux cases en ligne droite ou en diagonale, par-dessus les pièces. Le sorcier (lettre W) saute comme un chameau (une case dans un sens et trois dans l'autre) ou avance d'une case en diagonale. Ni roque ni prise en passant ; les pions avancent de deux cases depuis leur rangée initiale et sont promus sur la dernière rangée. Si 160 demi-coups passent sans vainqueur, la partie est nulle et le pot est partagé.",
+      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. Les quatre cases sorcier au-delà des coins font partie du plateau. Le champion (lettre C) avance d'une case dans toute direction ou saute de deux cases en ligne droite ou en diagonale, par-dessus les pièces. Le sorcier (lettre W) saute comme un chameau (une case dans un sens et trois dans l'autre) ou avance d'une case en diagonale. Ni roque ni prise en passant ; les pions avancent de deux cases depuis leur rangée initiale et sont promus sur la dernière rangée. Si 160 demi-coups passent sans vainqueur, la partie est nulle.",
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Move your pieces, protect your king, and mate the enemy.": "Déplacez vos pièces, protégez votre roi et matez l'ennemi."
+        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "Les échecs oméga agrandissent le plateau à 10 sur 10 avec quatre cases sorcier supplémentaires hors des coins, et ajoutent deux pièces féeriques : le champion et le sorcier. Deux joueurs commandent des armées complètes sur un plateau de 10 sur 10 aux cases alternées."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -6117,11 +6117,11 @@
     "hi": {
       "display_name": "ओमेगा शतरंज",
       "short_description": "ओमेगा शतरंज बोर्ड को कोनों के बाहर चार अतिरिक्त विज़ार्ड घरों के साथ 10 गुणा 10 तक बड़ा करता है, और दो परी मोहरे जोड़ता है: चैंपियन और विज़ार्ड। दो खिलाड़ी 10 गुणा 10 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
-      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। कोनों के पार के चार विज़ार्ड घर बोर्ड का हिस्सा हैं। चैंपियन (अक्षर C) किसी भी दिशा में एक घर चलता है या सीधे या तिरछे दो घर कूदता है, मोहरों के ऊपर से। विज़ार्ड (अक्षर W) ऊँट की तरह कूदता है (एक दिशा में एक घर और दूसरी में तीन) या तिरछे एक घर चलता है। कोई कैसलिंग और एन पैसां नहीं; प्यादे अपनी घरेलू पंक्ति से दो घर चलते हैं और आखिरी पंक्ति पर पदोन्नत होते हैं। यदि 160 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है और पॉट बँट जाता है।",
+      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। कोनों के पार के चार विज़ार्ड घर बोर्ड का हिस्सा हैं। चैंपियन (अक्षर C) किसी भी दिशा में एक घर चलता है या सीधे या तिरछे दो घर कूदता है, मोहरों के ऊपर से। विज़ार्ड (अक्षर W) ऊँट की तरह कूदता है (एक दिशा में एक घर और दूसरी में तीन) या तिरछे एक घर चलता है। कोई कैसलिंग और एन पैसां नहीं; प्यादे अपनी घरेलू पंक्ति से दो घर चलते हैं और आखिरी पंक्ति पर पदोन्नत होते हैं। यदि 160 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है।",
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Move your pieces, protect your king, and mate the enemy.": "अपने मोहरे चलाएँ, अपने राजा की रक्षा करें, और शत्रु को मात दें।"
+        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "ओमेगा शतरंज बोर्ड को कोनों के बाहर चार अतिरिक्त विज़ार्ड घरों के साथ 10 गुणा 10 तक बड़ा करता है, और दो परी मोहरे जोड़ता है: चैंपियन और विज़ार्ड। दो खिलाड़ी 10 गुणा 10 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -6144,11 +6144,11 @@
     "pt": {
       "display_name": "Xadrez Ômega",
       "short_description": "O xadrez ómega amplia o tabuleiro para 10 por 10 com quatro casas de mago extra fora dos cantos, e acrescenta duas peças mágicas: o campeão e o mago. Dois jogadores comandam exércitos completos num tabuleiro de 10 por 10 de casas alternadas.",
-      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. As quatro casas de mago além dos cantos fazem parte do tabuleiro. O campeão (letra C) anda uma casa em qualquer direção ou salta duas casas em linha reta ou diagonal, saltando sobre as peças. O mago (letra W) salta como um camelo (uma casa num sentido e três no outro) ou anda uma casa em diagonal. Sem roque nem en passant; os peões avançam duas casas a partir da fileira inicial e promovem na última fileira. Se passarem 160 meios-lances sem vencedor, a partida empata e o pote é dividido.",
+      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. As quatro casas de mago além dos cantos fazem parte do tabuleiro. O campeão (letra C) anda uma casa em qualquer direção ou salta duas casas em linha reta ou diagonal, saltando sobre as peças. O mago (letra W) salta como um camelo (uma casa num sentido e três no outro) ou anda uma casa em diagonal. Sem roque nem en passant; os peões avançam duas casas a partir da fileira inicial e promovem na última fileira. Se passarem 160 meios-lances sem vencedor, a partida empata.",
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mova as suas peças, proteja o seu rei e dê mate ao inimigo."
+        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "O xadrez ómega amplia o tabuleiro para 10 por 10 com quatro casas de mago extra fora dos cantos, e acrescenta duas peças mágicas: o campeão e o mago. Dois jogadores comandam exércitos completos num tabuleiro de 10 por 10 de casas alternadas."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -6171,11 +6171,11 @@
     "zh": {
       "display_name": "欧米茄棋",
       "short_description": "欧米茄棋将棋盘扩大到 10 乘 10,并在四角外侧增加四个巫师格,还加入两种神话棋子:勇士和巫师。 两名玩家在 10 乘 10 的黑白相间棋盘上指挥完整的军队。",
-      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。四角之外的四个巫师格属于棋盘。勇士(字母 C)可向任意方向走一格,或直线或对角跳两格(可越过棋子)。巫师(字母 W)像骆驼一样跳跃(一个方向一格、另一个方向三格),或对角走一格。没有王车易位和吃过路兵;兵可从起始横线走两格,并在底线升变。 若 160 半步后仍无胜者,本局平局,奖池平分。",
+      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。四角之外的四个巫师格属于棋盘。勇士(字母 C)可向任意方向走一格,或直线或对角跳两格(可越过棋子)。巫师(字母 W)像骆驼一样跳跃(一个方向一格、另一个方向三格),或对角走一格。没有王车易位和吃过路兵;兵可从起始横线走两格,并在底线升变。 若 160 半步后仍无胜者,本局平局。",
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Move your pieces, protect your king, and mate the enemy.": "移动棋子,保护你的王,将杀对方。"
+        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "欧米茄棋将棋盘扩大到 10 乘 10,并在四角外侧增加四个巫师格,还加入两种神话棋子:勇士和巫师。 两名玩家在 10 乘 10 的黑白相间棋盘上指挥完整的军队。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",

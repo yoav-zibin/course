@@ -13,7 +13,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.</p>",
     "text": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins."
@@ -1371,7 +1371,7 @@
       "display_name": "Bête",
       "short_description": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.",
       "game_logic_rules": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins."
       },
@@ -1397,7 +1397,7 @@
       "display_name": "Bête",
       "short_description": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.",
       "game_logic_rules": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins."
       },
@@ -1423,7 +1423,7 @@
       "display_name": "Bête",
       "short_description": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.",
       "game_logic_rules": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins."
       },
@@ -1449,7 +1449,7 @@
       "display_name": "Bête",
       "short_description": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.",
       "game_logic_rules": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins."
       },
@@ -1475,7 +1475,7 @@
       "display_name": "Bête",
       "short_description": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.",
       "game_logic_rules": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins."
       },
@@ -1501,7 +1501,7 @@
       "display_name": "Bête",
       "short_description": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.",
       "game_logic_rules": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.": "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins."
       },
@@ -1527,7 +1527,7 @@
       "display_name": "Bête",
       "short_description": "打一局争夺赢墩奖池。明牌决定主花色。能跟花色就跟。K 最大，A 最小。最高主牌或领出花色的最高牌赢墩。赢墩最多者获胜。",
       "game_logic_rules": "打一局争夺赢墩奖池。明牌决定主花色。能跟花色就跟。K 最大，A 最小。最高主牌或领出花色的最高牌赢墩。赢墩最多者获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Play one hand for the trick pool. The exposed card determines trump. Follow the led suit when possible. Kings are high and aces low. Highest trump or highest card of the led suit wins. The most tricks wins.": "打一局争夺赢墩奖池。明牌决定主花色。能跟花色就跟。K 最大，A 最小。最高主牌或领出花色的最高牌赢墩。赢墩最多者获胜。"
       },

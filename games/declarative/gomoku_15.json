@@ -2,7 +2,7 @@
   "name": "Gomoku (15×15)",
   "description": "Take turns placing stones on a 15 by 15 board. The first line of five or more wins. A full board is a draw.",
   "rules": "Take turns placing stones on a 15 by 15 board. The first line of five or more wins. A full board is a draw.",
-  "ui_instructions": "Tap a highlighted legal target or use an action button. The board scales to the screen. Only your turn is interactive.",
+  "ui_instructions": "Take turns placing stones on a 15 by 15 board. The first line of five or more wins. A full board is a draw.",
   "tutorial": {
     "text": "Take turns placing stones on a 15 by 15 board. The first line of five or more wins. A full board is a draw.",
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><p>Take turns placing stones on a 15 by 15 board. The first line of five or more wins. A full board is a draw.</p>"
@@ -12,7 +12,7 @@
       "display_name": "Gomoku (15×15)",
       "short_description": "Coloca piedras por turnos en un tablero de 15 por 15. La primera línea de cinco o más gana. Si se llena, hay empate.",
       "game_logic_rules": "Coloca piedras por turnos en un tablero de 15 por 15. La primera línea de cinco o más gana. Si se llena, hay empate.",
-      "game_ui_rules": "Toca un destino legal resaltado o usa un botón. El tablero se adapta a la pantalla. Solo tu turno es interactivo.",
+      "game_ui_rules": "Coloca piedras por turnos en un tablero de 15 por 15. La primera línea de cinco o más gana. Si se llena, hay empate.",
       "tutorial_strings": {
         "Take turns placing stones on a 15 by 15 board. The first line of five or more wins. A full board is a draw.": "Coloca piedras por turnos en un tablero de 15 por 15. La primera línea de cinco o más gana. Si se llena, hay empate."
       },
@@ -38,7 +38,7 @@
       "display_name": "Gomoku (15×15)",
       "short_description": "Posez des pierres à tour de rôle sur une grille de 15 sur 15. Une ligne de cinq ou plus gagne. Une grille pleine est nulle.",
       "game_logic_rules": "Posez des pierres à tour de rôle sur une grille de 15 sur 15. Une ligne de cinq ou plus gagne. Une grille pleine est nulle.",
-      "game_ui_rules": "Touchez une cible légale surlignée ou un bouton. Le plateau s’adapte à l’écran. Seul votre tour est interactif.",
+      "game_ui_rules": "Posez des pierres à tour de rôle sur une grille de 15 sur 15. Une ligne de cinq ou plus gagne. Une grille pleine est nulle.",
       "tutorial_strings": {
         "Take turns placing stones on a 15 by 15 board. The first line of five or more wins. A full board is a draw.": "Posez des pierres à tour de rôle sur une grille de 15 sur 15. Une ligne de cinq ou plus gagne. Une grille pleine est nulle."
       },
@@ -64,7 +64,7 @@
       "display_name": "Gomoku (15×15)",
       "short_description": "Setzt abwechselnd Steine auf ein 15-mal-15-Brett. Die erste Reihe aus mindestens fünf gewinnt. Ein volles Brett ist unentschieden.",
       "game_logic_rules": "Setzt abwechselnd Steine auf ein 15-mal-15-Brett. Die erste Reihe aus mindestens fünf gewinnt. Ein volles Brett ist unentschieden.",
-      "game_ui_rules": "Tippe auf ein markiertes legales Ziel oder eine Aktion. Das Brett passt sich dem Bildschirm an. Nur dein Zug ist interaktiv.",
+      "game_ui_rules": "Setzt abwechselnd Steine auf ein 15-mal-15-Brett. Die erste Reihe aus mindestens fünf gewinnt. Ein volles Brett ist unentschieden.",
       "tutorial_strings": {
         "Take turns placing stones on a 15 by 15 board. The first line of five or more wins. A full board is a draw.": "Setzt abwechselnd Steine auf ein 15-mal-15-Brett. Die erste Reihe aus mindestens fünf gewinnt. Ein volles Brett ist unentschieden."
       },
@@ -90,7 +90,7 @@
       "display_name": "Gomoku (15×15)",
       "short_description": "Coloque pedras alternadamente num tabuleiro 15 por 15. A primeira linha de cinco ou mais vence. Tabuleiro cheio dá empate.",
       "game_logic_rules": "Coloque pedras alternadamente num tabuleiro 15 por 15. A primeira linha de cinco ou mais vence. Tabuleiro cheio dá empate.",
-      "game_ui_rules": "Toque num destino legal destacado ou use um botão. O tabuleiro se adapta à tela. Só a sua vez é interativa.",
+      "game_ui_rules": "Coloque pedras alternadamente num tabuleiro 15 por 15. A primeira linha de cinco ou mais vence. Tabuleiro cheio dá empate.",
       "tutorial_strings": {
         "Take turns placing stones on a 15 by 15 board. The first line of five or more wins. A full board is a draw.": "Coloque pedras alternadamente num tabuleiro 15 por 15. A primeira linha de cinco ou mais vence. Tabuleiro cheio dá empate."
       },
@@ -116,7 +116,7 @@
       "display_name": "五子棋 (15×15)",
       "short_description": "在15乘15棋盘轮流落子。先连成五子或更多者获胜。满盘则平局。",
       "game_logic_rules": "在15乘15棋盘轮流落子。先连成五子或更多者获胜。满盘则平局。",
-      "game_ui_rules": "点击高亮合法目标或操作按钮。棋盘适应屏幕。仅在自己的回合可操作。",
+      "game_ui_rules": "在15乘15棋盘轮流落子。先连成五子或更多者获胜。满盘则平局。",
       "tutorial_strings": {
         "Take turns placing stones on a 15 by 15 board. The first line of five or more wins. A full board is a draw.": "在15乘15棋盘轮流落子。先连成五子或更多者获胜。满盘则平局。"
       },
@@ -142,7 +142,7 @@
       "display_name": "गोमोकू (15×15)",
       "short_description": "15 गुणा 15 बोर्ड पर बारी से गोटियाँ रखें। पहले पाँच या अधिक की पंक्ति जीतती है। भरा बोर्ड बराबरी है।",
       "game_logic_rules": "15 गुणा 15 बोर्ड पर बारी से गोटियाँ रखें। पहले पाँच या अधिक की पंक्ति जीतती है। भरा बोर्ड बराबरी है।",
-      "game_ui_rules": "दिखाए वैध लक्ष्य या बटन दबाएँ। बोर्ड स्क्रीन के अनुसार ढलता है। केवल अपनी बारी में खेलें।",
+      "game_ui_rules": "15 गुणा 15 बोर्ड पर बारी से गोटियाँ रखें। पहले पाँच या अधिक की पंक्ति जीतती है। भरा बोर्ड बराबरी है।",
       "tutorial_strings": {
         "Take turns placing stones on a 15 by 15 board. The first line of five or more wins. A full board is a draw.": "15 गुणा 15 बोर्ड पर बारी से गोटियाँ रखें। पहले पाँच या अधिक की पंक्ति जीतती है। भरा बोर्ड बराबरी है।"
       },
@@ -168,7 +168,7 @@
       "display_name": "غوموكو (15×15)",
       "short_description": "تناوبوا وضع الحجارة على لوحة 15 في 15. أول خط من خمسة أو أكثر يفوز. اللوحة الممتلئة تعادل.",
       "game_logic_rules": "تناوبوا وضع الحجارة على لوحة 15 في 15. أول خط من خمسة أو أكثر يفوز. اللوحة الممتلئة تعادل.",
-      "game_ui_rules": "اضغط هدفًا قانونيًا مميزًا أو زر إجراء. تتكيف اللوحة مع الشاشة. التفاعل متاح في دورك فقط.",
+      "game_ui_rules": "تناوبوا وضع الحجارة على لوحة 15 في 15. أول خط من خمسة أو أكثر يفوز. اللوحة الممتلئة تعادل.",
       "tutorial_strings": {
         "Take turns placing stones on a 15 by 15 board. The first line of five or more wins. A full board is a draw.": "تناوبوا وضع الحجارة على لوحة 15 في 15. أول خط من خمسة أو أكثر يفوز. اللوحة الممتلئة تعادل."
       },

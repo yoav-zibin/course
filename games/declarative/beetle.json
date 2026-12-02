@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.",
-  "ui_instructions": "A responsive game table with a score strip, current round, visual playing area, and legal move buttons. The server owns all rules and hidden information.",
+  "ui_instructions": "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><main style=\"font:18px system-ui;max-width:48rem;margin:auto;padding:24px\"><h1>How to play</h1><p>Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.</p></main>",
     "text": "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins."
@@ -1194,7 +1194,7 @@
       "display_name": "Beetle",
       "short_description": "ابنِ خنفساء: 6 الجسم، 5 الرأس، 4 جناحان، 3 ست أرجل، 2 قرنان، 1 عينان. يلزم الجسم أولًا والرأس قبل العينين والقرنين. أول خنفساء كاملة تفوز.",
       "game_logic_rules": "ابنِ خنفساء: 6 الجسم، 5 الرأس، 4 جناحان، 3 ست أرجل، 2 قرنان، 1 عينان. يلزم الجسم أولًا والرأس قبل العينين والقرنين. أول خنفساء كاملة تفوز.",
-      "game_ui_rules": "طاولة متجاوبة تعرض النقاط والجولة ومنطقة اللعب وأزرار النقلات القانونية. يدير الخادم القواعد والمعلومات المخفية.",
+      "game_ui_rules": "ابنِ خنفساء: 6 الجسم، 5 الرأس، 4 جناحان، 3 ست أرجل، 2 قرنان، 1 عينان. يلزم الجسم أولًا والرأس قبل العينين والقرنين. أول خنفساء كاملة تفوز.",
       "tutorial_strings": {
         "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.": "ابنِ خنفساء: 6 الجسم، 5 الرأس، 4 جناحان، 3 ست أرجل، 2 قرنان، 1 عينان. يلزم الجسم أولًا والرأس قبل العينين والقرنين. أول خنفساء كاملة تفوز.",
         "How to play": "كيفية اللعب"
@@ -1238,7 +1238,7 @@
       "display_name": "Beetle",
       "short_description": "Baue einen Käfer: 6 Körper, 5 Kopf, 4 Flügel (zwei), 3 Beine (sechs), 2 Fühler (zwei), 1 Augen (zwei). Zuerst Körper, vor Augen und Fühlern der Kopf. Der erste vollständige Käfer gewinnt.",
       "game_logic_rules": "Baue einen Käfer: 6 Körper, 5 Kopf, 4 Flügel (zwei), 3 Beine (sechs), 2 Fühler (zwei), 1 Augen (zwei). Zuerst Körper, vor Augen und Fühlern der Kopf. Der erste vollständige Käfer gewinnt.",
-      "game_ui_rules": "Anpassbarer Spieltisch mit Punkten, Runde, Spielfeld und erlaubten Zügen. Der Server verwaltet Regeln und geheime Informationen.",
+      "game_ui_rules": "Baue einen Käfer: 6 Körper, 5 Kopf, 4 Flügel (zwei), 3 Beine (sechs), 2 Fühler (zwei), 1 Augen (zwei). Zuerst Körper, vor Augen und Fühlern der Kopf. Der erste vollständige Käfer gewinnt.",
       "tutorial_strings": {
         "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.": "Baue einen Käfer: 6 Körper, 5 Kopf, 4 Flügel (zwei), 3 Beine (sechs), 2 Fühler (zwei), 1 Augen (zwei). Zuerst Körper, vor Augen und Fühlern der Kopf. Der erste vollständige Käfer gewinnt.",
         "How to play": "Spielanleitung"
@@ -1282,7 +1282,7 @@
       "display_name": "Beetle",
       "short_description": "Construye un escarabajo: 6 cuerpo, 5 cabeza, 4 alas (dos), 3 patas (seis), 2 antenas (dos), 1 ojos (dos). Necesitas cuerpo antes de cualquier parte y cabeza antes de ojos o antenas. Gana el primero completo.",
       "game_logic_rules": "Construye un escarabajo: 6 cuerpo, 5 cabeza, 4 alas (dos), 3 patas (seis), 2 antenas (dos), 1 ojos (dos). Necesitas cuerpo antes de cualquier parte y cabeza antes de ojos o antenas. Gana el primero completo.",
-      "game_ui_rules": "Mesa adaptable con marcadores, ronda, área visual y botones de jugadas legales. El servidor controla las reglas y la información oculta.",
+      "game_ui_rules": "Construye un escarabajo: 6 cuerpo, 5 cabeza, 4 alas (dos), 3 patas (seis), 2 antenas (dos), 1 ojos (dos). Necesitas cuerpo antes de cualquier parte y cabeza antes de ojos o antenas. Gana el primero completo.",
       "tutorial_strings": {
         "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.": "Construye un escarabajo: 6 cuerpo, 5 cabeza, 4 alas (dos), 3 patas (seis), 2 antenas (dos), 1 ojos (dos). Necesitas cuerpo antes de cualquier parte y cabeza antes de ojos o antenas. Gana el primero completo.",
         "How to play": "Cómo jugar"
@@ -1326,7 +1326,7 @@
       "display_name": "Beetle",
       "short_description": "Construisez un scarabée : 6 corps, 5 tête, 4 ailes (deux), 3 pattes (six), 2 antennes (deux), 1 yeux (deux). Corps obligatoire avant le reste, tête avant yeux ou antennes. Le premier complet gagne.",
       "game_logic_rules": "Construisez un scarabée : 6 corps, 5 tête, 4 ailes (deux), 3 pattes (six), 2 antennes (deux), 1 yeux (deux). Corps obligatoire avant le reste, tête avant yeux ou antennes. Le premier complet gagne.",
-      "game_ui_rules": "Table adaptative avec scores, manche, zone de jeu et boutons de coups légaux. Le serveur contrôle les règles et les informations cachées.",
+      "game_ui_rules": "Construisez un scarabée : 6 corps, 5 tête, 4 ailes (deux), 3 pattes (six), 2 antennes (deux), 1 yeux (deux). Corps obligatoire avant le reste, tête avant yeux ou antennes. Le premier complet gagne.",
       "tutorial_strings": {
         "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.": "Construisez un scarabée : 6 corps, 5 tête, 4 ailes (deux), 3 pattes (six), 2 antennes (deux), 1 yeux (deux). Corps obligatoire avant le reste, tête avant yeux ou antennes. Le premier complet gagne.",
         "How to play": "Comment jouer"
@@ -1370,7 +1370,7 @@
       "display_name": "Beetle",
       "short_description": "हर बारी पासा फेंकें: 6 शरीर, 5 सिर, 4 दो पंख, 3 छह पैर, 2 दो एंटीना, 1 दो आँखें। पहले शरीर चाहिए; आँखों और एंटीना से पहले सिर चाहिए। पूरा भृंग बनाने वाला जीतता है।",
       "game_logic_rules": "हर बारी पासा फेंकें: 6 शरीर, 5 सिर, 4 दो पंख, 3 छह पैर, 2 दो एंटीना, 1 दो आँखें। पहले शरीर चाहिए; आँखों और एंटीना से पहले सिर चाहिए। पूरा भृंग बनाने वाला जीतता है।",
-      "game_ui_rules": "अनुकूलनीय खेल मेज़ में स्कोर, दौर, दृश्य क्षेत्र और वैध चालों के बटन हैं। सर्वर नियम और छिपी जानकारी संभालता है।",
+      "game_ui_rules": "हर बारी पासा फेंकें: 6 शरीर, 5 सिर, 4 दो पंख, 3 छह पैर, 2 दो एंटीना, 1 दो आँखें। पहले शरीर चाहिए; आँखों और एंटीना से पहले सिर चाहिए। पूरा भृंग बनाने वाला जीतता है।",
       "tutorial_strings": {
         "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.": "हर बारी पासा फेंकें: 6 शरीर, 5 सिर, 4 दो पंख, 3 छह पैर, 2 दो एंटीना, 1 दो आँखें। पहले शरीर चाहिए; आँखों और एंटीना से पहले सिर चाहिए। पूरा भृंग बनाने वाला जीतता है।",
         "How to play": "कैसे खेलें"
@@ -1414,7 +1414,7 @@
       "display_name": "Beetle",
       "short_description": "Monte um besouro: 6 corpo, 5 cabeça, 4 asas (duas), 3 pernas (seis), 2 antenas (duas), 1 olhos (dois). O corpo vem antes de tudo e a cabeça antes de olhos ou antenas. O primeiro completo vence.",
       "game_logic_rules": "Monte um besouro: 6 corpo, 5 cabeça, 4 asas (duas), 3 pernas (seis), 2 antenas (duas), 1 olhos (dois). O corpo vem antes de tudo e a cabeça antes de olhos ou antenas. O primeiro completo vence.",
-      "game_ui_rules": "Mesa responsiva com placar, rodada, área visual e botões de jogadas válidas. O servidor controla regras e informações ocultas.",
+      "game_ui_rules": "Monte um besouro: 6 corpo, 5 cabeça, 4 asas (duas), 3 pernas (seis), 2 antenas (duas), 1 olhos (dois). O corpo vem antes de tudo e a cabeça antes de olhos ou antenas. O primeiro completo vence.",
       "tutorial_strings": {
         "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.": "Monte um besouro: 6 corpo, 5 cabeça, 4 asas (duas), 3 pernas (seis), 2 antenas (duas), 1 olhos (dois). O corpo vem antes de tudo e a cabeça antes de olhos ou antenas. O primeiro completo vence.",
         "How to play": "Como jogar"
@@ -1458,7 +1458,7 @@
       "display_name": "Beetle",
       "short_description": "每回合掷一颗骰子组装甲虫：6身体、5头、4两片翅、3六条腿、2两根触角、1两只眼。必须先有身体；眼和触角还需先有头。最先完整组装者获胜。",
       "game_logic_rules": "每回合掷一颗骰子组装甲虫：6身体、5头、4两片翅、3六条腿、2两根触角、1两只眼。必须先有身体；眼和触角还需先有头。最先完整组装者获胜。",
-      "game_ui_rules": "自适应游戏桌显示分数、回合、游戏区和合法行动按钮。服务器管理所有规则及隐藏信息。",
+      "game_ui_rules": "每回合掷一颗骰子组装甲虫：6身体、5头、4两片翅、3六条腿、2两根触角、1两只眼。必须先有身体；眼和触角还需先有头。最先完整组装者获胜。",
       "tutorial_strings": {
         "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.": "每回合掷一颗骰子组装甲虫：6身体、5头、4两片翅、3六条腿、2两根触角、1两只眼。必须先有身体；眼和触角还需先有头。最先完整组装者获胜。",
         "How to play": "玩法"

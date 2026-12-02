@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Play one deal of this French trick-and-draw game. Aces rank above tens, then kings, queens and jacks. Highest trump or highest card of the led suit wins the trick. The winner draws first. Most card points wins.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play one deal of this French trick-and-draw game. Aces rank above tens, then kings, queens and jacks. Highest trump or highest card of the led suit wins the trick. The winner draws first. Most card points wins.</p>",
     "text": "Play one deal of this French trick-and-draw game. Aces rank above tens, then kings, queens and jacks. Highest trump or highest card of the led suit wins the trick. The winner draws first. Most card points wins."
@@ -1023,7 +1023,7 @@
       "display_name": "Brusquembille",
       "short_description": "العب جولة فرنسية بالسحب واللفات. الآس أعلى من العشرة ثم الملك والملكة والولد. يفوز أعلى حكم أو أعلى بطاقة من النوع المفتوح. يسحب الفائز أولاً. تفوز أعلى نقاط.",
       "game_logic_rules": "العب جولة فرنسية بالسحب واللفات. الآس أعلى من العشرة ثم الملك والملكة والولد. يفوز أعلى حكم أو أعلى بطاقة من النوع المفتوح. يسحب الفائز أولاً. تفوز أعلى نقاط.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Play one deal of this French trick-and-draw game. Aces rank above tens, then kings, queens and jacks. Highest trump or highest card of the led suit wins the trick. The winner draws first. Most card points wins.": "العب جولة فرنسية بالسحب واللفات. الآس أعلى من العشرة ثم الملك والملكة والولد. يفوز أعلى حكم أو أعلى بطاقة من النوع المفتوح. يسحب الفائز أولاً. تفوز أعلى نقاط."
       },
@@ -1049,7 +1049,7 @@
       "display_name": "Brusquembille",
       "short_description": "Spiele eine französische Stichrunde mit Nachziehen. Ass vor Zehn, dann König, Dame und Bube. Höchster Trumpf oder höchste Karte der ausgespielten Farbe gewinnt. Der Stichgewinner zieht zuerst. Die meisten Punkte gewinnen.",
       "game_logic_rules": "Spiele eine französische Stichrunde mit Nachziehen. Ass vor Zehn, dann König, Dame und Bube. Höchster Trumpf oder höchste Karte der ausgespielten Farbe gewinnt. Der Stichgewinner zieht zuerst. Die meisten Punkte gewinnen.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Play one deal of this French trick-and-draw game. Aces rank above tens, then kings, queens and jacks. Highest trump or highest card of the led suit wins the trick. The winner draws first. Most card points wins.": "Spiele eine französische Stichrunde mit Nachziehen. Ass vor Zehn, dann König, Dame und Bube. Höchster Trumpf oder höchste Karte der ausgespielten Farbe gewinnt. Der Stichgewinner zieht zuerst. Die meisten Punkte gewinnen."
       },
@@ -1075,7 +1075,7 @@
       "display_name": "Brusquembille",
       "short_description": "Juega una mano francesa de bazas y robo. El as supera al diez, luego rey, dama y jota. Gana el mayor triunfo o la carta más alta del palo inicial. Quien gana roba primero. Gana el mayor total.",
       "game_logic_rules": "Juega una mano francesa de bazas y robo. El as supera al diez, luego rey, dama y jota. Gana el mayor triunfo o la carta más alta del palo inicial. Quien gana roba primero. Gana el mayor total.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Play one deal of this French trick-and-draw game. Aces rank above tens, then kings, queens and jacks. Highest trump or highest card of the led suit wins the trick. The winner draws first. Most card points wins.": "Juega una mano francesa de bazas y robo. El as supera al diez, luego rey, dama y jota. Gana el mayor triunfo o la carta más alta del palo inicial. Quien gana roba primero. Gana el mayor total."
       },
@@ -1101,7 +1101,7 @@
       "display_name": "Brusquembille",
       "short_description": "Jouez une donne française de plis avec pioche. As puis dix, roi, dame et valet. Le meilleur atout ou la plus forte carte de la couleur demandée gagne. Le gagnant pioche d’abord. Le plus de points gagne.",
       "game_logic_rules": "Jouez une donne française de plis avec pioche. As puis dix, roi, dame et valet. Le meilleur atout ou la plus forte carte de la couleur demandée gagne. Le gagnant pioche d’abord. Le plus de points gagne.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Play one deal of this French trick-and-draw game. Aces rank above tens, then kings, queens and jacks. Highest trump or highest card of the led suit wins the trick. The winner draws first. Most card points wins.": "Jouez une donne française de plis avec pioche. As puis dix, roi, dame et valet. Le meilleur atout ou la plus forte carte de la couleur demandée gagne. Le gagnant pioche d’abord. Le plus de points gagne."
       },
@@ -1127,7 +1127,7 @@
       "display_name": "Brusquembille",
       "short_description": "फ्रांसीसी चाल और ड्रॉ का एक दौर खेलें। इक्का सबसे ऊपर, फिर दस, राजा, रानी और गुलाम। सबसे बड़ा तुरुप या चले सूट का बड़ा पत्ता जीतता है। विजेता पहले पत्ता खींचता है। सबसे अधिक अंक जीतते हैं।",
       "game_logic_rules": "फ्रांसीसी चाल और ड्रॉ का एक दौर खेलें। इक्का सबसे ऊपर, फिर दस, राजा, रानी और गुलाम। सबसे बड़ा तुरुप या चले सूट का बड़ा पत्ता जीतता है। विजेता पहले पत्ता खींचता है। सबसे अधिक अंक जीतते हैं।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Play one deal of this French trick-and-draw game. Aces rank above tens, then kings, queens and jacks. Highest trump or highest card of the led suit wins the trick. The winner draws first. Most card points wins.": "फ्रांसीसी चाल और ड्रॉ का एक दौर खेलें। इक्का सबसे ऊपर, फिर दस, राजा, रानी और गुलाम। सबसे बड़ा तुरुप या चले सूट का बड़ा पत्ता जीतता है। विजेता पहले पत्ता खींचता है। सबसे अधिक अंक जीतते हैं।"
       },
@@ -1153,7 +1153,7 @@
       "display_name": "Brusquembille",
       "short_description": "Joga uma mão francesa com vazas e compra. Ás acima do dez, depois rei, dama e valete. Ganha o maior trunfo ou a maior carta do naipe inicial. O vencedor compra primeiro. Vence o maior total.",
       "game_logic_rules": "Joga uma mão francesa com vazas e compra. Ás acima do dez, depois rei, dama e valete. Ganha o maior trunfo ou a maior carta do naipe inicial. O vencedor compra primeiro. Vence o maior total.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Play one deal of this French trick-and-draw game. Aces rank above tens, then kings, queens and jacks. Highest trump or highest card of the led suit wins the trick. The winner draws first. Most card points wins.": "Joga uma mão francesa com vazas e compra. Ás acima do dez, depois rei, dama e valete. Ganha o maior trunfo ou a maior carta do naipe inicial. O vencedor compra primeiro. Vence o maior total."
       },
@@ -1179,7 +1179,7 @@
       "display_name": "Brusquembille",
       "short_description": "打法国抓牌赢墩游戏的一局。A 最大，其次 10、K、Q、J。最高主牌或领出花色的最高牌赢墩。赢墩者先摸牌。牌分最高者获胜。",
       "game_logic_rules": "打法国抓牌赢墩游戏的一局。A 最大，其次 10、K、Q、J。最高主牌或领出花色的最高牌赢墩。赢墩者先摸牌。牌分最高者获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Play one deal of this French trick-and-draw game. Aces rank above tens, then kings, queens and jacks. Highest trump or highest card of the led suit wins the trick. The winner draws first. Most card points wins.": "打法国抓牌赢墩游戏的一局。A 最大，其次 10、K、Q、J。最高主牌或领出花色的最高牌赢墩。赢墩者先摸牌。牌分最高者获胜。"
       },

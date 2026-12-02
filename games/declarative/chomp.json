@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "The bar is a 5 by 7 grid of chocolate squares, and the top-left square is poisoned. On your turn, choose any remaining square except the poisoned one and bite: that square and every square below it or to its right is eaten. The poisoned square itself can never be chosen, so the game ends when only it remains — and whoever made that last bite wins, because the opponent would be forced to eat the poison.",
-  "ui_instructions": "The bar of chocolate is drawn as shaded squares, with the poisoned square marked by a skull at the top left. On your turn, tap the square of chocolate you want to bite from; that square and every square below and to the right of it are eaten. The status line names whose turn it is or who won. Keep it readable on phones, tablets and laptops, in both orientations.",
+  "ui_instructions": "The bar of chocolate is drawn as shaded squares, with the poisoned square marked by a skull at the top left. On your turn, tap the square of chocolate you want to bite from; that square and every square below and to the right of it are eaten.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Leave the last safe bite for them to refuse.</p>",
     "text": "Leave the last safe bite for them to refuse."
@@ -1920,7 +1920,7 @@
       "display_name": "تشومب",
       "short_description": "تشومب: اقضم مستطيلات من لوح شوكولاتة — من يترك المربع المسموم وحده يفوز.",
       "game_logic_rules": "اللوح شبكة 5 في 7 من مربعات الشوكولاتة، والمربع العلوي الأيسر مسموم. في دورك، اختر أي مربع متبقٍّ عدا المسموم واقضم: يُؤكل ذلك المربع وكل مربع أسفله أو إلى يمينه. والمربع المسموم نفسه لا يمكن اختياره أبداً، لذا تنتهي المباراة حين لا يبقى سواه — ومن قام بتلك القضمة الأخيرة يفوز، لأن الخصم سيُجبَر على أكل السم.",
-      "game_ui_rules": "يُرسم لوح الشوكولاتة كمربعات مظللة، والخانة المسمومة موسومة بجمجمة في الأعلى إلى اليسار. في دورك، المس خانة الشوكولاتة التي تريد القضم منها؛ فتؤكل تلك الخانة وكل الخانات أسفلها وإلى يمينها. يذكر سطر الحالة صاحب الدور أو الفائز. اجعله مقروءًا على الهواتف والأجهزة اللوحية والمحمولة في كلا الاتجاهين.",
+      "game_ui_rules": "يُرسم لوح الشوكولاتة كمربعات مظللة، والخانة المسمومة موسومة بجمجمة في الأعلى إلى اليسار. في دورك، المس خانة الشوكولاتة التي تريد القضم منها؛ فتؤكل تلك الخانة وكل الخانات أسفلها وإلى يمينها.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Leave the last safe bite for them to refuse.": "اترك القضمة الآمنة الأخيرة ليرفضوها."
@@ -1944,7 +1944,7 @@
       "display_name": "Chomp",
       "short_description": "Chomp: Beiße Rechtecke aus einer Schokoladentafel — wer nur das vergiftete Feld übrig lässt, gewinnt.",
       "game_logic_rules": "Die Tafel ist ein Gitter von 5 mal 7 Schokoladenfeldern, und das Feld oben links ist vergiftet. Wähle in deinem Zug ein beliebiges verbliebenes Feld außer dem vergifteten und beiße zu: Dieses Feld und alle Felder darunter oder rechts davon werden gegessen. Das vergiftete Feld selbst kann nie gewählt werden, also endet die Partie, wenn nur es übrig ist — und wer den letzten Biss tat, gewinnt, weil der Gegner das Gift essen müsste.",
-      "game_ui_rules": "Die Schokoladentafel ist als schattierte Felder gezeichnet, das vergiftete Feld oben links mit einem Totenkopf markiert. Tippe in deinem Zug auf das Feld, von dem du abbeißen willst; dieses Feld und alle Felder darunter und rechts davon werden gegessen. Die Statuszeile nennt, wer dran ist oder gewonnen hat. Auf Telefonen, Tablets und Laptops in beiden Ausrichtungen gut lesbar.",
+      "game_ui_rules": "Die Schokoladentafel ist als schattierte Felder gezeichnet, das vergiftete Feld oben links mit einem Totenkopf markiert. Tippe in deinem Zug auf das Feld, von dem du abbeißen willst; dieses Feld und alle Felder darunter und rechts davon werden gegessen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Leave the last safe bite for them to refuse.": "Lass den letzten sicheren Bissen für ihre Ablehnung."
@@ -1968,7 +1968,7 @@
       "display_name": "Chomp",
       "short_description": "Chomp: muerde rectángulos de una tableta de chocolate — quien deje solo el cuadrado envenenado gana.",
       "game_logic_rules": "La tableta es una cuadrícula de 5 por 7 cuadrados de chocolate, y el cuadrado superior izquierdo está envenenado. En tu turno, elige cualquier cuadrado restante excepto el envenenado y muerde: ese cuadrado y todos los que estén debajo o a su derecha se comen. El cuadrado envenenado nunca puede elegirse, así que la partida termina cuando solo queda él — y quien dio ese último mordisco gana, porque el rival se vería obligado a comer el veneno.",
-      "game_ui_rules": "La tableta de chocolate se dibuja con casillas sombreadas, con la casilla envenenada marcada por una calavera arriba a la izquierda. En tu turno, toca la casilla de chocolate desde la que quieres morder; esa casilla y todas las de abajo y a la derecha se comen. La línea de estado indica de quién es el turno o quién ganó. Debe leerse bien en teléfonos, tabletas y portátiles, en ambas orientaciones.",
+      "game_ui_rules": "La tableta de chocolate se dibuja con casillas sombreadas, con la casilla envenenada marcada por una calavera arriba a la izquierda. En tu turno, toca la casilla de chocolate desde la que quieres morder; esa casilla y todas las de abajo y a la derecha se comen.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Leave the last safe bite for them to refuse.": "Deja el último bocado seguro para que ellos lo rechacen."
@@ -1992,7 +1992,7 @@
       "display_name": "Chomp",
       "short_description": "Chomp : mordez des rectangles dans une tablette de chocolat — qui ne laisse que le carré empoisonné gagne.",
       "game_logic_rules": "La tablette est une grille de 5 sur 7 carrés de chocolat, et le carré en haut à gauche est empoisonné. À votre tour, choisissez n'importe quel carré restant sauf l'empoisonné et mordez : ce carré et tous ceux en dessous ou à sa droite sont mangés. Le carré empoisonné ne peut jamais être choisi, donc la partie se termine quand il ne reste que lui — et l'auteur de cette dernière bouchée gagne, car l'adversaire serait forcé de manger le poison.",
-      "game_ui_rules": "La tablette de chocolat est dessinée en cases ombrées, avec la case empoisonnée marquée d'un crâne en haut à gauche. À votre tour, touchez la case de chocolat à partir de laquelle vous voulez mordre ; cette case et toutes celles en dessous et à droite sont mangées. La ligne de statut indique à qui le tour ou qui a gagné. Restez lisible sur téléphones, tablettes et portables, dans les deux orientations.",
+      "game_ui_rules": "La tablette de chocolat est dessinée en cases ombrées, avec la case empoisonnée marquée d'un crâne en haut à gauche. À votre tour, touchez la case de chocolat à partir de laquelle vous voulez mordre ; cette case et toutes celles en dessous et à droite sont mangées.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Leave the last safe bite for them to refuse.": "Laissez la dernière bouchée sûre à leur refus."
@@ -2016,7 +2016,7 @@
       "display_name": "चॉम्प",
       "short_description": "चॉम्प: चॉकलेट बार से आयत काटें — जो केवल ज़हरीला खाना छोड़े, वह जीते।",
       "game_logic_rules": "बार 5 गुणा 7 चॉकलेट खानों की ग्रिड है, और ऊपर-बाएँ वाला खाना ज़हरीला है। अपनी बारी पर, ज़हरीले के सिवा कोई भी बचा खाना चुनकर काटें: वह खाना और उसके नीचे या दाईं ओर के सभी खाने खाए जाते हैं। ज़हरीला खाना कभी चुना नहीं जा सकता, इसलिए खेल तब समाप्त होता है जब केवल वही बचे — और वह आखिरी काटने वाला जीतता है, क्योंकि प्रतिद्वंद्वी को ज़हर खाना पड़ेगा।",
-      "game_ui_rules": "चॉकलेट की पट्टी छायांकित घरों के रूप में बनी है, ऊपर बाईं ओर ज़हरीला घर खोपड़ी से चिह्नित है। अपनी बारी में, उस चॉकलेट घर को छूएँ जहाँ से आप काटना चाहते हैं; वह घर और उसके नीचे तथा दाईं ओर के सभी घर खा लिए जाते हैं। स्थिति पंक्ति बताती है कि किसकी बारी है या कौन जीता। फ़ोन, टैबलेट और लैपटॉप पर, दोनों दिशाओं में, पढ़ने योग्य रखें।",
+      "game_ui_rules": "चॉकलेट की पट्टी छायांकित घरों के रूप में बनी है, ऊपर बाईं ओर ज़हरीला घर खोपड़ी से चिह्नित है। अपनी बारी में, उस चॉकलेट घर को छूएँ जहाँ से आप काटना चाहते हैं; वह घर और उसके नीचे तथा दाईं ओर के सभी घर खा लिए जाते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Leave the last safe bite for them to refuse.": "आखिरी सुरक्षित काट उन्हें इनकार के लिए छोड़ें।"
@@ -2040,7 +2040,7 @@
       "display_name": "Chomp",
       "short_description": "Chomp: morda retângulos de uma barra de chocolate — quem deixar apenas o quadrado envenenado vence.",
       "game_logic_rules": "A barra é uma grelha de 5 por 7 quadrados de chocolate, e o quadrado do canto superior esquerdo está envenenado. Na sua vez, escolha qualquer quadrado restante exceto o envenenado e morda: esse quadrado e todos os abaixo ou à sua direita são comidos. O quadrado envenenado nunca pode ser escolhido, por isso o jogo termina quando só ele resta — e quem deu essa última dentada vence, porque o adversário seria forçado a comer o veneno.",
-      "game_ui_rules": "A barra de chocolate é desenhada com casas sombreadas, com a casa envenenada marcada por uma caveira no canto superior esquerdo. Na sua vez, toque na casa de chocolate a partir da qual quer morder; essa casa e todas as abaixo e à direita dela são comidas. A linha de status indica de quem é a vez ou quem venceu. Legível em telefones, tablets e laptops, nas duas orientações.",
+      "game_ui_rules": "A barra de chocolate é desenhada com casas sombreadas, com a casa envenenada marcada por uma caveira no canto superior esquerdo. Na sua vez, toque na casa de chocolate a partir da qual quer morder; essa casa e todas as abaixo e à direita dela são comidas.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Leave the last safe bite for them to refuse.": "Deixe a última dentada segura para eles recusarem."
@@ -2064,7 +2064,7 @@
       "display_name": "咬巧克力",
       "short_description": "咬巧克力：从巧克力板上咬出矩形——谁只留下那块有毒的方格，谁就赢。",
       "game_logic_rules": "巧克力板是 5×7 的方格，左上角那一格有毒。轮到你时，选除有毒格外的任意剩余格咬下：该格以及它下方和右方的所有格子都被吃掉。有毒格本身永远不能选，所以当只剩它时游戏结束——咬下最后一口的人获胜，因为对方将被迫吃下毒药。",
-      "game_ui_rules": "巧克力板画成阴影格子,左上角的毒格标有骷髅。轮到你时,点击你想咬下的巧克力格;该格及其下方和右方的所有格子都会被吃掉。状态行显示轮到谁或谁获胜。在手机、平板和笔记本上、两种方向都要清晰可读。",
+      "game_ui_rules": "巧克力板画成阴影格子,左上角的毒格标有骷髅。轮到你时,点击你想咬下的巧克力格;该格及其下方和右方的所有格子都会被吃掉。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Leave the last safe bite for them to refuse.": "把最后一口安全的巧克力留到无可拒绝。"

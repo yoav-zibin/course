@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Partners sit opposite. The forehand (left of the dealer) names the trump suit and leads. In the trump suit the Jack (Buur) is highest and the Nine (Nell) second, then ace, ten, king, queen, eight, seven, six; plain suits run ace, ten, king, queen, jack, nine, eight, seven, six. Points: trump Jack 20, trump Nine 14, aces 11, tens 10, kings 4, queens 3, plain Jacks 2, and 5 for the last trick (157 in all). Nine tricks are played; the side with more points wins.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it. Use the suit buttons to choose trump.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Save the Buur and the Nell: in trump they beat every ace.</p>",
     "text": "Save the Buur and the Nell: in trump they beat every ace."
@@ -2087,7 +2087,7 @@
       "display_name": "الياس",
       "short_description": "الياس هي لعبة الورق الوطنية السويسرية؛ وولد الحكم (بور) وتسعة الحكم (نيل) يسيطران على أكلاتها.",
       "game_logic_rules": "يجلس الشريكان متقابلين. اليد الأمامية (يسار الموزع) تسمي لون الحكم وتبدأ. في لون الحكم الولد (بور) هو الأعلى والتسعة (نيل) الثانية، ثم الآس والعشرة والملك والملكة والثمانية والسبعة والستة؛ والألوان العادية تسير آس، عشرة، ملك، ملكة، ولد، تسعة، ثمانية، سبعة، ستة. النقاط: ولد الحكم 20، تسعة الحكم 14، الآس 11، العشرة 10، الملك 4، الملكة 3، أولاد الألوان العادية 2، و5 للأكلة الأخيرة (157 في المجموع). تُلعب تسع أكلات؛ والجانب صاحب النقاط الأكثر يفوز.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم أزرار الألوان لاختيار الحكم.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Save the Buur and the Nell: in trump they beat every ace.": "احتفظ بالبور والنيل: ففي الحكم يهزمان كل آس."
@@ -2116,7 +2116,7 @@
       "display_name": "Jass",
       "short_description": "Jass ist das Schweizer Nationalkartenspiel; der Trumpf-Bauer (Buur) und der Trumpf-Neuner (Nell) beherrschen seine Stiche.",
       "game_logic_rules": "Partner sitzen gegenüber. Die Vorhand (links vom Geber) benennt die Trumpffarbe und spielt aus. In der Trumpffarbe ist der Bube (Buur) der höchste und der Neuner (Nell) der zweite, dann Ass, Zehn, König, Dame, Acht, Sieben, Sechs; einfache Farben laufen Ass, Zehn, König, Dame, Bube, Neun, Acht, Sieben, Sechs. Punkte: Trumpf-Bube 20, Trumpf-Neuner 14, Asse 11, Zehnen 10, Könige 4, Damen 3, einfache Buben 2 und 5 für den letzten Stich (157 insgesamt). Neun Stiche werden gespielt; die Seite mit mehr Punkten gewinnt.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Wähle Trumpf mit den Farbtasten.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Save the Buur and the Nell: in trump they beat every ace.": "Spare den Buur und den Nell: Im Trumpf schlagen sie jedes Ass."
@@ -2145,7 +2145,7 @@
       "display_name": "Jass",
       "short_description": "Jass es el juego de cartas nacional de Suiza; la J de triunfo (Buur) y el nueve de triunfo (Nell) mandan en sus bazas.",
       "game_logic_rules": "Las parejas se sientan enfrente. La mano (a la izquierda del repartidor) nombra el palo de triunfo y sale. En el palo de triunfo la J (Buur) es la mayor y el nueve (Nell) el segundo, luego as, diez, rey, reina, ocho, siete, seis; los palos llanos van as, diez, rey, reina, jota, nueve, ocho, siete, seis. Puntos: J de triunfo 20, nueve de triunfo 14, ases 11, dieces 10, reyes 4, reinas 3, jotas llanas 2, y 5 por la última baza (157 en total). Se juegan nueve bazas; el bando con más puntos gana.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones de palo para elegir el triunfo.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Save the Buur and the Nell: in trump they beat every ace.": "Guarda el Buur y el Nell: en triunfo vencen a todos los ases."
@@ -2174,7 +2174,7 @@
       "display_name": "Jass",
       "short_description": "Le Jass est le jeu de cartes national suisse ; le valet d'atout (Buur) et le neuf d'atout (Nell) règnent sur ses levées.",
       "game_logic_rules": "Les partenaires se font face. Le joueur en main (à gauche du donneur) nomme l'atout et entame. À l'atout, le valet (Buur) est le plus fort et le neuf (Nell) le deuxième, puis as, dix, roi, dame, huit, sept, six ; les couleurs simples vont as, dix, roi, dame, valet, neuf, huit, sept, six. Points : valet d'atout 20, neuf d'atout 14, as 11, dix 10, rois 4, dames 3, valets simples 2, et 5 pour la dernière levée (157 en tout). Neuf levées sont jouées ; le camp avec le plus de points gagne.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Choisissez l’atout à l’aide des boutons de couleur.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Save the Buur and the Nell: in trump they beat every ace.": "Gardez le Buur et le Nell : à l'atout ils battent tous les as."
@@ -2203,7 +2203,7 @@
       "display_name": "यास",
       "short_description": "यास स्विट्ज़रलैंड का राष्ट्रीय ताश खेल है; तुरुप का जैक (बूर) और तुरुप का नौ (नेल) इसके हाथों पर राज करते हैं।",
       "game_logic_rules": "साझेदार आमने-सामने बैठते हैं। फोरहैंड (डीलर के बाईं ओर) तुरुप का रंग नाम देता है और शुरुआत करता है। तुरुप रंग में जैक (बूर) सबसे बड़ा और नौ (नेल) दूसरा है, फिर A, 10, राजा, रानी, 8, 7, 6; सामान्य रंग A, 10, राजा, रानी, जैक, 9, 8, 7, 6 चलते हैं। अंक: तुरुप जैक 20, तुरुप नौ 14, A 11, 10 10, राजा 4, रानी 3, सामान्य जैक 2, और अंतिम चाल के 5 (कुल 157)। नौ चालें खेली जाती हैं; अधिक अंकों वाला दल जीतता है।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। तुरुप चुनने के लिए रंग वाले बटन दबाएँ।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Save the Buur and the Nell: in trump they beat every ace.": "बूर और नेल को बचाकर रखें: तुरुप में वे हर A को हराते हैं।"
@@ -2232,7 +2232,7 @@
       "display_name": "Jass",
       "short_description": "Jass é o jogo de cartas nacional da Suíça; o valete de trunfo (Buur) e o nove de trunfo (Nell) dominam as suas vazas.",
       "game_logic_rules": "Os parceiros sentam-se em frente. A mão (à esquerda do dador) nomeia o naipe de trunfo e sai. No naipe de trunfo o valete (Buur) é o maior e o nove (Nell) o segundo, depois ás, dez, rei, dama, oito, sete, seis; os naipes simples vão ás, dez, rei, dama, valete, nove, oito, sete, seis. Pontos: valete de trunfo 20, nove de trunfo 14, ases 11, dez 10, reis 4, damas 3, valetes simples 2, e 5 pela última vaza (157 no total). Jogam-se nove vazas; o lado com mais pontos vence.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões de naipe para escolher o trunfo.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Save the Buur and the Nell: in trump they beat every ace.": "Guarde o Buur e o Nell: no trunfo eles vencem todos os ases."
@@ -2261,7 +2261,7 @@
       "display_name": "亚斯",
       "short_description": "亚斯是瑞士的国民纸牌游戏;主牌 J(Buur)和主牌 9(Nell)统治着每一墩。",
       "game_logic_rules": "搭档对面而坐。前手(庄家左手)指定主牌花色并领出。在主牌花色中,J(Buur)最大,9(Nell)第二,其后为 A、10、K、Q、8、7、6;普通花色为 A、10、K、Q、J、9、8、7、6。分值:主牌 J 20 分,主牌 9 14 分,A 11 分,10 10 分,K 4 分,Q 3 分,普通 J 2 分,最后一墩 5 分(共 157 分)。共打九墩;得分多的一方获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。用花色按钮选择主牌花色。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Save the Buur and the Nell: in trump they beat every ace.": "留住 Buur 和 Nell:在主牌中它们大过每一张 A。"

@@ -12,10 +12,10 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "2 to 4 players. 9 items in 3 colours lie on the table, each worth 1 to 4 points. Players take turns taking one item until all are taken. Your score is the total of your items plus 5 bonus points for each colour you hold completely (3 items). The highest score wins; ties share the win. Any other move is rejected.",
-  "ui_instructions": "A single responsive page that works in portrait and landscape on phones, tablets and laptops. A title and a status line at the top say whose turn it is and what to do. The board, cards, dice and other game parts are shown as panels made of large tiles; hidden information is shown as a question mark and each player only ever sees their own secrets. When it is your turn every legal move is either a highlighted tile you can tap or a button in the actions area, so you can only choose legal moves. A side list shows every player with their score, and the player to move is underlined. All tap targets are at least 30 by 30 CSS pixels, text is high contrast, and nothing relies on colour alone because every tile also carries text.",
+  "ui_instructions": "2 to 4 players. 9 items in 3 colours lie on the table, each worth 1 to 4 points. Players take turns taking one item until all are taken. Your score is the total of your items plus 5 bonus points for each colour you hold completely (3 items). The highest score wins; ties share the win. Any other move is rejected.",
   "tutorial": {
-    "html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{font-family:Inter,system-ui,sans-serif;margin:0;padding:16px;background:#f3f6f9;color:#16202a;line-height:1.5;max-width:640px}h1{font-size:22px}p{font-size:16px}</style></head><body><h1>How to play</h1><p>A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.</p><p>When it is your turn, tap a highlighted item or one of the buttons to make your move.</p><p>The match ends automatically and the winner is shown at the top.</p></body></html>",
-    "text": "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points. When it is your turn, tap a highlighted item or one of the buttons to make your move. The match ends automatically and the winner is shown at the top."
+    "text": "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.",
+    "html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{font-family:Inter,system-ui,sans-serif;margin:0;padding:16px;background:#f3f6f9;color:#16202a;line-height:1.5;max-width:640px}h1{font-size:22px}p{font-size:16px}</style></head><body><h1>How to play</h1><p>A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.</p></body></html>"
   },
   "images": [
     {
@@ -2881,12 +2881,10 @@
       "display_name": "Take It Easy",
       "short_description": "نسخة اختيار من Take It Easy: خذ العناصر بالتناوب وأكمل مجموعات الألوان لتنال نقاط مكافأة.",
       "game_logic_rules": "2 to 4 لاعبين. على الطاولة 9 عنصرًا بـ 3 ألوان، قيمة كل منها من 1 إلى 4 نقاط. يتناوب اللاعبون على أخذ عنصر واحد حتى تنتهي العناصر. نتيجتك هي مجموع عناصرك مضافًا إليه 5 نقاط مكافأة عن كل لون تملكه كاملًا (3 عناصر). تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز. تُرفض أي حركة أخرى.",
-      "game_ui_rules": "صفحة واحدة متجاوبة تعمل في الوضعين الرأسي والأفقي على الهواتف والأجهزة اللوحية والحواسيب المحمولة. يوضح العنوان وسطر الحالة في الأعلى صاحب الدور وما يجب فعله. تُعرض اللوحة والبطاقات والنرد وبقية أجزاء اللعبة في لوحات من بلاطات كبيرة؛ وتظهر المعلومات المخفية كعلامة استفهام، ولا يرى كل لاعب إلا أسراره. عندما يحين دورك تكون كل حركة قانونية إما بلاطة محددة يمكنك لمسها أو زرًا في منطقة الإجراءات، لذا لا يمكنك اختيار إلا الحركات القانونية. تعرض قائمة جانبية كل لاعب مع نتيجته وتضع خطًا تحت اللاعب صاحب الدور. جميع مناطق اللمس لا تقل عن 30 × 30 بكسل CSS، والنص عالي التباين، ولا شيء يعتمد على اللون وحده لأن كل بلاطة تحمل نصًا أيضًا.",
+      "game_ui_rules": "2 to 4 لاعبين. على الطاولة 9 عنصرًا بـ 3 ألوان، قيمة كل منها من 1 إلى 4 نقاط. يتناوب اللاعبون على أخذ عنصر واحد حتى تنتهي العناصر. نتيجتك هي مجموع عناصرك مضافًا إليه 5 نقاط مكافأة عن كل لون تملكه كاملًا (3 عناصر). تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز. تُرفض أي حركة أخرى.",
       "tutorial_strings": {
         "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.": "نسخة اختيار من Take It Easy: خذ العناصر بالتناوب وأكمل مجموعات الألوان لتنال نقاط مكافأة.",
-        "How to play": "كيفية اللعب",
-        "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "How to play": "كيفية اللعب"
       },
       "client_strings": {
         "over_draw": "تعادل: {names}.",
@@ -2916,12 +2914,10 @@
       "display_name": "Take It Easy",
       "short_description": "Eine Draft-Version von Take It Easy: Nimm reihum Gegenstände und vervollständige Farbsätze für Bonuspunkte.",
       "game_logic_rules": "2 to 4 Spieler. Auf dem Tisch liegen 9 Gegenstände in 3 Farben, jeder 1 bis 4 Punkte wert. Die Spieler nehmen reihum je einen Gegenstand, bis alle vergeben sind. Deine Punktzahl ist die Summe deiner Gegenstände plus 5 Bonuspunkte für jede Farbe, die du vollständig besitzt (3 Gegenstände). Die höchste Punktzahl gewinnt; bei Gleichstand teilen sich die Spieler den Sieg. Jeder andere Zug wird abgelehnt.",
-      "game_ui_rules": "Eine einzige anpassbare Seite, die im Hoch- und Querformat auf Handy, Tablet und Laptop funktioniert. Ein Titel und eine Statuszeile oben zeigen, wer am Zug ist und was zu tun ist. Spielfeld, Karten, Würfel und andere Spielteile erscheinen als Bereiche aus großen Kacheln; verdeckte Informationen werden als Fragezeichen gezeigt, und jeder Spieler sieht nur seine eigenen Geheimnisse. Bist du am Zug, ist jeder erlaubte Zug entweder eine markierte Kachel zum Antippen oder eine Taste im Aktionsbereich, sodass du nur erlaubte Züge wählen kannst. Eine seitliche Liste zeigt jeden Spieler mit seiner Punktzahl und unterstreicht den, der am Zug ist. Alle Tippflächen sind mindestens 30 mal 30 CSS-Pixel groß, der Text hat hohen Kontrast, und nichts hängt allein von der Farbe ab, weil jede Kachel auch Text trägt.",
+      "game_ui_rules": "2 to 4 Spieler. Auf dem Tisch liegen 9 Gegenstände in 3 Farben, jeder 1 bis 4 Punkte wert. Die Spieler nehmen reihum je einen Gegenstand, bis alle vergeben sind. Deine Punktzahl ist die Summe deiner Gegenstände plus 5 Bonuspunkte für jede Farbe, die du vollständig besitzt (3 Gegenstände). Die höchste Punktzahl gewinnt; bei Gleichstand teilen sich die Spieler den Sieg. Jeder andere Zug wird abgelehnt.",
       "tutorial_strings": {
         "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.": "Eine Draft-Version von Take It Easy: Nimm reihum Gegenstände und vervollständige Farbsätze für Bonuspunkte.",
-        "How to play": "So wird gespielt",
-        "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "How to play": "So wird gespielt"
       },
       "client_strings": {
         "over_draw": "Unentschieden: {names}.",
@@ -2951,12 +2947,10 @@
       "display_name": "Take It Easy",
       "short_description": "Una versión de selección de Take It Easy: toma objetos por turnos y completa series de color para ganar bonificación.",
       "game_logic_rules": "2 to 4 jugadores. Sobre la mesa hay 9 objetos de 3 colores, cada uno vale de 1 a 4 puntos. Los jugadores toman por turnos un objeto hasta que se acaben. Tu puntuación es la suma de tus objetos más 5 puntos de bonificación por cada color que tengas completo (3 objetos). Gana la puntuación más alta; los empates comparten la victoria. Cualquier otra jugada se rechaza.",
-      "game_ui_rules": "Una única página adaptable que funciona en vertical y horizontal en móviles, tabletas y portátiles. Un título y una línea de estado arriba indican de quién es el turno y qué hacer. El tablero, las cartas, los dados y demás elementos se muestran como paneles de fichas grandes; la información oculta aparece como un signo de interrogación y cada jugador solo ve sus propios secretos. En tu turno, cada jugada legal es una ficha resaltada que puedes tocar o un botón en la zona de acciones, de modo que solo puedes elegir jugadas legales. Una lista lateral muestra a cada jugador con su puntuación y subraya al que le toca. Todos los elementos táctiles miden al menos 30 por 30 píxeles CSS, el texto tiene alto contraste y nada depende solo del color porque cada ficha lleva también texto.",
+      "game_ui_rules": "2 to 4 jugadores. Sobre la mesa hay 9 objetos de 3 colores, cada uno vale de 1 a 4 puntos. Los jugadores toman por turnos un objeto hasta que se acaben. Tu puntuación es la suma de tus objetos más 5 puntos de bonificación por cada color que tengas completo (3 objetos). Gana la puntuación más alta; los empates comparten la victoria. Cualquier otra jugada se rechaza.",
       "tutorial_strings": {
         "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.": "Una versión de selección de Take It Easy: toma objetos por turnos y completa series de color para ganar bonificación.",
-        "How to play": "Cómo jugar",
-        "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "How to play": "Cómo jugar"
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -2986,12 +2980,10 @@
       "display_name": "Take It Easy",
       "short_description": "Une version draft de Take It Easy : prenez des objets à tour de rôle et complétez des séries de couleurs pour des points bonus.",
       "game_logic_rules": "2 to 4 joueurs. 9 objets de 3 couleurs sont sur la table, chacun valant de 1 à 4 points. Les joueurs prennent à tour de rôle un objet jusqu'à ce qu'il n'en reste plus. Votre score est le total de vos objets plus 5 points de bonus pour chaque couleur que vous possédez en entier (3 objets). Le meilleur score gagne ; les égalités partagent la victoire. Tout autre coup est refusé.",
-      "game_ui_rules": "Une seule page adaptative qui fonctionne en portrait et en paysage sur téléphone, tablette et ordinateur. Un titre et une ligne d'état en haut indiquent à qui c'est le tour et ce qu'il faut faire. Le plateau, les cartes, les dés et les autres éléments sont présentés dans des panneaux de grandes tuiles ; les informations cachées apparaissent sous forme de point d'interrogation et chaque joueur ne voit que ses propres secrets. À votre tour, chaque coup légal est une tuile en surbrillance à toucher ou un bouton dans la zone d'actions, vous ne pouvez donc choisir que des coups légaux. Une liste latérale montre chaque joueur avec son score et souligne celui qui joue. Toutes les zones tactiles font au moins 30 sur 30 pixels CSS, le texte est très contrasté et rien ne repose sur la seule couleur, car chaque tuile porte aussi du texte.",
+      "game_ui_rules": "2 to 4 joueurs. 9 objets de 3 couleurs sont sur la table, chacun valant de 1 à 4 points. Les joueurs prennent à tour de rôle un objet jusqu'à ce qu'il n'en reste plus. Votre score est le total de vos objets plus 5 points de bonus pour chaque couleur que vous possédez en entier (3 objets). Le meilleur score gagne ; les égalités partagent la victoire. Tout autre coup est refusé.",
       "tutorial_strings": {
         "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.": "Une version draft de Take It Easy : prenez des objets à tour de rôle et complétez des séries de couleurs pour des points bonus.",
-        "How to play": "Comment jouer",
-        "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "How to play": "Comment jouer"
       },
       "client_strings": {
         "over_draw": "Égalité : {names}.",
@@ -3021,12 +3013,10 @@
       "display_name": "Take It Easy",
       "short_description": "Take It Easy का ड्राफ़्ट संस्करण: बारी-बारी से वस्तुएँ लें और रंग के सेट पूरे करके बोनस अंक पाएँ।",
       "game_logic_rules": "2 to 4 खिलाड़ी। मेज़ पर 3 रंगों की कुल 9 वस्तुएँ हैं, हर एक की क़ीमत 1 से 4 अंक है। खिलाड़ी बारी-बारी से एक वस्तु लेते हैं जब तक सब न ले ली जाएँ। आपका स्कोर आपकी वस्तुओं का कुल है और हर पूरे रंग (3 वस्तुएँ) पर 5 बोनस अंक मिलते हैं। सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है। कोई भी और चाल अस्वीकार कर दी जाती है।",
-      "game_ui_rules": "एक अनुकूलनशील पेज जो फ़ोन, टैबलेट और लैपटॉप पर खड़ी और आड़ी दोनों स्क्रीन में काम करता है। ऊपर का शीर्षक और स्थिति पंक्ति बताती है कि किसकी बारी है और क्या करना है। बोर्ड, पत्ते, पासे और खेल के दूसरे हिस्से बड़े टाइलों वाले पैनलों में दिखते हैं; छिपी जानकारी प्रश्नचिह्न के रूप में दिखती है और हर खिलाड़ी सिर्फ़ अपने रहस्य देखता है। आपकी बारी पर हर मान्य चाल या तो छूने योग्य चमकता टाइल है या कार्रवाई वाले क्षेत्र का एक बटन, इसलिए आप सिर्फ़ मान्य चालें चुन सकते हैं। साइड की सूची हर खिलाड़ी को उसके अंकों के साथ दिखाती है और जिसकी बारी है उसे रेखांकित करती है। सभी छूने योग्य जगहें कम से कम 30 गुणा 30 CSS पिक्सेल की हैं, पाठ का कंट्रास्ट ऊँचा है और कुछ भी सिर्फ़ रंग पर निर्भर नहीं है क्योंकि हर टाइल पर पाठ भी है।",
+      "game_ui_rules": "2 to 4 खिलाड़ी। मेज़ पर 3 रंगों की कुल 9 वस्तुएँ हैं, हर एक की क़ीमत 1 से 4 अंक है। खिलाड़ी बारी-बारी से एक वस्तु लेते हैं जब तक सब न ले ली जाएँ। आपका स्कोर आपकी वस्तुओं का कुल है और हर पूरे रंग (3 वस्तुएँ) पर 5 बोनस अंक मिलते हैं। सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है। कोई भी और चाल अस्वीकार कर दी जाती है।",
       "tutorial_strings": {
         "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.": "Take It Easy का ड्राफ़्ट संस्करण: बारी-बारी से वस्तुएँ लें और रंग के सेट पूरे करके बोनस अंक पाएँ।",
-        "How to play": "कैसे खेलें",
-        "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "How to play": "कैसे खेलें"
       },
       "client_strings": {
         "over_draw": "बराबरी: {names}।",
@@ -3056,12 +3046,10 @@
       "display_name": "Take It Easy",
       "short_description": "Uma versão de seleção de Take It Easy: tome objetos por turnos e complete conjuntos de cor para ganhar bónus.",
       "game_logic_rules": "2 to 4 jogadores. Na mesa há 9 objetos de 3 cores, cada um vale de 1 a 4 pontos. Os jogadores tiram por turnos um objeto até acabarem. A sua pontuação é o total dos seus objetos mais 5 pontos de bónus por cada cor que tenha completa (3 objetos). Ganha a pontuação mais alta; os empates partilham a vitória. Qualquer outra jogada é rejeitada.",
-      "game_ui_rules": "Uma única página adaptável que funciona na vertical e na horizontal em telemóveis, tablets e portáteis. Um título e uma linha de estado no topo dizem de quem é a vez e o que fazer. O tabuleiro, as cartas, os dados e outras peças aparecem como painéis de peças grandes; a informação oculta surge como um ponto de interrogação e cada jogador só vê os seus próprios segredos. Na sua vez, cada jogada legal é uma peça destacada em que pode tocar ou um botão na área de ações, por isso só pode escolher jogadas legais. Uma lista lateral mostra cada jogador com a sua pontuação e sublinha quem joga. Todas as áreas tocáveis têm pelo menos 30 por 30 píxeis CSS, o texto tem alto contraste e nada depende só da cor, porque cada peça também tem texto.",
+      "game_ui_rules": "2 to 4 jogadores. Na mesa há 9 objetos de 3 cores, cada um vale de 1 a 4 pontos. Os jogadores tiram por turnos um objeto até acabarem. A sua pontuação é o total dos seus objetos mais 5 pontos de bónus por cada cor que tenha completa (3 objetos). Ganha a pontuação mais alta; os empates partilham a vitória. Qualquer outra jogada é rejeitada.",
       "tutorial_strings": {
         "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.": "Uma versão de seleção de Take It Easy: tome objetos por turnos e complete conjuntos de cor para ganhar bónus.",
-        "How to play": "Como jogar",
-        "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "How to play": "Como jogar"
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -3091,12 +3079,10 @@
       "display_name": "Take It Easy",
       "short_description": "Take It Easy的轮选版：轮流拿取物品，集齐同色套装可获得奖励分。",
       "game_logic_rules": "2 to 4名玩家。桌上有3种颜色共9件物品，每件价值1到4分。玩家轮流拿一件物品，直到全部拿完。你的得分是你拿到的物品总分，再加上每集齐一种颜色（3件）的5分奖励。得分最高者获胜；平局时共同获胜。任何其他操作都会被拒绝。",
-      "game_ui_rules": "一个可自适应的页面，在手机、平板和笔记本电脑的竖屏和横屏下都能使用。顶部的标题和状态栏说明轮到谁以及该做什么。棋盘、纸牌、骰子等游戏元素显示为由大块方块组成的面板；隐藏信息显示为问号，每位玩家只能看到自己的秘密。轮到你时，每个合法操作要么是可点按的高亮方块，要么是操作区里的按钮，因此你只能选择合法操作。侧边列表显示每位玩家及其得分，并给当前行动的玩家加下划线。所有可点按区域至少为 30×30 CSS 像素，文字对比度高，并且不只依赖颜色，因为每个方块都带有文字。",
+      "game_ui_rules": "2 to 4名玩家。桌上有3种颜色共9件物品，每件价值1到4分。玩家轮流拿一件物品，直到全部拿完。你的得分是你拿到的物品总分，再加上每集齐一种颜色（3件）的5分奖励。得分最高者获胜；平局时共同获胜。任何其他操作都会被拒绝。",
       "tutorial_strings": {
         "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.": "Take It Easy的轮选版：轮流拿取物品，集齐同色套装可获得奖励分。",
-        "How to play": "玩法",
-        "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "How to play": "玩法"
       },
       "client_strings": {
         "over_draw": "平局：{names}。",

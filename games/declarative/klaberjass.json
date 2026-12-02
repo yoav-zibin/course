@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Two players, 24 cards. A card is turned up: the elder may accept its suit as trump or pass, then the dealer may accept or pass; after two passes the elder may name any other suit, and after a third pass the dealer must name one. The player who settles the trump is the maker. In the trump suit the Jack (20 points) and the Nine (14) are the two highest cards; elsewhere aces and tens lead. You must follow suit if you can; on a trump lead you must beat the winning trump if you can, and if you cannot follow suit you must trump. Card points: trump Jack 20, trump Nine 14, aces 11, tens 10, kings 4, queens 3, plain Jacks 2, and 10 for the last trick. Nine tricks are played; the maker wins only by scoring more than the opponent.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it. Use the suit buttons to choose trump.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Only make trump if your hand can beat the other score, not just win tricks.</p>",
     "text": "Only make trump if your hand can beat the other score, not just win tricks."
@@ -1789,7 +1789,7 @@
       "display_name": "كلابرياس",
       "short_description": "كلابرياس هي سلف البيلوت الحاد للاعبين، مبنية حول ولد الحكم الجبار.",
       "game_logic_rules": "لاعبان، 24 ورقة. تُقلب ورقة: يمكن للأكبر أن يقبل لونها حكمًا أو يمرر، ثم يمكن للموزع أن يقبل أو يمرر؛ وبعد تمريرين يمكن للأكبر تسمية أي لون آخر، وبعد تمرير ثالث يجب على الموزع تسمية واحد. من يثبت الحكم هو الصانع. في لون الحكم الولد (20 نقطة) والتسعة (14) هما أعلى ورقتين؛ وفي غيره تتصدر الآسات والعشرات. يجب اتباع اللون إن أمكن؛ وعند بداية بحكم يجب تجاوز الحكم الفائز إن أمكن، وإن لم تستطع الاتباع وجب أن تحكم. النقاط: ولد الحكم 20، تسعة الحكم 14، الآس 11، العشرة 10، الملك 4، الملكة 3، أولاد الألوان العادية 2، و10 للأكلة الأخيرة. تُلعب تسع أكلات؛ ولا يفوز الصانع إلا بتسجيل نقاط أكثر من الخصم.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم أزرار الألوان لاختيار الحكم.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Only make trump if your hand can beat the other score, not just win tricks.": "لا تثبت الحكم إلا إذا كانت يدك قادرة على هزيمة نتيجة الخصم، لا مجرد الفوز بالأكلات."
@@ -1818,7 +1818,7 @@
       "display_name": "Klaberjass",
       "short_description": "Klaberjass ist der scharfe Zwei-Personen-Vorfahre des Belote, gebaut um den mächtigen Trumpf-Buben.",
       "game_logic_rules": "Zwei Spieler, 24 Karten. Eine Karte wird aufgeschlagen: Die Vorhand darf ihre Farbe als Trumpf annehmen oder passen, dann darf der Geber annehmen oder passen; nach zwei Pässen darf die Vorhand jede andere Farbe benennen, und nach einem dritten Pass muss der Geber eine benennen. Wer den Trumpf festlegt, ist der Macher. In der Trumpffarbe sind der Bube (20 Punkte) und der Neuner (14) die zwei höchsten Karten; sonst führen Asse und Zehnen. Du musst Farbe bedienen, wenn du kannst; bei Trumpfausspiel musst du den gewinnenden Trumpf überbieten, wenn du kannst, und wenn du nicht bedienen kannst, musst du trumpfen. Punkte: Trumpf-Bube 20, Trumpf-Neuner 14, Asse 11, Zehnen 10, Könige 4, Damen 3, einfache Buben 2 und 10 für den letzten Stich. Neun Stiche werden gespielt; der Macher gewinnt nur mit mehr Punkten als der Gegner.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Wähle Trumpf mit den Farbtasten.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Only make trump if your hand can beat the other score, not just win tricks.": "Mache nur dann Trumpf, wenn deine Hand den gegnerischen Punktestand schlagen kann, nicht nur Stiche gewinnt."
@@ -1847,7 +1847,7 @@
       "display_name": "Klaberjass",
       "short_description": "Klaberjass es el agudo ancestro para dos jugadores de la belote, construido alrededor del poderoso J de triunfo.",
       "game_logic_rules": "Dos jugadores, 24 cartas. Se descubre una carta: el mano puede aceptar su palo como triunfo o pasar, luego el repartidor puede aceptar o pasar; tras dos pases el mano puede nombrar cualquier otro palo, y tras un tercer pase el repartidor debe nombrar uno. Quien fija el triunfo es el declarante. En el palo de triunfo la J (20 puntos) y el nueve (14) son las dos cartas mayores; en los demás mandan ases y dieces. Debes seguir el palo si puedes; si sale triunfo debes superar el triunfo ganador si puedes, y si no puedes seguir debes triunfar. Puntos: J de triunfo 20, nueve de triunfo 14, ases 11, dieces 10, reyes 4, reinas 3, jotas llanas 2, y 10 por la última baza. Se juegan nueve bazas; el declarante solo gana superando en puntos al rival.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones de palo para elegir el triunfo.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Only make trump if your hand can beat the other score, not just win tricks.": "Solo fija triunfo si tu mano puede superar el marcador rival, no solo ganar bazas."
@@ -1876,7 +1876,7 @@
       "display_name": "Klaberjass",
       "short_description": "Klaberjass est l'ancêtre vif de la belote pour deux joueurs, bâti autour du puissant valet d'atout.",
       "game_logic_rules": "Deux joueurs, 24 cartes. Une carte est retournée : le premier en main peut accepter sa couleur comme atout ou passer, puis le donneur peut accepter ou passer ; après deux passes le premier peut nommer n'importe quelle autre couleur, et après une troisième passe le donneur doit en nommer une. Celui qui fixe l'atout est le déclarant. À l'atout, le valet (20 points) et le neuf (14) sont les deux plus fortes cartes ; ailleurs les as et les dix mènent. Vous devez fournir si possible ; sur une entame d'atout vous devez battre l'atout gagnant si vous le pouvez, et si vous ne pouvez pas fournir vous devez couper. Points : valet d'atout 20, neuf d'atout 14, as 11, dix 10, rois 4, dames 3, valets simples 2, et 10 pour la dernière levée. Neuf levées sont jouées ; le déclarant ne gagne qu'en marquant plus que l'adversaire.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Choisissez l’atout à l’aide des boutons de couleur.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Only make trump if your hand can beat the other score, not just win tricks.": "Ne fixez l'atout que si votre main peut battre le score adverse, pas seulement gagner des levées."
@@ -1905,7 +1905,7 @@
       "display_name": "क्लाबेरयास",
       "short_description": "क्लाबेरयास बेलोट का तेज़ दो-खिलाड़ी पूर्वज है, जो शक्तिशाली तुरुप जैक के चारों ओर बना है।",
       "game_logic_rules": "दो खिलाड़ी, 24 पत्ते। एक पत्ता पलटा जाता है: एल्डर उसका रंग तुरुप के रूप में स्वीकार कर सकता है या पास कर सकता है, फिर डीलर स्वीकार या पास कर सकता है; दो पास के बाद एल्डर कोई और रंग नाम दे सकता है, और तीसरे पास के बाद डीलर को एक नाम देना होगा। जो तुरुप तय करता है वह मेकर है। तुरुप रंग में जैक (20 अंक) और नौ (14) दो सबसे बड़े पत्ते हैं; अन्यथा A और 10 आगे रहते हैं। यदि हो सके तो रंग का अनुसरण करना होगा; तुरुप की शुरुआत पर यदि हो सके तो जीतते तुरुप को हराना होगा, और यदि अनुसरण न हो सके तो तुरुप खेलना होगा। अंक: तुरुप जैक 20, तुरुप नौ 14, A 11, 10 10, राजा 4, रानी 3, सामान्य जैक 2, और अंतिम चाल के 10। नौ चालें खेली जाती हैं; मेकर तभी जीतता है जब वह प्रतिद्वंद्वी से अधिक अंक बनाए।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। तुरुप चुनने के लिए रंग वाले बटन दबाएँ।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Only make trump if your hand can beat the other score, not just win tricks.": "तुरुप तभी बनाएँ जब आपका हाथ केवल चालें नहीं, प्रतिद्वंद्वी के अंक भी हरा सके।"
@@ -1934,7 +1934,7 @@
       "display_name": "Klaberjass",
       "short_description": "Klaberjass é o afiado ancestral para dois jogadores da belote, construído em torno do poderoso valete de trunfo.",
       "game_logic_rules": "Dois jogadores, 24 cartas. Vira-se uma carta: a mão pode aceitar o seu naipe como trunfo ou passar, depois o dador pode aceitar ou passar; após duas passagens a mão pode nomear qualquer outro naipe, e após uma terceira passagem o dador tem de nomear um. Quem fixa o trunfo é o declarante. No naipe de trunfo o valete (20 pontos) e o nove (14) são as duas cartas mais altas; nos outros mandam ases e dez. Tem de seguir o naipe se puder; numa saída de trunfo tem de vencer o trunfo vencedor se puder, e se não puder seguir tem de trunfar. Pontos: valete de trunfo 20, nove de trunfo 14, ases 11, dez 10, reis 4, damas 3, valetes simples 2, e 10 pela última vaza. Jogam-se nove vazas; o declarante só vence marcando mais do que o adversário.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões de naipe para escolher o trunfo.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Only make trump if your hand can beat the other score, not just win tricks.": "Só fixe trunfo se a sua mão puder bater a pontuação rival, não apenas vencer vazas."
@@ -1963,7 +1963,7 @@
       "display_name": "克拉伯亚斯",
       "short_description": "克拉伯亚斯是贝洛特的双人锐利祖先,围绕强大的主牌 J 展开。",
       "game_logic_rules": "两名玩家,24 张牌。翻开一张牌:前手可以接受其花色为主牌或过牌,然后庄家可以接受或过牌;两次过牌后前手可指定任何其他花色,第三次过牌后庄家必须指定一门。确定主牌的人为庄家方。在主牌花色中,J(20 分)和 9(14 分)是两张最大的牌;其他花色以 A 和 10 领先。能跟牌必须跟牌;领出主牌时若能大过当前赢墩的主牌则必须大过,不能跟牌时必须使用主牌。分值:主牌 J 20 分,主牌 9 14 分,A 11 分,10 10 分,K 4 分,Q 3 分,普通 J 2 分,最后一墩 10 分。共打九墩;定约方只有得分超过对手才获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。用花色按钮选择主牌花色。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Only make trump if your hand can beat the other score, not just win tricks.": "只有当你的牌能超过对方的分数时才定主牌,而不只是赢墩。"

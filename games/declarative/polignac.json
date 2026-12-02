@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.</p>",
     "text": "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins."
@@ -1054,7 +1054,7 @@
       "display_name": "Polignac",
       "short_description": "اتبع النوع إن أمكن. تأخذ أعلى بطاقة من النوع نفسه اللفة. يكلف الولد نقطة وولد البستوني نقطتين. يفوز أقل مجموع بعد توزيع واحد.",
       "game_logic_rules": "اتبع النوع إن أمكن. تأخذ أعلى بطاقة من النوع نفسه اللفة. يكلف الولد نقطة وولد البستوني نقطتين. يفوز أقل مجموع بعد توزيع واحد.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "اتبع النوع إن أمكن. تأخذ أعلى بطاقة من النوع نفسه اللفة. يكلف الولد نقطة وولد البستوني نقطتين. يفوز أقل مجموع بعد توزيع واحد."
       },
@@ -1080,7 +1080,7 @@
       "display_name": "Polignac",
       "short_description": "Bediene die Farbe wenn möglich. Die höchste Karte der Farbe gewinnt den Stich. Buben kosten einen Punkt, der Pikbube zwei. Nach einer Hand gewinnt die niedrigste Punktzahl.",
       "game_logic_rules": "Bediene die Farbe wenn möglich. Die höchste Karte der Farbe gewinnt den Stich. Buben kosten einen Punkt, der Pikbube zwei. Nach einer Hand gewinnt die niedrigste Punktzahl.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Bediene die Farbe wenn möglich. Die höchste Karte der Farbe gewinnt den Stich. Buben kosten einen Punkt, der Pikbube zwei. Nach einer Hand gewinnt die niedrigste Punktzahl."
       },
@@ -1106,7 +1106,7 @@
       "display_name": "Polignac",
       "short_description": "Sigue el palo si puedes. La carta más alta de ese palo gana. Las jotas valen un punto de penalización y la jota de picas vale dos. Gana el menor total tras una mano.",
       "game_logic_rules": "Sigue el palo si puedes. La carta más alta de ese palo gana. Las jotas valen un punto de penalización y la jota de picas vale dos. Gana el menor total tras una mano.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Sigue el palo si puedes. La carta más alta de ese palo gana. Las jotas valen un punto de penalización y la jota de picas vale dos. Gana el menor total tras una mano."
       },
@@ -1132,7 +1132,7 @@
       "display_name": "Polignac",
       "short_description": "Suivez la couleur si possible. La plus haute carte de cette couleur gagne le pli. Les valets coûtent un point, le valet de pique deux. Le plus petit score après une donne gagne.",
       "game_logic_rules": "Suivez la couleur si possible. La plus haute carte de cette couleur gagne le pli. Les valets coûtent un point, le valet de pique deux. Le plus petit score après une donne gagne.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Suivez la couleur si possible. La plus haute carte de cette couleur gagne le pli. Les valets coûtent un point, le valet de pique deux. Le plus petit score après une donne gagne."
       },
@@ -1158,7 +1158,7 @@
       "display_name": "Polignac",
       "short_description": "यदि संभव हो तो वही सूट खेलें। उस सूट का सबसे बड़ा पत्ता बाज़ी लेता है। गुलाम का एक और हुकुम के गुलाम का दो दंड अंक है। एक हाथ बाद सबसे कम अंक जीतते हैं।",
       "game_logic_rules": "यदि संभव हो तो वही सूट खेलें। उस सूट का सबसे बड़ा पत्ता बाज़ी लेता है। गुलाम का एक और हुकुम के गुलाम का दो दंड अंक है। एक हाथ बाद सबसे कम अंक जीतते हैं।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "यदि संभव हो तो वही सूट खेलें। उस सूट का सबसे बड़ा पत्ता बाज़ी लेता है। गुलाम का एक और हुकुम के गुलाम का दो दंड अंक है। एक हाथ बाद सबसे कम अंक जीतते हैं।"
       },
@@ -1184,7 +1184,7 @@
       "display_name": "Polignac",
       "short_description": "Segue o naipe se possível. A carta mais alta desse naipe ganha a vaza. Valetes custam um ponto, o de espadas dois. Vence o menor total após uma mão.",
       "game_logic_rules": "Segue o naipe se possível. A carta mais alta desse naipe ganha a vaza. Valetes custam um ponto, o de espadas dois. Vence o menor total após uma mão.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Segue o naipe se possível. A carta mais alta desse naipe ganha a vaza. Valetes custam um ponto, o de espadas dois. Vence o menor total após uma mão."
       },
@@ -1210,7 +1210,7 @@
       "display_name": "Polignac",
       "short_description": "能跟花色时必须跟。同花色中最大牌赢墩。J 罚一分，黑桃 J 罚两分。一局后最低分获胜。",
       "game_logic_rules": "能跟花色时必须跟。同花色中最大牌赢墩。J 罚一分，黑桃 J 罚两分。一局后最低分获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "能跟花色时必须跟。同花色中最大牌赢墩。J 罚一分，黑桃 J 罚两分。一局后最低分获胜。"
       },

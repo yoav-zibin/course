@@ -9,11 +9,11 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. There are no pawns and no checks: giving check is illegal, and kings may stand next to each other. If your king reaches the far rank first, your opponent gets exactly one more move; if their king also arrives, the game is a draw, otherwise you win. A king that reaches the far rank on the second player's move wins at once. If 300 half-moves pass with no winner, the match is a draw and the pot is split.",
-  "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
+  "rules": "Race your king to the far rank on your side of the board. The other pieces move as in chess. There are no pawns, and any move that gives check is illegal. If White reaches its goal first, Black gets one move to reach its own goal and draw. If Black arrives first, Black wins immediately. The game is drawn after 300 half-moves without a winner.",
+  "ui_instructions": "Tap one of your pieces, then tap a highlighted square.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Move your pieces, protect your king, and mate the enemy.</p>",
-    "text": "Move your pieces, protect your king, and mate the enemy."
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Race your king to the far rank on your side of the board.</p>",
+    "text": "Race your king to the far rank on your side of the board."
   },
   "images": [
     {
@@ -5060,11 +5060,11 @@
     "ar": {
       "display_name": "ملوك السباق",
       "short_description": "ملوك السباق يستبدلون القتال بسباق سرعة: ضع ملكك على الصف الأخير قبل منافسك. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
-      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. لا توجد جنود ولا كشات: إعطاء كش غير قانوني, ويمكن للملوك الوقوف بجانب بعضهم. إذا بلغ ملكك الصف الأخير أولًا, يحصل خصمك على حركة واحدة إضافية بالضبط; فإذا بلغ ملكه أيضًا, تنتهي المباراة بالتعادل, وإلا تفوز أنت. الملك الذي يبلغ الصف الأخير في حركة اللاعب الثاني يفوز فورًا. إذا مرت 300 نصف حركة دون فائز, تنتهي المباراة بالتعادل وتُقسّم الجائزة.",
-      "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
+      "game_logic_rules": "سابق بملكك إلى الصف الأبعد من جهتك. تتحرك القطع الأخرى كما في الشطرنج. لا توجد بيادق، ولا تجوز أي نقلة تضع الملك الآخر في كش. إذا وصل الأبيض أولًا، فللأسود نقلة واحدة ليبلغ هدفه ويتعادل. إذا وصل الأسود أولًا، يفوز فورًا. تنتهي المباراة بالتعادل إذا مرت 300 نقلة فردية دون فائز.",
+      "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Move your pieces, protect your king, and mate the enemy.": "حرّك قطعك، واحمِ ملكك، واهدف إلى كش مات العدو."
+        "Race your king to the far rank on your side of the board.": "سابق بملكك إلى الصف الأبعد من جهتك."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -5087,11 +5087,11 @@
     "de": {
       "display_name": "Rennkönige",
       "short_description": "Rennkönige ersetzt den Kampf durch einen Sprint: Bringe deinen König vor deinem Rivalen auf die letzte Reihe. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
-      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Es gibt keine Bauern und kein Schach: Schach zu geben ist illegal, und Könige dürfen nebeneinander stehen. Erreicht dein König zuerst die letzte Reihe, bekommt dein Gegner genau einen weiteren Zug; erreicht sein König sie auch, ist die Partie unentschieden, sonst gewinnst du. Ein König, der die letzte Reihe im Zug des zweiten Spielers erreicht, gewinnt sofort. Vergehen 300 Halbzüge ohne Sieger, ist die Partie unentschieden und der Pot wird geteilt.",
-      "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
+      "game_logic_rules": "Bringe deinen König vor dem anderen König auf die von dir aus letzte Reihe. Die anderen Figuren ziehen wie im Schach. Es gibt keine Bauern, und Schach zu geben ist verboten. Erreicht Weiß zuerst sein Ziel, hat Schwarz einen Zug, um sein eigenes Ziel zu erreichen und ein Remis zu erzielen. Kommt Schwarz zuerst an, gewinnt Schwarz sofort. Nach 300 Halbzügen ohne Sieger endet die Partie remis.",
+      "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Move your pieces, protect your king, and mate the enemy.": "Ziehe deine Figuren, schütze deinen König und setze den Gegner matt."
+        "Race your king to the far rank on your side of the board.": "Bringe deinen König vor dem anderen König auf die von dir aus letzte Reihe."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -5114,11 +5114,11 @@
     "es": {
       "display_name": "Reyes en carrera",
       "short_description": "Reyes en carrera deja la lucha por una carrera: coloca tu rey en la última fila antes que tu rival. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
-      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. No hay peones ni jaques: dar jaque es ilegal, y los reyes pueden estar uno junto al otro. Si tu rey llega primero a la última fila, tu oponente tiene exactamente un movimiento más; si su rey también llega, la partida es empate; si no, ganas tú. Un rey que llega a la última fila en el turno del segundo jugador gana al instante. Si pasan 300 medias jugadas sin ganador, la partida es empate y el bote se reparte.",
-      "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
+      "game_logic_rules": "Lleva tu rey hasta la fila más lejana de tu lado del tablero. Las demás piezas se mueven como en ajedrez. No hay peones y está prohibido dar jaque. Si las blancas llegan primero, las negras tienen un turno para alcanzar su propia meta y empatar. Si las negras llegan primero, ganan de inmediato. La partida acaba en tablas después de 300 medias jugadas sin ganador.",
+      "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mueve tus piezas, protege a tu rey y da mate al enemigo."
+        "Race your king to the far rank on your side of the board.": "Lleva tu rey hasta la fila más lejana de tu lado del tablero."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -5141,11 +5141,11 @@
     "fr": {
       "display_name": "Course des rois",
       "short_description": "La course des rois remplace le combat par un sprint : posez votre roi sur la dernière rangée avant votre rival. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
-      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. Il n'y a ni pions ni échecs : donner échec est illégal, et les rois peuvent se tenir côte à côte. Si votre roi atteint la dernière rangée en premier, votre adversaire a exactement un coup de plus ; si son roi arrive aussi, la partie est nulle, sinon vous gagnez. Un roi qui atteint la dernière rangée au tour du second joueur gagne aussitôt. Si 300 demi-coups passent sans vainqueur, la partie est nulle et le pot est partagé.",
-      "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
+      "game_logic_rules": "Amenez votre roi à la rangée la plus éloignée de votre côté. Les autres pièces se déplacent comme aux échecs. Il n’y a pas de pions et tout coup qui donne échec est interdit. Si les Blancs arrivent les premiers, les Noirs ont un coup pour atteindre leur propre but et obtenir la nulle. Si les Noirs arrivent les premiers, ils gagnent immédiatement. La partie est nulle après 300 demi-coups sans vainqueur.",
+      "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Move your pieces, protect your king, and mate the enemy.": "Déplacez vos pièces, protégez votre roi et matez l'ennemi."
+        "Race your king to the far rank on your side of the board.": "Amenez votre roi à la rangée la plus éloignée de votre côté."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -5168,11 +5168,11 @@
     "hi": {
       "display_name": "रेसिंग किंग्स",
       "short_description": "रेसिंग किंग्स लड़ाई को दौड़ में बदल देता है: अपने प्रतिद्वंदी से पहले अपने राजा को आखिरी पंक्ति पर पहुँचाएँ। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
-      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। यहाँ न प्यादे हैं न शह: शह देना अवैध है, और राजा एक-दूसरे के बगल में खड़े हो सकते हैं। यदि आपका राजा पहले आखिरी पंक्ति तक पहुँचे, तो आपके प्रतिद्वंदी को ठीक एक चाल और मिलती है; यदि उनका राजा भी पहुँच जाए तो खेल बराबरी, वरना आप जीतते हैं। दूसरे खिलाड़ी की चाल पर आखिरी पंक्ति तक पहुँचने वाला राजा तुरंत जीतता है। यदि 300 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है और पॉट बँट जाता है।",
-      "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
+      "game_logic_rules": "अपने राजा को अपनी तरफ़ से सबसे दूर की पंक्ति तक पहुँचाएँ। बाकी मोहरे शतरंज की तरह चलते हैं। प्यादे नहीं हैं और शह देने वाली चाल मना है। सफ़ेद पहले पहुँचे तो काले के पास अपनी मंज़िल तक पहुँचकर ड्रॉ करने के लिए एक चाल है। काला पहले पहुँचे तो तुरंत जीतता है। 300 अर्धचालों के बाद कोई विजेता न हो तो खेल ड्रॉ होता है।",
+      "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Move your pieces, protect your king, and mate the enemy.": "अपने मोहरे चलाएँ, अपने राजा की रक्षा करें, और शत्रु को मात दें।"
+        "Race your king to the far rank on your side of the board.": "अपने राजा को अपनी तरफ़ से सबसे दूर की पंक्ति तक पहुँचाएँ।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -5195,11 +5195,11 @@
     "pt": {
       "display_name": "Reis em corrida",
       "short_description": "Reis em corrida troca a luta por um sprint: coloque o seu rei na última fileira antes do seu rival. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
-      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. Não há peões nem xeques: dar xeque é ilegal, e os reis podem ficar lado a lado. Se o seu rei chegar primeiro à última fileira, o seu oponente tem exatamente mais uma jogada; se o rei dele também chegar, a partida empata; caso contrário, vence você. Um rei que chegue à última fileira na jogada do segundo jogador ganha de imediato. Se passarem 300 meios-lances sem vencedor, a partida empata e o pote é dividido.",
-      "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
+      "game_logic_rules": "Leve o seu rei à fileira mais distante do seu lado do tabuleiro. As outras peças movem-se como no xadrez. Não há peões e é proibido dar xeque. Se as brancas chegarem primeiro, as pretas têm um lance para chegar à própria meta e empatar. Se as pretas chegarem primeiro, vencem de imediato. A partida termina empatada após 300 meios-lances sem vencedor.",
+      "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mova as suas peças, proteja o seu rei e dê mate ao inimigo."
+        "Race your king to the far rank on your side of the board.": "Leve o seu rei à fileira mais distante do seu lado do tabuleiro."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -5222,11 +5222,11 @@
     "zh": {
       "display_name": "赛跑王棋",
       "short_description": "赛跑王棋放弃厮杀改为竞速:赶在对手之前把你的王送到对方底线。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
-      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。这里没有兵,也没有将军:将军对方是非法的,两王可以相邻站立。如果你的王先到达对方底线,对手恰好多走一步;如果对方的王也到达,则平局,否则你获胜。后行一方的王到达底线时立即获胜。 若 300 半步后仍无胜者,本局平局,奖池平分。",
-      "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
+      "game_logic_rules": "让你的王先到达离己方最远的一行。其他棋子的走法与国际象棋相同。本局没有兵，任何将军的走法都不合法。白方先到时，黑方还有一步追平的机会。黑方先到则立即获胜。若走完300个半回合仍未分胜负，则判和。",
+      "game_ui_rules": "点击己方棋子，再点击高亮格。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Move your pieces, protect your king, and mate the enemy.": "移动棋子,保护你的王,将杀对方。"
+        "Race your king to the far rank on your side of the board.": "让你的王先到达离己方最远的一行。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",

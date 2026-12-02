@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.",
-  "ui_instructions": "A responsive game table with a score strip, current round, visual playing area, and legal move buttons. The server owns all rules and hidden information.",
+  "ui_instructions": "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><main style=\"font:18px system-ui;max-width:48rem;margin:auto;padding:24px\"><h1>How to play</h1><p>Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.</p></main>",
     "text": "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins."
@@ -937,7 +937,7 @@
       "display_name": "Macao",
       "short_description": "ارمِ نردًا مرارًا للاقتراب من تسعة دون تجاوزها. يمكنك الاحتفاظ بالمجموع بعد أي رمية. تسعة تنهي الدور والتجاوز يسجل صفرًا. بعد دوريهما يفوز أكبر مجموع لا يتجاوز تسعة.",
       "game_logic_rules": "ارمِ نردًا مرارًا للاقتراب من تسعة دون تجاوزها. يمكنك الاحتفاظ بالمجموع بعد أي رمية. تسعة تنهي الدور والتجاوز يسجل صفرًا. بعد دوريهما يفوز أكبر مجموع لا يتجاوز تسعة.",
-      "game_ui_rules": "طاولة متجاوبة تعرض النقاط والجولة ومنطقة اللعب وأزرار النقلات القانونية. يدير الخادم القواعد والمعلومات المخفية.",
+      "game_ui_rules": "ارمِ نردًا مرارًا للاقتراب من تسعة دون تجاوزها. يمكنك الاحتفاظ بالمجموع بعد أي رمية. تسعة تنهي الدور والتجاوز يسجل صفرًا. بعد دوريهما يفوز أكبر مجموع لا يتجاوز تسعة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "ارمِ نردًا مرارًا للاقتراب من تسعة دون تجاوزها. يمكنك الاحتفاظ بالمجموع بعد أي رمية. تسعة تنهي الدور والتجاوز يسجل صفرًا. بعد دوريهما يفوز أكبر مجموع لا يتجاوز تسعة."
@@ -981,7 +981,7 @@
       "display_name": "Macao",
       "short_description": "Würfle wiederholt, um neun möglichst nahe zu kommen. Du darfst nach jedem Wurf stoppen. Neun beendet den Zug; mehr als neun zählt null. Nach beiden Zügen gewinnt die höchste Summe bis neun.",
       "game_logic_rules": "Würfle wiederholt, um neun möglichst nahe zu kommen. Du darfst nach jedem Wurf stoppen. Neun beendet den Zug; mehr als neun zählt null. Nach beiden Zügen gewinnt die höchste Summe bis neun.",
-      "game_ui_rules": "Anpassbarer Spieltisch mit Punkten, Runde, Spielfeld und erlaubten Zügen. Der Server verwaltet Regeln und geheime Informationen.",
+      "game_ui_rules": "Würfle wiederholt, um neun möglichst nahe zu kommen. Du darfst nach jedem Wurf stoppen. Neun beendet den Zug; mehr als neun zählt null. Nach beiden Zügen gewinnt die höchste Summe bis neun.",
       "tutorial_strings": {
         "How to play": "Spielanleitung",
         "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "Würfle wiederholt, um neun möglichst nahe zu kommen. Du darfst nach jedem Wurf stoppen. Neun beendet den Zug; mehr als neun zählt null. Nach beiden Zügen gewinnt die höchste Summe bis neun."
@@ -1025,7 +1025,7 @@
       "display_name": "Macao",
       "short_description": "Lanza un dado repetidamente para acercarte a nueve sin pasarte. Puedes guardar tras cada tirada. Nueve termina tu turno; más de nueve puntúa cero. Tras jugar ambos, gana el total más alto sin superar nueve.",
       "game_logic_rules": "Lanza un dado repetidamente para acercarte a nueve sin pasarte. Puedes guardar tras cada tirada. Nueve termina tu turno; más de nueve puntúa cero. Tras jugar ambos, gana el total más alto sin superar nueve.",
-      "game_ui_rules": "Mesa adaptable con marcadores, ronda, área visual y botones de jugadas legales. El servidor controla las reglas y la información oculta.",
+      "game_ui_rules": "Lanza un dado repetidamente para acercarte a nueve sin pasarte. Puedes guardar tras cada tirada. Nueve termina tu turno; más de nueve puntúa cero. Tras jugar ambos, gana el total más alto sin superar nueve.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "Lanza un dado repetidamente para acercarte a nueve sin pasarte. Puedes guardar tras cada tirada. Nueve termina tu turno; más de nueve puntúa cero. Tras jugar ambos, gana el total más alto sin superar nueve."
@@ -1069,7 +1069,7 @@
       "display_name": "Macao",
       "short_description": "Lancez un dé pour approcher neuf sans dépasser. Vous pouvez garder après tout lancer. Neuf termine le tour ; dépasser vaut zéro. Après les deux joueurs, le meilleur total inférieur ou égal à neuf gagne.",
       "game_logic_rules": "Lancez un dé pour approcher neuf sans dépasser. Vous pouvez garder après tout lancer. Neuf termine le tour ; dépasser vaut zéro. Après les deux joueurs, le meilleur total inférieur ou égal à neuf gagne.",
-      "game_ui_rules": "Table adaptative avec scores, manche, zone de jeu et boutons de coups légaux. Le serveur contrôle les règles et les informations cachées.",
+      "game_ui_rules": "Lancez un dé pour approcher neuf sans dépasser. Vous pouvez garder après tout lancer. Neuf termine le tour ; dépasser vaut zéro. Après les deux joueurs, le meilleur total inférieur ou égal à neuf gagne.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "Lancez un dé pour approcher neuf sans dépasser. Vous pouvez garder après tout lancer. Neuf termine le tour ; dépasser vaut zéro. Après les deux joueurs, le meilleur total inférieur ou égal à neuf gagne."
@@ -1113,7 +1113,7 @@
       "display_name": "Macao",
       "short_description": "एक पासा बार-बार फेंककर नौ के पास जाएँ, उससे अधिक नहीं। हर फेंक के बाद रुक सकते हैं। नौ पर बारी समाप्त; नौ से अधिक शून्य अंक। दोनों के बाद नौ तक सबसे बड़ा योग जीतता है।",
       "game_logic_rules": "एक पासा बार-बार फेंककर नौ के पास जाएँ, उससे अधिक नहीं। हर फेंक के बाद रुक सकते हैं। नौ पर बारी समाप्त; नौ से अधिक शून्य अंक। दोनों के बाद नौ तक सबसे बड़ा योग जीतता है।",
-      "game_ui_rules": "अनुकूलनीय खेल मेज़ में स्कोर, दौर, दृश्य क्षेत्र और वैध चालों के बटन हैं। सर्वर नियम और छिपी जानकारी संभालता है।",
+      "game_ui_rules": "एक पासा बार-बार फेंककर नौ के पास जाएँ, उससे अधिक नहीं। हर फेंक के बाद रुक सकते हैं। नौ पर बारी समाप्त; नौ से अधिक शून्य अंक। दोनों के बाद नौ तक सबसे बड़ा योग जीतता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "एक पासा बार-बार फेंककर नौ के पास जाएँ, उससे अधिक नहीं। हर फेंक के बाद रुक सकते हैं। नौ पर बारी समाप्त; नौ से अधिक शून्य अंक। दोनों के बाद नौ तक सबसे बड़ा योग जीतता है।"
@@ -1157,7 +1157,7 @@
       "display_name": "Macao",
       "short_description": "Lance um dado para chegar perto de nove sem ultrapassar. Pode guardar após qualquer lançamento. Nove encerra o turno; mais de nove vale zero. Após ambos jogarem, vence o maior total até nove.",
       "game_logic_rules": "Lance um dado para chegar perto de nove sem ultrapassar. Pode guardar após qualquer lançamento. Nove encerra o turno; mais de nove vale zero. Após ambos jogarem, vence o maior total até nove.",
-      "game_ui_rules": "Mesa responsiva com placar, rodada, área visual e botões de jogadas válidas. O servidor controla regras e informações ocultas.",
+      "game_ui_rules": "Lance um dado para chegar perto de nove sem ultrapassar. Pode guardar após qualquer lançamento. Nove encerra o turno; mais de nove vale zero. Após ambos jogarem, vence o maior total até nove.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "Lance um dado para chegar perto de nove sem ultrapassar. Pode guardar após qualquer lançamento. Nove encerra o turno; mais de nove vale zero. Após ambos jogarem, vence o maior total até nove."
@@ -1201,7 +1201,7 @@
       "display_name": "Macao",
       "short_description": "反复掷一颗骰子，尽量接近九且不超过。每次投掷后可保留总数。正好九自动结束回合，超过九记零分。双方完成后，不超过九的最大总数获胜。",
       "game_logic_rules": "反复掷一颗骰子，尽量接近九且不超过。每次投掷后可保留总数。正好九自动结束回合，超过九记零分。双方完成后，不超过九的最大总数获胜。",
-      "game_ui_rules": "自适应游戏桌显示分数、回合、游戏区和合法行动按钮。服务器管理所有规则及隐藏信息。",
+      "game_ui_rules": "反复掷一颗骰子，尽量接近九且不超过。每次投掷后可保留总数。正好九自动结束回合，超过九记零分。双方完成后，不超过九的最大总数获胜。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "反复掷一颗骰子，尽量接近九且不超过。每次投掷后可保留总数。正好九自动结束回合，超过九记零分。双方完成后，不超过九的最大总数获胜。"

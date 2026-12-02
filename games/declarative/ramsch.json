@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.</p>",
     "text": "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win."
@@ -1239,7 +1239,7 @@
       "display_name": "Ramsch",
       "short_description": "العب جولة رامش واتبع النوع. الأولاد وحدها أوراق الحكم. تأخذ اللفة الأخيرة السكאט. يفوز من يأخذ كل اللفات وإلا يخسر صاحب أعلى نقاط.",
       "game_logic_rules": "العب جولة رامش واتبع النوع. الأولاد وحدها أوراق الحكم. تأخذ اللفة الأخيرة السكאט. يفوز من يأخذ كل اللفات وإلا يخسر صاحب أعلى نقاط.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "العب جولة رامش واتبع النوع. الأولاد وحدها أوراق الحكم. تأخذ اللفة الأخيرة السكאט. يفوز من يأخذ كل اللفات وإلا يخسر صاحب أعلى نقاط."
       },
@@ -1265,7 +1265,7 @@
       "display_name": "Ramsch",
       "short_description": "Spiele eine Runde Ramsch. Bediene die Farbe. Nur Buben sind Trumpf. Der letzte Stich erhält den Skat. Wer alle Stiche macht, gewinnt. Sonst verliert, wer die meisten Augen hat.",
       "game_logic_rules": "Spiele eine Runde Ramsch. Bediene die Farbe. Nur Buben sind Trumpf. Der letzte Stich erhält den Skat. Wer alle Stiche macht, gewinnt. Sonst verliert, wer die meisten Augen hat.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Spiele eine Runde Ramsch. Bediene die Farbe. Nur Buben sind Trumpf. Der letzte Stich erhält den Skat. Wer alle Stiche macht, gewinnt. Sonst verliert, wer die meisten Augen hat."
       },
@@ -1291,7 +1291,7 @@
       "display_name": "Ramsch",
       "short_description": "Juega una mano de Ramsch. Sigue el palo. Solo las jotas son triunfo. La última baza toma el skat. Quien gana todas las bazas vence. Si nadie lo consigue, pierde quien tenga más puntos.",
       "game_logic_rules": "Juega una mano de Ramsch. Sigue el palo. Solo las jotas son triunfo. La última baza toma el skat. Quien gana todas las bazas vence. Si nadie lo consigue, pierde quien tenga más puntos.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Juega una mano de Ramsch. Sigue el palo. Solo las jotas son triunfo. La última baza toma el skat. Quien gana todas las bazas vence. Si nadie lo consigue, pierde quien tenga más puntos."
       },
@@ -1317,7 +1317,7 @@
       "display_name": "Ramsch",
       "short_description": "Jouez une donne de Ramsch. Fournissez la couleur. Seuls les valets sont atouts. Le dernier pli prend le skat. Prendre tous les plis fait gagner. Sinon, le plus de points fait perdre.",
       "game_logic_rules": "Jouez une donne de Ramsch. Fournissez la couleur. Seuls les valets sont atouts. Le dernier pli prend le skat. Prendre tous les plis fait gagner. Sinon, le plus de points fait perdre.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Jouez une donne de Ramsch. Fournissez la couleur. Seuls les valets sont atouts. Le dernier pli prend le skat. Prendre tous les plis fait gagner. Sinon, le plus de points fait perdre."
       },
@@ -1343,7 +1343,7 @@
       "display_name": "Ramsch",
       "short_description": "रैम्श का एक दौर खेलें। सूट का पालन करें। सिर्फ गुलाम तुरुप हैं। अंतिम चाल स्काट भी लेती है। सभी चालें लेने वाला जीतता है, वरना सबसे अधिक अंक वाला हारता है।",
       "game_logic_rules": "रैम्श का एक दौर खेलें। सूट का पालन करें। सिर्फ गुलाम तुरुप हैं। अंतिम चाल स्काट भी लेती है। सभी चालें लेने वाला जीतता है, वरना सबसे अधिक अंक वाला हारता है।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "रैम्श का एक दौर खेलें। सूट का पालन करें। सिर्फ गुलाम तुरुप हैं। अंतिम चाल स्काट भी लेती है। सभी चालें लेने वाला जीतता है, वरना सबसे अधिक अंक वाला हारता है।"
       },
@@ -1369,7 +1369,7 @@
       "display_name": "Ramsch",
       "short_description": "Joga uma mão de Ramsch. Segue o naipe. Só os valetes são trunfo. A última vaza leva o skat. Ganhar todas as vazas dá vitória. Caso contrário, perde quem fizer mais pontos.",
       "game_logic_rules": "Joga uma mão de Ramsch. Segue o naipe. Só os valetes são trunfo. A última vaza leva o skat. Ganhar todas as vazas dá vitória. Caso contrário, perde quem fizer mais pontos.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Joga uma mão de Ramsch. Segue o naipe. Só os valetes são trunfo. A última vaza leva o skat. Ganhar todas as vazas dá vitória. Caso contrário, perde quem fizer mais pontos."
       },
@@ -1395,7 +1395,7 @@
       "display_name": "Ramsch",
       "short_description": "打一局 Ramsch。能跟花色就跟。只有 J 是主牌。最后一墩拿走两张底牌。赢下所有墩直接获胜，否则牌分最高者输。",
       "game_logic_rules": "打一局 Ramsch。能跟花色就跟。只有 J 是主牌。最后一墩拿走两张底牌。赢下所有墩直接获胜，否则牌分最高者输。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "打一局 Ramsch。能跟花色就跟。只有 J 是主牌。最后一墩拿走两张底牌。赢下所有墩直接获胜，否则牌分最高者输。"
       },

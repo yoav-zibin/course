@@ -10,11 +10,11 @@
   "allows_join_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "2 or 3 players cooperate against the game. On your turn you choose one action: attack (70 percent to gain 2 progress, otherwise 1), raise shields (+2 shield for this round) or repair (+1 team health, up to 6). After every player has acted, the threat strikes for 1 to 3 damage minus the shield. The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass. If the team loses, the pot is returned to the players.",
-  "ui_instructions": "A single responsive page that works in portrait and landscape on phones, tablets and laptops. A title and a status line at the top say whose turn it is and what to do. The board, cards, dice and other game parts are shown as panels made of large tiles; hidden information is shown as a question mark and each player only ever sees their own secrets. When it is your turn every legal move is either a highlighted tile you can tap or a button in the actions area, so you can only choose legal moves. A side list shows every player with their score, and the player to move is underlined. All tap targets are at least 30 by 30 CSS pixels, text is high contrast, and nothing relies on colour alone because every tile also carries text.",
+  "rules": "2 or 3 players cooperate against the game. On your turn you choose one action: attack (70 percent to gain 2 progress, otherwise 1), raise shields (+2 shield for this round) or repair (+1 team health, up to 6). After every player has acted, the threat strikes for 1 to 3 damage minus the shield. The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.",
+  "ui_instructions": "2 or 3 players cooperate against the game. On your turn you choose one action: attack (70 percent to gain 2 progress, otherwise 1), raise shields (+2 shield for this round) or repair (+1 team health, up to 6). After every player has acted, the threat strikes for 1 to 3 damage minus the shield. The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.",
   "tutorial": {
-    "html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{font-family:Inter,system-ui,sans-serif;margin:0;padding:16px;background:#f3f6f9;color:#16202a;line-height:1.5;max-width:640px}h1{font-size:22px}p{font-size:16px}</style></head><body><h1>How to play</h1><p>A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.</p><p>When it is your turn, tap a highlighted item or one of the buttons to make your move.</p><p>The match ends automatically and the winner is shown at the top.</p></body></html>",
-    "text": "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together. When it is your turn, tap a highlighted item or one of the buttons to make your move. The match ends automatically and the winner is shown at the top."
+    "text": "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.",
+    "html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{font-family:Inter,system-ui,sans-serif;margin:0;padding:16px;background:#f3f6f9;color:#16202a;line-height:1.5;max-width:640px}h1{font-size:22px}p{font-size:16px}</style></head><body><h1>How to play</h1><p>A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.</p></body></html>"
   },
   "images": [
     {
@@ -1880,13 +1880,11 @@
     "ar": {
       "display_name": "XCOM: The Board Game",
       "short_description": "نسخة تعاونية من XCOM: The Board Game: يهاجم الفريق كله ويدافع ويصلح ليهزموا التهديد معًا.",
-      "game_logic_rules": "2 or 3 لاعبين يتعاونون ضد اللعبة. في دورك تختار إجراءً: هجوم (احتمال 70 بالمئة لكسب 2 تقدم وإلا 1)، أو رفع الدروع (+2 درع لهذه الجولة)، أو إصلاح (+1 صحة للفريق حتى 6). بعد أن يتصرف الجميع يضرب التهديد بضرر من 1 إلى 3 ناقص الدرع. يفوز الفريق معًا إذا بلغ التقدم 10 قبل نفاد صحة الفريق (6 عند البداية) أو مرور 8 جولات. وإذا خسر الفريق يُعاد الرهان إلى اللاعبين.",
-      "game_ui_rules": "صفحة واحدة متجاوبة تعمل في الوضعين الرأسي والأفقي على الهواتف والأجهزة اللوحية والحواسيب المحمولة. يوضح العنوان وسطر الحالة في الأعلى صاحب الدور وما يجب فعله. تُعرض اللوحة والبطاقات والنرد وبقية أجزاء اللعبة في لوحات من بلاطات كبيرة؛ وتظهر المعلومات المخفية كعلامة استفهام، ولا يرى كل لاعب إلا أسراره. عندما يحين دورك تكون كل حركة قانونية إما بلاطة محددة يمكنك لمسها أو زرًا في منطقة الإجراءات، لذا لا يمكنك اختيار إلا الحركات القانونية. تعرض قائمة جانبية كل لاعب مع نتيجته وتضع خطًا تحت اللاعب صاحب الدور. جميع مناطق اللمس لا تقل عن 30 × 30 بكسل CSS، والنص عالي التباين، ولا شيء يعتمد على اللون وحده لأن كل بلاطة تحمل نصًا أيضًا.",
+      "game_logic_rules": "2 or 3 لاعبين يتعاونون ضد اللعبة. في دورك تختار إجراءً: هجوم (احتمال 70 بالمئة لكسب 2 تقدم وإلا 1)، أو رفع الدروع (+2 درع لهذه الجولة)، أو إصلاح (+1 صحة للفريق حتى 6). بعد أن يتصرف الجميع يضرب التهديد بضرر من 1 إلى 3 ناقص الدرع. يفوز الفريق معًا إذا بلغ التقدم 10 قبل نفاد صحة الفريق (6 عند البداية) أو مرور 8 جولات.",
+      "game_ui_rules": "2 or 3 لاعبين يتعاونون ضد اللعبة. في دورك تختار إجراءً: هجوم (احتمال 70 بالمئة لكسب 2 تقدم وإلا 1)، أو رفع الدروع (+2 درع لهذه الجولة)، أو إصلاح (+1 صحة للفريق حتى 6). بعد أن يتصرف الجميع يضرب التهديد بضرر من 1 إلى 3 ناقص الدرع. يفوز الفريق معًا إذا بلغ التقدم 10 قبل نفاد صحة الفريق (6 عند البداية) أو مرور 8 جولات.",
       "tutorial_strings": {
         "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "نسخة تعاونية من XCOM: The Board Game: يهاجم الفريق كله ويدافع ويصلح ليهزموا التهديد معًا.",
-        "How to play": "كيفية اللعب",
-        "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "How to play": "كيفية اللعب"
       },
       "client_strings": {
         "act_attack": "هجوم",
@@ -1922,13 +1920,11 @@
     "de": {
       "display_name": "XCOM: The Board Game",
       "short_description": "Eine kooperative Version von XCOM: The Board Game: Das ganze Team greift an, verteidigt und repariert, um die Bedrohung gemeinsam zu besiegen.",
-      "game_logic_rules": "2 or 3 Spieler arbeiten gemeinsam gegen das Spiel. Wer am Zug ist, wählt eine Aktion: angreifen (70 Prozent für 2 Fortschritt, sonst 1), Schilde hochfahren (+2 Schild für diese Runde) oder reparieren (+1 Teamgesundheit, höchstens 6). Haben alle gehandelt, trifft die Bedrohung mit 1 bis 3 Schaden abzüglich des Schilds. Das Team gewinnt gemeinsam, wenn der Fortschritt 10 erreicht, bevor die Teamgesundheit (6 zu Beginn) aufgebraucht ist oder 8 Runden vergehen. Verliert das Team, wird der Einsatz an die Spieler zurückgegeben.",
-      "game_ui_rules": "Eine einzige anpassbare Seite, die im Hoch- und Querformat auf Handy, Tablet und Laptop funktioniert. Ein Titel und eine Statuszeile oben zeigen, wer am Zug ist und was zu tun ist. Spielfeld, Karten, Würfel und andere Spielteile erscheinen als Bereiche aus großen Kacheln; verdeckte Informationen werden als Fragezeichen gezeigt, und jeder Spieler sieht nur seine eigenen Geheimnisse. Bist du am Zug, ist jeder erlaubte Zug entweder eine markierte Kachel zum Antippen oder eine Taste im Aktionsbereich, sodass du nur erlaubte Züge wählen kannst. Eine seitliche Liste zeigt jeden Spieler mit seiner Punktzahl und unterstreicht den, der am Zug ist. Alle Tippflächen sind mindestens 30 mal 30 CSS-Pixel groß, der Text hat hohen Kontrast, und nichts hängt allein von der Farbe ab, weil jede Kachel auch Text trägt.",
+      "game_logic_rules": "2 or 3 Spieler arbeiten gemeinsam gegen das Spiel. Wer am Zug ist, wählt eine Aktion: angreifen (70 Prozent für 2 Fortschritt, sonst 1), Schilde hochfahren (+2 Schild für diese Runde) oder reparieren (+1 Teamgesundheit, höchstens 6). Haben alle gehandelt, trifft die Bedrohung mit 1 bis 3 Schaden abzüglich des Schilds. Das Team gewinnt gemeinsam, wenn der Fortschritt 10 erreicht, bevor die Teamgesundheit (6 zu Beginn) aufgebraucht ist oder 8 Runden vergehen.",
+      "game_ui_rules": "2 or 3 Spieler arbeiten gemeinsam gegen das Spiel. Wer am Zug ist, wählt eine Aktion: angreifen (70 Prozent für 2 Fortschritt, sonst 1), Schilde hochfahren (+2 Schild für diese Runde) oder reparieren (+1 Teamgesundheit, höchstens 6). Haben alle gehandelt, trifft die Bedrohung mit 1 bis 3 Schaden abzüglich des Schilds. Das Team gewinnt gemeinsam, wenn der Fortschritt 10 erreicht, bevor die Teamgesundheit (6 zu Beginn) aufgebraucht ist oder 8 Runden vergehen.",
       "tutorial_strings": {
         "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Eine kooperative Version von XCOM: The Board Game: Das ganze Team greift an, verteidigt und repariert, um die Bedrohung gemeinsam zu besiegen.",
-        "How to play": "So wird gespielt",
-        "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "How to play": "So wird gespielt"
       },
       "client_strings": {
         "act_attack": "Angreifen",
@@ -1964,13 +1960,11 @@
     "es": {
       "display_name": "XCOM: The Board Game",
       "short_description": "Una versión cooperativa de XCOM: The Board Game: todo el equipo ataca, defiende y repara para vencer juntos a la amenaza.",
-      "game_logic_rules": "2 or 3 jugadores cooperan contra el juego. En tu turno eliges una acción: atacar (70 por ciento de ganar 2 de progreso, si no 1), levantar escudos (+2 de escudo esta ronda) o reparar (+1 de salud del equipo, hasta 6). Cuando todos han actuado, la amenaza golpea con 1 a 3 de daño menos el escudo. El equipo gana junto si el progreso llega a 10 antes de que se agote la salud del equipo (6 al empezar) o pasen 8 rondas. Si el equipo pierde, el bote se devuelve a los jugadores.",
-      "game_ui_rules": "Una única página adaptable que funciona en vertical y horizontal en móviles, tabletas y portátiles. Un título y una línea de estado arriba indican de quién es el turno y qué hacer. El tablero, las cartas, los dados y demás elementos se muestran como paneles de fichas grandes; la información oculta aparece como un signo de interrogación y cada jugador solo ve sus propios secretos. En tu turno, cada jugada legal es una ficha resaltada que puedes tocar o un botón en la zona de acciones, de modo que solo puedes elegir jugadas legales. Una lista lateral muestra a cada jugador con su puntuación y subraya al que le toca. Todos los elementos táctiles miden al menos 30 por 30 píxeles CSS, el texto tiene alto contraste y nada depende solo del color porque cada ficha lleva también texto.",
+      "game_logic_rules": "2 or 3 jugadores cooperan contra el juego. En tu turno eliges una acción: atacar (70 por ciento de ganar 2 de progreso, si no 1), levantar escudos (+2 de escudo esta ronda) o reparar (+1 de salud del equipo, hasta 6). Cuando todos han actuado, la amenaza golpea con 1 a 3 de daño menos el escudo. El equipo gana junto si el progreso llega a 10 antes de que se agote la salud del equipo (6 al empezar) o pasen 8 rondas.",
+      "game_ui_rules": "2 or 3 jugadores cooperan contra el juego. En tu turno eliges una acción: atacar (70 por ciento de ganar 2 de progreso, si no 1), levantar escudos (+2 de escudo esta ronda) o reparar (+1 de salud del equipo, hasta 6). Cuando todos han actuado, la amenaza golpea con 1 a 3 de daño menos el escudo. El equipo gana junto si el progreso llega a 10 antes de que se agote la salud del equipo (6 al empezar) o pasen 8 rondas.",
       "tutorial_strings": {
         "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Una versión cooperativa de XCOM: The Board Game: todo el equipo ataca, defiende y repara para vencer juntos a la amenaza.",
-        "How to play": "Cómo jugar",
-        "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "How to play": "Cómo jugar"
       },
       "client_strings": {
         "act_attack": "Atacar",
@@ -2006,13 +2000,11 @@
     "fr": {
       "display_name": "XCOM: The Board Game",
       "short_description": "Une version coopérative de XCOM: The Board Game : toute l'équipe attaque, défend et répare pour vaincre ensemble la menace.",
-      "game_logic_rules": "2 or 3 joueurs coopèrent contre le jeu. À votre tour, choisissez une action : attaquer (70 pour cent de gagner 2 de progression, sinon 1), lever les boucliers (+2 de bouclier pour cette manche) ou réparer (+1 de santé d'équipe, jusqu'à 6). Quand tous ont agi, la menace frappe de 1 à 3 dégâts moins le bouclier. L'équipe gagne ensemble si la progression atteint 10 avant que la santé de l'équipe (6 au départ) tombe à zéro ou que 8 manches passent. Si l'équipe perd, la mise est rendue aux joueurs.",
-      "game_ui_rules": "Une seule page adaptative qui fonctionne en portrait et en paysage sur téléphone, tablette et ordinateur. Un titre et une ligne d'état en haut indiquent à qui c'est le tour et ce qu'il faut faire. Le plateau, les cartes, les dés et les autres éléments sont présentés dans des panneaux de grandes tuiles ; les informations cachées apparaissent sous forme de point d'interrogation et chaque joueur ne voit que ses propres secrets. À votre tour, chaque coup légal est une tuile en surbrillance à toucher ou un bouton dans la zone d'actions, vous ne pouvez donc choisir que des coups légaux. Une liste latérale montre chaque joueur avec son score et souligne celui qui joue. Toutes les zones tactiles font au moins 30 sur 30 pixels CSS, le texte est très contrasté et rien ne repose sur la seule couleur, car chaque tuile porte aussi du texte.",
+      "game_logic_rules": "2 or 3 joueurs coopèrent contre le jeu. À votre tour, choisissez une action : attaquer (70 pour cent de gagner 2 de progression, sinon 1), lever les boucliers (+2 de bouclier pour cette manche) ou réparer (+1 de santé d'équipe, jusqu'à 6). Quand tous ont agi, la menace frappe de 1 à 3 dégâts moins le bouclier. L'équipe gagne ensemble si la progression atteint 10 avant que la santé de l'équipe (6 au départ) tombe à zéro ou que 8 manches passent.",
+      "game_ui_rules": "2 or 3 joueurs coopèrent contre le jeu. À votre tour, choisissez une action : attaquer (70 pour cent de gagner 2 de progression, sinon 1), lever les boucliers (+2 de bouclier pour cette manche) ou réparer (+1 de santé d'équipe, jusqu'à 6). Quand tous ont agi, la menace frappe de 1 à 3 dégâts moins le bouclier. L'équipe gagne ensemble si la progression atteint 10 avant que la santé de l'équipe (6 au départ) tombe à zéro ou que 8 manches passent.",
       "tutorial_strings": {
         "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Une version coopérative de XCOM: The Board Game : toute l'équipe attaque, défend et répare pour vaincre ensemble la menace.",
-        "How to play": "Comment jouer",
-        "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "How to play": "Comment jouer"
       },
       "client_strings": {
         "act_attack": "Attaquer",
@@ -2048,13 +2040,11 @@
     "hi": {
       "display_name": "XCOM: The Board Game",
       "short_description": "XCOM: The Board Game का सहयोगी संस्करण: पूरी टीम हमला, बचाव और मरम्मत करके मिलकर ख़तरे को हराती है।",
-      "game_logic_rules": "2 or 3 खिलाड़ी खेल के ख़िलाफ़ मिलकर खेलते हैं। अपनी बारी पर एक कार्रवाई चुनें: हमला (70 प्रतिशत संभावना से 2 प्रगति, नहीं तो 1), ढाल उठाएँ (इस राउंड के लिए +2 ढाल) या मरम्मत (टीम की सेहत +1, अधिकतम 6)। सबके कार्रवाई करने के बाद ख़तरा 1 से 3 नुक़सान में से ढाल घटाकर चोट करता है। अगर टीम की सेहत (शुरू में 6) ख़त्म होने या 8 राउंड बीतने से पहले प्रगति 10 तक पहुँचे तो टीम साथ जीतती है। टीम हारे तो पॉट खिलाड़ियों को लौटा दिया जाता है।",
-      "game_ui_rules": "एक अनुकूलनशील पेज जो फ़ोन, टैबलेट और लैपटॉप पर खड़ी और आड़ी दोनों स्क्रीन में काम करता है। ऊपर का शीर्षक और स्थिति पंक्ति बताती है कि किसकी बारी है और क्या करना है। बोर्ड, पत्ते, पासे और खेल के दूसरे हिस्से बड़े टाइलों वाले पैनलों में दिखते हैं; छिपी जानकारी प्रश्नचिह्न के रूप में दिखती है और हर खिलाड़ी सिर्फ़ अपने रहस्य देखता है। आपकी बारी पर हर मान्य चाल या तो छूने योग्य चमकता टाइल है या कार्रवाई वाले क्षेत्र का एक बटन, इसलिए आप सिर्फ़ मान्य चालें चुन सकते हैं। साइड की सूची हर खिलाड़ी को उसके अंकों के साथ दिखाती है और जिसकी बारी है उसे रेखांकित करती है। सभी छूने योग्य जगहें कम से कम 30 गुणा 30 CSS पिक्सेल की हैं, पाठ का कंट्रास्ट ऊँचा है और कुछ भी सिर्फ़ रंग पर निर्भर नहीं है क्योंकि हर टाइल पर पाठ भी है।",
+      "game_logic_rules": "2 or 3 खिलाड़ी खेल के ख़िलाफ़ मिलकर खेलते हैं। अपनी बारी पर एक कार्रवाई चुनें: हमला (70 प्रतिशत संभावना से 2 प्रगति, नहीं तो 1), ढाल उठाएँ (इस राउंड के लिए +2 ढाल) या मरम्मत (टीम की सेहत +1, अधिकतम 6)। सबके कार्रवाई करने के बाद ख़तरा 1 से 3 नुक़सान में से ढाल घटाकर चोट करता है। अगर टीम की सेहत (शुरू में 6) ख़त्म होने या 8 राउंड बीतने से पहले प्रगति 10 तक पहुँचे तो टीम साथ जीतती है।",
+      "game_ui_rules": "2 or 3 खिलाड़ी खेल के ख़िलाफ़ मिलकर खेलते हैं। अपनी बारी पर एक कार्रवाई चुनें: हमला (70 प्रतिशत संभावना से 2 प्रगति, नहीं तो 1), ढाल उठाएँ (इस राउंड के लिए +2 ढाल) या मरम्मत (टीम की सेहत +1, अधिकतम 6)। सबके कार्रवाई करने के बाद ख़तरा 1 से 3 नुक़सान में से ढाल घटाकर चोट करता है। अगर टीम की सेहत (शुरू में 6) ख़त्म होने या 8 राउंड बीतने से पहले प्रगति 10 तक पहुँचे तो टीम साथ जीतती है।",
       "tutorial_strings": {
         "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "XCOM: The Board Game का सहयोगी संस्करण: पूरी टीम हमला, बचाव और मरम्मत करके मिलकर ख़तरे को हराती है।",
-        "How to play": "कैसे खेलें",
-        "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "How to play": "कैसे खेलें"
       },
       "client_strings": {
         "act_attack": "हमला करें",
@@ -2090,13 +2080,11 @@
     "pt": {
       "display_name": "XCOM: The Board Game",
       "short_description": "Uma versão cooperativa de XCOM: The Board Game: toda a equipa ataca, defende e repara para vencer a ameaça em conjunto.",
-      "game_logic_rules": "2 or 3 jogadores cooperam contra o jogo. Na sua vez escolhe uma ação: atacar (70 por cento de ganhar 2 de progresso, senão 1), levantar escudos (+2 de escudo nesta ronda) ou reparar (+1 de saúde da equipa, até 6). Depois de todos agirem, a ameaça atinge com 1 a 3 de dano menos o escudo. A equipa ganha em conjunto se o progresso chegar a 10 antes de a saúde da equipa (6 no início) acabar ou de passarem 8 rondas. Se a equipa perder, a aposta é devolvida aos jogadores.",
-      "game_ui_rules": "Uma única página adaptável que funciona na vertical e na horizontal em telemóveis, tablets e portáteis. Um título e uma linha de estado no topo dizem de quem é a vez e o que fazer. O tabuleiro, as cartas, os dados e outras peças aparecem como painéis de peças grandes; a informação oculta surge como um ponto de interrogação e cada jogador só vê os seus próprios segredos. Na sua vez, cada jogada legal é uma peça destacada em que pode tocar ou um botão na área de ações, por isso só pode escolher jogadas legais. Uma lista lateral mostra cada jogador com a sua pontuação e sublinha quem joga. Todas as áreas tocáveis têm pelo menos 30 por 30 píxeis CSS, o texto tem alto contraste e nada depende só da cor, porque cada peça também tem texto.",
+      "game_logic_rules": "2 or 3 jogadores cooperam contra o jogo. Na sua vez escolhe uma ação: atacar (70 por cento de ganhar 2 de progresso, senão 1), levantar escudos (+2 de escudo nesta ronda) ou reparar (+1 de saúde da equipa, até 6). Depois de todos agirem, a ameaça atinge com 1 a 3 de dano menos o escudo. A equipa ganha em conjunto se o progresso chegar a 10 antes de a saúde da equipa (6 no início) acabar ou de passarem 8 rondas.",
+      "game_ui_rules": "2 or 3 jogadores cooperam contra o jogo. Na sua vez escolhe uma ação: atacar (70 por cento de ganhar 2 de progresso, senão 1), levantar escudos (+2 de escudo nesta ronda) ou reparar (+1 de saúde da equipa, até 6). Depois de todos agirem, a ameaça atinge com 1 a 3 de dano menos o escudo. A equipa ganha em conjunto se o progresso chegar a 10 antes de a saúde da equipa (6 no início) acabar ou de passarem 8 rondas.",
       "tutorial_strings": {
         "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Uma versão cooperativa de XCOM: The Board Game: toda a equipa ataca, defende e repara para vencer a ameaça em conjunto.",
-        "How to play": "Como jogar",
-        "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "How to play": "Como jogar"
       },
       "client_strings": {
         "act_attack": "Atacar",
@@ -2132,13 +2120,11 @@
     "zh": {
       "display_name": "XCOM: The Board Game",
       "short_description": "XCOM: The Board Game的合作版：全队一起进攻、防守和修复，共同击败威胁。",
-      "game_logic_rules": "2 or 3名玩家合作对抗游戏。轮到你时选择一个行动：进攻（70%几率获得2点进度，否则1点）、升起护盾（本轮+2护盾）或修复（团队生命+1，上限6）。所有玩家行动后，威胁造成1到3点伤害，减去护盾。如果进度在团队生命（开局6）耗尽或经过8轮之前达到10，团队共同获胜。如果团队失败，奖池退还给玩家。",
-      "game_ui_rules": "一个可自适应的页面，在手机、平板和笔记本电脑的竖屏和横屏下都能使用。顶部的标题和状态栏说明轮到谁以及该做什么。棋盘、纸牌、骰子等游戏元素显示为由大块方块组成的面板；隐藏信息显示为问号，每位玩家只能看到自己的秘密。轮到你时，每个合法操作要么是可点按的高亮方块，要么是操作区里的按钮，因此你只能选择合法操作。侧边列表显示每位玩家及其得分，并给当前行动的玩家加下划线。所有可点按区域至少为 30×30 CSS 像素，文字对比度高，并且不只依赖颜色，因为每个方块都带有文字。",
+      "game_logic_rules": "2 or 3名玩家合作对抗游戏。轮到你时选择一个行动：进攻（70%几率获得2点进度，否则1点）、升起护盾（本轮+2护盾）或修复（团队生命+1，上限6）。所有玩家行动后，威胁造成1到3点伤害，减去护盾。如果进度在团队生命（开局6）耗尽或经过8轮之前达到10，团队共同获胜。",
+      "game_ui_rules": "2 or 3名玩家合作对抗游戏。轮到你时选择一个行动：进攻（70%几率获得2点进度，否则1点）、升起护盾（本轮+2护盾）或修复（团队生命+1，上限6）。所有玩家行动后，威胁造成1到3点伤害，减去护盾。如果进度在团队生命（开局6）耗尽或经过8轮之前达到10，团队共同获胜。",
       "tutorial_strings": {
         "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "XCOM: The Board Game的合作版：全队一起进攻、防守和修复，共同击败威胁。",
-        "How to play": "玩法",
-        "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "How to play": "玩法"
       },
       "client_strings": {
         "act_attack": "进攻",

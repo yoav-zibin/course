@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Agon is played on a hexagonal board of 91 cells. Each player has a queen and eleven guards, starting in a wedge at opposite corners of the rim. On your turn, either step one of your pieces to an adjacent empty cell, or re-enter one of your captured pieces onto an empty cell of the outer ring. Captures are by custodian: after you step, any enemy piece caught in a straight line between the piece you moved and another of your pieces is captured and leaves the board, ready to be re-entered by its owner on a later turn; the queen can be captured and re-entered the same way. You win the moment your queen stands on the central throne cell with all six cells around it held by your guards. A player with no legal move loses. If 150 plies pass without a winner, the game is a draw.",
-  "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
+  "ui_instructions": "To move, select your queen or a guard, then tap a highlighted hex. To bring back a captured piece, choose the queen or a guard and tap a highlighted hex on the outer ring.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Walk your queen to the throne and ring her with six guards — flank enemies to capture them.</p>",
     "text": "Walk your queen to the throne and ring her with six guards — flank enemies to capture them."
@@ -5983,7 +5983,7 @@
       "display_name": "آغون",
       "short_description": "آغون: حرس الملكة — أوصل ملكتك إلى العرش في قلب اللوحة السداسية وأحطها بالحراس.",
       "game_logic_rules": "تُلعب آغون على لوحة سداسية من 91 خلية. لكل لاعب ملكة وأحد عشر حارساً، يبدأون على شكل إسفين في زاويتين متقابلتين من الحافة. في دورك، إما أن تنقل إحدى قطعك إلى خلية مجاورة فارغة، أو تعيد إحدى قطعك الملتقطة إلى خلية فارغة في الحلقة الخارجية. والالتقاط بالحصار: فبعد خطوتك، تُزال أي قطعة عدو محصورة في خط مستقيم بين القطعة التي حرّكتها وقطعة أخرى لك، وتغادر اللوحة لتكون جاهزة لأن يعيدها صاحبها في دور لاحق؛ ويمكن التقاط الملكة وإعادتها بالطريقة نفسها. وتفوز في اللحظة التي تقف فيها ملكتك على خلية العرش المركزية والخلايا الست حولها بيد حراسك. واللاعب الذي لا حركة قانونية لديه يخسر. فإذا مرّت 150 نصف حركة دون فائز، كانت اللعبة تعادلاً.",
-      "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
+      "game_ui_rules": "للتحرك، اختر الملكة أو أحد الحراس ثم اضغط على خانة سداسية مميزة. لإعادة قطعة مأخوذة، اختر الملكة أو حارسًا واضغط على خانة مميزة في الحلقة الخارجية.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "أوصل ملكتك إلى العرش وأحطها بستة حراس — وحاصر الأعداء لالتقاطهم."
@@ -6018,7 +6018,7 @@
       "display_name": "Agon",
       "short_description": "Agon: die Garde der Königin — bringe deine Königin zum Thron im Herzen des Sechseckbretts und umgebe sie mit Wachen.",
       "game_logic_rules": "Agon wird auf einem sechseckigen Brett mit 91 Feldern gespielt. Jeder Spieler hat eine Königin und elf Wachen, die in einem Keil an gegenüberliegenden Ecken des Rands starten. Ziehe in deinem Zug entweder einen deiner Steine auf ein angrenzendes leeres Feld oder setze einen deiner geschlagenen Steine auf ein leeres Feld des Außenrings wieder ein. Geschlagen wird durch Einklemmen: Nach deinem Schritt wird jeder gegnerische Stein entfernt, der in gerader Linie zwischen dem gezogenen Stein und einem anderen deiner Steine gefangen ist, und kann später von seinem Besitzer wieder eingesetzt werden; die Königin kann ebenso geschlagen und wieder eingesetzt werden. Du gewinnst in dem Moment, in dem deine Königin auf dem zentralen Thronfeld steht und alle sechs Felder darum von deinen Wachen gehalten werden. Ein Spieler ohne legalen Zug verliert. Vergehen 150 Halbzüge ohne Sieger, ist die Partie unentschieden.",
-      "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
+      "game_ui_rules": "Wähle zum Ziehen deine Königin oder eine Wache und tippe auf ein markiertes Sechseck. Wähle zum Zurückholen einer geschlagenen Figur die Königin oder eine Wache und tippe auf ein markiertes Sechseck am äußeren Rand.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Bringe deine Königin zum Thron und umgebe sie mit sechs Wachen — flankiere Gegner, um sie zu schlagen."
@@ -6053,7 +6053,7 @@
       "display_name": "Agón",
       "short_description": "Agon: la guardia de la reina — lleva a tu reina al trono en el corazón del tablero hexagonal y rodéala de guardias.",
       "game_logic_rules": "Agon se juega en un tablero hexagonal de 91 celdas. Cada jugador tiene una reina y once guardias, que parten en cuña en esquinas opuestas del borde. En tu turno, mueve una de tus piezas a una celda adyacente vacía, o reintroduce una de tus piezas capturadas en una celda vacía del anillo exterior. Las capturas son por custodia: tras tu paso, toda pieza enemiga atrapada en línea recta entre la pieza movida y otra tuya es capturada y sale del tablero, lista para que su dueño la reintroduzca en un turno posterior; la reina puede ser capturada y reintroducida igual. Ganas en el momento en que tu reina esté en la celda del trono central con las seis celdas alrededor ocupadas por tus guardias. Un jugador sin jugada legal pierde. Si pasan 150 medias jugadas sin ganador, la partida es empate.",
-      "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
+      "game_ui_rules": "Para mover, selecciona tu reina o un guardia y toca un hexágono resaltado. Para recuperar una pieza capturada, elige la reina o un guardia y toca un hexágono resaltado del anillo exterior.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Lleva a tu reina al trono y rodéala con seis guardias — flanquea enemigos para capturarlos."
@@ -6088,7 +6088,7 @@
       "display_name": "Agon",
       "short_description": "Agon : la garde de la reine — menez votre reine au trône au cœur du plateau hexagonal et entourez-la de gardes.",
       "game_logic_rules": "Agon se joue sur un plateau hexagonal de 91 cases. Chaque joueur a une reine et onze gardes, partant en coin aux angles opposés du bord. À votre tour, déplacez une de vos pièces vers une case adjacente vide, ou faites rentrer une de vos pièces capturées sur une case vide de l'anneau extérieur. Les captures sont par encadrement : après votre pas, toute pièce ennemie prise en ligne droite entre la pièce déplacée et une autre de vos pièces est capturée et quitte le plateau, prête à être réintroduite par son propriétaire plus tard ; la reine peut être capturée et réintroduite de même. Vous gagnez dès que votre reine se tient sur la case du trône central avec les six cases autour occupées par vos gardes. Un joueur sans coup légal perd. Si 150 demi-coups passent sans vainqueur, la partie est nulle.",
-      "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
+      "game_ui_rules": "Pour jouer, sélectionnez votre reine ou un garde, puis touchez un hexagone en surbrillance. Pour ramener une pièce capturée, choisissez la reine ou un garde et touchez un hexagone en surbrillance sur l’anneau extérieur.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Menez votre reine au trône et entourez-la de six gardes — flanquez les ennemis pour les capturer."
@@ -6123,7 +6123,7 @@
       "display_name": "एगॉन",
       "short_description": "एगॉन: रानी का पहरा — अपनी रानी को षट्भुज बोर्ड के केंद्र के सिंहासन तक पहुँचाएँ और उसके चारों ओर पहरेदार खड़े करें।",
       "game_logic_rules": "एगॉन 91 खानों वाले षट्भुज बोर्ड पर खेला जाता है। हर खिलाड़ी के पास एक रानी और ग्यारह पहरेदार होते हैं, जो किनारे के विपरीत कोनों पर कील के आकार में शुरू होते हैं। अपनी बारी पर, अपने किसी मोहरे को निकटवर्ती खाली खाने में चलें, या अपने पकड़े गए मोहरों में से एक को बाहरी वलय के खाली खाने पर फिर से रखें। पकड़ घेराबंदी से होती है: आपके कदम के बाद, जो भी शत्रु मोहरा आपके चले गए मोहरे और आपके किसी अन्य मोहरे के बीच सीधी रेखा में फँसा हो, वह पकड़ा जाता है और बोर्ड से हट जाता है, और उसका मालिक बाद की बारी में उसे फिर रख सकता है; रानी को भी ऐसे ही पकड़ा और फिर रखा जा सकता है। आप उसी क्षण जीतते हैं जब आपकी रानी केंद्रीय सिंहासन खाने पर खड़ी हो और उसके चारों ओर के छह खाने आपके पहरेदारों के पास हों। जिस खिलाड़ी के पास कोई वैध चाल न हो, वह हारता है। यदि 150 अर्ध-चालें बिना विजेता के बीत जाएँ, तो खेल ड्रॉ होता है।",
-      "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
+      "game_ui_rules": "चाल चलने के लिए अपनी रानी या पहरेदार चुनें, फिर चमकते षट्कोण पर टैप करें। पकड़ा गया मोहरा वापस लाने के लिए रानी या पहरेदार चुनें और बाहरी घेरे के चमकते षट्कोण पर टैप करें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "अपनी रानी को सिंहासन तक ले जाएँ और उसके चारों ओर छह पहरेदार लगाएँ — शत्रुओं को घेरकर पकड़ें।"
@@ -6158,7 +6158,7 @@
       "display_name": "Agon",
       "short_description": "Agon: a guarda da rainha — leve sua rainha ao trono no coração do tabuleiro hexagonal e cerque-a de guardas.",
       "game_logic_rules": "Agon é jogado num tabuleiro hexagonal de 91 casas. Cada jogador tem uma rainha e onze guardas, partindo em cunha em cantos opostos da borda. Na sua vez, mova uma das suas peças para uma casa adjacente vazia, ou reintroduza uma das suas peças capturadas numa casa vazia do anel exterior. As capturas são por custódia: após o seu passo, qualquer peça inimiga apanhada em linha reta entre a peça movida e outra sua é capturada e sai do tabuleiro, pronta para ser reintroduzida pelo dono num turno posterior; a rainha pode ser capturada e reintroduzida da mesma forma. Você vence no momento em que sua rainha estiver na casa do trono central com as seis casas ao redor ocupadas pelos seus guardas. Um jogador sem lance legal perde. Se 150 meios-lances passarem sem vencedor, a partida empata.",
-      "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
+      "game_ui_rules": "Para mover, selecione a sua rainha ou um guarda e toque num hexágono destacado. Para recuperar uma peça capturada, escolha a rainha ou um guarda e toque num hexágono destacado no anel exterior.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Leve sua rainha ao trono e cerque-a com seis guardas — flanqueie inimigos para capturá-los."
@@ -6193,7 +6193,7 @@
       "display_name": "阿贡棋",
       "short_description": "阿贡棋：王后的卫队——把你的王后送上六边形棋盘中央的王座，并用卫兵环绕她。",
       "game_logic_rules": "阿贡棋在 91 格的六边形棋盘上进行。每位玩家有一名王后和十一名卫兵，从棋盘边缘相对的两角以楔形出发。轮到你时，可将一枚棋子走到相邻空格，或将一枚被吃的棋子从外圈的空格重新放回。吃子采用夹击：你落子后，任何被夹在你所移动的棋子与你另一枚棋子之间的直线上的敌子都会被吃掉并离开棋盘，其主人可在之后的回合将其重新放入；王后也可被吃并以同样方式返回。当你的王后站在中央王座格上，且其周围六格全部由你的卫兵占据时，你立即获胜。无合法步可走的玩家落败。若 150 个半回合过去仍无胜者，则平局。",
-      "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
+      "game_ui_rules": "移动时，选中自己的女王或卫兵，再点击高亮的六角格。要让被俘的棋子回场，选择女王或卫兵，再点击外圈高亮的六角格。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "把王后送上王座，用六名卫兵环绕她——夹击敌人来吃子。"

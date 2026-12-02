@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Toss two pigs or keep your turn points. Same-side pigs score1; opposite sides lose the turn. Razorback/trotter score5, snouter10, jowler15; matching upright poses double their combined score. Touching pigs reset your total; piggyback eliminates you. Keep100 points to win. Digital tosses use published approximate pose frequencies and rare contact events.",
-  "ui_instructions": "A responsive game table with a score strip, current round, visual playing area, and legal move buttons. The server owns all rules and hidden information.",
+  "ui_instructions": "Toss two pigs or keep your turn points. Same-side pigs score1; opposite sides lose the turn. Razorback/trotter score5, snouter10, jowler15; matching upright poses double their combined score. Touching pigs reset your total; piggyback eliminates you. Keep100 points to win. Digital tosses use published approximate pose frequencies and rare contact events.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><main style=\"font:18px system-ui;max-width:48rem;margin:auto;padding:24px\"><h1>How to play</h1><p>Toss two pigs or keep your turn points. Same-side pigs score1; opposite sides lose the turn. Razorback/trotter score5, snouter10, jowler15; matching upright poses double their combined score. Touching pigs reset your total; piggyback eliminates you. Keep100 points to win. Digital tosses use published approximate pose frequencies and rare contact events.</p></main>",
     "text": "Toss two pigs or keep your turn points. Same-side pigs score1; opposite sides lose the turn. Razorback/trotter score5, snouter10, jowler15; matching upright poses double their combined score. Touching pigs reset your total; piggyback eliminates you. Keep100 points to win. Digital tosses use published approximate pose frequencies and rare contact events."
@@ -978,7 +978,7 @@
       "display_name": "Pass the Pigs",
       "short_description": "ارمِ خنزيرين أو احتفظ بنقاط الدور. الجانبان المتشابهان1؛ المختلفان يخسران الدور. الظهر/الوقوف5 والخطم10 والميل15؛ الوضعان القائمان المتطابقان يضاعفان المجموع. التلامس يصفر الكل والتراكب يقصي. احتفظ100 للفوز. الرميات الرقمية بترددات تقريبية منشورة وتلامس نادر.",
       "game_logic_rules": "ارمِ خنزيرين أو احتفظ بنقاط الدور. الجانبان المتشابهان1؛ المختلفان يخسران الدور. الظهر/الوقوف5 والخطم10 والميل15؛ الوضعان القائمان المتطابقان يضاعفان المجموع. التلامس يصفر الكل والتراكب يقصي. احتفظ100 للفوز. الرميات الرقمية بترددات تقريبية منشورة وتلامس نادر.",
-      "game_ui_rules": "طاولة متجاوبة تعرض النقاط والجولة ومنطقة اللعب وأزرار النقلات القانونية. يدير الخادم القواعد والمعلومات المخفية.",
+      "game_ui_rules": "ارمِ خنزيرين أو احتفظ بنقاط الدور. الجانبان المتشابهان1؛ المختلفان يخسران الدور. الظهر/الوقوف5 والخطم10 والميل15؛ الوضعان القائمان المتطابقان يضاعفان المجموع. التلامس يصفر الكل والتراكب يقصي. احتفظ100 للفوز. الرميات الرقمية بترددات تقريبية منشورة وتلامس نادر.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Toss two pigs or keep your turn points. Same-side pigs score1; opposite sides lose the turn. Razorback/trotter score5, snouter10, jowler15; matching upright poses double their combined score. Touching pigs reset your total; piggyback eliminates you. Keep100 points to win. Digital tosses use published approximate pose frequencies and rare contact events.": "ارمِ خنزيرين أو احتفظ بنقاط الدور. الجانبان المتشابهان1؛ المختلفان يخسران الدور. الظهر/الوقوف5 والخطم10 والميل15؛ الوضعان القائمان المتطابقان يضاعفان المجموع. التلامس يصفر الكل والتراكب يقصي. احتفظ100 للفوز. الرميات الرقمية بترددات تقريبية منشورة وتلامس نادر."
@@ -1022,7 +1022,7 @@
       "display_name": "Pass the Pigs",
       "short_description": "Wirf zwei Schweine oder sichere Zugpunkte. Gleiche Seite1, ungleiche Seiten verlieren den Zug. Rücken/stehend5, Schnauze10, schräg15; gleiche aufrechte Lagen verdoppeln die Summe. Berührung setzt Gesamtpunkte zurück, Übereinander eliminiert. Sichere100 zum Sieg. Digitale Näherungswahrscheinlichkeiten mit seltenem Kontakt.",
       "game_logic_rules": "Wirf zwei Schweine oder sichere Zugpunkte. Gleiche Seite1, ungleiche Seiten verlieren den Zug. Rücken/stehend5, Schnauze10, schräg15; gleiche aufrechte Lagen verdoppeln die Summe. Berührung setzt Gesamtpunkte zurück, Übereinander eliminiert. Sichere100 zum Sieg. Digitale Näherungswahrscheinlichkeiten mit seltenem Kontakt.",
-      "game_ui_rules": "Anpassbarer Spieltisch mit Punkten, Runde, Spielfeld und erlaubten Zügen. Der Server verwaltet Regeln und geheime Informationen.",
+      "game_ui_rules": "Wirf zwei Schweine oder sichere Zugpunkte. Gleiche Seite1, ungleiche Seiten verlieren den Zug. Rücken/stehend5, Schnauze10, schräg15; gleiche aufrechte Lagen verdoppeln die Summe. Berührung setzt Gesamtpunkte zurück, Übereinander eliminiert. Sichere100 zum Sieg. Digitale Näherungswahrscheinlichkeiten mit seltenem Kontakt.",
       "tutorial_strings": {
         "How to play": "Spielanleitung",
         "Toss two pigs or keep your turn points. Same-side pigs score1; opposite sides lose the turn. Razorback/trotter score5, snouter10, jowler15; matching upright poses double their combined score. Touching pigs reset your total; piggyback eliminates you. Keep100 points to win. Digital tosses use published approximate pose frequencies and rare contact events.": "Wirf zwei Schweine oder sichere Zugpunkte. Gleiche Seite1, ungleiche Seiten verlieren den Zug. Rücken/stehend5, Schnauze10, schräg15; gleiche aufrechte Lagen verdoppeln die Summe. Berührung setzt Gesamtpunkte zurück, Übereinander eliminiert. Sichere100 zum Sieg. Digitale Näherungswahrscheinlichkeiten mit seltenem Kontakt."
@@ -1066,7 +1066,7 @@
       "display_name": "Pass the Pigs",
       "short_description": "Lanza dos cerdos o guarda puntos del turno. Lados iguales dan1; opuestos pierden turno. Lomo/de pie5, hocico10, apoyado15; posiciones iguales duplican la suma. Contacto reinicia total; uno encima elimina. Guarda100 para ganar. Se usan frecuencias aproximadas publicadas y contacto raro.",
       "game_logic_rules": "Lanza dos cerdos o guarda puntos del turno. Lados iguales dan1; opuestos pierden turno. Lomo/de pie5, hocico10, apoyado15; posiciones iguales duplican la suma. Contacto reinicia total; uno encima elimina. Guarda100 para ganar. Se usan frecuencias aproximadas publicadas y contacto raro.",
-      "game_ui_rules": "Mesa adaptable con marcadores, ronda, área visual y botones de jugadas legales. El servidor controla las reglas y la información oculta.",
+      "game_ui_rules": "Lanza dos cerdos o guarda puntos del turno. Lados iguales dan1; opuestos pierden turno. Lomo/de pie5, hocico10, apoyado15; posiciones iguales duplican la suma. Contacto reinicia total; uno encima elimina. Guarda100 para ganar. Se usan frecuencias aproximadas publicadas y contacto raro.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Toss two pigs or keep your turn points. Same-side pigs score1; opposite sides lose the turn. Razorback/trotter score5, snouter10, jowler15; matching upright poses double their combined score. Touching pigs reset your total; piggyback eliminates you. Keep100 points to win. Digital tosses use published approximate pose frequencies and rare contact events.": "Lanza dos cerdos o guarda puntos del turno. Lados iguales dan1; opuestos pierden turno. Lomo/de pie5, hocico10, apoyado15; posiciones iguales duplican la suma. Contacto reinicia total; uno encima elimina. Guarda100 para ganar. Se usan frecuencias aproximadas publicadas y contacto raro."
@@ -1110,7 +1110,7 @@
       "display_name": "Pass the Pigs",
       "short_description": "Lancez deux cochons ou gardez. Même côté vaut1 ; côtés opposés perdent le tour. Dos/debout5, groin10, incliné15 ; poses identiques doublent la somme. Contact remet le total à zéro ; superposition élimine. Gardez100 pour gagner. Fréquences approximatives publiées et contacts rares.",
       "game_logic_rules": "Lancez deux cochons ou gardez. Même côté vaut1 ; côtés opposés perdent le tour. Dos/debout5, groin10, incliné15 ; poses identiques doublent la somme. Contact remet le total à zéro ; superposition élimine. Gardez100 pour gagner. Fréquences approximatives publiées et contacts rares.",
-      "game_ui_rules": "Table adaptative avec scores, manche, zone de jeu et boutons de coups légaux. Le serveur contrôle les règles et les informations cachées.",
+      "game_ui_rules": "Lancez deux cochons ou gardez. Même côté vaut1 ; côtés opposés perdent le tour. Dos/debout5, groin10, incliné15 ; poses identiques doublent la somme. Contact remet le total à zéro ; superposition élimine. Gardez100 pour gagner. Fréquences approximatives publiées et contacts rares.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Toss two pigs or keep your turn points. Same-side pigs score1; opposite sides lose the turn. Razorback/trotter score5, snouter10, jowler15; matching upright poses double their combined score. Touching pigs reset your total; piggyback eliminates you. Keep100 points to win. Digital tosses use published approximate pose frequencies and rare contact events.": "Lancez deux cochons ou gardez. Même côté vaut1 ; côtés opposés perdent le tour. Dos/debout5, groin10, incliné15 ; poses identiques doublent la somme. Contact remet le total à zéro ; superposition élimine. Gardez100 pour gagner. Fréquences approximatives publiées et contacts rares."
@@ -1154,7 +1154,7 @@
       "display_name": "Pass the Pigs",
       "short_description": "दो सूअर फेंकें या बारी के अंक रखें। समान बगल1; विपरीत बगल बारी खोती है। पीठ/खड़े5, थूथन10, झुके15; समान सीधी मुद्राएँ योग दोगुना करें। छूने पर कुल शून्य, एक पर दूसरा होने पर बाहर।100 रखकर जीतें। डिजिटल फेंक प्रकाशित अनुमानित आवृत्तियाँ और दुर्लभ संपर्क इस्तेमाल करता है।",
       "game_logic_rules": "दो सूअर फेंकें या बारी के अंक रखें। समान बगल1; विपरीत बगल बारी खोती है। पीठ/खड़े5, थूथन10, झुके15; समान सीधी मुद्राएँ योग दोगुना करें। छूने पर कुल शून्य, एक पर दूसरा होने पर बाहर।100 रखकर जीतें। डिजिटल फेंक प्रकाशित अनुमानित आवृत्तियाँ और दुर्लभ संपर्क इस्तेमाल करता है।",
-      "game_ui_rules": "अनुकूलनीय खेल मेज़ में स्कोर, दौर, दृश्य क्षेत्र और वैध चालों के बटन हैं। सर्वर नियम और छिपी जानकारी संभालता है।",
+      "game_ui_rules": "दो सूअर फेंकें या बारी के अंक रखें। समान बगल1; विपरीत बगल बारी खोती है। पीठ/खड़े5, थूथन10, झुके15; समान सीधी मुद्राएँ योग दोगुना करें। छूने पर कुल शून्य, एक पर दूसरा होने पर बाहर।100 रखकर जीतें। डिजिटल फेंक प्रकाशित अनुमानित आवृत्तियाँ और दुर्लभ संपर्क इस्तेमाल करता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Toss two pigs or keep your turn points. Same-side pigs score1; opposite sides lose the turn. Razorback/trotter score5, snouter10, jowler15; matching upright poses double their combined score. Touching pigs reset your total; piggyback eliminates you. Keep100 points to win. Digital tosses use published approximate pose frequencies and rare contact events.": "दो सूअर फेंकें या बारी के अंक रखें। समान बगल1; विपरीत बगल बारी खोती है। पीठ/खड़े5, थूथन10, झुके15; समान सीधी मुद्राएँ योग दोगुना करें। छूने पर कुल शून्य, एक पर दूसरा होने पर बाहर।100 रखकर जीतें। डिजिटल फेंक प्रकाशित अनुमानित आवृत्तियाँ और दुर्लभ संपर्क इस्तेमाल करता है।"
@@ -1198,7 +1198,7 @@
       "display_name": "Pass the Pigs",
       "short_description": "Lance dois porcos ou guarde pontos. Mesmo lado vale1; lados opostos perdem turno. Costas/em pé5, focinho10, inclinado15; poses iguais dobram a soma. Contato zera total; um sobre outro elimina. Guarde100 para vencer. Frequências aproximadas publicadas e contato raro.",
       "game_logic_rules": "Lance dois porcos ou guarde pontos. Mesmo lado vale1; lados opostos perdem turno. Costas/em pé5, focinho10, inclinado15; poses iguais dobram a soma. Contato zera total; um sobre outro elimina. Guarde100 para vencer. Frequências aproximadas publicadas e contato raro.",
-      "game_ui_rules": "Mesa responsiva com placar, rodada, área visual e botões de jogadas válidas. O servidor controla regras e informações ocultas.",
+      "game_ui_rules": "Lance dois porcos ou guarde pontos. Mesmo lado vale1; lados opostos perdem turno. Costas/em pé5, focinho10, inclinado15; poses iguais dobram a soma. Contato zera total; um sobre outro elimina. Guarde100 para vencer. Frequências aproximadas publicadas e contato raro.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Toss two pigs or keep your turn points. Same-side pigs score1; opposite sides lose the turn. Razorback/trotter score5, snouter10, jowler15; matching upright poses double their combined score. Touching pigs reset your total; piggyback eliminates you. Keep100 points to win. Digital tosses use published approximate pose frequencies and rare contact events.": "Lance dois porcos ou guarde pontos. Mesmo lado vale1; lados opostos perdem turno. Costas/em pé5, focinho10, inclinado15; poses iguais dobram a soma. Contato zera total; um sobre outro elimina. Guarde100 para vencer. Frequências aproximadas publicadas e contato raro."
@@ -1242,7 +1242,7 @@
       "display_name": "Pass the Pigs",
       "short_description": "掷两只猪或保留回合分。同侧躺得1，异侧躺丢本回合分。背躺/站立各5，鼻立10，斜靠15；相同直立姿势使合计翻倍。接触清空总分，叠猪出局。保留到100分获胜。数字投掷采用公开近似姿势频率及罕见接触事件。",
       "game_logic_rules": "掷两只猪或保留回合分。同侧躺得1，异侧躺丢本回合分。背躺/站立各5，鼻立10，斜靠15；相同直立姿势使合计翻倍。接触清空总分，叠猪出局。保留到100分获胜。数字投掷采用公开近似姿势频率及罕见接触事件。",
-      "game_ui_rules": "自适应游戏桌显示分数、回合、游戏区和合法行动按钮。服务器管理所有规则及隐藏信息。",
+      "game_ui_rules": "掷两只猪或保留回合分。同侧躺得1，异侧躺丢本回合分。背躺/站立各5，鼻立10，斜靠15；相同直立姿势使合计翻倍。接触清空总分，叠猪出局。保留到100分获胜。数字投掷采用公开近似姿势频率及罕见接触事件。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Toss two pigs or keep your turn points. Same-side pigs score1; opposite sides lose the turn. Razorback/trotter score5, snouter10, jowler15; matching upright poses double their combined score. Touching pigs reset your total; piggyback eliminates you. Keep100 points to win. Digital tosses use published approximate pose frequencies and rare contact events.": "掷两只猪或保留回合分。同侧躺得1，异侧躺丢本回合分。背躺/站立各5，鼻立10，斜靠15；相同直立姿势使合计翻倍。接触清空总分，叠猪出局。保留到100分获胜。数字投掷采用公开近似姿势频率及罕见接触事件。"

@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Choose a main from 5 to 9 and roll two dice. Main wins; 2 or 3 loses. With main 7, 11 wins and 12 loses; with 6 or 8, 12 wins and 11 loses; with 5 or 9 both lose. Other totals set a chance: repeat it before the main to win. Three consecutive losses pass the dice. Most wins after eight resolved trials wins.",
-  "ui_instructions": "A responsive game table with a score strip, current round, visual playing area, and legal move buttons. The server owns all rules and hidden information.",
+  "ui_instructions": "Choose a main from 5 to 9 and roll two dice. Main wins; 2 or 3 loses. With main 7, 11 wins and 12 loses; with 6 or 8, 12 wins and 11 loses; with 5 or 9 both lose. Other totals set a chance: repeat it before the main to win. Three consecutive losses pass the dice. Most wins after eight resolved trials wins.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><main style=\"font:18px system-ui;max-width:48rem;margin:auto;padding:24px\"><h1>How to play</h1><p>Choose a main from 5 to 9 and roll two dice. Main wins; 2 or 3 loses. With main 7, 11 wins and 12 loses; with 6 or 8, 12 wins and 11 loses; with 5 or 9 both lose. Other totals set a chance: repeat it before the main to win. Three consecutive losses pass the dice. Most wins after eight resolved trials wins.</p></main>",
     "text": "Choose a main from 5 to 9 and roll two dice. Main wins; 2 or 3 loses. With main 7, 11 wins and 12 loses; with 6 or 8, 12 wins and 11 loses; with 5 or 9 both lose. Other totals set a chance: repeat it before the main to win. Three consecutive losses pass the dice. Most wins after eight resolved trials wins."
@@ -977,7 +977,7 @@
       "display_name": "Hazard",
       "short_description": "اختر رئيسيًا 5–9. الرئيسي يفوز و2 أو3 يخسر. مع7 يفوز11 ويخسر12؛ مع6 أو8 يفوز12 ويخسر11؛ مع5 أو9 يخسر الاثنان. غير ذلك يصبح فرصة: كرره قبل الرئيسي للفوز. ثلاث خسائر متتابعة تمرر النرد. أكثر انتصارات بعد ثماني محاولات محسومة يفوز.",
       "game_logic_rules": "اختر رئيسيًا 5–9. الرئيسي يفوز و2 أو3 يخسر. مع7 يفوز11 ويخسر12؛ مع6 أو8 يفوز12 ويخسر11؛ مع5 أو9 يخسر الاثنان. غير ذلك يصبح فرصة: كرره قبل الرئيسي للفوز. ثلاث خسائر متتابعة تمرر النرد. أكثر انتصارات بعد ثماني محاولات محسومة يفوز.",
-      "game_ui_rules": "طاولة متجاوبة تعرض النقاط والجولة ومنطقة اللعب وأزرار النقلات القانونية. يدير الخادم القواعد والمعلومات المخفية.",
+      "game_ui_rules": "اختر رئيسيًا 5–9. الرئيسي يفوز و2 أو3 يخسر. مع7 يفوز11 ويخسر12؛ مع6 أو8 يفوز12 ويخسر11؛ مع5 أو9 يخسر الاثنان. غير ذلك يصبح فرصة: كرره قبل الرئيسي للفوز. ثلاث خسائر متتابعة تمرر النرد. أكثر انتصارات بعد ثماني محاولات محسومة يفوز.",
       "tutorial_strings": {
         "Choose a main from 5 to 9 and roll two dice. Main wins; 2 or 3 loses. With main 7, 11 wins and 12 loses; with 6 or 8, 12 wins and 11 loses; with 5 or 9 both lose. Other totals set a chance: repeat it before the main to win. Three consecutive losses pass the dice. Most wins after eight resolved trials wins.": "اختر رئيسيًا 5–9. الرئيسي يفوز و2 أو3 يخسر. مع7 يفوز11 ويخسر12؛ مع6 أو8 يفوز12 ويخسر11؛ مع5 أو9 يخسر الاثنان. غير ذلك يصبح فرصة: كرره قبل الرئيسي للفوز. ثلاث خسائر متتابعة تمرر النرد. أكثر انتصارات بعد ثماني محاولات محسومة يفوز.",
         "How to play": "كيفية اللعب"
@@ -1021,7 +1021,7 @@
       "display_name": "Hazard",
       "short_description": "Wähle Hauptzahl 5–9. Diese gewinnt, 2 oder 3 verliert. Bei 7 gewinnt 11 und verliert 12; bei 6/8 gewinnt 12 und verliert 11; bei 5/9 verlieren beide. Sonst wird die Summe Chance: vor der Hauptzahl wiederholen. Drei Verluste wechseln den Werfer. Nach acht Entscheidungen gewinnt die Mehrheit.",
       "game_logic_rules": "Wähle Hauptzahl 5–9. Diese gewinnt, 2 oder 3 verliert. Bei 7 gewinnt 11 und verliert 12; bei 6/8 gewinnt 12 und verliert 11; bei 5/9 verlieren beide. Sonst wird die Summe Chance: vor der Hauptzahl wiederholen. Drei Verluste wechseln den Werfer. Nach acht Entscheidungen gewinnt die Mehrheit.",
-      "game_ui_rules": "Anpassbarer Spieltisch mit Punkten, Runde, Spielfeld und erlaubten Zügen. Der Server verwaltet Regeln und geheime Informationen.",
+      "game_ui_rules": "Wähle Hauptzahl 5–9. Diese gewinnt, 2 oder 3 verliert. Bei 7 gewinnt 11 und verliert 12; bei 6/8 gewinnt 12 und verliert 11; bei 5/9 verlieren beide. Sonst wird die Summe Chance: vor der Hauptzahl wiederholen. Drei Verluste wechseln den Werfer. Nach acht Entscheidungen gewinnt die Mehrheit.",
       "tutorial_strings": {
         "Choose a main from 5 to 9 and roll two dice. Main wins; 2 or 3 loses. With main 7, 11 wins and 12 loses; with 6 or 8, 12 wins and 11 loses; with 5 or 9 both lose. Other totals set a chance: repeat it before the main to win. Three consecutive losses pass the dice. Most wins after eight resolved trials wins.": "Wähle Hauptzahl 5–9. Diese gewinnt, 2 oder 3 verliert. Bei 7 gewinnt 11 und verliert 12; bei 6/8 gewinnt 12 und verliert 11; bei 5/9 verlieren beide. Sonst wird die Summe Chance: vor der Hauptzahl wiederholen. Drei Verluste wechseln den Werfer. Nach acht Entscheidungen gewinnt die Mehrheit.",
         "How to play": "Spielanleitung"
@@ -1065,7 +1065,7 @@
       "display_name": "Hazard",
       "short_description": "Elige principal 5–9 y lanza dos dados. Principal gana; 2 o 3 pierde. Con 7, 11 gana y 12 pierde; con 6 u 8, 12 gana y 11 pierde; con 5 o 9 ambos pierden. Otro total fija oportunidad: repítelo antes del principal. Tres derrotas seguidas pasan dados. Más victorias tras ocho pruebas gana.",
       "game_logic_rules": "Elige principal 5–9 y lanza dos dados. Principal gana; 2 o 3 pierde. Con 7, 11 gana y 12 pierde; con 6 u 8, 12 gana y 11 pierde; con 5 o 9 ambos pierden. Otro total fija oportunidad: repítelo antes del principal. Tres derrotas seguidas pasan dados. Más victorias tras ocho pruebas gana.",
-      "game_ui_rules": "Mesa adaptable con marcadores, ronda, área visual y botones de jugadas legales. El servidor controla las reglas y la información oculta.",
+      "game_ui_rules": "Elige principal 5–9 y lanza dos dados. Principal gana; 2 o 3 pierde. Con 7, 11 gana y 12 pierde; con 6 u 8, 12 gana y 11 pierde; con 5 o 9 ambos pierden. Otro total fija oportunidad: repítelo antes del principal. Tres derrotas seguidas pasan dados. Más victorias tras ocho pruebas gana.",
       "tutorial_strings": {
         "Choose a main from 5 to 9 and roll two dice. Main wins; 2 or 3 loses. With main 7, 11 wins and 12 loses; with 6 or 8, 12 wins and 11 loses; with 5 or 9 both lose. Other totals set a chance: repeat it before the main to win. Three consecutive losses pass the dice. Most wins after eight resolved trials wins.": "Elige principal 5–9 y lanza dos dados. Principal gana; 2 o 3 pierde. Con 7, 11 gana y 12 pierde; con 6 u 8, 12 gana y 11 pierde; con 5 o 9 ambos pierden. Otro total fija oportunidad: repítelo antes del principal. Tres derrotas seguidas pasan dados. Más victorias tras ocho pruebas gana.",
         "How to play": "Cómo jugar"
@@ -1109,7 +1109,7 @@
       "display_name": "Hazard",
       "short_description": "Choisissez une main de 5 à 9. La main gagne ; 2 ou 3 perd. Avec 7, 11 gagne et 12 perd ; avec 6 ou 8, 12 gagne et 11 perd ; avec 5 ou 9 les deux perdent. Sinon, répétez la chance avant la main. Trois pertes de suite passent les dés. Huit épreuves, meilleur score gagne.",
       "game_logic_rules": "Choisissez une main de 5 à 9. La main gagne ; 2 ou 3 perd. Avec 7, 11 gagne et 12 perd ; avec 6 ou 8, 12 gagne et 11 perd ; avec 5 ou 9 les deux perdent. Sinon, répétez la chance avant la main. Trois pertes de suite passent les dés. Huit épreuves, meilleur score gagne.",
-      "game_ui_rules": "Table adaptative avec scores, manche, zone de jeu et boutons de coups légaux. Le serveur contrôle les règles et les informations cachées.",
+      "game_ui_rules": "Choisissez une main de 5 à 9. La main gagne ; 2 ou 3 perd. Avec 7, 11 gagne et 12 perd ; avec 6 ou 8, 12 gagne et 11 perd ; avec 5 ou 9 les deux perdent. Sinon, répétez la chance avant la main. Trois pertes de suite passent les dés. Huit épreuves, meilleur score gagne.",
       "tutorial_strings": {
         "Choose a main from 5 to 9 and roll two dice. Main wins; 2 or 3 loses. With main 7, 11 wins and 12 loses; with 6 or 8, 12 wins and 11 loses; with 5 or 9 both lose. Other totals set a chance: repeat it before the main to win. Three consecutive losses pass the dice. Most wins after eight resolved trials wins.": "Choisissez une main de 5 à 9. La main gagne ; 2 ou 3 perd. Avec 7, 11 gagne et 12 perd ; avec 6 ou 8, 12 gagne et 11 perd ; avec 5 ou 9 les deux perdent. Sinon, répétez la chance avant la main. Trois pertes de suite passent les dés. Huit épreuves, meilleur score gagne.",
         "How to play": "Comment jouer"
@@ -1153,7 +1153,7 @@
       "display_name": "Hazard",
       "short_description": "मुख्य 5–9 चुनें। मुख्य योग जीते, 2 या 3 हारे। मुख्य7 पर11 जीते12 हारे;6/8 पर12 जीते11 हारे;5/9 परदोनों हारें। अन्य योग मौका है: मुख्य से पहले दोहराएँ। तीन लगातार हार पर पासे बदलें। आठ परिणामों बाद अधिक जीत वाला विजेता।",
       "game_logic_rules": "मुख्य 5–9 चुनें। मुख्य योग जीते, 2 या 3 हारे। मुख्य7 पर11 जीते12 हारे;6/8 पर12 जीते11 हारे;5/9 परदोनों हारें। अन्य योग मौका है: मुख्य से पहले दोहराएँ। तीन लगातार हार पर पासे बदलें। आठ परिणामों बाद अधिक जीत वाला विजेता।",
-      "game_ui_rules": "अनुकूलनीय खेल मेज़ में स्कोर, दौर, दृश्य क्षेत्र और वैध चालों के बटन हैं। सर्वर नियम और छिपी जानकारी संभालता है।",
+      "game_ui_rules": "मुख्य 5–9 चुनें। मुख्य योग जीते, 2 या 3 हारे। मुख्य7 पर11 जीते12 हारे;6/8 पर12 जीते11 हारे;5/9 परदोनों हारें। अन्य योग मौका है: मुख्य से पहले दोहराएँ। तीन लगातार हार पर पासे बदलें। आठ परिणामों बाद अधिक जीत वाला विजेता।",
       "tutorial_strings": {
         "Choose a main from 5 to 9 and roll two dice. Main wins; 2 or 3 loses. With main 7, 11 wins and 12 loses; with 6 or 8, 12 wins and 11 loses; with 5 or 9 both lose. Other totals set a chance: repeat it before the main to win. Three consecutive losses pass the dice. Most wins after eight resolved trials wins.": "मुख्य 5–9 चुनें। मुख्य योग जीते, 2 या 3 हारे। मुख्य7 पर11 जीते12 हारे;6/8 पर12 जीते11 हारे;5/9 परदोनों हारें। अन्य योग मौका है: मुख्य से पहले दोहराएँ। तीन लगातार हार पर पासे बदलें। आठ परिणामों बाद अधिक जीत वाला विजेता।",
         "How to play": "कैसे खेलें"
@@ -1197,7 +1197,7 @@
       "display_name": "Hazard",
       "short_description": "Escolha principal 5–9. Principal vence; 2 ou 3 perde. Com 7, 11 vence e 12 perde; com 6/8, 12 vence e 11 perde; com 5/9 ambos perdem. Outro total vira chance: repita antes do principal. Três perdas seguidas passam dados. Após oito decisões, mais vitórias vence.",
       "game_logic_rules": "Escolha principal 5–9. Principal vence; 2 ou 3 perde. Com 7, 11 vence e 12 perde; com 6/8, 12 vence e 11 perde; com 5/9 ambos perdem. Outro total vira chance: repita antes do principal. Três perdas seguidas passam dados. Após oito decisões, mais vitórias vence.",
-      "game_ui_rules": "Mesa responsiva com placar, rodada, área visual e botões de jogadas válidas. O servidor controla regras e informações ocultas.",
+      "game_ui_rules": "Escolha principal 5–9. Principal vence; 2 ou 3 perde. Com 7, 11 vence e 12 perde; com 6/8, 12 vence e 11 perde; com 5/9 ambos perdem. Outro total vira chance: repita antes do principal. Três perdas seguidas passam dados. Após oito decisões, mais vitórias vence.",
       "tutorial_strings": {
         "Choose a main from 5 to 9 and roll two dice. Main wins; 2 or 3 loses. With main 7, 11 wins and 12 loses; with 6 or 8, 12 wins and 11 loses; with 5 or 9 both lose. Other totals set a chance: repeat it before the main to win. Three consecutive losses pass the dice. Most wins after eight resolved trials wins.": "Escolha principal 5–9. Principal vence; 2 ou 3 perde. Com 7, 11 vence e 12 perde; com 6/8, 12 vence e 11 perde; com 5/9 ambos perdem. Outro total vira chance: repita antes do principal. Três perdas seguidas passam dados. Após oito decisões, mais vitórias vence.",
         "How to play": "Como jogar"
@@ -1241,7 +1241,7 @@
       "display_name": "Hazard",
       "short_description": "主点选5–9，掷两骰。主点赢，2或3输。主点7时11赢12输；6或8时12赢11输；5或9时11和12都输。其他总和成为机会点：先于主点重现则赢。连输三次换投者。八次结算后胜局多者赢。",
       "game_logic_rules": "主点选5–9，掷两骰。主点赢，2或3输。主点7时11赢12输；6或8时12赢11输；5或9时11和12都输。其他总和成为机会点：先于主点重现则赢。连输三次换投者。八次结算后胜局多者赢。",
-      "game_ui_rules": "自适应游戏桌显示分数、回合、游戏区和合法行动按钮。服务器管理所有规则及隐藏信息。",
+      "game_ui_rules": "主点选5–9，掷两骰。主点赢，2或3输。主点7时11赢12输；6或8时12赢11输；5或9时11和12都输。其他总和成为机会点：先于主点重现则赢。连输三次换投者。八次结算后胜局多者赢。",
       "tutorial_strings": {
         "Choose a main from 5 to 9 and roll two dice. Main wins; 2 or 3 loses. With main 7, 11 wins and 12 loses; with 6 or 8, 12 wins and 11 loses; with 5 or 9 both lose. Other totals set a chance: repeat it before the main to win. Three consecutive losses pass the dice. Most wins after eight resolved trials wins.": "主点选5–9，掷两骰。主点赢，2或3输。主点7时11赢12输；6或8时12赢11输；5或9时11和12都输。其他总和成为机会点：先于主点重现则赢。连输三次换投者。八次结算后胜局多者赢。",
         "How to play": "玩法"

@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "The board is a hexagon of 61 hexagonal cells, five to a side. Players take turns placing one stone of their colour on any empty cell; stones never move again. Win in any of three ways with a single connected group of your stones: a ring that encloses at least one cell, a bridge joining two corner cells, or a fork touching three of the six sides. If the board fills with none of these achieved, the game is drawn.",
-  "ui_instructions": "The hexagonal board is drawn in staggered rows; filled dots are the first player's stones, rings the second player's. On your turn, tap an empty highlighted cell to place a stone there. The status line names whose turn it is or who won. Keep it readable on phones, tablets and laptops, in both orientations.",
+  "ui_instructions": "The hexagonal board is drawn in staggered rows; filled dots are the first player's stones, rings the second player's. On your turn, tap an empty highlighted cell to place a stone there.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Threaten two endings at once — ring, bridge, or fork.</p>",
     "text": "Threaten two endings at once — ring, bridge, or fork."
@@ -4277,7 +4277,7 @@
       "display_name": "هافانا (الحلقة والجسر والتفرع)",
       "short_description": "هافانا: على سداسي من السداسيات، فُز بحلقة أو جسر بين زاويتين أو شوكة تلامس ثلاثة جوانب.",
       "game_logic_rules": "اللوحة سداسي من 61 خلية سداسية، خمس في كل جانب. يتناوب اللاعبان على وضع حجر من لونهما في أي خلية فارغة؛ والأحجار لا تتحرك بعدها أبداً. الفوز بإحدى ثلاث طرق بمجموعة واحدة متصلة من أحجارك: حلقة تحصر خلية واحدة على الأقل، أو جسر يصل خليتي زاوية، أو شوكة تلامس ثلاثة من الجوانب الستة. وإن امتلأت اللوحة دون تحقيق أيٍّ منها، تعادلت المباراة.",
-      "game_ui_rules": "تُرسم اللوحة السداسية في صفوف متداخلة؛ النقاط المملوءة أحجار اللاعب الأول، والحلقات أحجار الثاني. في دورك، المس خلية فارغة مميزة لتضع حجرًا فيها. يذكر سطر الحالة صاحب الدور أو الفائز. اجعله مقروءًا على الهواتف والأجهزة اللوحية والمحمولة في كلا الاتجاهين.",
+      "game_ui_rules": "تُرسم اللوحة السداسية في صفوف متداخلة؛ النقاط المملوءة أحجار اللاعب الأول، والحلقات أحجار الثاني. في دورك، المس خلية فارغة مميزة لتضع حجرًا فيها.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Threaten two endings at once — ring, bridge, or fork.": "هدّد بنهايتين معاً — حلقة أو جسر أو شوكة."
@@ -4298,7 +4298,7 @@
       "display_name": "Havannah (Ring, Brücke und Gabel)",
       "short_description": "Havannah: Gewinne auf einem Sechseck aus Sechsecken mit einem Ring, einer Brücke zwischen zwei Ecken oder einer Gabel an drei Seiten.",
       "game_logic_rules": "Das Brett ist ein Sechseck aus 61 Sechseckfeldern, fünf pro Seite. Die Spieler setzen abwechselnd einen Stein ihrer Farbe auf ein beliebiges leeres Feld; Steine bewegen sich nie wieder. Gewinne auf eine von drei Arten mit einer einzigen verbundenen Gruppe deiner Steine: ein Ring, der mindestens ein Feld umschließt, eine Brücke, die zwei Eckfelder verbindet, oder eine Gabel, die drei der sechs Seiten berührt. Füllt sich das Brett, ohne dass eines davon erreicht wird, ist die Partie unentschieden.",
-      "game_ui_rules": "Das sechseckige Brett ist in versetzten Reihen gezeichnet; gefüllte Punkte sind die Steine des ersten Spielers, Ringe die des zweiten. Tippe in deinem Zug auf ein leeres markiertes Feld, um dort einen Stein zu setzen. Die Statuszeile nennt, wer dran ist oder gewonnen hat. Auf Telefonen, Tablets und Laptops in beiden Ausrichtungen gut lesbar.",
+      "game_ui_rules": "Das sechseckige Brett ist in versetzten Reihen gezeichnet; gefüllte Punkte sind die Steine des ersten Spielers, Ringe die des zweiten. Tippe in deinem Zug auf ein leeres markiertes Feld, um dort einen Stein zu setzen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Threaten two endings at once — ring, bridge, or fork.": "Drohe mit zwei Enden zugleich — Ring, Brücke oder Gabel."
@@ -4319,7 +4319,7 @@
       "display_name": "Havannah (Anillo, puente y horquilla)",
       "short_description": "Havannah: en un hexágono de hexágonos, gana con un anillo, un puente entre dos esquinas o una horca que toque tres lados.",
       "game_logic_rules": "El tablero es un hexágono de 61 celdas hexagonales, cinco por lado. Los jugadores se turnan colocando una piedra de su color en cualquier celda vacía; las piedras nunca se mueven. Se gana de cualquiera de tres maneras con un solo grupo conectado de tus piedras: un anillo que encierre al menos una celda, un puente que una dos celdas de esquina, o una horca que toque tres de los seis lados. Si el tablero se llena sin que se logre ninguna, la partida es tablas.",
-      "game_ui_rules": "El tablero hexagonal se dibuja en filas escalonadas; los puntos llenos son las piedras del primer jugador, los anillos las del segundo. En tu turno, toca una casilla vacía resaltada para colocar una piedra allí. La línea de estado indica de quién es el turno o quién ganó. Debe leerse bien en teléfonos, tabletas y portátiles, en ambas orientaciones.",
+      "game_ui_rules": "El tablero hexagonal se dibuja en filas escalonadas; los puntos llenos son las piedras del primer jugador, los anillos las del segundo. En tu turno, toca una casilla vacía resaltada para colocar una piedra allí.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Threaten two endings at once — ring, bridge, or fork.": "Amenaza dos finales a la vez — anillo, puente u horca."
@@ -4340,7 +4340,7 @@
       "display_name": "Havannah (Anneau, pont et fourche)",
       "short_description": "Havannah : sur un hexagone d'hexagones, gagnez par un anneau, un pont entre deux coins, ou une fourche touchant trois côtés.",
       "game_logic_rules": "Le plateau est un hexagone de 61 cases hexagonales, cinq par côté. Les joueurs placent à tour de rôle une pierre de leur couleur sur une case vide ; les pierres ne bougent plus ensuite. On gagne de l'une de trois façons avec un seul groupe connecté de vos pierres : un anneau qui enferme au moins une case, un pont reliant deux cases de coin, ou une fourche touchant trois des six côtés. Si le plateau se remplit sans qu'aucune soit réalisée, la partie est nulle.",
-      "game_ui_rules": "Le plateau hexagonal est dessiné en rangées décalées ; les points pleins sont les pierres du premier joueur, les anneaux celles du second. À votre tour, touchez une case vide en surbrillance pour y placer une pierre. La ligne de statut indique à qui le tour ou qui a gagné. Restez lisible sur téléphones, tablettes et portables, dans les deux orientations.",
+      "game_ui_rules": "Le plateau hexagonal est dessiné en rangées décalées ; les points pleins sont les pierres du premier joueur, les anneaux celles du second. À votre tour, touchez une case vide en surbrillance pour y placer une pierre.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Threaten two endings at once — ring, bridge, or fork.": "Menacez deux fins à la fois — anneau, pont ou fourche."
@@ -4361,7 +4361,7 @@
       "display_name": "हवान्ना (वलय, पुल और शाखा)",
       "short_description": "हवाना: षट्भुजों के षट्भुज पर, एक वलय, दो कोनों के बीच पुल, या तीन भुजाओं को छूते काँटे से जीतें।",
       "game_logic_rules": "बोर्ड 61 षट्भुज खानों का षट्भुज है, प्रति भुजा पाँच। खिलाड़ी बारी-बारी से किसी खाली खाने में अपने रंग का एक पत्थर रखते हैं; पत्थर फिर कभी नहीं हिलते। अपने पत्थरों के एक ही जुड़े समूह से तीन तरीकों में से किसी से जीतें: कम से कम एक खाने को घेरता वलय, दो कोने खानों को जोड़ता पुल, या छह भुजाओं में से तीन को छूता काँटा। यदि इनमें से कुछ हासिल किए बिना बोर्ड भर जाए, तो खेल ड्रॉ होता है।",
-      "game_ui_rules": "षट्कोण बोर्ड खिसकी हुई पंक्तियों में बना है; भरे हुए बिंदु पहले खिलाड़ी के पत्थर हैं, छल्ले दूसरे खिलाड़ी के। अपनी बारी में, किसी खाली हाइलाइट किए गए घर को छूकर वहाँ पत्थर रखें। स्थिति पंक्ति बताती है कि किसकी बारी है या कौन जीता। फ़ोन, टैबलेट और लैपटॉप पर, दोनों दिशाओं में, पढ़ने योग्य रखें।",
+      "game_ui_rules": "षट्कोण बोर्ड खिसकी हुई पंक्तियों में बना है; भरे हुए बिंदु पहले खिलाड़ी के पत्थर हैं, छल्ले दूसरे खिलाड़ी के। अपनी बारी में, किसी खाली हाइलाइट किए गए घर को छूकर वहाँ पत्थर रखें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Threaten two endings at once — ring, bridge, or fork.": "एक साथ दो अंतों की धमकी दें — वलय, पुल या काँटा।"
@@ -4382,7 +4382,7 @@
       "display_name": "Havannah (Anel, ponte e forquilha)",
       "short_description": "Havannah: num hexágono de hexágonos, vença com um anel, uma ponte entre dois cantos, ou um garfo tocando três lados.",
       "game_logic_rules": "O tabuleiro é um hexágono de 61 casas hexagonais, cinco por lado. Os jogadores alternam colocando uma pedra da sua cor em qualquer casa vazia; as pedras nunca mais se movem. Vence de qualquer uma de três maneiras com um único grupo ligado das suas pedras: um anel que cerque pelo menos uma casa, uma ponte que una duas casas de canto, ou um garfo que toque três dos seis lados. Se o tabuleiro se encher sem nenhuma delas alcançada, o jogo é empate.",
-      "game_ui_rules": "O tabuleiro hexagonal é desenhado em filas escalonadas; os pontos cheios são as pedras do primeiro jogador, os anéis as do segundo. Na sua vez, toque numa casa vazia destacada para colocar uma pedra ali. A linha de status indica de quem é a vez ou quem venceu. Legível em telefones, tablets e laptops, nas duas orientações.",
+      "game_ui_rules": "O tabuleiro hexagonal é desenhado em filas escalonadas; os pontos cheios são as pedras do primeiro jogador, os anéis as do segundo. Na sua vez, toque numa casa vazia destacada para colocar uma pedra ali.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Threaten two endings at once — ring, bridge, or fork.": "Ameace dois finais de uma vez — anel, ponte ou garfo."
@@ -4403,7 +4403,7 @@
       "display_name": "哈瓦那棋（环、桥与叉）",
       "short_description": "六角连环棋：在六边形的六角格棋盘上，用环、连接两角点的桥、或触及三边的叉取胜。",
       "game_logic_rules": "棋盘是由 61 个六角格组成的六边形，每边五格。玩家轮流在任意空格放一枚己方棋子，落子后不再移动。用你的一组连通棋子以三种方式之一获胜：围住至少一个格子的环、连接两个角点格的桥、或触及六条边中三条的叉。若棋盘填满仍无人达成，则平局。",
-      "game_ui_rules": "六角棋盘以交错的行列绘制;实心点是第一位玩家的棋子,圆环是第二位玩家的。轮到你时,点击一个高亮的空格即可在那里放置一枚棋子。状态行显示轮到谁或谁获胜。在手机、平板和笔记本上、两种方向都要清晰可读。",
+      "game_ui_rules": "六角棋盘以交错的行列绘制;实心点是第一位玩家的棋子,圆环是第二位玩家的。轮到你时,点击一个高亮的空格即可在那里放置一枚棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Threaten two endings at once — ring, bridge, or fork.": "同时威胁两种终局——环、桥或叉。"

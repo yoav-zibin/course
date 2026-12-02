@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.",
-  "ui_instructions": "A responsive game table with a score strip, current round, visual playing area, and legal move buttons. The server owns all rules and hidden information.",
+  "ui_instructions": "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><main style=\"font:18px system-ui;max-width:48rem;margin:auto;padding:24px\"><h1>How to play</h1><p>Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.</p></main>",
     "text": "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins."
@@ -871,7 +871,7 @@
       "display_name": "Dreidel",
       "short_description": "لكل لاعب أربع قطع ويضع واحدة في الوسط. نون لا يفعل شيئًا؛ جيميل يأخذ الكل؛ هي يأخذ النصف بالتقريب لأعلى؛ شين يدفع واحدة. عند فراغ الوعاء يدفع الجميع مجددًا. من تنفد قطعه يخسر.",
       "game_logic_rules": "لكل لاعب أربع قطع ويضع واحدة في الوسط. نون لا يفعل شيئًا؛ جيميل يأخذ الكل؛ هي يأخذ النصف بالتقريب لأعلى؛ شين يدفع واحدة. عند فراغ الوعاء يدفع الجميع مجددًا. من تنفد قطعه يخسر.",
-      "game_ui_rules": "طاولة متجاوبة تعرض النقاط والجولة ومنطقة اللعب وأزرار النقلات القانونية. يدير الخادم القواعد والمعلومات المخفية.",
+      "game_ui_rules": "لكل لاعب أربع قطع ويضع واحدة في الوسط. نون لا يفعل شيئًا؛ جيميل يأخذ الكل؛ هي يأخذ النصف بالتقريب لأعلى؛ شين يدفع واحدة. عند فراغ الوعاء يدفع الجميع مجددًا. من تنفد قطعه يخسر.",
       "tutorial_strings": {
         "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.": "لكل لاعب أربع قطع ويضع واحدة في الوسط. نون لا يفعل شيئًا؛ جيميل يأخذ الكل؛ هي يأخذ النصف بالتقريب لأعلى؛ شين يدفع واحدة. عند فراغ الوعاء يدفع الجميع مجددًا. من تنفد قطعه يخسر.",
         "How to play": "كيفية اللعب"
@@ -916,7 +916,7 @@
       "display_name": "Dreidel",
       "short_description": "Jeder hat vier Chips und legt einen in die Mitte. Drehe: Nun tut nichts; Gimel nimmt alles; Hei die aufgerundete Hälfte; Schin zahlt einen. Bei leerem Topf zahlen alle erneut ein. Ohne Chips scheidet man aus.",
       "game_logic_rules": "Jeder hat vier Chips und legt einen in die Mitte. Drehe: Nun tut nichts; Gimel nimmt alles; Hei die aufgerundete Hälfte; Schin zahlt einen. Bei leerem Topf zahlen alle erneut ein. Ohne Chips scheidet man aus.",
-      "game_ui_rules": "Anpassbarer Spieltisch mit Punkten, Runde, Spielfeld und erlaubten Zügen. Der Server verwaltet Regeln und geheime Informationen.",
+      "game_ui_rules": "Jeder hat vier Chips und legt einen in die Mitte. Drehe: Nun tut nichts; Gimel nimmt alles; Hei die aufgerundete Hälfte; Schin zahlt einen. Bei leerem Topf zahlen alle erneut ein. Ohne Chips scheidet man aus.",
       "tutorial_strings": {
         "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.": "Jeder hat vier Chips und legt einen in die Mitte. Drehe: Nun tut nichts; Gimel nimmt alles; Hei die aufgerundete Hälfte; Schin zahlt einen. Bei leerem Topf zahlen alle erneut ein. Ohne Chips scheidet man aus.",
         "How to play": "Spielanleitung"
@@ -961,7 +961,7 @@
       "display_name": "Dreidel",
       "short_description": "Cada jugador tiene cuatro fichas y aporta una al centro. Gira por turnos: nun nada; gimel toma todo; hei la mitad redondeando arriba; shin paga una. Si el bote queda vacío, todos aportan una. Sin fichas quedas eliminado; gana el otro.",
       "game_logic_rules": "Cada jugador tiene cuatro fichas y aporta una al centro. Gira por turnos: nun nada; gimel toma todo; hei la mitad redondeando arriba; shin paga una. Si el bote queda vacío, todos aportan una. Sin fichas quedas eliminado; gana el otro.",
-      "game_ui_rules": "Mesa adaptable con marcadores, ronda, área visual y botones de jugadas legales. El servidor controla las reglas y la información oculta.",
+      "game_ui_rules": "Cada jugador tiene cuatro fichas y aporta una al centro. Gira por turnos: nun nada; gimel toma todo; hei la mitad redondeando arriba; shin paga una. Si el bote queda vacío, todos aportan una. Sin fichas quedas eliminado; gana el otro.",
       "tutorial_strings": {
         "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.": "Cada jugador tiene cuatro fichas y aporta una al centro. Gira por turnos: nun nada; gimel toma todo; hei la mitad redondeando arriba; shin paga una. Si el bote queda vacío, todos aportan una. Sin fichas quedas eliminado; gana el otro.",
         "How to play": "Cómo jugar"
@@ -1006,7 +1006,7 @@
       "display_name": "Dreidel",
       "short_description": "Chaque joueur a quatre jetons et en mise un au centre. Tournez : nun ne fait rien ; gimel prend tout ; hei prend la moitié arrondie au-dessus ; shin paie un. Pot vide : chacun remet un. Sans jetons, on est éliminé.",
       "game_logic_rules": "Chaque joueur a quatre jetons et en mise un au centre. Tournez : nun ne fait rien ; gimel prend tout ; hei prend la moitié arrondie au-dessus ; shin paie un. Pot vide : chacun remet un. Sans jetons, on est éliminé.",
-      "game_ui_rules": "Table adaptative avec scores, manche, zone de jeu et boutons de coups légaux. Le serveur contrôle les règles et les informations cachées.",
+      "game_ui_rules": "Chaque joueur a quatre jetons et en mise un au centre. Tournez : nun ne fait rien ; gimel prend tout ; hei prend la moitié arrondie au-dessus ; shin paie un. Pot vide : chacun remet un. Sans jetons, on est éliminé.",
       "tutorial_strings": {
         "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.": "Chaque joueur a quatre jetons et en mise un au centre. Tournez : nun ne fait rien ; gimel prend tout ; hei prend la moitié arrondie au-dessus ; shin paie un. Pot vide : chacun remet un. Sans jetons, on est éliminé.",
         "How to play": "Comment jouer"
@@ -1051,7 +1051,7 @@
       "display_name": "Dreidel",
       "short_description": "हर खिलाड़ी के चार चिप हैं, एक बीच में रखें। बारी से घुमाएँ: नून कुछ नहीं, गिमेल पूरा पॉट, हेई आधा ऊपर पूर्णांक, शिन एक देता है। खाली पॉट पर सब फिर एक दें। बिना चिप वाला बाहर; दूसरा जीतता है।",
       "game_logic_rules": "हर खिलाड़ी के चार चिप हैं, एक बीच में रखें। बारी से घुमाएँ: नून कुछ नहीं, गिमेल पूरा पॉट, हेई आधा ऊपर पूर्णांक, शिन एक देता है। खाली पॉट पर सब फिर एक दें। बिना चिप वाला बाहर; दूसरा जीतता है।",
-      "game_ui_rules": "अनुकूलनीय खेल मेज़ में स्कोर, दौर, दृश्य क्षेत्र और वैध चालों के बटन हैं। सर्वर नियम और छिपी जानकारी संभालता है।",
+      "game_ui_rules": "हर खिलाड़ी के चार चिप हैं, एक बीच में रखें। बारी से घुमाएँ: नून कुछ नहीं, गिमेल पूरा पॉट, हेई आधा ऊपर पूर्णांक, शिन एक देता है। खाली पॉट पर सब फिर एक दें। बिना चिप वाला बाहर; दूसरा जीतता है।",
       "tutorial_strings": {
         "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.": "हर खिलाड़ी के चार चिप हैं, एक बीच में रखें। बारी से घुमाएँ: नून कुछ नहीं, गिमेल पूरा पॉट, हेई आधा ऊपर पूर्णांक, शिन एक देता है। खाली पॉट पर सब फिर एक दें। बिना चिप वाला बाहर; दूसरा जीतता है।",
         "How to play": "कैसे खेलें"
@@ -1096,7 +1096,7 @@
       "display_name": "Dreidel",
       "short_description": "Cada jogador tem quatro fichas e coloca uma no centro. Gire: nun nada; gimel pega tudo; hei metade arredondada para cima; shin paga uma. Pote vazio exige nova entrada. Sem fichas, o jogador é eliminado.",
       "game_logic_rules": "Cada jogador tem quatro fichas e coloca uma no centro. Gire: nun nada; gimel pega tudo; hei metade arredondada para cima; shin paga uma. Pote vazio exige nova entrada. Sem fichas, o jogador é eliminado.",
-      "game_ui_rules": "Mesa responsiva com placar, rodada, área visual e botões de jogadas válidas. O servidor controla regras e informações ocultas.",
+      "game_ui_rules": "Cada jogador tem quatro fichas e coloca uma no centro. Gire: nun nada; gimel pega tudo; hei metade arredondada para cima; shin paga uma. Pote vazio exige nova entrada. Sem fichas, o jogador é eliminado.",
       "tutorial_strings": {
         "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.": "Cada jogador tem quatro fichas e coloca uma no centro. Gire: nun nada; gimel pega tudo; hei metade arredondada para cima; shin paga uma. Pote vazio exige nova entrada. Sem fichas, o jogador é eliminado.",
         "How to play": "Como jogar"
@@ -1141,7 +1141,7 @@
       "display_name": "Dreidel",
       "short_description": "每人四枚筹码，先各放一枚到中央。轮流旋转：nun不动，gimel取走全部，hei取一半向上取整，shin放一枚。中央为空时各再放一枚。筹码用尽者出局，对手获胜。",
       "game_logic_rules": "每人四枚筹码，先各放一枚到中央。轮流旋转：nun不动，gimel取走全部，hei取一半向上取整，shin放一枚。中央为空时各再放一枚。筹码用尽者出局，对手获胜。",
-      "game_ui_rules": "自适应游戏桌显示分数、回合、游戏区和合法行动按钮。服务器管理所有规则及隐藏信息。",
+      "game_ui_rules": "每人四枚筹码，先各放一枚到中央。轮流旋转：nun不动，gimel取走全部，hei取一半向上取整，shin放一枚。中央为空时各再放一枚。筹码用尽者出局，对手获胜。",
       "tutorial_strings": {
         "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.": "每人四枚筹码，先各放一枚到中央。轮流旋转：nun不动，gimel取走全部，hei取一半向上取整，shin放一枚。中央为空时各再放一枚。筹码用尽者出局，对手获胜。",
         "How to play": "玩法"

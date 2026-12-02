@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Play two sets of four cards. Follow suit. There are no trumps. Ace, king, queen, jack and ten are worth five, four, three, two and one points. Highest total wins.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play two sets of four cards. Follow suit. There are no trumps. Ace, king, queen, jack and ten are worth five, four, three, two and one points. Highest total wins.</p>",
     "text": "Play two sets of four cards. Follow suit. There are no trumps. Ace, king, queen, jack and ten are worth five, four, three, two and one points. Highest total wins."
@@ -1026,7 +1026,7 @@
       "display_name": "Fünfzehnern",
       "short_description": "العب مجموعتين من أربع بطاقات. اتبع النوع ولا حكم. الآس والملك والملكة والولد والعشرة بخمس وأربع وثلاث واثنتين ونقطة. يفوز الأعلى مجموعاً.",
       "game_logic_rules": "العب مجموعتين من أربع بطاقات. اتبع النوع ولا حكم. الآس والملك والملكة والولد والعشرة بخمس وأربع وثلاث واثنتين ونقطة. يفوز الأعلى مجموعاً.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Play two sets of four cards. Follow suit. There are no trumps. Ace, king, queen, jack and ten are worth five, four, three, two and one points. Highest total wins.": "العب مجموعتين من أربع بطاقات. اتبع النوع ولا حكم. الآس والملك والملكة والولد والعشرة بخمس وأربع وثلاث واثنتين ونقطة. يفوز الأعلى مجموعاً."
       },
@@ -1052,7 +1052,7 @@
       "display_name": "Fünfzehnern",
       "short_description": "Spiele zweimal vier Karten. Bediene die Farbe. Es gibt keinen Trumpf. Ass, König, Ober, Unter und Zehn zählen fünf, vier, drei, zwei und eins. Die meisten Augen gewinnen.",
       "game_logic_rules": "Spiele zweimal vier Karten. Bediene die Farbe. Es gibt keinen Trumpf. Ass, König, Ober, Unter und Zehn zählen fünf, vier, drei, zwei und eins. Die meisten Augen gewinnen.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Play two sets of four cards. Follow suit. There are no trumps. Ace, king, queen, jack and ten are worth five, four, three, two and one points. Highest total wins.": "Spiele zweimal vier Karten. Bediene die Farbe. Es gibt keinen Trumpf. Ass, König, Ober, Unter und Zehn zählen fünf, vier, drei, zwei und eins. Die meisten Augen gewinnen."
       },
@@ -1078,7 +1078,7 @@
       "display_name": "Fünfzehnern",
       "short_description": "Juega dos tandas de cuatro cartas. Sigue el palo. Sin triunfos. As, rey, dama, jota y diez valen cinco, cuatro, tres, dos y un punto. Gana el mayor total.",
       "game_logic_rules": "Juega dos tandas de cuatro cartas. Sigue el palo. Sin triunfos. As, rey, dama, jota y diez valen cinco, cuatro, tres, dos y un punto. Gana el mayor total.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Play two sets of four cards. Follow suit. There are no trumps. Ace, king, queen, jack and ten are worth five, four, three, two and one points. Highest total wins.": "Juega dos tandas de cuatro cartas. Sigue el palo. Sin triunfos. As, rey, dama, jota y diez valen cinco, cuatro, tres, dos y un punto. Gana el mayor total."
       },
@@ -1104,7 +1104,7 @@
       "display_name": "Fünfzehnern",
       "short_description": "Jouez deux séries de quatre cartes. Fournissez la couleur. Sans atout. As, roi, dame, valet et dix valent cinq, quatre, trois, deux et un points. Le total le plus élevé gagne.",
       "game_logic_rules": "Jouez deux séries de quatre cartes. Fournissez la couleur. Sans atout. As, roi, dame, valet et dix valent cinq, quatre, trois, deux et un points. Le total le plus élevé gagne.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Play two sets of four cards. Follow suit. There are no trumps. Ace, king, queen, jack and ten are worth five, four, three, two and one points. Highest total wins.": "Jouez deux séries de quatre cartes. Fournissez la couleur. Sans atout. As, roi, dame, valet et dix valent cinq, quatre, trois, deux et un points. Le total le plus élevé gagne."
       },
@@ -1130,7 +1130,7 @@
       "display_name": "Fünfzehnern",
       "short_description": "चार पत्तों के दो दौर खेलें। सूट निभाएँ। तुरुप नहीं है। इक्का, राजा, रानी, गुलाम और दस के पाँच, चार, तीन, दो और एक अंक हैं। सबसे अधिक अंक जीतते हैं।",
       "game_logic_rules": "चार पत्तों के दो दौर खेलें। सूट निभाएँ। तुरुप नहीं है। इक्का, राजा, रानी, गुलाम और दस के पाँच, चार, तीन, दो और एक अंक हैं। सबसे अधिक अंक जीतते हैं।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Play two sets of four cards. Follow suit. There are no trumps. Ace, king, queen, jack and ten are worth five, four, three, two and one points. Highest total wins.": "चार पत्तों के दो दौर खेलें। सूट निभाएँ। तुरुप नहीं है। इक्का, राजा, रानी, गुलाम और दस के पाँच, चार, तीन, दो और एक अंक हैं। सबसे अधिक अंक जीतते हैं।"
       },
@@ -1156,7 +1156,7 @@
       "display_name": "Fünfzehnern",
       "short_description": "Joga duas séries de quatro cartas. Segue o naipe. Sem trunfos. Ás, rei, dama, valete e dez valem cinco, quatro, três, dois e um. Vence o maior total.",
       "game_logic_rules": "Joga duas séries de quatro cartas. Segue o naipe. Sem trunfos. Ás, rei, dama, valete e dez valem cinco, quatro, três, dois e um. Vence o maior total.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Play two sets of four cards. Follow suit. There are no trumps. Ace, king, queen, jack and ten are worth five, four, three, two and one points. Highest total wins.": "Joga duas séries de quatro cartas. Segue o naipe. Sem trunfos. Ás, rei, dama, valete e dez valem cinco, quatro, três, dois e um. Vence o maior total."
       },
@@ -1182,7 +1182,7 @@
       "display_name": "Fünfzehnern",
       "short_description": "打两轮，每轮四张牌。必须跟花色，没有主牌。A、K、Q、J、10 分别值五、四、三、二、一分。总分最高者获胜。",
       "game_logic_rules": "打两轮，每轮四张牌。必须跟花色，没有主牌。A、K、Q、J、10 分别值五、四、三、二、一分。总分最高者获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Play two sets of four cards. Follow suit. There are no trumps. Ace, king, queen, jack and ten are worth five, four, three, two and one points. Highest total wins.": "打两轮，每轮四张牌。必须跟花色，没有主牌。A、K、Q、J、10 分别值五、四、三、二、一分。总分最高者获胜。"
       },

@@ -9,11 +9,11 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. Every turn is a series of two moves by the same player (White's very first turn is a single move). You may never capture the enemy king, and your own king must not be left in check at the end of your turn; if your first move checkmates or stalemates the enemy the game ends at once. If you have no move partway through a turn, tap your own king to pass that part. If 400 half-moves pass with no winner, the match is a draw and the pot is split.",
+  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. Every turn is a series of two moves by the same player (White's very first turn is a single move). You may never capture the enemy king, and your own king must not be left in check at the end of your turn; if your first move checkmates or stalemates the enemy the game ends at once. If you have no move partway through a turn, tap your own king to pass that part. If 400 half-moves pass with no winner, the match is a draw.",
   "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Move your pieces, protect your king, and mate the enemy.</p>",
-    "text": "Move your pieces, protect your king, and mate the enemy."
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Marseillais Chess gives every turn two moves instead of one, so combinations arrive twice as fast. Two players command full armies on an 8 by 8 board of alternating squares.</p>",
+    "text": "Marseillais Chess gives every turn two moves instead of one, so combinations arrive twice as fast. Two players command full armies on an 8 by 8 board of alternating squares."
   },
   "images": [
     {
@@ -3885,11 +3885,11 @@
     "ar": {
       "display_name": "شطرنج مرسيليا",
       "short_description": "شطرنج مرسيليا يمنح كل دور حركتين بدلًا من واحدة, لذا تصل التوليفات بسرعة مضاعفة. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
-      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. كل دور هو سلسلة من حركتين للاعب نفسه (دور الأبيض الأول حركة واحدة). لا يمكنك أبدًا أسر ملك العدو, ولا يجب أن يبقى ملكك في كش في نهاية دورك; فإذا أعطت حركتك الأولى كش مات أو جمودًا للعدو, تنتهي المباراة فورًا. إذا لم يتبق لديك حركة في منتصف الدور, اضغط ملكك لتخطي ذلك الجزء. إذا مرت 400 نصف حركة دون فائز, تنتهي المباراة بالتعادل وتُقسّم الجائزة.",
+      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. كل دور هو سلسلة من حركتين للاعب نفسه (دور الأبيض الأول حركة واحدة). لا يمكنك أبدًا أسر ملك العدو, ولا يجب أن يبقى ملكك في كش في نهاية دورك; فإذا أعطت حركتك الأولى كش مات أو جمودًا للعدو, تنتهي المباراة فورًا. إذا لم يتبق لديك حركة في منتصف الدور, اضغط ملكك لتخطي ذلك الجزء. إذا مرت 400 نصف حركة دون فائز, تنتهي المباراة بالتعادل.",
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Move your pieces, protect your king, and mate the enemy.": "حرّك قطعك، واحمِ ملكك، واهدف إلى كش مات العدو."
+        "Marseillais Chess gives every turn two moves instead of one, so combinations arrive twice as fast. Two players command full armies on an 8 by 8 board of alternating squares.": "شطرنج مرسيليا يمنح كل دور حركتين بدلًا من واحدة, لذا تصل التوليفات بسرعة مضاعفة. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3912,11 +3912,11 @@
     "de": {
       "display_name": "Marseiller Schach",
       "short_description": "Marseiller Schach gibt jedem Zug zwei Teilzüge statt einem, sodass Kombinationen doppelt so schnell eintreffen. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
-      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Jeder Zug ist eine Serie von zwei Teilzügen desselben Spielers (der allererste Zug von Weiß ist ein einziger Teilzug). Du darfst nie den feindlichen König schlagen, und dein eigener König darf am Ende deines Zuges nicht im Schach stehen; setzt dein erster Teilzug den Gegner matt oder patt, endet die Partie sofort. Hast du mitten im Zug keinen Teilzug, tippe auf deinen eigenen König, um diesen Teil auszulassen. Vergehen 400 Halbzüge ohne Sieger, ist die Partie unentschieden und der Pot wird geteilt.",
+      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Jeder Zug ist eine Serie von zwei Teilzügen desselben Spielers (der allererste Zug von Weiß ist ein einziger Teilzug). Du darfst nie den feindlichen König schlagen, und dein eigener König darf am Ende deines Zuges nicht im Schach stehen; setzt dein erster Teilzug den Gegner matt oder patt, endet die Partie sofort. Hast du mitten im Zug keinen Teilzug, tippe auf deinen eigenen König, um diesen Teil auszulassen. Vergehen 400 Halbzüge ohne Sieger, ist die Partie unentschieden.",
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Move your pieces, protect your king, and mate the enemy.": "Ziehe deine Figuren, schütze deinen König und setze den Gegner matt."
+        "Marseillais Chess gives every turn two moves instead of one, so combinations arrive twice as fast. Two players command full armies on an 8 by 8 board of alternating squares.": "Marseiller Schach gibt jedem Zug zwei Teilzüge statt einem, sodass Kombinationen doppelt so schnell eintreffen. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3939,11 +3939,11 @@
     "es": {
       "display_name": "Ajedrez marsellés",
       "short_description": "El ajedrez marsellés da a cada turno dos movimientos en vez de uno, así que las combinaciones llegan el doble de rápido. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
-      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. Cada turno es una serie de dos movimientos del mismo jugador (el primer turno de las blancas es un solo movimiento). Nunca puedes capturar al rey enemigo, y tu propio rey no debe quedar en jaque al final de tu turno; si tu primer movimiento da mate o ahoga al enemigo, la partida termina al instante. Si te quedas sin movimientos a mitad de turno, toca tu propio rey para pasar esa parte. Si pasan 400 medias jugadas sin ganador, la partida es empate y el bote se reparte.",
+      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. Cada turno es una serie de dos movimientos del mismo jugador (el primer turno de las blancas es un solo movimiento). Nunca puedes capturar al rey enemigo, y tu propio rey no debe quedar en jaque al final de tu turno; si tu primer movimiento da mate o ahoga al enemigo, la partida termina al instante. Si te quedas sin movimientos a mitad de turno, toca tu propio rey para pasar esa parte. Si pasan 400 medias jugadas sin ganador, la partida es empate.",
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mueve tus piezas, protege a tu rey y da mate al enemigo."
+        "Marseillais Chess gives every turn two moves instead of one, so combinations arrive twice as fast. Two players command full armies on an 8 by 8 board of alternating squares.": "El ajedrez marsellés da a cada turno dos movimientos en vez de uno, así que las combinaciones llegan el doble de rápido. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3966,11 +3966,11 @@
     "fr": {
       "display_name": "Échecs marseillais",
       "short_description": "Les échecs marseillais donnent deux coups par tour au lieu d'un, donc les combinaisons arrivent deux fois plus vite. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
-      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. Chaque tour est une série de deux coups du même joueur (le tout premier tour des blancs est un coup unique). Vous ne pouvez jamais capturer le roi ennemi, et votre propre roi ne doit pas rester en échec à la fin de votre tour ; si votre premier coup mate ou pate l'ennemi, la partie s'arrête aussitôt. Si vous n'avez plus de coup au milieu d'un tour, touchez votre propre roi pour passer cette partie. Si 400 demi-coups passent sans vainqueur, la partie est nulle et le pot est partagé.",
+      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. Chaque tour est une série de deux coups du même joueur (le tout premier tour des blancs est un coup unique). Vous ne pouvez jamais capturer le roi ennemi, et votre propre roi ne doit pas rester en échec à la fin de votre tour ; si votre premier coup mate ou pate l'ennemi, la partie s'arrête aussitôt. Si vous n'avez plus de coup au milieu d'un tour, touchez votre propre roi pour passer cette partie. Si 400 demi-coups passent sans vainqueur, la partie est nulle.",
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Move your pieces, protect your king, and mate the enemy.": "Déplacez vos pièces, protégez votre roi et matez l'ennemi."
+        "Marseillais Chess gives every turn two moves instead of one, so combinations arrive twice as fast. Two players command full armies on an 8 by 8 board of alternating squares.": "Les échecs marseillais donnent deux coups par tour au lieu d'un, donc les combinaisons arrivent deux fois plus vite. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -3993,11 +3993,11 @@
     "hi": {
       "display_name": "मार्सेये शतरंज",
       "short_description": "मार्सेये शतरंज हर बारी में एक की जगह दो चालें देता है, इसलिए संयोजन दोगुनी तेज़ी से आते हैं। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
-      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। हर बारी उसी खिलाड़ी की दो चालों की शृंखला है (सफ़ेद की सबसे पहली बारी एक ही चाल है)। आप कभी शत्रु राजा को नहीं मार सकते, और बारी के अंत में आपका अपना राजा शह में नहीं रहना चाहिए; यदि आपकी पहली चाल शत्रु को शह-मात या गतिरोध दे दे, तो खेल तुरंत समाप्त होता है। यदि बारी के बीच में आपके पास कोई चाल न हो, तो उस हिस्से को छोड़ने के लिए अपने राजा को दबाएँ। यदि 400 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है और पॉट बँट जाता है।",
+      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। हर बारी उसी खिलाड़ी की दो चालों की शृंखला है (सफ़ेद की सबसे पहली बारी एक ही चाल है)। आप कभी शत्रु राजा को नहीं मार सकते, और बारी के अंत में आपका अपना राजा शह में नहीं रहना चाहिए; यदि आपकी पहली चाल शत्रु को शह-मात या गतिरोध दे दे, तो खेल तुरंत समाप्त होता है। यदि बारी के बीच में आपके पास कोई चाल न हो, तो उस हिस्से को छोड़ने के लिए अपने राजा को दबाएँ। यदि 400 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है।",
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Move your pieces, protect your king, and mate the enemy.": "अपने मोहरे चलाएँ, अपने राजा की रक्षा करें, और शत्रु को मात दें।"
+        "Marseillais Chess gives every turn two moves instead of one, so combinations arrive twice as fast. Two players command full armies on an 8 by 8 board of alternating squares.": "मार्सेये शतरंज हर बारी में एक की जगह दो चालें देता है, इसलिए संयोजन दोगुनी तेज़ी से आते हैं। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4020,11 +4020,11 @@
     "pt": {
       "display_name": "Xadrez marselhês",
       "short_description": "O xadrez marselhês dá a cada turno duas jogadas em vez de uma, por isso as combinações chegam duas vezes mais rápido. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
-      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. Cada turno é uma série de duas jogadas do mesmo jogador (o primeiro turno das brancas é uma só jogada). Nunca pode capturar o rei inimigo, e o seu próprio rei não deve ficar em xeque no fim do seu turno; se a sua primeira jogada der mate ou afogar o inimigo, a partida termina de imediato. Se ficar sem jogadas a meio do turno, toque no seu próprio rei para passar essa parte. Se passarem 400 meios-lances sem vencedor, a partida empata e o pote é dividido.",
+      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. Cada turno é uma série de duas jogadas do mesmo jogador (o primeiro turno das brancas é uma só jogada). Nunca pode capturar o rei inimigo, e o seu próprio rei não deve ficar em xeque no fim do seu turno; se a sua primeira jogada der mate ou afogar o inimigo, a partida termina de imediato. Se ficar sem jogadas a meio do turno, toque no seu próprio rei para passar essa parte. Se passarem 400 meios-lances sem vencedor, a partida empata.",
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mova as suas peças, proteja o seu rei e dê mate ao inimigo."
+        "Marseillais Chess gives every turn two moves instead of one, so combinations arrive twice as fast. Two players command full armies on an 8 by 8 board of alternating squares.": "O xadrez marselhês dá a cada turno duas jogadas em vez de uma, por isso as combinações chegam duas vezes mais rápido. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4047,11 +4047,11 @@
     "zh": {
       "display_name": "马赛棋",
       "short_description": "马赛棋让每回合可以走两步而不是一步,因此组合战术来得快一倍。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
-      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。每回合由同一位玩家连续走两步(白方的第一个回合只走一步)。永远不能吃掉对方的王,回合结束时自己的王不能处于被将军状态;若第一步就将杀或逼和对方,对局立即结束。如果在回合中途无棋可走,点击自己的王跳过该步。 若 400 半步后仍无胜者,本局平局,奖池平分。",
+      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。每回合由同一位玩家连续走两步(白方的第一个回合只走一步)。永远不能吃掉对方的王,回合结束时自己的王不能处于被将军状态;若第一步就将杀或逼和对方,对局立即结束。如果在回合中途无棋可走,点击自己的王跳过该步。 若 400 半步后仍无胜者,本局平局。",
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Move your pieces, protect your king, and mate the enemy.": "移动棋子,保护你的王,将杀对方。"
+        "Marseillais Chess gives every turn two moves instead of one, so combinations arrive twice as fast. Two players command full armies on an 8 by 8 board of alternating squares.": "马赛棋让每回合可以走两步而不是一步,因此组合战术来得快一倍。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",

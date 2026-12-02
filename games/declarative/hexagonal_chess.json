@@ -9,11 +9,11 @@
   "allows_join_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. On the hex board, rooks slide along the six straight lines through a cell's edges, bishops along the six diagonals (staying on their colour), and queens both. Knights leap in the hex pattern and kings step one cell in any of the twelve directions. Pawns step straight up their file, capture one step diagonally forward, may step two cells from their starting cells, and promote on the far edge; there is no castling and no en passant in this implementation. If 200 half-moves pass with no winner, the match is a draw and the pot is split.",
+  "rules": "Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. On the hex board, rooks slide along the six straight lines through a cell's edges, bishops along the six diagonals (staying on their colour), and queens both. Knights leap in the hex pattern and kings step one cell in any of the twelve directions. Pawns step straight up their file, capture one step diagonally forward, may step two cells from their starting cells, and promote on the far edge; there is no castling and no en passant in this implementation. If 200 half-moves pass with no winner, the match is a draw.",
   "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Move your pieces, protect your king, and mate the enemy.</p>",
-    "text": "Move your pieces, protect your king, and mate the enemy."
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.</p>",
+    "text": "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares."
   },
   "images": [
     {
@@ -5726,11 +5726,11 @@
     "ar": {
       "display_name": "الشطرنج السداسي",
       "short_description": "الشطرنج السداسي ينشر الجيوش على سداسي من 91 خانة سداسية الشكل, حيث تنزلق الأساقفة على الأقطار وتكسب كل قطعة خطوط هجوم جديدة. يقود لاعبان جيوشًا كاملة على لوحة 11 في 11 ذات خانات متناوبة.",
-      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. على اللوحة السداسية, تنزلق القلاع على الخطوط المستقيمة الستة المارة بجوانب الخانة, والأساقفة على الأقطار الستة (باقين على لونهم), والوزراء على كليهما. تقفز الخيول بالنمط السداسي ويخطو الملوك خانة واحدة في أي من الاتجاهات الاثني عشر. يتقدم الجنود مباشرة في عمودهم, ويأسرون خطوة واحدة قطريًا إلى الأمام, ويمكنهم التقدم خانتين من خانات بدايتهم, ويُرقَّون على الحافة البعيدة; لا قلعة ولا أسر بالمرور في هذا التنفيذ. إذا مرت 200 نصف حركة دون فائز, تنتهي المباراة بالتعادل وتُقسّم الجائزة.",
+      "game_logic_rules": "لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. على اللوحة السداسية, تنزلق القلاع على الخطوط المستقيمة الستة المارة بجوانب الخانة, والأساقفة على الأقطار الستة (باقين على لونهم), والوزراء على كليهما. تقفز الخيول بالنمط السداسي ويخطو الملوك خانة واحدة في أي من الاتجاهات الاثني عشر. يتقدم الجنود مباشرة في عمودهم, ويأسرون خطوة واحدة قطريًا إلى الأمام, ويمكنهم التقدم خانتين من خانات بدايتهم, ويُرقَّون على الحافة البعيدة; لا قلعة ولا أسر بالمرور في هذا التنفيذ. إذا مرت 200 نصف حركة دون فائز, تنتهي المباراة بالتعادل.",
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Move your pieces, protect your king, and mate the enemy.": "حرّك قطعك، واحمِ ملكك، واهدف إلى كش مات العدو."
+        "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.": "الشطرنج السداسي ينشر الجيوش على سداسي من 91 خانة سداسية الشكل, حيث تنزلق الأساقفة على الأقطار وتكسب كل قطعة خطوط هجوم جديدة. يقود لاعبان جيوشًا كاملة على لوحة 11 في 11 ذات خانات متناوبة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -5753,11 +5753,11 @@
     "de": {
       "display_name": "Sechseckschach",
       "short_description": "Hexagonalschach verteilt die Armeen über ein Sechseck aus 91 sechseckigen Feldern, auf dem Läufer auf Diagonalen gleiten und jede Figur neue Angriffslinien gewinnt. Zwei Spieler befehligen volle Armeen auf einem 11-mal-11-Brett mit abwechselnden Feldern.",
-      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Auf dem Hexbrett gleiten Türme entlang der sechs geraden Linien durch die Kanten eines Feldes, Läufer entlang der sechs Diagonalen (auf ihrer Farbe bleibend) und Damen beides. Springer springen im Hexmuster und Könige gehen ein Feld in jede der zwölf Richtungen. Bauern ziehen geradeaus in ihrer Linie, schlagen einen Schritt diagonal vorwärts, dürfen von ihren Startfeldern zwei Felder ziehen und wandeln an der fernen Kante um; in dieser Umsetzung gibt es keine Rochade und kein En passant. Vergehen 200 Halbzüge ohne Sieger, ist die Partie unentschieden und der Pot wird geteilt.",
+      "game_logic_rules": "Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Auf dem Hexbrett gleiten Türme entlang der sechs geraden Linien durch die Kanten eines Feldes, Läufer entlang der sechs Diagonalen (auf ihrer Farbe bleibend) und Damen beides. Springer springen im Hexmuster und Könige gehen ein Feld in jede der zwölf Richtungen. Bauern ziehen geradeaus in ihrer Linie, schlagen einen Schritt diagonal vorwärts, dürfen von ihren Startfeldern zwei Felder ziehen und wandeln an der fernen Kante um; in dieser Umsetzung gibt es keine Rochade und kein En passant. Vergehen 200 Halbzüge ohne Sieger, ist die Partie unentschieden.",
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Move your pieces, protect your king, and mate the enemy.": "Ziehe deine Figuren, schütze deinen König und setze den Gegner matt."
+        "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.": "Hexagonalschach verteilt die Armeen über ein Sechseck aus 91 sechseckigen Feldern, auf dem Läufer auf Diagonalen gleiten und jede Figur neue Angriffslinien gewinnt. Zwei Spieler befehligen volle Armeen auf einem 11-mal-11-Brett mit abwechselnden Feldern."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -5780,11 +5780,11 @@
     "es": {
       "display_name": "Ajedrez hexagonal",
       "short_description": "El ajedrez hexagonal despliega los ejércitos sobre un hexágono de 91 casillas con forma de hexágono, donde los alfiles se deslizan por diagonales y cada pieza gana nuevas líneas de ataque. Dos jugadores comandan ejércitos completos en un tablero de 11 por 11 de casillas alternas.",
-      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. En el tablero hexagonal, las torres se deslizan por las seis líneas rectas que pasan por los lados de una casilla, los alfiles por las seis diagonales (permaneciendo en su color), y las damas por ambas. Los caballos saltan en el patrón hexagonal y los reyes avanzan una casilla en cualquiera de las doce direcciones. Los peones avanzan rectos por su columna, capturan un paso en diagonal hacia adelante, pueden avanzar dos casillas desde sus casillas iniciales, y coronan en el borde lejano; no hay enroque ni captura al paso en esta implementación. Si pasan 200 medias jugadas sin ganador, la partida es empate y el bote se reparte.",
+      "game_logic_rules": "Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. En el tablero hexagonal, las torres se deslizan por las seis líneas rectas que pasan por los lados de una casilla, los alfiles por las seis diagonales (permaneciendo en su color), y las damas por ambas. Los caballos saltan en el patrón hexagonal y los reyes avanzan una casilla en cualquiera de las doce direcciones. Los peones avanzan rectos por su columna, capturan un paso en diagonal hacia adelante, pueden avanzar dos casillas desde sus casillas iniciales, y coronan en el borde lejano; no hay enroque ni captura al paso en esta implementación. Si pasan 200 medias jugadas sin ganador, la partida es empate.",
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mueve tus piezas, protege a tu rey y da mate al enemigo."
+        "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.": "El ajedrez hexagonal despliega los ejércitos sobre un hexágono de 91 casillas con forma de hexágono, donde los alfiles se deslizan por diagonales y cada pieza gana nuevas líneas de ataque. Dos jugadores comandan ejércitos completos en un tablero de 11 por 11 de casillas alternas."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -5807,11 +5807,11 @@
     "fr": {
       "display_name": "Échecs hexagonaux",
       "short_description": "Les échecs hexagonaux déploient les armées sur un hexagone de 91 cases en forme d'hexagone, où les fous glissent sur les diagonales et chaque pièce gagne de nouvelles lignes d'attaque. Deux joueurs commandent des armées complètes sur un plateau de 11 sur 11 aux cases alternées.",
-      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. Sur le plateau hexagonal, les tours glissent le long des six lignes droites traversant les côtés d'une case, les fous le long des six diagonales (en restant sur leur couleur), et les dames des deux façons. Les cavaliers sautent selon le motif hexagonal et les rois avancent d'une case dans chacune des douze directions. Les pions avancent droit dans leur colonne, capturent un pas en diagonale vers l'avant, peuvent avancer de deux cases depuis leurs cases de départ, et sont promus sur le bord opposé ; ni roque ni prise en passant dans cette implémentation. Si 200 demi-coups passent sans vainqueur, la partie est nulle et le pot est partagé.",
+      "game_logic_rules": "Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. Sur le plateau hexagonal, les tours glissent le long des six lignes droites traversant les côtés d'une case, les fous le long des six diagonales (en restant sur leur couleur), et les dames des deux façons. Les cavaliers sautent selon le motif hexagonal et les rois avancent d'une case dans chacune des douze directions. Les pions avancent droit dans leur colonne, capturent un pas en diagonale vers l'avant, peuvent avancer de deux cases depuis leurs cases de départ, et sont promus sur le bord opposé ; ni roque ni prise en passant dans cette implémentation. Si 200 demi-coups passent sans vainqueur, la partie est nulle.",
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Move your pieces, protect your king, and mate the enemy.": "Déplacez vos pièces, protégez votre roi et matez l'ennemi."
+        "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.": "Les échecs hexagonaux déploient les armées sur un hexagone de 91 cases en forme d'hexagone, où les fous glissent sur les diagonales et chaque pièce gagne de nouvelles lignes d'attaque. Deux joueurs commandent des armées complètes sur un plateau de 11 sur 11 aux cases alternées."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -5834,11 +5834,11 @@
     "hi": {
       "display_name": "हेक्सागोनल शतरंज",
       "short_description": "हेक्सागोनल शतरंज सेनाओं को 91 षट्भुज आकार के घरों के षट्भुज पर फैलाता है, जहाँ ऊँट तिरछे फिसलते हैं और हर मोहरा हमले की नई रेखाएँ पाता है। दो खिलाड़ी 11 गुणा 11 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
-      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। हेक्स बोर्ड पर, रूक किसी घर के किनारों से जाने वाली छह सीधी रेखाओं पर फिसलते हैं, ऊँट छह तिरछों पर (अपने रंग पर रहते हुए), और वज़ीर दोनों पर। घोड़े हेक्स पैटर्न में कूदते हैं और राजा बारह दिशाओं में से किसी में एक घर चलते हैं। प्यादे अपनी फ़ाइल में सीधे आगे बढ़ते हैं, एक कदम तिरछे आगे मारते हैं, अपने शुरुआती घरों से दो घर चल सकते हैं, और दूर किनारे पर पदोन्नत होते हैं; इस संस्करण में कोई कैसलिंग और एन पैसां नहीं है। यदि 200 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है और पॉट बँट जाता है।",
+      "game_logic_rules": "जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। हेक्स बोर्ड पर, रूक किसी घर के किनारों से जाने वाली छह सीधी रेखाओं पर फिसलते हैं, ऊँट छह तिरछों पर (अपने रंग पर रहते हुए), और वज़ीर दोनों पर। घोड़े हेक्स पैटर्न में कूदते हैं और राजा बारह दिशाओं में से किसी में एक घर चलते हैं। प्यादे अपनी फ़ाइल में सीधे आगे बढ़ते हैं, एक कदम तिरछे आगे मारते हैं, अपने शुरुआती घरों से दो घर चल सकते हैं, और दूर किनारे पर पदोन्नत होते हैं; इस संस्करण में कोई कैसलिंग और एन पैसां नहीं है। यदि 200 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है।",
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Move your pieces, protect your king, and mate the enemy.": "अपने मोहरे चलाएँ, अपने राजा की रक्षा करें, और शत्रु को मात दें।"
+        "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.": "हेक्सागोनल शतरंज सेनाओं को 91 षट्भुज आकार के घरों के षट्भुज पर फैलाता है, जहाँ ऊँट तिरछे फिसलते हैं और हर मोहरा हमले की नई रेखाएँ पाता है। दो खिलाड़ी 11 गुणा 11 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -5861,11 +5861,11 @@
     "pt": {
       "display_name": "Xadrez hexagonal",
       "short_description": "O xadrez hexagonal espalha os exércitos por um hexágono de 91 casas em forma de hexágono, onde os bispos deslizam nas diagonais e cada peça ganha novas linhas de ataque. Dois jogadores comandam exércitos completos num tabuleiro de 11 por 11 de casas alternadas.",
-      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. No tabuleiro hexagonal, as torres deslizam pelas seis linhas retas que atravessam os lados de uma casa, os bispos pelas seis diagonais (mantendo a sua cor), e as rainhas por ambas. Os cavalos saltam no padrão hexagonal e os reis andam uma casa em qualquer das doze direções. Os peões avançam direitos na sua coluna, capturam um passo em diagonal para a frente, podem avançar duas casas a partir das casas iniciais, e promovem na borda mais distante; sem roque nem en passant nesta implementação. Se passarem 200 meios-lances sem vencedor, a partida empata e o pote é dividido.",
+      "game_logic_rules": "Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. No tabuleiro hexagonal, as torres deslizam pelas seis linhas retas que atravessam os lados de uma casa, os bispos pelas seis diagonais (mantendo a sua cor), e as rainhas por ambas. Os cavalos saltam no padrão hexagonal e os reis andam uma casa em qualquer das doze direções. Os peões avançam direitos na sua coluna, capturam um passo em diagonal para a frente, podem avançar duas casas a partir das casas iniciais, e promovem na borda mais distante; sem roque nem en passant nesta implementação. Se passarem 200 meios-lances sem vencedor, a partida empata.",
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mova as suas peças, proteja o seu rei e dê mate ao inimigo."
+        "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.": "O xadrez hexagonal espalha os exércitos por um hexágono de 91 casas em forma de hexágono, onde os bispos deslizam nas diagonais e cada peça ganha novas linhas de ataque. Dois jogadores comandam exércitos completos num tabuleiro de 11 por 11 de casas alternadas."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -5888,11 +5888,11 @@
     "zh": {
       "display_name": "六角棋",
       "short_description": "六角棋将双方军队铺展在由 91 个六边形格子组成的六边形上,象沿对角线滑动,每个棋子都获得新的进攻线路。 两名玩家在 11 乘 11 的黑白相间棋盘上指挥完整的军队。",
-      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。在六角棋盘上,车沿穿过格子边的六条直线滑动,象沿六条对角线滑动(保持其颜色),后两者皆可。马按六角模式跳跃,王可向十二个方向中的任意一个走一格。兵沿其纵线直行,向前斜一格吃子,可以从起始格走两格,并在远端边缘升变;本实现没有王车易位和吃过路兵。 若 200 半步后仍无胜者,本局平局,奖池平分。",
+      "game_logic_rules": "在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。在六角棋盘上,车沿穿过格子边的六条直线滑动,象沿六条对角线滑动(保持其颜色),后两者皆可。马按六角模式跳跃,王可向十二个方向中的任意一个走一格。兵沿其纵线直行,向前斜一格吃子,可以从起始格走两格,并在远端边缘升变;本实现没有王车易位和吃过路兵。 若 200 半步后仍无胜者,本局平局。",
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Move your pieces, protect your king, and mate the enemy.": "移动棋子,保护你的王,将杀对方。"
+        "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.": "六角棋将双方军队铺展在由 91 个六边形格子组成的六边形上,象沿对角线滑动,每个棋子都获得新的进攻线路。 两名玩家在 11 乘 11 的黑白相间棋盘上指挥完整的军队。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",

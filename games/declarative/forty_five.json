@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.</p>",
     "text": "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals."
@@ -1240,7 +1240,7 @@
       "display_name": "Forty-Five",
       "short_description": "يجلس الشريكان متقابلين. تعطي كل لفة من الخمس خمس نقاط وتعطي أفضل بطاقة فائزة خمساً إضافية. خمسة الحكم وولده وآس القلوب هي الأعلى. يفوز من يصل إلى 45 أو يتقدم بعد عشر جولات.",
       "game_logic_rules": "يجلس الشريكان متقابلين. تعطي كل لفة من الخمس خمس نقاط وتعطي أفضل بطاقة فائزة خمساً إضافية. خمسة الحكم وولده وآس القلوب هي الأعلى. يفوز من يصل إلى 45 أو يتقدم بعد عشر جولات.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "يجلس الشريكان متقابلين. تعطي كل لفة من الخمس خمس نقاط وتعطي أفضل بطاقة فائزة خمساً إضافية. خمسة الحكم وولده وآس القلوب هي الأعلى. يفوز من يصل إلى 45 أو يتقدم بعد عشر جولات."
       },
@@ -1270,7 +1270,7 @@
       "display_name": "Forty-Five",
       "short_description": "Partner sitzen gegenüber. Jeder der fünf Stiche bringt fünf Punkte, die beste Gewinnerkarte fünf weitere. Trumpf-Fünf, Trumpf-Bube und Herz-Ass sind die höchsten Trümpfe. Es gewinnt das Team mit 45 Punkten oder der Führung nach zehn Runden.",
       "game_logic_rules": "Partner sitzen gegenüber. Jeder der fünf Stiche bringt fünf Punkte, die beste Gewinnerkarte fünf weitere. Trumpf-Fünf, Trumpf-Bube und Herz-Ass sind die höchsten Trümpfe. Es gewinnt das Team mit 45 Punkten oder der Führung nach zehn Runden.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "Partner sitzen gegenüber. Jeder der fünf Stiche bringt fünf Punkte, die beste Gewinnerkarte fünf weitere. Trumpf-Fünf, Trumpf-Bube und Herz-Ass sind die höchsten Trümpfe. Es gewinnt das Team mit 45 Punkten oder der Führung nach zehn Runden."
       },
@@ -1300,7 +1300,7 @@
       "display_name": "Forty-Five",
       "short_description": "Juegan parejas sentadas enfrente. Cada una de las cinco bazas vale cinco puntos y la mejor carta ganadora vale cinco más. El cinco y la jota de triunfo y el as de corazones son los triunfos mayores. Gana quien llegue a 45 o lidere tras diez manos.",
       "game_logic_rules": "Juegan parejas sentadas enfrente. Cada una de las cinco bazas vale cinco puntos y la mejor carta ganadora vale cinco más. El cinco y la jota de triunfo y el as de corazones son los triunfos mayores. Gana quien llegue a 45 o lidere tras diez manos.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "Juegan parejas sentadas enfrente. Cada una de las cinco bazas vale cinco puntos y la mejor carta ganadora vale cinco más. El cinco y la jota de triunfo y el as de corazones son los triunfos mayores. Gana quien llegue a 45 o lidere tras diez manos."
       },
@@ -1330,7 +1330,7 @@
       "display_name": "Forty-Five",
       "short_description": "Les partenaires se font face. Chacun des cinq plis vaut cinq points, avec cinq de plus pour la meilleure carte gagnante. Le cinq et le valet d’atout puis l’as de cœur sont les plus forts. Gagnez à 45 ou en tête après dix donnes.",
       "game_logic_rules": "Les partenaires se font face. Chacun des cinq plis vaut cinq points, avec cinq de plus pour la meilleure carte gagnante. Le cinq et le valet d’atout puis l’as de cœur sont les plus forts. Gagnez à 45 ou en tête après dix donnes.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "Les partenaires se font face. Chacun des cinq plis vaut cinq points, avec cinq de plus pour la meilleure carte gagnante. Le cinq et le valet d’atout puis l’as de cœur sont les plus forts. Gagnez à 45 ou en tête après dix donnes."
       },
@@ -1360,7 +1360,7 @@
       "display_name": "Forty-Five",
       "short_description": "साझेदार आमने-सामने बैठते हैं। पाँच चालों में हर चाल पाँच अंक देती है और सबसे अच्छे विजेता पत्ते के पाँच अतिरिक्त अंक मिलते हैं। तुरुप का पाँच, तुरुप का गुलाम और दिल का इक्का सबसे बड़े हैं। 45 अंक या दस दौर बाद बढ़त से जीतें।",
       "game_logic_rules": "साझेदार आमने-सामने बैठते हैं। पाँच चालों में हर चाल पाँच अंक देती है और सबसे अच्छे विजेता पत्ते के पाँच अतिरिक्त अंक मिलते हैं। तुरुप का पाँच, तुरुप का गुलाम और दिल का इक्का सबसे बड़े हैं। 45 अंक या दस दौर बाद बढ़त से जीतें।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "साझेदार आमने-सामने बैठते हैं। पाँच चालों में हर चाल पाँच अंक देती है और सबसे अच्छे विजेता पत्ते के पाँच अतिरिक्त अंक मिलते हैं। तुरुप का पाँच, तुरुप का गुलाम और दिल का इक्का सबसे बड़े हैं। 45 अंक या दस दौर बाद बढ़त से जीतें।"
       },
@@ -1390,7 +1390,7 @@
       "display_name": "Forty-Five",
       "short_description": "Parceiros sentam-se frente a frente. Cada uma das cinco vazas vale cinco pontos e a melhor carta vencedora dá mais cinco. O cinco e o valete de trunfo e o ás de copas são os mais fortes. Vence quem chegar a 45 ou liderar após dez mãos.",
       "game_logic_rules": "Parceiros sentam-se frente a frente. Cada uma das cinco vazas vale cinco pontos e a melhor carta vencedora dá mais cinco. O cinco e o valete de trunfo e o ás de copas são os mais fortes. Vence quem chegar a 45 ou liderar após dez mãos.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "Parceiros sentam-se frente a frente. Cada uma das cinco vazas vale cinco pontos e a melhor carta vencedora dá mais cinco. O cinco e o valete de trunfo e o ás de copas são os mais fortes. Vence quem chegar a 45 ou liderar após dez mãos."
       },
@@ -1420,7 +1420,7 @@
       "display_name": "Forty-Five",
       "short_description": "对座搭档。每局五墩，每墩五分，赢墩牌中最大的一张再得五分。主花色 5、主花色 J 和红桃 A 是最大的三张主牌。达到 45 分获胜，打满十局时领先者获胜。",
       "game_logic_rules": "对座搭档。每局五墩，每墩五分，赢墩牌中最大的一张再得五分。主花色 5、主花色 J 和红桃 A 是最大的三张主牌。达到 45 分获胜，打满十局时领先者获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "对座搭档。每局五墩，每墩五分，赢墩牌中最大的一张再得五分。主花色 5、主花色 J 和红桃 A 是最大的三张主牌。达到 45 分获胜，打满十局时领先者获胜。"
       },

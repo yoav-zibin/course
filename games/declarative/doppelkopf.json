@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "The pack is doubled, so every card exists twice; the first of two equal cards played wins their tie. The two players holding the club queens form the Re team against the other two (Kontra); one player holding both queens plays solo against three. Trumps, high to low: the two hearts tens, the queens (clubs, spades, hearts, diamonds), the jacks in the same suit order, then diamonds ace, ten, king, nine; plain suits run ace, ten, king, nine. Card points: ace 11, ten 10, king 4, queen 3, jack 2 (240 in all). Twelve tricks are played; Re wins only by taking more points than Kontra.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Watch for the club queens: they reveal the teams, and the hearts tens top everything.</p>",
     "text": "Watch for the club queens: they reveal the teams, and the hearts tens top everything."
@@ -2130,7 +2130,7 @@
       "display_name": "دوبلكوف",
       "short_description": "دوبلكوف هي لعبة ألمانيا العظيمة بمجموعة مزدوجة، حيث تقرر ملكتا السباتي الفرق سرًا.",
       "game_logic_rules": "المجموعة مزدوجة، فكل ورقة موجودة مرتين؛ وأول ورقتين متساويتين تُلعب يفوز بالتعادل. اللاعبان الحاملان لملكتي السباتي يشكلان فريق ري ضد الاثنين الآخرين (كونترا)؛ ومن يحمل الملكتين يلعب منفردًا ضد ثلاثة. الأحكام من الأعلى إلى الأدنى: عشرتا القلوب، ثم الملكات (سباتي، بستوني، قلوب، ديناري)، ثم الأولاد بنفس ترتيب الألوان، ثم الديناري آس وعشرة وملك وتسعة؛ والألوان العادية تسير آس، عشرة، ملك، تسعة. النقاط: الآس 11، العشرة 10، الملك 4، الملكة 3، الولد 2 (240 في المجموع). تُلعب اثنتا عشرة أكلة؛ ولا يفوز ري إلا بأخذ نقاط أكثر من كونترا.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "راقب ملكتي السباتي: فهما تكشفان الفريقين، وعشرتا القلوب فوق كل شيء."
@@ -2159,7 +2159,7 @@
       "display_name": "Doppelkopf",
       "short_description": "Doppelkopf ist Deutschlands großes Spiel mit doppeltem Blatt, bei dem die beiden Kreuz-Damen heimlich die Teams bestimmen.",
       "game_logic_rules": "Das Blatt ist doppelt, jede Karte gibt es zweimal; die zuerst gespielte von zwei gleichen Karten gewinnt ihren Gleichstand. Die beiden Spieler mit den Kreuz-Damen bilden das Re-Team gegen die anderen beiden (Kontra); wer beide Damen hält, spielt solo gegen drei. Trümpfe von hoch nach niedrig: die beiden Herz-Zehnen, die Damen (Kreuz, Pik, Herz, Karo), die Buben in derselben Farbenfolge, dann Karo Ass, Zehn, König, Neun; einfache Farben laufen Ass, Zehn, König, Neun. Punkte: Ass 11, Zehn 10, König 4, Dame 3, Bube 2 (240 insgesamt). Zwölf Stiche werden gespielt; Re gewinnt nur mit mehr Punkten als Kontra.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "Achte auf die Kreuz-Damen: Sie verraten die Teams, und die Herz-Zehnen toppen alles."
@@ -2188,7 +2188,7 @@
       "display_name": "Doppelkopf",
       "short_description": "Doppelkopf es el gran juego alemán de baraja doble, donde las dos reinas de trébol deciden en secreto los equipos.",
       "game_logic_rules": "La baraja está duplicada, así que cada carta existe dos veces; la primera de dos cartas iguales jugadas gana el empate. Los dos jugadores con las reinas de trébol forman el equipo Re contra los otros dos (Kontra); quien tenga ambas reinas juega en solitario contra tres. Triunfos, de mayor a menor: los dos dieces de corazones, las reinas (trébol, picas, corazones, diamantes), las jotas en el mismo orden y luego diamantes as, diez, rey, nueve; los palos llanos van as, diez, rey, nueve. Puntos: as 11, diez 10, rey 4, reina 3, jota 2 (240 en total). Se juegan doce bazas; Re solo gana sacando más puntos que Kontra.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "Vigila las reinas de trébol: revelan los equipos, y los dieces de corazones lo superan todo."
@@ -2217,7 +2217,7 @@
       "display_name": "Doppelkopf",
       "short_description": "Doppelkopf est le grand jeu allemand au double jeu de cartes, où les deux dames de trèfle décident secrètement des équipes.",
       "game_logic_rules": "Le jeu est doublé, chaque carte existe donc deux fois ; la première de deux cartes égales jouées gagne leur égalité. Les deux joueurs tenant les dames de trèfle forment l'équipe Re contre les deux autres (Kontra) ; un joueur tenant les deux dames joue seul contre trois. Atouts, du plus fort au plus faible : les deux dix de cœur, les dames (trèfle, pique, cœur, carreau), les valets dans le même ordre, puis carreau as, dix, roi, neuf ; les couleurs simples vont as, dix, roi, neuf. Points : as 11, dix 10, roi 4, dame 3, valet 2 (240 en tout). Douze levées sont jouées ; Re ne gagne qu'en prenant plus de points que Kontra.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "Surveillez les dames de trèfle : elles révèlent les équipes, et les dix de cœur battent tout."
@@ -2246,7 +2246,7 @@
       "display_name": "डॉपेलकॉफ़",
       "short_description": "डॉपेलकॉफ़ जर्मनी का महान दोहरी-गड्डी खेल है, जहाँ दो फूल वाली रानियाँ गुप्त रूप से टम तय करती हैं।",
       "game_logic_rules": "गड्डी दोहरी है, इसलिए हर पत्ता दो बार मौजूद है; दो बराबर पत्तों में से पहले खेला गया उनकी बराबरी जीतता है। फूल वाली दो रानियाँ रखने वाले दो खिलाड़ी Re टीम बनाते हैं बाकी दो (Kontra) के विरुद्ध; जिसके पास दोनों रानियाँ हों वह तीनों के विरुद्ध अकेला खेलता है। तुरुप, बड़े से छोटे: दो दिल वाले 10, रानियाँ (फूल, हुकुम, दिल, ईंट), उसी क्रम में गुलाम, फिर ईंट A, 10, राजा, 9; सामान्य रंग A, 10, राजा, 9 चलते हैं। अंक: A 11, 10 10, राजा 4, रानी 3, गुलाम 2 (कुल 240)। बारह चालें खेली जाती हैं; Re तभी जीतता है जब वह Kontra से अधिक अंक ले।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "फूल वाली रानियों पर नज़र रखें: वे टीमों को उजागर करती हैं, और दिल वाले 10 सबसे ऊपर हैं।"
@@ -2275,7 +2275,7 @@
       "display_name": "Doppelkopf",
       "short_description": "Doppelkopf é o grande jogo alemão de baralho duplo, onde as duas damas de paus decidem secretamente as equipas.",
       "game_logic_rules": "O baralho é duplo, por isso cada carta existe duas vezes; a primeira de duas cartas iguais jogadas vence o empate. Os dois jogadores com as damas de paus formam a equipa Re contra os outros dois (Kontra); quem tiver as duas damas joga sozinho contra três. Trunfos, do maior ao menor: os dois dez de copas, as damas (paus, espadas, copas, ouros), os valetes na mesma ordem e depois ouros ás, dez, rei, nove; os naipes simples vão ás, dez, rei, nove. Pontos: ás 11, dez 10, rei 4, dama 3, valete 2 (240 no total). Jogam-se doze vazas; o Re só vence tirando mais pontos do que o Kontra.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "Observe as damas de paus: elas revelam as equipas, e os dez de copas superam tudo."
@@ -2304,7 +2304,7 @@
       "display_name": "双头牌",
       "short_description": "双头牌是德国伟大的双副牌游戏,两张草花 Q 秘密决定队伍。",
       "game_logic_rules": "牌组是双份的,每张牌都有两张;两张相同的牌中先出的赢得平局。持有两张草花 Q 的两名玩家组成 Re 队,对抗另外两人(Kontra);若一人同时持有两张 Q,则单人对抗三人。主牌从大到小:两张红桃 10、四张 Q(草花、黑桃、红桃、方块)、同样顺序的四张 J,然后是方块 A、10、K、9;普通花色为 A、10、K、9。牌面分:A 11 分,10 10 分,K 4 分,Q 3 分,J 2 分(共 240 分)。共打十二墩;Re 只有得分超过 Kontra 才获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "留意草花 Q:它们揭示队伍,而红桃 10 大过一切。"

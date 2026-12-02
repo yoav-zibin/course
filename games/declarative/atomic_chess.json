@@ -9,11 +9,11 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. Every capture detonates on the captured piece's square: the capturing piece and the captured piece are both destroyed, and every adjacent piece except pawns is destroyed too (pawns only die when they capture or are captured). A move that would blow up your own king is illegal, kings can never capture, and you win by blowing up the enemy king or by ordinary checkmate. If 300 half-moves pass with no winner, the match is a draw and the pot is split.",
+  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Every capture detonates on the captured piece's square: the capturing piece and the captured piece are both destroyed, and every adjacent piece except pawns is destroyed too (pawns only die when they capture or are captured). A move that would blow up your own king is illegal, kings can never capture, and you win by blowing up the enemy king or by ordinary checkmate. The game is drawn after 300 half-moves without a winner.",
   "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Move your pieces, protect your king, and mate the enemy.</p>",
-    "text": "Move your pieces, protect your king, and mate the enemy."
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.</p>",
+    "text": "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares."
   },
   "images": [
     {
@@ -4359,11 +4359,11 @@
     "ar": {
       "display_name": "الشطرنج الذري",
       "short_description": "في الشطرنج الذري, كل أسر ينفجر: القطعة الآسرة والقطعة المأسورة وكل القطع غير الجنود بجوار الانفجار تُقذف خارج اللوحة. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
-      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. كل أسر ينفجر على خانة القطعة المأسورة: تُدمَّر القطعة الآسرة والمأسورة معًا, وكذلك كل قطعة مجاورة عدا الجنود (الجنود يموتون فقط عندما يأسرون أو يُؤسرون). الحركة التي تفجّر ملكك غير قانونية, والملوك لا يستطيعون الأسر أبدًا, وتفوز بتفجير ملك العدو أو بكش مات عادي. إذا مرت 300 نصف حركة دون فائز, تنتهي المباراة بالتعادل وتُقسّم الجائزة.",
+      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. كل أسر ينفجر على خانة القطعة المأسورة: تُدمَّر القطعة الآسرة والمأسورة معًا, وكذلك كل قطعة مجاورة عدا الجنود (الجنود يموتون فقط عندما يأسرون أو يُؤسرون). الحركة التي تفجّر ملكك غير قانونية, والملوك لا يستطيعون الأسر أبدًا, وتفوز بتفجير ملك العدو أو بكش مات عادي. تنتهي المباراة بالتعادل إذا مرت 300 نقلة فردية دون فائز.",
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Move your pieces, protect your king, and mate the enemy.": "حرّك قطعك، واحمِ ملكك، واهدف إلى كش مات العدو."
+        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "في الشطرنج الذري, كل أسر ينفجر: القطعة الآسرة والقطعة المأسورة وكل القطع غير الجنود بجوار الانفجار تُقذف خارج اللوحة. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4386,11 +4386,11 @@
     "de": {
       "display_name": "Atomschach",
       "short_description": "Beim Atomschach explodiert jeder Schlag: Die schlagende Figur, die geschlagene Figur und alle Nichtbauern neben der Explosion werden vom Brett gefegt. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
-      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Jeder Schlag detoniert auf dem Feld der geschlagenen Figur: Die schlagende und die geschlagene Figur werden zerstört, ebenso jede angrenzende Figur außer Bauern (Bauern sterben nur, wenn sie schlagen oder geschlagen werden). Ein Zug, der den eigenen König sprengen würde, ist illegal, Könige können nie schlagen, und du gewinnst, indem du den feindlichen König sprengst oder durch gewöhnliches Schachmatt. Vergehen 300 Halbzüge ohne Sieger, ist die Partie unentschieden und der Pot wird geteilt.",
+      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Jeder Schlag detoniert auf dem Feld der geschlagenen Figur: Die schlagende und die geschlagene Figur werden zerstört, ebenso jede angrenzende Figur außer Bauern (Bauern sterben nur, wenn sie schlagen oder geschlagen werden). Ein Zug, der den eigenen König sprengen würde, ist illegal, Könige können nie schlagen, und du gewinnst, indem du den feindlichen König sprengst oder durch gewöhnliches Schachmatt. Nach 300 Halbzügen ohne Sieger endet die Partie remis.",
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Move your pieces, protect your king, and mate the enemy.": "Ziehe deine Figuren, schütze deinen König und setze den Gegner matt."
+        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "Beim Atomschach explodiert jeder Schlag: Die schlagende Figur, die geschlagene Figur und alle Nichtbauern neben der Explosion werden vom Brett gefegt. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4413,11 +4413,11 @@
     "es": {
       "display_name": "Ajedrez atómico",
       "short_description": "En el ajedrez atómico cada captura explota: la pieza que captura, la capturada y todas las que no sean peones junto a la explosión salen volando del tablero. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
-      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. Cada captura detona en la casilla de la pieza capturada: la pieza que captura y la capturada son destruidas, y también toda pieza adyacente que no sea un peón (los peones solo mueren cuando capturan o son capturados). Un movimiento que volara tu propio rey es ilegal, los reyes nunca pueden capturar, y ganas volando al rey enemigo o por jaque mate ordinario. Si pasan 300 medias jugadas sin ganador, la partida es empate y el bote se reparte.",
+      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Cada captura detona en la casilla de la pieza capturada: la pieza que captura y la capturada son destruidas, y también toda pieza adyacente que no sea un peón (los peones solo mueren cuando capturan o son capturados). Un movimiento que volara tu propio rey es ilegal, los reyes nunca pueden capturar, y ganas volando al rey enemigo o por jaque mate ordinario. La partida acaba en tablas después de 300 medias jugadas sin ganador.",
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mueve tus piezas, protege a tu rey y da mate al enemigo."
+        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "En el ajedrez atómico cada captura explota: la pieza que captura, la capturada y todas las que no sean peones junto a la explosión salen volando del tablero. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4440,11 +4440,11 @@
     "fr": {
       "display_name": "Échecs atomiques",
       "short_description": "Aux échecs atomiques, chaque capture explose : la pièce qui capture, la pièce capturée et toutes les pièces non-pions près de l'explosion sont soufflées hors du plateau. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
-      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. Chaque capture détonne sur la case de la pièce capturée : la pièce qui capture et la pièce capturée sont détruites, ainsi que toute pièce adjacente qui n'est pas un pion (les pions ne meurent que lorsqu'ils capturent ou sont capturés). Un coup qui ferait sauter votre propre roi est illégal, les rois ne peuvent jamais capturer, et vous gagnez en faisant sauter le roi ennemi ou par mat ordinaire. Si 300 demi-coups passent sans vainqueur, la partie est nulle et le pot est partagé.",
+      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Chaque capture détonne sur la case de la pièce capturée : la pièce qui capture et la pièce capturée sont détruites, ainsi que toute pièce adjacente qui n'est pas un pion (les pions ne meurent que lorsqu'ils capturent ou sont capturés). Un coup qui ferait sauter votre propre roi est illégal, les rois ne peuvent jamais capturer, et vous gagnez en faisant sauter le roi ennemi ou par mat ordinaire. La partie est nulle après 300 demi-coups sans vainqueur.",
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Move your pieces, protect your king, and mate the enemy.": "Déplacez vos pièces, protégez votre roi et matez l'ennemi."
+        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "Aux échecs atomiques, chaque capture explose : la pièce qui capture, la pièce capturée et toutes les pièces non-pions près de l'explosion sont soufflées hors du plateau. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4467,11 +4467,11 @@
     "hi": {
       "display_name": "एटॉमिक शतरंज",
       "short_description": "एटॉमिक शतरंज में हर मार विस्फोट करती है: मारने वाला मोहरा, मारा गया मोहरा, और विस्फोट के आस-पास के सभी गैर-प्यादे मोहरे बोर्ड से उड़ जाते हैं। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
-      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। हर मार पकड़े गए मोहरे के घर पर विस्फोट करती है: मारने वाला और मारा गया दोनों मोहरे नष्ट हो जाते हैं, और प्यादों को छोड़कर हर आस-पास का मोहरा भी (प्यादे केवल तब मरते हैं जब वे मारते हैं या मारे जाते हैं)। जो चाल आपके अपने राजा को उड़ा दे वह अवैध है, राजा कभी मार नहीं सकते, और आप शत्रु राजा को उड़ाकर या सामान्य शह-मात से जीतते हैं। यदि 300 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है और पॉट बँट जाता है।",
+      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। हर मार पकड़े गए मोहरे के घर पर विस्फोट करती है: मारने वाला और मारा गया दोनों मोहरे नष्ट हो जाते हैं, और प्यादों को छोड़कर हर आस-पास का मोहरा भी (प्यादे केवल तब मरते हैं जब वे मारते हैं या मारे जाते हैं)। जो चाल आपके अपने राजा को उड़ा दे वह अवैध है, राजा कभी मार नहीं सकते, और आप शत्रु राजा को उड़ाकर या सामान्य शह-मात से जीतते हैं। 300 अर्धचालों के बाद कोई विजेता न हो तो खेल ड्रॉ होता है।",
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Move your pieces, protect your king, and mate the enemy.": "अपने मोहरे चलाएँ, अपने राजा की रक्षा करें, और शत्रु को मात दें।"
+        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "एटॉमिक शतरंज में हर मार विस्फोट करती है: मारने वाला मोहरा, मारा गया मोहरा, और विस्फोट के आस-पास के सभी गैर-प्यादे मोहरे बोर्ड से उड़ जाते हैं। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4494,11 +4494,11 @@
     "pt": {
       "display_name": "Xadrez atómico",
       "short_description": "No xadrez atómico, cada captura explode: a peça que captura, a capturada e todas as peças que não sejam peões junto à explosão são varridas do tabuleiro. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
-      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. Cada captura detona na casa da peça capturada: a peça que captura e a capturada são destruídas, e também qualquer peça adjacente que não seja peão (os peões só morrem quando capturam ou são capturados). Uma jogada que explodisse o seu próprio rei é ilegal, os reis nunca podem capturar, e vence ao explodir o rei inimigo ou por xeque-mate comum. Se passarem 300 meios-lances sem vencedor, a partida empata e o pote é dividido.",
+      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Cada captura detona na casa da peça capturada: a peça que captura e a capturada são destruídas, e também qualquer peça adjacente que não seja peão (os peões só morrem quando capturam ou são capturados). Uma jogada que explodisse o seu próprio rei é ilegal, os reis nunca podem capturar, e vence ao explodir o rei inimigo ou por xeque-mate comum. A partida termina empatada após 300 meios-lances sem vencedor.",
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mova as suas peças, proteja o seu rei e dê mate ao inimigo."
+        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "No xadrez atómico, cada captura explode: a peça que captura, a capturada e todas as peças que não sejam peões junto à explosão são varridas do tabuleiro. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4521,11 +4521,11 @@
     "zh": {
       "display_name": "原子棋",
       "short_description": "在原子棋中,每次吃子都会爆炸:吃子方、被吃方以及爆炸点周围所有非兵棋子都会被炸出棋盘。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
-      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。每次吃子都会在被吃棋子的格子上引爆:吃子方和被吃方都会被摧毁,相邻的所有非兵棋子也会被摧毁(兵只有在吃子或被吃时才会死亡)。会炸毁自己王的走法是非法的,王永远不能吃子,你可以通过炸毁对方的王或普通将杀来获胜。 若 300 半步后仍无胜者,本局平局,奖池平分。",
+      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。 每次吃子都会在被吃棋子的格子上引爆:吃子方和被吃方都会被摧毁,相邻的所有非兵棋子也会被摧毁(兵只有在吃子或被吃时才会死亡)。会炸毁自己王的走法是非法的,王永远不能吃子,你可以通过炸毁对方的王或普通将杀来获胜。 若走完300个半回合仍未分胜负，则判和。",
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Move your pieces, protect your king, and mate the enemy.": "移动棋子,保护你的王,将杀对方。"
+        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "在原子棋中,每次吃子都会爆炸:吃子方、被吃方以及爆炸点周围所有非兵棋子都会被炸出棋盘。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",

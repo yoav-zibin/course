@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Partners sit opposite. The 21 tarot trumps are permanent, ranked XXI down to I; the Fool excuses its player from following suit and never wins a trick. Each player holds 19 cards, and the last two cards of the pack (the stock) are awarded to the winner of the first trick. You must follow the led suit if you can; the highest trump, or the highest card of the led suit, takes the trick. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled). Nineteen tricks are played; the side with more points wins.",
-  "ui_instructions": "The board shows the current trick in the middle, the trump and contract information, and the running scores. Your hand is along the bottom; on your turn, tap a move button (a card, a bid, or a trump choice) to play it. The status line names whose turn it is or who won. Keep it readable on phones, tablets and laptops, in both orientations.",
+  "ui_instructions": "The board shows the current trick in the middle, the trump and contract information, and the running scores. Your hand is along the bottom; on your turn, tap a move button (a card, a bid, or a trump choice) to play it.",
   "unit_tests": {
     "cases": [
       {
@@ -2403,7 +2403,7 @@
       "display_name": "تاروتشي",
       "short_description": "تاروتشي هي لعبة التاروت الأصلية من إيطاليا عصر النهضة، تُلعب بمجموعة الـ78 ورقة التي اخترعت الأحكام لأجلها.",
       "game_logic_rules": "يجلس الشريكان متقابلين. أحكام التاروت الـ21 دائمة، من XXI إلى I؛ والمهرج يعفي صاحبه من اتباع اللون ولا يفوز بأكلة أبدًا. يحمل كل لاعب 19 ورقة، وآخر ورقتين من المجموعة (المخزون) تذهبان لفائز الأكلة الأولى. يجب اتباع لون البداية إن أمكن؛ وأعلى حكم، أو أعلى ورقة من لون البداية، يأخذ الأكلة. النقاط: الملوك 5، الملكات 4، الفرسان 3، الأولاد 2، الحكمان XXI وI والمهرج 5 لكل منها، وكل ما عداها 1/2 (تُحسب النقاط مضاعفة). تُلعب تسع عشرة أكلة؛ والجانب صاحب النقاط الأكثر يفوز.",
-      "game_ui_rules": "تُظهر اللوحة الأكلة الحالية في المنتصف، ومعلومات الحكم والعقد، والنقاط الجارية. يدك في الأسفل؛ في دورك، اضغط زر حركة (ورقة أو مزايدة أو اختيار حكم) للعبها. يذكر سطر الحالة صاحب الدور أو الفائز. اجعله مقروءًا على الهواتف والأجهزة اللوحية والمحمولة في كلا الاتجاهين.",
+      "game_ui_rules": "تُظهر اللوحة الأكلة الحالية في المنتصف، ومعلومات الحكم والعقد، والنقاط الجارية. يدك في الأسفل؛ في دورك، اضغط زر حركة (ورقة أو مزايدة أو اختيار حكم) للعبها.",
       "tutorial_strings": {
         "Guard the XXI, the I and the Fool: each is worth a king.": "احرس الـXXI والـI والمهرج: فكل منها يساوي ملكًا.",
         "How to play": "كيفية اللعب"
@@ -2447,7 +2447,7 @@
       "display_name": "Tarocchi",
       "short_description": "Tarocchi ist das ursprüngliche Tarot-Kartenspiel der italienischen Renaissance, gespielt mit dem 78-Karten-Blatt, für das die Trümpfe erfunden wurden.",
       "game_logic_rules": "Partner sitzen gegenüber. Die 21 Tarot-Trümpfe sind permanent, von XXI bis I; der Narr entschuldigt seinen Spieler vom Bedienen und gewinnt nie einen Stich. Jeder hält 19 Karten, und die letzten zwei Karten des Blatts (der Stock) gehen an den Gewinner des ersten Stichs. Du musst die ausgespielte Farbe bedienen, wenn du kannst; der höchste Trumpf oder die höchste Karte der Ausspielfarbe nimmt den Stich. Punkte: Könige 5, Damen 4, Reiter 3, Buben 2, Trümpfe XXI und I und der Narr je 5, alles andere 1/2 (die Punkte werden doppelt gezählt). Neunzehn Stiche werden gespielt; die Seite mit mehr Punkten gewinnt.",
-      "game_ui_rules": "Das Brett zeigt den aktuellen Stich in der Mitte, die Trumpf- und Kontraktinformationen und die laufenden Punkte. Deine Hand ist unten; tippe in deinem Zug auf eine Zugschaltfläche (eine Karte, ein Gebot oder eine Trumpfwahl), um sie zu spielen. Die Statuszeile nennt, wer dran ist oder gewonnen hat. Auf Telefonen, Tablets und Laptops in beiden Ausrichtungen gut lesbar.",
+      "game_ui_rules": "Das Brett zeigt den aktuellen Stich in der Mitte, die Trumpf- und Kontraktinformationen und die laufenden Punkte. Deine Hand ist unten; tippe in deinem Zug auf eine Zugschaltfläche (eine Karte, ein Gebot oder eine Trumpfwahl), um sie zu spielen.",
       "tutorial_strings": {
         "Guard the XXI, the I and the Fool: each is worth a king.": "Hüte die XXI, die I und den Narren: Jeder ist einen König wert.",
         "How to play": "So wird gespielt"
@@ -2491,7 +2491,7 @@
       "display_name": "Tarocchi",
       "short_description": "Tarocchi es el juego original de tarot de la Italia renacentista, jugado con la baraja de 78 cartas para la que se inventaron los triunfos.",
       "game_logic_rules": "Las parejas se sientan enfrente. Los 21 triunfos del tarot son permanentes, del XXI al I; el Loco exime a su jugador de seguir el palo y nunca gana una baza. Cada jugador tiene 19 cartas, y las dos últimas de la baraja (el talón) se otorgan al ganador de la primera baza. Debes seguir el palo de salida si puedes; el triunfo más alto, o la carta más alta del palo de salida, se lleva la baza. Puntos: reyes 5, reinas 4, caballos 3, jotas 2, triunfos XXI y I y el Loco 5 cada uno, todo lo demás 1/2 (los puntos se cuentan doblados). Se juegan diecinueve bazas; el bando con más puntos gana.",
-      "game_ui_rules": "El tablero muestra la baza actual en el centro, el triunfo y la información del contrato, y los puntos en curso. Tu mano está abajo; en tu turno, toca un botón de movimiento (una carta, una puja o una elección de triunfo) para jugarlo. La línea de estado indica de quién es el turno o quién ganó. Debe leerse bien en teléfonos, tabletas y portátiles, en ambas orientaciones.",
+      "game_ui_rules": "El tablero muestra la baza actual en el centro, el triunfo y la información del contrato, y los puntos en curso. Tu mano está abajo; en tu turno, toca un botón de movimiento (una carta, una puja o una elección de triunfo) para jugarlo.",
       "tutorial_strings": {
         "Guard the XXI, the I and the Fool: each is worth a king.": "Guarda el XXI, el I y el Loco: cada uno vale un rey.",
         "How to play": "Cómo jugar"
@@ -2535,7 +2535,7 @@
       "display_name": "Tarocchi",
       "short_description": "Tarocchi est le jeu de tarot original de l'Italie de la Renaissance, joué avec le jeu de 78 cartes pour lequel les atouts furent inventés.",
       "game_logic_rules": "Les partenaires se font face. Les 21 atouts du tarot sont permanents, du XXI au I ; l'Excuse dispense son joueur de fournir et ne gagne jamais une levée. Chaque joueur tient 19 cartes, et les deux dernières cartes du jeu (le talon) reviennent au vainqueur de la première levée. Vous devez fournir la couleur demandée si possible ; l'atout le plus fort, ou la plus forte carte de la couleur, remporte la levée. Points : rois 5, dames 4, cavaliers 3, valets 2, atouts XXI et I et l'Excuse 5 chacun, tout le reste 1/2 (les scores sont comptés doublés). Dix-neuf levées sont jouées ; le camp avec le plus de points gagne.",
-      "game_ui_rules": "Le plateau montre la levée en cours au centre, l'atout et les informations du contrat, ainsi que les scores en cours. Votre main est en bas ; à votre tour, touchez un bouton de coup (une carte, une enchère ou un choix d'atout) pour le jouer. La ligne de statut indique à qui le tour ou qui a gagné. Restez lisible sur téléphones, tablettes et portables, dans les deux orientations.",
+      "game_ui_rules": "Le plateau montre la levée en cours au centre, l'atout et les informations du contrat, ainsi que les scores en cours. Votre main est en bas ; à votre tour, touchez un bouton de coup (une carte, une enchère ou un choix d'atout) pour le jouer.",
       "tutorial_strings": {
         "Guard the XXI, the I and the Fool: each is worth a king.": "Gardez le XXI, le I et l'Excuse : chacun vaut un roi.",
         "How to play": "Comment jouer"
@@ -2579,7 +2579,7 @@
       "display_name": "तारोक्की",
       "short_description": "तारोक्की पुनर्जागरण इटली का मूल टैरो ताश खेल है, जो 78 पत्तों की उस गड्डी से खेला जाता है जिसके लिए तुरुप बनाए गए थे।",
       "game_logic_rules": "साझेदार आमने-सामने बैठते हैं। 21 टैरो तुरुप स्थायी हैं, XXI से I तक; मूर्ख अपने खिलाड़ी को रंग के अनुसरण से मुक्त करता है और कभी हाथ नहीं जीतता। प्रत्येक खिलाड़ी के पास 19 पत्ते हैं, और गड्डी के अंतिम दो पत्ते (स्टॉक) पहले हाथ के विजेता को मिलते हैं। यदि हो सके तो चले गए रंग का अनुसरण करना होगा; सबसे बड़ा तुरुप, या चले गए रंग का सबसे बड़ा पत्ता, हाथ जीतता है। अंक: राजा 5, रानी 4, घुड़सवार 3, गुलाम 2, तुरुप XXI और I और मूर्ख प्रत्येक 5, बाकी सब 1/2 (अंक दोगुने गिने जाते हैं)। उन्नीस चालें खेली जाती हैं; अधिक अंकों वाला दल जीतता है।",
-      "game_ui_rules": "बोर्ड बीच में वर्तमान चाल, तुरुप और अनुबंध जानकारी, और चल रहे अंक दिखाता है। आपका हाथ नीचे है; अपनी बारी में, एक चाल बटन (पत्ता, बोली, या तुरुप विकल्प) दबाकर उसे खेलें। स्थिति पंक्ति बताती है कि किसकी बारी है या कौन जीता। फ़ोन, टैबलेट और लैपटॉप पर, दोनों दिशाओं में, पढ़ने योग्य रखें।",
+      "game_ui_rules": "बोर्ड बीच में वर्तमान चाल, तुरुप और अनुबंध जानकारी, और चल रहे अंक दिखाता है। आपका हाथ नीचे है; अपनी बारी में, एक चाल बटन (पत्ता, बोली, या तुरुप विकल्प) दबाकर उसे खेलें।",
       "tutorial_strings": {
         "Guard the XXI, the I and the Fool: each is worth a king.": "XXI, I और मूर्ख की रक्षा करें: हर एक राजा के बराबर है।",
         "How to play": "कैसे खेलें"
@@ -2623,7 +2623,7 @@
       "display_name": "Tarocchi",
       "short_description": "Tarocchi é o jogo original de tarô da Itália renascentista, jogado com o baralho de 78 cartas para o qual os trunfos foram inventados.",
       "game_logic_rules": "Os parceiros sentam-se em frente. Os 21 trunfos do tarô são permanentes, do XXI ao I; o Louco desculpa o seu jogador de seguir o naipe e nunca vence uma vaza. Cada jogador tem 19 cartas, e as duas últimas cartas do baralho (o monte) vão para o vencedor da primeira vaza. Tem de seguir o naipe de saída se puder; o trunfo mais alto, ou a carta mais alta do naipe de saída, leva a vaza. Pontos: reis 5, damas 4, cavaleiros 3, valetes 2, trunfos XXI e I e o Louco 5 cada, tudo o resto 1/2 (os pontos contam a dobrar). Jogam-se dezanove vazas; o lado com mais pontos vence.",
-      "game_ui_rules": "O tabuleiro mostra a vaza atual no centro, o trunfo e a informação do contrato, e os pontos em curso. A sua mão está em baixo; na sua vez, toque num botão de jogada (uma carta, uma licitação ou uma escolha de trunfo) para a jogar. A linha de status indica de quem é a vez ou quem venceu. Legível em telefones, tablets e laptops, nas duas orientações.",
+      "game_ui_rules": "O tabuleiro mostra a vaza atual no centro, o trunfo e a informação do contrato, e os pontos em curso. A sua mão está em baixo; na sua vez, toque num botão de jogada (uma carta, uma licitação ou uma escolha de trunfo) para a jogar.",
       "tutorial_strings": {
         "Guard the XXI, the I and the Fool: each is worth a king.": "Guarde o XXI, o I e o Louco: cada um vale um rei.",
         "How to play": "Como jogar"
@@ -2667,7 +2667,7 @@
       "display_name": "塔罗奇",
       "short_description": "塔罗奇是文艺复兴意大利的原始塔罗牌游戏,使用为其发明主牌的 78 张牌组。",
       "game_logic_rules": "搭档对面而坐。21 张塔罗主牌是永久主牌,从 XXI 到 I;愚者可使其玩家免于跟牌,且永不赢墩。每位玩家持 19 张牌,牌组最后两张(库存)归第一墩的赢家。能跟牌必须跟牌;最大的主牌,或领出花色中最大的牌,赢得该墩。分值:K 5 分,Q 4 分,骑士 3 分,J 2 分,主牌 XXI、I 与愚者各 5 分,其余皆为 1/2 分(分数以双倍计)。共打十九墩;得分多的一方获胜。",
-      "game_ui_rules": "棋盘中央显示当前墩,还有主牌与定约信息以及实时比分。你的手牌在底部;轮到你时,点击一个移动按钮(牌、叫牌或主牌选择)来打出。状态行显示轮到谁或谁获胜。在手机、平板和笔记本上、两种方向都要清晰可读。",
+      "game_ui_rules": "棋盘中央显示当前墩,还有主牌与定约信息以及实时比分。你的手牌在底部;轮到你时,点击一个移动按钮(牌、叫牌或主牌选择)来打出。",
       "tutorial_strings": {
         "Guard the XXI, the I and the Fool: each is worth a king.": "守护 XXI、I 和愚者:每张都值一张 K。",
         "How to play": "玩法"

@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.",
-  "ui_instructions": "A responsive game table with a score strip, current round, visual playing area, and legal move buttons. The server owns all rules and hidden information.",
+  "ui_instructions": "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><main style=\"font:18px system-ui;max-width:48rem;margin:auto;padding:24px\"><h1>How to play</h1><p>Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.</p></main>",
     "text": "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds."
@@ -683,7 +683,7 @@
       "display_name": "Rock Paper Scissors",
       "short_description": "اختر الحجر أو الورقة أو المقص سرًا. الحجر يهزم المقص والمقص يهزم الورقة والورقة تهزم الحجر. يُكشف الخياران بعد دور اللاعب الثاني. يفوز من يكسب جولتين؛ يعاد التعادل بحد أقصى خمس عشرة جولة.",
       "game_logic_rules": "اختر الحجر أو الورقة أو المقص سرًا. الحجر يهزم المقص والمقص يهزم الورقة والورقة تهزم الحجر. يُكشف الخياران بعد دور اللاعب الثاني. يفوز من يكسب جولتين؛ يعاد التعادل بحد أقصى خمس عشرة جولة.",
-      "game_ui_rules": "طاولة متجاوبة تعرض النقاط والجولة ومنطقة اللعب وأزرار النقلات القانونية. يدير الخادم القواعد والمعلومات المخفية.",
+      "game_ui_rules": "اختر الحجر أو الورقة أو المقص سرًا. الحجر يهزم المقص والمقص يهزم الورقة والورقة تهزم الحجر. يُكشف الخياران بعد دور اللاعب الثاني. يفوز من يكسب جولتين؛ يعاد التعادل بحد أقصى خمس عشرة جولة.",
       "tutorial_strings": {
         "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "اختر الحجر أو الورقة أو المقص سرًا. الحجر يهزم المقص والمقص يهزم الورقة والورقة تهزم الحجر. يُكشف الخياران بعد دور اللاعب الثاني. يفوز من يكسب جولتين؛ يعاد التعادل بحد أقصى خمس عشرة جولة.",
         "How to play": "كيفية اللعب"
@@ -712,7 +712,7 @@
       "display_name": "Rock Paper Scissors",
       "short_description": "Wähle geheim Stein, Papier oder Schere. Stein schlägt Schere, Schere schlägt Papier und Papier schlägt Stein. Nach der Wahl des zweiten Spielers werden beide aufgedeckt. Zwei Rundensiege gewinnen; Gleichstände werden wiederholt, höchstens fünfzehn Runden.",
       "game_logic_rules": "Wähle geheim Stein, Papier oder Schere. Stein schlägt Schere, Schere schlägt Papier und Papier schlägt Stein. Nach der Wahl des zweiten Spielers werden beide aufgedeckt. Zwei Rundensiege gewinnen; Gleichstände werden wiederholt, höchstens fünfzehn Runden.",
-      "game_ui_rules": "Anpassbarer Spieltisch mit Punkten, Runde, Spielfeld und erlaubten Zügen. Der Server verwaltet Regeln und geheime Informationen.",
+      "game_ui_rules": "Wähle geheim Stein, Papier oder Schere. Stein schlägt Schere, Schere schlägt Papier und Papier schlägt Stein. Nach der Wahl des zweiten Spielers werden beide aufgedeckt. Zwei Rundensiege gewinnen; Gleichstände werden wiederholt, höchstens fünfzehn Runden.",
       "tutorial_strings": {
         "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Wähle geheim Stein, Papier oder Schere. Stein schlägt Schere, Schere schlägt Papier und Papier schlägt Stein. Nach der Wahl des zweiten Spielers werden beide aufgedeckt. Zwei Rundensiege gewinnen; Gleichstände werden wiederholt, höchstens fünfzehn Runden.",
         "How to play": "Spielanleitung"
@@ -741,7 +741,7 @@
       "display_name": "Rock Paper Scissors",
       "short_description": "Elige piedra, papel o tijeras en secreto. Piedra gana a tijeras, tijeras a papel y papel a piedra. Ambas elecciones se revelan tras jugar el segundo jugador. Gana quien vence dos rondas; los empates se repiten, con empate final tras quince rondas.",
       "game_logic_rules": "Elige piedra, papel o tijeras en secreto. Piedra gana a tijeras, tijeras a papel y papel a piedra. Ambas elecciones se revelan tras jugar el segundo jugador. Gana quien vence dos rondas; los empates se repiten, con empate final tras quince rondas.",
-      "game_ui_rules": "Mesa adaptable con marcadores, ronda, área visual y botones de jugadas legales. El servidor controla las reglas y la información oculta.",
+      "game_ui_rules": "Elige piedra, papel o tijeras en secreto. Piedra gana a tijeras, tijeras a papel y papel a piedra. Ambas elecciones se revelan tras jugar el segundo jugador. Gana quien vence dos rondas; los empates se repiten, con empate final tras quince rondas.",
       "tutorial_strings": {
         "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Elige piedra, papel o tijeras en secreto. Piedra gana a tijeras, tijeras a papel y papel a piedra. Ambas elecciones se revelan tras jugar el segundo jugador. Gana quien vence dos rondas; los empates se repiten, con empate final tras quince rondas.",
         "How to play": "Cómo jugar"
@@ -770,7 +770,7 @@
       "display_name": "Rock Paper Scissors",
       "short_description": "Choisissez secrètement pierre, feuille ou ciseaux. La pierre bat les ciseaux, les ciseaux battent la feuille et la feuille bat la pierre. Les choix sont révélés après le second joueur. Deux manches gagnées donnent la victoire ; les égalités rejouent, avec une limite de quinze manches.",
       "game_logic_rules": "Choisissez secrètement pierre, feuille ou ciseaux. La pierre bat les ciseaux, les ciseaux battent la feuille et la feuille bat la pierre. Les choix sont révélés après le second joueur. Deux manches gagnées donnent la victoire ; les égalités rejouent, avec une limite de quinze manches.",
-      "game_ui_rules": "Table adaptative avec scores, manche, zone de jeu et boutons de coups légaux. Le serveur contrôle les règles et les informations cachées.",
+      "game_ui_rules": "Choisissez secrètement pierre, feuille ou ciseaux. La pierre bat les ciseaux, les ciseaux battent la feuille et la feuille bat la pierre. Les choix sont révélés après le second joueur. Deux manches gagnées donnent la victoire ; les égalités rejouent, avec une limite de quinze manches.",
       "tutorial_strings": {
         "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Choisissez secrètement pierre, feuille ou ciseaux. La pierre bat les ciseaux, les ciseaux battent la feuille et la feuille bat la pierre. Les choix sont révélés après le second joueur. Deux manches gagnées donnent la victoire ; les égalités rejouent, avec une limite de quinze manches.",
         "How to play": "Comment jouer"
@@ -799,7 +799,7 @@
       "display_name": "Rock Paper Scissors",
       "short_description": "गुप्त रूप से पत्थर, कागज़ या कैंची चुनें। पत्थर कैंची को, कैंची कागज़ को और कागज़ पत्थर को हराता है। दूसरे खिलाड़ी के बाद दोनों चुनाव खुलते हैं। दो दौर जीतने वाला विजेता है; बराबरी दोहराएँ, अधिकतम पंद्रह दौर।",
       "game_logic_rules": "गुप्त रूप से पत्थर, कागज़ या कैंची चुनें। पत्थर कैंची को, कैंची कागज़ को और कागज़ पत्थर को हराता है। दूसरे खिलाड़ी के बाद दोनों चुनाव खुलते हैं। दो दौर जीतने वाला विजेता है; बराबरी दोहराएँ, अधिकतम पंद्रह दौर।",
-      "game_ui_rules": "अनुकूलनीय खेल मेज़ में स्कोर, दौर, दृश्य क्षेत्र और वैध चालों के बटन हैं। सर्वर नियम और छिपी जानकारी संभालता है।",
+      "game_ui_rules": "गुप्त रूप से पत्थर, कागज़ या कैंची चुनें। पत्थर कैंची को, कैंची कागज़ को और कागज़ पत्थर को हराता है। दूसरे खिलाड़ी के बाद दोनों चुनाव खुलते हैं। दो दौर जीतने वाला विजेता है; बराबरी दोहराएँ, अधिकतम पंद्रह दौर।",
       "tutorial_strings": {
         "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "गुप्त रूप से पत्थर, कागज़ या कैंची चुनें। पत्थर कैंची को, कैंची कागज़ को और कागज़ पत्थर को हराता है। दूसरे खिलाड़ी के बाद दोनों चुनाव खुलते हैं। दो दौर जीतने वाला विजेता है; बराबरी दोहराएँ, अधिकतम पंद्रह दौर।",
         "How to play": "कैसे खेलें"
@@ -828,7 +828,7 @@
       "display_name": "Rock Paper Scissors",
       "short_description": "Escolha pedra, papel ou tesoura em segredo. Pedra vence tesoura, tesoura vence papel e papel vence pedra. As escolhas são reveladas após o segundo jogador agir. Vence quem ganhar duas rodadas; empates repetem, com limite de quinze rodadas.",
       "game_logic_rules": "Escolha pedra, papel ou tesoura em segredo. Pedra vence tesoura, tesoura vence papel e papel vence pedra. As escolhas são reveladas após o segundo jogador agir. Vence quem ganhar duas rodadas; empates repetem, com limite de quinze rodadas.",
-      "game_ui_rules": "Mesa responsiva com placar, rodada, área visual e botões de jogadas válidas. O servidor controla regras e informações ocultas.",
+      "game_ui_rules": "Escolha pedra, papel ou tesoura em segredo. Pedra vence tesoura, tesoura vence papel e papel vence pedra. As escolhas são reveladas após o segundo jogador agir. Vence quem ganhar duas rodadas; empates repetem, com limite de quinze rodadas.",
       "tutorial_strings": {
         "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Escolha pedra, papel ou tesoura em segredo. Pedra vence tesoura, tesoura vence papel e papel vence pedra. As escolhas são reveladas após o segundo jogador agir. Vence quem ganhar duas rodadas; empates repetem, com limite de quinze rodadas.",
         "How to play": "Como jogar"
@@ -857,7 +857,7 @@
       "display_name": "Rock Paper Scissors",
       "short_description": "秘密选择石头、布或剪刀。石头胜剪刀，剪刀胜布，布胜石头。第二位玩家选择后一起揭晓。先赢两回合者获胜；平局重玩，最多十五回合。",
       "game_logic_rules": "秘密选择石头、布或剪刀。石头胜剪刀，剪刀胜布，布胜石头。第二位玩家选择后一起揭晓。先赢两回合者获胜；平局重玩，最多十五回合。",
-      "game_ui_rules": "自适应游戏桌显示分数、回合、游戏区和合法行动按钮。服务器管理所有规则及隐藏信息。",
+      "game_ui_rules": "秘密选择石头、布或剪刀。石头胜剪刀，剪刀胜布，布胜石头。第二位玩家选择后一起揭晓。先赢两回合者获胜；平局重玩，最多十五回合。",
       "tutorial_strings": {
         "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "秘密选择石头、布或剪刀。石头胜剪刀，剪刀胜布，布胜石头。第二位玩家选择后一起揭晓。先赢两回合者获胜；平局重玩，最多十五回合。",
         "How to play": "玩法"

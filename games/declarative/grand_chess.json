@@ -9,11 +9,11 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. The armies start spread over the first two ranks with the pawns in front of them, and there is no castling. The archbishop (letter A) moves as a bishop or a knight, and the chancellor (letter C) as a rook or a knight. Pawns may step two squares from their starting rank and promote on the last rank. If 90 half-moves pass with no winner, the match is a draw and the pot is split.",
+  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. The armies start spread over the first two ranks with the pawns in front of them, and there is no castling. The archbishop (letter A) moves as a bishop or a knight, and the chancellor (letter C) as a rook or a knight. Pawns may step two squares from their starting rank and promote on the last rank. If 90 half-moves pass with no winner, the match is a draw.",
   "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Move your pieces, protect your king, and mate the enemy.</p>",
-    "text": "Move your pieces, protect your king, and mate the enemy."
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Grand Chess spreads the armies across a 10 by 10 board, with the archbishop and chancellor joining the standard pieces and no castling at all. Two players command full armies on an 10 by 10 board of alternating squares.</p>",
+    "text": "Grand Chess spreads the armies across a 10 by 10 board, with the archbishop and chancellor joining the standard pieces and no castling at all. Two players command full armies on an 10 by 10 board of alternating squares."
   },
   "images": [
     {
@@ -6890,11 +6890,11 @@
     "ar": {
       "display_name": "الشطرنج الكبير",
       "short_description": "الشطرنج الكبير ينشر الجيوش على لوحة 10 في 10, مع انضمام رئيس الأساقفة والمستشار إلى القطع القياسية ودون أي قلعة. يقود لاعبان جيوشًا كاملة على لوحة 10 في 10 ذات خانات متناوبة.",
-      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. تبدأ الجيوش منتشرة على أول صفين والجنود أمامها, ولا توجد قلعة. رئيس الأساقفة (الحرف A) يتحرك كأسقف أو حصان, والمستشار (الحرف C) كقلعة أو حصان. يمكن للجنود أن يخطوا خطوتين من صف بدايتهم ويُرقَّوا على الصف الأخير. إذا مرت 90 نصف حركة دون فائز, تنتهي المباراة بالتعادل وتُقسّم الجائزة.",
+      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. تبدأ الجيوش منتشرة على أول صفين والجنود أمامها, ولا توجد قلعة. رئيس الأساقفة (الحرف A) يتحرك كأسقف أو حصان, والمستشار (الحرف C) كقلعة أو حصان. يمكن للجنود أن يخطوا خطوتين من صف بدايتهم ويُرقَّوا على الصف الأخير. إذا مرت 90 نصف حركة دون فائز, تنتهي المباراة بالتعادل.",
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Move your pieces, protect your king, and mate the enemy.": "حرّك قطعك، واحمِ ملكك، واهدف إلى كش مات العدو."
+        "Grand Chess spreads the armies across a 10 by 10 board, with the archbishop and chancellor joining the standard pieces and no castling at all. Two players command full armies on an 10 by 10 board of alternating squares.": "الشطرنج الكبير ينشر الجيوش على لوحة 10 في 10, مع انضمام رئيس الأساقفة والمستشار إلى القطع القياسية ودون أي قلعة. يقود لاعبان جيوشًا كاملة على لوحة 10 في 10 ذات خانات متناوبة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -6917,11 +6917,11 @@
     "de": {
       "display_name": "Großschach",
       "short_description": "Großschach verteilt die Armeen auf einem 10-mal-10-Brett, mit Erzbischof und Kanzler neben den Standardfiguren und ganz ohne Rochade. Zwei Spieler befehligen volle Armeen auf einem 10-mal-10-Brett mit abwechselnden Feldern.",
-      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Die Armeen starten über die ersten zwei Reihen verteilt mit den Bauern davor, und es gibt keine Rochade. Der Erzbischof (Buchstabe A) zieht wie ein Läufer oder ein Springer, und der Kanzler (Buchstabe C) wie ein Turm oder ein Springer. Bauern dürfen von ihrer Startreihe zwei Felder ziehen und wandeln auf der letzten Reihe um. Vergehen 90 Halbzüge ohne Sieger, ist die Partie unentschieden und der Pot wird geteilt.",
+      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Die Armeen starten über die ersten zwei Reihen verteilt mit den Bauern davor, und es gibt keine Rochade. Der Erzbischof (Buchstabe A) zieht wie ein Läufer oder ein Springer, und der Kanzler (Buchstabe C) wie ein Turm oder ein Springer. Bauern dürfen von ihrer Startreihe zwei Felder ziehen und wandeln auf der letzten Reihe um. Vergehen 90 Halbzüge ohne Sieger, ist die Partie unentschieden.",
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Move your pieces, protect your king, and mate the enemy.": "Ziehe deine Figuren, schütze deinen König und setze den Gegner matt."
+        "Grand Chess spreads the armies across a 10 by 10 board, with the archbishop and chancellor joining the standard pieces and no castling at all. Two players command full armies on an 10 by 10 board of alternating squares.": "Großschach verteilt die Armeen auf einem 10-mal-10-Brett, mit Erzbischof und Kanzler neben den Standardfiguren und ganz ohne Rochade. Zwei Spieler befehligen volle Armeen auf einem 10-mal-10-Brett mit abwechselnden Feldern."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -6944,11 +6944,11 @@
     "es": {
       "display_name": "Ajedrez grande",
       "short_description": "El ajedrez grande despliega los ejércitos en un tablero de 10 por 10, con el arzobispo y el canciller junto a las piezas estándar y sin enroque. Dos jugadores comandan ejércitos completos en un tablero de 10 por 10 de casillas alternas.",
-      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. Los ejércitos empiezan desplegados en las dos primeras filas con los peones delante, y no hay enroque. El arzobispo (letra A) se mueve como un alfil o un caballo, y el canciller (letra C) como una torre o un caballo. Los peones pueden avanzar dos casillas desde su fila inicial y coronan en la última fila. Si pasan 90 medias jugadas sin ganador, la partida es empate y el bote se reparte.",
+      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. Los ejércitos empiezan desplegados en las dos primeras filas con los peones delante, y no hay enroque. El arzobispo (letra A) se mueve como un alfil o un caballo, y el canciller (letra C) como una torre o un caballo. Los peones pueden avanzar dos casillas desde su fila inicial y coronan en la última fila. Si pasan 90 medias jugadas sin ganador, la partida es empate.",
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mueve tus piezas, protege a tu rey y da mate al enemigo."
+        "Grand Chess spreads the armies across a 10 by 10 board, with the archbishop and chancellor joining the standard pieces and no castling at all. Two players command full armies on an 10 by 10 board of alternating squares.": "El ajedrez grande despliega los ejércitos en un tablero de 10 por 10, con el arzobispo y el canciller junto a las piezas estándar y sin enroque. Dos jugadores comandan ejércitos completos en un tablero de 10 por 10 de casillas alternas."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -6971,11 +6971,11 @@
     "fr": {
       "display_name": "Grands échecs",
       "short_description": "Les grands échecs déploient les armées sur un plateau de 10 sur 10, avec l'archevêque et le chancelier aux côtés des pièces classiques et aucun roque. Deux joueurs commandent des armées complètes sur un plateau de 10 sur 10 aux cases alternées.",
-      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. Les armées commencent déployées sur les deux premières rangées avec les pions devant elles, et il n'y a pas de roque. L'archevêque (lettre A) se déplace comme un fou ou un cavalier, et le chancelier (lettre C) comme une tour ou un cavalier. Les pions peuvent avancer de deux cases depuis leur rangée de départ et sont promus sur la dernière rangée. Si 90 demi-coups passent sans vainqueur, la partie est nulle et le pot est partagé.",
+      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. Les armées commencent déployées sur les deux premières rangées avec les pions devant elles, et il n'y a pas de roque. L'archevêque (lettre A) se déplace comme un fou ou un cavalier, et le chancelier (lettre C) comme une tour ou un cavalier. Les pions peuvent avancer de deux cases depuis leur rangée de départ et sont promus sur la dernière rangée. Si 90 demi-coups passent sans vainqueur, la partie est nulle.",
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Move your pieces, protect your king, and mate the enemy.": "Déplacez vos pièces, protégez votre roi et matez l'ennemi."
+        "Grand Chess spreads the armies across a 10 by 10 board, with the archbishop and chancellor joining the standard pieces and no castling at all. Two players command full armies on an 10 by 10 board of alternating squares.": "Les grands échecs déploient les armées sur un plateau de 10 sur 10, avec l'archevêque et le chancelier aux côtés des pièces classiques et aucun roque. Deux joueurs commandent des armées complètes sur un plateau de 10 sur 10 aux cases alternées."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -6998,11 +6998,11 @@
     "hi": {
       "display_name": "ग्रैंड शतरंज",
       "short_description": "ग्रैंड शतरंज सेनाओं को 10 गुणा 10 बोर्ड पर फैलाता है, जिसमें आर्कबिशप और चांसलर मानक मोहरों के साथ होते हैं और कोई कैसलिंग नहीं होती। दो खिलाड़ी 10 गुणा 10 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
-      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। सेनाएँ पहली दो पंक्तियों में प्यादों के साथ फैलकर शुरू होती हैं, और कोई कैसलिंग नहीं है। आर्कबिशप (अक्षर A) ऊँट या घोड़े की तरह चलता है, और चांसलर (अक्षर C) रूक या घोड़े की तरह। प्यादे अपनी शुरुआती पंक्ति से दो घर चल सकते हैं और आखिरी पंक्ति पर पदोन्नत होते हैं। यदि 90 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है और पॉट बँट जाता है।",
+      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। सेनाएँ पहली दो पंक्तियों में प्यादों के साथ फैलकर शुरू होती हैं, और कोई कैसलिंग नहीं है। आर्कबिशप (अक्षर A) ऊँट या घोड़े की तरह चलता है, और चांसलर (अक्षर C) रूक या घोड़े की तरह। प्यादे अपनी शुरुआती पंक्ति से दो घर चल सकते हैं और आखिरी पंक्ति पर पदोन्नत होते हैं। यदि 90 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है।",
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Move your pieces, protect your king, and mate the enemy.": "अपने मोहरे चलाएँ, अपने राजा की रक्षा करें, और शत्रु को मात दें।"
+        "Grand Chess spreads the armies across a 10 by 10 board, with the archbishop and chancellor joining the standard pieces and no castling at all. Two players command full armies on an 10 by 10 board of alternating squares.": "ग्रैंड शतरंज सेनाओं को 10 गुणा 10 बोर्ड पर फैलाता है, जिसमें आर्कबिशप और चांसलर मानक मोहरों के साथ होते हैं और कोई कैसलिंग नहीं होती। दो खिलाड़ी 10 गुणा 10 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -7025,11 +7025,11 @@
     "pt": {
       "display_name": "Xadrez grande",
       "short_description": "O xadrez grande espalha os exércitos num tabuleiro de 10 por 10, com o arcebispo e o chanceler junto das peças padrão e sem qualquer roque. Dois jogadores comandam exércitos completos num tabuleiro de 10 por 10 de casas alternadas.",
-      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. Os exércitos começam espalhados pelas duas primeiras fileiras com os peões à frente, e não há roque. O arcebispo (letra A) move-se como um bispo ou um cavalo, e o chanceler (letra C) como uma torre ou um cavalo. Os peões podem avançar duas casas a partir da fileira inicial e promovem na última fileira. Se passarem 90 meios-lances sem vencedor, a partida empata e o pote é dividido.",
+      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. Os exércitos começam espalhados pelas duas primeiras fileiras com os peões à frente, e não há roque. O arcebispo (letra A) move-se como um bispo ou um cavalo, e o chanceler (letra C) como uma torre ou um cavalo. Os peões podem avançar duas casas a partir da fileira inicial e promovem na última fileira. Se passarem 90 meios-lances sem vencedor, a partida empata.",
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mova as suas peças, proteja o seu rei e dê mate ao inimigo."
+        "Grand Chess spreads the armies across a 10 by 10 board, with the archbishop and chancellor joining the standard pieces and no castling at all. Two players command full armies on an 10 by 10 board of alternating squares.": "O xadrez grande espalha os exércitos num tabuleiro de 10 por 10, com o arcebispo e o chanceler junto das peças padrão e sem qualquer roque. Dois jogadores comandam exércitos completos num tabuleiro de 10 por 10 de casas alternadas."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -7052,11 +7052,11 @@
     "zh": {
       "display_name": "大棋",
       "short_description": "大棋将双方军队铺展在 10 乘 10 的棋盘上,大主教和大臣与标准棋子并肩作战,且完全没有王车易位。 两名玩家在 10 乘 10 的黑白相间棋盘上指挥完整的军队。",
-      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。双方军队分布在前两条横线上,兵位于它们前方,且没有王车易位。大主教(字母 A)兼具象和马的走法,大臣(字母 C)兼具车和马的走法。兵可以从起始横线走两格,并在底线升变。 若 90 半步后仍无胜者,本局平局,奖池平分。",
+      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。双方军队分布在前两条横线上,兵位于它们前方,且没有王车易位。大主教(字母 A)兼具象和马的走法,大臣(字母 C)兼具车和马的走法。兵可以从起始横线走两格,并在底线升变。 若 90 半步后仍无胜者,本局平局。",
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Move your pieces, protect your king, and mate the enemy.": "移动棋子,保护你的王,将杀对方。"
+        "Grand Chess spreads the armies across a 10 by 10 board, with the archbishop and chancellor joining the standard pieces and no castling at all. Two players command full armies on an 10 by 10 board of alternating squares.": "大棋将双方军队铺展在 10 乘 10 的棋盘上,大主教和大臣与标准棋子并肩作战,且完全没有王车易位。 两名玩家在 10 乘 10 的黑白相间棋盘上指挥完整的军队。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",

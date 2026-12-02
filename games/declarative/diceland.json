@@ -11,10 +11,10 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "2 or 3 players. Each round every player rolls 4 dice of 6 sides and may re-roll their lowest die once. A triple beats a pair, a pair beats no match, and otherwise the highest total wins; the best hand takes a round point (ties give no point). The first player to 3 round points wins; after 9 rounds the most round points wins and ties share the win.",
-  "ui_instructions": "A single responsive page that works in portrait and landscape on phones, tablets and laptops. A title and a status line at the top say whose turn it is and what to do. The board, cards, dice and other game parts are shown as panels made of large tiles; hidden information is shown as a question mark and each player only ever sees their own secrets. When it is your turn every legal move is either a highlighted tile you can tap or a button in the actions area, so you can only choose legal moves. A side list shows every player with their score, and the player to move is underlined. All tap targets are at least 30 by 30 CSS pixels, text is high contrast, and nothing relies on colour alone because every tile also carries text.",
+  "ui_instructions": "2 or 3 players. Each round every player rolls 4 dice of 6 sides and may re-roll their lowest die once. A triple beats a pair, a pair beats no match, and otherwise the highest total wins; the best hand takes a round point (ties give no point). The first player to 3 round points wins; after 9 rounds the most round points wins and ties share the win.",
   "tutorial": {
-    "html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{font-family:Inter,system-ui,sans-serif;margin:0;padding:16px;background:#f3f6f9;color:#16202a;line-height:1.5;max-width:640px}h1{font-size:22px}p{font-size:16px}</style></head><body><h1>How to play</h1><p>A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.</p><p>When it is your turn, tap a highlighted item or one of the buttons to make your move.</p><p>The match ends automatically and the winner is shown at the top.</p></body></html>",
-    "text": "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds. When it is your turn, tap a highlighted item or one of the buttons to make your move. The match ends automatically and the winner is shown at the top."
+    "text": "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.",
+    "html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{font-family:Inter,system-ui,sans-serif;margin:0;padding:16px;background:#f3f6f9;color:#16202a;line-height:1.5;max-width:640px}h1{font-size:22px}p{font-size:16px}</style></head><body><h1>How to play</h1><p>A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.</p></body></html>"
   },
   "images": [
     {
@@ -2480,12 +2480,10 @@
       "display_name": "Diceland",
       "short_description": "نسخة مبارزة نرد من Diceland: ارمِ النرد وأعد رمي أقل حجر واهزم يد كل منافس لتفوز بالجولات.",
       "game_logic_rules": "2 or 3 لاعبين. في كل جولة يرمي كل لاعب 4 من أحجار النرد ذات 6 أوجه ويمكنه إعادة رمي أقل حجر مرة واحدة. الثلاثية تتفوق على الزوج، والزوج يتفوق على عدم التطابق، وإلا يفوز أعلى مجموع؛ وتنال أفضل يد نقطة جولة (والتعادل لا يعطي نقطة). يفوز أول من يصل إلى 3 نقاط جولة؛ وبعد 9 جولات يفوز صاحب أكبر عدد من النقاط ويتشارك المتعادلون الفوز.",
-      "game_ui_rules": "صفحة واحدة متجاوبة تعمل في الوضعين الرأسي والأفقي على الهواتف والأجهزة اللوحية والحواسيب المحمولة. يوضح العنوان وسطر الحالة في الأعلى صاحب الدور وما يجب فعله. تُعرض اللوحة والبطاقات والنرد وبقية أجزاء اللعبة في لوحات من بلاطات كبيرة؛ وتظهر المعلومات المخفية كعلامة استفهام، ولا يرى كل لاعب إلا أسراره. عندما يحين دورك تكون كل حركة قانونية إما بلاطة محددة يمكنك لمسها أو زرًا في منطقة الإجراءات، لذا لا يمكنك اختيار إلا الحركات القانونية. تعرض قائمة جانبية كل لاعب مع نتيجته وتضع خطًا تحت اللاعب صاحب الدور. جميع مناطق اللمس لا تقل عن 30 × 30 بكسل CSS، والنص عالي التباين، ولا شيء يعتمد على اللون وحده لأن كل بلاطة تحمل نصًا أيضًا.",
+      "game_ui_rules": "2 or 3 لاعبين. في كل جولة يرمي كل لاعب 4 من أحجار النرد ذات 6 أوجه ويمكنه إعادة رمي أقل حجر مرة واحدة. الثلاثية تتفوق على الزوج، والزوج يتفوق على عدم التطابق، وإلا يفوز أعلى مجموع؛ وتنال أفضل يد نقطة جولة (والتعادل لا يعطي نقطة). يفوز أول من يصل إلى 3 نقاط جولة؛ وبعد 9 جولات يفوز صاحب أكبر عدد من النقاط ويتشارك المتعادلون الفوز.",
       "tutorial_strings": {
         "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "نسخة مبارزة نرد من Diceland: ارمِ النرد وأعد رمي أقل حجر واهزم يد كل منافس لتفوز بالجولات.",
-        "How to play": "كيفية اللعب",
-        "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "How to play": "كيفية اللعب"
       },
       "client_strings": {
         "duel_title": "النرد على الطاولة",
@@ -2518,12 +2516,10 @@
       "display_name": "Diceland",
       "short_description": "Eine Würfelduell-Version von Diceland: Würfle, würfle deinen niedrigsten Würfel neu und schlage jede gegnerische Hand, um Runden zu gewinnen.",
       "game_logic_rules": "2 or 3 Spieler. In jeder Runde würfelt jeder 4 Würfel mit 6 Seiten und darf seinen niedrigsten Würfel einmal neu würfeln. Ein Drilling schlägt ein Paar, ein Paar schlägt nichts, sonst gewinnt die höchste Summe; die beste Hand erhält einen Rundenpunkt (bei Gleichstand gibt es keinen). Wer zuerst 3 Rundenpunkte hat, gewinnt; nach 9 Runden siegt, wer die meisten hat, und bei Gleichstand teilen sich die Spieler den Sieg.",
-      "game_ui_rules": "Eine einzige anpassbare Seite, die im Hoch- und Querformat auf Handy, Tablet und Laptop funktioniert. Ein Titel und eine Statuszeile oben zeigen, wer am Zug ist und was zu tun ist. Spielfeld, Karten, Würfel und andere Spielteile erscheinen als Bereiche aus großen Kacheln; verdeckte Informationen werden als Fragezeichen gezeigt, und jeder Spieler sieht nur seine eigenen Geheimnisse. Bist du am Zug, ist jeder erlaubte Zug entweder eine markierte Kachel zum Antippen oder eine Taste im Aktionsbereich, sodass du nur erlaubte Züge wählen kannst. Eine seitliche Liste zeigt jeden Spieler mit seiner Punktzahl und unterstreicht den, der am Zug ist. Alle Tippflächen sind mindestens 30 mal 30 CSS-Pixel groß, der Text hat hohen Kontrast, und nichts hängt allein von der Farbe ab, weil jede Kachel auch Text trägt.",
+      "game_ui_rules": "2 or 3 Spieler. In jeder Runde würfelt jeder 4 Würfel mit 6 Seiten und darf seinen niedrigsten Würfel einmal neu würfeln. Ein Drilling schlägt ein Paar, ein Paar schlägt nichts, sonst gewinnt die höchste Summe; die beste Hand erhält einen Rundenpunkt (bei Gleichstand gibt es keinen). Wer zuerst 3 Rundenpunkte hat, gewinnt; nach 9 Runden siegt, wer die meisten hat, und bei Gleichstand teilen sich die Spieler den Sieg.",
       "tutorial_strings": {
         "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Eine Würfelduell-Version von Diceland: Würfle, würfle deinen niedrigsten Würfel neu und schlage jede gegnerische Hand, um Runden zu gewinnen.",
-        "How to play": "So wird gespielt",
-        "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "How to play": "So wird gespielt"
       },
       "client_strings": {
         "duel_title": "Würfel auf dem Tisch",
@@ -2556,12 +2552,10 @@
       "display_name": "Diceland",
       "short_description": "Una versión de duelo de dados de Diceland: tira, repite tu dado más bajo y supera la mano de cada rival para ganar rondas.",
       "game_logic_rules": "2 or 3 jugadores. En cada ronda todos tiran 4 dados de 6 caras y pueden volver a tirar su dado más bajo una vez. Un trío vence a una pareja, una pareja vence a nada y, si no, gana el total más alto; la mejor mano se lleva un punto de ronda (los empates no dan punto). Gana el primero que llegue a 3 puntos de ronda; tras 9 rondas gana quien tenga más puntos y los empates comparten la victoria.",
-      "game_ui_rules": "Una única página adaptable que funciona en vertical y horizontal en móviles, tabletas y portátiles. Un título y una línea de estado arriba indican de quién es el turno y qué hacer. El tablero, las cartas, los dados y demás elementos se muestran como paneles de fichas grandes; la información oculta aparece como un signo de interrogación y cada jugador solo ve sus propios secretos. En tu turno, cada jugada legal es una ficha resaltada que puedes tocar o un botón en la zona de acciones, de modo que solo puedes elegir jugadas legales. Una lista lateral muestra a cada jugador con su puntuación y subraya al que le toca. Todos los elementos táctiles miden al menos 30 por 30 píxeles CSS, el texto tiene alto contraste y nada depende solo del color porque cada ficha lleva también texto.",
+      "game_ui_rules": "2 or 3 jugadores. En cada ronda todos tiran 4 dados de 6 caras y pueden volver a tirar su dado más bajo una vez. Un trío vence a una pareja, una pareja vence a nada y, si no, gana el total más alto; la mejor mano se lleva un punto de ronda (los empates no dan punto). Gana el primero que llegue a 3 puntos de ronda; tras 9 rondas gana quien tenga más puntos y los empates comparten la victoria.",
       "tutorial_strings": {
         "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Una versión de duelo de dados de Diceland: tira, repite tu dado más bajo y supera la mano de cada rival para ganar rondas.",
-        "How to play": "Cómo jugar",
-        "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "How to play": "Cómo jugar"
       },
       "client_strings": {
         "duel_title": "Dados en la mesa",
@@ -2594,12 +2588,10 @@
       "display_name": "Diceland",
       "short_description": "Une version duel de dés de Diceland : lancez, relancez votre dé le plus bas et battez la main de chaque rival pour gagner des manches.",
       "game_logic_rules": "2 or 3 joueurs. À chaque manche, chacun lance 4 dés à 6 faces et peut relancer son dé le plus bas une fois. Un brelan bat une paire, une paire bat rien, sinon le total le plus élevé gagne ; la meilleure main prend un point de manche (les égalités ne donnent rien). Le premier à 3 points de manche gagne ; après 9 manches, le plus de points l'emporte et les égalités partagent la victoire.",
-      "game_ui_rules": "Une seule page adaptative qui fonctionne en portrait et en paysage sur téléphone, tablette et ordinateur. Un titre et une ligne d'état en haut indiquent à qui c'est le tour et ce qu'il faut faire. Le plateau, les cartes, les dés et les autres éléments sont présentés dans des panneaux de grandes tuiles ; les informations cachées apparaissent sous forme de point d'interrogation et chaque joueur ne voit que ses propres secrets. À votre tour, chaque coup légal est une tuile en surbrillance à toucher ou un bouton dans la zone d'actions, vous ne pouvez donc choisir que des coups légaux. Une liste latérale montre chaque joueur avec son score et souligne celui qui joue. Toutes les zones tactiles font au moins 30 sur 30 pixels CSS, le texte est très contrasté et rien ne repose sur la seule couleur, car chaque tuile porte aussi du texte.",
+      "game_ui_rules": "2 or 3 joueurs. À chaque manche, chacun lance 4 dés à 6 faces et peut relancer son dé le plus bas une fois. Un brelan bat une paire, une paire bat rien, sinon le total le plus élevé gagne ; la meilleure main prend un point de manche (les égalités ne donnent rien). Le premier à 3 points de manche gagne ; après 9 manches, le plus de points l'emporte et les égalités partagent la victoire.",
       "tutorial_strings": {
         "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Une version duel de dés de Diceland : lancez, relancez votre dé le plus bas et battez la main de chaque rival pour gagner des manches.",
-        "How to play": "Comment jouer",
-        "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "How to play": "Comment jouer"
       },
       "client_strings": {
         "duel_title": "Dés sur la table",
@@ -2632,12 +2624,10 @@
       "display_name": "Diceland",
       "short_description": "Diceland का पासा-द्वंद्व संस्करण: पासे फेंकें, सबसे छोटा पासा दोबारा फेंकें और हर प्रतिद्वंद्वी के हाथ को हराकर राउंड जीतें।",
       "game_logic_rules": "2 or 3 खिलाड़ी। हर राउंड में हर खिलाड़ी 6 फलक वाले 4 पासे फेंकता है और अपना सबसे छोटा पासा एक बार दोबारा फेंक सकता है। तिकड़ी जोड़ी को हराती है, जोड़ी बिना मेल को हराती है, और नहीं तो सबसे बड़ा कुल जीतता है; सबसे अच्छा हाथ एक राउंड अंक लेता है (बराबरी पर कोई अंक नहीं)। 3 राउंड अंक पाने वाला पहला खिलाड़ी जीतता है; 9 राउंड के बाद सबसे ज़्यादा अंक वाला जीतता है और बराबरी पर जीत साझा होती है।",
-      "game_ui_rules": "एक अनुकूलनशील पेज जो फ़ोन, टैबलेट और लैपटॉप पर खड़ी और आड़ी दोनों स्क्रीन में काम करता है। ऊपर का शीर्षक और स्थिति पंक्ति बताती है कि किसकी बारी है और क्या करना है। बोर्ड, पत्ते, पासे और खेल के दूसरे हिस्से बड़े टाइलों वाले पैनलों में दिखते हैं; छिपी जानकारी प्रश्नचिह्न के रूप में दिखती है और हर खिलाड़ी सिर्फ़ अपने रहस्य देखता है। आपकी बारी पर हर मान्य चाल या तो छूने योग्य चमकता टाइल है या कार्रवाई वाले क्षेत्र का एक बटन, इसलिए आप सिर्फ़ मान्य चालें चुन सकते हैं। साइड की सूची हर खिलाड़ी को उसके अंकों के साथ दिखाती है और जिसकी बारी है उसे रेखांकित करती है। सभी छूने योग्य जगहें कम से कम 30 गुणा 30 CSS पिक्सेल की हैं, पाठ का कंट्रास्ट ऊँचा है और कुछ भी सिर्फ़ रंग पर निर्भर नहीं है क्योंकि हर टाइल पर पाठ भी है।",
+      "game_ui_rules": "2 or 3 खिलाड़ी। हर राउंड में हर खिलाड़ी 6 फलक वाले 4 पासे फेंकता है और अपना सबसे छोटा पासा एक बार दोबारा फेंक सकता है। तिकड़ी जोड़ी को हराती है, जोड़ी बिना मेल को हराती है, और नहीं तो सबसे बड़ा कुल जीतता है; सबसे अच्छा हाथ एक राउंड अंक लेता है (बराबरी पर कोई अंक नहीं)। 3 राउंड अंक पाने वाला पहला खिलाड़ी जीतता है; 9 राउंड के बाद सबसे ज़्यादा अंक वाला जीतता है और बराबरी पर जीत साझा होती है।",
       "tutorial_strings": {
         "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Diceland का पासा-द्वंद्व संस्करण: पासे फेंकें, सबसे छोटा पासा दोबारा फेंकें और हर प्रतिद्वंद्वी के हाथ को हराकर राउंड जीतें।",
-        "How to play": "कैसे खेलें",
-        "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "How to play": "कैसे खेलें"
       },
       "client_strings": {
         "duel_title": "मेज़ पर पासे",
@@ -2670,12 +2660,10 @@
       "display_name": "Diceland",
       "short_description": "Uma versão de duelo de dados de Diceland: lance, relance o dado mais baixo e vença a mão de cada rival para ganhar rondas.",
       "game_logic_rules": "2 or 3 jogadores. Em cada ronda todos lançam 4 dados de 6 faces e podem voltar a lançar o dado mais baixo uma vez. Uma trinca vence um par, um par vence nada e, caso contrário, ganha o total mais alto; a melhor mão leva um ponto de ronda (os empates não dão ponto). Ganha o primeiro a chegar a 3 pontos de ronda; após 9 rondas ganha quem tiver mais pontos e os empates partilham a vitória.",
-      "game_ui_rules": "Uma única página adaptável que funciona na vertical e na horizontal em telemóveis, tablets e portáteis. Um título e uma linha de estado no topo dizem de quem é a vez e o que fazer. O tabuleiro, as cartas, os dados e outras peças aparecem como painéis de peças grandes; a informação oculta surge como um ponto de interrogação e cada jogador só vê os seus próprios segredos. Na sua vez, cada jogada legal é uma peça destacada em que pode tocar ou um botão na área de ações, por isso só pode escolher jogadas legais. Uma lista lateral mostra cada jogador com a sua pontuação e sublinha quem joga. Todas as áreas tocáveis têm pelo menos 30 por 30 píxeis CSS, o texto tem alto contraste e nada depende só da cor, porque cada peça também tem texto.",
+      "game_ui_rules": "2 or 3 jogadores. Em cada ronda todos lançam 4 dados de 6 faces e podem voltar a lançar o dado mais baixo uma vez. Uma trinca vence um par, um par vence nada e, caso contrário, ganha o total mais alto; a melhor mão leva um ponto de ronda (os empates não dão ponto). Ganha o primeiro a chegar a 3 pontos de ronda; após 9 rondas ganha quem tiver mais pontos e os empates partilham a vitória.",
       "tutorial_strings": {
         "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Uma versão de duelo de dados de Diceland: lance, relance o dado mais baixo e vença a mão de cada rival para ganhar rondas.",
-        "How to play": "Como jogar",
-        "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "How to play": "Como jogar"
       },
       "client_strings": {
         "duel_title": "Dados na mesa",
@@ -2708,12 +2696,10 @@
       "display_name": "Diceland",
       "short_description": "Diceland的骰子对决版：掷骰、重掷最小的骰子，击败每位对手的牌型赢得回合。",
       "game_logic_rules": "2 or 3名玩家。每轮每位玩家掷4颗6面骰子，并可以把最小的一颗重掷一次。三条胜过一对，一对胜过无对子，否则总点数高者获胜；最佳牌型得一个回合分（平局不得分）。最先拿到3个回合分的玩家获胜；9轮后回合分最多者获胜，平局时共同获胜。",
-      "game_ui_rules": "一个可自适应的页面，在手机、平板和笔记本电脑的竖屏和横屏下都能使用。顶部的标题和状态栏说明轮到谁以及该做什么。棋盘、纸牌、骰子等游戏元素显示为由大块方块组成的面板；隐藏信息显示为问号，每位玩家只能看到自己的秘密。轮到你时，每个合法操作要么是可点按的高亮方块，要么是操作区里的按钮，因此你只能选择合法操作。侧边列表显示每位玩家及其得分，并给当前行动的玩家加下划线。所有可点按区域至少为 30×30 CSS 像素，文字对比度高，并且不只依赖颜色，因为每个方块都带有文字。",
+      "game_ui_rules": "2 or 3名玩家。每轮每位玩家掷4颗6面骰子，并可以把最小的一颗重掷一次。三条胜过一对，一对胜过无对子，否则总点数高者获胜；最佳牌型得一个回合分（平局不得分）。最先拿到3个回合分的玩家获胜；9轮后回合分最多者获胜，平局时共同获胜。",
       "tutorial_strings": {
         "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Diceland的骰子对决版：掷骰、重掷最小的骰子，击败每位对手的牌型赢得回合。",
-        "How to play": "玩法",
-        "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "How to play": "玩法"
       },
       "client_strings": {
         "duel_title": "桌上的骰子",

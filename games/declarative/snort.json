@@ -9,8 +9,8 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Two players alternate on a 5×5 grid. Blue starts. Place one permanent piece in an empty cell that has no orthogonal neighbor of the opposite color. Diagonals do not count. Your own pieces may touch. If the next player has no legal move, you win immediately. There is no passing or draw. Everything is public. Platform tokens go to the human winner, or return to the humans if a computer wins.",
-  "ui_instructions": "Show a5×5graph as a large grid of buttons, blue circles and red triangles, player names and an explanation. Only legal complete placements are enabled; spectators and replays are read-only. Responsive phone stack and desktop two columns; all text uses locale tables.",
+  "rules": "Two players alternate on a 5×5 grid. Blue starts. Place one permanent piece in an empty cell that has no orthogonal neighbor of the opposite color. Diagonals do not count. Your own pieces may touch. If the next player has no legal move, you win immediately. There is no passing or draw. Everything is public.",
+  "ui_instructions": "Tap an empty highlighted square to place your piece. Blue plays circles and red plays triangles.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><h1>How to play</h1><p>Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.</p>",
     "text": "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed."
@@ -1031,8 +1031,8 @@
     "ar": {
       "display_name": "سنورت",
       "short_description": "منافسة على شبكة5×5. ضع دون مجاورة لون الخصم واتركه بلا تحرك قانوني.",
-      "game_logic_rules": "يتناوب لاعبان على شبكة 5×5 ويبدأ الأزرق. ضع قطعة دائمة في خانة فارغة ليس لها جار متعامد بلون الخصم. الأقطار لا تحتسب ويمكن لقطعك أن تتجاور. إن لم يبقَ للاعب التالي تحرك قانوني تفوز فورًا. لا تمرير ولا تعادل. كل المعلومات عامة. تذهب الرموز للفائز البشري أو تعاد للبشر إن فاز الحاسوب.",
-      "game_ui_rules": "افسح المجال للونك. اختر خانة فارغة لا تشارك حافة مع لون الخصم. يجوز تجاور لونك.",
+      "game_logic_rules": "يتناوب لاعبان على شبكة 5×5 ويبدأ الأزرق. ضع قطعة دائمة في خانة فارغة ليس لها جار متعامد بلون الخصم. الأقطار لا تحتسب ويمكن لقطعك أن تتجاور. إن لم يبقَ للاعب التالي تحرك قانوني تفوز فورًا. لا تمرير ولا تعادل. كل المعلومات عامة.",
+      "game_ui_rules": "اضغط على خانة فارغة مميزة لوضع قطعتك. يلعب الأزرق بالدوائر والأحمر بالمثلثات.",
       "tutorial_strings": {
         "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "اختر خانة فارغة لا تشارك حافة مع لون الخصم. يجوز تجاور لونك.",
         "How to play": "كيفية اللعب"
@@ -1055,8 +1055,8 @@
     "de": {
       "display_name": "Snort",
       "short_description": "Ein Duell auf einem5×5-Brett. Setze ohne Kontakt zur Gegenfarbe und lasse keinen gegnerischen Zug übrig.",
-      "game_logic_rules": "Zwei Spieler wechseln sich auf einem 5×5-Brett ab. Blau beginnt. Setze einen dauerhaften Stein auf ein leeres Feld ohne orthogonalen Nachbarn der gegnerischen Farbe. Diagonalen zählen nicht. Eigene Steine dürfen sich berühren. Hat der nächste Spieler keinen legalen Zug, gewinnst du sofort. Kein Passen oder Remis. Alles ist öffentlich. Jetons gehen an den menschlichen Sieger oder bei Computersieg an die Menschen zurück.",
-      "game_ui_rules": "Schaffe Platz für deine Farbe. Wähle ein leeres Feld ohne Kante zur gegnerischen Farbe. Eigene Farben dürfen benachbart sein.",
+      "game_logic_rules": "Zwei Spieler wechseln sich auf einem 5×5-Brett ab. Blau beginnt. Setze einen dauerhaften Stein auf ein leeres Feld ohne orthogonalen Nachbarn der gegnerischen Farbe. Diagonalen zählen nicht. Eigene Steine dürfen sich berühren. Hat der nächste Spieler keinen legalen Zug, gewinnst du sofort. Kein Passen oder Remis. Alles ist öffentlich.",
+      "game_ui_rules": "Tippe auf ein markiertes leeres Feld, um deinen Stein zu setzen. Blau spielt mit Kreisen und Rot mit Dreiecken.",
       "tutorial_strings": {
         "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "Wähle ein leeres Feld ohne Kante zur gegnerischen Farbe. Eigene Farben dürfen benachbart sein.",
         "How to play": "Spielanleitung"
@@ -1079,8 +1079,8 @@
     "es": {
       "display_name": "Snort",
       "short_description": "Un duelo territorial en una cuadrícula5×5. Coloca piezas sin tocar el color rival y déjalo sin movimientos.",
-      "game_logic_rules": "Dos jugadores se alternan en una cuadrícula de 5×5. Empieza azul. Coloca una pieza permanente en una casilla vacía sin vecinos ortogonales del color contrario. Las diagonales no cuentan. Tus piezas pueden tocarse. Si el siguiente jugador no puede mover, ganas inmediatamente. No hay pases ni empates. Todo es público. Las fichas van al ganador humano o se devuelven a los humanos si gana la computadora.",
-      "game_ui_rules": "Haz espacio para tu color. Elige una celda vacía sin compartir borde con el color rival. Sí puedes tocar tu propio color.",
+      "game_logic_rules": "Dos jugadores se alternan en una cuadrícula de 5×5. Empieza azul. Coloca una pieza permanente en una casilla vacía sin vecinos ortogonales del color contrario. Las diagonales no cuentan. Tus piezas pueden tocarse. Si el siguiente jugador no puede mover, ganas inmediatamente. No hay pases ni empates. Todo es público.",
+      "game_ui_rules": "Toca una casilla vacía resaltada para colocar tu ficha. El azul juega con círculos y el rojo con triángulos.",
       "tutorial_strings": {
         "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "Elige una celda vacía sin compartir borde con el color rival. Sí puedes tocar tu propio color.",
         "How to play": "Cómo jugar"
@@ -1103,8 +1103,8 @@
     "fr": {
       "display_name": "Snort",
       "short_description": "Un duel territorial sur une grille5×5. Pose sans toucher la couleur adverse et prive ton rival de coups.",
-      "game_logic_rules": "Deux joueurs alternent sur une grille 5×5. Bleu commence. Pose une pièce permanente sur une case vide sans voisin orthogonal de couleur adverse. Les diagonales ne comptent pas. Tes pièces peuvent se toucher. Si le suivant ne peut plus jouer, tu gagnes immédiatement. Ni passe ni match nul. Tout est public. Les jetons vont au gagnant humain ou reviennent aux humains si un ordinateur gagne.",
-      "game_ui_rules": "Fais de la place à ta couleur. Choisis une case vide sans bord commun avec la couleur adverse. Ta propre couleur peut être voisine.",
+      "game_logic_rules": "Deux joueurs alternent sur une grille 5×5. Bleu commence. Pose une pièce permanente sur une case vide sans voisin orthogonal de couleur adverse. Les diagonales ne comptent pas. Tes pièces peuvent se toucher. Si le suivant ne peut plus jouer, tu gagnes immédiatement. Ni passe ni match nul. Tout est public.",
+      "game_ui_rules": "Touchez une case vide en surbrillance pour placer votre pièce. Les bleus jouent avec des cercles et les rouges avec des triangles.",
       "tutorial_strings": {
         "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "Choisis une case vide sans bord commun avec la couleur adverse. Ta propre couleur peut être voisine.",
         "How to play": "Comment jouer"
@@ -1127,8 +1127,8 @@
     "hi": {
       "display_name": "स्नॉर्ट",
       "short_description": "5×5बोर्ड पर दो खिलाड़ियों का क्षेत्रीय मुकाबला। विरोधी रंग से किनारा साझा किए बिना मोहरा रखें और उसकी चालें रोकें।",
-      "game_logic_rules": "दो खिलाड़ी 5×5 बोर्ड पर बारी-बारी खेलते हैं। नीला पहले चलता है। खाली खाने में स्थायी मोहरा रखें जिसका कोई सीधा पड़ोसी विरोधी रंग का न हो। विकर्ण नहीं गिने जाते। अपने मोहरे छू सकते हैं। अगले खिलाड़ी की कोई वैध चाल न हो तो आप तुरंत जीतते हैं। पास या बराबरी नहीं। सब कुछ सार्वजनिक है। टोकन मानव विजेता को मिलते हैं या कंप्यूटर की जीत पर मनुष्यों को लौटते हैं।",
-      "game_ui_rules": "अपने रंग के लिए जगह बनाएँ। खाली खाना चुनें। विरोधी रंग के साथ किनारा साझा न करें। अपने रंग के पड़ोसी मान्य हैं।",
+      "game_logic_rules": "दो खिलाड़ी 5×5 बोर्ड पर बारी-बारी खेलते हैं। नीला पहले चलता है। खाली खाने में स्थायी मोहरा रखें जिसका कोई सीधा पड़ोसी विरोधी रंग का न हो। विकर्ण नहीं गिने जाते। अपने मोहरे छू सकते हैं। अगले खिलाड़ी की कोई वैध चाल न हो तो आप तुरंत जीतते हैं। पास या बराबरी नहीं। सब कुछ सार्वजनिक है।",
+      "game_ui_rules": "अपना मोहरा रखने के लिए चमकते खाली खाने पर टैप करें। नीले के मोहरे गोल हैं और लाल के त्रिकोण।",
       "tutorial_strings": {
         "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "खाली खाना चुनें। विरोधी रंग के साथ किनारा साझा न करें। अपने रंग के पड़ोसी मान्य हैं।",
         "How to play": "कैसे खेलें"
@@ -1151,8 +1151,8 @@
     "pt": {
       "display_name": "Snort",
       "short_description": "Um duelo territorial numa grade5×5. Coloque sem tocar a cor rival e deixe o oponente sem jogadas.",
-      "game_logic_rules": "Dois jogadores se alternam numa grade 5×5. Azul começa. Coloque uma peça permanente numa casa vazia sem vizinho ortogonal da cor rival. Diagonais não contam. Suas peças podem se tocar. Se o próximo jogador não puder jogar, você vence imediatamente. Não há passe nem empate. Tudo é público. Fichas vão ao vencedor humano ou voltam aos humanos se o computador vencer.",
-      "game_ui_rules": "Abra espaço para sua cor. Escolha uma casa vazia sem borda com a cor rival. Sua própria cor pode ser vizinha.",
+      "game_logic_rules": "Dois jogadores se alternam numa grade 5×5. Azul começa. Coloque uma peça permanente numa casa vazia sem vizinho ortogonal da cor rival. Diagonais não contam. Suas peças podem se tocar. Se o próximo jogador não puder jogar, você vence imediatamente. Não há passe nem empate. Tudo é público.",
+      "game_ui_rules": "Toque numa casa vazia destacada para colocar a sua peça. O azul joga com círculos e o vermelho com triângulos.",
       "tutorial_strings": {
         "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "Escolha uma casa vazia sem borda com a cor rival. Sua própria cor pode ser vizinha.",
         "How to play": "Como jogar"
@@ -1175,8 +1175,8 @@
     "zh": {
       "display_name": "斯诺特",
       "short_description": "两人在5×5棋盘争夺空间。放子时不可与对手颜色共边，让对手无棋可下即可获胜。",
-      "game_logic_rules": "两人在5×5棋盘轮流下棋，蓝方先行。在没有对方颜色正交相邻的空格放一枚永久棋子。斜线不算相邻。己方棋子可以相邻。下一位玩家无合法走法时，你立即获胜。不可跳过回合，也无平局。所有信息公开。平台代币交给人类胜者；若电脑获胜则退还人类。",
-      "game_ui_rules": "为你的颜色留出空间。 选择空格，不可与对手颜色共边；可以与自己的颜色相邻。",
+      "game_logic_rules": "两人在5×5棋盘轮流下棋，蓝方先行。在没有对方颜色正交相邻的空格放一枚永久棋子。斜线不算相邻。己方棋子可以相邻。下一位玩家无合法走法时，你立即获胜。不可跳过回合，也无平局。所有信息公开。",
+      "game_ui_rules": "点击高亮的空格放置棋子。蓝方用圆形棋子，红方用三角形棋子。",
       "tutorial_strings": {
         "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "选择空格，不可与对手颜色共边；可以与自己的颜色相邻。",
         "How to play": "玩法"

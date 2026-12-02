@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Opposite seats partner in a single deal. The last card matching the led rank wins the trick. Play from hand or play the top stock card blind. Aces, tens, kings, queens and jacks score. Most points wins.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Opposite seats partner in a single deal. The last card matching the led rank wins the trick. Play from hand or play the top stock card blind. Aces, tens, kings, queens and jacks score. Most points wins.</p>",
     "text": "Opposite seats partner in a single deal. The last card matching the led rank wins the trick. Play from hand or play the top stock card blind. Aces, tens, kings, queens and jacks score. Most points wins."
@@ -1387,7 +1387,7 @@
       "display_name": "Ristikontra",
       "short_description": "اللاعبان المتقابلان شريكان. تفوز آخر بطاقة تطابق رتبة البطاقة الأولى. العب من يدك أو اسحب دون نظر. الآس والعشرة والملك والملكة والولد تمنح نقاطاً. يفوز الأعلى نقاطاً.",
       "game_logic_rules": "اللاعبان المتقابلان شريكان. تفوز آخر بطاقة تطابق رتبة البطاقة الأولى. العب من يدك أو اسحب دون نظر. الآس والعشرة والملك والملكة والولد تمنح نقاطاً. يفوز الأعلى نقاطاً.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Opposite seats partner in a single deal. The last card matching the led rank wins the trick. Play from hand or play the top stock card blind. Aces, tens, kings, queens and jacks score. Most points wins.": "اللاعبان المتقابلان شريكان. تفوز آخر بطاقة تطابق رتبة البطاقة الأولى. العب من يدك أو اسحب دون نظر. الآس والعشرة والملك والملكة والولد تمنح نقاطاً. يفوز الأعلى نقاطاً."
       },
@@ -1415,7 +1415,7 @@
       "display_name": "Ristikontra",
       "short_description": "Spielt in Teams. Die letzte Karte im Rang der ausgespielten Karte gewinnt. Spiele aus der Hand oder blind vom Stapel. Asse, Zehnen, Könige, Damen und Buben zählen. Die meisten Punkte gewinnen.",
       "game_logic_rules": "Spielt in Teams. Die letzte Karte im Rang der ausgespielten Karte gewinnt. Spiele aus der Hand oder blind vom Stapel. Asse, Zehnen, Könige, Damen und Buben zählen. Die meisten Punkte gewinnen.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Opposite seats partner in a single deal. The last card matching the led rank wins the trick. Play from hand or play the top stock card blind. Aces, tens, kings, queens and jacks score. Most points wins.": "Spielt in Teams. Die letzte Karte im Rang der ausgespielten Karte gewinnt. Spiele aus der Hand oder blind vom Stapel. Asse, Zehnen, Könige, Damen und Buben zählen. Die meisten Punkte gewinnen."
       },
@@ -1443,7 +1443,7 @@
       "display_name": "Ristikontra",
       "short_description": "Juega en parejas. Gana la baza la última carta del valor inicial. Juega de la mano o roba a ciegas. Ases, dieces, reyes, damas y jotas puntúan. Gana el mayor total.",
       "game_logic_rules": "Juega en parejas. Gana la baza la última carta del valor inicial. Juega de la mano o roba a ciegas. Ases, dieces, reyes, damas y jotas puntúan. Gana el mayor total.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Opposite seats partner in a single deal. The last card matching the led rank wins the trick. Play from hand or play the top stock card blind. Aces, tens, kings, queens and jacks score. Most points wins.": "Juega en parejas. Gana la baza la última carta del valor inicial. Juega de la mano o roba a ciegas. Ases, dieces, reyes, damas y jotas puntúan. Gana el mayor total."
       },
@@ -1471,7 +1471,7 @@
       "display_name": "Ristikontra",
       "short_description": "Jouez en équipes. La dernière carte du rang demandé gagne le pli. Jouez de votre main ou piochez à l’aveugle. As, dix, rois, dames et valets marquent. Le plus haut total gagne.",
       "game_logic_rules": "Jouez en équipes. La dernière carte du rang demandé gagne le pli. Jouez de votre main ou piochez à l’aveugle. As, dix, rois, dames et valets marquent. Le plus haut total gagne.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Opposite seats partner in a single deal. The last card matching the led rank wins the trick. Play from hand or play the top stock card blind. Aces, tens, kings, queens and jacks score. Most points wins.": "Jouez en équipes. La dernière carte du rang demandé gagne le pli. Jouez de votre main ou piochez à l’aveugle. As, dix, rois, dames et valets marquent. Le plus haut total gagne."
       },
@@ -1499,7 +1499,7 @@
       "display_name": "Ristikontra",
       "short_description": "सामने बैठे खिलाड़ी साझेदार हैं। पहली रैंक से मिलने वाला अंतिम पत्ता चाल जीतता है। हाथ से या बिना देखे ढेर से खेलें। इक्का, दस, राजा, रानी और गुलाम अंक देते हैं। अधिक अंक जीतते हैं।",
       "game_logic_rules": "सामने बैठे खिलाड़ी साझेदार हैं। पहली रैंक से मिलने वाला अंतिम पत्ता चाल जीतता है। हाथ से या बिना देखे ढेर से खेलें। इक्का, दस, राजा, रानी और गुलाम अंक देते हैं। अधिक अंक जीतते हैं।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Opposite seats partner in a single deal. The last card matching the led rank wins the trick. Play from hand or play the top stock card blind. Aces, tens, kings, queens and jacks score. Most points wins.": "सामने बैठे खिलाड़ी साझेदार हैं। पहली रैंक से मिलने वाला अंतिम पत्ता चाल जीतता है। हाथ से या बिना देखे ढेर से खेलें। इक्का, दस, राजा, रानी और गुलाम अंक देते हैं। अधिक अंक जीतते हैं।"
       },
@@ -1527,7 +1527,7 @@
       "display_name": "Ristikontra",
       "short_description": "Joga em equipas. A última carta do valor inicial ganha a vaza. Joga da mão ou compra às cegas. Ases, dez, reis, damas e valetes pontuam. Vence o maior total.",
       "game_logic_rules": "Joga em equipas. A última carta do valor inicial ganha a vaza. Joga da mão ou compra às cegas. Ases, dez, reis, damas e valetes pontuam. Vence o maior total.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Opposite seats partner in a single deal. The last card matching the led rank wins the trick. Play from hand or play the top stock card blind. Aces, tens, kings, queens and jacks score. Most points wins.": "Joga em equipas. A última carta do valor inicial ganha a vaza. Joga da mão ou compra às cegas. Ases, dez, reis, damas e valetes pontuam. Vence o maior total."
       },
@@ -1555,7 +1555,7 @@
       "display_name": "Ristikontra",
       "short_description": "对座搭档。最后打出与首张牌同点数的玩家赢墩。可以出手牌或盲翻牌库顶牌。A、10、K、Q、J 计分。总分最高者获胜。",
       "game_logic_rules": "对座搭档。最后打出与首张牌同点数的玩家赢墩。可以出手牌或盲翻牌库顶牌。A、10、K、Q、J 计分。总分最高者获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Opposite seats partner in a single deal. The last card matching the led rank wins the trick. Play from hand or play the top stock card blind. Aces, tens, kings, queens and jacks score. Most points wins.": "对座搭档。最后打出与首张牌同点数的玩家赢墩。可以出手牌或盲翻牌库顶牌。A、10、K、Q、J 计分。总分最高者获胜。"
       },

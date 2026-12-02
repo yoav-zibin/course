@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Follow the led suit when possible. The highest card of that suit takes the trick. Hearts cost one point each. The queen, king and ace of spades cost 13, 10 and 7. Lowest score wins when any player reaches 100.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Follow the led suit when possible. The highest card of that suit takes the trick. Hearts cost one point each. The queen, king and ace of spades cost 13, 10 and 7. Lowest score wins when any player reaches 100.</p>",
     "text": "Follow the led suit when possible. The highest card of that suit takes the trick. Hearts cost one point each. The queen, king and ace of spades cost 13, 10 and 7. Lowest score wins when any player reaches 100."
@@ -1135,7 +1135,7 @@
       "display_name": "Black Maria",
       "short_description": "اتبع النوع إن أمكن. تفوز أعلى بطاقة من النوع نفسه. يكلف كل قلب نقطة وتكلف ملكة البستوني وملكه وآسه 13 و10 و7. يفوز أقل مجموع حين يبلغ أحدهم 100.",
       "game_logic_rules": "اتبع النوع إن أمكن. تفوز أعلى بطاقة من النوع نفسه. يكلف كل قلب نقطة وتكلف ملكة البستوني وملكه وآسه 13 و10 و7. يفوز أقل مجموع حين يبلغ أحدهم 100.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Follow the led suit when possible. The highest card of that suit takes the trick. Hearts cost one point each. The queen, king and ace of spades cost 13, 10 and 7. Lowest score wins when any player reaches 100.": "اتبع النوع إن أمكن. تفوز أعلى بطاقة من النوع نفسه. يكلف كل قلب نقطة وتكلف ملكة البستوني وملكه وآسه 13 و10 و7. يفوز أقل مجموع حين يبلغ أحدهم 100."
       },
@@ -1161,7 +1161,7 @@
       "display_name": "Black Maria",
       "short_description": "Bediene die Farbe wenn möglich. Die höchste Karte dieser Farbe gewinnt. Herzen kosten je einen Punkt, Pikdame, Pikkönig und Pikas 13, 10 und 7. Bei 100 Punkten gewinnt die niedrigste Summe.",
       "game_logic_rules": "Bediene die Farbe wenn möglich. Die höchste Karte dieser Farbe gewinnt. Herzen kosten je einen Punkt, Pikdame, Pikkönig und Pikas 13, 10 und 7. Bei 100 Punkten gewinnt die niedrigste Summe.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Follow the led suit when possible. The highest card of that suit takes the trick. Hearts cost one point each. The queen, king and ace of spades cost 13, 10 and 7. Lowest score wins when any player reaches 100.": "Bediene die Farbe wenn möglich. Die höchste Karte dieser Farbe gewinnt. Herzen kosten je einen Punkt, Pikdame, Pikkönig und Pikas 13, 10 und 7. Bei 100 Punkten gewinnt die niedrigste Summe."
       },
@@ -1187,7 +1187,7 @@
       "display_name": "Black Maria",
       "short_description": "Sigue el palo si puedes. La carta más alta de ese palo gana. Cada corazón cuesta uno y la reina, rey y as de picas cuestan 13, 10 y 7. Gana el menor total cuando alguien llega a 100.",
       "game_logic_rules": "Sigue el palo si puedes. La carta más alta de ese palo gana. Cada corazón cuesta uno y la reina, rey y as de picas cuestan 13, 10 y 7. Gana el menor total cuando alguien llega a 100.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Follow the led suit when possible. The highest card of that suit takes the trick. Hearts cost one point each. The queen, king and ace of spades cost 13, 10 and 7. Lowest score wins when any player reaches 100.": "Sigue el palo si puedes. La carta más alta de ese palo gana. Cada corazón cuesta uno y la reina, rey y as de picas cuestan 13, 10 y 7. Gana el menor total cuando alguien llega a 100."
       },
@@ -1213,7 +1213,7 @@
       "display_name": "Black Maria",
       "short_description": "Suivez la couleur si possible. La plus haute carte de cette couleur gagne. Chaque cœur coûte un point, la dame, le roi et l’as de pique 13, 10 et 7. Le plus petit total gagne quand quelqu’un atteint 100.",
       "game_logic_rules": "Suivez la couleur si possible. La plus haute carte de cette couleur gagne. Chaque cœur coûte un point, la dame, le roi et l’as de pique 13, 10 et 7. Le plus petit total gagne quand quelqu’un atteint 100.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Follow the led suit when possible. The highest card of that suit takes the trick. Hearts cost one point each. The queen, king and ace of spades cost 13, 10 and 7. Lowest score wins when any player reaches 100.": "Suivez la couleur si possible. La plus haute carte de cette couleur gagne. Chaque cœur coûte un point, la dame, le roi et l’as de pique 13, 10 et 7. Le plus petit total gagne quand quelqu’un atteint 100."
       },
@@ -1239,7 +1239,7 @@
       "display_name": "Black Maria",
       "short_description": "यदि संभव हो तो वही सूट खेलें। सबसे बड़ा पत्ता बाज़ी लेता है। हर दिल का एक अंक है और हुकुम की रानी, राजा और इक्के के 13, 10 और 7 अंक हैं। किसी के 100 पर सबसे कम अंक जीतते हैं।",
       "game_logic_rules": "यदि संभव हो तो वही सूट खेलें। सबसे बड़ा पत्ता बाज़ी लेता है। हर दिल का एक अंक है और हुकुम की रानी, राजा और इक्के के 13, 10 और 7 अंक हैं। किसी के 100 पर सबसे कम अंक जीतते हैं।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Follow the led suit when possible. The highest card of that suit takes the trick. Hearts cost one point each. The queen, king and ace of spades cost 13, 10 and 7. Lowest score wins when any player reaches 100.": "यदि संभव हो तो वही सूट खेलें। सबसे बड़ा पत्ता बाज़ी लेता है। हर दिल का एक अंक है और हुकुम की रानी, राजा और इक्के के 13, 10 और 7 अंक हैं। किसी के 100 पर सबसे कम अंक जीतते हैं।"
       },
@@ -1265,7 +1265,7 @@
       "display_name": "Black Maria",
       "short_description": "Segue o naipe se possível. A carta mais alta desse naipe ganha. Copas custam um ponto cada e dama, rei e ás de espadas custam 13, 10 e 7. Vence o menor total quando alguém chega a 100.",
       "game_logic_rules": "Segue o naipe se possível. A carta mais alta desse naipe ganha. Copas custam um ponto cada e dama, rei e ás de espadas custam 13, 10 e 7. Vence o menor total quando alguém chega a 100.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Follow the led suit when possible. The highest card of that suit takes the trick. Hearts cost one point each. The queen, king and ace of spades cost 13, 10 and 7. Lowest score wins when any player reaches 100.": "Segue o naipe se possível. A carta mais alta desse naipe ganha. Copas custam um ponto cada e dama, rei e ás de espadas custam 13, 10 e 7. Vence o menor total quando alguém chega a 100."
       },
@@ -1291,7 +1291,7 @@
       "display_name": "Black Maria",
       "short_description": "能跟花色时必须跟。同花色中最大牌赢墩。红心每张罚一分，黑桃 Q、K、A 分别罚 13、10、7 分。有人达到 100 分时，最低分获胜。",
       "game_logic_rules": "能跟花色时必须跟。同花色中最大牌赢墩。红心每张罚一分，黑桃 Q、K、A 分别罚 13、10、7 分。有人达到 100 分时，最低分获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Follow the led suit when possible. The highest card of that suit takes the trick. Hearts cost one point each. The queen, king and ace of spades cost 13, 10 and 7. Lowest score wins when any player reaches 100.": "能跟花色时必须跟。同花色中最大牌赢墩。红心每张罚一分，黑桃 Q、K、A 分别罚 13、10、7 分。有人达到 100 分时，最低分获胜。"
       },

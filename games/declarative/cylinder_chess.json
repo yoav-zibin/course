@@ -9,11 +9,11 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. The a-file and the h-file are neighbours: sliding pieces, knights and pawn captures wrap around the sides of the board, and a rook or queen can slide all the way around and back. There is no castling on the cylinder. If 300 half-moves pass with no winner, the match is a draw and the pot is split.",
+  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. The a-file and the h-file are neighbours: sliding pieces, knights and pawn captures wrap around the sides of the board, and a rook or queen can slide all the way around and back. There is no castling on the cylinder. The game is drawn after 300 half-moves without a winner.",
   "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Move your pieces, protect your king, and mate the enemy.</p>",
-    "text": "Move your pieces, protect your king, and mate the enemy."
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.</p>",
+    "text": "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares."
   },
   "images": [
     {
@@ -4356,11 +4356,11 @@
     "ar": {
       "display_name": "شطرنج الأسطوانة",
       "short_description": "شطرنج الأسطوانة يلصق حافتي اللوحة اليسرى واليمنى معًا, لذا تستطيع القطع الالتفاف حول الجوانب. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
-      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. العمود a والعمود h جاران: القطع المنزلقة والخيول وأسر الجنود تلتف حول جانبي اللوحة, ويمكن لقلعة أو وزير أن ينزلق حولها بالكامل ويعود. لا توجد قلعة على الأسطوانة. إذا مرت 300 نصف حركة دون فائز, تنتهي المباراة بالتعادل وتُقسّم الجائزة.",
+      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. العمود a والعمود h جاران: القطع المنزلقة والخيول وأسر الجنود تلتف حول جانبي اللوحة, ويمكن لقلعة أو وزير أن ينزلق حولها بالكامل ويعود. لا توجد قلعة على الأسطوانة. تنتهي المباراة بالتعادل إذا مرت 300 نقلة فردية دون فائز.",
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Move your pieces, protect your king, and mate the enemy.": "حرّك قطعك، واحمِ ملكك، واهدف إلى كش مات العدو."
+        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "شطرنج الأسطوانة يلصق حافتي اللوحة اليسرى واليمنى معًا, لذا تستطيع القطع الالتفاف حول الجوانب. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4383,11 +4383,11 @@
     "de": {
       "display_name": "Zylinderschach",
       "short_description": "Zylinderschach klebt die linken und rechten Brettkanten zusammen, sodass Figuren um die Seiten herumziehen können. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
-      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Die a-Linie und die h-Linie sind Nachbarn: Gleitende Figuren, Springer und Bauernschläge wickeln sich um die Brettseiten, und ein Turm oder eine Dame kann einmal ganz herumgleiten und zurück. Auf dem Zylinder gibt es keine Rochade. Vergehen 300 Halbzüge ohne Sieger, ist die Partie unentschieden und der Pot wird geteilt.",
+      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Die a-Linie und die h-Linie sind Nachbarn: Gleitende Figuren, Springer und Bauernschläge wickeln sich um die Brettseiten, und ein Turm oder eine Dame kann einmal ganz herumgleiten und zurück. Auf dem Zylinder gibt es keine Rochade. Nach 300 Halbzügen ohne Sieger endet die Partie remis.",
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Move your pieces, protect your king, and mate the enemy.": "Ziehe deine Figuren, schütze deinen König und setze den Gegner matt."
+        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "Zylinderschach klebt die linken und rechten Brettkanten zusammen, sodass Figuren um die Seiten herumziehen können. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4410,11 +4410,11 @@
     "es": {
       "display_name": "Ajedrez cilíndrico",
       "short_description": "El ajedrez cilíndrico pega los bordes izquierdo y derecho del tablero, así que las piezas pueden rodear los lados. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
-      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. La columna a y la columna h son vecinas: las piezas deslizantes, los caballos y las capturas de peón rodean los lados del tablero, y una torre o dama puede deslizarse por todo el contorno y volver. No hay enroque en el cilindro. Si pasan 300 medias jugadas sin ganador, la partida es empate y el bote se reparte.",
+      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. La columna a y la columna h son vecinas: las piezas deslizantes, los caballos y las capturas de peón rodean los lados del tablero, y una torre o dama puede deslizarse por todo el contorno y volver. No hay enroque en el cilindro. La partida acaba en tablas después de 300 medias jugadas sin ganador.",
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mueve tus piezas, protege a tu rey y da mate al enemigo."
+        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "El ajedrez cilíndrico pega los bordes izquierdo y derecho del tablero, así que las piezas pueden rodear los lados. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4437,11 +4437,11 @@
     "fr": {
       "display_name": "Échecs cylindriques",
       "short_description": "Les échecs cylindriques collent les bords gauche et droit du plateau, donc les pièces peuvent contourner les côtés. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
-      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. La colonne a et la colonne h sont voisines : les pièces glissantes, les cavaliers et les captures de pion contournent les côtés du plateau, et une tour ou une dame peut glisser tout autour et revenir. Pas de roque sur le cylindre. Si 300 demi-coups passent sans vainqueur, la partie est nulle et le pot est partagé.",
+      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. La colonne a et la colonne h sont voisines : les pièces glissantes, les cavaliers et les captures de pion contournent les côtés du plateau, et une tour ou une dame peut glisser tout autour et revenir. Pas de roque sur le cylindre. La partie est nulle après 300 demi-coups sans vainqueur.",
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Move your pieces, protect your king, and mate the enemy.": "Déplacez vos pièces, protégez votre roi et matez l'ennemi."
+        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "Les échecs cylindriques collent les bords gauche et droit du plateau, donc les pièces peuvent contourner les côtés. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4464,11 +4464,11 @@
     "hi": {
       "display_name": "सिलिंडर शतरंज",
       "short_description": "सिलिंडर शतरंज बोर्ड के बाएँ और दाएँ किनारों को जोड़ देती है, इसलिए मोहरे किनारों के चारों ओर घूम सकते हैं। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
-      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। a-फ़ाइल और h-फ़ाइल पड़ोसी हैं: फिसलने वाले मोहरे, घोड़े और प्यादों की मार बोर्ड के किनारों के चारों ओर लिपट जाती है, और कोई रूक या वज़ीर पूरा चक्कर लगाकर वापस आ सकता है। सिलिंडर पर कोई कैसलिंग नहीं है। यदि 300 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है और पॉट बँट जाता है।",
+      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। a-फ़ाइल और h-फ़ाइल पड़ोसी हैं: फिसलने वाले मोहरे, घोड़े और प्यादों की मार बोर्ड के किनारों के चारों ओर लिपट जाती है, और कोई रूक या वज़ीर पूरा चक्कर लगाकर वापस आ सकता है। सिलिंडर पर कोई कैसलिंग नहीं है। 300 अर्धचालों के बाद कोई विजेता न हो तो खेल ड्रॉ होता है।",
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Move your pieces, protect your king, and mate the enemy.": "अपने मोहरे चलाएँ, अपने राजा की रक्षा करें, और शत्रु को मात दें।"
+        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "सिलिंडर शतरंज बोर्ड के बाएँ और दाएँ किनारों को जोड़ देती है, इसलिए मोहरे किनारों के चारों ओर घूम सकते हैं। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4491,11 +4491,11 @@
     "pt": {
       "display_name": "Xadrez cilíndrico",
       "short_description": "O xadrez cilíndrico cola as bordas esquerda e direita do tabuleiro, por isso as peças podem contornar os lados. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
-      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. A coluna a e a coluna h são vizinhas: as peças deslizantes, os cavalos e as capturas de peão contornam os lados do tabuleiro, e uma torre ou rainha pode deslizar à volta inteira e voltar. Não há roque no cilindro. Se passarem 300 meios-lances sem vencedor, a partida empata e o pote é dividido.",
+      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. A coluna a e a coluna h são vizinhas: as peças deslizantes, os cavalos e as capturas de peão contornam os lados do tabuleiro, e uma torre ou rainha pode deslizar à volta inteira e voltar. Não há roque no cilindro. A partida termina empatada após 300 meios-lances sem vencedor.",
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mova as suas peças, proteja o seu rei e dê mate ao inimigo."
+        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "O xadrez cilíndrico cola as bordas esquerda e direita do tabuleiro, por isso as peças podem contornar os lados. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4518,11 +4518,11 @@
     "zh": {
       "display_name": "圆柱棋",
       "short_description": "圆柱棋将棋盘的左右边缘粘合在一起,因此棋子可以绕侧边移动。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
-      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。a 纵线和 h 纵线互为邻居:滑动棋子、马和兵的吃子都可以绕过棋盘侧边,车或后可以一路滑行绕一圈再回来。圆柱棋没有王车易位。 若 300 半步后仍无胜者,本局平局,奖池平分。",
+      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。a 纵线和 h 纵线互为邻居:滑动棋子、马和兵的吃子都可以绕过棋盘侧边,车或后可以一路滑行绕一圈再回来。圆柱棋没有王车易位。 若走完300个半回合仍未分胜负，则判和。",
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Move your pieces, protect your king, and mate the enemy.": "移动棋子,保护你的王,将杀对方。"
+        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "圆柱棋将棋盘的左右边缘粘合在一起,因此棋子可以绕侧边移动。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",

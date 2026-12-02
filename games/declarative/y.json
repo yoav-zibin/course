@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "The board is a triangle of 21 hexagonal cells, six to a side. Players take turns placing one stone of their colour on any empty cell; stones never move again. The first player whose stones form a single connected group touching all three sides of the triangle wins — a chain may wander anywhere, and corners count for both of their sides. A full board always produces a winner.",
-  "ui_instructions": "The triangular board is drawn in rows; filled dots are the first player's stones, rings the second player's. On your turn, tap an empty highlighted cell to place a stone there. The status line names whose turn it is or who won. Keep it readable on phones, tablets and laptops, in both orientations.",
+  "ui_instructions": "The triangular board is drawn in rows; filled dots are the first player's stones, rings the second player's. On your turn, tap an empty highlighted cell to place a stone there.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>One chain, three sides — sprawl early, connect late.</p>",
     "text": "One chain, three sides — sprawl early, connect late."
@@ -1475,7 +1475,7 @@
       "display_name": "واي",
       "short_description": "واي: املأ مثلثاً من السداسيات بأحجارك وصِل الجوانب الثلاثة في سلسلة واحدة.",
       "game_logic_rules": "اللوحة مثلث من 21 خلية سداسية، ست في كل جانب. يتناوب اللاعبان على وضع حجر من لونهما في أي خلية فارغة؛ والأحجار لا تتحرك بعدها أبداً. وأول لاعب تشكل أحجاره مجموعة واحدة متصلة تلامس جوانب المثلث الثلاثة يفوز — يمكن للسلسلة أن تتجول في أي مكان، والزوايا تُحسب لجانبيها معاً. واللوحة الممتلئة تُنتج فائزاً دائماً.",
-      "game_ui_rules": "تُرسم اللوحة المثلثة في صفوف؛ النقاط المملوءة أحجار اللاعب الأول، والحلقات أحجار الثاني. في دورك، المس خلية فارغة مميزة لتضع حجرًا فيها. يذكر سطر الحالة صاحب الدور أو الفائز. اجعله مقروءًا على الهواتف والأجهزة اللوحية والمحمولة في كلا الاتجاهين.",
+      "game_ui_rules": "تُرسم اللوحة المثلثة في صفوف؛ النقاط المملوءة أحجار اللاعب الأول، والحلقات أحجار الثاني. في دورك، المس خلية فارغة مميزة لتضع حجرًا فيها.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "One chain, three sides — sprawl early, connect late.": "سلسلة واحدة وثلاثة جوانب — انتشر مبكراً، وصِل متأخراً."
@@ -1496,7 +1496,7 @@
       "display_name": "Y",
       "short_description": "Y: Fülle ein Dreieck aus Sechsecken mit deinen Steinen und verbinde alle drei Seiten in einer Kette.",
       "game_logic_rules": "Das Brett ist ein Dreieck aus 21 Sechseckfeldern, sechs pro Seite. Die Spieler setzen abwechselnd einen Stein ihrer Farbe auf ein beliebiges leeres Feld; Steine bewegen sich nie wieder. Der erste Spieler, dessen Steine eine einzige verbundene Gruppe bilden, die alle drei Seiten des Dreiecks berührt, gewinnt — die Kette darf überall wandern, und Ecken zählen für beide ihrer Seiten. Ein volles Brett bringt immer einen Sieger hervor.",
-      "game_ui_rules": "Das dreieckige Brett ist in Reihen gezeichnet; gefüllte Punkte sind die Steine des ersten Spielers, Ringe die des zweiten. Tippe in deinem Zug auf ein leeres markiertes Feld, um dort einen Stein zu setzen. Die Statuszeile nennt, wer dran ist oder gewonnen hat. Auf Telefonen, Tablets und Laptops in beiden Ausrichtungen gut lesbar.",
+      "game_ui_rules": "Das dreieckige Brett ist in Reihen gezeichnet; gefüllte Punkte sind die Steine des ersten Spielers, Ringe die des zweiten. Tippe in deinem Zug auf ein leeres markiertes Feld, um dort einen Stein zu setzen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "One chain, three sides — sprawl early, connect late.": "Eine Kette, drei Seiten — breite dich früh aus, verbinde spät."
@@ -1517,7 +1517,7 @@
       "display_name": "Y",
       "short_description": "Y: llena un triángulo de hexágonos con tus piedras y une los tres lados en una sola cadena.",
       "game_logic_rules": "El tablero es un triángulo de 21 celdas hexagonales, seis por lado. Los jugadores se turnan colocando una piedra de su color en cualquier celda vacía; las piedras nunca se mueven. El primer jugador cuyas piedras formen un solo grupo conectado que toque los tres lados del triángulo gana — la cadena puede vagar por donde quiera, y las esquinas cuentan para sus dos lados. Un tablero lleno siempre produce un ganador.",
-      "game_ui_rules": "El tablero triangular se dibuja en filas; los puntos llenos son las piedras del primer jugador, los anillos las del segundo. En tu turno, toca una casilla vacía resaltada para colocar una piedra allí. La línea de estado indica de quién es el turno o quién ganó. Debe leerse bien en teléfonos, tabletas y portátiles, en ambas orientaciones.",
+      "game_ui_rules": "El tablero triangular se dibuja en filas; los puntos llenos son las piedras del primer jugador, los anillos las del segundo. En tu turno, toca una casilla vacía resaltada para colocar una piedra allí.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "One chain, three sides — sprawl early, connect late.": "Una cadena, tres lados — extiéndete pronto, conecta tarde."
@@ -1538,7 +1538,7 @@
       "display_name": "Y",
       "short_description": "Y : remplissez un triangle d'hexagones avec vos pierres et reliez les trois côtés en une seule chaîne.",
       "game_logic_rules": "Le plateau est un triangle de 21 cases hexagonales, six par côté. Les joueurs placent à tour de rôle une pierre de leur couleur sur une case vide ; les pierres ne bougent plus ensuite. Le premier joueur dont les pierres forment un seul groupe connecté touchant les trois côtés du triangle gagne — la chaîne peut errer n'importe où, et les coins comptent pour leurs deux côtés. Un plateau plein produit toujours un vainqueur.",
-      "game_ui_rules": "Le plateau triangulaire est dessiné en rangées ; les points pleins sont les pierres du premier joueur, les anneaux celles du second. À votre tour, touchez une case vide en surbrillance pour y placer une pierre. La ligne de statut indique à qui le tour ou qui a gagné. Restez lisible sur téléphones, tablettes et portables, dans les deux orientations.",
+      "game_ui_rules": "Le plateau triangulaire est dessiné en rangées ; les points pleins sont les pierres du premier joueur, les anneaux celles du second. À votre tour, touchez une case vide en surbrillance pour y placer une pierre.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "One chain, three sides — sprawl early, connect late.": "Une chaîne, trois côtés — étendez-vous tôt, connectez tard."
@@ -1559,7 +1559,7 @@
       "display_name": "वाई",
       "short_description": "वाई: षट्भुजों के त्रिभुज को अपने पत्थरों से भरें और तीनों भुजाओं को एक शृंखला में जोड़ें।",
       "game_logic_rules": "बोर्ड 21 षट्भुज खानों का त्रिभुज है, प्रति भुजा छह। खिलाड़ी बारी-बारी से किसी खाली खाने में अपने रंग का एक पत्थर रखते हैं; पत्थर फिर कभी नहीं हिलते। जिसका पत्थर-समूह सबसे पहले एक जुड़ा हुआ समूह बनाकर त्रिभुज की तीनों भुजाओं को छुए, वह जीतता है — शृंखला कहीं भी घूम सकती है, और कोने अपनी दोनों भुजाओं के लिए गिने जाते हैं। भरा हुआ बोर्ड हमेशा एक विजेता देता है।",
-      "game_ui_rules": "त्रिकोण बोर्ड पंक्तियों में बना है; भरे हुए बिंदु पहले खिलाड़ी के पत्थर हैं, छल्ले दूसरे खिलाड़ी के। अपनी बारी में, किसी खाली हाइलाइट किए गए घर को छूकर वहाँ पत्थर रखें। स्थिति पंक्ति बताती है कि किसकी बारी है या कौन जीता। फ़ोन, टैबलेट और लैपटॉप पर, दोनों दिशाओं में, पढ़ने योग्य रखें।",
+      "game_ui_rules": "त्रिकोण बोर्ड पंक्तियों में बना है; भरे हुए बिंदु पहले खिलाड़ी के पत्थर हैं, छल्ले दूसरे खिलाड़ी के। अपनी बारी में, किसी खाली हाइलाइट किए गए घर को छूकर वहाँ पत्थर रखें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "One chain, three sides — sprawl early, connect late.": "एक शृंखला, तीन भुजाएँ — पहले फैलें, बाद में जोड़ें।"
@@ -1580,7 +1580,7 @@
       "display_name": "Y",
       "short_description": "Y: preencha um triângulo de hexágonos com as suas pedras e ligue os três lados numa só cadeia.",
       "game_logic_rules": "O tabuleiro é um triângulo de 21 casas hexagonais, seis por lado. Os jogadores alternam colocando uma pedra da sua cor em qualquer casa vazia; as pedras nunca mais se movem. O primeiro jogador cujas pedras formem um único grupo ligado tocando os três lados do triângulo vence — a cadeia pode vaguear por onde quiser, e os cantos contam para os seus dois lados. Um tabuleiro cheio produz sempre um vencedor.",
-      "game_ui_rules": "O tabuleiro triangular é desenhado em filas; os pontos cheios são as pedras do primeiro jogador, os anéis as do segundo. Na sua vez, toque numa casa vazia destacada para colocar uma pedra ali. A linha de status indica de quem é a vez ou quem venceu. Legível em telefones, tablets e laptops, nas duas orientações.",
+      "game_ui_rules": "O tabuleiro triangular é desenhado em filas; os pontos cheios são as pedras do primeiro jogador, os anéis as do segundo. Na sua vez, toque numa casa vazia destacada para colocar uma pedra ali.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "One chain, three sides — sprawl early, connect late.": "Uma cadeia, três lados — espalhe-se cedo, ligue tarde."
@@ -1601,7 +1601,7 @@
       "display_name": "Y 棋",
       "short_description": "Y 棋：在六角格组成的三角形上落子，把三条边连成一条链。",
       "game_logic_rules": "棋盘是由 21 个六角格组成的三角形，每边六格。玩家轮流在任意空格放一枚己方棋子，落子后不再移动。谁的棋子先形成一个连通群并同时接触三角形的三条边，谁就获胜——链条可以任意蜿蜒，角格同时算作其两条边。棋盘填满时必然产生胜者。",
-      "game_ui_rules": "三角棋盘以行列绘制;实心点是第一位玩家的棋子,圆环是第二位玩家的。轮到你时,点击一个高亮的空格即可在那里放置一枚棋子。状态行显示轮到谁或谁获胜。在手机、平板和笔记本上、两种方向都要清晰可读。",
+      "game_ui_rules": "三角棋盘以行列绘制;实心点是第一位玩家的棋子,圆环是第二位玩家的。轮到你时,点击一个高亮的空格即可在那里放置一枚棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
         "One chain, three sides — sprawl early, connect late.": "一条链，三条边——先铺开，后连接。"

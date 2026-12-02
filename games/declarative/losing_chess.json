@@ -9,11 +9,11 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. Capturing is compulsory: if you can capture, you must. The king is an ordinary piece here: it can be captured like any other, there is no check or checkmate, and pawns may even promote to a king. You win the moment you have no pieces left, or when it is your turn and you have no legal move. If 300 half-moves pass with no winner, the match is a draw and the pot is split.",
+  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing is compulsory: if you can capture, you must. The king is an ordinary piece here: it can be captured like any other, there is no check or checkmate, and pawns may even promote to a king. You win the moment you have no pieces left, or when it is your turn and you have no legal move. The game is drawn after 300 half-moves without a winner.",
   "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Move your pieces, protect your king, and mate the enemy.</p>",
-    "text": "Move your pieces, protect your king, and mate the enemy."
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.</p>",
+    "text": "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must."
   },
   "images": [
     {
@@ -3838,11 +3838,11 @@
     "ar": {
       "display_name": "الشطرنج الخاسر",
       "short_description": "الشطرنج الخاسر يقلب اللعبة رأسًا على عقب: أول لاعب يفقد كل قطعه, أو لا يتبقى لديه حركة قانونية, يفوز. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
-      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. الأسر إلزامي: إذا كان بإمكانك الأسر, فيجب عليك. الملك هنا قطعة عادية: يمكن أسره كأي قطعة أخرى, ولا توجد كش أو كش مات, ويمكن للجنود حتى أن يُرقَّوا إلى ملك. تفوز في اللحظة التي لا تبقى لديك قطع, أو عندما يحين دورك وليس لديك حركة قانونية. إذا مرت 300 نصف حركة دون فائز, تنتهي المباراة بالتعادل وتُقسّم الجائزة.",
+      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. الأسر إلزامي: إذا كان بإمكانك الأسر, فيجب عليك. الملك هنا قطعة عادية: يمكن أسره كأي قطعة أخرى, ولا توجد كش أو كش مات, ويمكن للجنود حتى أن يُرقَّوا إلى ملك. تفوز في اللحظة التي لا تبقى لديك قطع, أو عندما يحين دورك وليس لديك حركة قانونية. تنتهي المباراة بالتعادل إذا مرت 300 نقلة فردية دون فائز.",
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Move your pieces, protect your king, and mate the enemy.": "حرّك قطعك، واحمِ ملكك، واهدف إلى كش مات العدو."
+        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "تخلّص من كل قطعك أو اترك نفسك دون نقلة قانونية. إذا أمكنك الأسر، فعليك أن تأسر."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3865,11 +3865,11 @@
     "de": {
       "display_name": "Verlierschach",
       "short_description": "Verlierschach stellt das Spiel auf den Kopf: Wer zuerst alle Figuren verliert oder keinen legalen Zug mehr hat, gewinnt. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
-      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Schlagen ist Pflicht: Wer schlagen kann, muss schlagen. Der König ist hier eine gewöhnliche Figur: Er kann wie jede andere geschlagen werden, es gibt kein Schach oder Matt, und Bauern dürfen sogar zu einem König umwandeln. Du gewinnst, sobald du keine Figuren mehr hast oder am Zug bist und keinen legalen Zug hast. Vergehen 300 Halbzüge ohne Sieger, ist die Partie unentschieden und der Pot wird geteilt.",
+      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Schlagen ist Pflicht: Wer schlagen kann, muss schlagen. Der König ist hier eine gewöhnliche Figur: Er kann wie jede andere geschlagen werden, es gibt kein Schach oder Matt, und Bauern dürfen sogar zu einem König umwandeln. Du gewinnst, sobald du keine Figuren mehr hast oder am Zug bist und keinen legalen Zug hast. Nach 300 Halbzügen ohne Sieger endet die Partie remis.",
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Move your pieces, protect your king, and mate the enemy.": "Ziehe deine Figuren, schütze deinen König und setze den Gegner matt."
+        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "Werde alle deine Figuren los oder bringe dich in eine Stellung ohne legalen Zug. Wenn du schlagen kannst, musst du schlagen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3892,11 +3892,11 @@
     "es": {
       "display_name": "Ajedrez perdedor",
       "short_description": "El ajedrez perdedor pone el juego al revés: gana el primer jugador que pierda todas sus piezas, o que se quede sin movimientos legales. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
-      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. Capturar es obligatorio: si puedes capturar, debes hacerlo. Aquí el rey es una pieza común: puede ser capturado como cualquier otra, no hay jaque ni jaque mate, y los peones pueden incluso coronar como rey. Ganas en el momento en que te quedes sin piezas, o cuando sea tu turno y no tengas movimientos legales. Si pasan 300 medias jugadas sin ganador, la partida es empate y el bote se reparte.",
+      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar es obligatorio: si puedes capturar, debes hacerlo. Aquí el rey es una pieza común: puede ser capturado como cualquier otra, no hay jaque ni jaque mate, y los peones pueden incluso coronar como rey. Ganas en el momento en que te quedes sin piezas, o cuando sea tu turno y no tengas movimientos legales. La partida acaba en tablas después de 300 medias jugadas sin ganador.",
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mueve tus piezas, protege a tu rey y da mate al enemigo."
+        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "Deshazte de todas tus piezas o quédate sin jugadas legales. Si puedes capturar, tienes que hacerlo."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3919,11 +3919,11 @@
     "fr": {
       "display_name": "Échecs perdants",
       "short_description": "Les échecs perdants renversent le jeu : le premier joueur à perdre toutes ses pièces, ou à n'avoir plus aucun coup légal, gagne. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
-      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. La capture est obligatoire : si vous pouvez capturer, vous devez le faire. Le roi est ici une pièce ordinaire : il peut être capturé comme n'importe quelle autre, il n'y a ni échec ni mat, et les pions peuvent même être promus en roi. Vous gagnez dès que vous n'avez plus de pièces, ou lorsque c'est votre tour et que vous n'avez aucun coup légal. Si 300 demi-coups passent sans vainqueur, la partie est nulle et le pot est partagé.",
+      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. La capture est obligatoire : si vous pouvez capturer, vous devez le faire. Le roi est ici une pièce ordinaire : il peut être capturé comme n'importe quelle autre, il n'y a ni échec ni mat, et les pions peuvent même être promus en roi. Vous gagnez dès que vous n'avez plus de pièces, ou lorsque c'est votre tour et que vous n'avez aucun coup légal. La partie est nulle après 300 demi-coups sans vainqueur.",
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Move your pieces, protect your king, and mate the enemy.": "Déplacez vos pièces, protégez votre roi et matez l'ennemi."
+        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "Débarrassez-vous de toutes vos pièces ou retrouvez-vous sans coup légal. Toute prise possible est obligatoire."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -3946,11 +3946,11 @@
     "hi": {
       "display_name": "लूज़िंग शतरंज",
       "short_description": "लूज़िंग शतरंज खेल को उल्टा कर देता है: जो खिलाड़ी पहले अपने सारे मोहरे खो दे, या जिसके पास कोई वैध चाल न बचे, वही जीतता है। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
-      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। मारना अनिवार्य है: यदि आप मार सकते हैं, तो आपको मारना ही होगा। यहाँ राजा एक साधारण मोहरा है: उसे किसी भी अन्य की तरह मारा जा सकता है, कोई शह या शह-मात नहीं है, और प्यादे राजा में भी पदोन्नत हो सकते हैं। आप उसी क्षण जीतते हैं जब आपके पास कोई मोहरा न बचे, या जब आपकी बारी हो और आपके पास कोई वैध चाल न हो। यदि 300 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है और पॉट बँट जाता है।",
+      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। मारना अनिवार्य है: यदि आप मार सकते हैं, तो आपको मारना ही होगा। यहाँ राजा एक साधारण मोहरा है: उसे किसी भी अन्य की तरह मारा जा सकता है, कोई शह या शह-मात नहीं है, और प्यादे राजा में भी पदोन्नत हो सकते हैं। आप उसी क्षण जीतते हैं जब आपके पास कोई मोहरा न बचे, या जब आपकी बारी हो और आपके पास कोई वैध चाल न हो। 300 अर्धचालों के बाद कोई विजेता न हो तो खेल ड्रॉ होता है।",
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Move your pieces, protect your king, and mate the enemy.": "अपने मोहरे चलाएँ, अपने राजा की रक्षा करें, और शत्रु को मात दें।"
+        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "अपने सभी मोहरे गंवाएँ या अपनी कोई वैध चाल न छोड़ें। अगर आप मार सकते हैं तो मारना ज़रूरी है।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -3973,11 +3973,11 @@
     "pt": {
       "display_name": "Xadrez perdedor",
       "short_description": "O xadrez perdedor vira o jogo ao contrário: ganha o primeiro jogador a perder todas as peças, ou a ficar sem jogadas legais. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
-      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. Capturar é obrigatório: se puder capturar, tem de o fazer. Aqui o rei é uma peça comum: pode ser capturado como qualquer outra, não há xeque nem xeque-mate, e os peões podem até promover a rei. Vence no momento em que ficar sem peças, ou quando for a sua vez e não tiver jogadas legais. Se passarem 300 meios-lances sem vencedor, a partida empata e o pote é dividido.",
+      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar é obrigatório: se puder capturar, tem de o fazer. Aqui o rei é uma peça comum: pode ser capturado como qualquer outra, não há xeque nem xeque-mate, e os peões podem até promover a rei. Vence no momento em que ficar sem peças, ou quando for a sua vez e não tiver jogadas legais. A partida termina empatada após 300 meios-lances sem vencedor.",
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Move your pieces, protect your king, and mate the enemy.": "Mova as suas peças, proteja o seu rei e dê mate ao inimigo."
+        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "Livre-se de todas as suas peças ou fique sem lances legais. Sempre que puder capturar, tem de o fazer."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4000,11 +4000,11 @@
     "zh": {
       "display_name": "输棋",
       "short_description": "输棋国际象棋把规则颠倒过来:先失去所有棋子,或先无路可走的一方获胜。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
-      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。吃子是强制的:能吃就必须吃。这里的王是普通棋子:可以像其他棋子一样被吃掉,没有将军或将杀,兵甚至可以升变为王。当你没有任何棋子时,或轮到你走而你没有合法步时,你获胜。 若 300 半步后仍无胜者,本局平局,奖池平分。",
+      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。 吃子是强制的:能吃就必须吃。这里的王是普通棋子:可以像其他棋子一样被吃掉,没有将军或将杀,兵甚至可以升变为王。当你没有任何棋子时,或轮到你走而你没有合法步时,你获胜。 若走完300个半回合仍未分胜负，则判和。",
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Move your pieces, protect your king, and mate the enemy.": "移动棋子,保护你的王,将杀对方。"
+        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "让自己的棋子全被吃掉，或让自己无合法棋步可走。能吃子时必须吃子。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",

@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Two-player elimination edition: the category is animals and the chosen letter is A. Alternate naming a different English animal beginning with A, using the displayed curated category lexicon. Repeated answers are unavailable. Concede when you cannot name another accepted animal; the remaining player wins. This is untimed.",
-  "ui_instructions": "A responsive game table with a score strip, current round, visual playing area, and legal move buttons. The server owns all rules and hidden information.",
+  "ui_instructions": "Two-player elimination edition: the category is animals and the chosen letter is A. Alternate naming a different English animal beginning with A, using the displayed curated category lexicon. Repeated answers are unavailable. Concede when you cannot name another accepted animal; the remaining player wins. This is untimed.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><main style=\"font:18px system-ui;max-width:48rem;margin:auto;padding:24px\"><h1>How to play</h1><p>Two-player elimination edition: the category is animals and the chosen letter is A. Alternate naming a different English animal beginning with A, using the displayed curated category lexicon. Repeated answers are unavailable. Concede when you cannot name another accepted animal; the remaining player wins. This is untimed.</p></main>",
     "text": "Two-player elimination edition: the category is animals and the chosen letter is A. Alternate naming a different English animal beginning with A, using the displayed curated category lexicon. Repeated answers are unavailable. Concede when you cannot name another accepted animal; the remaining player wins. This is untimed."
@@ -866,7 +866,7 @@
       "display_name": "الفئات (لاعبان)",
       "short_description": "نسخة إقصاء للاعبين: الفئة حيوانات والحرف A. تناوبا حيوانًا إنجليزيًا مختلفًا يبدأ A من المعجم المختار المعروض. لا تكرار. استسلم إن لم تجد آخر معتمدًا؛ الآخر يفوز. بلا توقيت.",
       "game_logic_rules": "نسخة إقصاء للاعبين: الفئة حيوانات والحرف A. تناوبا حيوانًا إنجليزيًا مختلفًا يبدأ A من المعجم المختار المعروض. لا تكرار. استسلم إن لم تجد آخر معتمدًا؛ الآخر يفوز. بلا توقيت.",
-      "game_ui_rules": "طاولة متجاوبة تعرض النقاط والجولة ومنطقة اللعب وأزرار النقلات القانونية. يدير الخادم القواعد والمعلومات المخفية.",
+      "game_ui_rules": "نسخة إقصاء للاعبين: الفئة حيوانات والحرف A. تناوبا حيوانًا إنجليزيًا مختلفًا يبدأ A من المعجم المختار المعروض. لا تكرار. استسلم إن لم تجد آخر معتمدًا؛ الآخر يفوز. بلا توقيت.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Two-player elimination edition: the category is animals and the chosen letter is A. Alternate naming a different English animal beginning with A, using the displayed curated category lexicon. Repeated answers are unavailable. Concede when you cannot name another accepted animal; the remaining player wins. This is untimed.": "نسخة إقصاء للاعبين: الفئة حيوانات والحرف A. تناوبا حيوانًا إنجليزيًا مختلفًا يبدأ A من المعجم المختار المعروض. لا تكرار. استسلم إن لم تجد آخر معتمدًا؛ الآخر يفوز. بلا توقيت."
@@ -931,7 +931,7 @@
       "display_name": "Kategorien (Zwei Spieler)",
       "short_description": "Ausscheidungsversion für zwei: Kategorie Tiere, Buchstabe A. Nennt abwechselnd verschiedene englische Tiere mit A aus dem angezeigten Wortschatz. Keine Wiederholung. Wer kein weiteres anerkanntes Tier nennt, gibt auf; der andere gewinnt. Ohne Zeitlimit.",
       "game_logic_rules": "Ausscheidungsversion für zwei: Kategorie Tiere, Buchstabe A. Nennt abwechselnd verschiedene englische Tiere mit A aus dem angezeigten Wortschatz. Keine Wiederholung. Wer kein weiteres anerkanntes Tier nennt, gibt auf; der andere gewinnt. Ohne Zeitlimit.",
-      "game_ui_rules": "Anpassbarer Spieltisch mit Punkten, Runde, Spielfeld und erlaubten Zügen. Der Server verwaltet Regeln und geheime Informationen.",
+      "game_ui_rules": "Ausscheidungsversion für zwei: Kategorie Tiere, Buchstabe A. Nennt abwechselnd verschiedene englische Tiere mit A aus dem angezeigten Wortschatz. Keine Wiederholung. Wer kein weiteres anerkanntes Tier nennt, gibt auf; der andere gewinnt. Ohne Zeitlimit.",
       "tutorial_strings": {
         "How to play": "Spielanleitung",
         "Two-player elimination edition: the category is animals and the chosen letter is A. Alternate naming a different English animal beginning with A, using the displayed curated category lexicon. Repeated answers are unavailable. Concede when you cannot name another accepted animal; the remaining player wins. This is untimed.": "Ausscheidungsversion für zwei: Kategorie Tiere, Buchstabe A. Nennt abwechselnd verschiedene englische Tiere mit A aus dem angezeigten Wortschatz. Keine Wiederholung. Wer kein weiteres anerkanntes Tier nennt, gibt auf; der andere gewinnt. Ohne Zeitlimit."
@@ -996,7 +996,7 @@
       "display_name": "Categorías (Dos jugadores)",
       "short_description": "Edición de eliminación para dos: categoría animales y letra A. Alterna animales ingleses distintos que empiecen por A, usando el léxico seleccionado mostrado. No repitas. Ríndete si no puedes nombrar otro aceptado; gana el rival. Sin cronómetro.",
       "game_logic_rules": "Edición de eliminación para dos: categoría animales y letra A. Alterna animales ingleses distintos que empiecen por A, usando el léxico seleccionado mostrado. No repitas. Ríndete si no puedes nombrar otro aceptado; gana el rival. Sin cronómetro.",
-      "game_ui_rules": "Mesa adaptable con marcadores, ronda, área visual y botones de jugadas legales. El servidor controla las reglas y la información oculta.",
+      "game_ui_rules": "Edición de eliminación para dos: categoría animales y letra A. Alterna animales ingleses distintos que empiecen por A, usando el léxico seleccionado mostrado. No repitas. Ríndete si no puedes nombrar otro aceptado; gana el rival. Sin cronómetro.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Two-player elimination edition: the category is animals and the chosen letter is A. Alternate naming a different English animal beginning with A, using the displayed curated category lexicon. Repeated answers are unavailable. Concede when you cannot name another accepted animal; the remaining player wins. This is untimed.": "Edición de eliminación para dos: categoría animales y letra A. Alterna animales ingleses distintos que empiecen por A, usando el léxico seleccionado mostrado. No repitas. Ríndete si no puedes nombrar otro aceptado; gana el rival. Sin cronómetro."
@@ -1061,7 +1061,7 @@
       "display_name": "Catégories (Deux joueurs)",
       "short_description": "Édition éliminatoire pour deux : animaux, lettre A. Nommez chacun un animal anglais différent commençant par A dans le lexique affiché. Pas de répétitions. Abandonnez si vous ne trouvez plus ; l’autre gagne. Sans chronomètre.",
       "game_logic_rules": "Édition éliminatoire pour deux : animaux, lettre A. Nommez chacun un animal anglais différent commençant par A dans le lexique affiché. Pas de répétitions. Abandonnez si vous ne trouvez plus ; l’autre gagne. Sans chronomètre.",
-      "game_ui_rules": "Table adaptative avec scores, manche, zone de jeu et boutons de coups légaux. Le serveur contrôle les règles et les informations cachées.",
+      "game_ui_rules": "Édition éliminatoire pour deux : animaux, lettre A. Nommez chacun un animal anglais différent commençant par A dans le lexique affiché. Pas de répétitions. Abandonnez si vous ne trouvez plus ; l’autre gagne. Sans chronomètre.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Two-player elimination edition: the category is animals and the chosen letter is A. Alternate naming a different English animal beginning with A, using the displayed curated category lexicon. Repeated answers are unavailable. Concede when you cannot name another accepted animal; the remaining player wins. This is untimed.": "Édition éliminatoire pour deux : animaux, lettre A. Nommez chacun un animal anglais différent commençant par A dans le lexique affiché. Pas de répétitions. Abandonnez si vous ne trouvez plus ; l’autre gagne. Sans chronomètre."
@@ -1126,7 +1126,7 @@
       "display_name": "श्रेणियाँ (दो खिलाड़ी)",
       "short_description": "दो-खिलाड़ी निष्कासन संस्करण: श्रेणी पशु और अक्षर A है। प्रदर्शित सूची से बारी पर A से शुरू अलग अंग्रेज़ी पशु कहें। दोहराव नहीं। और मान्य पशु न बता पाएँ तो हार मानें; दूसरा जीतता है। समय सीमा नहीं।",
       "game_logic_rules": "दो-खिलाड़ी निष्कासन संस्करण: श्रेणी पशु और अक्षर A है। प्रदर्शित सूची से बारी पर A से शुरू अलग अंग्रेज़ी पशु कहें। दोहराव नहीं। और मान्य पशु न बता पाएँ तो हार मानें; दूसरा जीतता है। समय सीमा नहीं।",
-      "game_ui_rules": "अनुकूलनीय खेल मेज़ में स्कोर, दौर, दृश्य क्षेत्र और वैध चालों के बटन हैं। सर्वर नियम और छिपी जानकारी संभालता है।",
+      "game_ui_rules": "दो-खिलाड़ी निष्कासन संस्करण: श्रेणी पशु और अक्षर A है। प्रदर्शित सूची से बारी पर A से शुरू अलग अंग्रेज़ी पशु कहें। दोहराव नहीं। और मान्य पशु न बता पाएँ तो हार मानें; दूसरा जीतता है। समय सीमा नहीं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Two-player elimination edition: the category is animals and the chosen letter is A. Alternate naming a different English animal beginning with A, using the displayed curated category lexicon. Repeated answers are unavailable. Concede when you cannot name another accepted animal; the remaining player wins. This is untimed.": "दो-खिलाड़ी निष्कासन संस्करण: श्रेणी पशु और अक्षर A है। प्रदर्शित सूची से बारी पर A से शुरू अलग अंग्रेज़ी पशु कहें। दोहराव नहीं। और मान्य पशु न बता पाएँ तो हार मानें; दूसरा जीतता है। समय सीमा नहीं।"
@@ -1191,7 +1191,7 @@
       "display_name": "Categorias (Dois jogadores)",
       "short_description": "Edição eliminatória para dois: categoria animais, letra A. Alterne animais ingleses diferentes com A usando o léxico selecionado exibido. Não repita. Desista se não puder nomear outro; o rival vence. Sem cronômetro.",
       "game_logic_rules": "Edição eliminatória para dois: categoria animais, letra A. Alterne animais ingleses diferentes com A usando o léxico selecionado exibido. Não repita. Desista se não puder nomear outro; o rival vence. Sem cronômetro.",
-      "game_ui_rules": "Mesa responsiva com placar, rodada, área visual e botões de jogadas válidas. O servidor controla regras e informações ocultas.",
+      "game_ui_rules": "Edição eliminatória para dois: categoria animais, letra A. Alterne animais ingleses diferentes com A usando o léxico selecionado exibido. Não repita. Desista se não puder nomear outro; o rival vence. Sem cronômetro.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Two-player elimination edition: the category is animals and the chosen letter is A. Alternate naming a different English animal beginning with A, using the displayed curated category lexicon. Repeated answers are unavailable. Concede when you cannot name another accepted animal; the remaining player wins. This is untimed.": "Edição eliminatória para dois: categoria animais, letra A. Alterne animais ingleses diferentes com A usando o léxico selecionado exibido. Não repita. Desista se não puder nomear outro; o rival vence. Sem cronômetro."
@@ -1256,7 +1256,7 @@
       "display_name": "类别（双人）",
       "short_description": "双人淘汰版：类别为动物，指定字母A。轮流从显示的精选词库说一个不同的A开头英语动物名，不能重复。无法再说出收录动物时认输，另一人获胜。本模式不限时。",
       "game_logic_rules": "双人淘汰版：类别为动物，指定字母A。轮流从显示的精选词库说一个不同的A开头英语动物名，不能重复。无法再说出收录动物时认输，另一人获胜。本模式不限时。",
-      "game_ui_rules": "自适应游戏桌显示分数、回合、游戏区和合法行动按钮。服务器管理所有规则及隐藏信息。",
+      "game_ui_rules": "双人淘汰版：类别为动物，指定字母A。轮流从显示的精选词库说一个不同的A开头英语动物名，不能重复。无法再说出收录动物时认输，另一人获胜。本模式不限时。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Two-player elimination edition: the category is animals and the chosen letter is A. Alternate naming a different English animal beginning with A, using the displayed curated category lexicon. Repeated answers are unavailable. Concede when you cannot name another accepted animal; the remaining player wins. This is untimed.": "双人淘汰版：类别为动物，指定字母A。轮流从显示的精选词库说一个不同的A开头英语动物名，不能重复。无法再说出收录动物时认输，另一人获胜。本模式不限时。"

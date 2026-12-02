@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it. Use the suit buttons to choose trump.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.</p>",
     "text": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins."
@@ -1769,7 +1769,7 @@
       "display_name": "Knüffeln",
       "short_description": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.",
       "game_logic_rules": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم أزرار الألوان لاختيار الحكم.",
       "tutorial_strings": {
         "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins."
       },
@@ -1795,7 +1795,7 @@
       "display_name": "Knüffeln",
       "short_description": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.",
       "game_logic_rules": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Wähle Trumpf mit den Farbtasten.",
       "tutorial_strings": {
         "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins."
       },
@@ -1821,7 +1821,7 @@
       "display_name": "Knüffeln",
       "short_description": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.",
       "game_logic_rules": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones de palo para elegir el triunfo.",
       "tutorial_strings": {
         "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins."
       },
@@ -1847,7 +1847,7 @@
       "display_name": "Knüffeln",
       "short_description": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.",
       "game_logic_rules": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Choisissez l’atout à l’aide des boutons de couleur.",
       "tutorial_strings": {
         "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins."
       },
@@ -1873,7 +1873,7 @@
       "display_name": "Knüffeln",
       "short_description": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.",
       "game_logic_rules": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। तुरुप चुनने के लिए रंग वाले बटन दबाएँ।",
       "tutorial_strings": {
         "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins."
       },
@@ -1899,7 +1899,7 @@
       "display_name": "Knüffeln",
       "short_description": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.",
       "game_logic_rules": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões de naipe para escolher o trunfo.",
       "tutorial_strings": {
         "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.": "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins."
       },
@@ -1925,7 +1925,7 @@
       "display_name": "Knüffeln",
       "short_description": "对座搭档。选出两个特选花色。特殊牌的效力取决于领出牌。领出的特选 7 无法被压过。先赢五墩获胜。",
       "game_logic_rules": "对座搭档。选出两个特选花色。特殊牌的效力取决于领出牌。领出的特选 7 无法被压过。先赢五墩获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。用花色按钮选择主牌花色。",
       "tutorial_strings": {
         "Partners sit opposite. Two suits are chosen. Special cards have different powers depending on the lead. A led chosen seven is unbeatable. First team to five tricks wins.": "对座搭档。选出两个特选花色。特殊牌的效力取决于领出牌。领出的特选 7 无法被压过。先赢五墩获胜。"
       },

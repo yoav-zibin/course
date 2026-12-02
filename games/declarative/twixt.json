@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "The board is a 12 by 12 grid of holes. The first player connects the left and right edges; the second connects the top and bottom edges. On your turn, place one peg of your colour in any empty hole except the two border rows or columns that belong to your opponent's edges. Whenever two of your pegs stand a knight's move apart, they are linked automatically — unless the new link would cross a link already on the board, of either colour. The first player to join their two edges with a chain of linked pegs wins. If 80 plies pass with no connection, the game is drawn.",
-  "ui_instructions": "The board is a grid of holes; filled dots are the first player's pegs, rings the second player's, and a line joins two pegs linked a knight's move apart. On your turn, tap an empty highlighted hole to place a peg there; any links it forms are drawn for you. The status line names whose turn it is or who won. Keep it readable on phones, tablets and laptops, in both orientations.",
+  "ui_instructions": "The board is a grid of holes; filled dots are the first player's pegs, rings the second player's, and a line joins two pegs linked a knight's move apart. On your turn, tap an empty highlighted hole to place a peg there; any links it forms are drawn for you.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Plant pegs a knight's move apart, and mind the crossings.</p>",
     "text": "Plant pegs a knight's move apart, and mind the crossings."
@@ -6856,7 +6856,7 @@
       "display_name": "تويكست",
       "short_description": "تويكست: ازرع أوتاداً على شبكة 12 في 12 وصِلها بجسور بحركة حصان لا تتقاطع أبداً، لتجمع جانبيك.",
       "game_logic_rules": "اللوحة شبكة 12 في 12 من الثقوب. يصل اللاعب الأول الحافتين اليسرى واليمنى؛ والثاني الحافتين العليا والسفلى. في دورك، ضع وتداً من لونك في أي ثقب فارغ عدا صفي أو عمودي الحدود الخاصين بحافتي خصمك. وكلما وقف وتدان لك على بُعد حركة حصان، ارتبطا تلقائياً — ما لم يعبر الرابط الجديد رابطاً قائماً على اللوحة من أي لون. وأول لاعب يجمع حافتيه بسلسلة من الأوتاد المرتبطة يفوز. وإن مرّت 80 نصف حركة دون اتصال، تعادلت المباراة.",
-      "game_ui_rules": "اللوحة شبكة من الثقوب؛ النقاط المملوءة أوتاد اللاعب الأول، والحلقات أوتاد الثاني، وخط يصل بين وتدين مرتبطين بقفزة حصان. في دورك، المس ثقبًا فارغًا مميزًا لتضع وتدًا فيه؛ وتُرسم أي روابط يكوّنها نيابة عنك. يذكر سطر الحالة صاحب الدور أو الفائز. اجعله مقروءًا على الهواتف والأجهزة اللوحية والمحمولة في كلا الاتجاهين.",
+      "game_ui_rules": "اللوحة شبكة من الثقوب؛ النقاط المملوءة أوتاد اللاعب الأول، والحلقات أوتاد الثاني، وخط يصل بين وتدين مرتبطين بقفزة حصان. في دورك، المس ثقبًا فارغًا مميزًا لتضع وتدًا فيه؛ وتُرسم أي روابط يكوّنها نيابة عنك.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Plant pegs a knight's move apart, and mind the crossings.": "ازرع الأوتاد على بُعد حركة حصان، وانتبه للتقاطعات."
@@ -6877,7 +6877,7 @@
       "display_name": "Twixt",
       "short_description": "Twixt: Setze Stifte auf ein 12-mal-12-Gitter und verbinde sie mit Rösselsprung-Brücken, die sich nie kreuzen dürfen, um deine zwei Seiten zu verbinden.",
       "game_logic_rules": "Das Brett ist ein Gitter von 12 mal 12 Löchern. Der erste Spieler verbindet den linken und rechten Rand; der zweite den oberen und unteren Rand. Setze in deinem Zug einen Stift deiner Farbe in ein beliebiges leeres Loch, außer den zwei Randreihen oder -linien, die zu den Rändern deines Gegners gehören. Immer wenn zwei deiner Stifte einen Rösselsprung voneinander stehen, werden sie automatisch verbunden — es sei denn, die neue Verbindung würde eine bereits auf dem Brett liegende Verbindung kreuzen, gleich welcher Farbe. Der erste Spieler, der seine zwei Ränder mit einer Kette verbundener Stifte verbindet, gewinnt. Vergehen 80 Halbzüge ohne Verbindung, ist die Partie unentschieden.",
-      "game_ui_rules": "Das Brett ist ein Raster von Löchern; gefüllte Punkte sind die Stifte des ersten Spielers, Ringe die des zweiten, und eine Linie verbindet zwei im Rösselsprung verknüpfte Stifte. Tippe in deinem Zug auf ein leeres markiertes Loch, um dort einen Stift zu setzen; entstehende Verbindungen werden für dich gezeichnet. Die Statuszeile nennt, wer dran ist oder gewonnen hat. Auf Telefonen, Tablets und Laptops in beiden Ausrichtungen gut lesbar.",
+      "game_ui_rules": "Das Brett ist ein Raster von Löchern; gefüllte Punkte sind die Stifte des ersten Spielers, Ringe die des zweiten, und eine Linie verbindet zwei im Rösselsprung verknüpfte Stifte. Tippe in deinem Zug auf ein leeres markiertes Loch, um dort einen Stift zu setzen; entstehende Verbindungen werden für dich gezeichnet.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Plant pegs a knight's move apart, and mind the crossings.": "Setze Stifte im Rösselsprung-Abstand und achte auf die Kreuzungen."
@@ -6898,7 +6898,7 @@
       "display_name": "Twixt",
       "short_description": "Twixt: planta clavijas en una cuadrícula de 12 por 12 y únelas con puentes de salto de caballo que nunca pueden cruzarse, para unir tus dos lados.",
       "game_logic_rules": "El tablero es una cuadrícula de 12 por 12 agujeros. El primer jugador conecta los bordes izquierdo y derecho; el segundo, los bordes superior e inferior. En tu turno, coloca una clavija de tu color en cualquier agujero vacío excepto las dos filas o columnas de borde que pertenecen a los bordes de tu rival. Siempre que dos de tus clavijas queden a un salto de caballo, se unen automáticamente — a menos que el nuevo enlace cruce un enlace ya en el tablero, de cualquier color. El primer jugador que una sus dos bordes con una cadena de clavijas enlazadas gana. Si pasan 80 medias jugadas sin conexión, la partida es tablas.",
-      "game_ui_rules": "El tablero es una cuadrícula de agujeros; los puntos llenos son las clavijas del primer jugador, los anillos las del segundo, y una línea une dos clavijas enlazadas a un salto de caballo. En tu turno, toca un agujero vacío resaltado para colocar una clavija allí; los enlaces que forme se dibujan por ti. La línea de estado indica de quién es el turno o quién ganó. Debe leerse bien en teléfonos, tabletas y portátiles, en ambas orientaciones.",
+      "game_ui_rules": "El tablero es una cuadrícula de agujeros; los puntos llenos son las clavijas del primer jugador, los anillos las del segundo, y una línea une dos clavijas enlazadas a un salto de caballo. En tu turno, toca un agujero vacío resaltado para colocar una clavija allí; los enlaces que forme se dibujan por ti.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Plant pegs a knight's move apart, and mind the crossings.": "Planta clavijas a un salto de caballo, y cuida los cruces."
@@ -6919,7 +6919,7 @@
       "display_name": "Twixt",
       "short_description": "Twixt : plantez des chevilles sur une grille de 12 sur 12 et reliez-les par des ponts en coup de cavalier qui ne peuvent jamais se croiser, pour joindre vos deux côtés.",
       "game_logic_rules": "Le plateau est une grille de 12 sur 12 trous. Le premier joueur relie les bords gauche et droit ; le second, les bords haut et bas. À votre tour, placez une cheville de votre couleur dans n'importe quel trou vide, sauf les deux rangées ou colonnes de bord qui appartiennent aux bords adverses. Chaque fois que deux de vos chevilles se trouvent à un coup de cavalier l'une de l'autre, elles sont reliées automatiquement — sauf si le nouveau lien croiserait un lien déjà sur le plateau, de l'une ou l'autre couleur. Le premier joueur à joindre ses deux bords par une chaîne de chevilles reliées gagne. Si 80 demi-coups passent sans connexion, la partie est nulle.",
-      "game_ui_rules": "Le plateau est une grille de trous ; les points pleins sont les chevilles du premier joueur, les anneaux celles du second, et une ligne relie deux chevilles liées à un saut de cavalier. À votre tour, touchez un trou vide en surbrillance pour y placer une cheville ; les liens qu'elle forme sont dessinés pour vous. La ligne de statut indique à qui le tour ou qui a gagné. Restez lisible sur téléphones, tablettes et portables, dans les deux orientations.",
+      "game_ui_rules": "Le plateau est une grille de trous ; les points pleins sont les chevilles du premier joueur, les anneaux celles du second, et une ligne relie deux chevilles liées à un saut de cavalier. À votre tour, touchez un trou vide en surbrillance pour y placer une cheville ; les liens qu'elle forme sont dessinés pour vous.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Plant pegs a knight's move apart, and mind the crossings.": "Plantez des chevilles à un coup de cavalier, et gare aux croisements."
@@ -6940,7 +6940,7 @@
       "display_name": "ट्विक्स्ट",
       "short_description": "ट्विक्स्ट: 12 गुणा 12 ग्रिड पर खूँटे गाड़ें और उन्हें कभी न काटने वाले घोड़े-चाल पुलों से जोड़कर अपनी दो भुजाएँ मिलाएँ।",
       "game_logic_rules": "बोर्ड 12 गुणा 12 छेदों की ग्रिड है। पहला खिलाड़ी बाएँ और दाएँ किनारों को जोड़ता है; दूसरा ऊपर और नीचे के किनारों को। अपनी बारी पर, अपने रंग का एक खूँटा किसी खाली छेद में लगाएँ, सिवाय उन दो किनारा पंक्तियों या स्तंभों के जो आपके प्रतिद्वंद्वी के किनारों से संबंधित हैं। जब भी आपके दो खूँटे घोड़े की चाल की दूरी पर हों, वे स्वतः जुड़ जाते हैं — बशर्ते नया जोड़ बोर्ड पर मौजूद किसी जोड़ को न काटे, किसी भी रंग का। जो खिलाड़ी सबसे पहले जुड़े खूँटों की शृंखला से अपने दो किनारे मिला दे, वह जीतता है। यदि 80 अर्ध-चालें बिना जोड़ के बीत जाएँ, तो खेल ड्रॉ होता है।",
-      "game_ui_rules": "बोर्ड छेदों का जाल है; भरे हुए बिंदु पहले खिलाड़ी की खूँटियाँ हैं, छल्ले दूसरे खिलाड़ी की, और एक रेखा घोड़े की चाल की दूरी पर जुड़ी दो खूँटियों को जोड़ती है। अपनी बारी में, किसी खाली हाइलाइट किए गए छेद को छूकर वहाँ खूँटी लगाएँ; बनने वाले जोड़ आपके लिए बना दिए जाते हैं। स्थिति पंक्ति बताती है कि किसकी बारी है या कौन जीता। फ़ोन, टैबलेट और लैपटॉप पर, दोनों दिशाओं में, पढ़ने योग्य रखें।",
+      "game_ui_rules": "बोर्ड छेदों का जाल है; भरे हुए बिंदु पहले खिलाड़ी की खूँटियाँ हैं, छल्ले दूसरे खिलाड़ी की, और एक रेखा घोड़े की चाल की दूरी पर जुड़ी दो खूँटियों को जोड़ती है। अपनी बारी में, किसी खाली हाइलाइट किए गए छेद को छूकर वहाँ खूँटी लगाएँ; बनने वाले जोड़ आपके लिए बना दिए जाते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Plant pegs a knight's move apart, and mind the crossings.": "खूँटे घोड़े-चाल की दूरी पर गाड़ें, और कटानों का ध्यान रखें।"
@@ -6961,7 +6961,7 @@
       "display_name": "Twixt",
       "short_description": "Twixt: plante pinos numa grelha de 12 por 12 e ligue-os com pontes de salto de cavalo que nunca se podem cruzar, para unir os seus dois lados.",
       "game_logic_rules": "O tabuleiro é uma grelha de 12 por 12 buracos. O primeiro jogador liga as bordas esquerda e direita; o segundo liga as bordas superior e inferior. Na sua vez, coloque um pino da sua cor em qualquer buraco vazio, exceto as duas filas ou colunas de borda que pertencem às bordas do adversário. Sempre que dois dos seus pinos fiquem a um salto de cavalo um do outro, são ligados automaticamente — a menos que a nova ligação cruzasse uma ligação já no tabuleiro, de qualquer cor. O primeiro jogador a unir as suas duas bordas com uma cadeia de pinos ligados vence. Se passarem 80 meios-lances sem ligação, o jogo é empate.",
-      "game_ui_rules": "O tabuleiro é uma grelha de buracos; os pontos cheios são os pinos do primeiro jogador, os anéis os do segundo, e uma linha une dois pinos ligados por um salto de cavalo. Na sua vez, toque num buraco vazio destacado para colocar um pino ali; as ligações que ele formar são desenhadas por si. A linha de status indica de quem é a vez ou quem venceu. Legível em telefones, tablets e laptops, nas duas orientações.",
+      "game_ui_rules": "O tabuleiro é uma grelha de buracos; os pontos cheios são os pinos do primeiro jogador, os anéis os do segundo, e uma linha une dois pinos ligados por um salto de cavalo. Na sua vez, toque num buraco vazio destacado para colocar um pino ali; as ligações que ele formar são desenhadas por si.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Plant pegs a knight's move apart, and mind the crossings.": "Plante pinos a um salto de cavalo, e atenção aos cruzamentos."
@@ -6982,7 +6982,7 @@
       "display_name": "扭连棋",
       "short_description": "扭连棋：在 12×12 网格上放置钉子，用永不交叉的马步桥连接它们，接通你的两边。",
       "game_logic_rules": "棋盘是 12×12 的孔格。第一位玩家连接左、右两边；第二位玩家连接上、下两边。轮到你时，在任意空孔（除对方两条边所在的两行或两列外）放一枚己方钉子。每当你的两枚钉子相距一个马步，它们会自动相连——除非这条新连线会与棋盘上已有的任何连线（无论哪方）交叉。谁先用一串相连的钉子接通自己的两条边，谁获胜。若 80 个半回合过后仍无连接，则平局。",
-      "game_ui_rules": "棋盘是一个孔洞网格;实心点是第一位玩家的钉,圆环是第二位玩家的,相连的线表示以马步相连的两枚钉。轮到你时,点击一个高亮的空孔即可在那里放一枚钉;它形成的连接会自动画出。状态行显示轮到谁或谁获胜。在手机、平板和笔记本上、两种方向都要清晰可读。",
+      "game_ui_rules": "棋盘是一个孔洞网格;实心点是第一位玩家的钉,圆环是第二位玩家的,相连的线表示以马步相连的两枚钉。轮到你时,点击一个高亮的空孔即可在那里放一枚钉;它形成的连接会自动画出。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Plant pegs a knight's move apart, and mind the crossings.": "按马步距离布钉，并留意交叉。"

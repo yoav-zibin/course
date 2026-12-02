@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.",
-  "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
+  "ui_instructions": "Tap one of your pieces, then tap a highlighted square.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.</p>",
     "text": "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw."
@@ -2209,7 +2209,7 @@
       "display_name": "Maharajah and the Sepoys",
       "short_description": "للأبيض مهراجا يتحرك كالوزير أو الحصان. للأسود جيش عادي دون ترقية البيادق. حقق مات للقطعة الملكية المعادية. الجمود أو التكرار أو 160 نقلة تعادل.",
       "game_logic_rules": "للأبيض مهراجا يتحرك كالوزير أو الحصان. للأسود جيش عادي دون ترقية البيادق. حقق مات للقطعة الملكية المعادية. الجمود أو التكرار أو 160 نقلة تعادل.",
-      "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
+      "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز.",
       "tutorial_strings": {
         "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "للأبيض مهراجا يتحرك كالوزير أو الحصان. للأسود جيش عادي دون ترقية البيادق. حقق مات للقطعة الملكية المعادية. الجمود أو التكرار أو 160 نقلة تعادل."
       },
@@ -2233,7 +2233,7 @@
       "display_name": "Maharajah and the Sepoys",
       "short_description": "Weiß hat einen Maharadscha, der wie Dame oder Springer zieht. Schwarz hat die normale Armee ohne Bauernumwandlung. Setze die gegnerische Königsfigur matt. Patt, Wiederholung oder 160 Züge ergeben Remis.",
       "game_logic_rules": "Weiß hat einen Maharadscha, der wie Dame oder Springer zieht. Schwarz hat die normale Armee ohne Bauernumwandlung. Setze die gegnerische Königsfigur matt. Patt, Wiederholung oder 160 Züge ergeben Remis.",
-      "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
+      "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld.",
       "tutorial_strings": {
         "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "Weiß hat einen Maharadscha, der wie Dame oder Springer zieht. Schwarz hat die normale Armee ohne Bauernumwandlung. Setze die gegnerische Königsfigur matt. Patt, Wiederholung oder 160 Züge ergeben Remis."
       },
@@ -2257,7 +2257,7 @@
       "display_name": "Maharajah and the Sepoys",
       "short_description": "Blancas tienen un maharajá que mueve como dama o caballo. Negras tienen el ejército normal sin promoción de peones. Da mate a la pieza real rival. Ahogado, repetición o 160 turnos son tablas.",
       "game_logic_rules": "Blancas tienen un maharajá que mueve como dama o caballo. Negras tienen el ejército normal sin promoción de peones. Da mate a la pieza real rival. Ahogado, repetición o 160 turnos son tablas.",
-      "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
+      "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada.",
       "tutorial_strings": {
         "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "Blancas tienen un maharajá que mueve como dama o caballo. Negras tienen el ejército normal sin promoción de peones. Da mate a la pieza real rival. Ahogado, repetición o 160 turnos son tablas."
       },
@@ -2281,7 +2281,7 @@
       "display_name": "Maharajah and the Sepoys",
       "short_description": "Les blancs ont un maharadjah qui se déplace comme une dame ou un cavalier. Les noirs ont une armée normale sans promotion. Matez la pièce royale adverse. Pat, répétition ou 160 tours donnent la nulle.",
       "game_logic_rules": "Les blancs ont un maharadjah qui se déplace comme une dame ou un cavalier. Les noirs ont une armée normale sans promotion. Matez la pièce royale adverse. Pat, répétition ou 160 tours donnent la nulle.",
-      "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
+      "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance.",
       "tutorial_strings": {
         "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "Les blancs ont un maharadjah qui se déplace comme une dame ou un cavalier. Les noirs ont une armée normale sans promotion. Matez la pièce royale adverse. Pat, répétition ou 160 tours donnent la nulle."
       },
@@ -2305,7 +2305,7 @@
       "display_name": "Maharajah and the Sepoys",
       "short_description": "सफेद के पास एक महाराजा है जो रानी या घोड़े जैसा चलता है। काले के पास सामान्य सेना है, पर प्यादे पदोन्नत नहीं होते। विरोधी शाही मोहरे को मात दें। गतिरोध, दोहराव या 160 चाल पर बराबरी।",
       "game_logic_rules": "सफेद के पास एक महाराजा है जो रानी या घोड़े जैसा चलता है। काले के पास सामान्य सेना है, पर प्यादे पदोन्नत नहीं होते। विरोधी शाही मोहरे को मात दें। गतिरोध, दोहराव या 160 चाल पर बराबरी।",
-      "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
+      "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें।",
       "tutorial_strings": {
         "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "सफेद के पास एक महाराजा है जो रानी या घोड़े जैसा चलता है। काले के पास सामान्य सेना है, पर प्यादे पदोन्नत नहीं होते। विरोधी शाही मोहरे को मात दें। गतिरोध, दोहराव या 160 चाल पर बराबरी।"
       },
@@ -2329,7 +2329,7 @@
       "display_name": "Maharajah and the Sepoys",
       "short_description": "Brancas têm um marajá que move como dama ou cavalo. Pretas têm o exército normal sem promoção de peões. Dá mate à peça real adversária. Afogamento, repetição ou 160 turnos empatam.",
       "game_logic_rules": "Brancas têm um marajá que move como dama ou cavalo. Pretas têm o exército normal sem promoção de peões. Dá mate à peça real adversária. Afogamento, repetição ou 160 turnos empatam.",
-      "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
+      "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada.",
       "tutorial_strings": {
         "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "Brancas têm um marajá que move como dama ou cavalo. Pretas têm o exército normal sem promoção de peões. Dá mate à peça real adversária. Afogamento, repetição ou 160 turnos empatam."
       },
@@ -2353,7 +2353,7 @@
       "display_name": "Maharajah and the Sepoys",
       "short_description": "白方只有一枚大君，可像后或马走。黑方使用普通阵容，兵不能升变。将死对手的王棋获胜。逼和、重复局面或总计 160 步则和棋。",
       "game_logic_rules": "白方只有一枚大君，可像后或马走。黑方使用普通阵容，兵不能升变。将死对手的王棋获胜。逼和、重复局面或总计 160 步则和棋。",
-      "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
+      "game_ui_rules": "点击己方棋子，再点击高亮格。",
       "tutorial_strings": {
         "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "白方只有一枚大君，可像后或马走。黑方使用普通阵容，兵不能升变。将死对手的王棋获胜。逼和、重复局面或总计 160 步则和棋。"
       },

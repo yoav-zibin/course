@@ -9,8 +9,8 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Two players take turns placing their mark on a 4x4 board: the first player is X, the second is O. A move picks one empty cell. The first player to fill a whole row, column, or diagonal with four of their marks wins the pot. If all 16 cells fill with no line of four, the game is a draw and the pot is split between the human players. No leaving or joining mid-match.",
-  "ui_instructions": "The client shows the 4x4 board as a grid of buttons with a title and a status line (whose turn it is, who won, or a draw). A player taps one of their empty cells on their turn to place their mark; cells are disabled when it is not the viewer's turn or the cell is taken. The board is fully visible to both players. Warm paper background, dark text, large tap targets for phones.",
+  "rules": "X plays first. Take turns placing your mark in any empty square. The first player to get four marks in a row, column, or diagonal wins. If all 16 squares fill without a line of four, the game is a draw.",
+  "ui_instructions": "Tap an empty square to place your mark.",
   "tutorial": {
     "text": "Take turns placing your mark. Get four in a row to win.",
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><h1>How to play</h1><p>Place your mark on an empty cell. Four in a row wins.</p>"
@@ -979,8 +979,8 @@
     "es": {
       "display_name": "Tres en raya 4x4",
       "short_description": "El clásico tres en raya en un tablero 4x4: consigue cuatro marcas en línea, columna o diagonal.",
-      "game_logic_rules": "Dos jugadores colocan su marca por turnos en un tablero 4x4: el primero es X y el segundo es O. Un movimiento elige una casilla vacía. El primero que complete una fila, columna o diagonal con cuatro de sus marcas gana el bote. Si las 16 casillas se llenan sin línea de cuatro, es empate y el bote se reparte entre los jugadores humanos. No se puede salir ni entrar a mitad de partida.",
-      "game_ui_rules": "El cliente muestra el tablero 4x4 como una cuadrícula de botones con un título y una línea de estado (de quién es el turno, quién ganó o empate). El jugador toca una de sus casillas vacías en su turno para colocar su marca; las casillas se desactivan cuando no es el turno del espectador o la casilla está ocupada. El tablero es totalmente visible para ambos jugadores. Fondo cálido de papel, texto oscuro, botones grandes para teléfonos.",
+      "game_logic_rules": "X empieza. Colocad por turnos vuestra marca en cualquier casilla vacía. Gana quien primero consiga cuatro marcas en una fila, columna o diagonal. Si se llenan las 16 casillas sin una línea de cuatro, hay empate.",
+      "game_ui_rules": "Toca una casilla vacía para colocar tu marca.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Place your mark on an empty cell. Four in a row wins.": "Coloca tu marca en una casilla vacía. Cuatro en línea gana."
@@ -1004,8 +1004,8 @@
     "fr": {
       "display_name": "Morpion 4x4",
       "short_description": "Le morpion classique sur un plateau 4x4 : alignez quatre de vos marques en ligne, colonne ou diagonale.",
-      "game_logic_rules": "Deux joueurs placent leur marque à tour de rôle sur un plateau 4x4 : le premier joue X, le second O. Un coup choisit une case vide. Le premier qui remplit une ligne, une colonne ou une diagonale avec quatre de ses marques remporte le pot. Si les 16 cases se remplissent sans ligne de quatre, la partie est nulle et le pot est partagé entre les joueurs humains. Ni départ ni arrivée en cours de partie.",
-      "game_ui_rules": "Le client affiche le plateau 4x4 comme une grille de boutons avec un titre et une ligne d'état (à qui le tour, qui a gagné, ou match nul). Le joueur touche une de ses cases vides à son tour pour placer sa marque ; les cases sont désactivées quand ce n'est pas le tour du spectateur ou que la case est prise. Le plateau est entièrement visible par les deux joueurs. Fond papier chaud, texte sombre, grandes cibles tactiles pour téléphones.",
+      "game_logic_rules": "X commence. Placez à tour de rôle votre marque dans une case vide. Le premier à aligner quatre marques sur une ligne, une colonne ou une diagonale gagne. Si les 16 cases se remplissent sans alignement de quatre, la partie est nulle.",
+      "game_ui_rules": "Touchez une case vide pour placer votre marque.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Place your mark on an empty cell. Four in a row wins.": "Placez votre marque sur une case vide. Quatre en ligne gagne."
@@ -1029,8 +1029,8 @@
     "de": {
       "display_name": "Vier gewinnt Reihe 4x4",
       "short_description": "Klassisches Tic-Tac-Toe auf einem 4x4-Brett: vier eigene Zeichen in einer Reihe, Spalte oder Diagonale.",
-      "game_logic_rules": "Zwei Spieler setzen abwechselnd ihr Zeichen auf ein 4x4-Brett: der erste ist X, der zweite O. Ein Zug wählt eine leere Zelle. Wer zuerst eine Reihe, Spalte oder Diagonale mit vier eigenen Zeichen füllt, gewinnt den Pot. Sind alle 16 Zellen voll ohne Viererlinie, ist es ein Unentschieden und der Pot wird zwischen den menschlichen Spielern geteilt. Kein Verlassen oder Beitreten während des Spiels.",
-      "game_ui_rules": "Der Client zeigt das 4x4-Brett als Schaltflächenraster mit Titel und Statuszeile (wer am Zug ist, wer gewonnen hat oder Unentschieden). Ein Spieler tippt in seinem Zug auf eine leere Zelle, um sein Zeichen zu setzen; Zellen sind deaktiviert, wenn der Zuschauer nicht am Zug ist oder die Zelle belegt ist. Das Brett ist für beide Spieler vollständig sichtbar. Warmer Papierhintergrund, dunkler Text, große Tippziele für Telefone.",
+      "game_logic_rules": "X beginnt. Setzt abwechselnd euer Zeichen auf ein leeres Feld. Wer zuerst vier eigene Zeichen in einer Reihe, Spalte oder Diagonale hat, gewinnt. Sind alle 16 Felder voll, ohne dass jemand vier in einer Linie hat, endet die Partie unentschieden.",
+      "game_ui_rules": "Tippe auf ein leeres Feld, um dein Zeichen zu setzen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Place your mark on an empty cell. Four in a row wins.": "Setze dein Zeichen auf eine leere Zelle. Vier in einer Reihe gewinnt."
@@ -1054,8 +1054,8 @@
     "zh": {
       "display_name": "4x4 井字棋",
       "short_description": "经典井字棋，4x4 棋盘：让自己的四个标记连成一行、一列或一条对角线。",
-      "game_logic_rules": "两名玩家轮流在 4x4 棋盘上放置标记：先手为 X，后手为 O。一步选择一个空格。先用自己的四个标记填满整行、整列或对角线的玩家赢得奖池。如果 16 个格子填满仍无人连成四子，则为平局，奖池由人类玩家平分。比赛中途不可离开或加入。",
-      "game_ui_rules": "客户端将 4x4 棋盘显示为按钮网格，带有标题和状态行（轮到谁、谁赢了或平局）。玩家在自己的回合点击一个空格放置标记；不是观看者回合或格子已被占用时，格子不可点击。棋盘对双方完全可见。暖色纸面背景、深色文字、适合手机的大点击区域。",
+      "game_logic_rules": "X先下。双方轮流在任意空格标记自己的符号。先在一行、一列或一条对角线上连成四个符号者获胜。若16格全部填满仍无人连成四个，则为平局。",
+      "game_ui_rules": "点击空格放置自己的符号。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Place your mark on an empty cell. Four in a row wins.": "在空格放置你的标记。连成四子获胜。"
@@ -1079,8 +1079,8 @@
     "hi": {
       "display_name": "टिक-टैक-टो 4x4",
       "short_description": "4x4 बोर्ड पर क्लासिक टिक-टैक-टो: अपनी चार निशानियाँ एक पंक्ति, स्तंभ या विकर्ण में लगाएँ।",
-      "game_logic_rules": "दो खिलाड़ी 4x4 बोर्ड पर बारी-बारी से अपनी निशानी रखते हैं: पहला X है, दूसरा O। एक चाल एक खाली कोष्ठ चुनती है। जो पहले अपनी चार निशानियों से पूरी पंक्ति, स्तंभ या विकर्ण भरता है वह पॉट जीतता है। यदि सभी 16 कोष्ठ भर जाएँ और कोई चार की पंक्ति न बने, तो खेल ड्रॉ है और पॉट मानव खिलाड़ियों में बँटता है। मैच के बीच में छोड़ना या जुड़ना नहीं है।",
-      "game_ui_rules": "क्लाइंट 4x4 बोर्ड को शीर्षक और स्थिति पंक्ति (किसकी बारी है, कौन जीता, या ड्रॉ) के साथ बटनों के ग्रिड के रूप में दिखाता है। खिलाड़ी अपनी बारी में खाली कोष्ठ पर टैप करके अपनी निशानी रखता है; जब दर्शक की बारी न हो या कोष्ठ भरा हो तो कोष्ठ अक्षम रहते हैं। बोर्ड दोनों खिलाड़ियों को पूरी तरह दिखता है। गर्म कागज़ी पृष्ठभूमि, गहरा पाठ, फ़ोन के लिए बड़े टैप लक्ष्य।",
+      "game_logic_rules": "X पहले खेलता है। बारी-बारी से किसी खाली खाने में अपना निशान लगाएँ। पंक्ति, स्तंभ या विकर्ण में पहले चार निशान लगाने वाला जीतता है। चार निशानों की रेखा बने बिना सभी 16 खाने भर जाएँ तो खेल ड्रॉ है।",
+      "game_ui_rules": "अपना निशान लगाने के लिए खाली खाने पर टैप करें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Place your mark on an empty cell. Four in a row wins.": "खाली कोष्ठ पर अपनी निशानी रखें। चार की पंक्ति जीतती है।"
@@ -1104,8 +1104,8 @@
     "pt": {
       "display_name": "Jogo da velha 4x4",
       "short_description": "O clássico jogo da velha num tabuleiro 4x4: faça quatro das suas marcas numa linha, coluna ou diagonal.",
-      "game_logic_rules": "Dois jogadores colocam a sua marca à vez num tabuleiro 4x4: o primeiro é X, o segundo é O. Uma jogada escolhe uma casa vazia. O primeiro a preencher uma linha, coluna ou diagonal inteira com quatro das suas marcas ganha o pote. Se as 16 casas encherem sem linha de quatro, é empate e o pote é dividido entre os jogadores humanos. Sem sair nem entrar a meio da partida.",
-      "game_ui_rules": "O cliente mostra o tabuleiro 4x4 como uma grelha de botões com um título e uma linha de estado (de quem é a vez, quem ganhou, ou empate). O jogador toca numa das suas casas vazias na sua vez para colocar a marca; as casas ficam desativadas quando não é a vez do espetador ou a casa está ocupada. O tabuleiro é totalmente visível para ambos os jogadores. Fundo de papel quente, texto escuro, alvos de toque grandes para telemóveis.",
+      "game_logic_rules": "X começa. Coloquem alternadamente a vossa marca em qualquer casa vazia. Ganha quem primeiro alinhar quatro marcas numa linha, coluna ou diagonal. Se as 16 casas ficarem cheias sem um alinhamento de quatro, há empate.",
+      "game_ui_rules": "Toque numa casa vazia para colocar a sua marca.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Place your mark on an empty cell. Four in a row wins.": "Coloque a sua marca numa casa vazia. Quatro em linha vence."
@@ -1129,8 +1129,8 @@
     "ar": {
       "display_name": "إكس أو 4x4",
       "short_description": "لعبة إكس أو الكلاسيكية على لوحة 4x4: ضع أربعًا من علاماتك في صف أو عمود أو قطر.",
-      "game_logic_rules": "يتناوب لاعبان على وضع علامتهما على لوحة 4x4: الأول X والثاني O. تختار الحركة خلية فارغة. أول من يملأ صفًا أو عمودًا أو قطرًا كاملًا بأربع من علاماته يفوز بالجائزة. إذا امتلأت الخلايا الست عشرة دون خط من أربع، فالنتيجة تعادل وتُقسم الجائزة بين اللاعبين البشريين. لا مغادرة ولا انضمام في منتصف المباراة.",
-      "game_ui_rules": "يعرض العميل لوحة 4x4 كشبكة من الأزرار مع عنوان وسطر حالة (دور من، من فاز، أو تعادل). ينقر اللاعب على إحدى خلاياه الفارغة في دوره لوضع علامته؛ تُعطَّل الخلايا عندما لا يكون دور المشاهد أو عندما تكون الخلية مشغولة. اللوحة مرئية بالكامل لكلا اللاعبين. خلفية ورقية دافئة ونص داكن وأهداف نقر كبيرة للهواتف.",
+      "game_logic_rules": "يبدأ X. تناوبا وضع علامتيكما في أي مربع فارغ. يفوز أول من يضع أربع علامات في صف أو عمود أو قطر. إذا امتلأت المربعات الـ16 دون خط من أربع علامات، تنتهي اللعبة بالتعادل.",
+      "game_ui_rules": "اضغط على مربع فارغ لوضع علامتك.",
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
         "Place your mark on an empty cell. Four in a row wins.": "ضع علامتك على خلية فارغة. أربع في صف يفوز."

@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Partners sit opposite: the teams are seats 0 and 2 against seats 1 and 3. The trumps, high to low, are the four Obers (queens), the four Unters (jacks), then hearts running ace, ten, king, nine, eight, seven; other suits run ace, ten, king, nine, eight, seven. Obers, Unters and hearts all count as trump when following suit. Card points: ace 11, ten 10, king 4, Ober 3, Unter 2. Eight tricks are played; the side with more of the 120 points wins, and 60-all is a draw.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Count the Obers and Unters first: they outrank every heart.</p>",
     "text": "Count the Obers and Unters first: they outrank every heart."
@@ -2043,7 +2043,7 @@
       "display_name": "شافكوف",
       "short_description": "شافكوف هي لعبة بافاريا المحبوبة لأربعة لاعبين، حيث كل أوبر وأونتر حكم فوق القلوب.",
       "game_logic_rules": "يجلس الشريكان متقابلين: الفريقان هما المقعدان 0+2 ضد 1+3. الأحكام من الأعلى إلى الأدنى هي الأوبرات الأربع (الملكات)، ثم الأونترات الأربع (الأولاد)، ثم القلوب من الآس نزولًا؛ والألوان الأخرى تسير آس، عشرة، ملك، تسعة، ثمانية، سبعة. الأوبر والأونتر والقلوب كلها تُعدّ حكمًا عند اتباع اللون. النقاط: الآس 11، العشرة 10، الملك 4، الأوبر 3، الأونتر 2. تُلعب ثماني أكلات؛ والجانب صاحب النقاط الأكثر من 120 يفوز، و60 مقابل 60 تعادل.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "عدّ الأوبرات والأونترات أولًا: فهي تفوق كل القلوب.",
         "How to play": "كيفية اللعب"
@@ -2072,7 +2072,7 @@
       "display_name": "Schafkopf",
       "short_description": "Schafkopf ist das beliebte bayerische Spiel zu viert, bei dem jeder Ober und Unter ein Trumpf über den Herzen ist.",
       "game_logic_rules": "Partner sitzen gegenüber: Die Teams sind die Sitze 0+2 gegen 1+3. Die Trümpfe von hoch nach niedrig sind die vier Ober, die vier Unter, dann Herz vom Ass abwärts; andere Farben laufen Ass, Zehn, König, Neun, Acht, Sieben. Ober, Unter und Herz zählen beim Bedienen als Trumpf. Punkte: Ass 11, Zehn 10, König 4, Ober 3, Unter 2. Acht Stiche werden gespielt; die Seite mit mehr von den 120 Punkten gewinnt, und 60 zu 60 ist unentschieden.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "Zähle zuerst die Ober und Unter: Sie schlagen jedes Herz.",
         "How to play": "So wird gespielt"
@@ -2101,7 +2101,7 @@
       "display_name": "Schafkopf",
       "short_description": "Schafkopf es el querido juego bávaro de cuatro jugadores, donde cada Ober y Unter es un triunfo por encima de los corazones.",
       "game_logic_rules": "Las parejas se sientan enfrente: los equipos son los asientos 0+2 contra 1+3. Los triunfos, de mayor a menor, son los cuatro Ober (reinas), los cuatro Unter (jotas) y luego corazones desde el as; los demás palos van as, diez, rey, nueve, ocho, siete. Ober, Unter y corazones cuentan como triunfo al seguir el palo. Puntos: as 11, diez 10, rey 4, Ober 3, Unter 2. Se juegan ocho bazas; el bando con más de los 120 puntos gana, y 60 a 60 es empate.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "Cuenta primero los Ober y los Unter: superan a todos los corazones.",
         "How to play": "Cómo jugar"
@@ -2130,7 +2130,7 @@
       "display_name": "Schafkopf",
       "short_description": "Schafkopf est le jeu bavarois adoré à quatre joueurs, où chaque Ober et Unter est un atout au-dessus des cœurs.",
       "game_logic_rules": "Les partenaires se font face : les équipes sont les sièges 0+2 contre 1+3. Les atouts, du plus fort au plus faible, sont les quatre Ober (dames), les quatre Unter (valets), puis les cœurs de l'as vers le bas ; les autres couleurs vont as, dix, roi, neuf, huit, sept. Les Ober, les Unter et les cœurs comptent comme atout pour fournir. Points : as 11, dix 10, roi 4, Ober 3, Unter 2. Huit levées sont jouées ; le camp avec le plus des 120 points gagne, et 60 partout est une partie nulle.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "Comptez d'abord les Ober et les Unter : ils battent tous les cœurs.",
         "How to play": "Comment jouer"
@@ -2159,7 +2159,7 @@
       "display_name": "शाफ़कॉफ़",
       "short_description": "शाफ़कॉफ़ बवेरिया का प्रिय चार-खिलाड़ी खेल है, जहाँ हर ओबर और उन्टर दिलों के ऊपर का तुरुप है।",
       "game_logic_rules": "साझेदार आमने-सामने बैठते हैं: टीम सीट 0+2 बनाम 1+3 हैं। तुरुप, बड़े से छोटे, चार ओबर (रानियाँ), चार उन्टर (गुलाम), फिर दिल A से नीचे; अन्य रंग A, 10, राजा, 9, 8, 7 चलते हैं। रंग का अनुसरण करते समय ओबर, उन्टर और दिल सभी तुरुप माने जाते हैं। अंक: A 11, 10 10, राजा 4, ओबर 3, उन्टर 2। आठ चालें खेली जाती हैं; 120 अंकों में से अधिक वाला दल जीतता है, और 60-60 ड्रॉ है।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "पहले ओबर और उन्टर गिनें: वे हर दिल से बड़े हैं।",
         "How to play": "कैसे खेलें"
@@ -2188,7 +2188,7 @@
       "display_name": "Schafkopf",
       "short_description": "Schafkopf é o adorado jogo bávaro para quatro jogadores, onde cada Ober e Unter é um trunfo acima das copas.",
       "game_logic_rules": "Os parceiros sentam-se em frente: as equipas são os lugares 0+2 contra 1+3. Os trunfos, do maior ao menor, são os quatro Ober (damas), os quatro Unter (valetes) e depois copas do ás para baixo; os outros naipes vão ás, dez, rei, nove, oito, sete. Ober, Unter e copas contam como trunfo ao seguir o naipe. Pontos: ás 11, dez 10, rei 4, Ober 3, Unter 2. Jogam-se oito vazas; o lado com mais dos 120 pontos vence, e 60 a 60 é empate.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "Conte primeiro os Ober e os Unter: eles superam todas as copas.",
         "How to play": "Como jogar"
@@ -2217,7 +2217,7 @@
       "display_name": "羊头牌",
       "short_description": "羊头牌是巴伐利亚深受喜爱的四人游戏,每张 Ober 和 Unter 都是高于红桃的主牌。",
       "game_logic_rules": "搭档对面而坐:队伍为 0 号与 2 号座对 1 号与 3 号座。主牌从大到小为四张 Ober(王后)、四张 Unter(杰克),然后是红桃从 A 往下;其他花色为 A、10、K、9、8、7。跟牌时 Ober、Unter 和红桃都算主牌。牌面分:A 11 分,10 10 分,K 4 分,Ober 3 分,Unter 2 分。共打八墩;120 分中得分多的一方获胜,60 比 60 为平局。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "先数 Ober 和 Unter:它们大过每一张红桃。",
         "How to play": "玩法"

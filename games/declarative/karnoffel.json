@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.</p>",
     "text": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins."
@@ -1713,7 +1713,7 @@
       "display_name": "Karnöffel",
       "short_description": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
       "game_logic_rules": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins."
       },
@@ -1739,7 +1739,7 @@
       "display_name": "Karnöffel",
       "short_description": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
       "game_logic_rules": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins."
       },
@@ -1765,7 +1765,7 @@
       "display_name": "Karnöffel",
       "short_description": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
       "game_logic_rules": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins."
       },
@@ -1791,7 +1791,7 @@
       "display_name": "Karnöffel",
       "short_description": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
       "game_logic_rules": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins."
       },
@@ -1817,7 +1817,7 @@
       "display_name": "Karnöffel",
       "short_description": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
       "game_logic_rules": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins."
       },
@@ -1843,7 +1843,7 @@
       "display_name": "Karnöffel",
       "short_description": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
       "game_logic_rules": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins."
       },
@@ -1869,7 +1869,7 @@
       "display_name": "Karnöffel",
       "short_description": "对座搭档。最低明牌决定特选花色。该花色的 J 最大，7 仅领出时有效且不能首墩领出。可以不跟花色。先赢三墩获胜。",
       "game_logic_rules": "对座搭档。最低明牌决定特选花色。该花色的 J 最大，7 仅领出时有效且不能首墩领出。可以不跟花色。先赢三墩获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.": "对座搭档。最低明牌决定特选花色。该花色的 J 最大，7 仅领出时有效且不能首墩领出。可以不跟花色。先赢三墩获胜。"
       },

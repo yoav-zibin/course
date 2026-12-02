@@ -12,10 +12,10 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "2 to 4 players. The map has 8 regions worth 1 to 3 stars each. Each player has 6 units in reserve. On your turn you do one action: place a unit on an empty region or one you own; attack an adjacent enemy region from one of your regions holding at least 2 units (the attackers are all units but one; each side adds a die roll and the defender gets +1; the winner holds the region, the loser is left with one unit less); or pass. Each player takes 8 actions. Score is 2 points per star of each region you hold plus its units. The highest score wins; ties share the win.",
-  "ui_instructions": "A single responsive page that works in portrait and landscape on phones, tablets and laptops. A title and a status line at the top say whose turn it is and what to do. The board, cards, dice and other game parts are shown as panels made of large tiles; hidden information is shown as a question mark and each player only ever sees their own secrets. When it is your turn every legal move is either a highlighted tile you can tap or a button in the actions area, so you can only choose legal moves. A side list shows every player with their score, and the player to move is underlined. All tap targets are at least 30 by 30 CSS pixels, text is high contrast, and nothing relies on colour alone because every tile also carries text.",
+  "ui_instructions": "2 to 4 players. The map has 8 regions worth 1 to 3 stars each. Each player has 6 units in reserve. On your turn you do one action: place a unit on an empty region or one you own; attack an adjacent enemy region from one of your regions holding at least 2 units (the attackers are all units but one; each side adds a die roll and the defender gets +1; the winner holds the region, the loser is left with one unit less); or pass. Each player takes 8 actions. Score is 2 points per star of each region you hold plus its units. The highest score wins; ties share the win.",
   "tutorial": {
-    "html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{font-family:Inter,system-ui,sans-serif;margin:0;padding:16px;background:#f3f6f9;color:#16202a;line-height:1.5;max-width:640px}h1{font-size:22px}p{font-size:16px}</style></head><body><h1>How to play</h1><p>A simplified area-control version of Here I Stand: place units, attack neighbouring regions and hold the most valuable map.</p><p>When it is your turn, tap a highlighted item or one of the buttons to make your move.</p><p>The match ends automatically and the winner is shown at the top.</p></body></html>",
-    "text": "A simplified area-control version of Here I Stand: place units, attack neighbouring regions and hold the most valuable map. When it is your turn, tap a highlighted item or one of the buttons to make your move. The match ends automatically and the winner is shown at the top."
+    "text": "A simplified area-control version of Here I Stand: place units, attack neighbouring regions and hold the most valuable map.",
+    "html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{font-family:Inter,system-ui,sans-serif;margin:0;padding:16px;background:#f3f6f9;color:#16202a;line-height:1.5;max-width:640px}h1{font-size:22px}p{font-size:16px}</style></head><body><h1>How to play</h1><p>A simplified area-control version of Here I Stand: place units, attack neighbouring regions and hold the most valuable map.</p></body></html>"
   },
   "images": [
     {
@@ -2599,12 +2599,10 @@
       "display_name": "Here I Stand",
       "short_description": "نسخة مبسطة للتحكم في المناطق من Here I Stand: ضع الوحدات وهاجم المناطق المجاورة واحتفظ بأغنى خريطة.",
       "game_logic_rules": "2 to 4 لاعبين. للخريطة 8 مناطق قيمة كل منها من 1 إلى 3 نجوم. لكل لاعب 6 وحدات احتياطية. في دورك تنفذ إجراءً واحدًا: وضع وحدة في منطقة فارغة أو منطقتك؛ أو مهاجمة منطقة معادية مجاورة من إحدى مناطقك التي فيها وحدتان على الأقل (تهاجم كل الوحدات إلا واحدة؛ يضيف كل طرف رمية نرد ويحصل المدافع على +1؛ يحتفظ الفائز بالمنطقة ويخسر الخاسر وحدة)؛ أو التخطي. ينفذ كل لاعب 8 إجراءات. النتيجة هي نقطتان لكل نجمة من كل منطقة تحتفظ بها مضافًا إليها وحداتها. تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز.",
-      "game_ui_rules": "صفحة واحدة متجاوبة تعمل في الوضعين الرأسي والأفقي على الهواتف والأجهزة اللوحية والحواسيب المحمولة. يوضح العنوان وسطر الحالة في الأعلى صاحب الدور وما يجب فعله. تُعرض اللوحة والبطاقات والنرد وبقية أجزاء اللعبة في لوحات من بلاطات كبيرة؛ وتظهر المعلومات المخفية كعلامة استفهام، ولا يرى كل لاعب إلا أسراره. عندما يحين دورك تكون كل حركة قانونية إما بلاطة محددة يمكنك لمسها أو زرًا في منطقة الإجراءات، لذا لا يمكنك اختيار إلا الحركات القانونية. تعرض قائمة جانبية كل لاعب مع نتيجته وتضع خطًا تحت اللاعب صاحب الدور. جميع مناطق اللمس لا تقل عن 30 × 30 بكسل CSS، والنص عالي التباين، ولا شيء يعتمد على اللون وحده لأن كل بلاطة تحمل نصًا أيضًا.",
+      "game_ui_rules": "2 to 4 لاعبين. للخريطة 8 مناطق قيمة كل منها من 1 إلى 3 نجوم. لكل لاعب 6 وحدات احتياطية. في دورك تنفذ إجراءً واحدًا: وضع وحدة في منطقة فارغة أو منطقتك؛ أو مهاجمة منطقة معادية مجاورة من إحدى مناطقك التي فيها وحدتان على الأقل (تهاجم كل الوحدات إلا واحدة؛ يضيف كل طرف رمية نرد ويحصل المدافع على +1؛ يحتفظ الفائز بالمنطقة ويخسر الخاسر وحدة)؛ أو التخطي. ينفذ كل لاعب 8 إجراءات. النتيجة هي نقطتان لكل نجمة من كل منطقة تحتفظ بها مضافًا إليها وحداتها. تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز.",
       "tutorial_strings": {
         "A simplified area-control version of Here I Stand: place units, attack neighbouring regions and hold the most valuable map.": "نسخة مبسطة للتحكم في المناطق من Here I Stand: ضع الوحدات وهاجم المناطق المجاورة واحتفظ بأغنى خريطة.",
-        "How to play": "كيفية اللعب",
-        "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "How to play": "كيفية اللعب"
       },
       "client_strings": {
         "map_title": "الخريطة: ضع أو هاجم",
@@ -2636,12 +2634,10 @@
       "display_name": "Here I Stand",
       "short_description": "Eine vereinfachte Gebietskontroll-Version von Here I Stand: Setze Einheiten, greife Nachbargebiete an und halte die wertvollste Karte.",
       "game_logic_rules": "2 to 4 Spieler. Die Karte hat 8 Gebiete im Wert von je 1 bis 3 Sternen. Jeder Spieler hat 6 Einheiten in Reserve. Wer am Zug ist, führt eine Aktion aus: eine Einheit auf ein leeres oder eigenes Gebiet setzen; ein angrenzendes feindliches Gebiet von einem eigenen Gebiet mit mindestens 2 Einheiten angreifen (angreifen alle Einheiten bis auf eine; jede Seite addiert einen Würfelwurf, der Verteidiger erhält +1; der Sieger hält das Gebiet, dem Verlierer bleibt eine Einheit weniger); oder passen. Jeder Spieler führt 8 Aktionen aus. Die Punktzahl ist 2 Punkte pro Stern jedes gehaltenen Gebiets plus dessen Einheiten. Die höchste Punktzahl gewinnt; bei Gleichstand teilen sich die Spieler den Sieg.",
-      "game_ui_rules": "Eine einzige anpassbare Seite, die im Hoch- und Querformat auf Handy, Tablet und Laptop funktioniert. Ein Titel und eine Statuszeile oben zeigen, wer am Zug ist und was zu tun ist. Spielfeld, Karten, Würfel und andere Spielteile erscheinen als Bereiche aus großen Kacheln; verdeckte Informationen werden als Fragezeichen gezeigt, und jeder Spieler sieht nur seine eigenen Geheimnisse. Bist du am Zug, ist jeder erlaubte Zug entweder eine markierte Kachel zum Antippen oder eine Taste im Aktionsbereich, sodass du nur erlaubte Züge wählen kannst. Eine seitliche Liste zeigt jeden Spieler mit seiner Punktzahl und unterstreicht den, der am Zug ist. Alle Tippflächen sind mindestens 30 mal 30 CSS-Pixel groß, der Text hat hohen Kontrast, und nichts hängt allein von der Farbe ab, weil jede Kachel auch Text trägt.",
+      "game_ui_rules": "2 to 4 Spieler. Die Karte hat 8 Gebiete im Wert von je 1 bis 3 Sternen. Jeder Spieler hat 6 Einheiten in Reserve. Wer am Zug ist, führt eine Aktion aus: eine Einheit auf ein leeres oder eigenes Gebiet setzen; ein angrenzendes feindliches Gebiet von einem eigenen Gebiet mit mindestens 2 Einheiten angreifen (angreifen alle Einheiten bis auf eine; jede Seite addiert einen Würfelwurf, der Verteidiger erhält +1; der Sieger hält das Gebiet, dem Verlierer bleibt eine Einheit weniger); oder passen. Jeder Spieler führt 8 Aktionen aus. Die Punktzahl ist 2 Punkte pro Stern jedes gehaltenen Gebiets plus dessen Einheiten. Die höchste Punktzahl gewinnt; bei Gleichstand teilen sich die Spieler den Sieg.",
       "tutorial_strings": {
         "A simplified area-control version of Here I Stand: place units, attack neighbouring regions and hold the most valuable map.": "Eine vereinfachte Gebietskontroll-Version von Here I Stand: Setze Einheiten, greife Nachbargebiete an und halte die wertvollste Karte.",
-        "How to play": "So wird gespielt",
-        "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "How to play": "So wird gespielt"
       },
       "client_strings": {
         "map_title": "Karte: setzen oder angreifen",
@@ -2673,12 +2669,10 @@
       "display_name": "Here I Stand",
       "short_description": "Una versión simplificada de control de territorios de Here I Stand: coloca unidades, ataca regiones vecinas y domina el mapa más valioso.",
       "game_logic_rules": "2 to 4 jugadores. El mapa tiene 8 regiones que valen de 1 a 3 estrellas cada una. Cada jugador tiene 6 unidades en reserva. En tu turno haces una acción: colocar una unidad en una región vacía o tuya; atacar una región enemiga adyacente desde una región tuya con al menos 2 unidades (atacan todas menos una; cada bando suma una tirada de dado y el defensor recibe +1; el ganador conserva la región y el perdedor se queda con una unidad menos); o pasar. Cada jugador hace 8 acciones. La puntuación es 2 puntos por estrella de cada región que tengas más sus unidades. Gana la puntuación más alta; los empates comparten la victoria.",
-      "game_ui_rules": "Una única página adaptable que funciona en vertical y horizontal en móviles, tabletas y portátiles. Un título y una línea de estado arriba indican de quién es el turno y qué hacer. El tablero, las cartas, los dados y demás elementos se muestran como paneles de fichas grandes; la información oculta aparece como un signo de interrogación y cada jugador solo ve sus propios secretos. En tu turno, cada jugada legal es una ficha resaltada que puedes tocar o un botón en la zona de acciones, de modo que solo puedes elegir jugadas legales. Una lista lateral muestra a cada jugador con su puntuación y subraya al que le toca. Todos los elementos táctiles miden al menos 30 por 30 píxeles CSS, el texto tiene alto contraste y nada depende solo del color porque cada ficha lleva también texto.",
+      "game_ui_rules": "2 to 4 jugadores. El mapa tiene 8 regiones que valen de 1 a 3 estrellas cada una. Cada jugador tiene 6 unidades en reserva. En tu turno haces una acción: colocar una unidad en una región vacía o tuya; atacar una región enemiga adyacente desde una región tuya con al menos 2 unidades (atacan todas menos una; cada bando suma una tirada de dado y el defensor recibe +1; el ganador conserva la región y el perdedor se queda con una unidad menos); o pasar. Cada jugador hace 8 acciones. La puntuación es 2 puntos por estrella de cada región que tengas más sus unidades. Gana la puntuación más alta; los empates comparten la victoria.",
       "tutorial_strings": {
         "A simplified area-control version of Here I Stand: place units, attack neighbouring regions and hold the most valuable map.": "Una versión simplificada de control de territorios de Here I Stand: coloca unidades, ataca regiones vecinas y domina el mapa más valioso.",
-        "How to play": "Cómo jugar",
-        "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "How to play": "Cómo jugar"
       },
       "client_strings": {
         "map_title": "Mapa: coloca o ataca",
@@ -2710,12 +2704,10 @@
       "display_name": "Here I Stand",
       "short_description": "Une version simplifiée de Here I Stand centrée sur le contrôle de territoires : placez des unités, attaquez les régions voisines et tenez la carte la plus précieuse.",
       "game_logic_rules": "2 to 4 joueurs. La carte compte 8 régions valant de 1 à 3 étoiles chacune. Chaque joueur a 6 unités en réserve. À votre tour, vous faites une action : placer une unité sur une région vide ou à vous ; attaquer une région ennemie adjacente depuis une de vos régions contenant au moins 2 unités (les attaquants sont toutes les unités sauf une ; chaque camp ajoute un jet de dé et le défenseur a +1 ; le vainqueur tient la région, le perdant perd une unité) ; ou passer. Chaque joueur fait 8 actions. Le score est de 2 points par étoile de chaque région que vous tenez plus ses unités. Le meilleur score gagne ; les égalités partagent la victoire.",
-      "game_ui_rules": "Une seule page adaptative qui fonctionne en portrait et en paysage sur téléphone, tablette et ordinateur. Un titre et une ligne d'état en haut indiquent à qui c'est le tour et ce qu'il faut faire. Le plateau, les cartes, les dés et les autres éléments sont présentés dans des panneaux de grandes tuiles ; les informations cachées apparaissent sous forme de point d'interrogation et chaque joueur ne voit que ses propres secrets. À votre tour, chaque coup légal est une tuile en surbrillance à toucher ou un bouton dans la zone d'actions, vous ne pouvez donc choisir que des coups légaux. Une liste latérale montre chaque joueur avec son score et souligne celui qui joue. Toutes les zones tactiles font au moins 30 sur 30 pixels CSS, le texte est très contrasté et rien ne repose sur la seule couleur, car chaque tuile porte aussi du texte.",
+      "game_ui_rules": "2 to 4 joueurs. La carte compte 8 régions valant de 1 à 3 étoiles chacune. Chaque joueur a 6 unités en réserve. À votre tour, vous faites une action : placer une unité sur une région vide ou à vous ; attaquer une région ennemie adjacente depuis une de vos régions contenant au moins 2 unités (les attaquants sont toutes les unités sauf une ; chaque camp ajoute un jet de dé et le défenseur a +1 ; le vainqueur tient la région, le perdant perd une unité) ; ou passer. Chaque joueur fait 8 actions. Le score est de 2 points par étoile de chaque région que vous tenez plus ses unités. Le meilleur score gagne ; les égalités partagent la victoire.",
       "tutorial_strings": {
         "A simplified area-control version of Here I Stand: place units, attack neighbouring regions and hold the most valuable map.": "Une version simplifiée de Here I Stand centrée sur le contrôle de territoires : placez des unités, attaquez les régions voisines et tenez la carte la plus précieuse.",
-        "How to play": "Comment jouer",
-        "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "How to play": "Comment jouer"
       },
       "client_strings": {
         "map_title": "Carte : placez ou attaquez",
@@ -2747,12 +2739,10 @@
       "display_name": "Here I Stand",
       "short_description": "Here I Stand का सरल क्षेत्र-नियंत्रण संस्करण: इकाइयाँ रखें, पड़ोसी क्षेत्रों पर हमला करें और सबसे क़ीमती नक़्शे पर क़ब्ज़ा रखें।",
       "game_logic_rules": "2 to 4 खिलाड़ी। नक़्शे में 8 क्षेत्र हैं जिनमें हर एक की क़ीमत 1 से 3 सितारे है। हर खिलाड़ी के पास 6 इकाइयाँ आरक्षित हैं। अपनी बारी पर आप एक कार्रवाई करते हैं: ख़ाली या अपने क्षेत्र में एक इकाई रखें; कम से कम 2 इकाइयों वाले अपने क्षेत्र से पास के दुश्मन क्षेत्र पर हमला करें (एक को छोड़कर सब हमला करती हैं; दोनों पक्ष पासे का एक अंक जोड़ते हैं और रक्षक को +1 मिलता है; विजेता क्षेत्र रखता है, हारने वाले की एक इकाई कम हो जाती है); या पास करें। हर खिलाड़ी 8 कार्रवाइयाँ करता है। स्कोर हर क़ब्ज़े वाले क्षेत्र के हर सितारे पर 2 अंक और उसकी इकाइयाँ हैं। सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है।",
-      "game_ui_rules": "एक अनुकूलनशील पेज जो फ़ोन, टैबलेट और लैपटॉप पर खड़ी और आड़ी दोनों स्क्रीन में काम करता है। ऊपर का शीर्षक और स्थिति पंक्ति बताती है कि किसकी बारी है और क्या करना है। बोर्ड, पत्ते, पासे और खेल के दूसरे हिस्से बड़े टाइलों वाले पैनलों में दिखते हैं; छिपी जानकारी प्रश्नचिह्न के रूप में दिखती है और हर खिलाड़ी सिर्फ़ अपने रहस्य देखता है। आपकी बारी पर हर मान्य चाल या तो छूने योग्य चमकता टाइल है या कार्रवाई वाले क्षेत्र का एक बटन, इसलिए आप सिर्फ़ मान्य चालें चुन सकते हैं। साइड की सूची हर खिलाड़ी को उसके अंकों के साथ दिखाती है और जिसकी बारी है उसे रेखांकित करती है। सभी छूने योग्य जगहें कम से कम 30 गुणा 30 CSS पिक्सेल की हैं, पाठ का कंट्रास्ट ऊँचा है और कुछ भी सिर्फ़ रंग पर निर्भर नहीं है क्योंकि हर टाइल पर पाठ भी है।",
+      "game_ui_rules": "2 to 4 खिलाड़ी। नक़्शे में 8 क्षेत्र हैं जिनमें हर एक की क़ीमत 1 से 3 सितारे है। हर खिलाड़ी के पास 6 इकाइयाँ आरक्षित हैं। अपनी बारी पर आप एक कार्रवाई करते हैं: ख़ाली या अपने क्षेत्र में एक इकाई रखें; कम से कम 2 इकाइयों वाले अपने क्षेत्र से पास के दुश्मन क्षेत्र पर हमला करें (एक को छोड़कर सब हमला करती हैं; दोनों पक्ष पासे का एक अंक जोड़ते हैं और रक्षक को +1 मिलता है; विजेता क्षेत्र रखता है, हारने वाले की एक इकाई कम हो जाती है); या पास करें। हर खिलाड़ी 8 कार्रवाइयाँ करता है। स्कोर हर क़ब्ज़े वाले क्षेत्र के हर सितारे पर 2 अंक और उसकी इकाइयाँ हैं। सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है।",
       "tutorial_strings": {
         "A simplified area-control version of Here I Stand: place units, attack neighbouring regions and hold the most valuable map.": "Here I Stand का सरल क्षेत्र-नियंत्रण संस्करण: इकाइयाँ रखें, पड़ोसी क्षेत्रों पर हमला करें और सबसे क़ीमती नक़्शे पर क़ब्ज़ा रखें।",
-        "How to play": "कैसे खेलें",
-        "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "How to play": "कैसे खेलें"
       },
       "client_strings": {
         "map_title": "नक़्शा: रखें या हमला करें",
@@ -2784,12 +2774,10 @@
       "display_name": "Here I Stand",
       "short_description": "Uma versão simplificada de controlo de territórios de Here I Stand: coloque unidades, ataque regiões vizinhas e domine o mapa mais valioso.",
       "game_logic_rules": "2 to 4 jogadores. O mapa tem 8 regiões que valem de 1 a 3 estrelas cada. Cada jogador tem 6 unidades em reserva. Na sua vez faz uma ação: colocar uma unidade numa região vazia ou sua; atacar uma região inimiga adjacente a partir de uma região sua com pelo menos 2 unidades (atacam todas menos uma; cada lado soma um lançamento de dado e o defensor recebe +1; o vencedor fica com a região e o perdedor fica com menos uma unidade); ou passar. Cada jogador faz 8 ações. A pontuação é 2 pontos por estrela de cada região que tenha mais as suas unidades. Ganha a pontuação mais alta; os empates partilham a vitória.",
-      "game_ui_rules": "Uma única página adaptável que funciona na vertical e na horizontal em telemóveis, tablets e portáteis. Um título e uma linha de estado no topo dizem de quem é a vez e o que fazer. O tabuleiro, as cartas, os dados e outras peças aparecem como painéis de peças grandes; a informação oculta surge como um ponto de interrogação e cada jogador só vê os seus próprios segredos. Na sua vez, cada jogada legal é uma peça destacada em que pode tocar ou um botão na área de ações, por isso só pode escolher jogadas legais. Uma lista lateral mostra cada jogador com a sua pontuação e sublinha quem joga. Todas as áreas tocáveis têm pelo menos 30 por 30 píxeis CSS, o texto tem alto contraste e nada depende só da cor, porque cada peça também tem texto.",
+      "game_ui_rules": "2 to 4 jogadores. O mapa tem 8 regiões que valem de 1 a 3 estrelas cada. Cada jogador tem 6 unidades em reserva. Na sua vez faz uma ação: colocar uma unidade numa região vazia ou sua; atacar uma região inimiga adjacente a partir de uma região sua com pelo menos 2 unidades (atacam todas menos uma; cada lado soma um lançamento de dado e o defensor recebe +1; o vencedor fica com a região e o perdedor fica com menos uma unidade); ou passar. Cada jogador faz 8 ações. A pontuação é 2 pontos por estrela de cada região que tenha mais as suas unidades. Ganha a pontuação mais alta; os empates partilham a vitória.",
       "tutorial_strings": {
         "A simplified area-control version of Here I Stand: place units, attack neighbouring regions and hold the most valuable map.": "Uma versão simplificada de controlo de territórios de Here I Stand: coloque unidades, ataque regiões vizinhas e domine o mapa mais valioso.",
-        "How to play": "Como jogar",
-        "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "How to play": "Como jogar"
       },
       "client_strings": {
         "map_title": "Mapa: coloque ou ataque",
@@ -2821,12 +2809,10 @@
       "display_name": "Here I Stand",
       "short_description": "Here I Stand的简化区域控制版：放置单位、进攻相邻区域，占据最有价值的地图。",
       "game_logic_rules": "2 to 4名玩家。地图有8个区域，每个价值1到3颗星。每位玩家有6个预备单位。轮到你时执行一个行动：在空区域或自己的区域放置一个单位；从至少有2个单位的己方区域进攻相邻的敌方区域（除一个外全部单位进攻；双方各加一次骰点，防守方+1；胜者占据该区域，败者少一个单位）；或跳过。每位玩家进行8次行动。得分为每个所占区域每颗星2分，再加上该区域的单位数。得分最高者获胜；平局时共同获胜。",
-      "game_ui_rules": "一个可自适应的页面，在手机、平板和笔记本电脑的竖屏和横屏下都能使用。顶部的标题和状态栏说明轮到谁以及该做什么。棋盘、纸牌、骰子等游戏元素显示为由大块方块组成的面板；隐藏信息显示为问号，每位玩家只能看到自己的秘密。轮到你时，每个合法操作要么是可点按的高亮方块，要么是操作区里的按钮，因此你只能选择合法操作。侧边列表显示每位玩家及其得分，并给当前行动的玩家加下划线。所有可点按区域至少为 30×30 CSS 像素，文字对比度高，并且不只依赖颜色，因为每个方块都带有文字。",
+      "game_ui_rules": "2 to 4名玩家。地图有8个区域，每个价值1到3颗星。每位玩家有6个预备单位。轮到你时执行一个行动：在空区域或自己的区域放置一个单位；从至少有2个单位的己方区域进攻相邻的敌方区域（除一个外全部单位进攻；双方各加一次骰点，防守方+1；胜者占据该区域，败者少一个单位）；或跳过。每位玩家进行8次行动。得分为每个所占区域每颗星2分，再加上该区域的单位数。得分最高者获胜；平局时共同获胜。",
       "tutorial_strings": {
         "A simplified area-control version of Here I Stand: place units, attack neighbouring regions and hold the most valuable map.": "Here I Stand的简化区域控制版：放置单位、进攻相邻区域，占据最有价值的地图。",
-        "How to play": "玩法",
-        "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "How to play": "玩法"
       },
       "client_strings": {
         "map_title": "地图：放置或进攻",

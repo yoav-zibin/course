@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Each side fields sixteen pieces in two solid ranks on an 8 by 8 board: fifteen soldiers and one dux, the leader (shown as a diamond). On your turn, slide one of your pieces like a rook — any distance along a rank or file, without jumping — to an empty cell. After you move, any enemy piece caught in a straight line between the piece you moved and another of your pieces is captured and removed; several can fall in one move. A piece that walks into a trap himself is safe: only the mover captures. Capture the enemy dux, or leave the enemy with no legal move, to win. If 300 plies pass without a winner, the game is a draw.",
-  "ui_instructions": "Filled dots are the first player's soldiers and the filled diamond its dux; rings are the second player's soldiers and the open diamond its dux. On your turn, drag one of your pieces onto a highlighted square, or tap the piece and then tap the highlighted square. Drop it anywhere else and it slides back. The status line names whose turn it is or who won. Keep it readable on phones, tablets and laptops, in both orientations.",
+  "ui_instructions": "Filled dots are the first player's soldiers and the filled diamond its dux; rings are the second player's soldiers and the open diamond its dux. On your turn, drag one of your pieces onto a highlighted square, or tap the piece and then tap the highlighted square. Drop it anywhere else and it slides back.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.</p>",
     "text": "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux."
@@ -4373,7 +4373,7 @@
       "display_name": "لاترونكولي",
       "short_description": "لاترونكولي: لعبة روما للجنود الصغار — حرّك صفوفك، وحاصر العدو، وخذ قائده.",
       "game_logic_rules": "يضع كل طرف ست عشرة قطعة في صفَّين متراصَّين على لوحة 8 في 8: خمسة عشر جندياً وقائداً واحداً (الدوكس، يظهر كمعيّن). في دورك، حرّك إحدى قطعك كالرخ — أي مسافة على صف أو عمود، دون قفز — إلى خلية فارغة. وبعد حركتك، تُزال أي قطعة عدو محصورة في خط مستقيم بين القطعة التي حرّكتها وقطعة أخرى لك؛ وقد تسقط عدة قطع في حركة واحدة. والقطعة التي تمشي بنفسها إلى فخ في أمان: فالمُلتقط هو المتحرك فقط. التقط دوكس العدو، أو اترك العدو دون حركة قانونية، لتفوز. فإذا مرّت 300 نصف حركة دون فائز، كانت اللعبة تعادلاً.",
-      "game_ui_rules": "النقاط المملوءة هي جنود اللاعب الأول والماسة المملوءة قائده؛ والحلقات جنود اللاعب الثاني والماسة المفرغة قائده. في دورك، اسحب إحدى قطعك إلى خانة مميزة، أو المس القطعة ثم المس الخانة المميزة. إذا أفلتها في مكان آخر، تعود إلى مكانها. يذكر سطر الحالة صاحب الدور أو الفائز. اجعله مقروءًا على الهواتف والأجهزة اللوحية والمحمولة في كلا الاتجاهين.",
+      "game_ui_rules": "النقاط المملوءة هي جنود اللاعب الأول والماسة المملوءة قائده؛ والحلقات جنود اللاعب الثاني والماسة المفرغة قائده. في دورك، اسحب إحدى قطعك إلى خانة مميزة، أو المس القطعة ثم المس الخانة المميزة. إذا أفلتها في مكان آخر، تعود إلى مكانها.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "حرّك صفاً، واحصر عدواً بين قطعتين لك، وطارد دوكس العدو."
@@ -4396,7 +4396,7 @@
       "display_name": "Latrunculi",
       "short_description": "Latrunculi: Roms Spiel der kleinen Soldaten — verschiebe deine Reihen, flankiere den Feind und nimm seinen Dux.",
       "game_logic_rules": "Jede Seite stellt sechzehn Steine in zwei geschlossenen Reihen auf ein Brett von 8 mal 8: fünfzehn Soldaten und einen Dux, den Anführer (als Raute gezeigt). Verschiebe in deinem Zug einen deiner Steine wie einen Turm — beliebig weit entlang einer Reihe oder Linie, ohne zu springen — auf ein leeres Feld. Nach deinem Zug wird jeder gegnerische Stein entfernt, der in gerader Linie zwischen dem gezogenen Stein und einem anderen deiner Steine eingeklemmt ist; mehrere können in einem Zug fallen. Ein Stein, der selbst in eine Falle läuft, ist sicher: Nur der Ziehende schlägt. Nimm den gegnerischen Dux oder lasse den Gegner ohne legalen Zug, um zu gewinnen. Vergehen 300 Halbzüge ohne Sieger, ist die Partie unentschieden.",
-      "game_ui_rules": "Gefüllte Punkte sind die Soldaten des ersten Spielers und die gefüllte Raute sein Dux; Ringe sind die Soldaten des zweiten Spielers und die offene Raute sein Dux. Ziehe in deinem Zug einen deiner Steine auf ein markiertes Feld, oder tippe den Stein und dann das markierte Feld an. Lässt du ihn woanders los, gleitet er zurück. Die Statuszeile nennt, wer dran ist oder gewonnen hat. Auf Telefonen, Tablets und Laptops in beiden Ausrichtungen gut lesbar.",
+      "game_ui_rules": "Gefüllte Punkte sind die Soldaten des ersten Spielers und die gefüllte Raute sein Dux; Ringe sind die Soldaten des zweiten Spielers und die offene Raute sein Dux. Ziehe in deinem Zug einen deiner Steine auf ein markiertes Feld, oder tippe den Stein und dann das markierte Feld an. Lässt du ihn woanders los, gleitet er zurück.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "Verschiebe eine Reihe, klemme einen Gegner zwischen zwei deiner Steine ein und jage den gegnerischen Dux."
@@ -4419,7 +4419,7 @@
       "display_name": "Latrunculi",
       "short_description": "Latrunculi: el juego romano de los soldaditos — desliza tus filas, flanquea al enemigo y captura a su dux.",
       "game_logic_rules": "Cada bando despliega dieciséis piezas en dos filas sólidas sobre un tablero de 8 por 8: quince soldados y un dux, el líder (mostrado como un rombo). En tu turno, desliza una de tus piezas como una torre — cualquier distancia por una fila o columna, sin saltar — hasta una celda vacía. Tras tu jugada, toda pieza enemiga atrapada en línea recta entre la pieza movida y otra tuya es capturada y retirada; pueden caer varias en una jugada. La pieza que entra ella misma en una trampa está a salvo: solo captura quien mueve. Captura al dux enemigo, o deja al enemigo sin jugada legal, para ganar. Si pasan 300 medias jugadas sin ganador, la partida es empate.",
-      "game_ui_rules": "Los puntos llenos son los soldados del primer jugador y el rombo lleno su dux; los anillos son los soldados del segundo jugador y el rombo hueco su dux. En tu turno, arrastra una de tus piezas hasta una casilla resaltada, o toca la pieza y luego toca la casilla resaltada. Si la sueltas en otro lugar, vuelve a su sitio. La línea de estado indica de quién es el turno o quién ganó. Debe leerse bien en teléfonos, tabletas y portátiles, en ambas orientaciones.",
+      "game_ui_rules": "Los puntos llenos son los soldados del primer jugador y el rombo lleno su dux; los anillos son los soldados del segundo jugador y el rombo hueco su dux. En tu turno, arrastra una de tus piezas hasta una casilla resaltada, o toca la pieza y luego toca la casilla resaltada. Si la sueltas en otro lugar, vuelve a su sitio.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "Desliza una fila, atrapa a un enemigo entre dos de tus piezas y caza al dux enemigo."
@@ -4442,7 +4442,7 @@
       "display_name": "Latrunculi",
       "short_description": "Latrunculi : le jeu romain des petits soldats — faites glisser vos rangs, flanquez l'ennemi et prenez son dux.",
       "game_logic_rules": "Chaque camp aligne seize pièces en deux rangs serrés sur un plateau de 8 sur 8 : quinze soldats et un dux, le chef (figuré par un losange). À votre tour, faites glisser une de vos pièces comme une tour — n'importe quelle distance le long d'une rangée ou d'une colonne, sans sauter — vers une case vide. Après votre coup, toute pièce ennemie prise en ligne droite entre la pièce déplacée et une autre de vos pièces est capturée et retirée ; plusieurs peuvent tomber d'un coup. Une pièce qui entre elle-même dans un piège est en sécurité : seul le joueur qui déplace capture. Capturez le dux ennemi, ou laissez l'ennemi sans coup légal, pour gagner. Si 300 demi-coups passent sans vainqueur, la partie est nulle.",
-      "game_ui_rules": "Les points pleins sont les soldats du premier joueur et le losange plein son dux ; les anneaux sont les soldats du second joueur et le losange vide son dux. À votre tour, faites glisser l'une de vos pièces sur une case en surbrillance, ou touchez la pièce puis touchez la case en surbrillance. Relâchez-la ailleurs et elle revient à sa place. La ligne de statut indique à qui le tour ou qui a gagné. Restez lisible sur téléphones, tablettes et portables, dans les deux orientations.",
+      "game_ui_rules": "Les points pleins sont les soldats du premier joueur et le losange plein son dux ; les anneaux sont les soldats du second joueur et le losange vide son dux. À votre tour, faites glisser l'une de vos pièces sur une case en surbrillance, ou touchez la pièce puis touchez la case en surbrillance. Relâchez-la ailleurs et elle revient à sa place.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "Faites glisser un rang, coincez un ennemi entre deux de vos pièces et traquez le dux ennemi."
@@ -4465,7 +4465,7 @@
       "display_name": "लैट्रुंकुली",
       "short_description": "लैट्रुंकुली: रोम का छोटे सैनिकों का खेल — अपनी पंक्तियाँ खिसकाएँ, शत्रु को घेरें और उसके सेनापति को पकड़ें।",
       "game_logic_rules": "हर पक्ष 8 गुणा 8 बोर्ड पर दो ठोस पंक्तियों में सोलह मोहरे रखता है: पंद्रह सैनिक और एक डक्स, नेता (हीरे के आकार में दिखाया गया)। अपनी बारी पर, अपने एक मोहरे को रूख की तरह खिसकाएँ — किसी पंक्ति या स्तंभ के साथ कोई भी दूरी, बिना छलांग के — खाली खाने तक। आपकी चाल के बाद, जो भी शत्रु मोहरा आपके चले गए मोहरे और आपके किसी अन्य मोहरे के बीच सीधी रेखा में फँसा हो, वह पकड़ा और हटा दिया जाता है; एक चाल में कई गिर सकते हैं। जो मोहरा स्वयं जाल में चलता है वह सुरक्षित है: केवल चाल चलने वाला पकड़ता है। शत्रु के डक्स को पकड़ें, या शत्रु को बिना किसी वैध चाल के छोड़ दें, जीतने के लिए। यदि 300 अर्ध-चालें बिना विजेता के बीत जाएँ, तो खेल ड्रॉ होता है।",
-      "game_ui_rules": "भरे हुए बिंदु पहले खिलाड़ी के सैनिक हैं और भरा हीरा उसका सेनापति; छल्ले दूसरे खिलाड़ी के सैनिक हैं और खाली हीरा उसका सेनापति। अपनी बारी में, अपने किसी मोहरे को किसी हाइलाइट किए गए खाने पर खींचकर छोड़ें, या मोहरे को छूकर फिर हाइलाइट किए गए खाने को छूएँ। कहीं और छोड़ने पर वह वापस अपनी जगह आ जाता है। स्थिति पंक्ति बताती है कि किसकी बारी है या कौन जीता। फ़ोन, टैबलेट और लैपटॉप पर, दोनों दिशाओं में, पढ़ने योग्य रखें।",
+      "game_ui_rules": "भरे हुए बिंदु पहले खिलाड़ी के सैनिक हैं और भरा हीरा उसका सेनापति; छल्ले दूसरे खिलाड़ी के सैनिक हैं और खाली हीरा उसका सेनापति। अपनी बारी में, अपने किसी मोहरे को किसी हाइलाइट किए गए खाने पर खींचकर छोड़ें, या मोहरे को छूकर फिर हाइलाइट किए गए खाने को छूएँ। कहीं और छोड़ने पर वह वापस अपनी जगह आ जाता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "एक पंक्ति खिसकाएँ, शत्रु को अपने दो मोहरों के बीच फँसाएँ, और शत्रु के डक्स का शिकार करें।"
@@ -4488,7 +4488,7 @@
       "display_name": "Latrunculi",
       "short_description": "Latrunculi: o jogo romano dos soldadinhos — deslize suas fileiras, flanqueie o inimigo e capture seu dux.",
       "game_logic_rules": "Cada lado dispõe dezesseis peças em duas fileiras sólidas num tabuleiro de 8 por 8: quinze soldados e um dux, o líder (mostrado como um losango). Na sua vez, deslize uma das suas peças como uma torre — qualquer distância ao longo de uma fileira ou coluna, sem saltar — para uma casa vazia. Após o seu lance, qualquer peça inimiga apanhada em linha reta entre a peça movida e outra sua é capturada e removida; várias podem cair num só lance. Uma peça que entra ela própria numa armadilha está a salvo: só captura quem move. Capture o dux inimigo, ou deixe o inimigo sem lance legal, para vencer. Se 300 meios-lances passarem sem vencedor, a partida empata.",
-      "game_ui_rules": "Os pontos cheios são os soldados do primeiro jogador e o losango cheio o seu dux; os anéis são os soldados do segundo jogador e o losango vazio o seu dux. Na sua vez, arraste uma das suas peças para uma casa destacada, ou toque na peça e depois na casa destacada. Se a soltar noutro lugar, ela volta ao sítio. A linha de status indica de quem é a vez ou quem venceu. Legível em telefones, tablets e laptops, nas duas orientações.",
+      "game_ui_rules": "Os pontos cheios são os soldados do primeiro jogador e o losango cheio o seu dux; os anéis são os soldados do segundo jogador e o losango vazio o seu dux. Na sua vez, arraste uma das suas peças para uma casa destacada, ou toque na peça e depois na casa destacada. Se a soltar noutro lugar, ela volta ao sítio.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "Deslize uma fileira, prenda um inimigo entre duas das suas peças e cace o dux inimigo."
@@ -4511,7 +4511,7 @@
       "display_name": "拉特伦库利",
       "short_description": "拉特伦库利：罗马的小兵游戏——滑动你的阵线，夹击敌人，擒获对方的统帅。",
       "game_logic_rules": "双方在一块 8×8 棋盘上以两排实阵各布十六枚棋子：十五名士兵和一名统帅 dux（以菱形表示）。轮到你时，将一枚棋子像车一样滑动——沿横行或竖列任意距离，不可跳跃——落入空格。你移动之后，任何被夹在你所移动的棋子与你另一枚棋子之间的直线上的敌子都会被吃掉并移除；一次可吃多枚。自己走进陷阱的棋子是安全的：只有移动方吃子。吃掉敌方统帅，或让敌方无合法步可走，即获胜。若 300 个半回合过去仍无胜者，则平局。",
-      "game_ui_rules": "实心点是第一位玩家的士兵,实心菱形是其首领;圆环是第二位玩家的士兵,空心菱形是其首领。轮到你时,将你的一枚棋子拖到高亮的格子上,也可以先点选棋子,再点选高亮的格子。若放到其他位置,它会滑回原处。状态行显示轮到谁或谁获胜。在手机、平板和笔记本上、两种方向都要清晰可读。",
+      "game_ui_rules": "实心点是第一位玩家的士兵,实心菱形是其首领;圆环是第二位玩家的士兵,空心菱形是其首领。轮到你时,将你的一枚棋子拖到高亮的格子上,也可以先点选棋子,再点选高亮的格子。若放到其他位置,它会滑回原处。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "滑动阵线，把敌子夹在你的两枚棋子之间，并猎杀敌方统帅。"

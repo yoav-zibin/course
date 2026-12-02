@@ -9,7 +9,7 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Men step one square diagonally forward and capture by leaping over an enemy piece onto the empty square just beyond it, forward or backward; a capture can chain into a sequence, and captured pieces are removed when the move ends. Kings move and capture only one square, and a man may never capture a king. Capturing is compulsory: choose a move capturing the most pieces, and among those, the most kings. You win when the other side has no pieces left or no legal move. If 200 moves pass with no winner, the match is a draw and the pot is split.",
+  "rules": "Men step one square diagonally forward and capture by leaping over an enemy piece onto the empty square just beyond it, forward or backward; a capture can chain into a sequence, and captured pieces are removed when the move ends. Kings move and capture only one square, and a man may never capture a king. Capturing is compulsory: choose a move capturing the most pieces, and among those, the most kings. You win when the other side has no pieces left or no legal move. If 200 moves pass with no winner, the match is a draw.",
   "ui_instructions": "Tap a piece, then follow the highlighted landings. A capture sequence is played together after the last landing.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Leap to capture, chain your jumps, and crown a king on the far rank.</p>",
@@ -3200,7 +3200,7 @@
     "ar": {
       "display_name": "الداما الإيطالية",
       "short_description": "الداما الإيطالية لعبة دقيقة يتحرك فيها الملوك خانة واحدة في كل مرة. يتقدم لاعبان بقطعهما على الخانات الداكنة في لوحة 8 في 8، ويأسران بالقفز، حتى لا يبقى لدى طرف قطع أو حركات.",
-      "game_logic_rules": "يتقدم الجنود خانة واحدة قطريًا إلى الأمام ويأسرون بالقفز فوق قطعة عدو إلى الخانة الفارغة خلفها مباشرة، إلى الأمام أو الخلف؛ ويمكن أن يتواصل الأسر في تسلسل، وتُزال القطع المأسورة عند انتهاء الحركة. يتحرك الملوك ويأسرون خانة واحدة فقط، ولا يستطيع الجندي أبدًا أسر ملك. الأسر إلزامي: اختر حركة تأسر أكبر عدد من القطع، ومن بينها أكبر عدد من الملوك. تفوز عندما لا يبقى لدى الطرف الآخر قطع أو حركة قانونية. إذا مرت 200 حركة دون فائز، تنتهي المباراة بالتعادل وتُقسّم الجائزة.",
+      "game_logic_rules": "يتقدم الجنود خانة واحدة قطريًا إلى الأمام ويأسرون بالقفز فوق قطعة عدو إلى الخانة الفارغة خلفها مباشرة، إلى الأمام أو الخلف؛ ويمكن أن يتواصل الأسر في تسلسل، وتُزال القطع المأسورة عند انتهاء الحركة. يتحرك الملوك ويأسرون خانة واحدة فقط، ولا يستطيع الجندي أبدًا أسر ملك. الأسر إلزامي: اختر حركة تأسر أكبر عدد من القطع، ومن بينها أكبر عدد من الملوك. تفوز عندما لا يبقى لدى الطرف الآخر قطع أو حركة قانونية. إذا مرت 200 حركة دون فائز، تنتهي المباراة بالتعادل.",
       "game_ui_rules": "اضغط على قطعة ثم اتبع مربعات الهبوط المميزة. تُنفذ سلسلة الأسر بعد الهبوط الأخير.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
@@ -3227,7 +3227,7 @@
     "de": {
       "display_name": "Italienische Dame",
       "short_description": "Die italienische Dame ist ein präzises Spiel, in dem Könige nur ein Feld ziehen. Zwei Spieler führen ihre Steine über die dunklen Felder eines 8-mal-8-Bretts und schlagen durch Springen, bis eine Seite keine Steine oder Züge mehr hat.",
-      "game_logic_rules": "Männer ziehen ein Feld diagonal vorwärts und schlagen, indem sie über einen Gegner auf das leere Feld direkt dahinter springen, vorwärts oder rückwärts; ein Schlag kann sich zu einer Folge verketten, und geschlagene Steine werden am Zugende entfernt. Könige ziehen und schlagen nur ein Feld, und ein Mann darf niemals einen König schlagen. Schlagen ist Pflicht: Wähle einen Zug, der die meisten Steine und darunter die meisten Könige schlägt. Du gewinnst, wenn die andere Seite keine Steine oder keinen legalen Zug mehr hat. Vergehen 200 Züge ohne Sieger, ist die Partie unentschieden und der Pot wird geteilt.",
+      "game_logic_rules": "Männer ziehen ein Feld diagonal vorwärts und schlagen, indem sie über einen Gegner auf das leere Feld direkt dahinter springen, vorwärts oder rückwärts; ein Schlag kann sich zu einer Folge verketten, und geschlagene Steine werden am Zugende entfernt. Könige ziehen und schlagen nur ein Feld, und ein Mann darf niemals einen König schlagen. Schlagen ist Pflicht: Wähle einen Zug, der die meisten Steine und darunter die meisten Könige schlägt. Du gewinnst, wenn die andere Seite keine Steine oder keinen legalen Zug mehr hat. Vergehen 200 Züge ohne Sieger, ist die Partie unentschieden.",
       "game_ui_rules": "Tippe auf einen Stein und folge den markierten Landefeldern. Die Schlagfolge wird nach dem letzten Feld gespielt.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
@@ -3254,7 +3254,7 @@
     "es": {
       "display_name": "Damas italianas",
       "short_description": "Las damas italianas son un juego preciso donde las damas avanzan de una casilla en una. Dos jugadores avanzan sus piezas por las casillas oscuras de un tablero de 8 por 8, capturando con saltos, hasta que un bando se queda sin piezas o sin movimientos.",
-      "game_logic_rules": "Los peones avanzan una casilla en diagonal hacia adelante y capturan saltando sobre una pieza enemiga hasta la casilla vacía justo detrás, hacia adelante o hacia atrás; una captura puede encadenarse en una secuencia, y las piezas capturadas se retiran al final del movimiento. Las damas se mueven y capturan solo una casilla, y un peón nunca puede capturar a una dama. Capturar es obligatorio: elige un movimiento que capture la mayor cantidad de piezas y, entre ellos, la mayor cantidad de damas. Ganas cuando el otro bando se queda sin piezas o sin movimientos legales. Si pasan 200 movimientos sin ganador, la partida es empate y el bote se reparte.",
+      "game_logic_rules": "Los peones avanzan una casilla en diagonal hacia adelante y capturan saltando sobre una pieza enemiga hasta la casilla vacía justo detrás, hacia adelante o hacia atrás; una captura puede encadenarse en una secuencia, y las piezas capturadas se retiran al final del movimiento. Las damas se mueven y capturan solo una casilla, y un peón nunca puede capturar a una dama. Capturar es obligatorio: elige un movimiento que capture la mayor cantidad de piezas y, entre ellos, la mayor cantidad de damas. Ganas cuando el otro bando se queda sin piezas o sin movimientos legales. Si pasan 200 movimientos sin ganador, la partida es empate.",
       "game_ui_rules": "Toca una ficha y sigue las casillas resaltadas. La secuencia de capturas se juega al llegar a la última casilla.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
@@ -3281,7 +3281,7 @@
     "fr": {
       "display_name": "Dames italiennes",
       "short_description": "Les dames italiennes sont un jeu précis où les dames avancent d'une case à la fois. Deux joueurs font avancer leurs pièces sur les cases sombres d'un plateau de 8 sur 8, capturant par sauts, jusqu'à ce qu'un camp n'ait plus ni pièces ni coups.",
-      "game_logic_rules": "Les pions avancent d'une case en diagonale vers l'avant et capturent en sautant par-dessus une pièce ennemie jusqu'à la case vide juste derrière, vers l'avant ou l'arrière ; une prise peut s'enchaîner en séquence, et les pièces capturées sont retirées à la fin du coup. Les dames ne se déplacent et ne capturent que d'une case, et un pion ne peut jamais capturer une dame. La prise est obligatoire : choisissez un coup capturant le plus de pièces et, parmi eux, le plus de dames. Vous gagnez quand l'autre camp n'a plus de pièces ou plus de coup légal. Si 200 coups passent sans vainqueur, la partie est nulle et le pot est partagé.",
+      "game_logic_rules": "Les pions avancent d'une case en diagonale vers l'avant et capturent en sautant par-dessus une pièce ennemie jusqu'à la case vide juste derrière, vers l'avant ou l'arrière ; une prise peut s'enchaîner en séquence, et les pièces capturées sont retirées à la fin du coup. Les dames ne se déplacent et ne capturent que d'une case, et un pion ne peut jamais capturer une dame. La prise est obligatoire : choisissez un coup capturant le plus de pièces et, parmi eux, le plus de dames. Vous gagnez quand l'autre camp n'a plus de pièces ou plus de coup légal. Si 200 coups passent sans vainqueur, la partie est nulle.",
       "game_ui_rules": "Touchez un pion, puis suivez les cases en surbrillance. La séquence de prises est jouée à la dernière case.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
@@ -3308,7 +3308,7 @@
     "hi": {
       "display_name": "इतालवी ड्राफ्ट्स",
       "short_description": "इतालवी ड्राफ्ट्स एक सटीक खेल है जहाँ राजा एक बार में एक ही घर चलते हैं। दो खिलाड़ी 8 गुणा 8 बोर्ड के गहरे घरों पर अपने मोहरे आगे बढ़ाते हैं और छलांग लगाकर मारते हैं, जब तक एक दल के पास न मोहरे बचें न चाल।",
-      "game_logic_rules": "मोहरे तिरछे एक घर आगे बढ़ते हैं और शत्रु मोहरे के ऊपर से ठीक पीछे के खाली घर पर छलांग लगाकर मारते हैं, आगे या पीछे; मार एक शृंखला में जारी रह सकती है, और पकड़े गए मोहरे चाल के अंत में हटाए जाते हैं। राजा केवल एक घर चलते और मारते हैं, और कोई मोहरा कभी राजा को नहीं मार सकता। मारना अनिवार्य है: वह चाल चुनें जो सबसे अधिक मोहरे मारे, और उनमें से सबसे अधिक राजा मारे। आप तब जीतते हैं जब दूसरे दल के पास न मोहरे बचें न वैध चाल। यदि 200 चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है और पॉट बँट जाता है।",
+      "game_logic_rules": "मोहरे तिरछे एक घर आगे बढ़ते हैं और शत्रु मोहरे के ऊपर से ठीक पीछे के खाली घर पर छलांग लगाकर मारते हैं, आगे या पीछे; मार एक शृंखला में जारी रह सकती है, और पकड़े गए मोहरे चाल के अंत में हटाए जाते हैं। राजा केवल एक घर चलते और मारते हैं, और कोई मोहरा कभी राजा को नहीं मार सकता। मारना अनिवार्य है: वह चाल चुनें जो सबसे अधिक मोहरे मारे, और उनमें से सबसे अधिक राजा मारे। आप तब जीतते हैं जब दूसरे दल के पास न मोहरे बचें न वैध चाल। यदि 200 चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है।",
       "game_ui_rules": "गोटी पर टैप करके चमकते उतरने के खानों का अनुसरण करें। आखिरी खाने पर पूरी पकड़-श्रृंखला खेली जाती है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
@@ -3335,7 +3335,7 @@
     "pt": {
       "display_name": "Dama italiana",
       "short_description": "A dama italiana é um jogo preciso onde os reis andam uma casa de cada vez. Dois jogadores avançam as suas peças pelas casas escuras de um tabuleiro de 8 por 8, capturando com saltos, até um lado ficar sem peças ou sem jogadas.",
-      "game_logic_rules": "Os peões avançam uma casa na diagonal para a frente e capturam saltando sobre uma peça inimiga para a casa vazia logo atrás, para a frente ou para trás; uma captura pode encadear-se numa sequência, e as peças capturadas são retiradas no fim da jogada. Os reis movem-se e capturam apenas uma casa, e um peão nunca pode capturar um rei. Capturar é obrigatório: escolha uma jogada que capture o maior número de peças e, entre elas, o maior número de reis. Vence quando o outro lado ficar sem peças ou sem jogada legal. Se passarem 200 jogadas sem vencedor, a partida empata e o pote é dividido.",
+      "game_logic_rules": "Os peões avançam uma casa na diagonal para a frente e capturam saltando sobre uma peça inimiga para a casa vazia logo atrás, para a frente ou para trás; uma captura pode encadear-se numa sequência, e as peças capturadas são retiradas no fim da jogada. Os reis movem-se e capturam apenas uma casa, e um peão nunca pode capturar um rei. Capturar é obrigatório: escolha uma jogada que capture o maior número de peças e, entre elas, o maior número de reis. Vence quando o outro lado ficar sem peças ou sem jogada legal. Se passarem 200 jogadas sem vencedor, a partida empata.",
       "game_ui_rules": "Toque numa peça e siga as casas destacadas. A sequência de capturas é jogada após a última casa.",
       "tutorial_strings": {
         "How to play": "Como jogar",
@@ -3362,7 +3362,7 @@
     "zh": {
       "display_name": "意大利跳棋",
       "short_description": "意大利跳棋讲究精确,王每次只能走一格。 两名玩家在 8 乘 8 棋盘的深色格上推进棋子,通过跳跃吃子,直到一方无子可走或无路可走。",
-      "game_logic_rules": "普通棋子沿对角线向前走一格,通过跳过敌子落到其后空格来吃子,可向前或向后;吃子可以连环进行,被吃的棋子在回合结束时移除。王每次只能移动和吃子一格,普通棋子永远不能吃王。吃子是强制的:必须选择吃子最多的走法,其中优先吃王最多者。 当对方无子或无合法走法时你获胜。若 200 步后仍无胜者,本局平局,奖池平分。",
+      "game_logic_rules": "普通棋子沿对角线向前走一格,通过跳过敌子落到其后空格来吃子,可向前或向后;吃子可以连环进行,被吃的棋子在回合结束时移除。王每次只能移动和吃子一格,普通棋子永远不能吃王。吃子是强制的:必须选择吃子最多的走法,其中优先吃王最多者。 当对方无子或无合法走法时你获胜。若 200 步后仍无胜者,本局平局。",
       "game_ui_rules": "点击己方棋子，再依次点击高亮落点。到达最后一格后会一次完成整段连吃。",
       "tutorial_strings": {
         "How to play": "玩法",

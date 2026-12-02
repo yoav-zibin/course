@@ -12,7 +12,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.</p>",
     "text": "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins."
@@ -1283,7 +1283,7 @@
       "display_name": "Bester Bube",
       "short_description": "العب جولة إلزامية. اتبع النوع أو العب حكماً إن تعذر ذلك. ولد الحكم الأقوى يليه ولد النوع الآخر من اللون نفسه. يفوز من يأخذ أكثر اللفات.",
       "game_logic_rules": "العب جولة إلزامية. اتبع النوع أو العب حكماً إن تعذر ذلك. ولد الحكم الأقوى يليه ولد النوع الآخر من اللون نفسه. يفوز من يأخذ أكثر اللفات.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "العب جولة إلزامية. اتبع النوع أو العب حكماً إن تعذر ذلك. ولد الحكم الأقوى يليه ولد النوع الآخر من اللون نفسه. يفوز من يأخذ أكثر اللفات."
       },
@@ -1309,7 +1309,7 @@
       "display_name": "Bester Bube",
       "short_description": "Spiele eine Pflichtrunde. Bediene die Farbe oder trumpfe, wenn du nicht bedienen kannst. Trumpfbube und gleichfarbiger Nebenbube sind die höchsten Karten. Die meisten Stiche gewinnen.",
       "game_logic_rules": "Spiele eine Pflichtrunde. Bediene die Farbe oder trumpfe, wenn du nicht bedienen kannst. Trumpfbube und gleichfarbiger Nebenbube sind die höchsten Karten. Die meisten Stiche gewinnen.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Spiele eine Pflichtrunde. Bediene die Farbe oder trumpfe, wenn du nicht bedienen kannst. Trumpfbube und gleichfarbiger Nebenbube sind die höchsten Karten. Die meisten Stiche gewinnen."
       },
@@ -1335,7 +1335,7 @@
       "display_name": "Bester Bube",
       "short_description": "Juega una mano obligatoria. Sigue el palo o juega triunfo si no puedes seguir. La jota de triunfo es la mayor, seguida de la jota del otro palo del mismo color. Gana quien tome más bazas.",
       "game_logic_rules": "Juega una mano obligatoria. Sigue el palo o juega triunfo si no puedes seguir. La jota de triunfo es la mayor, seguida de la jota del otro palo del mismo color. Gana quien tome más bazas.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Juega una mano obligatoria. Sigue el palo o juega triunfo si no puedes seguir. La jota de triunfo es la mayor, seguida de la jota del otro palo del mismo color. Gana quien tome más bazas."
       },
@@ -1361,7 +1361,7 @@
       "display_name": "Bester Bube",
       "short_description": "Jouez une donne obligatoire. Fournissez ou coupez si vous ne pouvez fournir. Le valet d’atout est le plus fort, suivi du valet de l’autre couleur de même teinte. Le plus de plis gagne.",
       "game_logic_rules": "Jouez une donne obligatoire. Fournissez ou coupez si vous ne pouvez fournir. Le valet d’atout est le plus fort, suivi du valet de l’autre couleur de même teinte. Le plus de plis gagne.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Jouez une donne obligatoire. Fournissez ou coupez si vous ne pouvez fournir. Le valet d’atout est le plus fort, suivi du valet de l’autre couleur de même teinte. Le plus de plis gagne."
       },
@@ -1387,7 +1387,7 @@
       "display_name": "Bester Bube",
       "short_description": "एक अनिवार्य दौर खेलें। सूट का पालन करें या सूट न हो तो तुरुप चलें। तुरुप का गुलाम सबसे बड़ा है, फिर उसी रंग के दूसरे सूट का गुलाम। सबसे अधिक चालें जीतती हैं।",
       "game_logic_rules": "एक अनिवार्य दौर खेलें। सूट का पालन करें या सूट न हो तो तुरुप चलें। तुरुप का गुलाम सबसे बड़ा है, फिर उसी रंग के दूसरे सूट का गुलाम। सबसे अधिक चालें जीतती हैं।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "एक अनिवार्य दौर खेलें। सूट का पालन करें या सूट न हो तो तुरुप चलें। तुरुप का गुलाम सबसे बड़ा है, फिर उसी रंग के दूसरे सूट का गुलाम। सबसे अधिक चालें जीतती हैं।"
       },
@@ -1413,7 +1413,7 @@
       "display_name": "Bester Bube",
       "short_description": "Joga uma mão obrigatória. Segue o naipe ou joga trunfo se não puderes. O valete de trunfo é o maior, seguido do valete do outro naipe da mesma cor. Vence quem fizer mais vazas.",
       "game_logic_rules": "Joga uma mão obrigatória. Segue o naipe ou joga trunfo se não puderes. O valete de trunfo é o maior, seguido do valete do outro naipe da mesma cor. Vence quem fizer mais vazas.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Joga uma mão obrigatória. Segue o naipe ou joga trunfo se não puderes. O valete de trunfo é o maior, seguido do valete do outro naipe da mesma cor. Vence quem fizer mais vazas."
       },
@@ -1439,7 +1439,7 @@
       "display_name": "Bester Bube",
       "short_description": "打一局必须参加的牌局。能跟花色就跟，不能跟就出主牌。主花色的 J 最大，同色另一花色的 J 第二。赢墩最多者获胜。",
       "game_logic_rules": "打一局必须参加的牌局。能跟花色就跟，不能跟就出主牌。主花色的 J 最大，同色另一花色的 J 第二。赢墩最多者获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "打一局必须参加的牌局。能跟花色就跟，不能跟就出主牌。主花色的 J 最大，同色另一花色的 J 第二。赢墩最多者获胜。"
       },

@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "The board has 9 points joined by lines. Players take turns placing one piece on an empty point until each has placed 4 pieces. Then players take turns sliding one piece along a line to an adjacent empty point. The first player to make a row of three of their own pieces, across, down, or diagonally, wins the pot. A player who has no legal slide loses. If 40 slides pass with no row of three, the match is a draw and the pot is split.",
-  "ui_instructions": "The board shows the 9 points and both players' pieces. On your turn, tap an empty point to place a piece. To slide, tap one of your pieces, then tap a highlighted point to slide it there. The status line names whose turn it is or who won. Keep it readable on phones, tablets and laptops, in both orientations.",
+  "ui_instructions": "The board shows the 9 points and both players' pieces. On your turn, tap an empty point to place a piece. To slide, tap one of your pieces, then tap a highlighted point to slide it there.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Place four pieces, then slide along the lines. First to align three in a row wins.</p>",
     "text": "Place four pieces, then slide along the lines. First to align three in a row wins."
@@ -1359,7 +1359,7 @@
       "display_name": "آتشي",
       "short_description": "آتشي لعبة لوحية لاعبين من غانا، تشبه لعبة الثلاثة في صف. يضع كل لاعب أربع قطع على لوحة 3 في 3 ثم يحرّكها على الخطوط. أول من يصفّ ثلاثًا من قطعه في صف واحد يفوز.",
       "game_logic_rules": "تتكون اللوحة من 9 نقاط تصلها خطوط. يتناوب اللاعبون وضع قطعة على نقطة فارغة حتى يضع كل منهم 4 قطع. ثم يتناوب اللاعبون تحريك قطعة على خط إلى نقطة فارغة مجاورة. أول لاعب يكوّن صفًا من ثلاث من قطعه، أفقيًا أو عموديًا أو قطريًا، يفوز بالجائزة. اللاعب الذي لا يملك حركة قانونية يخسر. إذا مرت 40 حركة دون صف من ثلاث، تنتهي المباراة بالتعادل وتُقسّم الجائزة.",
-      "game_ui_rules": "تُظهر اللوحة النقاط التسع وقطع كلا اللاعبين. في دورك، اضغط نقطة فارغة لوضع قطعة. للتحريك، اضغط إحدى قطعك ثم اضغط نقطة مميزة لتحريكها إليها. يذكر سطر الحالة صاحب الدور أو الفائز. اجعله مقروءًا على الهواتف والأجهزة اللوحية والمحمولة في كلا الاتجاهين.",
+      "game_ui_rules": "تُظهر اللوحة النقاط التسع وقطع كلا اللاعبين. في دورك، اضغط نقطة فارغة لوضع قطعة. للتحريك، اضغط إحدى قطعك ثم اضغط نقطة مميزة لتحريكها إليها.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Place four pieces, then slide along the lines. First to align three in a row wins.": "ضع أربع قطع ثم حرّكها على الخطوط. أول من يصفّ ثلاثًا في صف يفوز."
@@ -1382,7 +1382,7 @@
       "display_name": "Achi",
       "short_description": "Achi ist ein ghanaisches Brettspiel für zwei Spieler, ähnlich dem kleinen Mühlespiel. Setze je vier Steine auf das 3 mal 3 Brett und verschiebe sie dann entlang der Linien. Wer zuerst drei eigene Steine in eine Reihe bringt, gewinnt.",
       "game_logic_rules": "Das Brett hat 9 Punkte, die durch Linien verbunden sind. Die Spieler setzen abwechselnd einen Stein auf einen freien Punkt, bis jeder 4 Steine gesetzt hat. Danach ziehen die Spieler abwechselnd einen Stein entlang einer Linie auf einen benachbarten freien Punkt. Wer zuerst eine Reihe aus drei eigenen Steinen bildet, waagerecht, senkrecht oder diagonal, gewinnt den Pot. Ein Spieler ohne legalen Zug verliert. Vergehen 40 Züge ohne Dreierreihe, ist die Partie unentschieden und der Pot wird geteilt.",
-      "game_ui_rules": "Das Brett zeigt die 9 Punkte und die Steine beider Spieler. Tippe in deinem Zug auf einen freien Punkt, um einen Stein zu setzen. Zum Ziehen tippe auf einen deiner Steine und dann auf einen markierten Punkt, um ihn dorthin zu ziehen. Die Statuszeile nennt, wer dran ist oder gewonnen hat. Auf Telefonen, Tablets und Laptops in beiden Ausrichtungen gut lesbar.",
+      "game_ui_rules": "Das Brett zeigt die 9 Punkte und die Steine beider Spieler. Tippe in deinem Zug auf einen freien Punkt, um einen Stein zu setzen. Zum Ziehen tippe auf einen deiner Steine und dann auf einen markierten Punkt, um ihn dorthin zu ziehen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Place four pieces, then slide along the lines. First to align three in a row wins.": "Setze vier Steine und verschiebe sie dann entlang der Linien. Wer zuerst drei in einer Reihe hat, gewinnt."
@@ -1405,7 +1405,7 @@
       "display_name": "Achi",
       "short_description": "Achi es un juego de mesa para dos jugadores de Ghana, parecido al tres en raya con piezas móviles. Coloca cuatro piezas por jugador en el tablero de 3 por 3 y luego deslízalas por las líneas. Gana el primero que alinee tres de sus piezas en una fila.",
       "game_logic_rules": "El tablero tiene 9 puntos unidos por líneas. Los jugadores se turnan para colocar una pieza en un punto vacío hasta que cada uno haya colocado 4 piezas. Después, los jugadores se turnan para deslizar una pieza por una línea hasta un punto vacío vecino. El primer jugador que forme una fila de tres piezas propias, en horizontal, vertical o diagonal, gana el bote. Un jugador que no tenga ningún deslizamiento legal pierde. Si pasan 40 deslizamientos sin fila de tres, la partida es empate y el bote se reparte.",
-      "game_ui_rules": "El tablero muestra los 9 puntos y las piezas de ambos jugadores. En tu turno, toca un punto vacío para colocar una pieza. Para deslizar, toca una de tus piezas y luego toca un punto destacado para deslizarla hasta allí. La línea de estado indica de quién es el turno o quién ganó. Debe leerse bien en teléfonos, tabletas y portátiles, en ambas orientaciones.",
+      "game_ui_rules": "El tablero muestra los 9 puntos y las piezas de ambos jugadores. En tu turno, toca un punto vacío para colocar una pieza. Para deslizar, toca una de tus piezas y luego toca un punto destacado para deslizarla hasta allí.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Place four pieces, then slide along the lines. First to align three in a row wins.": "Coloca cuatro piezas y luego deslízalas por las líneas. Gana el primero que alinee tres en fila."
@@ -1428,7 +1428,7 @@
       "display_name": "Achi",
       "short_description": "Achi est un jeu de plateau ghanéen pour deux joueurs, proche du morpion glissant. Placez quatre pièces chacun sur le plateau de 3 sur 3, puis faites-les glisser le long des lignes. Le premier qui aligne trois de ses pièces gagne.",
       "game_logic_rules": "Le plateau compte 9 points reliés par des lignes. Les joueurs placent à tour de rôle une pièce sur un point libre jusqu'à en avoir placé 4 chacun. Ensuite, ils font glisser à tour de rôle une pièce le long d'une ligne vers un point libre voisin. Le premier qui forme une rangée de trois de ses pièces, horizontale, verticale ou diagonale, remporte le pot. Un joueur sans glissement légal perd. Si 40 glissements passent sans rangée de trois, la partie est nulle et le pot est partagé.",
-      "game_ui_rules": "Le plateau montre les 9 points et les pièces des deux joueurs. À votre tour, touchez un point libre pour placer une pièce. Pour faire glisser, touchez l'une de vos pièces, puis touchez un point en surbrillance pour l'y faire glisser. La ligne de statut indique à qui le tour ou qui a gagné. Restez lisible sur téléphones, tablettes et portables, dans les deux orientations.",
+      "game_ui_rules": "Le plateau montre les 9 points et les pièces des deux joueurs. À votre tour, touchez un point libre pour placer une pièce. Pour faire glisser, touchez l'une de vos pièces, puis touchez un point en surbrillance pour l'y faire glisser.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Place four pieces, then slide along the lines. First to align three in a row wins.": "Placez quatre pièces, puis faites-les glisser le long des lignes. Le premier qui en aligne trois gagne."
@@ -1451,7 +1451,7 @@
       "display_name": "आची",
       "short_description": "आची घाना का दो खिलाड़ियों वाला बोर्ड खेल है, जो तीन मोहरों वाले खेल जैसा है। 3 गुणा 3 बोर्ड पर हर खिलाड़ी चार मोहरे रखता है और फिर उन्हें रेखाओं पर सरकाता है। जो पहले अपने तीन मोहरे एक पंक्ति में लाए, वही जीता।",
       "game_logic_rules": "बोर्ड पर रेखाओं से जुड़े 9 बिंदु हैं। खिलाड़ी बारी-बारी से खाली बिंदु पर एक मोहरा रखते हैं, जब तक हर खिलाड़ी 4 मोहरे न रख ले। फिर खिलाड़ी बारी-बारी से एक मोहरे को रेखा के साथ पास के खाली बिंदु पर सरकाते हैं। जो खिलाड़ी पहले अपने तीन मोहरे आड़े, खड़े या तिरछे एक पंक्ति में लाए, वह पॉट जीता। जिसके पास कोई वैध सरकाव न हो, वह हारता है। यदि 40 सरकाव बिना पंक्ति के बीत जाएँ, तो खेल बराबरी पर छूटता है और पॉट बँट जाता है।",
-      "game_ui_rules": "बोर्ड 9 बिंदु और दोनों खिलाड़ियों के मोहरे दिखाता है। अपनी बारी में, मोहरा रखने के लिए खाली बिंदु दबाएँ। सरकाने के लिए, अपने किसी मोहरे को दबाएँ, फिर किसी उजागर बिंदु को दबाकर उसे वहाँ सरकाएँ। स्थिति पंक्ति बताती है कि किसकी बारी है या कौन जीता। फ़ोन, टैबलेट और लैपटॉप पर, दोनों दिशाओं में, पढ़ने योग्य रखें।",
+      "game_ui_rules": "बोर्ड 9 बिंदु और दोनों खिलाड़ियों के मोहरे दिखाता है। अपनी बारी में, मोहरा रखने के लिए खाली बिंदु दबाएँ। सरकाने के लिए, अपने किसी मोहरे को दबाएँ, फिर किसी उजागर बिंदु को दबाकर उसे वहाँ सरकाएँ।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Place four pieces, then slide along the lines. First to align three in a row wins.": "चार मोहरे रखें, फिर उन्हें रेखाओं पर सरकाएँ। जो पहले तीन को एक पंक्ति में लाए, वही जीता।"
@@ -1474,7 +1474,7 @@
       "display_name": "Achi",
       "short_description": "Achi é um jogo de tabuleiro para dois jogadores de Gana, parecido com o jogo da velha com peças móveis. Coloque quatro peças para cada jogador no tabuleiro de 3 por 3 e depois deslize-as pelas linhas. Vence o primeiro que alinhar três das suas peças numa fila.",
       "game_logic_rules": "O tabuleiro tem 9 pontos ligados por linhas. Os jogadores se revezam colocando uma peça num ponto vazio até que cada um tenha colocado 4 peças. Depois, os jogadores se revezam deslizando uma peça por uma linha até um ponto vazio vizinho. O primeiro jogador que formar uma fila de três peças suas, na horizontal, vertical ou diagonal, vence o pote. Um jogador sem deslizamento legal perde. Se passarem 40 deslizamentos sem fila de três, a partida empata e o pote é dividido.",
-      "game_ui_rules": "O tabuleiro mostra os 9 pontos e as peças dos dois jogadores. Na sua vez, toque num ponto vazio para colocar uma peça. Para deslizar, toque numa das suas peças e depois num ponto destacado para a deslizar até lá. A linha de status indica de quem é a vez ou quem venceu. Legível em telefones, tablets e laptops, nas duas orientações.",
+      "game_ui_rules": "O tabuleiro mostra os 9 pontos e as peças dos dois jogadores. Na sua vez, toque num ponto vazio para colocar uma peça. Para deslizar, toque numa das suas peças e depois num ponto destacado para a deslizar até lá.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Place four pieces, then slide along the lines. First to align three in a row wins.": "Coloque quatro peças e depois deslize-as pelas linhas. Vence o primeiro que alinhar três numa fila."
@@ -1497,7 +1497,7 @@
       "display_name": "阿奇",
       "short_description": "阿奇是一种来自加纳的双人棋盘游戏,类似三子棋。每人在 3 乘 3 的棋盘上各放四枚棋子,然后沿连线滑动棋子。先把自己的三枚棋子连成一线的人获胜。",
       "game_logic_rules": "棋盘有 9 个由线相连的点。玩家轮流在空点放一枚棋子,直到每人放满 4 枚。然后玩家轮流沿线把一枚棋子滑到相邻的空点。第一个把自己的三枚棋子连成横、竖或斜一线的玩家赢得奖池。无棋可滑的玩家判负。如果滑行 40 次仍无人连成三子,本局平局,奖池平分。",
-      "game_ui_rules": "棋盘显示 9 个点和双方的棋子。轮到你时,点空点放棋子。要滑动,先点你的一枚棋子,再点高亮的点把它滑过去。状态行显示轮到谁或谁获胜。在手机、平板和笔记本上、两种方向都要清晰可读。",
+      "game_ui_rules": "棋盘显示 9 个点和双方的棋子。轮到你时,点空点放棋子。要滑动,先点你的一枚棋子,再点高亮的点把它滑过去。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Place four pieces, then slide along the lines. First to align three in a row wins.": "放四枚棋子,然后沿线滑动。先把三子连成一线者胜。"
