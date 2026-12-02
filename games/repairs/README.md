@@ -1150,3 +1150,19 @@ Mauritanian immediate-removal rule, a free opening, enforced longest
 captures, and a draw after 20 consecutive turns without a capture.
 [MindSports Zamma rules](https://www.mindsports.nl/index.php/on-the-evolution-of-draughts-variants/draughts-variants/505-zamma) ·
 [OuglSoft Dhamet rules](https://ouglsoft.com/en/legal/dhamet/rules/)
+
+For Scopa v5 (`48e5246c-863a-4022-af32-118b45546aa6`), export the pinned
+authoring package. Extract `server.js`, `ui.js` (the package's `ui_code`),
+and `ui_instructions.txt` as text. Serialize boards, viewport, piece types,
+strings, approved examples and schemas (`unit_tests.json`), and the seven
+authored translations as sorted two-space UTF-8 JSON. End each file with a
+newline and apply `scopa-v5.patch` with `patch -p1` to build v6.
+
+The board names the player to move and highlights legal capture choices,
+selected cards, and the last play. A separate action places a selected card
+when it cannot capture. The final board itemizes the points and names the
+winner or draw. The server reports the outcome independently of the token
+pot. BuildPlay retains a single deal for two players with French suits and
+traditional four-suit primiera scoring.
+[Modiano rules](https://www.modiano.it/en/game/scopa/) ·
+[IELLO rulebook](https://iellogames.com/wp-content/uploads/2025/03/Scopa_Rulebook_EN_V06.pdf)
