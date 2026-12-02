@@ -111,7 +111,7 @@ match winner.
 | Aurora Stations | 4 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Take-away Nim | 4 | `ff4a4668-8ec4-4274-b2d3-508cc64b282c` |
 | Domineering | 4 | `a5275b2a-5fab-4d10-ad98-722537e06f94` |
-| Shut the Box | 6 | `6f5251ee-c77b-4273-9c96-3768895698ee` |
+| Shut the Box | 6, 8 | `6f5251ee-c77b-4273-9c96-3768895698ee` |
 | Ship, Captain, and Crew | 5 | `4e0269b3-aab1-431d-b0da-cfd04c94a0f6` |
 | Connect Four | 7, 9 | `e299b14e-480d-44f3-8132-74282a46cebc` |
 | Perudo | 5 | `bab54337-6139-4f65-9c98-19574479e187` |
@@ -352,6 +352,15 @@ repair publishes as v3. The BuildPlay variant uses nine lands, shared powers
 and a fixed Blight limit. The [base rulebook](https://shop.greaterthangames.com/products/spirit-island)
 and [expansion rulebook](https://shop.greaterthangames.com/products/spirit-island-branch-claw)
 provide the reference for Ravage, Build, Explore and the defeat timing.
+For Shut the Box v8, export the pinned server and UI JavaScript, rules and UI
+instructions as plain text. Serialize the boards, piece types, viewport, strings,
+public-state flag, existing unit-test examples and seven authored translations
+as sorted JSON. The repair publishes as v9. BuildPlay gives each player one
+turn, allows one die after 7, 8 and 9 are shut, and treats equal low scores as
+a draw, including zeros. [Masters Traditional Games](https://www.mastersofgames.com/rules/shut-box-rules.htm)
+and [Flexcut](https://www.flexcut.com/assets/Shut-the-box-rules.pdf) describe the
+roll, tile selection and scoring rules.
+
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
