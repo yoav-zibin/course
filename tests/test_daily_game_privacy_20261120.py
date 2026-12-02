@@ -52,7 +52,8 @@ def test_cartographers_does_not_disclose_future_exploration_cards():
 
 
 def test_golf_recycled_stock_cannot_be_identified_using_previously_public_card_ids():
-    _, logic, ctx = runtime("card-table/six-card-golf")
+    body, logic, ctx = runtime("card-table/six-card-golf")
+    assert body.all_state_public is True  # Draws are public; unrevealed faces are unknown to everyone.
     state = logic.call("newMatch", ctx=ctx, seed=51)["state"]
     # A consistent deck state after all stock cards have been publicly discarded.
     state["discard"] = state["stock"] + state["discard"]
@@ -67,14 +68,24 @@ def test_golf_recycled_stock_cannot_be_identified_using_previously_public_card_i
     alternate = logic.call("applyMove", state, ctx["players"][0]["id"],
                            {"kind": "draw", "from": "stock"}, ctx=ctx, seed=53)
     assert result["state"]["stock"] != alternate["state"]["stock"]
+    # Keep public opaque IDs fixed while permuting the unseen card faces.
+    # A public draw may differ with another seed; undrawn faces must not
+    # influence any viewer's output, including the next stock card's face.
+    concealed = copy.deepcopy(result["state"])
+    faces = [(card["r"], card["s"]) for card in concealed["stock"]]
+    for card, (rank, suit) in zip(concealed["stock"], faces[1:] + faces[:1]):
+        card.update(r=rank, s=suit)
+    assert concealed["stock"] != result["state"]["stock"]
     for viewer in [None, *(p["id"] for p in ctx["players"])]:
         view = logic.call("viewFor", result["state"], viewer, ctx=ctx, seed=53)
         assert view["stockTopUid"] not in known
         assert view["drew"]["uid"] not in known
-        if viewer != ctx["players"][0]["id"]:
-            assert view["drew"]["hidden"] is True
-            assert view["drew"]["r"] == view["drew"]["s"] == 0
-            assert view == logic.call("viewFor", alternate["state"], viewer, ctx=ctx, seed=53)
+        assert view["drew"] == result["state"]["drew"]
+        for hand in view["hands"]:
+            for card in hand:
+                if not card["up"]:
+                    assert card["r"] == card["s"] == 0
+        assert view == logic.call("viewFor", concealed, viewer, ctx=ctx, seed=53)
 
 
 @pytest.mark.parametrize("kind", ["catch_the_ten", "pedro"])
