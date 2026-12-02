@@ -45,6 +45,19 @@ For v9, apply `twelve-men-s-morris-v8.patch` to v8's `all_state_public.json`.
 The board, reserves, turn and move history are public to both players, so
 pass-and-play starts directly on the board and skips privacy handoffs.
 
+For Mastermind v6, apply `mastermind-v5.patch` to the authoring package
+pinned at v5 (`71f8e799-e946-4c85-9c0f-ab113778da95`). Extract the UI code
+as `ui.js` and instructions as `ui_instructions.txt`. Serialize the UI's
+boards, piece types, strings and viewport, plus the seven authored
+translations, as sorted, two-space UTF-8 JSON. The board offers four empty
+editable slots, a numbered palette, separate feedback counts, and a named
+turn and winner. The [publisher's rules][mastermind-rules] describe the
+four-peg, six-color code with repeats and two kinds of feedback. BuildPlay
+plays one round with fixed roles, automatic black/white feedback, and a
+ten-guess limit.
+
+[mastermind-rules]: https://www.hasbro.com/common/documents/430e4f3f6bfd10148a8ef35124427085/E0A7EB4950569047F5C0080A51F685F8.pdf#page=2
+
 The [match outcome catalog](match-outcomes.json) records the pinned source and
 terminal result rule for each candidate. `tools/update_game_outcomes.py`
 generates the server-code edit, verifies its version, and submits it through
