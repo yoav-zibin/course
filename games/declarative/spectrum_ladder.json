@@ -1,0 +1,1447 @@
+{
+  "name": "Spectrum Ladder",
+  "description": "Build three-tile melds and chase a rotating bonus rank in a race to 15 points.",
+  "alternative_names": [],
+  "hidden_alternative_names": [
+    "Rummikub"
+  ],
+  "category": "rummy-matching",
+  "all_state_public": false,
+  "allowed_player_counts": [
+    2,
+    3,
+    4
+  ],
+  "server_code": "function shuffled(items, ctx) {\n  const result = items.slice();\n  for (let i = result.length - 1; i > 0; i--) {\n    const j = Math.floor(ctx.random() * (i + 1));\n    [result[i], result[j]] = [result[j], result[i]];\n  }\n  return result;\n}\n\nfunction randomOption(options, ctx) {\n  return options[Math.floor(ctx.random() * options.length)];\n}\n\nfunction bestScore(scores) {\n  const high = Math.max(...scores);\n  return scores.filter(score => score === high).length === 1 ? scores.indexOf(high) : -1;\n}\n\nfunction result(state, ctx) {\n  if (state.winner === null) return {state, turn: [ctx.players[state.turn].id]};\n  const humans = ctx.players.filter(player => player.kind === 'human' && player.active !== false);\n  const winner = ctx.players[state.winner];\n  const recipients = winner && humans.includes(winner) ? [winner] : humans;\n  const payouts = {};\n  if (ctx.pot && recipients.length) {\n    const share = Math.floor(ctx.pot / recipients.length);\n    const remainder = ctx.pot % recipients.length;\n    recipients.forEach((player, index) => {\n      payouts[player.id] = share + (index < remainder ? 1 : 0);\n    });\n  }\n  return {\n    state, turn: null, payouts,\n    outcome: winner ? {kind: 'win', winner_ids: [winner.id]} : {kind: 'draw'},\n  };\n}\n\nfunction canAct(state, id, ctx) {\n  return state.winner === null && ctx.players[state.turn].id === id;\n}\n\nfunction rank(tile) { return tile % 12 + 1; }\nfunction suit(tile) { return Math.floor(tile / 12); }\n\nfunction meldPoints(tiles, bonus) {\n  const values = tiles.map(rank).sort((a,b) => a - b);\n  const suits = new Set(tiles.map(suit)).size;\n  const group = values[0] === values[2] && suits === 3;\n  const run = suits === 1 && values[1] === values[0] + 1 && values[2] === values[1] + 1;\n  if (!run && !group) return 0;\n  return (group ? 4 : 3) + (values.includes(bonus) ? 2 : 0);\n}\n\n\nconst tileCount = 48;\nfunction legal(state) {\n  const hand = state.hands[state.turn];\n  const options = [{tiles: []}];\n  for (let i = 0; i < hand.length; i++) {\n    for (let j = i + 1; j < hand.length; j++) {\n      for (let k = j + 1; k < hand.length; k++) {\n        const tiles = [hand[i], hand[j], hand[k]].sort((a,b) => a - b);\n        if (meldPoints(tiles, state.bonus)) options.push({tiles});\n      }\n    }\n  }\n  return options;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const stock = shuffled(Array.from({length: tileCount}, (_, tile) => tile), ctx);\n    const hands = ctx.players.map(() => stock.splice(0, 7));\n    return result({\n      stock, hands, scores: ctx.players.map(() => 0), last: null,\n      bonus: 1 + Math.floor(ctx.random() * 12), turn: 0, winner: null,\n    }, ctx);\n  },\n  applyMove(state, id, move, ctx) {\n    if (!canAct(state, id, ctx) || !legal(state).some(option =>\n      option.tiles.length === move.tiles.length && option.tiles.every((tile, i) => tile === move.tiles[i]))) {\n      throw new InvalidMove('Illegal move');\n    }\n    const {turn, bonus} = state;\n    const next = {...state, stock: state.stock.slice(), hands: state.hands.map(hand => hand.slice()), scores: state.scores.slice()};\n    const hand = next.hands[turn];\n    if (move.tiles.length) {\n      next.hands[turn] = hand.filter(tile => !move.tiles.includes(tile));\n      const points = meldPoints(move.tiles, bonus);\n      next.scores[turn] += points;\n      next.last = {seat: turn, tiles: move.tiles, points};\n      next.bonus = bonus % 12 + 1;\n    } else {\n      if (hand.length === 9) hand.shift();\n      hand.push(next.stock.shift());\n    }\n    if (!next.stock.length || next.scores[turn] >= 15) next.winner = bestScore(next.scores);\n    if (next.winner === null) next.turn = (turn + 1) % next.hands.length;\n    return result(next, ctx);\n  },\n  viewFor(state, id, ctx) {\n    const seat = ctx.players.findIndex(player => player.id === id);\n    const {hands, stock, ...publicState} = state;\n    return {\n      ...publicState, hand: hands[seat] || [], counts: hands.map(hand => hand.length),\n      remaining: stock.length, legal: canAct(state, id, ctx) ? legal(state) : [],\n    };\n  },\n  randomMove(state, id, ctx) {\n    const options = legal(state);\n    return randomOption(options.length > 1 ? options.slice(1) : options, ctx);\n  },\n  computerMove(state) {\n    const options = legal(state);\n    const score = move => move.tiles.length ? meldPoints(move.tiles, state.bonus) : 0;\n    return options.sort((first, second) => score(second) - score(first))[0];\n  },\n};\n",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 480,
+      "height": 393
+    },
+    "boards": [
+      {
+        "id": "rack",
+        "kind": "free",
+        "x": 18,
+        "y": 181,
+        "width": 440,
+        "height": 58,
+        "color": "#eae1d0"
+      },
+      {
+        "id": "last",
+        "kind": "free",
+        "x": 18,
+        "y": 309,
+        "width": 440,
+        "height": 58,
+        "color": "#eae1d0"
+      }
+    ],
+    "assets": {},
+    "piece_types": {
+      "color0": {
+        "shape": "counter",
+        "width": 45,
+        "height": 53,
+        "color": "#e294aa",
+        "text_color": "#202739"
+      },
+      "color1": {
+        "shape": "counter",
+        "width": 45,
+        "height": 53,
+        "color": "#97bbef",
+        "text_color": "#202739"
+      },
+      "color2": {
+        "shape": "counter",
+        "width": 45,
+        "height": 53,
+        "color": "#ecc56f",
+        "text_color": "#202739"
+      },
+      "color3": {
+        "shape": "counter",
+        "width": 45,
+        "height": 53,
+        "color": "#89ccb6",
+        "text_color": "#202739"
+      }
+    },
+    "strings": {
+      "turn": "Player {n}’s turn",
+      "win": "Player {n} wins",
+      "draw": "Draw",
+      "server_invalid": "Illegal move",
+      "bonus": "Bonus rank: {n}",
+      "stock": "Stock: {n}",
+      "rack": "Your rack",
+      "last": "P{n}’s last meld · +{count}",
+      "no_meld": "No meld yet",
+      "score_count": "P{n}: {count} pts · {tiles} tiles",
+      "draw_tile": "Draw a tile"
+    },
+    "ui_code": "const SOURCE_STRINGS = {\"turn\": \"Player {n}’s turn\", \"win\": \"Player {n} wins\", \"draw\": \"Draw\", \"server_invalid\": \"Illegal move\", \"bonus\": \"Bonus rank: {n}\", \"stock\": \"Stock: {n}\", \"rack\": \"Your rack\", \"last\": \"P{n}’s last meld · +{count}\", \"no_meld\": \"No meld yet\", \"score_count\": \"P{n}: {count} pts · {tiles} tiles\", \"draw_tile\": \"Draw a tile\"};\nconst foreground = '#202739';\nconst muted = '#555e77';\n\nfunction translate(message) {\n  const strings = {...SOURCE_STRINGS, ...message.strings};\n  return (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name]));\n}\n\nfunction messageState(message) {\n  return message.type === 'ui_event' ? message.state_changed : message;\n}\n\nfunction canInteract(message) {\n  return message.status === 'ongoing' && !message.replay && Number.isInteger(message.acting_for_player_index);\n}\n\nfunction text(id, value, x, y, fontSize = 20, color = foreground) {\n  return {id, text: String(value), x, y, font_size: fontSize, color};\n}\n\nfunction button(id, label) {\n  return {id, kind: 'button', label};\n}\n\nfunction piece(id, type, board, x, y, content, extra = {}) {\n  return {id, type, board, position: {x, y}, text: String(content), ...extra};\n}\n\nfunction status(state, t) {\n  if (state.winner === null) return t('turn', {n: state.turn + 1});\n  return state.winner === -1 ? t('draw') : t('win', {n: state.winner + 1});\n}\n\nfunction tapped(message) {\n  return message.type === 'ui_event' && message.event.type === 'tap' ? message.event.id : null;\n}\n\nfunction rank(tile) { return tile % 12 + 1; }\nfunction suit(tile) { return Math.floor(tile / 12); }\n\nfunction meldPoints(tiles, bonus) {\n  const values = tiles.map(rank).sort((a,b) => a - b);\n  const suits = new Set(tiles.map(suit)).size;\n  const group = values[0] === values[2] && suits === 3;\n  const run = suits === 1 && values[1] === values[0] + 1 && values[2] === values[1] + 1;\n  if (!run && !group) return 0;\n  return (group ? 4 : 3) + (values.includes(bonus) ? 2 : 0);\n}\n\n\nconst symbols = ['◆', '●', '▲', '■'];\nfunction tileLabel(tile) {\n  return symbols[suit(tile)] + ' ' + rank(tile);\n}\n\nfunction moveId(move) {\n  return move.tiles.length ? 'meld_' + move.tiles.join('_') : 'draw';\n}\n\nconst gameUI = {\n  reduce(message) {\n    const frame = messageState(message);\n    const state = frame.view || frame.state;\n    const t = translate(frame);\n    const moves = canInteract(frame) ? state.legal : [];\n    const labels = [\n      text('turn', status(state, t), 18, 12, 26),\n      text('bonus', t('bonus', {n: state.bonus}), 18, 51, 20),\n      text('remaining', t('stock', {n: state.remaining}), 18, 80, 18, muted),\n      text('rack', t('rack'), 18, 157, 19),\n      text('last', state.last ? t('last', {n: state.last.seat + 1, count: state.last.points}) : t('no_meld'), 18, 284, 19),\n    ];\n    state.scores.forEach((score, seat) => {\n      const x = 18 + (seat % 2) * 229;\n      const y = 111 + Math.floor(seat / 2) * 26;\n      labels.push(text('score_' + seat, t('score_count', {n: seat + 1, count: score, tiles: state.counts[seat]}),\n        x, y, 16));\n    });\n    const pieces = state.hand.map((tile, index) => piece('tile_' + tile, 'color' + suit(tile), 'rack',\n      24 + 48 * index, 29, tileLabel(tile)));\n    if (state.last) {\n      state.last.tiles.forEach((tile, index) => pieces.push(piece('played_' + tile, 'color' + suit(tile),\n        'last', 24 + 48 * index, 29, tileLabel(tile))));\n    }\n    const controls = moves.map(move => button(moveId(move), move.tiles.length\n      ? move.tiles.map(tileLabel).join('   ') + '   +' + meldPoints(move.tiles, state.bonus)\n      : t('draw_tile')));\n    const output = {scene: {pieces, labels, controls}, local_state: {}};\n    const move = moves.find(option => moveId(option) === tapped(message));\n    if (move) output.make_move = move;\n    return output;\n  },\n};\n"
+  },
+  "rules": "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.",
+  "ui_instructions": "Choose one of the listed melds or draw a tile. Your oldest tile is on the left.",
+  "tutorial": {
+    "text": "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.",
+    "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><p>Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.</p>"
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"360\" rx=\"0\" fill=\"#3c5857\"/><rect x=\"139\" y=\"169\" width=\"83\" height=\"108\" rx=\"13\" fill=\"#24343c\"/><rect x=\"132\" y=\"160\" width=\"83\" height=\"108\" rx=\"13\" fill=\"#e294aa\"/><circle cx=\"155\" cy=\"212\" r=\"5\" fill=\"#24343c\"/><circle cx=\"173\" cy=\"212\" r=\"5\" fill=\"#24343c\"/><circle cx=\"191\" cy=\"212\" r=\"5\" fill=\"#24343c\"/><rect x=\"239\" y=\"143\" width=\"83\" height=\"108\" rx=\"13\" fill=\"#24343c\"/><rect x=\"232\" y=\"134\" width=\"83\" height=\"108\" rx=\"13\" fill=\"#97bbef\"/><circle cx=\"255\" cy=\"186\" r=\"5\" fill=\"#24343c\"/><circle cx=\"273\" cy=\"186\" r=\"5\" fill=\"#24343c\"/><circle cx=\"291\" cy=\"186\" r=\"5\" fill=\"#24343c\"/><rect x=\"339\" y=\"117\" width=\"83\" height=\"108\" rx=\"13\" fill=\"#24343c\"/><rect x=\"332\" y=\"108\" width=\"83\" height=\"108\" rx=\"13\" fill=\"#ecc56f\"/><circle cx=\"355\" cy=\"160\" r=\"5\" fill=\"#24343c\"/><circle cx=\"373\" cy=\"160\" r=\"5\" fill=\"#24343c\"/><circle cx=\"391\" cy=\"160\" r=\"5\" fill=\"#24343c\"/><rect x=\"439\" y=\"91\" width=\"83\" height=\"108\" rx=\"13\" fill=\"#24343c\"/><rect x=\"432\" y=\"82\" width=\"83\" height=\"108\" rx=\"13\" fill=\"#89ccb6\"/><circle cx=\"455\" cy=\"134\" r=\"5\" fill=\"#24343c\"/><circle cx=\"473\" cy=\"134\" r=\"5\" fill=\"#24343c\"/><circle cx=\"491\" cy=\"134\" r=\"5\" fill=\"#24343c\"/></svg>"
+    },
+    {
+      "caption": "Before: mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"19.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"42\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 3</text><rect x=\"67.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"90\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 8</text><rect x=\"115.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 10</text><rect x=\"163.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"186\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 9</text><rect x=\"211.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"234\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 7</text><rect x=\"259.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"282\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 12</text><rect x=\"307.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"330\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 8</text><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 1’s turn</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 3</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 34</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">No meld yet</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 0 pts · 7 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 0 pts · 7 tiles</text></svg>"
+    },
+    {
+      "caption": "Before: mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"19.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"42\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 5</text><rect x=\"67.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"90\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 6</text><rect x=\"115.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"138\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 9</text><rect x=\"163.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"186\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 11</text><rect x=\"211.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"234\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 1</text><rect x=\"259.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"282\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 2</text><rect x=\"307.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"330\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 3</text><rect x=\"355.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"378\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 5</text><rect x=\"19.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"42\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 12</text><rect x=\"67.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"90\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 12</text><rect x=\"115.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 12</text><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 2’s turn</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 6</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 18</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">P1’s last meld · +4</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 7 pts · 8 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 3 pts · 8 tiles</text></svg>"
+    },
+    {
+      "caption": "After: mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"19.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"42\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 2</text><rect x=\"67.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"90\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 3</text><rect x=\"115.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"138\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 5</text><rect x=\"163.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"186\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 10</text><rect x=\"211.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"234\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 11</text><rect x=\"259.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"282\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 3</text><rect x=\"307.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"330\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 11</text><rect x=\"355.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"378\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 1</text><rect x=\"403.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"426\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 1</text><rect x=\"19.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"42\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 2</text><rect x=\"67.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"90\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 3</text><rect x=\"115.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 4</text><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 1 wins</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 7</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 0</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">P2’s last meld · +3</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 7 pts · 9 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 6 pts · 9 tiles</text></svg>"
+    }
+  ],
+  "unit_tests": {
+    "state_schema": {
+      "type": "object",
+      "properties": {
+        "turn": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "winner": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stock": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 47
+          },
+          "minItems": 0,
+          "maxItems": 34,
+          "uniqueItems": true
+        },
+        "hands": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 47
+            },
+            "minItems": 0,
+            "maxItems": 9,
+            "uniqueItems": true
+          },
+          "minItems": 2,
+          "maxItems": 4
+        },
+        "scores": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "minItems": 2,
+          "maxItems": 4
+        },
+        "bonus": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "last": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "seat": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "tiles": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 47
+                  },
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "uniqueItems": true
+                },
+                "points": {
+                  "type": "integer",
+                  "minimum": 3,
+                  "maximum": 6
+                }
+              },
+              "required": [
+                "seat",
+                "tiles",
+                "points"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "turn",
+        "winner",
+        "stock",
+        "hands",
+        "scores",
+        "bonus",
+        "last"
+      ],
+      "additionalProperties": false
+    },
+    "move_schema": {
+      "type": "object",
+      "properties": {
+        "tiles": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 47
+              },
+              "minItems": 0,
+              "maxItems": 0
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 47
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "uniqueItems": true
+            }
+          ]
+        }
+      },
+      "required": [
+        "tiles"
+      ],
+      "additionalProperties": false
+    },
+    "view_schema": {
+      "type": "object",
+      "properties": {
+        "turn": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "winner": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scores": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "minItems": 2,
+          "maxItems": 4
+        },
+        "bonus": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "last": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "seat": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "tiles": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 47
+                  },
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "uniqueItems": true
+                },
+                "points": {
+                  "type": "integer",
+                  "minimum": 3,
+                  "maximum": 6
+                }
+              },
+              "required": [
+                "seat",
+                "tiles",
+                "points"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hand": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 47
+          },
+          "minItems": 0,
+          "maxItems": 9,
+          "uniqueItems": true
+        },
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "minItems": 2,
+          "maxItems": 4
+        },
+        "remaining": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 34
+        },
+        "legal": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tiles": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 47
+                    },
+                    "minItems": 0,
+                    "maxItems": 0
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 47
+                    },
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "uniqueItems": true
+                  }
+                ]
+              }
+            },
+            "required": [
+              "tiles"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 85
+        }
+      },
+      "required": [
+        "turn",
+        "winner",
+        "scores",
+        "bonus",
+        "last",
+        "hand",
+        "counts",
+        "remaining",
+        "legal"
+      ],
+      "additionalProperties": false
+    },
+    "cases": [
+      {
+        "name": "Initial move",
+        "description": "An example from a complete two-player match.",
+        "kind": "initial",
+        "ctx": {
+          "players": [
+            {
+              "id": "player-1",
+              "kind": "human",
+              "display_name": "Player 1",
+              "picture_url": "",
+              "max_loss": 5,
+              "active": true
+            },
+            {
+              "id": "player-2",
+              "kind": "human",
+              "display_name": "Player 2",
+              "picture_url": "",
+              "max_loss": 5,
+              "active": true
+            }
+          ],
+          "move_count": 0,
+          "pot": 10,
+          "seed": 82
+        },
+        "state": {
+          "stock": [
+            20,
+            29,
+            46,
+            41,
+            0,
+            11,
+            9,
+            30,
+            37,
+            44,
+            8,
+            23,
+            14,
+            47,
+            4,
+            3,
+            26,
+            12,
+            21,
+            6,
+            27,
+            19,
+            34,
+            16,
+            25,
+            13,
+            42,
+            38,
+            15,
+            22,
+            28,
+            24,
+            39,
+            36
+          ],
+          "hands": [
+            [
+              2,
+              31,
+              33,
+              32,
+              18,
+              35,
+              7
+            ],
+            [
+              45,
+              43,
+              5,
+              1,
+              10,
+              40,
+              17
+            ]
+          ],
+          "scores": [
+            0,
+            0
+          ],
+          "last": null,
+          "bonus": 3,
+          "turn": 0,
+          "winner": null
+        },
+        "player_id": "player-1",
+        "other_player_id": null,
+        "move": {
+          "tiles": [
+            31,
+            32,
+            33
+          ]
+        },
+        "expected_state": {
+          "stock": [
+            20,
+            29,
+            46,
+            41,
+            0,
+            11,
+            9,
+            30,
+            37,
+            44,
+            8,
+            23,
+            14,
+            47,
+            4,
+            3,
+            26,
+            12,
+            21,
+            6,
+            27,
+            19,
+            34,
+            16,
+            25,
+            13,
+            42,
+            38,
+            15,
+            22,
+            28,
+            24,
+            39,
+            36
+          ],
+          "hands": [
+            [
+              2,
+              18,
+              35,
+              7
+            ],
+            [
+              45,
+              43,
+              5,
+              1,
+              10,
+              40,
+              17
+            ]
+          ],
+          "scores": [
+            3,
+            0
+          ],
+          "last": {
+            "seat": 0,
+            "tiles": [
+              31,
+              32,
+              33
+            ],
+            "points": 3
+          },
+          "bonus": 4,
+          "turn": 1,
+          "winner": null
+        },
+        "expected_turn": [
+          "player-2"
+        ],
+        "view_of_mover": {
+          "scores": [
+            0,
+            0
+          ],
+          "last": null,
+          "bonus": 3,
+          "turn": 0,
+          "winner": null,
+          "hand": [
+            2,
+            31,
+            33,
+            32,
+            18,
+            35,
+            7
+          ],
+          "counts": [
+            7,
+            7
+          ],
+          "remaining": 34,
+          "legal": [
+            {
+              "tiles": []
+            },
+            {
+              "tiles": [
+                31,
+                32,
+                33
+              ]
+            }
+          ]
+        },
+        "view_of_other": {
+          "scores": [
+            0,
+            0
+          ],
+          "last": null,
+          "bonus": 3,
+          "turn": 0,
+          "winner": null,
+          "hand": [],
+          "counts": [
+            7,
+            7
+          ],
+          "remaining": 34,
+          "legal": []
+        },
+        "expected_view_of_mover": {
+          "scores": [
+            3,
+            0
+          ],
+          "last": {
+            "seat": 0,
+            "tiles": [
+              31,
+              32,
+              33
+            ],
+            "points": 3
+          },
+          "bonus": 4,
+          "turn": 1,
+          "winner": null,
+          "hand": [
+            2,
+            18,
+            35,
+            7
+          ],
+          "counts": [
+            4,
+            7
+          ],
+          "remaining": 34,
+          "legal": []
+        },
+        "expected_view_of_other": {
+          "scores": [
+            3,
+            0
+          ],
+          "last": {
+            "seat": 0,
+            "tiles": [
+              31,
+              32,
+              33
+            ],
+            "points": 3
+          },
+          "bonus": 4,
+          "turn": 1,
+          "winner": null,
+          "hand": [],
+          "counts": [
+            4,
+            7
+          ],
+          "remaining": 34,
+          "legal": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"19.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"42\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 3</text><rect x=\"67.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"90\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 8</text><rect x=\"115.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 10</text><rect x=\"163.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"186\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 9</text><rect x=\"211.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"234\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 7</text><rect x=\"259.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"282\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 12</text><rect x=\"307.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"330\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 8</text><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 1’s turn</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 3</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 34</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">No meld yet</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 0 pts · 7 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 0 pts · 7 tiles</text></svg>"
+          },
+          {
+            "caption": "Before: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 1’s turn</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 3</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 34</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">No meld yet</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 0 pts · 7 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 0 pts · 7 tiles</text></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"19.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"42\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 3</text><rect x=\"67.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"90\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 7</text><rect x=\"115.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 12</text><rect x=\"163.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"186\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 8</text><rect x=\"19.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"42\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 8</text><rect x=\"67.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"90\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 9</text><rect x=\"115.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 10</text><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 2’s turn</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 4</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 34</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">P1’s last meld · +3</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 3 pts · 4 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 0 pts · 7 tiles</text></svg>"
+          },
+          {
+            "caption": "After: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"19.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"42\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 8</text><rect x=\"67.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"90\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 9</text><rect x=\"115.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 10</text><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 2’s turn</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 4</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 34</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">P1’s last meld · +3</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 3 pts · 4 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 0 pts · 7 tiles</text></svg>"
+          }
+        ]
+      },
+      {
+        "name": "Intermediate move",
+        "description": "An example from a complete two-player match.",
+        "kind": "intermediate",
+        "ctx": {
+          "players": [
+            {
+              "id": "player-1",
+              "kind": "human",
+              "display_name": "Player 1",
+              "picture_url": "",
+              "max_loss": 5,
+              "active": true
+            },
+            {
+              "id": "player-2",
+              "kind": "human",
+              "display_name": "Player 2",
+              "picture_url": "",
+              "max_loss": 5,
+              "active": true
+            }
+          ],
+          "move_count": 19,
+          "pot": 10,
+          "seed": 101
+        },
+        "state": {
+          "stock": [
+            26,
+            12,
+            21,
+            6,
+            27,
+            19,
+            34,
+            16,
+            25,
+            13,
+            42,
+            38,
+            15,
+            22,
+            28,
+            24,
+            39,
+            36
+          ],
+          "hands": [
+            [
+              18,
+              7,
+              29,
+              41,
+              30,
+              44,
+              47,
+              3
+            ],
+            [
+              40,
+              17,
+              20,
+              46,
+              0,
+              37,
+              14,
+              4
+            ]
+          ],
+          "scores": [
+            7,
+            3
+          ],
+          "last": {
+            "seat": 0,
+            "tiles": [
+              11,
+              23,
+              35
+            ],
+            "points": 4
+          },
+          "bonus": 6,
+          "turn": 1,
+          "winner": null
+        },
+        "player_id": "player-2",
+        "other_player_id": null,
+        "move": {
+          "tiles": []
+        },
+        "expected_state": {
+          "stock": [
+            12,
+            21,
+            6,
+            27,
+            19,
+            34,
+            16,
+            25,
+            13,
+            42,
+            38,
+            15,
+            22,
+            28,
+            24,
+            39,
+            36
+          ],
+          "hands": [
+            [
+              18,
+              7,
+              29,
+              41,
+              30,
+              44,
+              47,
+              3
+            ],
+            [
+              40,
+              17,
+              20,
+              46,
+              0,
+              37,
+              14,
+              4,
+              26
+            ]
+          ],
+          "scores": [
+            7,
+            3
+          ],
+          "last": {
+            "seat": 0,
+            "tiles": [
+              11,
+              23,
+              35
+            ],
+            "points": 4
+          },
+          "bonus": 6,
+          "turn": 0,
+          "winner": null
+        },
+        "expected_turn": [
+          "player-1"
+        ],
+        "view_of_mover": {
+          "scores": [
+            7,
+            3
+          ],
+          "last": {
+            "seat": 0,
+            "tiles": [
+              11,
+              23,
+              35
+            ],
+            "points": 4
+          },
+          "bonus": 6,
+          "turn": 1,
+          "winner": null,
+          "hand": [
+            40,
+            17,
+            20,
+            46,
+            0,
+            37,
+            14,
+            4
+          ],
+          "counts": [
+            8,
+            8
+          ],
+          "remaining": 18,
+          "legal": [
+            {
+              "tiles": []
+            }
+          ]
+        },
+        "view_of_other": {
+          "scores": [
+            7,
+            3
+          ],
+          "last": {
+            "seat": 0,
+            "tiles": [
+              11,
+              23,
+              35
+            ],
+            "points": 4
+          },
+          "bonus": 6,
+          "turn": 1,
+          "winner": null,
+          "hand": [],
+          "counts": [
+            8,
+            8
+          ],
+          "remaining": 18,
+          "legal": []
+        },
+        "expected_view_of_mover": {
+          "scores": [
+            7,
+            3
+          ],
+          "last": {
+            "seat": 0,
+            "tiles": [
+              11,
+              23,
+              35
+            ],
+            "points": 4
+          },
+          "bonus": 6,
+          "turn": 0,
+          "winner": null,
+          "hand": [
+            40,
+            17,
+            20,
+            46,
+            0,
+            37,
+            14,
+            4,
+            26
+          ],
+          "counts": [
+            8,
+            9
+          ],
+          "remaining": 17,
+          "legal": []
+        },
+        "expected_view_of_other": {
+          "scores": [
+            7,
+            3
+          ],
+          "last": {
+            "seat": 0,
+            "tiles": [
+              11,
+              23,
+              35
+            ],
+            "points": 4
+          },
+          "bonus": 6,
+          "turn": 0,
+          "winner": null,
+          "hand": [],
+          "counts": [
+            8,
+            9
+          ],
+          "remaining": 17,
+          "legal": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"19.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"42\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 5</text><rect x=\"67.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"90\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 6</text><rect x=\"115.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"138\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 9</text><rect x=\"163.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"186\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 11</text><rect x=\"211.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"234\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 1</text><rect x=\"259.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"282\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 2</text><rect x=\"307.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"330\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 3</text><rect x=\"355.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"378\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 5</text><rect x=\"19.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"42\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 12</text><rect x=\"67.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"90\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 12</text><rect x=\"115.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 12</text><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 2’s turn</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 6</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 18</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">P1’s last meld · +4</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 7 pts · 8 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 3 pts · 8 tiles</text></svg>"
+          },
+          {
+            "caption": "Before: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"19.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"42\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 12</text><rect x=\"67.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"90\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 12</text><rect x=\"115.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 12</text><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 2’s turn</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 6</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 18</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">P1’s last meld · +4</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 7 pts · 8 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 3 pts · 8 tiles</text></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"19.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"42\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 5</text><rect x=\"67.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"90\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 6</text><rect x=\"115.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"138\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 9</text><rect x=\"163.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"186\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 11</text><rect x=\"211.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"234\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 1</text><rect x=\"259.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"282\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 2</text><rect x=\"307.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"330\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 3</text><rect x=\"355.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"378\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 5</text><rect x=\"403.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"426\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 3</text><rect x=\"19.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"42\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 12</text><rect x=\"67.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"90\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 12</text><rect x=\"115.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 12</text><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 1’s turn</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 6</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 17</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">P1’s last meld · +4</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 7 pts · 8 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 3 pts · 9 tiles</text></svg>"
+          },
+          {
+            "caption": "After: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"19.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"42\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 12</text><rect x=\"67.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"90\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 12</text><rect x=\"115.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 12</text><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 1’s turn</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 6</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 17</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">P1’s last meld · +4</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 7 pts · 8 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 3 pts · 9 tiles</text></svg>"
+          }
+        ]
+      },
+      {
+        "name": "Terminal move",
+        "description": "An example from a complete two-player match.",
+        "kind": "terminal",
+        "ctx": {
+          "players": [
+            {
+              "id": "player-1",
+              "kind": "human",
+              "display_name": "Player 1",
+              "picture_url": "",
+              "max_loss": 5,
+              "active": true
+            },
+            {
+              "id": "player-2",
+              "kind": "human",
+              "display_name": "Player 2",
+              "picture_url": "",
+              "max_loss": 5,
+              "active": true
+            }
+          ],
+          "move_count": 37,
+          "pot": 10,
+          "seed": 119
+        },
+        "state": {
+          "stock": [
+            36
+          ],
+          "hands": [
+            [
+              12,
+              6,
+              19,
+              16,
+              13,
+              42,
+              15,
+              28,
+              39
+            ],
+            [
+              0,
+              37,
+              14,
+              4,
+              21,
+              34,
+              38,
+              22,
+              24
+            ]
+          ],
+          "scores": [
+            7,
+            6
+          ],
+          "last": {
+            "seat": 1,
+            "tiles": [
+              25,
+              26,
+              27
+            ],
+            "points": 3
+          },
+          "bonus": 7,
+          "turn": 1,
+          "winner": null
+        },
+        "player_id": "player-2",
+        "other_player_id": null,
+        "move": {
+          "tiles": []
+        },
+        "expected_state": {
+          "stock": [],
+          "hands": [
+            [
+              12,
+              6,
+              19,
+              16,
+              13,
+              42,
+              15,
+              28,
+              39
+            ],
+            [
+              37,
+              14,
+              4,
+              21,
+              34,
+              38,
+              22,
+              24,
+              36
+            ]
+          ],
+          "scores": [
+            7,
+            6
+          ],
+          "last": {
+            "seat": 1,
+            "tiles": [
+              25,
+              26,
+              27
+            ],
+            "points": 3
+          },
+          "bonus": 7,
+          "turn": 1,
+          "winner": 0
+        },
+        "expected_turn": null,
+        "view_of_mover": {
+          "scores": [
+            7,
+            6
+          ],
+          "last": {
+            "seat": 1,
+            "tiles": [
+              25,
+              26,
+              27
+            ],
+            "points": 3
+          },
+          "bonus": 7,
+          "turn": 1,
+          "winner": null,
+          "hand": [
+            0,
+            37,
+            14,
+            4,
+            21,
+            34,
+            38,
+            22,
+            24
+          ],
+          "counts": [
+            9,
+            9
+          ],
+          "remaining": 1,
+          "legal": [
+            {
+              "tiles": []
+            }
+          ]
+        },
+        "view_of_other": {
+          "scores": [
+            7,
+            6
+          ],
+          "last": {
+            "seat": 1,
+            "tiles": [
+              25,
+              26,
+              27
+            ],
+            "points": 3
+          },
+          "bonus": 7,
+          "turn": 1,
+          "winner": null,
+          "hand": [],
+          "counts": [
+            9,
+            9
+          ],
+          "remaining": 1,
+          "legal": []
+        },
+        "expected_view_of_mover": {
+          "scores": [
+            7,
+            6
+          ],
+          "last": {
+            "seat": 1,
+            "tiles": [
+              25,
+              26,
+              27
+            ],
+            "points": 3
+          },
+          "bonus": 7,
+          "turn": 1,
+          "winner": 0,
+          "hand": [
+            37,
+            14,
+            4,
+            21,
+            34,
+            38,
+            22,
+            24,
+            36
+          ],
+          "counts": [
+            9,
+            9
+          ],
+          "remaining": 0,
+          "legal": []
+        },
+        "expected_view_of_other": {
+          "scores": [
+            7,
+            6
+          ],
+          "last": {
+            "seat": 1,
+            "tiles": [
+              25,
+              26,
+              27
+            ],
+            "points": 3
+          },
+          "bonus": 7,
+          "turn": 1,
+          "winner": 0,
+          "hand": [],
+          "counts": [
+            9,
+            9
+          ],
+          "remaining": 0,
+          "legal": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"19.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"42\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 1</text><rect x=\"67.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"90\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 2</text><rect x=\"115.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"138\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 3</text><rect x=\"163.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"186\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 5</text><rect x=\"211.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"234\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 10</text><rect x=\"259.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"282\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 11</text><rect x=\"307.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"330\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 3</text><rect x=\"355.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"378\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 11</text><rect x=\"403.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"426\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 1</text><rect x=\"19.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"42\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 2</text><rect x=\"67.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"90\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 3</text><rect x=\"115.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 4</text><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 2’s turn</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 7</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 1</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">P2’s last meld · +3</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 7 pts · 9 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 6 pts · 9 tiles</text></svg>"
+          },
+          {
+            "caption": "Before: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"19.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"42\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 2</text><rect x=\"67.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"90\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 3</text><rect x=\"115.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 4</text><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 2’s turn</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 7</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 1</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">P2’s last meld · +3</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 7 pts · 9 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 6 pts · 9 tiles</text></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"19.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"42\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 2</text><rect x=\"67.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"90\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 3</text><rect x=\"115.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#e294aa\"/><text x=\"138\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">◆ 5</text><rect x=\"163.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"186\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 10</text><rect x=\"211.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"234\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 11</text><rect x=\"259.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"282\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 3</text><rect x=\"307.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#97bbef\"/><text x=\"330\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">● 11</text><rect x=\"355.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"378\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 1</text><rect x=\"403.5\" y=\"183.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#89ccb6\"/><text x=\"426\" y=\"210\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">■ 1</text><rect x=\"19.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"42\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 2</text><rect x=\"67.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"90\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 3</text><rect x=\"115.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 4</text><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 1 wins</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 7</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 0</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">P2’s last meld · +3</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 7 pts · 9 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 6 pts · 9 tiles</text></svg>"
+          },
+          {
+            "caption": "After: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 393\"><rect x=\"0\" y=\"0\" width=\"480\" height=\"393\" rx=\"0\" fill=\"#ffffff\"/><rect x=\"18\" y=\"181\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"18\" y=\"309\" width=\"440\" height=\"58\" rx=\"8\" fill=\"#eae1d0\"/><rect x=\"19.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"42\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 2</text><rect x=\"67.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"90\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 3</text><rect x=\"115.5\" y=\"311.5\" width=\"45\" height=\"53\" rx=\"4\" fill=\"#ecc56f\"/><text x=\"138\" y=\"338\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"22.5\" fill=\"#202739\">▲ 4</text><text x=\"18\" y=\"38\" font-size=\"26\" fill=\"#202739\">Player 1 wins</text><text x=\"18\" y=\"71\" font-size=\"20\" fill=\"#202739\">Bonus rank: 7</text><text x=\"18\" y=\"98\" font-size=\"18\" fill=\"#555e77\">Stock: 0</text><text x=\"18\" y=\"176\" font-size=\"19\" fill=\"#202739\">Your rack</text><text x=\"18\" y=\"303\" font-size=\"19\" fill=\"#202739\">P2’s last meld · +3</text><text x=\"18\" y=\"127\" font-size=\"16\" fill=\"#202739\">P1: 7 pts · 9 tiles</text><text x=\"247\" y=\"127\" font-size=\"16\" fill=\"#202739\">P2: 6 pts · 9 tiles</text></svg>"
+          }
+        ],
+        "expected_payouts": {
+          "player-1": 10
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "player-1"
+          ]
+        }
+      }
+    ]
+  },
+  "translations": {
+    "es": {
+      "display_name": "Spectrum Ladder",
+      "short_description": "Forma tríos de fichas y aprovecha una cifra de bonificación cambiante en una carrera a 15 puntos.",
+      "game_logic_rules": "Empieza con siete fichas privadas. Juega tres rangos consecutivos del mismo palo por tres puntos, o tres del mismo rango y palos distintos por cuatro. Suma dos puntos si incluyes el rango extra. El rango extra avanza después de cada trío y las fichas jugadas salen del juego. Puedes robar en vez de jugar. Si tienes nueve fichas, la nueva reemplaza la más antigua. La partida acaba al llegar a 15 puntos o agotarse la reserva. Gana el mayor puntaje.",
+      "game_ui_rules": "Elige un trío de la lista o roba una ficha. La ficha más antigua está a la izquierda.",
+      "tutorial_strings": {
+        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "Empieza con siete fichas privadas. Juega tres rangos consecutivos del mismo palo por tres puntos, o tres del mismo rango y palos distintos por cuatro. Suma dos puntos si incluyes el rango extra. El rango extra avanza después de cada trío y las fichas jugadas salen del juego. Puedes robar en vez de jugar. Si tienes nueve fichas, la nueva reemplaza la más antigua. La partida acaba al llegar a 15 puntos o agotarse la reserva. Gana el mayor puntaje."
+      },
+      "client_strings": {
+        "turn": "Turno del jugador {n}",
+        "win": "Gana el jugador {n}",
+        "draw": "Empate",
+        "server_invalid": "Jugada no válida",
+        "bonus": "Rango extra: {n}",
+        "stock": "Reserva: {n}",
+        "rack": "Tus fichas",
+        "last": "Último trío J{n} · +{count}",
+        "no_meld": "Sin tríos aún",
+        "score_count": "J{n}: {count} pts · {tiles} fichas",
+        "draw_tile": "Robar ficha"
+      }
+    },
+    "fr": {
+      "display_name": "Spectrum Ladder",
+      "short_description": "Formez des groupes de trois tuiles et visez un chiffre bonus qui change dans une course à 15 points.",
+      "game_logic_rules": "Commencez avec sept tuiles privées. Trois rangs consécutifs d’une couleur valent trois points, ou trois rangs identiques de couleurs différentes en valent quatre. Le rang bonus rapporte deux points de plus. Il avance après chaque combinaison et les tuiles jouées sortent de la partie. Vous pouvez piocher. Si vous avez neuf tuiles, la nouvelle remplace la plus ancienne. La partie finit à 15 points ou quand la réserve est vide. Le meilleur score gagne.",
+      "game_ui_rules": "Choisissez une combinaison ou piochez une tuile. La plus ancienne est à gauche.",
+      "tutorial_strings": {
+        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "Commencez avec sept tuiles privées. Trois rangs consécutifs d’une couleur valent trois points, ou trois rangs identiques de couleurs différentes en valent quatre. Le rang bonus rapporte deux points de plus. Il avance après chaque combinaison et les tuiles jouées sortent de la partie. Vous pouvez piocher. Si vous avez neuf tuiles, la nouvelle remplace la plus ancienne. La partie finit à 15 points ou quand la réserve est vide. Le meilleur score gagne."
+      },
+      "client_strings": {
+        "turn": "Au tour du joueur {n}",
+        "win": "Le joueur {n} gagne",
+        "draw": "Match nul",
+        "server_invalid": "Coup non autorisé",
+        "bonus": "Rang bonus : {n}",
+        "stock": "Réserve : {n}",
+        "rack": "Vos tuiles",
+        "last": "Dernière pose J{n} · +{count}",
+        "no_meld": "Aucune combinaison",
+        "score_count": "J{n} : {count} pts · {tiles} tuiles",
+        "draw_tile": "Piocher une tuile"
+      }
+    },
+    "de": {
+      "display_name": "Spectrum Ladder",
+      "short_description": "Bilde Dreierkombinationen und nutze wechselnde Bonuszahlen im Rennen um 15 Punkte.",
+      "game_logic_rules": "Beginne mit sieben verdeckten Steinen. Drei aufeinanderfolgende Zahlen derselben Farbe bringen drei Punkte. Drei gleiche Zahlen in verschiedenen Farben bringen vier. Die Bonuszahl bringt zwei extra. Sie rückt nach jeder Kombination weiter und gespielte Steine werden entfernt. Du kannst stattdessen ziehen. Bei neun Steinen ersetzt der neue Stein den ältesten. Bei 15 Punkten oder leerem Vorrat endet das Spiel. Die höchste Punktzahl gewinnt.",
+      "game_ui_rules": "Wähle eine angezeigte Kombination oder ziehe einen Stein. Der älteste liegt links.",
+      "tutorial_strings": {
+        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "Beginne mit sieben verdeckten Steinen. Drei aufeinanderfolgende Zahlen derselben Farbe bringen drei Punkte. Drei gleiche Zahlen in verschiedenen Farben bringen vier. Die Bonuszahl bringt zwei extra. Sie rückt nach jeder Kombination weiter und gespielte Steine werden entfernt. Du kannst stattdessen ziehen. Bei neun Steinen ersetzt der neue Stein den ältesten. Bei 15 Punkten oder leerem Vorrat endet das Spiel. Die höchste Punktzahl gewinnt."
+      },
+      "client_strings": {
+        "turn": "Spieler {n} ist am Zug",
+        "win": "Spieler {n} gewinnt",
+        "draw": "Unentschieden",
+        "server_invalid": "Ungültiger Zug",
+        "bonus": "Bonuszahl: {n}",
+        "stock": "Vorrat: {n}",
+        "rack": "Deine Steine",
+        "last": "Letzter Satz S{n} · +{count}",
+        "no_meld": "Noch keine Kombination",
+        "score_count": "S{n}: {count} P. · {tiles} Steine",
+        "draw_tile": "Stein ziehen"
+      }
+    },
+    "pt": {
+      "display_name": "Spectrum Ladder",
+      "short_description": "Forme trios de peças e aproveite um número bônus que muda na corrida a 15 pontos.",
+      "game_logic_rules": "Comece com sete peças privadas. Três números seguidos do mesmo naipe valem três pontos, ou três números iguais de naipes distintos valem quatro. Incluir o número bônus dá mais dois pontos. O bônus avança depois de cada trio e as peças usadas saem. Você pode comprar. Com nove peças, a nova substitui a mais antiga. O jogo termina aos 15 pontos ou quando a reserva acabar. Vence a maior pontuação.",
+      "game_ui_rules": "Escolha um trio da lista ou compre uma peça. A peça mais antiga fica à esquerda.",
+      "tutorial_strings": {
+        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "Comece com sete peças privadas. Três números seguidos do mesmo naipe valem três pontos, ou três números iguais de naipes distintos valem quatro. Incluir o número bônus dá mais dois pontos. O bônus avança depois de cada trio e as peças usadas saem. Você pode comprar. Com nove peças, a nova substitui a mais antiga. O jogo termina aos 15 pontos ou quando a reserva acabar. Vence a maior pontuação."
+      },
+      "client_strings": {
+        "turn": "Vez do jogador {n}",
+        "win": "Jogador {n} vence",
+        "draw": "Empate",
+        "server_invalid": "Jogada inválida",
+        "bonus": "Número bônus: {n}",
+        "stock": "Reserva: {n}",
+        "rack": "Suas peças",
+        "last": "Último trio J{n} · +{count}",
+        "no_meld": "Nenhum trio ainda",
+        "score_count": "J{n}: {count} pts · {tiles} peças",
+        "draw_tile": "Comprar peça"
+      }
+    },
+    "zh": {
+      "display_name": "光谱阶梯",
+      "short_description": "拼出三枚一组的牌型，利用轮换奖励点数抢先达到 15 分。",
+      "game_logic_rules": "开局各有七枚隐藏牌。同花色的三个连续数字得三分，不同花色的三个相同数字得四分。含奖励数字另加两分。每次成组后奖励数字前进，已打出的牌离场。也可改为摸牌。手牌满九枚时新牌替换最早的一枚。有人达到 15 分或牌堆用完即结束，最高分获胜。",
+      "game_ui_rules": "从列表选择牌型，或摸一枚牌。最早的手牌在左边。",
+      "tutorial_strings": {
+        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "开局各有七枚隐藏牌。同花色的三个连续数字得三分，不同花色的三个相同数字得四分。含奖励数字另加两分。每次成组后奖励数字前进，已打出的牌离场。也可改为摸牌。手牌满九枚时新牌替换最早的一枚。有人达到 15 分或牌堆用完即结束，最高分获胜。"
+      },
+      "client_strings": {
+        "turn": "玩家 {n} 的回合",
+        "win": "玩家 {n} 获胜",
+        "draw": "平局",
+        "server_invalid": "此步无效",
+        "bonus": "奖励数字：{n}",
+        "stock": "牌堆：{n}",
+        "rack": "你的手牌",
+        "last": "玩家 {n} 的上次成组 · +{count}",
+        "no_meld": "尚未成组",
+        "score_count": "玩家 {n}：{count} 分 · {tiles} 枚",
+        "draw_tile": "摸牌"
+      }
+    },
+    "hi": {
+      "display_name": "स्पेक्ट्रम लैडर",
+      "short_description": "तीन टाइलों के मेल बनाएँ, बदलते बोनस अंक का लाभ लें और 15 तक पहले पहुँचें।",
+      "game_logic_rules": "सात निजी टाइलों से शुरू करें। एक ही सूट की तीन लगातार संख्याओं पर तीन अंक, या तीन अलग सूट की समान संख्या पर चार अंक मिलते हैं। बोनस संख्या शामिल हो तो दो अंक अतिरिक्त। हर मेल के बाद बोनस आगे बढ़ता है और खेली टाइलें हटती हैं। चाहें तो टाइल खींचें। नौ टाइल हों तो नई सबसे पुरानी को बदलती है। 15 अंक या भंडार खत्म होने पर सर्वाधिक अंक वाला जीतता है।",
+      "game_ui_rules": "सूची से कोई मेल चुनें या एक टाइल खींचें। सबसे पुरानी टाइल बाईं ओर है।",
+      "tutorial_strings": {
+        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "सात निजी टाइलों से शुरू करें। एक ही सूट की तीन लगातार संख्याओं पर तीन अंक, या तीन अलग सूट की समान संख्या पर चार अंक मिलते हैं। बोनस संख्या शामिल हो तो दो अंक अतिरिक्त। हर मेल के बाद बोनस आगे बढ़ता है और खेली टाइलें हटती हैं। चाहें तो टाइल खींचें। नौ टाइल हों तो नई सबसे पुरानी को बदलती है। 15 अंक या भंडार खत्म होने पर सर्वाधिक अंक वाला जीतता है।"
+      },
+      "client_strings": {
+        "turn": "खिलाड़ी {n} की बारी",
+        "win": "खिलाड़ी {n} जीता",
+        "draw": "मुकाबला बराबर",
+        "server_invalid": "अमान्य चाल",
+        "bonus": "बोनस संख्या: {n}",
+        "stock": "भंडार: {n}",
+        "rack": "आपकी टाइलें",
+        "last": "खि{n} का पिछला मेल · +{count}",
+        "no_meld": "अभी कोई मेल नहीं",
+        "score_count": "खि{n}: {count} अंक · {tiles} टाइल",
+        "draw_tile": "टाइल खींचें"
+      }
+    },
+    "ar": {
+      "display_name": "سُلَّم الطيف",
+      "short_description": "كوّن مجموعات من ثلاث قطع وطارد الرقم الإضافي المتغيّر في سباق إلى 15 نقطة.",
+      "game_logic_rules": "ابدأ بسبع قطع خاصة. ثلاث رتب متتالية من فئة واحدة تمنح ثلاث نقاط، وثلاث رتب متطابقة من فئات مختلفة تمنح أربعًا. إدراج الرقم الإضافي يمنح نقطتين. يتقدّم الرقم الإضافي بعد كل مجموعة وتخرج القطع الملعوبة من اللعبة. يمكنك السحب بدلًا من اللعب. عند امتلاء الحامل بتسع قطع، تحل الجديدة محل الأقدم. تنتهي اللعبة عند بلوغ 15 نقطة أو نفاد المخزون. يفوز أعلى رصيد.",
+      "game_ui_rules": "اختر مجموعة من القائمة أو اسحب قطعة. أقدم قطعك على اليسار.",
+      "tutorial_strings": {
+        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "ابدأ بسبع قطع خاصة. ثلاث رتب متتالية من فئة واحدة تمنح ثلاث نقاط، وثلاث رتب متطابقة من فئات مختلفة تمنح أربعًا. إدراج الرقم الإضافي يمنح نقطتين. يتقدّم الرقم الإضافي بعد كل مجموعة وتخرج القطع الملعوبة من اللعبة. يمكنك السحب بدلًا من اللعب. عند امتلاء الحامل بتسع قطع، تحل الجديدة محل الأقدم. تنتهي اللعبة عند بلوغ 15 نقطة أو نفاد المخزون. يفوز أعلى رصيد."
+      },
+      "client_strings": {
+        "turn": "دور اللاعب {n}",
+        "win": "فاز اللاعب {n}",
+        "draw": "تعادل",
+        "server_invalid": "نقلة غير صالحة",
+        "bonus": "الرقم الإضافي: {n}",
+        "stock": "المخزون: {n}",
+        "rack": "حاملك",
+        "last": "آخر مجموعة للاعب {n} · +{count}",
+        "no_meld": "لا مجموعة بعد",
+        "score_count": "اللاعب {n}: {count} نقطة · {tiles} قطع",
+        "draw_tile": "اسحب قطعة"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "example-only-spectrum_ladder-replace-before-publishing"
+}

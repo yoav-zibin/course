@@ -27,6 +27,14 @@ references, image data, topology and byte limits that JSON Schema cannot fully
 express. See [the spreadsheet requirements review](declarative-game-coverage.md)
 for the supported families and limits of this version.
 
+## Catalog placement
+
+Include the permanent carousel ID in the submission's `category` field.
+The list of IDs is at `GET /v2/games/carousels`. For example, Ludo uses
+`race`, Junction Words uses `word-puzzles`, and Spectrum Ladder uses
+`rummy-matching`. See the [import reference](agent-game-import.md#request)
+for fallback placement and category updates.
+
 ## Separate rules from presentation
 
 `server_code` keeps the existing

@@ -27,6 +27,7 @@ from game_platform.game_traces import RESOLUTIONS, canonical_json, step4_require
 from game_platform.tools.declarative_demo import DEMO_KINDS
 
 PACKAGES = Path(__file__).resolve().parents[1] / "games" / "declarative"
+CATALOG_ADDITIONS = ("ludo", "junction_words", "spectrum_ladder")
 
 
 def ui_message(logic, result, ctx, seat, seed, strings=None):
@@ -1293,7 +1294,7 @@ def main():
     parser.add_argument("--base-url", required=True)
     parser.add_argument("--state-file", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
-    parser.add_argument("--kinds", nargs="+", choices=DEMO_KINDS, default=list(DEMO_KINDS))
+    parser.add_argument("--kinds", nargs="+", choices=(*DEMO_KINDS, *CATALOG_ADDITIONS), default=list(DEMO_KINDS))
     args = parser.parse_args()
     checkout = PACKAGES.parents[1]
     if args.state_file.resolve().is_relative_to(checkout):
