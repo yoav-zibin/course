@@ -59,7 +59,7 @@ match winner.
 | Guandan | 3, 5 | `50ebb440-5eda-4cd8-85f2-c171e28f8e88` |
 | Chaturaji | 4 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
 | Dara | 4 | `a3d6d097-216d-4c8e-aa8c-16cc3d8c2d10` |
-| Parcheesi | 4 | `cfc7c8bd-ce8f-4399-a6ab-f51237f438d0` |
+| Parcheesi | 4, 8 | `cfc7c8bd-ce8f-4399-a6ab-f51237f438d0` |
 | Ouk Chatrang | 4 | `c867fdb8-3f5c-449d-a438-708e82a99613` |
 | Jungle | 6, 8 | `b2fd2252-182a-4946-b61f-e687acb2b825` |
 | Janggi | 4 | `544109aa-ca2e-4ee3-b057-8d6165708992` |
@@ -844,3 +844,19 @@ the winner in free matches and clarify how the round ends at 13.
 BuildPlay keeps 2–4 seats, a fixed first seat, refills when a draw falls
 short, and lets tied leaders play full tiebreak rounds.
 [Steve Jackson Games rules](https://www.sjgames.com/dice/zombiedice/img/ZDRules_English.pdf)
+
+For Parcheesi v8, export the pinned authoring package. Extract `server.js`,
+`ui.js`, `rules.txt`, and `ui_instructions.txt` as plain text. Serialize the
+declarative assets, boards, piece types, strings and viewport, along with
+`all_state_public`, the tutorial, seven authored translations, and the approved
+examples and schemas (`unit_tests.json`) as sorted, two-space UTF-8 JSON.
+Apply `parcheesi-v8.patch` to build v9.
+
+The shared board shows the active player, available dice and bonuses, legal
+destinations, and the previous move. The rules enforce safety squares and
+blockades, allow entry to the home lane only at its turnoff, count
+only die values toward a doubles reroll, end unfinished races on move 170,
+and report forfeit winners. The BuildPlay variant has 2–4 players with
+four pawns each, automatic rolls, optional laps, and the progress safeguard.
+[Winning Moves Royal Edition rules](https://winning-moves.com/images/Parcheesi_Rules_2023.pdf)
+· [Hasbro rules](https://www.hasbro.com/common/documents/d994fb416bf710149832da38f6b0f2b2/1AA889AD5056900B10304E7F82B7EEAE.pdf)
