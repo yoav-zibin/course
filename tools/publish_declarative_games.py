@@ -1096,7 +1096,8 @@ def publish(base, state_path, kinds):
             entry["steps"][step_key] = True
             entry["sessions"].append({"mode": mode, "config": config, "moves_verified": len(trace["moves"])})
             save_private(state_path, state)
-        status_path = "/game-test/status?" + urllib.parse.urlencode({"secret": entry["secret"]})
+        tested_query = urllib.parse.urlencode(common)
+        status_path = "/game-test/status?" + tested_query
         status = request(base, status_path)
         deadline = time.monotonic() + 20 * 60
         while status.get("steps", {}).get("browser_audit", {}).get("state") == "pending" and time.monotonic() < deadline:
@@ -1108,12 +1109,12 @@ def publish(base, state_path, kinds):
         # Freeze the exact tested host, even if a deployment changed the default
         # renderer asset version between step 1 and this final import. Known old
         # platform hosts remain valid; regenerating one would change the hash.
-        tested = request(base, "/game-test/submission?" + urllib.parse.urlencode({"secret": entry["secret"]}))
+        tested = request(base, "/game-test/submission?" + tested_query)
         recorded = GameImport.model_validate(tested["body"])
         if tested["submission_id"] != entry["submission_id"] or (
             recorded.model_dump(exclude={"client_code"}) != body.model_dump(exclude={"client_code"})
         ):
-            raise RuntimeError(f"{kind}: the latest tested package changed; restart its authoring flow")
+            raise RuntimeError(f"{kind}: the selected tested package changed; restart its authoring flow")
         # Creation and updates share the tested payload, but updates always
         # name the saved game explicitly and use the single PATCH endpoint.
         if entry.get("id"):

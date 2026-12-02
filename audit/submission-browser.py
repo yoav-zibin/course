@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -47,7 +48,7 @@ def test_runs(suite):
         yield from test_runs(child)
 
 
-def browser_report(candidate):
+def browser_report(candidate, *, vm=False):
     game = candidate["game"]
     with tempfile.TemporaryDirectory() as work:
         directory = Path(work)
@@ -56,13 +57,17 @@ def browser_report(candidate):
         report = directory / "report.json"
         # No OIDC or repository credential is inherited by the disposable server.
         env = {key: value for key, value in os.environ.items() if key in {
-            "PATH", "HOME", "LANG", "TMPDIR", "CI", "PLAYWRIGHT_BROWSERS_PATH",
+            "PATH", "HOME", "LANG", "TMPDIR", "CI", "PLAYWRIGHT_BROWSERS_PATH", "E2E_PYTHON",
         }}
         env.update(E2E_GAME_CATALOG=str(catalog), CHAOS_ALL_ROSTERS="1", CHAOS_SEED=str(SEED),
                    CHAOS_EXTENDED_CASES="1",
                    CHAOS_REPORT=str(report), CHAOS_OUTPUT_DIR=str(directory / "results"))
-        subprocess.run(["npx", "--no-install", "playwright", "test", "-c", "playwright.chaos.config.ts"],
-                       cwd=REPO, env=env, timeout=480, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        command = ["npx", "--no-install", "playwright", "test", "-c", "playwright.chaos.config.ts"]
+        if vm:
+            env.update(CI="1", CHAOS_VM="1")
+            command.extend(["--workers=1"])
+        subprocess.run(command, cwd=REPO, env=env, timeout=1140 if vm else 480,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         runs = []
         replays = []
         raw = json.loads(report.read_text())
@@ -107,12 +112,19 @@ def smoke_candidate():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["queue", "run", "smoke"])
+    parser.add_argument("mode", choices=["queue", "run", "smoke", "vm-candidate"])
     parser.add_argument("--shards", type=int, choices=(1, 4), default=1)
     parser.add_argument("--shard", type=int, choices=range(4), default=0)
     args = parser.parse_args()
     if args.shard >= args.shards:
         parser.error("shard index must be less than the shard count")
+    if args.mode == "vm-candidate":
+        candidate = json.loads(sys.stdin.buffer.read(2_000_001))
+        report = json.dumps(browser_report(candidate, vm=True), ensure_ascii=False)
+        if len(report.encode()) > 220_000:
+            raise IncompleteBrowserRun("audit result exceeds the VM transport limit")
+        print(report)
+        return
     if args.mode == "queue":
         try:
             queued = call(QUEUE_PAGE)["submissions"]

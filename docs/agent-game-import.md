@@ -191,9 +191,9 @@ is inserted. The checks, in order:
    `game_addition_request_id_and_secret` 16–200 chars, required.
 2a. **Recorded test flow.** The game must have completed the five-step test
    REST flow under this secret: the endpoint looks up
-   the traces recorded for `game_addition_request_id_and_secret`, takes the
-   last step 1 submission, matches the payload with search names excluded, and
-   requires steps 2–5 complete for it (server code tests passed; one verified
+   the exact recorded candidate for `game_addition_request_id_and_secret`,
+   matches the payload with search names excluded, and requires steps 2–5
+   complete for that submission (server code tests passed; one verified
    pass-and-play match and one verified multiplayer match per allowed player
    count; every screen size and both orientations covered at least once
    across steps 3–5 together; recorded against-the-computer matches for the
@@ -203,7 +203,9 @@ is inserted. The checks, in order:
    step 1 therefore needs a fresh run before resubmitting. Step 1 itself is
    the `POST /game-test/submissions` call, which runs this endpoint's full
    verification (checks 2–8) on the payload before storing it. Retrieve the stored
-   inputs with `GET /game-test/submission?secret=`.
+   inputs with `GET /game-test/submission`, specifying the credential and the
+   returned `submission_id`. Use the same ID for status and session operations.
+   Reads without an ID retain the latest-submission behavior for older callers.
 3. **Translations — all 8 languages.** `translations` must cover exactly the
    7 languages other than the game's own language. Each entry is checked for
    exact key coverage of the client string table and the tutorial vocabulary,
@@ -403,10 +405,15 @@ player-count edit, you can send the same partial PATCH payload to
 `POST /game-test/browser-audit/edits/{game_id}` to merge and queue it without
 recording presentation playthroughs.
 
-Poll `POST /game-test/browser-audit/status` with JSON `{"secret":"..."}`. The
-standard `GET /game-test/status` also includes the browser result for a complete
-recorded payload. GitHub Actions checks the queue every ten minutes and tests
-each supported roster with seeded mouse and touch gestures. A pending or failed
-audit blocks publication of the exact candidate. The authenticated result
-includes the seed and replay sequences for failures. Re-record the candidate
-after fixing it. Text and catalog metadata edits retain their usual validation.
+Poll `POST /game-test/browser-audit/status` with the credential and the returned
+`submission_id`. The candidate-specific `GET /game-test/status` also includes
+the browser result for that candidate’s recorded gameplay.
+
+Production queues audits for an isolated VM worker. Editing requests return
+HTTP 202 while the worker tests desktop and mobile emulation for every
+supported roster. Two candidate slots run independently with a shared resource
+cap. The GitHub workflow can audit available jobs as a fallback.
+`PATCH /games/{game_id}` publishes only after the exact candidate passes the
+required checks. The authenticated result includes the seed and failure
+replays. Re-record the candidate after fixing an issue. Text and catalog
+metadata edits retain their usual validation.

@@ -465,16 +465,23 @@ def test_short_master_can_complete_the_recorded_test_flow(api, master):
     body["declarative_ui"]["piece_types"]["token"]["color"] = "#abcdef"
     submission_id, report = run_full_flow(api, master, body)
     assert report["passed"], report
-    stored = api.client.get("/game-test/submission", params={"secret": master})
+    other = submit(api, master, {**body, "name": "A separate draft"})
+    assert other != submission_id
+    selection = {"secret": master, "submission_id": submission_id}
+    assert api.client.get("/game-test/status", params={"secret": master}).json()["submission"]["id"] == other
+    assert api.client.get("/game-test/status", params={
+        "secret": "unrelated-test-credential", "submission_id": submission_id,
+    }).status_code == 404
+    stored = api.client.get("/game-test/submission", params=selection)
     assert stored.status_code == 200, stored.text
     assert stored.json()["submission_id"] == submission_id
-    status = api.client.get("/game-test/status", params={"secret": master})
+    status = api.client.get("/game-test/status", params=selection)
     assert status.status_code == 200, status.text
     assert status.json()["complete"] is True, status.text
 
     # Sessions use the same short credential, including persisted-body parsing.
     start_session(api, submission_id, secret=master)
-    opened = api.client.get("/game-test/open-session", params={"secret": master})
+    opened = api.client.get("/game-test/open-session", params=selection)
     assert opened.status_code == 200, opened.text
     assert opened.json()["session"]["session_id"] == "sess-1"
     appended = api.client.post("/game-test/sessions/sess-1/moves", json={

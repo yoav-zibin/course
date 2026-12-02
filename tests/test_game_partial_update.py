@@ -150,7 +150,7 @@ def test_presentation_change_requires_merged_payload_test_page(api, imported_gam
     spec["piece_types"]["token"]["color"] = "#abcdef"
     seen = []
 
-    def reject(platform, body):
+    def reject(platform, body, **kwargs):
         seen.append(body)
         raise InvalidRequestError("The updated presentation has not passed /game-test")
 
@@ -172,7 +172,7 @@ def test_successful_presentation_change_skips_random_walks(api, imported_game, m
     spec = copy.deepcopy(raw["declarative_ui"])
     spec["piece_types"]["token"]["color"] = "#abcdef"
     seen = []
-    monkeypatch.setattr(game_traces, "assert_complete", lambda platform, body: seen.append(body))
+    monkeypatch.setattr(game_traces, "assert_complete", lambda platform, body, **kwargs: seen.append(body))
     result = patch_game(api, game, declarative_ui=spec)
     assert result.status_code == 200, result.text
     assert len(seen) == 1
@@ -284,7 +284,7 @@ def test_mixed_logic_and_presentation_change_runs_both_gates(api, imported_game,
     spec = copy.deepcopy(raw["declarative_ui"])
     spec["piece_types"]["token"]["color"] = "#abcdef"
     seen = []
-    monkeypatch.setattr(game_traces, "assert_complete", lambda platform, body: seen.append(body))
+    monkeypatch.setattr(game_traces, "assert_complete", lambda platform, body, **kwargs: seen.append(body))
     result = patch_game(api, game, declarative_ui=spec,
                         server_code=raw["server_code"] + "\n// Logic updated too")
     assert result.status_code == 200, result.text

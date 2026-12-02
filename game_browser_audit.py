@@ -2,7 +2,6 @@
 import json
 import time
 from functools import lru_cache
-from hmac import compare_digest
 
 import httpx
 from cryptography.hazmat.primitives import serialization
@@ -32,7 +31,7 @@ def edit_audit_ref(store, game_id, version, inputs_hash):
     return store.ref(game_traces.TRACE_KIND, f"browser-edit:{game_id}:{version}:{inputs_hash}")
 
 
-def enqueue(store, row, *, body, version, runtime_schemas, edit):
+def enqueue(store, row, *, body, version, runtime_schemas):
     job = {
         "kind": PENDING, "submission_id": row["submission_id"], "inputs_hash": row["inputs_hash"],
         "game_id": body.get("game_id"), "version": version, "counts": body["allowed_player_counts"],
@@ -40,7 +39,7 @@ def enqueue(store, row, *, body, version, runtime_schemas, edit):
     if runtime_schemas is not None:
         job["runtime_schemas"] = runtime_schemas
     store.raw_put(audit_ref(store, row["submission_id"]), job)
-    if edit:
+    if job["game_id"] is not None:
         store.raw_put(edit_audit_ref(store, job["game_id"], version, job["inputs_hash"]),
                       {"submission_id": row["submission_id"]})
 
@@ -70,16 +69,17 @@ def status_for(store, body, *, game_id, version=None):
                 if audit["state"] != "missing":
                     return audit
         return {"state": "missing"}
-    row = game_traces.latest_submission(store, digest)
-    if row and row["inputs_hash"] == inputs_hash:
+    row = game_traces.matching_submission(store, digest, game_id, inputs_hash)
+    if row:
         return evidence(store, row, game_id=game_id, version=version)
     return {"state": "missing"}
 
 
 def assert_passed(platform, body, *, game_id, version):
-    status = status_for(platform._store, body, game_id=game_id, version=version)["state"]
+    result = status_for(platform._store, body, game_id=game_id, version=version)
+    status = result["state"]
     if status == "passed":
-        return
+        return result["submission_id"]
     messages = {
         "missing": "Record the exact candidate for the browser audit in /game-test/submissions, or prepare an edit at /game-test/browser-audit/edits/{game_id}.",
         "pending": "The browser audit is queued. Check /game-test/status before publishing.",
@@ -173,7 +173,36 @@ class BrowserReport(BaseModel):
     replays: list[dict] = Field(max_length=4)
 
 
-def record_result(store, submission_id, report, run_id):
+def available(job, now):
+    return (job.get("kind") == PENDING
+            and job.get("lease_until", 0) <= now and job.get("retry_after", 0) <= now)
+
+
+def claim(store, submission_id, token, now, lease_seconds):
+    ref = audit_ref(store, submission_id)
+    with store.atomic():
+        job = store.raw_get(ref)
+        if not job or not available(job, now):
+            return None
+        leased = {**job, "lease_token": token, "lease_until": now + lease_seconds}
+        store.raw_put(ref, leased)
+        return leased
+
+
+def defer(store, submission_id, token, now):
+    ref = audit_ref(store, submission_id)
+    with store.atomic():
+        job = store.raw_get(ref)
+        if not job or job["kind"] != PENDING or job.get("lease_token") != token:
+            return
+        attempts = job.get("attempts", 0) + 1
+        job.pop("lease_token")
+        job.pop("lease_until")
+        job.update(attempts=attempts, retry_after=now + min(900, 30 * 2 ** min(attempts - 1, 5)))
+        store.raw_put(ref, job)
+
+
+def record_result(store, submission_id, report, run_id, *, lease_token=None):
     ref = audit_ref(store, submission_id)
     with store.atomic():
         job = store.raw_get(ref)
@@ -181,6 +210,12 @@ def record_result(store, submission_id, report, run_id):
             raise HTTPException(409, "Audit inputs changed")
         if job["kind"] == RESULT:
             return
+        now = time.time()
+        if lease_token is not None:
+            if job.get("lease_token") != lease_token or job.get("lease_until", 0) <= now:
+                raise HTTPException(409, "Browser audit lease expired")
+        elif not available(job, now):
+            raise HTTPException(409, "Browser audit is reserved for the VM worker")
         expected = {(project, count) for project in ("chromium", "mobile") for count in job["counts"]}
         actual = {(run.project, run.players) for run in report.runs}
         if report.seed != SEED or actual != expected or len(report.runs) != len(expected):
@@ -191,6 +226,9 @@ def record_result(store, submission_id, report, run_id):
         failed = any(run.failed for run in report.runs)
         if failed != bool(report.replays):
             raise HTTPException(422, "Failed browser audit must include a replay")
+        job.pop("lease_token", None)
+        job.pop("lease_until", None)
+        job.pop("retry_after", None)
         store.raw_put(ref, {**job, "kind": RESULT, "state": "failed" if failed else "passed",
                             "run_id": run_id, "report": payload})
 
@@ -208,10 +246,7 @@ def make_router(platform_dependency):
         store = store_of(request, platform)
         digest = game_traces.secret_hash(payload.secret)
         if payload.submission_id:
-            stored = store.raw_get(store.ref(game_traces.TRACE_KIND, payload.submission_id))
-            row = ({**stored, "id": payload.submission_id}
-                   if stored and stored.get("kind") == "submission"
-                   and compare_digest(stored["secret_hash"], digest) else None)
+            row = game_traces.submission_by_id(store, digest, payload.submission_id)
         else:
             row = game_traces.latest_submission(store, digest)
         job = store.raw_get(audit_ref(store, row["id"])) if row else None
@@ -224,15 +259,17 @@ def make_router(platform_dependency):
               platform=Depends(platform_dependency), run_id=Depends(worker_identity)):
         store = store_of(request, platform)
         jobs = store._query(game_traces.TRACE_KIND, (("kind", "==", PENDING),), limit=limit)
-        return {"submissions": [doc.to_dict()["submission_id"] for doc in jobs]}
+        now = time.time()
+        return {"submissions": [job["submission_id"] for doc in jobs
+                                if available(job := doc.to_dict(), now)]}
 
     @router.get("/jobs/{submission_id}")
     def job(submission_id: str, request: Request, platform=Depends(platform_dependency),
             run_id=Depends(worker_identity)):
         store = store_of(request, platform)
         row = store.raw_get(audit_ref(store, submission_id))
-        if not row or row["kind"] != PENDING:
-            raise HTTPException(404, "No pending browser audit")
+        if not row or not available(row, time.time()):
+            raise HTTPException(404, "No available browser audit")
         return candidate(store, row)
 
     @router.put("/jobs/{submission_id}", status_code=204)

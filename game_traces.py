@@ -28,14 +28,14 @@ before it accepts a game:
   capped step-4 session, when the session is closed); the whole-match
   verify endpoint remains for pages that still record that way.
 
-At submission time the latest `submission` row for the secret must hash to
-exactly the payload being submitted, and steps 2–5 must be complete for it:
-any code change after step 1 therefore forces a fresh run.
+The publication gate uses the exact candidate and its credential. Steps 2–5
+are recorded against that submission ID and survive submissions for other games.
 """
 
 import datetime as dt
 import hashlib
 import json
+import re
 import secrets as secrets_module
 import subprocess
 import sys
@@ -129,8 +129,20 @@ def _query_all(store, filters):
         after = docs[-1].id
 
 
-def record_submission(store, *, secret, game_name, body_dict, browser_version=None, runtime_schemas=None,
-                      browser_edit=False):
+def candidate_ref(store, digest, game_id, digest_of_inputs):
+    return store.ref(TRACE_KIND, "candidate:" + canonical_json([digest, game_id, digest_of_inputs]))
+
+
+def submission_by_id(store, digest, submission_id):
+    if not re.fullmatch(r"[0-9a-f]{32}", submission_id):
+        return None
+    row = store.raw_get(store.ref(TRACE_KIND, submission_id))
+    if row and row.get("kind") == "submission" and secrets_module.compare_digest(row["secret_hash"], digest):
+        return {**row, "id": submission_id}
+    return None
+
+
+def record_submission(store, *, secret, game_name, body_dict, browser_version=None, runtime_schemas=None):
     """Step 1: store the exact import payload under test, chunked like a
     game body, and return the submission row."""
     submission_id = secrets_module.token_hex(16)
@@ -147,6 +159,7 @@ def record_submission(store, *, secret, game_name, body_dict, browser_version=No
         "submission_id": submission_id,
         "secret_hash": secret_hash(secret),
         "game_name": game_name,
+        "game_id": body_dict.get("game_id"),
         "inputs_hash": inputs_hash(body_dict),
         "chunks": len(parts),
         "created_at": _now(),
@@ -160,10 +173,11 @@ def record_submission(store, *, secret, game_name, body_dict, browser_version=No
                 ref.collection("chunks").document(f"{i:06}"), {"text": part}
             )
         store.raw_put(ref, row)
+        store.raw_put(candidate_ref(store, row["secret_hash"], row["game_id"], row["inputs_hash"]),
+                      {"submission_id": submission_id})
         if browser_version is not None:
             from game_platform.game_browser_audit import enqueue
-            enqueue(store, row, body=stored_body, version=browser_version, runtime_schemas=runtime_schemas,
-                    edit=browser_edit)
+            enqueue(store, row, body=stored_body, version=browser_version, runtime_schemas=runtime_schemas)
     return {"id": submission_id, **row}
 
 
@@ -217,6 +231,24 @@ def submissions_with_ids(store, digest):
 def latest_submission(store, digest):
     rows = submissions_with_ids(store, digest)
     return rows[-1] if rows else None
+
+
+def matching_submission(store, digest, game_id, expected_hash):
+    pointer = store.raw_get(candidate_ref(store, digest, game_id, expected_hash))
+    if pointer:
+        row = submission_by_id(store, digest, pointer["submission_id"])
+        if row and row.get("game_id") == game_id and row["inputs_hash"] == expected_hash:
+            return row
+    # Backward compatibility for recorded inputs predating the candidate index.
+    for row in reversed(submissions_with_ids(store, digest)):
+        if row["inputs_hash"] != expected_hash:
+            continue
+        target = row.get("game_id")
+        if "game_id" not in row:
+            target = load_submission_body(store, row, include_credential=False).get("game_id")
+        if target == game_id or target is None:
+            return row
+    return None
 
 
 def record_row(store, row):
@@ -830,11 +862,11 @@ def step4_required_pairs(body):
     return sorted(pairs)
 
 
-def evaluate(store, secret, body):
-    """(steps, gaps) for the latest step-1 submission of [secret] against
-    the import payload [body] (a GameImport)."""
+def evaluate(store, secret, body, *, submission_id=None):
+    """Return the checks for the selected submission and supplied package."""
     digest = secret_hash(secret)
-    latest = latest_submission(store, digest)
+    latest = (submission_by_id(store, digest, submission_id) if submission_id is not None
+              else latest_submission(store, digest))
     steps = {"step1": {"done": False}, "step2": {"done": False}}
     if latest is None:
         return steps, [
@@ -849,7 +881,7 @@ def evaluate(store, secret, body):
     }
     if latest.get("inputs_hash") != inputs_hash(body.model_dump()):
         return steps, [
-            "the submitted payload does not match the last tested inputs — "
+            "the submitted payload does not match the selected tested inputs — "
             "the code changed after step 1; restart the test flow at step 1"
         ]
     submission_id = latest["id"]
@@ -922,7 +954,7 @@ def evaluate(store, secret, body):
     return steps, gaps
 
 
-def assert_complete(platform, body):
+def assert_complete(platform, body, *, submission_id=None):
     """The POST /games gate: raises InvalidRequestError listing what the
     test flow still owes. Stores without Firestore traces (local dev) skip
     the gate — production always runs the query store."""
@@ -931,7 +963,12 @@ def assert_complete(platform, body):
     store = getattr(platform, "_store", None)
     if store is None or not traces_supported(store):
         return
-    _, gaps = evaluate(store, body.game_addition_request_id_and_secret, body)
+    credential = body.game_addition_request_id_and_secret
+    if submission_id is None:
+        row = matching_submission(store, secret_hash(credential), body.game_id,
+                                  inputs_hash(body.model_dump()))
+        submission_id = row["id"] if row else ""
+    _, gaps = evaluate(store, credential, body, submission_id=submission_id)
     if gaps:
         raise InvalidRequestError(
             "Game testing is incomplete: "
@@ -1052,8 +1089,8 @@ def make_router(platform_dependency):
             )
 
     def owned_submission(store, secret, submission_id):
-        row = latest_submission(store, secret_hash(secret))
-        if row is None or row["id"] != submission_id:
+        row = submission_by_id(store, secret_hash(secret), submission_id)
+        if row is None:
             raise HTTPException(
                 404, "no step 1 submission with that id for this secret"
             )
@@ -1111,10 +1148,12 @@ def make_router(platform_dependency):
         }
 
     @router.get("/game-test/submission")
-    def get_submission(request: Request, secret: str, platform=Depends(platform_dependency)):
+    def get_submission(request: Request, secret: str, submission_id: str | None = None,
+                 platform=Depends(platform_dependency)):
         store = store_of(platform)
         check_secret(secret, request)
-        row = latest_submission(store, secret_hash(secret))
+        row = (owned_submission(store, secret, submission_id) if submission_id is not None
+               else latest_submission(store, secret_hash(secret)))
         if row is None:
             raise HTTPException(
                 404,
@@ -1377,10 +1416,12 @@ def make_router(platform_dependency):
         return {"abandoned": True}
 
     @router.get("/game-test/open-session")
-    def get_open_session(request: Request, secret: str, platform=Depends(platform_dependency)):
+    def get_open_session(request: Request, secret: str, submission_id: str | None = None,
+                 platform=Depends(platform_dependency)):
         store = store_of(platform)
         check_secret(secret, request)
-        row = latest_submission(store, secret_hash(secret))
+        row = (owned_submission(store, secret, submission_id) if submission_id is not None
+               else latest_submission(store, secret_hash(secret)))
         if row is None:
             raise HTTPException(
                 404, "no inputs stored for this secret — store them first"
@@ -1392,16 +1433,18 @@ def make_router(platform_dependency):
         }
 
     @router.get("/game-test/status")
-    def status(request: Request, secret: str, platform=Depends(platform_dependency)):
+    def status(request: Request, secret: str, submission_id: str | None = None,
+                 platform=Depends(platform_dependency)):
         store = store_of(platform)
         check_secret(secret, request)
-        row = latest_submission(store, secret_hash(secret))
+        row = (owned_submission(store, secret, submission_id) if submission_id is not None
+               else latest_submission(store, secret_hash(secret)))
         if row is None:
             return {"submission": None, "steps": {"step1": {"done": False}},
                     "gaps": ["no test run was recorded for this secret"],
                     "complete": False}
         body = stored_body(store, row, secret)
-        steps, gaps = evaluate(store, secret, body)
+        steps, gaps = evaluate(store, secret, body, submission_id=row["id"])
         if request.app.state.browser_audit_enabled:
             from game_platform.game_browser_audit import evidence
             browser = evidence(store, row, game_id=body.game_id)

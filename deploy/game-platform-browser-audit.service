@@ -1,0 +1,23 @@
+[Unit]
+Description=BuildPlay game browser audit broker
+After=network-online.target game-platform.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/game-platform
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=DD_INJECT_NATIVE=never
+Environment=DD_INSTRUMENT_SERVICE_WITH_APM=false
+ExecStart=/opt/game-platform/.venv/bin/python -m game_platform.browser_audit_worker --config /opt/game-platform/config.json
+Restart=on-failure
+RestartSec=15s
+UMask=0077
+Nice=15
+PrivateTmp=yes
+ProtectHome=read-only
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

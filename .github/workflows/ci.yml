@@ -155,6 +155,8 @@ jobs:
             "sudo bash /opt/game-platform/game_platform/deploy/install-account-deletion-timer.sh"
           ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
             "sudo bash /opt/game-platform/game_platform/deploy/install-invite-code-timer.sh"
+          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
+            "sudo bash /opt/game-platform/game_platform/deploy/install-browser-audit-worker.sh"
       - name: Verify deployed service health
         if: steps.revision.outputs.current == 'true'
         env:

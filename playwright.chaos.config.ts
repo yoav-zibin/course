@@ -5,7 +5,7 @@ export default defineConfig({
   ...base,
   testDir:'./audit',
   testMatch:'game-chaos.spec.ts',
-  timeout:process.env.CHAOS_EXTENDED_CASES==='1'?150_000:90_000,
+  timeout:process.env.CHAOS_VM==='1'?300_000:(process.env.CHAOS_EXTENDED_CASES==='1'?150_000:90_000),
   retries:0,
   workers:2,
   reporter:[['list'],['json',{outputFile:process.env.CHAOS_REPORT||'test-results/chaos-report.json'}]],

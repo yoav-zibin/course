@@ -263,6 +263,36 @@ def test_assert_complete_gate(store, body):
     gt.assert_complete(FakePlatform(), body)  # no raise once complete
 
 
+def test_vm_lease_and_retry_do_not_delay_another_candidate(store, body):
+    import time
+
+    from game_platform import browser_audit_worker, game_browser_audit as audit
+
+    payload = body.model_dump()
+    first = gt.record_submission(store, secret=SECRET, game_name=body.name,
+                                 body_dict={**payload, "game_id": "game-one"}, browser_version=2)
+    second = gt.record_submission(store, secret=SECRET, game_name=body.name,
+                                  body_dict={**payload, "game_id": "game-two"}, browser_version=2)
+    now = time.time()
+    first_id, second_id = first["id"], second["id"]
+    assert audit.claim(store, first_id, "worker-one", now, 120)
+    assert audit.claim(store, first_id, "other-worker", now, 120) is None
+    audit.defer(store, first_id, "worker-one", now)
+    claimed, = browser_audit_worker.take_jobs(store, 2, now)
+    assert claimed["submission_id"] == second_id
+    assert audit.claim(store, first_id, "retry", now, 120) is None
+    assert audit.claim(store, first_id, "retry", now + 31, 120)
+
+    result = audit.BrowserReport(
+        inputs_hash=second["inputs_hash"], seed=audit.SEED, replays=[],
+        runs=[audit.BrowserRun(project=project, players=count, actions=4, moves=1, failed=False)
+              for project in ("chromium", "mobile") for count in payload["allowed_player_counts"]],
+    )
+    audit.record_result(store, second_id, result, "vm-test", lease_token=claimed["lease_token"])
+    assert audit.evidence(store, second, game_id="game-two")["state"] == "passed"
+    assert audit.evidence(store, first, game_id="game-one")["state"] == "pending"
+
+
 def test_assert_complete_skips_stores_without_traces(body):
     from game_platform.store import InMemoryStore
 
