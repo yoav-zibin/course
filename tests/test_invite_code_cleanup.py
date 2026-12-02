@@ -59,7 +59,7 @@ def test_week_old_code_is_reclaimed_and_a_fresh_lobby_is_preserved():
         store.close()
 
 
-def test_inactive_orphan_and_detached_reservations_are_released():
+def test_recent_finished_codes_stay_reserved_and_orphaned_or_detached_codes_are_released():
     api, store, owner, game, match_id = fixture()
     code = store.get_match(match_id).invite_code
     store.put_match(replace(store.get_match(match_id), status="over"))
@@ -70,9 +70,9 @@ def test_inactive_orphan_and_detached_reservations_are_released():
                            created_by_user_id=owner, created_at=NOW))
     try:
         result = cleanup.sweep(store, now=NOW)
-        assert result["released"] == 3
-        assert store.get_match(match_id).invite_code is None
-        assert store.get_invite(code) is None
+        assert result["released"] == 2
+        assert store.get_match(match_id).invite_code == code
+        assert store.get_invite(code) is not None
         assert store.get_invite("zzzz") is None and store.get_invite("yyyy") is None
         assert store.get_match(other).invite_code is not None
     finally:

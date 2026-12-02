@@ -29,9 +29,10 @@ def _release_candidate(store, token, now):
             return False
         match = store.get_match(invite.match_id)
         short_code = re.fullmatch(r"[a-z]{4}", token) is not None
-        expired = invite.created_at < now - MAX_AGE or (
-            invite.expires_at is not None and invite.expires_at <= now)
-        inactive = match is None or match.status != "waiting_for_players"
+        expired = (invite.expires_at <= now if invite.expires_at is not None else
+                   (match is None or match.status != "ongoing") and invite.created_at < now - MAX_AGE)
+        inactive = (match is None or match.effective_match_kind != "multiplayer"
+                    or not short_code and match.status != "waiting_for_players")
         detached = short_code and match is not None and match.invite_code != token
         if not (expired or inactive or detached or invite.revoked):
             return False

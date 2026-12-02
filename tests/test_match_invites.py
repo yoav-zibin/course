@@ -139,9 +139,10 @@ def test_accepting_the_last_seat_starts_the_match(api: Api, query: bool) -> None
     assert started["owner_user_id"] == owner
     assert started["token_pot"] == 6
     assert started["turn_deadline"] == (now + dt.timedelta(seconds=60)).isoformat().replace("+00:00", "Z")
-    assert started["invite_code"] is None and store.get_invite(token) is None
+    assert started["invite_code"] == token and store.get_invite(token).expires_at is None
     history = store.get_analytics("invite_history", invite.allocation_id)
-    assert history["released_at"] and [a["user_id"] for a in history["acceptances"]] == [erez]
+    assert "released_at" not in history
+    assert [a["user_id"] for a in history["acceptances"]] == [erez]
     assert api.ok("GET", f"/matches/{lobby['id']}", as_user=owner)["status"] == "ongoing"
     assert api.move(lobby["id"], as_user=erez, next_turn=1).status_code == 201
 
@@ -157,7 +158,7 @@ def test_week_old_codes_are_unusable_even_before_daily_cleanup(api: Api) -> None
 
 
 @pytest.mark.parametrize("query", [False, True])
-def test_codes_are_unique_and_released_on_start_end_and_delete(query: bool) -> None:
+def test_codes_are_unique_and_keep_opening_the_same_match_until_expiry(query: bool) -> None:
     from game_platform.tests.fake_firestore import query_store
 
     api = Api(store=query_store() if query else None)
@@ -177,17 +178,21 @@ def test_codes_are_unique_and_released_on_start_end_and_delete(query: bool) -> N
     if query:
         assert api.platform._store.counts()["invites_codes_total"] == 2
     started = api.ok("POST", f"/matches/{first}/start", as_user=alice)
-    assert started["invite_code"] is None
-    assert api.request("GET", "/invites/aaaa").status_code == 404
+    assert started["invite_code"] == "aaaa"
+    assert api.ok("GET", "/invites/aaaa")["match"]["id"] == first
     third = api.new_match(owner=alice, game_id=game)
-    assert api.ok("GET", f"/matches/{third}")["invite_code"] == "aaaa"
-    # Ending the old match must never release the code now assigned to another.
+    assert api.ok("GET", f"/matches/{third}")["invite_code"] == "cccc"
     assert api.move(first, as_user=alice, next_turn=None).is_success
-    assert api.ok("GET", "/invites/aaaa")["match"]["id"] == third
+    store = api.platform._store
+    assert api.ok("GET", "/invites/aaaa")["match"]["id"] == first
+    assert store.get_invite("aaaa").expires_at == store.get_match(first).updated_at + dt.timedelta(days=7)
     api.ok("DELETE", f"/matches/{second}", as_user=alice)
     assert api.request("GET", "/invites/bbbb").status_code == 404
     if query:
-        assert api.platform._store.counts()["invites_codes_total"] == 1
+        assert store.counts()["invites_codes_total"] == 2
+    cutoff = store.get_invite("aaaa").expires_at
+    api.platform._clock = lambda: cutoff
+    assert api.request("GET", "/invites/aaaa").status_code == 404
 
 
 def test_solo_matches_do_not_reserve_invite_codes(api: Api) -> None:
@@ -195,6 +200,22 @@ def test_solo_matches_do_not_reserve_invite_codes(api: Api) -> None:
     match = api.new_match(owner=alice, game_id=api.new_game(owner=alice, allowed_player_counts=(1,)))
     assert api.ok("GET", f"/matches/{match}", as_user=alice)["invite_code"] is None
     assert api.platform._store.list_invites() == []
+
+
+def test_opening_an_older_match_assigns_a_viewable_short_code(api: Api) -> None:
+    alice, bob = api.new_user("alice"), api.new_user("bob")
+    game = api.new_game(owner=alice, allowed_player_counts=(2,))
+    match_id = api.new_match(owner=alice, game_id=game, joiners=[bob])
+    store = api.platform._store
+    saved = store.get_match(match_id)
+    store.delete_invite(saved.invite_code)
+    store.put_match(replace(saved, invite_code=None))
+
+    code = api.ok("GET", f"/matches/{match_id}")["invite_code"]
+    assert re.fullmatch(r"[a-z]{4}", code)
+    preview = api.ok("GET", f"/invites/{code}")
+    assert preview["match"]["id"] == match_id
+    assert not preview["usable"]
 
 
 def test_code_allocation_failure_does_not_collect_a_stake(api: Api) -> None:

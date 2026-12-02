@@ -128,7 +128,7 @@ def test_visitor_funnel_and_ancestry_survive_invite_match_and_user_deletion(link
     api.passwords_by_user_id[account["id"]] = account["password"]
     joined_headers = {**headers, "X-User-Id": account["id"], "X-User-Password": account["password"]}
     assert api.client.post(f"/invites/{token}/accept", headers=joined_headers).status_code == 200
-    assert store.get_invite(token) is None
+    assert store.get_invite(token) is not None
     retained = store.list_analytics("invite_history")
     assert len(retained) == 1 and retained[0]["views"] == 2
     assert retained[0]["acceptances"][0]["user_id"] == account["id"]

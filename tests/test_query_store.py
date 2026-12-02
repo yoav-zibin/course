@@ -1835,8 +1835,8 @@ def test_partial_payout_delete_retries_conserve_tokens_on_query_backend(store):
 
 
 @pytest.mark.parametrize("reason", ["revoked", "expired", "started"])
-def test_released_invite_keeps_public_spectator_view_on_query_backend(store, reason):
-    from game_platform.tests.test_daily_match_security import test_released_invites_cannot_open_matches_and_public_views_hide_cards
+def test_invite_lifecycle_keeps_public_spectator_view_on_query_backend(store, reason):
+    from game_platform.tests.test_daily_match_security import test_invite_lifecycle_preserves_private_card_views
     api = api_for(store)
     api.platform = api.client.app.state.platform
-    test_released_invites_cannot_open_matches_and_public_views_hide_cards(api, reason)
+    test_invite_lifecycle_preserves_private_card_views(api, reason)

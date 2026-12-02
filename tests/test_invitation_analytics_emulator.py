@@ -47,8 +47,8 @@ def test_open_signup_join_start_and_delete_retain_full_funnel_after_restart(stor
     api.passwords_by_user_id[user["id"]] = user["password"]
     started = api.ok("POST", f"/invites/{token}/accept", as_user=user["id"])
     assert started["status"] == "ongoing"
-    assert store.get_invite(token) is None
-    store.delete_match(match_id)
+    assert store.get_invite(token) is not None
+    api.ok("DELETE", f"/admin/matches/{match_id}")
     store.delete_user(owner)
     cold = QueryStore(store.client, namespace=store.namespace)
     try:

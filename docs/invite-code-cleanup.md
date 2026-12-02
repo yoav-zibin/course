@@ -1,8 +1,9 @@
 # Match invite code maintenance
 
-Each four-letter code reserves one of 456,976 URLs. The match lifecycle releases
-its reservation when play starts, ends, or the match is deleted. Codes also
-expire after seven days.
+Each four-letter code reserves one of 456,976 URLs. A lobby code expires after
+seven days. Once play starts, the code stays reserved during the match and for
+seven days after it ends. Deleting the match releases its code. Reopening a
+match without a usable code assigns a fresh one when space is available.
 
 The production deployment installs `game-platform-invite-codes.timer`. It runs
 daily, catches up after a reboot, and invokes `game_platform.invite_code_cleanup`
@@ -11,7 +12,7 @@ configuration or credential values are copied into the repository.
 
 The worker reads invitations in pages of at most 100 records and rechecks each
 candidate transactionally before deleting it. Expired, revoked, orphaned and
-inactive reservations are removed, and the matching lobby's code is cleared.
+detached reservations are removed, and the associated match's code is cleared.
 A reused code is checked against its current allocation. The worker reads only
 the matches referenced by invitations. A persisted cursor resumes interrupted
 sweeps; unfinished sweeps raise `invite_code_cleanup_incomplete`.

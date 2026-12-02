@@ -66,7 +66,8 @@ def test_direct_deletion_preserves_allocations_events_and_recruitment_nodes(anal
     owner, friend = api.new_user("owner"), api.new_user("friend")
     match_id = api.new_match(owner=owner, game_id=api.new_game(owner=owner), joiners=[friend], start=True)
     allocations = [row for row in analytics.list_analytics("invite_history") if row["match_id"] == match_id]
-    assert len(allocations) == 1 and allocations[0]["released_at"]
+    assert len(allocations) == 1 and "released_at" not in allocations[0]
+    analytics.delete_invite(allocations[0]["token"])
     analytics.delete_match(match_id)
     analytics.delete_user(owner)
     analytics.delete_match(match_id)

@@ -432,7 +432,7 @@ class Match:
     updated_at: dt.datetime
     # The match created as a replay of this match, if any.
     rematch_match_id: str | None = None
-    # Reserved only while a multiplayer lobby is waiting for people to join.
+    # The multiplayer match's current short URL reservation, if assigned.
     invite_code: str | None = None
 
     # None turn means this legacy match has no recorded starting snapshot.

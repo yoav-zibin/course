@@ -1201,7 +1201,7 @@ def get_match(platform: Platform, match_id: str, caller_id: OptionalCallerId,
               x_link_open: Annotated[str | None, Header()] = None) -> MatchOut:
     return _match_out(
         platform, platform.get_match(match_id, caller_id=caller_id, visitor_id=x_visitor_id,
-                                     track_open=x_link_open == "1"),
+                                     track_open=x_link_open == "1", ensure_invite=True),
         caller_id=caller_id,
     )
 
@@ -1333,7 +1333,7 @@ def list_moves(platform: Platform, match_id: str, caller_id: OptionalCallerId) -
     ]
 
 
-# Each waiting multiplayer match has one shareable invite URL.
+# Multiplayer matches use a four-letter invite URL.
 
 
 def _public_base_url(request: Request) -> str:
@@ -1388,7 +1388,7 @@ def view_invite(platform: Platform, request: Request, token: str, caller_id: Opt
         reason, code, _ = i18n.localize_error(view.problem, request.state.locale)
     return InviteViewOut(
         token=view.invite.token,
-        match=_match_out(platform, view.match),
+        match=_match_out(platform, view.match, caller_id=caller_id),
         game_name=view.game_name,
         created_by_user_id=view.inviter.id,
         created_by_display_name=view.inviter.display_name,

@@ -53,7 +53,7 @@ test('online matches use the shared navigation and retain their public game thro
     await expect(page.getByTestId(`match-card-${match.id}`).getByRole('heading',{name:`${name} against ${opponent.display_name}`,exact:true})).toBeVisible();
     const reopen=page.getByRole('button',{name:'Open match',exact:true});
     await expect(reopen).toHaveCount(1);await activate(reopen,isMobile);
-    await expect(page).toHaveURL(new RegExp(`/invite/match-${match.id}$`));
+    await expect(page).toHaveURL(new RegExp(`/invite/${match.invite_code}$`));
     await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);
     await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
     await expect(backToMatches(page)).toHaveCount(0);
@@ -61,7 +61,7 @@ test('online matches use the shared navigation and retain their public game thro
     await expect(page).toHaveURL(/#matches$/);
     await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
     await activate(reopen,isMobile);
-    await expect(page).toHaveURL(new RegExp(`/invite/match-${match.id}$`));
+    await expect(page).toHaveURL(new RegExp(`/invite/${match.invite_code}$`));
   }
   expect(mutations).toEqual([]);
   const response=await request.get(`/matches/${match.id}`,{headers:viewerHeaders});expect(response.ok()).toBeTruthy();

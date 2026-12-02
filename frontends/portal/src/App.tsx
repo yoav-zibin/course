@@ -25,7 +25,7 @@ import {portalBugReports} from './core/bug-report-outbox';
 import {ErrorBoundary} from './ui/ErrorBoundary';
 import {readLocalUiTest} from './platform/legacy';
 import {notificationTarget} from './core/notifications';
-import {playerLink,sharedMatchPath} from './core/links';
+import {playerLink,matchInvitePath} from './core/links';
 import {callbackCode} from './platform/browser-login-protocol';
 import type {InAppNotification,Match} from './core/types';
 import {isSinglePlayerMatch} from './ui/match-kind';
@@ -105,7 +105,8 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   const writeRoute = (fragment: string) => { if (Platform.OS === 'web') {const url = new URL(window.location.href); if(url.pathname==='/portal'&&!url.search&&url.hash.slice(1)===fragment)return; url.pathname = '/portal'; url.search = ''; url.hash = fragment; window.history.pushState(null, '', url);}};
   const replaceMatchRoute = (match: Match) => {
     if(Platform.OS!=='web'||match.cloud_pending||isSinglePlayerMatch(match))return;
-    const path=sharedMatchPath(match.id);
+    const path=matchInvitePath(match.invite_code||'');
+    if(!path)return;
     if(window.location.pathname!==path||window.location.search||window.location.hash)window.history.replaceState(null,'',path);
   };
   const clearInvite = () => {navigation.current++; acceptingInvite.current=''; setPendingInvite(''); setInvitePreview(null);};
@@ -113,13 +114,15 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   const openGame = async (id: string) => {clearInvite();setScreen('games');writeRoute(`game=${encodeURIComponent(id)}`);await p.actions.selectGame(id);};
   const showSelectedMatch = (id:string) => {clearInvite();setScreen('matches');writeRoute(`match=${encodeURIComponent(id)}`);};
   const openMatch = async (id: string) => {
-    if(Platform.OS!=='web'||window.location.pathname!==sharedMatchPath(id))showSelectedMatch(id);
+    const code=p.selectedMatch?.id===id?p.selectedMatch.invite_code:null;
+    if(Platform.OS!=='web'||!code||window.location.pathname!==matchInvitePath(code))showSelectedMatch(id);
     await p.actions.selectMatch(id);
   };
   const openInvite = async (token: string) => {
     const epoch=++navigation.current;acceptingInvite.current='';setPendingInvite('');setInvitePreview(null);setScreen('matches');
     const preview=await p.actions.openInvite(token);
     if(epoch!==navigation.current||!preview)return;
+    if(!preview.usable){replaceMatchRoute(preview.match);return;}
     setPendingInvite(token);setInvitePreview(preview);
   };
   const receiveLink = async (raw: string | null, attributed=false) => {
@@ -224,14 +227,18 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
       setPendingInvite('');setInvitePreview(null);setScreen('matches');replaceMatchRoute(match);
     });
   },[p.ready,p.baseUrl,p.account?.id,pendingInvite,invitePreview]);
+  const previousInviteRoute=useRef<{id:string;code?:string|null}|null>(null);
   useEffect(()=>{
     const match=p.selectedMatch;
     if(Platform.OS!=='web'||!p.ready||!match)return;
     const link=playerLink(window.location.href,routeBase);
-    if(link?.kind==='match'&&link.id===match.id&&!link.shared
+    const previous=previousInviteRoute.current;
+    previousInviteRoute.current={id:match.id,code:match.invite_code};
+    if(link?.kind==='match'&&link.id===match.id
+      || link?.kind==='invite'&&previous?.id===match.id&&link.id===previous.code
       || !link&&['/','/portal','/static/portal.html'].includes(window.location.pathname)&&!window.location.search)
       replaceMatchRoute(match);
-  },[p.ready,p.selectedMatch?.id,p.selectedMatch?.match_kind,p.selectedMatch?.cloud_pending]);
+  },[p.ready,p.selectedMatch?.id,p.selectedMatch?.match_kind,p.selectedMatch?.cloud_pending,p.selectedMatch?.invite_code]);
   const observedMatch = useRef<{scope:string;id:string;rematch?:string|null}|null>(null);
   useEffect(()=>{
     const match=p.selectedMatch,previous=observedMatch.current;

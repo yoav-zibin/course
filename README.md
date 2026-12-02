@@ -255,12 +255,11 @@ another of your accounts.
 #### Invite links (referrals)
 
 Only multiplayer matches can be shared. The browser address and Share link action
-use `https://buildplay.fun/invite/match-<id>`. A visitor can join an open lobby
-or watch the match after it starts. Ordinary multiplayer lobbies also receive
-a four-letter lowercase code for short links such as
-`https://buildplay.fun/invite/wxyz`. Opening a short link joins a signed-in player
-when a seat is available. Visitors can log in or continue as a guest. Codes are released
-on start, end, deletion, or daily cleanup after seven days. There is no
+use a four-letter code, such as `https://buildplay.fun/invite/wxyz`. Opening the
+link can join a signed-in player to a lobby with an available seat. After play
+starts the same address opens the match for players and spectators. Paid rematches
+require explicit acceptance. Visitors can log in or continue as a guest. Codes
+expire after seven days in a lobby or seven days after a match finishes. There is no
 invite-management page or personal referral URL/code.
 
 Opening a shared match or invitation records the match owner as the viewer's
@@ -547,11 +546,12 @@ and supplies the pinned rendering package. The
 legacy rosters.
 
 - **Short invite codes** use `<public_base_url>/invite/abcd`. `MatchOut.invite_code` is the
-  automatically assigned reservation, or null after release. Full lobbies remain
+  automatically assigned reservation. Opening a multiplayer match can assign a
+  fresh code when the previous reservation is gone. Full lobbies remain
   viewable through their active invite. Four-letter codes are unique among active
   reservations, with transactional allocation across API instances. A released or
   expired code is no longer usable and may later identify another match.
-  [Daily maintenance](docs/invite-code-cleanup.md) reclaims week-old reservations
+  [Daily maintenance](docs/invite-code-cleanup.md) reclaims expired reservations
   and alerts when more than half of the 456,976 available codes are reserved.
   Native Universal Links/App Links configuration and public domain associations
   are documented in the [portal guide](frontends/portal/README.md).

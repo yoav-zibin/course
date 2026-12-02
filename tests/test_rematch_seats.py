@@ -37,7 +37,7 @@ def test_free_rematch_completes_a_legacy_lobby_in_place(api: Api):
     started = api.ok("POST", f"/matches/{match_id}/rematch", as_user=alice)
     assert started["id"] == lobby["id"]
     assert started["status"] == "ongoing"
-    assert started["invite_code"] is None
+    assert started["invite_code"] == lobby["invite_code"]
     assert {p["user_id"] for p in started["players"]} == {alice, bob}
 
 
@@ -47,7 +47,9 @@ def test_paid_rematch_preserves_stake_but_waits_for_original_players(api: Api, p
     rematch = api.ok("POST", f"/matches/{match_id}/rematch", as_user=alice)
     path = f"/matches/{rematch['id']}"
     assert rematch["status"] == "waiting_for_players"
-    assert (rematch["bet_per_player"], rematch["token_pot"], rematch["invite_code"]) == (5, 5, None)
+    assert (rematch["bet_per_player"], rematch["token_pot"]) == (5, 5)
+    assert not api.ok("GET", f"/invites/{rematch['invite_code']}", as_user=bob)["usable"]
+    assert api.ok("POST", f"/invites/{rematch['invite_code']}/accept", as_user=bob)["status"] == "waiting_for_players"
     assert [p["user_id"] for p in rematch["players"]] == [alice]
     assert not rematch["can_respond_to_rematch"]
     assert balance(api, alice) == alice_before - 5

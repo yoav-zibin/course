@@ -42,11 +42,12 @@ export function playerLink(raw: string, baseUrl: string): PlayerLink | null {
   return screen ? {kind: 'screen', id: 'games'} : null;
 }
 
-export function sharedMatchPath(id: string): string {
-  return `/invite/match-${encodeURIComponent(id)}`;
+export function matchInvitePath(code: string): string | null {
+  return /^[a-z]{4}$/.test(code) ? `/invite/${code}` : null;
 }
 
 export function matchInviteUrl(code: string, baseUrl: string): string | null {
-  if (!/^[a-z]{4}$/.test(code)) return null;
-  try { return `${new URL(baseUrl).origin}/invite/${code}`; } catch { return null; }
+  const path = matchInvitePath(code);
+  if (!path) return null;
+  try { return new URL(path, baseUrl).href; } catch { return null; }
 }

@@ -168,7 +168,7 @@ def test_partial_payout_cannot_be_replaced_by_a_player_refund(api):
 
 
 @pytest.mark.parametrize("reason", ["revoked", "expired", "started"])
-def test_released_invites_cannot_open_matches_and_public_views_hide_cards(api, reason):
+def test_invite_lifecycle_preserves_private_card_views(api, reason):
     alice, bob, outsider = [api.new_user(name) for name in ("alice", "bob", "outsider")]
     game_id = _create_game(api, alice)
     match_id = api.ok("POST", "/matches", as_user=alice,
@@ -184,12 +184,17 @@ def test_released_invites_cannot_open_matches_and_public_views_hide_cards(api, r
     else:
         api.ok("POST", f"/matches/{match_id}/start", as_user=alice)
     for caller in (None, outsider):
-        assert api.request("GET", f"/invites/{token}", as_user=caller).status_code == 404
+        via_invite = api.request("GET", f"/invites/{token}", as_user=caller)
+        assert via_invite.status_code == (200 if reason == "started" else 404)
+        assert "secret-of-" not in via_invite.text
         response = api.request("GET", f"/matches/{match_id}", as_user=caller)
         assert response.status_code == 200
         assert response.json()["id"] == match_id
         assert "secret-of-" not in response.text
-    assert api.request("POST", f"/invites/{token}/accept", as_user=outsider).status_code == 404
+    opened = api.request("POST", f"/invites/{token}/accept", as_user=outsider)
+    assert opened.status_code == (200 if reason == "started" else 404)
+    if reason == "started":
+        assert [p["user_id"] for p in opened.json()["players"]] == [alice, bob]
     # A seated player retains their own authenticated view independently of the link.
     if reason != "started":
         api.ok("POST", f"/matches/{match_id}/start", as_user=alice)

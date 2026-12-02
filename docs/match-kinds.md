@@ -81,10 +81,10 @@ and the remaining players keep their relative order. The game's `newMatch`
 still determines the opening turn. Owners can start with a smaller roster
 when the game allows that player count.
 
-The website uses `/invite/match-<id>` for multiplayer lobbies and matches once
-the server acknowledges creation. The address can be copied directly. A visitor
-can join an open lobby or watch the match after it starts. The short lobby code
-remains available until it is released.
+The website uses `/invite/abcd` for multiplayer lobbies and matches once the
+server acknowledges creation. The four-letter address can be copied directly.
+A visitor can join an open lobby or watch the match after it starts. The code
+stays reserved during play and for seven days after the match ends.
 
 Play again starts a fresh match with the same rules version. A free multiplayer
 rematch starts with the original players and keeps the turn clock setting. A

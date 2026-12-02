@@ -810,6 +810,16 @@ export class PortalStore {
   async openInvite(token: string) {
     this.requestedLink={kind:'invite',id:token};
     const guard = this.capture(), selection = ++this.selection;
+    if (!isOnline()) {
+      await this.reloadData(); guard();
+      if (selection !== this.selection) return null;
+      const saved = Object.entries(this.data.responses).find(([path, match]) =>
+        /^\/matches\/[^/]+$/.test(path) && match?.invite_code === token)?.[1] as Match | undefined;
+      if (saved) {
+        await this.selectMatch(saved.id, undefined, saved, false, true);
+        return null;
+      }
+    }
     const preview = await this.request('GET', `/invites/${encodeURIComponent(token)}`,undefined,true); guard(); if (selection !== this.selection) return null;
     this.inviteMatchIds.set(token,preview.match.id);
     await this.selectMatch(preview.match.id, token, preview.match); guard();
@@ -1016,7 +1026,7 @@ export class PortalStore {
     if(!this.localOnly&&isOnline())void this.sync().catch(()=>{});
     return this.decorate(match)!;
   }
-  private async requestMatchAction(match: Match, action: string, body?: any) { const token = this.selection; const path=action==='join'&&this.selectedInvite?.matchId===match.id?`/invites/${encodeURIComponent(this.selectedInvite.token)}/accept`:`/matches/${encodeURIComponent(match.id)}/${action}`; const result = await this.request('POST', path, body); if (result?.id) { await this.cache(`/matches/${result.id}`, result); if (token === this.selection && this.state.selectedMatch?.id === match.id) this.patch({ selectedMatch: this.decorate(result) }); } await this.refreshProfile().catch(() => {}); return result; }
+  private async requestMatchAction(match: Match, action: string, body?: any) { const token = this.selection; const path=action==='join'&&!match.awaiting_rematch_confirmation&&this.selectedInvite?.matchId===match.id?`/invites/${encodeURIComponent(this.selectedInvite.token)}/accept`:`/matches/${encodeURIComponent(match.id)}/${action}`; const result = await this.request('POST', path, body); if (result?.id) { await this.cache(`/matches/${result.id}`, result); if (token === this.selection && this.state.selectedMatch?.id === match.id) this.patch({ selectedMatch: this.decorate(result) }); } await this.refreshProfile().catch(() => {}); return result; }
   async matchAction(action: string, body?: any) { const match = this.state.selectedMatch; if (!match) throw new Error('Choose a match first'); return this.requestMatchAction(match,action,body); }
   async removePlayer(userId: string) { const match = this.state.selectedMatch; if (!match) return; const token = this.selection; const result = await this.request('DELETE', `/matches/${encodeURIComponent(match.id)}/players/${encodeURIComponent(userId)}`); await this.cache(`/matches/${result.id}`, result); if (token === this.selection) this.patch({ selectedMatch: this.decorate(result) }); }
   async archiveMatch(id: string, { deleted = false, hidePermanently = true, onlySynced = false }: { deleted?: boolean; hidePermanently?: boolean; onlySynced?: boolean } = {}) {

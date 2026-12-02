@@ -3,7 +3,7 @@ import React,{useEffect,useRef,useState,type ReactNode} from 'react';
 import {Image,Platform,Text,View,useWindowDimensions} from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import {shareInvite} from '../platform/share';
-import {sharedMatchPath} from '../core/links';
+import {matchInviteUrl} from '../core/links';
 import {performInviteShare,type InviteShareChannel} from '../core/invite-sharing';
 import {GameRenderer} from '../game/GameRenderer';
 import {preparePresentationRuntime} from '../game/preparePresentationResponse';
@@ -81,7 +81,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     :undefined;
   useEffect(()=>{setHelp(false);setConfirm('');setRendererError('');},[match.id,p.account?.id,p.baseUrl]);
   useEffect(()=>{if(!menuOpen){setHelp(false);setConfirm('');}},[menuOpen]);
-  const inviteUrl=!singlePlayer&&waiting&&!match.cloud_pending&&!awaitingRematch?new URL(sharedMatchPath(match.id),p.baseUrl).href:null;
+  const inviteUrl=!singlePlayer&&waiting&&!match.cloud_pending&&!awaitingRematch&&match.invite_code?matchInviteUrl(match.invite_code,p.baseUrl):null;
   const recordShare=(channel:InviteShareChannel)=>p.account&&currentSharingScope.current===sharingScope?p.actions.recordInviteShare(match.id,channel):Promise.resolve();
   const shareMatch=()=>run(async()=>{if(inviteUrl&&await performInviteShare('share_link',()=>shareInvite(inviteUrl),recordShare)==='copied')notify(copyText('Invite link copied.'));});
   const copyCode=()=>run(async()=>{await performInviteShare('copy_code',async()=>{await Clipboard.setStringAsync(match.invite_code!);return 'copied';},recordShare);notify(copyText('Invite code copied.'));});
