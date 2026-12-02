@@ -6,7 +6,7 @@ import React, { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, 
 import { AccessibilityInfo, ActivityIndicator, PanResponder, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, Image as SvgImage, Line, Polygon, Polyline, Rect, SvgAst, parse, Text as SvgText, Use } from 'react-native-svg';
 import G from './SceneGroup';
-import type { Board, Control, GameSpec, Json, Motion, Piece, Point, PresentationResult, Scene, StateMessage, Target, UIEvent } from './types';
+import type { Board, Control, GameSpec, Json, Motion, Piece, PieceType, Point, PresentationResult, Scene, StateMessage, Target, UIEvent } from './types';
 import { assetURI, boardCell, cameraLimits, contentBounds, pieceActions, position, validateSpec } from './validation';
 import { animateUpdate, canMove, historyChanges, hitPiece, hitTarget, pieceName, pieceSize, presentationSteps, targetBox, targetShape, targetThickness, validNumber, validEvent } from './interactions';
 import { runPreparedPresentation } from './runtime';
@@ -35,7 +35,8 @@ export type GameRendererProps = {
   omitPieceId?: string;
   boardPresentation?: {
     visibleBoard?: (board: Board) => boolean;
-    presentScene: (scene: Scene, message: StateMessage) => Scene;
+    presentScene: (scene: Scene, message: StateMessage, previousScene?: Scene, previousMessage?: StateMessage | null) => Scene;
+    pieceTypeOverrides?: Record<string, Partial<PieceType>>;
     showSelectionFooter?: boolean;
     controlsBelowBoard?: boolean;
     animateOwnPaths?: boolean;
@@ -54,13 +55,16 @@ function errorOf(value: unknown) { return value instanceof Error ? value : new E
 export function GameRenderer(props: GameRendererProps) {
   const serialized = useMemo(()=>JSON.stringify(props.spec),[props.spec]);
   const motion = props.boardPresentation?.motion;
+  const pieceTypeOverrides = props.boardPresentation?.pieceTypeOverrides;
   const checked = useMemo(() => {
     try {
       const spec = validateSpec(JSON.parse(serialized));
-      return {spec: motion ? {...spec, motion: {...spec.motion, ...motion}} : spec};
+      const pieceTypes = pieceTypeOverrides ? Object.fromEntries(Object.entries(spec.piece_types).map(([name,type]) =>
+        [name,pieceTypeOverrides[name] ? {...type,...pieceTypeOverrides[name]} : type])) : spec.piece_types;
+      return {spec: {...spec,piece_types:pieceTypes,...(motion ? {motion: {...spec.motion, ...motion}} : {})}};
     }
     catch (error) { return {error: errorOf(error)}; }
-  }, [serialized, motion]);
+  }, [serialized, motion, pieceTypeOverrides]);
   useEffect(()=>{if(checked.error)recordDiagnosticLog('error','visible_game_error',checked.error);},[checked.error]);
   const viewer=props.publicView?'public':props.message.my_player_index??'spectator';
   const rendererKey=useMemo(()=>`${props.contextKey||''}:${serialized}:viewer:${viewer}`,[props.contextKey,serialized,viewer]);
@@ -194,7 +198,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     if (!prepared || !alive.current || atRevision !== revision.current) return;
     const {result,resolved} = prepared;
     const raw = result.scene;
-    const next = boardPresentation ? boardPresentation.presentScene(resolved,latest.current!) : resolved;
+    const next = boardPresentation ? boardPresentation.presentScene(resolved,latest.current!,sceneRef.current,lastPaint.current) : resolved;
     const message=latest.current!;
     const moveCount=message.move_count;
     const previousMoveCount=lastPaint.current?.move_count;
