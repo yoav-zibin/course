@@ -11,6 +11,7 @@ match winner.
 
 | Game | Base version | Game ID |
 | --- | --- | --- |
+| Balut | 6 | `42bd63dd-baad-43b8-a354-c6d9b5d2e0be` |
 | Through the Desert | 6 | `84575973-a2e7-480b-8087-d6e6cb6b4979` |
 | Tsuro | 5, 6 | `1a9ff178-2195-48ef-9b43-b14197d37abd` |
 | Senet | 4 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
@@ -218,6 +219,9 @@ and seven authored translations as sorted JSON.
 For Go Fish v6, extract server and UI JavaScript, rules and UI instructions
 as plain text. Serialize the named presentation fields, unit tests and seven
 authored translations as sorted JSON.
+For Balut v6, extract server and UI JavaScript and plain-text UI instructions.
+Serialize the named presentation fields, unit tests and seven authored
+translations as sorted JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
