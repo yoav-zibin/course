@@ -105,6 +105,14 @@ match winner.
 | Machi Koro | 7 | `6c4e11ef-4ada-4fd4-b611-41b4441b6242` |
 | Dominion: Intrigue | 3 | `da81c5be-d96a-45f4-9d0c-565ea248db9b` |
 | Kismet | 6 | `75023fd2-244e-4386-bab7-ed69a743e660` |
+| Memory pairs | 4 | `5cb0e5e5-6583-404f-b5e4-a0c70d396873` |
+| Rummy 500 | 6 | `d340f1d1-31b3-4bde-b5f5-2d10c4a0591d` |
+| Old Maid | 3 | `22c1e198-40dc-414f-b51c-054809ccad52` |
+| Elder Sign | 6 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
+| Guess Who | 11 | `3edeeff4-d411-4ed6-b6f3-4f38ae235492` |
+| Crazy Eights | 5 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
+| Dominion: Prosperity | 7 | `66859bb0-89fa-408f-aed3-3aab01eacb6a` |
+| Blackjack | 5 | `a51c6c5b-30f4-46b4-b061-0621ff598588` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
