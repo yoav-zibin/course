@@ -55,7 +55,7 @@ def test_cartographers_does_not_disclose_future_exploration_cards():
 
 def test_golf_recycled_stock_cannot_be_identified_using_previously_public_card_ids():
     body, logic, ctx = runtime("card-table/six-card-golf")
-    assert body.all_state_public is True  # Draws are public; unrevealed faces are unknown to everyone.
+    assert body.all_state_public is True  # There is no private decision to make during a device handoff.
     state = logic.call("newMatch", ctx=ctx, seed=51)["state"]
     # A consistent deck state after all stock cards have been publicly discarded.
     state["discard"] = state["stock"] + state["discard"]
@@ -71,7 +71,7 @@ def test_golf_recycled_stock_cannot_be_identified_using_previously_public_card_i
                            {"kind": "draw", "from": "stock"}, ctx=ctx, seed=53)
     assert result["state"]["stock"] != alternate["state"]["stock"]
     # Keep public opaque IDs fixed while permuting the unseen card faces.
-    # A public draw may differ with another seed; undrawn faces must not
+    # A stock draw may differ with another seed; undrawn faces must not
     # influence any viewer's output, including the next stock card's face.
     concealed = copy.deepcopy(result["state"])
     faces = [(card["r"], card["s"]) for card in concealed["stock"]]
@@ -82,7 +82,13 @@ def test_golf_recycled_stock_cannot_be_identified_using_previously_public_card_i
         view = logic.call("viewFor", result["state"], viewer, ctx=ctx, seed=53)
         assert view["stockTopUid"] not in known
         assert view["drew"]["uid"] not in known
-        assert view["drew"] == result["state"]["drew"]
+        drawn = result["state"]["drew"]
+        if viewer == ctx["players"][state["turn"]]["id"]:
+            assert view["drew"] == drawn
+        else:
+            assert view["drew"] == {
+                "r": 0, "s": 0, "uid": drawn["uid"], "from": "stock", "hidden": True,
+            }
         for hand in view["hands"]:
             for card in hand:
                 if not card["up"]:

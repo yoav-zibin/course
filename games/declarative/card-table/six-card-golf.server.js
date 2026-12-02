@@ -44,7 +44,7 @@ const game = {
       const from = move.from;
       if (from !== 'stock' && from !== 'discard') throw new InvalidMove('draw stock or discard');
       if (from === 'discard' && state.discard.length === 0) throw new InvalidMove('discard empty');
-      if (state.stock.length === 0) reshuffle(state, ctx);
+      if (from === 'stock' && state.stock.length === 0) reshuffle(state, ctx);
       if (state.stock.length === 0 && state.discard.length <= 1 && from === 'stock') {
         state.last_move = null; return finishMatch(state, ctx);
       }
@@ -163,17 +163,18 @@ function afterPlay(state, justPlayed, ctx) {
 function finishMatch(state, ctx) {
   const N = ctx.players.length;
   const scores = state.hands.slice(0, N).map(h => finalScore(h));
-  let w = 0; for (let i = 1; i < N; i++) if (scores[i] < scores[w]) w = i;
-  state.phase = 'over'; state.scores = scores; state.winner = w; state.drew = null;
+  const overallMin = Math.min(...scores);
+  const winnerIds = ctx.players.filter((_, i) => scores[i] === overallMin).map(player => player.id);
+  const outcome = winnerIds.length === 1 ? {kind: 'win', winner_ids: winnerIds} : {kind: 'draw'};
+  state.phase = 'over'; state.scores = scores; state.winner = scores.indexOf(overallMin); state.drew = null;
   state.hands.forEach(h => h.forEach(c => { c.up = true; }));
   state.log += ' | Game over!';
   const payouts = {};
   const humans = ctx.players.filter(p => p.kind !== 'computer');
-  if (humans.length === 0) return { state, turn: null, payouts: {} };
+  if (humans.length === 0) return { state, turn: null, payouts: {}, outcome };
   const pot = ctx.pot || 0;
   let best = Infinity;
   scores.forEach((s, i) => { if (ctx.players[i] && ctx.players[i].kind !== 'computer') best = Math.min(best, s); });
-  const overallMin = Math.min.apply(null, scores);
   let recipients;
   if (overallMin === best) recipients = humans.filter((p) => scores[ctx.players.indexOf(p)] === overallMin).map(p => p.id);
   else recipients = humans.filter(p => scores[ctx.players.indexOf(p)] === best).map(p => p.id);
@@ -182,7 +183,7 @@ function finishMatch(state, ctx) {
   let rem = pot - share * recipients.length;
   recipients.forEach(id => { payouts[id] = share + (rem > 0 ? 1 : 0); if (rem > 0) rem--; });
   humans.forEach(p => { if (!(p.id in payouts)) payouts[p.id] = 0; });
-  return { state, turn: null, payouts };
+  return { state, turn: null, payouts, outcome };
 }
 function pickAi(state, playerId, ctx, random) {
   const pi = ctx.players.findIndex(p => p.id === playerId);
