@@ -48,6 +48,7 @@ match winner.
 | Battleship | 3 | `c0db7c63-6643-4643-91c6-c22f4f0a0ced` |
 | Chess | 5 | `5ceeb4a4-da2f-4218-884e-d485968d9c78` |
 | Chess | 6 | `5ceeb4a4-da2f-4218-884e-d485968d9c78` |
+| Chess | 9 | `5ceeb4a4-da2f-4218-884e-d485968d9c78` |
 | Alhambra | 5 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 | Alhambra | 6 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 | Carcassonne: The River | 3 | `7490fc55-5f88-4c05-ac55-f976b024555b` |
@@ -1080,6 +1081,18 @@ elimination when a seat has no legal move, and the 24-turn material result.
 For v7, apply `four-player-chess-v6.patch` to `ui.js` from pinned v6.
 It explicitly marks decorative squares as having no actions, so the renderer
 only exposes legal pieces and destinations as interactive.
+
+For Chess v9, export the pinned authoring package. Extract `server.js`,
+`ui.js`, `rules.txt`, and `ui_instructions.txt` as text with one trailing
+newline. Serialize `piece_types.json`, `strings.json`, and the seven authored
+`translations.json` entries as sorted, two-space UTF-8 JSON. Apply
+`chess-v9.patch` with `patch -p1` to build v10. The board shows the side to
+move, algebraic coordinates, the last move, check, and the final result.
+Promotion is tied to the selected destination and can be cancelled before
+submission. The server enforces the move shape and uses only legal moves
+to disambiguate algebraic notation. BuildPlay retains automatic threefold
+and 50-move draws and its 240-ply cap.
+[FIDE Laws of Chess](https://handbook.fide.com/chapter/E012023)
 
 For Shatar v6 (`a80478f8-b0be-4a4a-96aa-fbb5a3427c4c`), export the pinned
 authoring package. Extract `server.js`, `ui.js` (the package's `ui_code`),
