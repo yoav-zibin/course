@@ -142,6 +142,7 @@ match winner.
 | Ticket to Ride: Europe | 5 | `12cf77d0-60a9-4e88-8ce3-e59b2dcba445` |
 | Michigan | 4, 5 | `670808aa-199f-4c78-9790-61ca5d33a02f` |
 | War | 4 | `12f59de6-21d0-4d89-a6ab-3c50345d5b68` |
+| Roll for the Galaxy | 5 | `9811c396-3166-4945-9754-a6bc7749354d` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -247,6 +248,9 @@ For Banqi v5, extract the server and UI JavaScript and plain-text UI
 instructions. Serialize the named presentation fields, unit tests and seven
 authored translations as sorted JSON. For Banqi v6, extract the UI JavaScript,
 plain-text UI instructions, strings and seven authored translations in the same format.
+For Roll for the Galaxy v5, extract the server and UI JavaScript and plain-text
+UI instructions. Serialize the named presentation fields, existing unit-test
+examples and seven authored translations as sorted, two-space-indented UTF-8 JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
