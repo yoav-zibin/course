@@ -26,7 +26,7 @@ match winner.
 | Clue Master Detective | 3 | `440d928a-1ea4-4725-b791-3a3fb2f8c0b2` |
 | Uno | 6 | `b167b753-0bde-4ce8-960b-063b658bcce4` |
 | Pig (30 points) | 4 | `e88b208a-a60f-47f2-954e-84fb2e03985a` |
-| Codenames | 3, 7 | `43c459a8-10f6-42ff-a147-32a16eb1d916` |
+| Codenames | 3, 7, 8 | `43c459a8-10f6-42ff-a147-32a16eb1d916` |
 | American Mahjong | 4 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | American Mahjong (printed house card) | 6 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | American Mahjong (play and rack) | 6 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
@@ -172,6 +172,8 @@ For Sittuyin v8, extract `server_code` to `server.js`. For v9, extract
 `boards`, `viewport`, `piece_types`, and `strings` from `declarative_ui`
 alongside `ui.js`. Sort object keys in its JSON files and omit the synthesized
 English entry from the authoring translations.
+For Codenames v8, extract UI instructions as plain text and sort JSON keys.
+Omit the synthesized English translation.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
