@@ -664,5 +664,6 @@ translations as sorted, two-space UTF-8 JSON. Apply `connect6-v7.patch`.
 BuildPlay uses a 19×19 board with a one-stone Black opening and two stones per
 turn thereafter. The first placement that makes a line of six or more wins,
 and a full board without a line is a draw. The repair shows legal
-intersections, tracks each placement, and marks the winning line.
+intersections and winning stones, and uses recent Portal board snapshots to
+mark the latest placement during play.
 [Wu and Huang’s original rules](https://citeseerx.ist.psu.edu/document?doi=e9b19cada3d7391a19727abffb6d04a6c77c4376&repid=rep1&type=pdf)

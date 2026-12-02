@@ -92,16 +92,6 @@
 @@ -1 +1 @@
 -Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.
 +Black opens with one stone on a 19×19 board. From then on, White and Black alternate placing two stones on any empty intersections. Six or more in a row horizontally, vertically or diagonally wins immediately, even on the first stone of a turn. A full board without a winner is a draw.
---- a/server.js
-+++ b/server.js
-@@ -113,6 +113,7 @@
-     if(KIND==='connect4'){cell=move.column;while(cell+7<42&&s.board[cell+7]===-1)cell+=7;}
-     s.board[cell]=seat;
-     if(KIND==='connect6') {
-+      s.last_cell=cell;
-       if(lineWon(s,cell,19,6))finish(s,seat);
-       else if(s.board.every(v=>v!==-1))finish(s,-1);
-       else if(s.opening){s.opening=false;s.turn=1-seat;}
 --- a/strings.json
 +++ b/strings.json
 @@ -1,19 +1,23 @@
@@ -511,7 +501,7 @@
  }
 --- a/ui.js
 +++ b/ui.js
-@@ -1,110 +1,102 @@
+@@ -1,110 +1,111 @@
 -const KIND="connect6";
 -const SOURCE_STRINGS={"title": "Connect6", "turn": "Player {n}", "finished": "Finished", "roll": "Roll", "hold": "Hold", "take": "Take {n}", "cell": "Cell {n}", "sow": "Sow pit {n}", "server_invalid": "Illegal move", "score": "{a} : {b}", "place_second": "Place one more stone", "winner": "Winner: {name}", "draw": "Draw", "position": "Row {r}, column {c}", "piece_at": "{name} · row {r}, column {c}", "select_piece": "Select piece at row {r}, column {c}", "move_to": "Move to row {r}, column {c}"};
 -// Prefix with KIND and SOURCE_STRINGS when packaging. Same script runs in
@@ -544,6 +534,14 @@
 +    }
 +  }
 +  return marked;
++}
++
++function latestStone(message, board) {
++  const count = message.move_count;
++  if (count === 1) return board.findIndex(seat => seat !== -1);
++  if (count < 2 || message.replay) return -1;
++  const previous = message.presentation_history?.find(frame => frame.move_count === count - 1)?.view?.board;
++  return previous ? board.findIndex((seat, cell) => seat !== -1 && previous[cell] === -1) : -1;
 +}
 +
  const gameUI = {
@@ -600,6 +598,7 @@
 +    const active = !ended && m.status === 'ongoing' && !m.replay && m.acting_for_player_index === s.turn;
 +    const legal = active ? s.legal || [] : [];
 +    const winning = won ? winningStones(s.board, s.winner) : new Set();
++    const latest = latestStone(m, s.board);
 +    const pieces = [];
 +    const targets = [];
 +    const paths = [];
@@ -646,7 +645,7 @@
 +      if (winning.has(cell)) {
 +        piece.asset = 'winning_stone';
 +        piece.aria_label = t('winning_at', {stone: piece.aria_label});
-+      } else if (cell === s.last_cell) {
++      } else if (cell === latest) {
 +        piece.asset = 'last_stone';
 +        piece.aria_label = t('last_at', {stone: piece.aria_label});
        }
@@ -722,134 +721,3 @@
 @@ -1 +1 @@
 -Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.
 +Tap a marked empty intersection to place one stone. A ring shows the last stone placed. Zoom in for more precise taps.
---- a/unit_tests.json
-+++ b/unit_tests.json
-@@ -24,7 +24,7 @@
-         "pot": 0,
-         "seed": 11
-       },
--      "description": "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.",
-+      "description": "Black opens with one stone on a 19×19 board. From then on, White and Black alternate placing two stones on any empty intersections. Six or more in a row horizontally, vertically or diagonally wins immediately, even on the first stone of a turn. A full board without a winner is a draw.",
-       "expected_state": {
-         "board": [
-           -1,
-@@ -389,6 +389,7 @@
-           -1,
-           -1
-         ],
-+        "last_cell": 184,
-         "matched": [],
-         "opening": false,
-         "over": false,
-@@ -771,6 +772,7 @@
-           -1,
-           -1
-         ],
-+        "last_cell": 184,
-         "legal": [],
-         "matched": [],
-         "opening": false,
-@@ -1151,6 +1153,7 @@
-           -1,
-           -1
-         ],
-+        "last_cell": 184,
-         "legal": [],
-         "matched": [],
-         "opening": false,
-@@ -3440,7 +3443,7 @@
-         "pot": 0,
-         "seed": 13
-       },
--      "description": "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.",
-+      "description": "Black opens with one stone on a 19×19 board. From then on, White and Black alternate placing two stones on any empty intersections. Six or more in a row horizontally, vertically or diagonally wins immediately, even on the first stone of a turn. A full board without a winner is a draw.",
-       "expected_state": {
-         "board": [
-           -1,
-@@ -3805,6 +3808,7 @@
-           -1,
-           -1
-         ],
-+        "last_cell": 205,
-         "matched": [],
-         "opening": false,
-         "over": false,
-@@ -4187,6 +4191,7 @@
-           -1,
-           -1
-         ],
-+        "last_cell": 205,
-         "legal": [],
-         "matched": [],
-         "opening": false,
-@@ -4567,6 +4572,7 @@
-           -1,
-           -1
-         ],
-+        "last_cell": 205,
-         "legal": [],
-         "matched": [],
-         "opening": false,
-@@ -6850,7 +6856,13 @@
-         "pot": 0,
-         "seed": 125
-       },
--      "description": "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.",
-+      "description": "Black opens with one stone on a 19×19 board. From then on, White and Black alternate placing two stones on any empty intersections. Six or more in a row horizontally, vertically or diagonally wins immediately, even on the first stone of a turn. A full board without a winner is a draw.",
-+      "expected_outcome": {
-+        "kind": "win",
-+        "winner_ids": [
-+          "u2"
-+        ]
-+      },
-       "expected_payouts": {
-         "u2": 0
-       },
-@@ -7218,6 +7230,7 @@
-           -1,
-           0
-         ],
-+        "last_cell": 305,
-         "matched": [],
-         "opening": false,
-         "over": true,
-@@ -7598,6 +7611,7 @@
-           -1,
-           0
-         ],
-+        "last_cell": 305,
-         "legal": [],
-         "matched": [],
-         "opening": false,
-@@ -7978,6 +7992,7 @@
-           -1,
-           0
-         ],
-+        "last_cell": 305,
-         "legal": [],
-         "matched": [],
-         "opening": false,
-@@ -9929,6 +9944,11 @@
-         "minItems": 361,
-         "type": "array"
-       },
-+      "last_cell": {
-+        "maximum": 360,
-+        "minimum": 0,
-+        "type": "integer"
-+      },
-       "matched": {
-         "items": {
-           "maximum": 15,
-@@ -10029,6 +10049,11 @@
-         "minItems": 361,
-         "type": "array"
-       },
-+      "last_cell": {
-+        "maximum": 360,
-+        "minimum": 0,
-+        "type": "integer"
-+      },
-       "legal": {
-         "items": {
-           "additionalProperties": false,
