@@ -65,7 +65,7 @@ match winner.
 | Janggi | 4 | `544109aa-ca2e-4ee3-b057-8d6165708992` |
 | Shatar | 4 | `a80478f8-b0be-4a4a-96aa-fbb5a3427c4c` |
 | Craps | 6 | `cb76dfc6-a1a9-4a2a-9d0c-b978d9bad2d8` |
-| Chu Shogi | 4 | `90645e1d-9893-4502-a489-f3a448e22eaf` |
+| Chu Shogi | 4, 6 | `90645e1d-9893-4502-a489-f3a448e22eaf` |
 | Chaturanga | 6, 7 | `578a73cd-2ba0-4da5-bc14-6fb233fe6a70` |
 | Makruk | 6, 8 | `06970fa5-bfbe-47d8-8adb-0735ea322f64` |
 | Poker | 5 | `52558ab7-e15e-4295-832a-31088ccd2ad1` |
@@ -705,3 +705,17 @@ mode changes to the acting seat in free games.
 [Bicycle Cards](https://bicyclecards.com/how-to-play/spades/) and
 [Pagat](https://www.pagat.com/auctionwhist/spades.html) document trump and
 trick ranking and describe conventional bidding and suit restrictions.
+
+For Chu Shogi v6, export the pinned authoring package. Extract `server.js`,
+`ui.js`, `rules.txt`, and `ui_instructions.txt` as plain text. Serialize
+boards, piece types, strings, viewport, approved examples and schemas
+(`unit_tests.json`), and the seven authored translations as sorted,
+two-space UTF-8 JSON. Apply `chu-shogi-v6.patch` to build v7.
+The repair marks legal actions on a larger board, confirms Lion routes and
+promotion choices, and displays the last move and result. It fixes Lion jumps,
+defended Lion captures, repeat promotions, and replies to a pending bare-royal
+claim. BuildPlay uses capture of the last royal, a one-reply bare-royal rule,
+promotion in place on the last rank for stranded pawns and lances, the classic
+counterstrike restriction, and a 200-ply draw.
+[Japanese Chu Shogi Federation competition rules](https://www.chushogi-renmei.com/kouza/rule2007.htm)
+· [Lishogi Chu Shogi rules](https://lishogi.org/variant/chushogi)
