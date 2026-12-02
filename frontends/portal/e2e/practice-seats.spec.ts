@@ -67,16 +67,24 @@ test('game details order the three play cards and keep variable player counts in
     await expect(page.getByTestId(id).getByRole('heading',{name:title,exact:true})).toBeVisible();
     await expect(page.getByTestId(id).getByRole('button',{name:id==='play-online'?'Invite your friends to play':title,exact:true})).toBeVisible();
   }
-  const computer=page.getByTestId('play-computer'),pass=page.getByTestId('play-pass');
-  await expect(page.getByText('Your seat against computers',{exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:/^(?:Players|Entry per player|Time per move): /})).toHaveCount(0);
+  const choose=(id:string,name:string)=>page.getByTestId(id).getByRole('button',{name,exact:true}).click();
+  await choose('play-computer','Play against the computer');
+  const computer=page.getByRole('dialog',{name:'Play against the computer',exact:true});
   await computer.getByRole('button',{name:'Players: 4',exact:true}).click();
   await expect(computer.getByRole('button',{name:'Players: 4',exact:true})).toHaveAttribute('aria-pressed','true');
-  await expect(computer.getByRole('button',{name:'Players: 2',exact:true})).toHaveAttribute('aria-pressed','false');
+  await computer.getByRole('button',{name:'Close dialog',exact:true}).click();
+  await choose('play-pass','Pass and play');
+  const pass=page.getByRole('dialog',{name:'Pass and play',exact:true});
   await expect(pass.getByRole('button',{name:'Players: 2',exact:true})).toHaveAttribute('aria-pressed','true');
-  await pass.getByRole('button',{name:'Players: 4',exact:true}).click();
-  await computer.getByRole('button',{name:'Players: 2',exact:true}).click();
-  await expect(pass.getByRole('button',{name:'Players: 4',exact:true})).toHaveAttribute('aria-pressed','true');
-  await expect(computer.getByRole('button',{name:'Players: 2',exact:true})).toHaveAttribute('aria-pressed','true');
+  await pass.getByRole('button',{name:'Close dialog',exact:true}).click();
+  await choose('play-online','Invite your friends to play');
+  const multiplayer=page.getByRole('dialog',{name:'Multiplayer',exact:true});
+  await expect(multiplayer.getByRole('button',{name:'Players: 4',exact:true})).toHaveAttribute('aria-pressed','true');
+  await expect(multiplayer.getByRole('button',{name:/^Time per move: /}).first()).toBeVisible();
+  await multiplayer.getByRole('button',{name:'Close dialog',exact:true}).click();
+  await choose('play-computer','Play against the computer');
+  await expect(computer.getByRole('button',{name:'Players: 4',exact:true})).toHaveAttribute('aria-pressed','true');
 });
 
 test('fixed-count and solo details hide player selectors and solo omits computer play',async({page})=>{
@@ -103,7 +111,9 @@ test('computer batch playback keeps the full host queue outside the twelve-entry
   await page.emulateMedia({reducedMotion:'no-preference'});
   await randomSeat(page,0);
   await page.route(url=>/^\/games\/practice-batch(?:\/versions\/1)?$/.test(url.pathname),route=>route.fulfill({json:batch}));
-  await page.goto('/portal#game=practice-batch');const computer=page.getByTestId('play-computer');await computer.getByRole('button',{name:'Players: 4',exact:true}).click();
+  await page.goto('/portal#game=practice-batch');await page.getByTestId('play-computer').getByRole('button',{name:'Play against the computer',exact:true}).click();
+  const computer=page.getByRole('dialog',{name:'Play against the computer',exact:true});
+  await computer.getByRole('button',{name:'Players: 4',exact:true}).click();
   await computer.getByRole('button',{name:'Play against the computer',exact:true}).click();
   await expect(page.getByText('Accepted step 0',{exact:true})).toBeVisible();
   await page.evaluate(()=>{
@@ -123,7 +133,9 @@ test('computer batch playback keeps the full host queue outside the twelve-entry
 
 test('pass-and-play replay keeps each private hand attributed to its frame viewer after reload',async({page,isMobile},info)=>{
   await page.route(url=>/^\/games\/practice-seat-fixture(?:\/versions\/1)?$/.test(url.pathname),route=>route.fulfill({json:fixture}));
-  await page.goto('/portal#game=practice-seat-fixture');const pass=page.getByTestId('play-pass');await pass.getByRole('button',{name:'Players: 4',exact:true}).click();
+  await page.goto('/portal#game=practice-seat-fixture');await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).click();
+  const pass=page.getByRole('dialog',{name:'Pass and play',exact:true});
+  await pass.getByRole('button',{name:'Players: 4',exact:true}).click();
   await pass.getByRole('button',{name:'Pass and play',exact:true}).click();await expect(page).toHaveURL(/#match=local-/);
   const id=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
   await ensureMatchMenuOpen(page);
@@ -168,7 +180,8 @@ for(const count of [2,4])for(const humanSeat of [0,count-1])test(`computer pract
   await page.route(url=>/^\/games\/practice-seat-fixture(?:\/versions\/1)?$/.test(url.pathname),route=>route.fulfill({json:fixture}));
   await page.goto('/portal#game=practice-seat-fixture');
   await expect(page.getByRole('heading',{name:fixture.name,exact:true})).toBeVisible();
-  const computer=page.getByTestId('play-computer');
+  await page.getByTestId('play-computer').getByRole('button',{name:'Play against the computer',exact:true}).click();
+  const computer=page.getByRole('dialog',{name:'Play against the computer',exact:true});
   await computer.getByRole('button',{name:`Players: ${count}`,exact:true}).click();
   await expect(page.getByRole('button',{name:/^Your seat against computers:/})).toHaveCount(0);
   await computer.getByRole('button',{name:'Play against the computer',exact:true}).click();

@@ -134,6 +134,7 @@ test('a multiplayer lobby starts on the final join and exposes names, navigation
   await loginAs(page,host);await page.goto(`/portal#game=${gameId}`);
   const created=page.waitForResponse(response=>new URL(response.url()).pathname==='/matches'&&response.request().method()==='POST');
   await page.getByTestId('play-online').getByRole('button',{name:'Invite your friends to play'}).click();
+  await page.getByRole('dialog',{name:'Multiplayer',exact:true}).getByRole('button',{name:'Invite your friends to play',exact:true}).click();
   const response=await created;
   expect(response.ok(),await response.text()).toBeTruthy();const match=await response.json();
   expect(match.target_player_count).toBe(2);

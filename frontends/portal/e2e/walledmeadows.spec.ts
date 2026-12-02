@@ -30,8 +30,10 @@ test('Walled Meadows: a full game against the computer, with tile rotation and f
   const id=(await submitted.json()).id;
   await loginAs(page,{...await createUser(request,'Ana'),linked:[],picture_url:''});
   await page.goto(`/portal#game=${id}`);
-  await page.getByTestId('play-computer').getByRole('button',{name:'Players: 2',exact:true}).click();
   await page.getByTestId('play-computer').getByRole('button',{name:'Play against the computer',exact:true}).click();
+  const setup=page.getByRole('dialog',{name:'Play against the computer',exact:true});
+  await setup.getByRole('button',{name:'Players: 2',exact:true}).click();
+  await setup.getByRole('button',{name:'Play against the computer',exact:true}).click();
   // The match menu is a panel over the board: open it only at the end.
   const stage=page.getByTestId('game-stage');
   const outcome=stage.getByText(/ wins with \d+!$|^Shared win: /).first();
