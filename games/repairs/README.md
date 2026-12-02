@@ -524,3 +524,13 @@ translations as sorted JSON. The patch publishes as v6 and keeps the
 three- or four-player mission with four auto-assigned tasks, the first seat
 leading, and radio signals limited to the trick leader.
 [Thames & Kosmos manual](https://cdn.shopify.com/s/files/1/0104/6331/3977/files/691868_Crew_Manual.pdf?v=1780593954)
+
+For Trivial Pursuit v4 (`ae0fe2d3-95c1-4a52-be83-5b6100cb091f`), extract
+the pinned server and UI JavaScript and UI instructions as plain text.
+Serialize the boards, piece types, strings, viewport, existing approved
+examples and schemas, and the seven authored translations as sorted JSON.
+The patch publishes as v5. BuildPlay uses a 24-space loop for two to four
+players, wedge awards for headquarters and every second correct answer in a
+streak, and a final question after earning all six wedges.
+[Hasbro’s Classic Edition rules](https://instructions.hasbro.com/en-au/instruction/trivial-pursuit-game-classic-edition)
+document the category and wedge goal.
