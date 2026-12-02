@@ -49,7 +49,7 @@ match winner.
 | Junqi | 3 | `f39c5a1c-99cd-4e45-abf0-2c396dd18972` |
 | Elder Sign | 4 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
 | Samurai | 3 | `6ab87318-7e51-495c-981e-5de9065fc290` |
-| Banqi | 4, 5 | `4d5a12b7-ff99-4b8a-890f-aea9315edd4f` |
+| Banqi | 4, 5, 6 | `4d5a12b7-ff99-4b8a-890f-aea9315edd4f` |
 | All Fives | 4, 7, 8 | `c7d6cbeb-e209-4260-a1b5-fcb0cf14ed0e` |
 | Guandan | 3, 5 | `50ebb440-5eda-4cd8-85f2-c171e28f8e88` |
 | Chaturaji | 4 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
@@ -245,7 +245,8 @@ Serialize the named presentation fields, unit tests and seven authored
 translations as sorted JSON. The current package is [Old Maid](../declarative/card-table/old-maid.json).
 For Banqi v5, extract the server and UI JavaScript and plain-text UI
 instructions. Serialize the named presentation fields, unit tests and seven
-authored translations as sorted JSON.
+authored translations as sorted JSON. For Banqi v6, extract the UI JavaScript,
+plain-text UI instructions, strings and seven authored translations in the same format.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
