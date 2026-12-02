@@ -119,7 +119,7 @@ match winner.
 | Take-away Nim | 4 | `ff4a4668-8ec4-4274-b2d3-508cc64b282c` |
 | Domineering | 4 | `a5275b2a-5fab-4d10-ad98-722537e06f94` |
 | Shut the Box | 6, 8, 9 | `6f5251ee-c77b-4273-9c96-3768895698ee` |
-| Ship, Captain, and Crew | 5 | `4e0269b3-aab1-431d-b0da-cfd04c94a0f6` |
+| Ship, Captain, and Crew | 5, 7 | `4e0269b3-aab1-431d-b0da-cfd04c94a0f6` |
 | Connect Four | 7, 9 | `e299b14e-480d-44f3-8132-74282a46cebc` |
 | Perudo | 5, 8 | `bab54337-6139-4f65-9c98-19574479e187` |
 | Can't Stop | 7, 9, 10 | `429b0515-1cbe-4cd0-9519-e6a0242bec43` |
@@ -804,3 +804,15 @@ choice at the shortcut corners and at Centre, and a mal must move past
 Start to finish.
 [National Folk Museum of Korea](https://folkency.nfm.go.kr/en/topic/detail/1595)
 · [Funsoft's Yut Nori rules](https://funsoft.co.kr/global/yut/)
+
+/^>>>>>>> 772bbcd /d
+For Ship, Captain, and Crew v7, export the pinned server and UI JavaScript
+and UI instructions as plain text. Serialize the boards, piece types, strings,
+viewport, assets, approved examples and schemas (`unit_tests.json`), seven
+authored translations and `all_state_public` as sorted, two-space UTF-8 JSON.
+Apply `ship-captain-and-crew-4e02-v7.patch` to build v8. The compact board
+shows the current player, secured dice, cargo options and the previous turn.
+Banking requires a complete 6–5–4, and rerolling replaces both cargo dice.
+[Bicycle's rules](https://bicyclecards.com/how-to-play/ship-captain-and-crew)
+cover the core turn. BuildPlay plays five rounds with 2–4 players and draws
+when leaders tie.
