@@ -152,6 +152,7 @@ match winner.
 | Dobble | 4 | `671462d7-06f3-4793-9cd0-0d41d00a24d8` |
 | Bingo | 5, 6 | `19caa9ef-9bcf-46c4-8d3f-02fd160f13a1` |
 | Greed | 4 | `666416d0-a5e9-4eea-8bd7-7ed3fe0a58ed` |
+| Pedro | 5, 6 | `8cb79485-9d6e-4dcd-8ca9-4a89499b1149` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -297,6 +298,10 @@ and seven authored translations as sorted JSON.
 For Chaturaji v8, extract the server and UI JavaScript, rules, and UI
 instructions as plain text. Serialize the named presentation fields, public-state
 flag, existing unit-test examples, and seven authored translations as sorted JSON.
+For Pedro v5, extract the server and UI JavaScript and UI instructions as plain
+text. Serialize the named presentation fields, unit tests, and seven authored
+translations as sorted JSON. For v6, extract the server JavaScript and serialize
+only the unit tests.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
