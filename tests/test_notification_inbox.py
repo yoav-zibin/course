@@ -111,16 +111,18 @@ def test_targeted_invites_are_rejected_without_notifications_or_code_changes():
 
 def test_rematch_request_only_notifies_once_and_recipient_can_accept():
     api = Api()
-    alice, bob = api.new_user("alice"), api.new_user("bob")
-    game = api.new_game(owner=alice)
-    match = api.new_match(owner=alice, game_id=game, joiners=[bob], start=True)
-    api.move(match, as_user=alice, next_turn=None)
+    alice, bob = api.new_user("alice", tokens=20), api.new_user("bob", tokens=20)
+    game = api.new_game(owner=alice, allowed_player_counts=(2, 3))
+    match = api.ok("POST", "/matches", as_user=alice, json={"game_id": game, "bet_per_player": 5})["id"]
+    api.ok("POST", f"/matches/{match}/join", as_user=bob)
+    api.ok("POST", f"/matches/{match}/start", as_user=alice)
+    assert api.move(match, as_user=alice, next_turn=None).status_code == 201
     path = f"/matches/{match}/rematch"
     rematch = api.ok("POST", path, as_user=alice)
     first = _feed(api, bob)
     entry = first["items"][0]
     assert entry["event"] == "rematch_request"
-    assert entry["url"].endswith("#rematch=" + match)
+    assert entry["url"].endswith("#match=" + rematch["id"])
     assert api.ok("POST", path, as_user=alice)["id"] == rematch["id"]
     assert _feed(api, bob) == first
     assert api.ok("POST", path, as_user=bob)["id"] == rematch["id"]
