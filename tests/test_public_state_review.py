@@ -116,6 +116,11 @@ HIDDEN_FIXTURES.update({
     "vinci", "vint", "washingtons_war", "waterloo", "white_elephant_gift_exchange",
     "wink_murder", "word_chain", "wordle", "would_you_rather",
     "xcom_the_board_game", "zwikken",
+    # Original mobile replacements serve a player-specific view.
+    "alibi_archive", "barnyard_relay", "card_foundry", "crossroads_journal",
+    "era_weavers", "four_seasons_commons", "impossible_postcards",
+    "lantern_labyrinth", "relay_nine", "signal_lexicon", "straight_face_studio",
+    "thread_and_tale", "trouble_ledger",
 })
 
 
