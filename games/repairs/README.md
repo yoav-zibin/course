@@ -15,6 +15,7 @@ match winner.
 | Balut | 6 | `42bd63dd-baad-43b8-a354-c6d9b5d2e0be` |
 | Bunco | 7 | `ea7b11a5-0b81-488e-9fff-6b897e608bf9` |
 | Six-Card Golf | 6 | `916e927b-0e8a-4831-b248-6a2a91208370` |
+| Queendomino | 4 | `3d1ada9c-dadc-4f27-a024-e696c71b7e9e` |
 | Through the Desert | 6 | `84575973-a2e7-480b-8087-d6e6cb6b4979` |
 | Tsuro | 5, 6 | `1a9ff178-2195-48ef-9b43-b14197d37abd` |
 | Lantern Trails | 3 | `eb74d08e-b6a0-4986-8301-5dbad509378d` |
@@ -269,6 +270,9 @@ For Six-Card Golf v6, extract server and UI JavaScript and plain-text UI
 instructions. Serialize assets, boards, piece types, strings, viewport, unit
 tests and seven authored translations as sorted JSON. The current package is
 [Six-Card Golf](../declarative/card-table/six-card-golf.json).
+For Queendomino v4, extract the server and UI JavaScript and plain-text UI
+instructions. Serialize assets, boards, piece types, strings, viewport, unit
+tests and seven authored translations as sorted JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
