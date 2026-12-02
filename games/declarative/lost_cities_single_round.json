@@ -3310,7 +3310,31 @@
         "yellow": "Amarillo",
         "white": "Blanco",
         "tie": "Puntuaciones iguales",
-        "wins": "Gana {name}"
+        "wins": "Gana {name}",
+        "server_text_0": "sin asiento",
+        "server_text_1": "fin de partida",
+        "server_text_2": "no es tu turno",
+        "server_text_3": "jugada no válida",
+        "server_text_4": "debes robar",
+        "server_text_5": "carta no válida",
+        "server_text_6": "debe coincidir el color",
+        "server_text_7": "debe subir de valor",
+        "server_text_8": "destino no válido",
+        "server_text_9": "primero juega una carta",
+        "server_text_10": "mazo agotado",
+        "server_text_11": "elige otra pila",
+        "server_text_12": "pila vacía",
+        "server_text_13": "origen no válido",
+        "server_text_14": "jugada desconocida",
+        "server_text_15": "{p1} jugó {p2} {p3}",
+        "server_text_16": "{p1} descartó {p2} {p3}",
+        "server_text_17": "{p1} robó del mazo",
+        "server_text_18": "{p1} robó {p2} {p3} del descarte"
+      },
+      "game_logic_rules": "Esta edición corta de Ciudades Perdidas tiene cinco colores y una sola ronda de expediciones. Juega una carta en orden ascendente o descártala. Después roba del mazo o de un descarte. No puedes robar la carta que acabas de descartar. Iniciar una expedición cuesta 20 puntos. La partida termina al agotarse el mazo o al llegar a 128 turnos. Si las puntuaciones coinciden, hay empate.",
+      "game_ui_rules": "Esta edición corta de Ciudades Perdidas tiene cinco colores y una sola ronda de expediciones. Juega una carta en orden ascendente o descártala. Después roba del mazo o de un descarte. No puedes robar la carta que acabas de descartar. Iniciar una expedición cuesta 20 puntos. La partida termina al agotarse el mazo o al llegar a 128 turnos. Si las puntuaciones coinciden, hay empate.",
+      "tutorial_strings": {
+        "This short Lost Cities edition has five colors and one expedition round. Play an ascending card into an expedition or discard it, then draw from the deck or a discard pile. You cannot draw the card you just discarded. Started expeditions cost 20 points. The deck running out or 128 turns ends the expedition. Equal scores draw.": "Esta edición corta de Ciudades Perdidas tiene cinco colores y una sola ronda de expediciones. Juega una carta en orden ascendente o descártala. Después roba del mazo o de un descarte. No puedes robar la carta que acabas de descartar. Iniciar una expedición cuesta 20 puntos. La partida termina al agotarse el mazo o al llegar a 128 turnos. Si las puntuaciones coinciden, hay empate."
       }
     },
     "fr": {
@@ -3336,7 +3360,31 @@
         "yellow": "Jaune",
         "white": "Blanc",
         "tie": "Égalité",
-        "wins": "{name} gagne"
+        "wins": "{name} gagne",
+        "server_text_0": "sans place",
+        "server_text_1": "partie terminée",
+        "server_text_2": "ce n’est pas votre tour",
+        "server_text_3": "coup invalide",
+        "server_text_4": "vous devez piocher",
+        "server_text_5": "carte invalide",
+        "server_text_6": "la couleur doit correspondre",
+        "server_text_7": "la valeur doit augmenter",
+        "server_text_8": "destination invalide",
+        "server_text_9": "jouez d’abord une carte",
+        "server_text_10": "pioche vide",
+        "server_text_11": "choisissez une autre pile",
+        "server_text_12": "pile vide",
+        "server_text_13": "source invalide",
+        "server_text_14": "coup inconnu",
+        "server_text_15": "{p1} a joué {p2} {p3}",
+        "server_text_16": "{p1} a défaussé {p2} {p3}",
+        "server_text_17": "{p1} a pris une carte dans la pioche",
+        "server_text_18": "{p1} a pris {p2} {p3} dans la défausse"
+      },
+      "game_logic_rules": "Cette édition courte des Cités Perdues comporte cinq couleurs et une seule manche d’expéditions. Jouez une carte dans l’ordre croissant ou défaussez-la. Piochez ensuite dans la pioche ou une défausse. Vous ne pouvez pas reprendre la carte que vous venez de défausser. Une expédition entamée coûte 20 points. La partie se termine quand la pioche est vide ou après 128 tours. Des scores identiques donnent une égalité.",
+      "game_ui_rules": "Cette édition courte des Cités Perdues comporte cinq couleurs et une seule manche d’expéditions. Jouez une carte dans l’ordre croissant ou défaussez-la. Piochez ensuite dans la pioche ou une défausse. Vous ne pouvez pas reprendre la carte que vous venez de défausser. Une expédition entamée coûte 20 points. La partie se termine quand la pioche est vide ou après 128 tours. Des scores identiques donnent une égalité.",
+      "tutorial_strings": {
+        "This short Lost Cities edition has five colors and one expedition round. Play an ascending card into an expedition or discard it, then draw from the deck or a discard pile. You cannot draw the card you just discarded. Started expeditions cost 20 points. The deck running out or 128 turns ends the expedition. Equal scores draw.": "Cette édition courte des Cités Perdues comporte cinq couleurs et une seule manche d’expéditions. Jouez une carte dans l’ordre croissant ou défaussez-la. Piochez ensuite dans la pioche ou une défausse. Vous ne pouvez pas reprendre la carte que vous venez de défausser. Une expédition entamée coûte 20 points. La partie se termine quand la pioche est vide ou après 128 tours. Des scores identiques donnent une égalité."
       }
     },
     "de": {
@@ -3362,7 +3410,31 @@
         "yellow": "Gelb",
         "white": "Weiß",
         "tie": "Gleichstand",
-        "wins": "{name} gewinnt"
+        "wins": "{name} gewinnt",
+        "server_text_0": "kein Sitzplatz",
+        "server_text_1": "Spiel beendet",
+        "server_text_2": "du bist nicht an der Reihe",
+        "server_text_3": "ungültiger Zug",
+        "server_text_4": "du musst eine Karte ziehen",
+        "server_text_5": "ungültige Karte",
+        "server_text_6": "die Farbe muss passen",
+        "server_text_7": "der Kartenwert muss steigen",
+        "server_text_8": "ungültiges Ziel",
+        "server_text_9": "spiele zuerst eine Karte",
+        "server_text_10": "Nachziehstapel leer",
+        "server_text_11": "wähle einen anderen Stapel",
+        "server_text_12": "Stapel leer",
+        "server_text_13": "ungültige Quelle",
+        "server_text_14": "unbekannter Zug",
+        "server_text_15": "{p1} spielte {p2} {p3}",
+        "server_text_16": "{p1} warf {p2} {p3} ab",
+        "server_text_17": "{p1} zog vom Nachziehstapel",
+        "server_text_18": "{p1} zog {p2} {p3} vom Ablagestapel"
+      },
+      "game_logic_rules": "Diese kurze Lost-Cities-Ausgabe enthält fünf Farben und eine Expeditionsrunde. Lege eine Karte aufsteigend an eine Expedition an oder wirf sie ab. Ziehe danach vom Nachziehstapel oder von einer Ablage. Die gerade abgeworfene Karte darfst du nicht ziehen. Eine begonnene Expedition kostet 20 Punkte. Ist der Nachziehstapel leer oder sind 128 Züge gespielt, endet die Partie. Gleiche Punktzahlen ergeben ein Unentschieden.",
+      "game_ui_rules": "Diese kurze Lost-Cities-Ausgabe enthält fünf Farben und eine Expeditionsrunde. Lege eine Karte aufsteigend an eine Expedition an oder wirf sie ab. Ziehe danach vom Nachziehstapel oder von einer Ablage. Die gerade abgeworfene Karte darfst du nicht ziehen. Eine begonnene Expedition kostet 20 Punkte. Ist der Nachziehstapel leer oder sind 128 Züge gespielt, endet die Partie. Gleiche Punktzahlen ergeben ein Unentschieden.",
+      "tutorial_strings": {
+        "This short Lost Cities edition has five colors and one expedition round. Play an ascending card into an expedition or discard it, then draw from the deck or a discard pile. You cannot draw the card you just discarded. Started expeditions cost 20 points. The deck running out or 128 turns ends the expedition. Equal scores draw.": "Diese kurze Lost-Cities-Ausgabe enthält fünf Farben und eine Expeditionsrunde. Lege eine Karte aufsteigend an eine Expedition an oder wirf sie ab. Ziehe danach vom Nachziehstapel oder von einer Ablage. Die gerade abgeworfene Karte darfst du nicht ziehen. Eine begonnene Expedition kostet 20 Punkte. Ist der Nachziehstapel leer oder sind 128 Züge gespielt, endet die Partie. Gleiche Punktzahlen ergeben ein Unentschieden."
       }
     },
     "pt": {
@@ -3388,7 +3460,31 @@
         "yellow": "Amarelo",
         "white": "Branco",
         "tie": "Pontuação empatada",
-        "wins": "{name} vence"
+        "wins": "{name} vence",
+        "server_text_0": "sem assento",
+        "server_text_1": "fim de jogo",
+        "server_text_2": "não é sua vez",
+        "server_text_3": "jogada inválida",
+        "server_text_4": "você precisa comprar",
+        "server_text_5": "carta inválida",
+        "server_text_6": "a cor deve combinar",
+        "server_text_7": "o valor deve aumentar",
+        "server_text_8": "destino inválido",
+        "server_text_9": "jogue uma carta primeiro",
+        "server_text_10": "baralho vazio",
+        "server_text_11": "escolha outra pilha",
+        "server_text_12": "pilha vazia",
+        "server_text_13": "origem inválida",
+        "server_text_14": "jogada desconhecida",
+        "server_text_15": "{p1} jogou {p2} {p3}",
+        "server_text_16": "{p1} descartou {p2} {p3}",
+        "server_text_17": "{p1} comprou do baralho",
+        "server_text_18": "{p1} comprou {p2} {p3} do descarte"
+      },
+      "game_logic_rules": "Esta edição curta de Cidades Perdidas tem cinco cores e uma única rodada de expedições. Jogue uma carta em ordem crescente ou descarte-a. Depois compre do baralho ou de uma pilha de descarte. Você não pode comprar a carta que acabou de descartar. Cada expedição iniciada custa 20 pontos. A partida termina quando o baralho acaba ou após 128 turnos. Pontuações iguais dão empate.",
+      "game_ui_rules": "Esta edição curta de Cidades Perdidas tem cinco cores e uma única rodada de expedições. Jogue uma carta em ordem crescente ou descarte-a. Depois compre do baralho ou de uma pilha de descarte. Você não pode comprar a carta que acabou de descartar. Cada expedição iniciada custa 20 pontos. A partida termina quando o baralho acaba ou após 128 turnos. Pontuações iguais dão empate.",
+      "tutorial_strings": {
+        "This short Lost Cities edition has five colors and one expedition round. Play an ascending card into an expedition or discard it, then draw from the deck or a discard pile. You cannot draw the card you just discarded. Started expeditions cost 20 points. The deck running out or 128 turns ends the expedition. Equal scores draw.": "Esta edição curta de Cidades Perdidas tem cinco cores e uma única rodada de expedições. Jogue uma carta em ordem crescente ou descarte-a. Depois compre do baralho ou de uma pilha de descarte. Você não pode comprar a carta que acabou de descartar. Cada expedição iniciada custa 20 pontos. A partida termina quando o baralho acaba ou após 128 turnos. Pontuações iguais dão empate."
       }
     },
     "zh": {
@@ -3414,7 +3510,31 @@
         "yellow": "黄色",
         "white": "白色",
         "tie": "同分",
-        "wins": "{name} 获胜"
+        "wins": "{name} 获胜",
+        "server_text_0": "没有座位",
+        "server_text_1": "游戏结束",
+        "server_text_2": "还没轮到你",
+        "server_text_3": "走法无效",
+        "server_text_4": "必须摸牌",
+        "server_text_5": "无效卡牌",
+        "server_text_6": "颜色必须一致",
+        "server_text_7": "必须按升序",
+        "server_text_8": "目标无效",
+        "server_text_9": "请先出牌",
+        "server_text_10": "牌堆已空",
+        "server_text_11": "请选择另一摞牌",
+        "server_text_12": "这一摞已空",
+        "server_text_13": "来源无效",
+        "server_text_14": "未知走法",
+        "server_text_15": "{p1} 打出 {p2} {p3}",
+        "server_text_16": "{p1} 弃掉 {p2} {p3}",
+        "server_text_17": "{p1} 从牌堆摸牌",
+        "server_text_18": "{p1} 从弃牌堆摸到 {p2} {p3}"
+      },
+      "game_logic_rules": "这个短版《失落的城市》有五种颜色和一轮探险。按升序出牌到探险路线，或弃掉一张牌。然后从牌堆或弃牌堆摸牌。不能摸回刚弃掉的牌。每条已开始的探险扣20分。牌堆用尽或达到128回合时结束。同分则平局。",
+      "game_ui_rules": "这个短版《失落的城市》有五种颜色和一轮探险。按升序出牌到探险路线，或弃掉一张牌。然后从牌堆或弃牌堆摸牌。不能摸回刚弃掉的牌。每条已开始的探险扣20分。牌堆用尽或达到128回合时结束。同分则平局。",
+      "tutorial_strings": {
+        "This short Lost Cities edition has five colors and one expedition round. Play an ascending card into an expedition or discard it, then draw from the deck or a discard pile. You cannot draw the card you just discarded. Started expeditions cost 20 points. The deck running out or 128 turns ends the expedition. Equal scores draw.": "这个短版《失落的城市》有五种颜色和一轮探险。按升序出牌到探险路线，或弃掉一张牌。然后从牌堆或弃牌堆摸牌。不能摸回刚弃掉的牌。每条已开始的探险扣20分。牌堆用尽或达到128回合时结束。同分则平局。"
       }
     },
     "hi": {
@@ -3440,7 +3560,31 @@
         "yellow": "पीला",
         "white": "सफ़ेद",
         "tie": "समान अंक",
-        "wins": "{name} जीते"
+        "wins": "{name} जीते",
+        "server_text_0": "सीट नहीं है",
+        "server_text_1": "खेल समाप्त",
+        "server_text_2": "आपकी बारी नहीं है",
+        "server_text_3": "अमान्य चाल",
+        "server_text_4": "पत्ता लेना होगा",
+        "server_text_5": "अमान्य पत्ता",
+        "server_text_6": "रंग मिलना चाहिए",
+        "server_text_7": "क्रम बढ़ता होना चाहिए",
+        "server_text_8": "अमान्य जगह",
+        "server_text_9": "पहले पत्ता खेलें",
+        "server_text_10": "डेक खाली है",
+        "server_text_11": "दूसरी ढेरी चुनें",
+        "server_text_12": "ढेरी खाली है",
+        "server_text_13": "अमान्य स्रोत",
+        "server_text_14": "अज्ञात चाल",
+        "server_text_15": "{p1} ने {p2} {p3} खेला",
+        "server_text_16": "{p1} ने {p2} {p3} त्यागा",
+        "server_text_17": "{p1} ने डेक से पत्ता लिया",
+        "server_text_18": "{p1} ने त्याग ढेरी से {p2} {p3} लिया"
+      },
+      "game_logic_rules": "लॉस्ट सिटीज़ के इस छोटे संस्करण में पाँच रंग और अभियान का एक राउंड है। अभियान में बढ़ते क्रम का पत्ता खेलें या पत्ता त्यागें। फिर डेक या त्याग ढेरी से पत्ता लें। अभी त्यागा हुआ पत्ता वापस नहीं ले सकते। शुरू किए गए हर अभियान की लागत 20 अंक है। डेक ख़त्म होने या 128 बारी पूरी होने पर खेल समाप्त होता है। बराबर अंक हों तो मुकाबला बराबर है।",
+      "game_ui_rules": "लॉस्ट सिटीज़ के इस छोटे संस्करण में पाँच रंग और अभियान का एक राउंड है। अभियान में बढ़ते क्रम का पत्ता खेलें या पत्ता त्यागें। फिर डेक या त्याग ढेरी से पत्ता लें। अभी त्यागा हुआ पत्ता वापस नहीं ले सकते। शुरू किए गए हर अभियान की लागत 20 अंक है। डेक ख़त्म होने या 128 बारी पूरी होने पर खेल समाप्त होता है। बराबर अंक हों तो मुकाबला बराबर है।",
+      "tutorial_strings": {
+        "This short Lost Cities edition has five colors and one expedition round. Play an ascending card into an expedition or discard it, then draw from the deck or a discard pile. You cannot draw the card you just discarded. Started expeditions cost 20 points. The deck running out or 128 turns ends the expedition. Equal scores draw.": "लॉस्ट सिटीज़ के इस छोटे संस्करण में पाँच रंग और अभियान का एक राउंड है। अभियान में बढ़ते क्रम का पत्ता खेलें या पत्ता त्यागें। फिर डेक या त्याग ढेरी से पत्ता लें। अभी त्यागा हुआ पत्ता वापस नहीं ले सकते। शुरू किए गए हर अभियान की लागत 20 अंक है। डेक ख़त्म होने या 128 बारी पूरी होने पर खेल समाप्त होता है। बराबर अंक हों तो मुकाबला बराबर है।"
       }
     },
     "ar": {
@@ -3466,7 +3610,31 @@
         "yellow": "أصفر",
         "white": "أبيض",
         "tie": "تعادل النقاط",
-        "wins": "فاز {name}"
+        "wins": "فاز {name}",
+        "server_text_0": "لا يوجد مقعد",
+        "server_text_1": "انتهت اللعبة",
+        "server_text_2": "ليس دورك",
+        "server_text_3": "حركة غير صالحة",
+        "server_text_4": "يجب السحب",
+        "server_text_5": "بطاقة غير صالحة",
+        "server_text_6": "يجب أن يطابق اللون",
+        "server_text_7": "يجب أن يكون الترتيب تصاعديًا",
+        "server_text_8": "وجهة غير صالحة",
+        "server_text_9": "العب بطاقة أولًا",
+        "server_text_10": "الرزمة فارغة",
+        "server_text_11": "اختر كومة أخرى",
+        "server_text_12": "الكومة فارغة",
+        "server_text_13": "مصدر غير صالح",
+        "server_text_14": "حركة غير معروفة",
+        "server_text_15": "لعب {p1} البطاقة {p2} {p3}",
+        "server_text_16": "تخلّص {p1} من {p2} {p3}",
+        "server_text_17": "سحب {p1} من الرزمة",
+        "server_text_18": "سحب {p1} البطاقة {p2} {p3} من المهملات"
+      },
+      "game_logic_rules": "في هذه النسخة القصيرة من المدن المفقودة خمسة ألوان وجولة استكشاف واحدة. العب بطاقة بالترتيب التصاعدي أو تخلّص منها. اسحب بعدها من الرزمة أو من كومة المهملات. لا يمكنك سحب البطاقة التي تخلّصت منها للتو. يكلف بدء الرحلة 20 نقطة. تنتهي اللعبة عند نفاد الرزمة أو بعد 128 دورًا. تتعادل النتيجة عند تساوي النقاط.",
+      "game_ui_rules": "في هذه النسخة القصيرة من المدن المفقودة خمسة ألوان وجولة استكشاف واحدة. العب بطاقة بالترتيب التصاعدي أو تخلّص منها. اسحب بعدها من الرزمة أو من كومة المهملات. لا يمكنك سحب البطاقة التي تخلّصت منها للتو. يكلف بدء الرحلة 20 نقطة. تنتهي اللعبة عند نفاد الرزمة أو بعد 128 دورًا. تتعادل النتيجة عند تساوي النقاط.",
+      "tutorial_strings": {
+        "This short Lost Cities edition has five colors and one expedition round. Play an ascending card into an expedition or discard it, then draw from the deck or a discard pile. You cannot draw the card you just discarded. Started expeditions cost 20 points. The deck running out or 128 turns ends the expedition. Equal scores draw.": "في هذه النسخة القصيرة من المدن المفقودة خمسة ألوان وجولة استكشاف واحدة. العب بطاقة بالترتيب التصاعدي أو تخلّص منها. اسحب بعدها من الرزمة أو من كومة المهملات. لا يمكنك سحب البطاقة التي تخلّصت منها للتو. يكلف بدء الرحلة 20 نقطة. تنتهي اللعبة عند نفاد الرزمة أو بعد 128 دورًا. تتعادل النتيجة عند تساوي النقاط."
       }
     }
   },
@@ -3641,9 +3809,28 @@
       "yellow": "Yellow",
       "white": "White",
       "tie": "Equally scored",
-      "wins": "{name} wins"
+      "wins": "{name} wins",
+      "server_text_0": "not seated",
+      "server_text_1": "game over",
+      "server_text_2": "not your turn",
+      "server_text_3": "bad move",
+      "server_text_4": "must draw",
+      "server_text_5": "bad card",
+      "server_text_6": "must match color",
+      "server_text_7": "must be ascending",
+      "server_text_8": "bad destination",
+      "server_text_9": "must play first",
+      "server_text_10": "deck empty",
+      "server_text_11": "choose another draw pile",
+      "server_text_12": "pile empty",
+      "server_text_13": "bad source",
+      "server_text_14": "unknown move",
+      "server_text_15": "{p1} played {p2} {p3}",
+      "server_text_16": "{p1} discarded {p2} {p3}",
+      "server_text_17": "{p1} drew from deck",
+      "server_text_18": "{p1} drew {p2} {p3} from discard"
     },
-    "ui_code": "const BOARD = {\"kind\": \"lost_cities_single_round\"};\nconst WORDS = {\"title\": \"Lost Cities (Single Round)\", \"score\": \"Expedition totals\", \"play_phase\": \"Play or discard a card\", \"draw_phase\": \"Draw a replacement\", \"turn\": \"{name} · {phase}\", \"waiting\": \"Waiting for {name}\", \"play\": \"Play {card}\", \"discard\": \"Discard {card}\", \"discards\": \"Discard piles\", \"hand\": \"Your hand\", \"draw_deck\": \"Draw from deck\", \"draw_discard\": \"Take {card}\", \"deck_count\": \"Deck · {n}\", \"red\": \"Red\", \"blue\": \"Blue\", \"green\": \"Green\", \"yellow\": \"Yellow\", \"white\": \"White\", \"tie\": \"Equally scored\", \"wins\": \"{name} wins\"};\n\nconst ROUTES=['yellow','white','red','green','blue'];\nconst OLD_ROUTES=['red','blue','green','yellow','white'];\nconst SUITS=['♣','♦','♥','♠'];\nconst SUIT_NAMES=['clubs','diamonds','hearts','spades'];\nconst RANKS={11:'J',12:'Q',13:'K',14:'A'};\nconst cardRank=n=>RANKS[n]??n;\n\nfunction renderExpedition(ctx) {\n  const {v,state,t,label,piece,card,button,target,names,active,actor,tap,local}=ctx;\n  const full=BOARD.kind==='lost_cities';\n  const phase=v.phase;\n  const order=full?ROUTES:OLD_ROUTES;\n  const byID=value=>full?{suit:Math.floor(value/12),rank:value%12<3?0:value%12-1}:value;\n  const identity=(row,i)=>full?row[i]:row[order[i]];\n  const face=value=>{const n=byID(value).rank;return n===0?'×':String(n);};\n  const color=value=>order[byID(value).suit];\n  const hand=full?v.hand:v.hand.map(c=>({suit:order.indexOf(c.c),rank:c.v}));\n  const mine=actor??state.my_player_index??0;\n  const top=(route)=>route?.[route.length - 1];\n  const board=full?v.routes:v.exps;\n  const discard=order.map((_,i)=>full?v.discardTops[i]<0?null:v.discardTops[i]:\n    v.discards[order[i]].length?byID({suit:i,rank:v.discards[order[i]][v.discards[order[i]].length - 1].v}):null);\n  const pick=/^exp_hand_(\\d+)$/.exec(tap);\n  if(pick&&active&&phase==='play'&&hand[+pick[1]]!=null){\n    local.picked=local.picked===+pick[1]?null:+pick[1];\n    local.operation=null;\n  }\n  if(tap==='exp_clear'){local.picked=null;local.operation=null;}\n  const selected=hand[local.picked];\n  const suit=selected==null?-1:byID(selected).suit;\n  const canPlay=selected!=null&&(full?v.playable.includes(selected):\n    byID(selected).rank>(top(identity(board[mine],suit))?.v??0));\n  if(phase==='play'&&selected!=null){\n    if(tap==='exp_play'&&canPlay)local.operation='play';\n    if(tap==='exp_discard')local.operation='discard';\n  }\n  const styled=(id,v,x,y,aria,move)=>card(id,face(v),x,y,color(v),aria,move);\n  const scores=full?v.scores:v.scores??v.exps.map(exp=>Object.values(exp).reduce((n,r)=>\n    n+(r.length?r.reduce((a,c)=>a+c.v,0)-20:0),0));\n  label('score',t('score')+' · '+scores.join(' / '),24,99,19);\n  if(full)label('round',t('round',{n:v.round,round:v.round}),490,101,18);\n  const info=(player,i)=>{\n    const set=identity(board[player],i);\n    const ranks=set.map(value=>full?face(value):value.v).join(' ');\n    const points=full?v.routeScores[player][i]:set.length?set.reduce((s,c)=>s+c.v,0)-20:0;\n    return {ranks,points};\n  };\n  const changed=m=>{\n    if(!full)return m===-1?{kind:'draw',source:'deck'}:{kind:'draw',source:order[m]};\n    if(phase==='draw')return {type:'draw',pile:m};\n    return {type:'turn',operation:local.operation,card:selected,pile:m};\n  };\n  const drawing=active&&(phase==='draw'||full&&local.operation);\n  const canDraw=(i)=>drawing&&(full?\n    phase==='draw'?v.drawPiles.includes(i):i===-1||discard[i]!=null&&(local.operation!=='discard'||i!==suit):\n    i===-1?v.deckCount>0:discard[i]!=null&&v.lastDiscard!==order[i]);\n  for(const [player,name] of names.entries()){\n    const y=player===0?144:421;\n    label('name_'+player,name,25,y,21,player===mine?'#f8d993':'#fff0d8');\n    for(let i=0;i<5;i++){\n      const x=72+i*134,{ranks,points}=info(player,i);\n      piece('column_'+player+'_'+i,'pane_'+order[i],x,y+68);\n      label('path_'+player+'_'+i,ranks||'—',x-49,y+46,14,'#273b42');\n      label('points_'+player+'_'+i,String(points),x-8,y+81,17,'#273b42');\n    }\n  }\n  label('discard_row',t('discards'),25,270,18);\n  for(let i=0;i<5;i++){\n    const x=72+i*134, name=t(order[i]).split('·')[0].trim();\n    label('color_'+i,name,x-43,307,15);\n    const move=canDraw(i)?changed(i):null;\n    const display=discard[i];\n    const caption=t('draw_discard',{color:name,card:display!=null?name+' '+face(display):name});\n    if(display!=null)styled('exp_draw_'+i,display,x,362,caption,move);\n    else piece('empty_'+i,'empty_card',x,362,'◇');\n    if(display!=null&&move)target('exp_draw_'+i,x,362,61,68,caption,move);\n  }\n  if(hand.length)label('hand',t('hand'),25,555,20);\n  hand.forEach((value,i)=>{\n    const x=58+i*80,y=623;\n    if(local.picked===i)piece('hand_selected_'+i,'selected',x,y);\n    styled('exp_hand_'+i,value,x,y);\n    if(active&&phase==='play')target('exp_hand_'+i,x,y,61,68,t(color(value))+' '+face(value));\n  });\n  const count=full?v.drawCount:v.deckCount;\n  if(count!=null)label('stock',t(full?'draw_count':'deck_count',{count,n:count}),25,686,17);\n  else if(full)label('stock',t('draw_hidden'),25,686,17);\n  if(full)v.ledger.forEach(([a,b],i)=>label('ledger_'+i,t('round_score',{round:i+1,a,b}),343,685+i*25,16));\n  if(canDraw(-1))button('exp_draw_deck',t('draw_deck'),changed(-1));\n  if(!active)return;\n  if(full&&(phase==='start'||phase==='count')){\n    v.actions.forEach((move,i)=>{\n      const caption=move.type==='starter'?t('starts',{name:names[move.seat]}):t(move.accept?'count_accept':'count_decline');\n      button('exp_prompt_'+i,caption,move);\n    });\n  }\n  if(full&&phase==='play'&&v.canCount)button('exp_count',t('count_request'),{type:'count_request'});\n  if(phase==='play'&&selected!=null){\n    const draft=(dest)=>full?null:{kind:'play',handIndex:local.picked,dest,color:order[suit]};\n    if(canPlay)button('exp_play',t('play',{card:face(selected)}),draft('exp'));\n    button('exp_discard',t('discard',{card:face(selected)}),draft('discard'));\n    button('exp_clear','×');\n  }\n  if(full&&local.operation){\n    const text=t(local.operation==='play'?'play':'discard',{card:face(selected)});\n    label('draft',text+'  →  '+t('draw_phase'),24,760,17,'#f2d98e');\n  }\n}\n\nfunction renderCinch(ctx) {\n  const {v,t,label,card,button,target,names,active,tap,local}=ctx;\n  const display=value=>cardRank(value%13+2)+SUITS[Math.floor(value/13)];\n  const isRed=value=>[1,2].includes(Math.floor(value/13));\n  const show=(id,val,x,y,selected=false,touch=false)=>{\n    card(id,display(val),x,y,isRed(val)?'red_card':'dark_card',null,null,selected);\n    if(touch)target(id,x,y,61,68,display(val));\n  };\n  const playing=v.phase==='play', filling=v.phase==='fill';\n  const hit=/^cinch_(top|pick|bury)_(\\d+)$/.exec(tap);\n  if(active&&hit){\n    const value=+hit[2];\n    if(hit[1]==='top'&&v.legalTops.includes(value)){\n      local.top=value;\n      local.cards=[];\n    }else if(hit[1]==='pick'&&v.dealerPool.includes(value)){\n      if(local.cards.includes(value))local.cards=local.cards.filter(c=>c!==value);\n      else if(local.cards.length<v.dealerCount)local.cards=[...local.cards,value];\n    }else if(hit[1]==='bury'&&v.burialCandidates.includes(value)&&value!==local.top){\n      if(local.cards.includes(value))local.cards=local.cards.filter(c=>c!==value);\n      else if(local.cards.length<v.burialCount)local.cards=[...local.cards,value];\n    }\n  }\n  if(tap==='cinch_clear'){local.top=null;local.cards=[];}\n  const suit=v.trump>=0?t(SUIT_NAMES[v.trump]):'';\n  const header=t('deal',{n:v.deal,deal:v.deal,number:v.deal});\n  label('round',header+'  ·  '+t('tricks',{count:v.tricks,n:v.tricks}),24,98,20);\n  label('bid',v.bid?t('contract',{leader:names[v.bidder],name:names[v.bidder],bid:v.bid,trump:suit}):t('no_contract'),24,129,18);\n  for(const [i,name] of names.entries()){\n    const x=24+165*i;\n    label('player_'+i,name,x,190,18,i===v.active?'#ffe099':'#fff0d8');\n    label('total_'+i,(i%2?'● ':'◆ ')+v.scores[i%2]+'  ·  '+v.handCounts[i],x,221,16);\n  }\n  const table=v.table.length?v.table:v.lastTrick;\n  if(table.length){\n    label('table',v.table.length?t('played'):t('last_trick'),24,274,20);\n    table.forEach((play,i)=>{\n      show('played_'+i,play.top,66+i*164,351);\n      if(play.buried.length)label('bury_count_'+i,play.buried.map(display).join(' '),25+i*164,389,14);\n    });\n  }\n  if(filling&&active)label('fill',t('select_fill',{count:v.dealerCount,n:v.dealerCount}),24,446,19);\n  if(playing&&active&&v.burialCount)label('fill',\n    t(local.top==null?'select_top':'select_buried',{count:v.burialCount}),24,446,19);\n  const pool=filling&&active?v.dealerPool:v.hand;\n  if(pool.length)label('hand',t('your_hand'),24,481,21);\n  pool.forEach((value,i)=>{\n    const x=49+i%9*72,y=553+Math.floor(i/9)*82;\n    if(filling&&active)show('cinch_pick_'+value,value,x,y,local.cards.includes(value));\n    else {\n      const canBury=active&&playing&&local.top!=null&&value!==local.top&&v.burialCandidates.includes(value);\n      const canTop=active&&playing&&v.legalTops.includes(value)&&local.top==null;\n      show('cinch_card_'+value,value,x,y,local.top===value||local.cards.includes(value));\n      if(canTop)target('cinch_top_'+value,x,y,61,68,display(value),v.burialCount?null:{type:'play',top:value,buried:[]});\n      if(canBury)target('cinch_bury_'+value,x,y,61,68,display(value));\n    }\n    if(filling&&active)target('cinch_pick_'+value,x,y,61,68,display(value));\n  });\n  if(!active)return;\n  if(filling&&local.cards.length===v.dealerCount)button('cinch_confirm',t('confirm'),{type:'take',cards:local.cards});\n  if(playing&&local.top!=null&&local.cards.length===v.burialCount){\n    button('cinch_confirm',t('confirm'),{type:'play',top:local.top,buried:local.cards});\n  }\n  if(local.cards.length||local.top!=null)button('cinch_clear','×');\n  if(!playing&&!filling)for(const move of v.actions){\n    if(move.type==='pass')button('pass',t('pass'),move);\n    if(move.type==='bid')button('bid_'+move.value,t('bid',{n:move.value,bid:move.value,value:move.value}),move);\n    if(move.type==='trump')button('trump_'+move.suit,t('choose_trump',{suit:t(SUIT_NAMES[move.suit])}),move);\n  }\n}\n\nconst gameUI={\n  reduce(message,previous){\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view,actor=state.acting_for_player_index,turn=state.turn_of_player_indices?.[0];\n    const active=state.status==='ongoing'&&!state.replay&&actor!=null&&actor===turn;\n    const tap=event?.type==='tap'?event.id:'';\n    const strings={...WORDS,...state.strings};\n    const t=(key,args={})=>(strings[key]??key).replace(/\\{(\\w+)\\}/g,(_,name)=>args[name]??'');\n    const names=state.players.map(p=>Array.from(p.name).slice(0,14).join(''));\n    const key=state.move_count+':'+actor;\n    const local=previous?.key===key?{...previous}:{key,picked:null,operation:null,top:null,cards:[]};\n    const scene={pieces:[],labels:[],controls:[],targets:[]},choices=new Map();\n    const label=(id,text,x,y,font_size=18,color='#fff0d8')=>scene.labels.push({id,text,x,y,font_size,color});\n    const piece=(id,type,x,y,text)=>scene.pieces.push({id,type,text,board:'main',position:{x,y},actions:[]});\n    const card=(id,text,x,y,type,aria,move,selected=false)=>{\n      if(selected||move)piece('glow_'+id,selected?'selected':'available',x,y);\n      piece('card_'+id,type,x,y,text);\n    };\n    const target=(id,x,y,width,height,aria_label,move)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#00000000',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      if(move)choices.set(id,move);\n    };\n    const button=(id,label,move)=>{\n      scene.controls.push({id,label,kind:'button'});\n      if(move)choices.set(id,move);\n    };\n    const cinch=BOARD.kind==='cinch';\n    const name=names[turn];\n    const phase=t(v.phase+'_phase');\n    const wins=cinch?t('wins',{team:names.filter((_,i)=>i%2===v.winner).join(' · ')}):\n      v.winner>=0?t('wins',{name:names[v.winner]}):t('tie');\n    const status=state.status==='over'?wins:active?t(cinch?'active':'turn',{name,phase}):t('waiting',{name});\n    label('title',t('title'),24,13,35);\n    label('status',status,24,62,20,'#f1d498');\n    (cinch?renderCinch:renderExpedition)({v,state,t,actor,active,tap,local,names,scene,label,piece,card,target,button});\n    const move=active?choices.get(tap):null;\n    return {scene,local_state:local,...(move?{make_move:move}:{})};\n  },\n};\n"
+    "ui_code": "const BOARD = {\"kind\": \"lost_cities_single_round\"};\nconst WORDS = {\"title\": \"Lost Cities (Single Round)\", \"score\": \"Expedition totals\", \"play_phase\": \"Play or discard a card\", \"draw_phase\": \"Draw a replacement\", \"turn\": \"{name} · {phase}\", \"waiting\": \"Waiting for {name}\", \"play\": \"Play {card}\", \"discard\": \"Discard {card}\", \"discards\": \"Discard piles\", \"hand\": \"Your hand\", \"draw_deck\": \"Draw from deck\", \"draw_discard\": \"Take {card}\", \"deck_count\": \"Deck · {n}\", \"red\": \"Red\", \"blue\": \"Blue\", \"green\": \"Green\", \"yellow\": \"Yellow\", \"white\": \"White\", \"tie\": \"Equally scored\", \"wins\": \"{name} wins\", \"server_text_0\": \"not seated\", \"server_text_1\": \"game over\", \"server_text_2\": \"not your turn\", \"server_text_3\": \"bad move\", \"server_text_4\": \"must draw\", \"server_text_5\": \"bad card\", \"server_text_6\": \"must match color\", \"server_text_7\": \"must be ascending\", \"server_text_8\": \"bad destination\", \"server_text_9\": \"must play first\", \"server_text_10\": \"deck empty\", \"server_text_11\": \"choose another draw pile\", \"server_text_12\": \"pile empty\", \"server_text_13\": \"bad source\", \"server_text_14\": \"unknown move\", \"server_text_15\": \"{p1} played {p2} {p3}\", \"server_text_16\": \"{p1} discarded {p2} {p3}\", \"server_text_17\": \"{p1} drew from deck\", \"server_text_18\": \"{p1} drew {p2} {p3} from discard\"};\n\nconst ROUTES=['yellow','white','red','green','blue'];\nconst OLD_ROUTES=['red','blue','green','yellow','white'];\nconst SUITS=['♣','♦','♥','♠'];\nconst SUIT_NAMES=['clubs','diamonds','hearts','spades'];\nconst RANKS={11:'J',12:'Q',13:'K',14:'A'};\nconst cardRank=n=>RANKS[n]??n;\n\nfunction renderExpedition(ctx) {\n  const {v,state,t,label,piece,card,button,target,names,active,actor,tap,local}=ctx;\n  const full=BOARD.kind==='lost_cities';\n  const phase=v.phase;\n  const order=full?ROUTES:OLD_ROUTES;\n  const byID=value=>full?{suit:Math.floor(value/12),rank:value%12<3?0:value%12-1}:value;\n  const identity=(row,i)=>full?row[i]:row[order[i]];\n  const face=value=>{const n=byID(value).rank;return n===0?'×':String(n);};\n  const color=value=>order[byID(value).suit];\n  const hand=full?v.hand:v.hand.map(c=>({suit:order.indexOf(c.c),rank:c.v}));\n  const mine=actor??state.my_player_index??0;\n  const top=(route)=>route?.[route.length - 1];\n  const board=full?v.routes:v.exps;\n  const discard=order.map((_,i)=>full?v.discardTops[i]<0?null:v.discardTops[i]:\n    v.discards[order[i]].length?byID({suit:i,rank:v.discards[order[i]][v.discards[order[i]].length - 1].v}):null);\n  const pick=/^exp_hand_(\\d+)$/.exec(tap);\n  if(pick&&active&&phase==='play'&&hand[+pick[1]]!=null){\n    local.picked=local.picked===+pick[1]?null:+pick[1];\n    local.operation=null;\n  }\n  if(tap==='exp_clear'){local.picked=null;local.operation=null;}\n  const selected=hand[local.picked];\n  const suit=selected==null?-1:byID(selected).suit;\n  const canPlay=selected!=null&&(full?v.playable.includes(selected):\n    byID(selected).rank>(top(identity(board[mine],suit))?.v??0));\n  if(phase==='play'&&selected!=null){\n    if(tap==='exp_play'&&canPlay)local.operation='play';\n    if(tap==='exp_discard')local.operation='discard';\n  }\n  const styled=(id,v,x,y,aria,move)=>card(id,face(v),x,y,color(v),aria,move);\n  const scores=full?v.scores:v.scores??v.exps.map(exp=>Object.values(exp).reduce((n,r)=>\n    n+(r.length?r.reduce((a,c)=>a+c.v,0)-20:0),0));\n  label('score',t('score')+' · '+scores.join(' / '),24,99,19);\n  if(full)label('round',t('round',{n:v.round,round:v.round}),490,101,18);\n  const info=(player,i)=>{\n    const set=identity(board[player],i);\n    const ranks=set.map(value=>full?face(value):value.v).join(' ');\n    const points=full?v.routeScores[player][i]:set.length?set.reduce((s,c)=>s+c.v,0)-20:0;\n    return {ranks,points};\n  };\n  const changed=m=>{\n    if(!full)return m===-1?{kind:'draw',source:'deck'}:{kind:'draw',source:order[m]};\n    if(phase==='draw')return {type:'draw',pile:m};\n    return {type:'turn',operation:local.operation,card:selected,pile:m};\n  };\n  const drawing=active&&(phase==='draw'||full&&local.operation);\n  const canDraw=(i)=>drawing&&(full?\n    phase==='draw'?v.drawPiles.includes(i):i===-1||discard[i]!=null&&(local.operation!=='discard'||i!==suit):\n    i===-1?v.deckCount>0:discard[i]!=null&&v.lastDiscard!==order[i]);\n  for(const [player,name] of names.entries()){\n    const y=player===0?144:421;\n    label('name_'+player,name,25,y,21,player===mine?'#f8d993':'#fff0d8');\n    for(let i=0;i<5;i++){\n      const x=72+i*134,{ranks,points}=info(player,i);\n      piece('column_'+player+'_'+i,'pane_'+order[i],x,y+68);\n      label('path_'+player+'_'+i,ranks||'—',x-49,y+46,14,'#273b42');\n      label('points_'+player+'_'+i,String(points),x-8,y+81,17,'#273b42');\n    }\n  }\n  label('discard_row',t('discards'),25,270,18);\n  for(let i=0;i<5;i++){\n    const x=72+i*134, name=t(order[i]).split('·')[0].trim();\n    label('color_'+i,name,x-43,307,15);\n    const move=canDraw(i)?changed(i):null;\n    const display=discard[i];\n    const caption=t('draw_discard',{color:name,card:display!=null?name+' '+face(display):name});\n    if(display!=null)styled('exp_draw_'+i,display,x,362,caption,move);\n    else piece('empty_'+i,'empty_card',x,362,'◇');\n    if(display!=null&&move)target('exp_draw_'+i,x,362,61,68,caption,move);\n  }\n  if(hand.length)label('hand',t('hand'),25,555,20);\n  hand.forEach((value,i)=>{\n    const x=58+i*80,y=623;\n    if(local.picked===i)piece('hand_selected_'+i,'selected',x,y);\n    styled('exp_hand_'+i,value,x,y);\n    if(active&&phase==='play')target('exp_hand_'+i,x,y,61,68,t(color(value))+' '+face(value));\n  });\n  const count=full?v.drawCount:v.deckCount;\n  if(count!=null)label('stock',t(full?'draw_count':'deck_count',{count,n:count}),25,686,17);\n  else if(full)label('stock',t('draw_hidden'),25,686,17);\n  if(full)v.ledger.forEach(([a,b],i)=>label('ledger_'+i,t('round_score',{round:i+1,a,b}),343,685+i*25,16));\n  if(canDraw(-1))button('exp_draw_deck',t('draw_deck'),changed(-1));\n  if(!active)return;\n  if(full&&(phase==='start'||phase==='count')){\n    v.actions.forEach((move,i)=>{\n      const caption=move.type==='starter'?t('starts',{name:names[move.seat]}):t(move.accept?'count_accept':'count_decline');\n      button('exp_prompt_'+i,caption,move);\n    });\n  }\n  if(full&&phase==='play'&&v.canCount)button('exp_count',t('count_request'),{type:'count_request'});\n  if(phase==='play'&&selected!=null){\n    const draft=(dest)=>full?null:{kind:'play',handIndex:local.picked,dest,color:order[suit]};\n    if(canPlay)button('exp_play',t('play',{card:face(selected)}),draft('exp'));\n    button('exp_discard',t('discard',{card:face(selected)}),draft('discard'));\n    button('exp_clear','×');\n  }\n  if(full&&local.operation){\n    const text=t(local.operation==='play'?'play':'discard',{card:face(selected)});\n    label('draft',text+'  →  '+t('draw_phase'),24,760,17,'#f2d98e');\n  }\n}\n\nfunction renderCinch(ctx) {\n  const {v,t,label,card,button,target,names,active,tap,local}=ctx;\n  const display=value=>cardRank(value%13+2)+SUITS[Math.floor(value/13)];\n  const isRed=value=>[1,2].includes(Math.floor(value/13));\n  const show=(id,val,x,y,selected=false,touch=false)=>{\n    card(id,display(val),x,y,isRed(val)?'red_card':'dark_card',null,null,selected);\n    if(touch)target(id,x,y,61,68,display(val));\n  };\n  const playing=v.phase==='play', filling=v.phase==='fill';\n  const hit=/^cinch_(top|pick|bury)_(\\d+)$/.exec(tap);\n  if(active&&hit){\n    const value=+hit[2];\n    if(hit[1]==='top'&&v.legalTops.includes(value)){\n      local.top=value;\n      local.cards=[];\n    }else if(hit[1]==='pick'&&v.dealerPool.includes(value)){\n      if(local.cards.includes(value))local.cards=local.cards.filter(c=>c!==value);\n      else if(local.cards.length<v.dealerCount)local.cards=[...local.cards,value];\n    }else if(hit[1]==='bury'&&v.burialCandidates.includes(value)&&value!==local.top){\n      if(local.cards.includes(value))local.cards=local.cards.filter(c=>c!==value);\n      else if(local.cards.length<v.burialCount)local.cards=[...local.cards,value];\n    }\n  }\n  if(tap==='cinch_clear'){local.top=null;local.cards=[];}\n  const suit=v.trump>=0?t(SUIT_NAMES[v.trump]):'';\n  const header=t('deal',{n:v.deal,deal:v.deal,number:v.deal});\n  label('round',header+'  ·  '+t('tricks',{count:v.tricks,n:v.tricks}),24,98,20);\n  label('bid',v.bid?t('contract',{leader:names[v.bidder],name:names[v.bidder],bid:v.bid,trump:suit}):t('no_contract'),24,129,18);\n  for(const [i,name] of names.entries()){\n    const x=24+165*i;\n    label('player_'+i,name,x,190,18,i===v.active?'#ffe099':'#fff0d8');\n    label('total_'+i,(i%2?'● ':'◆ ')+v.scores[i%2]+'  ·  '+v.handCounts[i],x,221,16);\n  }\n  const table=v.table.length?v.table:v.lastTrick;\n  if(table.length){\n    label('table',v.table.length?t('played'):t('last_trick'),24,274,20);\n    table.forEach((play,i)=>{\n      show('played_'+i,play.top,66+i*164,351);\n      if(play.buried.length)label('bury_count_'+i,play.buried.map(display).join(' '),25+i*164,389,14);\n    });\n  }\n  if(filling&&active)label('fill',t('select_fill',{count:v.dealerCount,n:v.dealerCount}),24,446,19);\n  if(playing&&active&&v.burialCount)label('fill',\n    t(local.top==null?'select_top':'select_buried',{count:v.burialCount}),24,446,19);\n  const pool=filling&&active?v.dealerPool:v.hand;\n  if(pool.length)label('hand',t('your_hand'),24,481,21);\n  pool.forEach((value,i)=>{\n    const x=49+i%9*72,y=553+Math.floor(i/9)*82;\n    if(filling&&active)show('cinch_pick_'+value,value,x,y,local.cards.includes(value));\n    else {\n      const canBury=active&&playing&&local.top!=null&&value!==local.top&&v.burialCandidates.includes(value);\n      const canTop=active&&playing&&v.legalTops.includes(value)&&local.top==null;\n      show('cinch_card_'+value,value,x,y,local.top===value||local.cards.includes(value));\n      if(canTop)target('cinch_top_'+value,x,y,61,68,display(value),v.burialCount?null:{type:'play',top:value,buried:[]});\n      if(canBury)target('cinch_bury_'+value,x,y,61,68,display(value));\n    }\n    if(filling&&active)target('cinch_pick_'+value,x,y,61,68,display(value));\n  });\n  if(!active)return;\n  if(filling&&local.cards.length===v.dealerCount)button('cinch_confirm',t('confirm'),{type:'take',cards:local.cards});\n  if(playing&&local.top!=null&&local.cards.length===v.burialCount){\n    button('cinch_confirm',t('confirm'),{type:'play',top:local.top,buried:local.cards});\n  }\n  if(local.cards.length||local.top!=null)button('cinch_clear','×');\n  if(!playing&&!filling)for(const move of v.actions){\n    if(move.type==='pass')button('pass',t('pass'),move);\n    if(move.type==='bid')button('bid_'+move.value,t('bid',{n:move.value,bid:move.value,value:move.value}),move);\n    if(move.type==='trump')button('trump_'+move.suit,t('choose_trump',{suit:t(SUIT_NAMES[move.suit])}),move);\n  }\n}\n\nconst gameUI={\n  reduce(message,previous){\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view,actor=state.acting_for_player_index,turn=state.turn_of_player_indices?.[0];\n    const active=state.status==='ongoing'&&!state.replay&&actor!=null&&actor===turn;\n    const tap=event?.type==='tap'?event.id:'';\n    const strings={...WORDS,...state.strings};\n    const t=(key,args={})=>(strings[key]??key).replace(/\\{(\\w+)\\}/g,(_,name)=>args[name]??'');\n    const names=state.players.map(p=>Array.from(p.name).slice(0,14).join(''));\n    const key=state.move_count+':'+actor;\n    const local=previous?.key===key?{...previous}:{key,picked:null,operation:null,top:null,cards:[]};\n    const scene={pieces:[],labels:[],controls:[],targets:[]},choices=new Map();\n    const label=(id,text,x,y,font_size=18,color='#fff0d8')=>scene.labels.push({id,text,x,y,font_size,color});\n    const piece=(id,type,x,y,text)=>scene.pieces.push({id,type,text,board:'main',position:{x,y},actions:[]});\n    const card=(id,text,x,y,type,aria,move,selected=false)=>{\n      if(selected||move)piece('glow_'+id,selected?'selected':'available',x,y);\n      piece('card_'+id,type,x,y,text);\n    };\n    const target=(id,x,y,width,height,aria_label,move)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#00000000',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      if(move)choices.set(id,move);\n    };\n    const button=(id,label,move)=>{\n      scene.controls.push({id,label,kind:'button'});\n      if(move)choices.set(id,move);\n    };\n    const cinch=BOARD.kind==='cinch';\n    const name=names[turn];\n    const phase=t(v.phase+'_phase');\n    const wins=cinch?t('wins',{team:names.filter((_,i)=>i%2===v.winner).join(' · ')}):\n      v.winner>=0?t('wins',{name:names[v.winner]}):t('tie');\n    const status=state.status==='over'?wins:active?t(cinch?'active':'turn',{name,phase}):t('waiting',{name});\n    label('title',t('title'),24,13,35);\n    label('status',status,24,62,20,'#f1d498');\n    (cinch?renderCinch:renderExpedition)({v,state,t,actor,active,tap,local,names,scene,label,piece,card,target,button});\n    const move=active?choices.get(tap):null;\n    return {scene,local_state:local,...(move?{make_move:move}:{})};\n  },\n};\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-lost_cities_single_round"
 }
