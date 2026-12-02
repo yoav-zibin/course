@@ -1,8 +1,8 @@
 """Prepare and publish the versioned catalog's rules-reported match outcomes.
 
-Each entry names the exact public source reviewed for this change. Queue an
-edit through the normal browser audit, then apply the same server_code PATCH
-after it passes. Run 'check' on CI to exercise the candidate rules.
+Each entry names the exact public source reviewed for this change. Run 'check'
+on CI to exercise the candidate rules before publishing its server_code PATCH.
+Browser chaos audits are an optional development check.
 """
 
 import argparse
@@ -10,7 +10,6 @@ import hashlib
 import json
 import logging
 import sys
-import time
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -132,7 +131,7 @@ def candidate(base, entry):
     return game, code if MARKER in code else report_outcome(code, entry["recipe"])
 
 
-def release(base, entry, *, queue, credential):
+def release(base, entry, *, credential):
     game, code = candidate(base, entry)
     path = f"/games/{entry['id']}"
     current = request(base, path)
@@ -141,10 +140,6 @@ def release(base, entry, *, queue, credential):
     if current["server_code"] != game["server_code"]:
         raise ValueError(f"current version {current['version']} has different server rules; review its source before updating")
     body = {"game_addition_request_id_and_secret": credential, "server_code": code}
-    if queue:
-        reply = request(base, f"/game-test/browser-audit/edits/{entry['id']}", "POST", body)
-        status = reply["browser_audit"]
-        return {**status, "submission_id": reply.get("submission_id") or status.get("submission_id")}
     reply = request(base, path, "PATCH", body)
     if reply["id"] != entry["id"] or reply["server_code"] != code:
         raise ValueError("published source did not match the candidate")
@@ -158,61 +153,24 @@ def release_summary(result):
 
 def publish_approved(base, entry, credential):
     try:
-        return release(base, entry, queue=False, credential=credential)
+        return release(base, entry, credential=credential)
     except RequestError as error:
-        # Another editor may have updated the title's presentation or text
-        # since its audit. Merge again through the edit endpoint. release()
-        # still rejects a changed rules source before submitting anything.
-        stale_audit = error.status == 422 and error.detail.startswith("Record the exact candidate for the browser audit")
-        if error.status != 409 and not stale_audit:
+        # Retry once against current metadata. release() still rejects a
+        # changed rules source rather than overwriting a concurrent rules edit.
+        if error.status != 409:
             raise
-        retry = release(base, entry, queue=True, credential=credential)
-        if retry["state"] in ("pending", "published"):
-            return retry
-        # A passing audit for the same candidate cannot repair this failure.
-        raise
+        return release(base, entry, credential=credential)
 
 
 def rollout(base, entries, credential):
-    pending = []
     failed = 0
     for entry in entries:
         try:
-            result = release(base, entry, queue=True, credential=credential)
-            if result["state"] == "passed":
-                result = publish_approved(base, entry, credential)
-            if result["state"] == "pending":
-                if not result.get("submission_id"):
-                    raise ValueError("production is missing independent audit status for game edits")
-                pending.append((entry, result["submission_id"]))
+            result = publish_approved(base, entry, credential)
             print(f"{entry['name']}: {release_summary(result)}", flush=True)
         except (OSError, ValueError) as error:
             failed += 1
             print(f"{entry['name']}: {error}", flush=True)
-    while pending:
-        time.sleep(45)
-        waiting = []
-        for entry, submission in pending:
-            try:
-                result = request(base, "/game-test/browser-audit/status", "POST",
-                                 {"secret": credential, "submission_id": submission})
-                if result.get("submission_id") != submission:
-                    raise ValueError("the exact candidate's browser audit is unavailable")
-                if result["state"] == "pending":
-                    waiting.append((entry, submission))
-                    continue
-                if result["state"] != "passed":
-                    raise ValueError(f"browser audit {result['state']}")
-                result = publish_approved(base, entry, credential)
-                if result["state"] == "pending":
-                    if not result.get("submission_id") or result["submission_id"] == submission:
-                        raise ValueError("the changed game needs a new browser audit")
-                    waiting.append((entry, result["submission_id"]))
-                print(f"{entry['name']}: {release_summary(result)}", flush=True)
-            except (OSError, ValueError) as error:
-                failed += 1
-                print(f"{entry['name']}: {error}", flush=True)
-        pending = waiting
     return int(failed > 0)
 
 
@@ -244,7 +202,7 @@ def check(base, entry):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("check", "queue", "publish", "rollout"))
+    parser.add_argument("mode", choices=("check", "publish", "rollout"))
     parser.add_argument("--base-url", default="https://buildplay.fun")
     parser.add_argument("--secret-file", type=Path)
     parser.add_argument("--game", action="append", help="Only process the named game or ID")
@@ -274,8 +232,7 @@ def main():
     for entry in entries:
         try:
             result = (check(args.base_url, entry) if args.mode == "check"
-                      else release_summary(release(args.base_url, entry, queue=args.mode == "queue",
-                                                   credential=credential)))
+                      else release_summary(release(args.base_url, entry, credential=credential)))
         except (OSError, ValueError) as error:
             failed += 1
             result = str(error)

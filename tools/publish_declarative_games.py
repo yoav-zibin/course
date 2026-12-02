@@ -1138,7 +1138,6 @@ def request(base, path, data=None, *, method=None):
             # creation retries retain the same unique submission secret.
             publication = path == "/games/declarative" or method == "PATCH"
             read_only = (method or ("POST" if data is not None else "GET")) == "GET"
-            read_only |= path == "/game-test/browser-audit/status"
             retryable = (exc.code == 429 or (exc.code == 409 and publication)
                          or (read_only and exc.code in (502, 503, 504)))
             if retryable and attempt < 4:
@@ -1236,11 +1235,6 @@ def publish(base, state_path, kinds):
         tested_query = urllib.parse.urlencode(common)
         status_path = "/game-test/status?" + tested_query
         status = request(base, status_path)
-        deadline = time.monotonic() + 20 * 60
-        while status.get("steps", {}).get("browser_audit", {}).get("state") == "pending" and time.monotonic() < deadline:
-            print(f"{kind}: waiting for the browser audit", flush=True)
-            time.sleep(30)
-            status = request(base, status_path)
         if not status.get("steps", {}).get("complete"):
             raise RuntimeError(f"{kind}: authoring gate incomplete: {status.get('gaps')}")
         # Freeze the exact tested host, even if a deployment changed the default
@@ -1265,10 +1259,6 @@ def publish(base, state_path, kinds):
                 # was saved. Recover the secret-bound ID, then use PATCH.
                 entry["id"] = existing.existing_game_id
                 save_private(state_path, state)
-                if "browser_audit" in status["steps"]:
-                    evidence.extend(publish(base, state_path, [kind]))
-                    state = json.loads(state_path.read_text())
-                    continue
                 game = request(base, f"/games/{urllib.parse.quote(entry['id'], safe='')}",
                                recorded.model_dump(exclude_none=True), method="PATCH")
         entry["id"] = game["id"]
