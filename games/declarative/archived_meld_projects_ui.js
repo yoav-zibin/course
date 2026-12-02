@@ -79,7 +79,7 @@ function renderMelds(ctx) {
     });
     if(tong&&v.must_use)label('need',t('must_use_note',{card:cardFace(v.must_use)}),25,367,17);
     if(buraco){
-      label('minimum',t('opening',{min:v.minimum[visible%2],minimum:v.minimum[visible%2],n:v.minimum[visible%2]})+
+      label('minimum',t('opening',{points:v.minimum[visible%2]})+
         '  ·  '+v.scores.join(' / '),25,365,18);
       label('go_out',t(v.may_go_out?'go_out_ready':'go_out_not_yet'),25,403,16);
     }
@@ -188,8 +188,11 @@ const gameUI={
     };
     const kind=BOARD.kind,b=kind==='buraco',i=kind==='indian_rummy';
     const winner=i?v.result?.winner:v.winner;
-    const terminal=b?v.winners.length===1?t('team_wins',{team:names.filter((_,i)=>i%2===v.winners[0]).join(' · ')}):t('tie'):
-      winner>=0&&winner!=null?t('wins',{name:names[winner]}):t('tie');
+    let terminal=t('tie');
+    if(b&&v.winners?.length===1){
+      const [first,second]=names.filter((_,seat)=>seat%2===v.winners[0]);
+      terminal=t('team_wins',{a:first,b:second});
+    }else if(!b&&winner!=null&&winner>=0)terminal=t('wins',{name:names[winner]});
     const phase=active?b?t(v.phase==='draw'?'your_draw':'your_play'):t(i?'your_move_'+v.phase:'your_move',{name:names[turn]}):
       t(b?'waiting':'waiting_for',{name:names[turn],names:names[turn]});
     label('title',t('title'),24,13,34);
