@@ -64,6 +64,7 @@ HIDDEN_FIXTURES.update({
     "buraco", "indian_rummy", "tong_its",
     "age_of_steam", "brass_lancashire", "frontier_rails", "imperial", "pandemic_legacy",
     "princes_of_florence", "railway_1830", "through_the_ages",
+    "back_to_the_future_back_in_time", "burgle_bros", "commands_and_colors_ancients", "domaine",
     "elfer_raus", "speed", "spit",
     "cabo", "golf_face_up_columns", "schwimmen",
     "goita", "nain_jaune", "spellbinder", "the_little_orchard", "yahtzee",

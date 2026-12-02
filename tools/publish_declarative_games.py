@@ -741,6 +741,43 @@ def _meld_project_event(ui, message, frame, move):
     return frame if frame.get("make_move") == move else None
 
 
+def _campaign_event(ui, message, frame, move):
+    """Reach the exact command in the relevant group on the campaign board."""
+    view = message["view"]
+    if isinstance(view.get("choices"), str) and "choice" in move:
+        entries = view["choices"].split("|")
+        index = move["choice"]
+        groups = [text.split(":", 1)[0] for text in entries]
+    elif isinstance(view.get("choices"), list) and "action" in move:
+        entries = view["choices"]
+        index = move["action"]
+        groups = [text.split("|", 1)[0] for text in entries]
+    elif "rooms" in view and move in view.get("moves", ()):
+        entries = view["moves"]
+        index = entries.index(move)
+        groups = [entry["kind"] for entry in entries]
+    elif "positions" in view and move in view.get("options", ()):
+        entries = view["options"]
+        index = entries.index(move)
+        groups = [str(entry["code"]) for entry in entries]
+    else:
+        return None
+    chosen = f"campaign_pick_{index}"
+    paths = []
+    if len(entries) > 18:
+        group = groups[index]
+        offset = groups[:index].count(group)
+        paths.extend([f"campaign_group_{group}", *(["campaign_next"] * (offset // 18))])
+    paths.append(chosen)
+    for identifier in paths:
+        event = {"type": "tap", "id": identifier}
+        if event not in offered_events(frame["scene"]):
+            return None
+        frame = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                          frame.get("local_state"))
+    return frame if frame.get("make_move") == move else None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -751,6 +788,11 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """
     if isinstance(move, dict):
         view = message["view"]
+        if any(item["id"].startswith(("campaign_pick_", "campaign_group_"))
+               for item in frame["scene"].get("controls", ())):
+            result = _campaign_event(ui, message, frame, move)
+            if result is not None:
+                return result
         atlas = (
             (str(move["good"]), f"ship_{move['link']}") if move.get("action") == "deliver" and "goodCity" in view
             else (str(move["town"]), f"build_{move['town']}_{move['slot']}_{move['industry']}")
