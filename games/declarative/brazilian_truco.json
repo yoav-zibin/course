@@ -2026,6 +2026,11 @@
         "run": "Retirarse",
         "raise": "Subir",
         "hand": "Tu mano"
+      },
+      "game_logic_rules": "Juega al truco paulista en duelo o por parejas en asientos alternos. El rango siguiente al de la carta descubierta es triunfo. Gana dos bazas o gana la mano si se retira el rival. Sube de 1 a 3, 6, 9 o 12 puntos. Gana el primer bando que llega a 12. Al completarse cuatro asientos, las nuevas parejas entran en la siguiente mano.",
+      "game_ui_rules": "Juega al truco paulista en duelo o por parejas en asientos alternos. El rango siguiente al de la carta descubierta es triunfo. Gana dos bazas o gana la mano si se retira el rival. Sube de 1 a 3, 6, 9 o 12 puntos. Gana el primer bando que llega a 12. Al completarse cuatro asientos, las nuevas parejas entran en la siguiente mano.",
+      "tutorial_strings": {
+        "Play the São Paulo form of Brazilian Truco in a duel or alternating-seat partnerships. The next rank after the turned card is trump. Win two tricks or win a hand when the opposition runs. Raise from 1 to 3, 6, 9 or 12 points. The first side to 12 wins. New partnerships enter at the beginning of the next hand once the table has four seats.": "Juega al truco paulista en duelo o por parejas en asientos alternos. El rango siguiente al de la carta descubierta es triunfo. Gana dos bazas o gana la mano si se retira el rival. Sube de 1 a 3, 6, 9 o 12 puntos. Gana el primer bando que llega a 12. Al completarse cuatro asientos, las nuevas parejas entran en la siguiente mano."
       }
     },
     "fr": {
@@ -2053,6 +2058,11 @@
         "run": "Se coucher",
         "raise": "Relancer",
         "hand": "Votre main"
+      },
+      "game_logic_rules": "Jouez au truco de São Paulo en duel ou en équipes assises en alternance. Le rang suivant celui de la carte retournée devient atout. Gagnez deux plis ou la manche si l’adversaire se retire. Relancez de 1 à 3, 6, 9 ou 12 points. Le premier camp à 12 gagne. Une fois les quatre places occupées, les nouvelles équipes jouent dès la manche suivante.",
+      "game_ui_rules": "Jouez au truco de São Paulo en duel ou en équipes assises en alternance. Le rang suivant celui de la carte retournée devient atout. Gagnez deux plis ou la manche si l’adversaire se retire. Relancez de 1 à 3, 6, 9 ou 12 points. Le premier camp à 12 gagne. Une fois les quatre places occupées, les nouvelles équipes jouent dès la manche suivante.",
+      "tutorial_strings": {
+        "Play the São Paulo form of Brazilian Truco in a duel or alternating-seat partnerships. The next rank after the turned card is trump. Win two tricks or win a hand when the opposition runs. Raise from 1 to 3, 6, 9 or 12 points. The first side to 12 wins. New partnerships enter at the beginning of the next hand once the table has four seats.": "Jouez au truco de São Paulo en duel ou en équipes assises en alternance. Le rang suivant celui de la carte retournée devient atout. Gagnez deux plis ou la manche si l’adversaire se retire. Relancez de 1 à 3, 6, 9 ou 12 points. Le premier camp à 12 gagne. Une fois les quatre places occupées, les nouvelles équipes jouent dès la manche suivante."
       }
     },
     "de": {
@@ -2080,6 +2090,11 @@
         "run": "Aussteigen",
         "raise": "Erhöhen",
         "hand": "Deine Hand"
+      },
+      "game_logic_rules": "Spiele die São-Paulo-Variante von Truco im Duell oder mit abwechselnd sitzenden Partnern. Der Rang nach der aufgedeckten Karte ist Trumpf. Gewinne zwei Stiche oder die Hand, wenn die Gegenseite aufgibt. Erhöhe von 1 auf 3, 6, 9 oder 12 Punkte. Wer zuerst 12 erreicht, gewinnt. Sind vier Plätze besetzt, spielen neue Teams ab der nächsten Hand mit.",
+      "game_ui_rules": "Spiele die São-Paulo-Variante von Truco im Duell oder mit abwechselnd sitzenden Partnern. Der Rang nach der aufgedeckten Karte ist Trumpf. Gewinne zwei Stiche oder die Hand, wenn die Gegenseite aufgibt. Erhöhe von 1 auf 3, 6, 9 oder 12 Punkte. Wer zuerst 12 erreicht, gewinnt. Sind vier Plätze besetzt, spielen neue Teams ab der nächsten Hand mit.",
+      "tutorial_strings": {
+        "Play the São Paulo form of Brazilian Truco in a duel or alternating-seat partnerships. The next rank after the turned card is trump. Win two tricks or win a hand when the opposition runs. Raise from 1 to 3, 6, 9 or 12 points. The first side to 12 wins. New partnerships enter at the beginning of the next hand once the table has four seats.": "Spiele die São-Paulo-Variante von Truco im Duell oder mit abwechselnd sitzenden Partnern. Der Rang nach der aufgedeckten Karte ist Trumpf. Gewinne zwei Stiche oder die Hand, wenn die Gegenseite aufgibt. Erhöhe von 1 auf 3, 6, 9 oder 12 Punkte. Wer zuerst 12 erreicht, gewinnt. Sind vier Plätze besetzt, spielen neue Teams ab der nächsten Hand mit."
       }
     },
     "pt": {
@@ -2107,6 +2122,11 @@
         "run": "Correr",
         "raise": "Pedir Truco",
         "hand": "Sua mão"
+      },
+      "game_logic_rules": "Jogue truco paulista em duelo ou em duplas de assentos alternados. A carta de valor seguinte à vira é a manilha. Ganhe duas vazas ou a mão quando o adversário correr. Aumente de 1 para 3, 6, 9 ou 12 pontos. Vence quem chegar primeiro a 12. Assim que os quatro assentos estiverem ocupados, as novas duplas entram na próxima mão.",
+      "game_ui_rules": "Jogue truco paulista em duelo ou em duplas de assentos alternados. A carta de valor seguinte à vira é a manilha. Ganhe duas vazas ou a mão quando o adversário correr. Aumente de 1 para 3, 6, 9 ou 12 pontos. Vence quem chegar primeiro a 12. Assim que os quatro assentos estiverem ocupados, as novas duplas entram na próxima mão.",
+      "tutorial_strings": {
+        "Play the São Paulo form of Brazilian Truco in a duel or alternating-seat partnerships. The next rank after the turned card is trump. Win two tricks or win a hand when the opposition runs. Raise from 1 to 3, 6, 9 or 12 points. The first side to 12 wins. New partnerships enter at the beginning of the next hand once the table has four seats.": "Jogue truco paulista em duelo ou em duplas de assentos alternados. A carta de valor seguinte à vira é a manilha. Ganhe duas vazas ou a mão quando o adversário correr. Aumente de 1 para 3, 6, 9 ou 12 pontos. Vence quem chegar primeiro a 12. Assim que os quatro assentos estiverem ocupados, as novas duplas entram na próxima mão."
       }
     },
     "zh": {
@@ -2134,6 +2154,11 @@
         "run": "认输本手",
         "raise": "加注",
         "hand": "你的手牌"
+      },
+      "game_logic_rules": "可单挑，也可隔位配对，按圣保罗规则玩巴西特鲁科。翻开牌的下一点数是王牌。赢两墩或在对手退出时赢得该手。可从1分加注到3、6、9或12分。先到12分的一方获胜。凑齐四人后，新搭档从下一手开始参赛。",
+      "game_ui_rules": "可单挑，也可隔位配对，按圣保罗规则玩巴西特鲁科。翻开牌的下一点数是王牌。赢两墩或在对手退出时赢得该手。可从1分加注到3、6、9或12分。先到12分的一方获胜。凑齐四人后，新搭档从下一手开始参赛。",
+      "tutorial_strings": {
+        "Play the São Paulo form of Brazilian Truco in a duel or alternating-seat partnerships. The next rank after the turned card is trump. Win two tricks or win a hand when the opposition runs. Raise from 1 to 3, 6, 9 or 12 points. The first side to 12 wins. New partnerships enter at the beginning of the next hand once the table has four seats.": "可单挑，也可隔位配对，按圣保罗规则玩巴西特鲁科。翻开牌的下一点数是王牌。赢两墩或在对手退出时赢得该手。可从1分加注到3、6、9或12分。先到12分的一方获胜。凑齐四人后，新搭档从下一手开始参赛。"
       }
     },
     "hi": {
@@ -2161,6 +2186,11 @@
         "run": "इस हाथ से हटें",
         "raise": "बढ़ाएँ",
         "hand": "आपके पत्ते"
+      },
+      "game_logic_rules": "साओ पाउलो का ब्राज़ीलियाई ट्रूको आमने-सामने या बारी-बारी की सीटों वाले साझेदारों के साथ खेलें। पलटे पत्ते से अगला दर्जा तुरुप है। दो चालें जीतें या विरोधी के पीछे हटने पर हाथ जीतें। 1 से 3, 6, 9 या 12 अंक तक दाँव बढ़ाएँ। पहले 12 अंक पाने वाला पक्ष जीतता है। चार सीटें भरते ही नई जोड़ियाँ अगले हाथ से खेलेंगी।",
+      "game_ui_rules": "साओ पाउलो का ब्राज़ीलियाई ट्रूको आमने-सामने या बारी-बारी की सीटों वाले साझेदारों के साथ खेलें। पलटे पत्ते से अगला दर्जा तुरुप है। दो चालें जीतें या विरोधी के पीछे हटने पर हाथ जीतें। 1 से 3, 6, 9 या 12 अंक तक दाँव बढ़ाएँ। पहले 12 अंक पाने वाला पक्ष जीतता है। चार सीटें भरते ही नई जोड़ियाँ अगले हाथ से खेलेंगी।",
+      "tutorial_strings": {
+        "Play the São Paulo form of Brazilian Truco in a duel or alternating-seat partnerships. The next rank after the turned card is trump. Win two tricks or win a hand when the opposition runs. Raise from 1 to 3, 6, 9 or 12 points. The first side to 12 wins. New partnerships enter at the beginning of the next hand once the table has four seats.": "साओ पाउलो का ब्राज़ीलियाई ट्रूको आमने-सामने या बारी-बारी की सीटों वाले साझेदारों के साथ खेलें। पलटे पत्ते से अगला दर्जा तुरुप है। दो चालें जीतें या विरोधी के पीछे हटने पर हाथ जीतें। 1 से 3, 6, 9 या 12 अंक तक दाँव बढ़ाएँ। पहले 12 अंक पाने वाला पक्ष जीतता है। चार सीटें भरते ही नई जोड़ियाँ अगले हाथ से खेलेंगी।"
       }
     },
     "ar": {
@@ -2188,6 +2218,11 @@
         "run": "انسحب",
         "raise": "ارفع",
         "hand": "يدك"
+      },
+      "game_logic_rules": "العب تروكو على طريقة ساو باولو في مواجهة فردية أو بشراكات تجلس بالتناوب. الرتبة التالية للبطاقة المكشوفة هي الرابحة. اربح لفتين أو اربح اليد عند انسحاب الخصم. ارفع الرهان من نقطة واحدة إلى 3 أو 6 أو 9 أو 12 نقطة. أول فريق يصل إلى 12 يفوز. عند امتلاء المقاعد الأربعة تبدأ الشراكات الجديدة مع اليد التالية.",
+      "game_ui_rules": "العب تروكو على طريقة ساو باولو في مواجهة فردية أو بشراكات تجلس بالتناوب. الرتبة التالية للبطاقة المكشوفة هي الرابحة. اربح لفتين أو اربح اليد عند انسحاب الخصم. ارفع الرهان من نقطة واحدة إلى 3 أو 6 أو 9 أو 12 نقطة. أول فريق يصل إلى 12 يفوز. عند امتلاء المقاعد الأربعة تبدأ الشراكات الجديدة مع اليد التالية.",
+      "tutorial_strings": {
+        "Play the São Paulo form of Brazilian Truco in a duel or alternating-seat partnerships. The next rank after the turned card is trump. Win two tricks or win a hand when the opposition runs. Raise from 1 to 3, 6, 9 or 12 points. The first side to 12 wins. New partnerships enter at the beginning of the next hand once the table has four seats.": "العب تروكو على طريقة ساو باولو في مواجهة فردية أو بشراكات تجلس بالتناوب. الرتبة التالية للبطاقة المكشوفة هي الرابحة. اربح لفتين أو اربح اليد عند انسحاب الخصم. ارفع الرهان من نقطة واحدة إلى 3 أو 6 أو 9 أو 12 نقطة. أول فريق يصل إلى 12 يفوز. عند امتلاء المقاعد الأربعة تبدأ الشراكات الجديدة مع اليد التالية."
       }
     }
   },

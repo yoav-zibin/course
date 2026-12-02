@@ -3606,6 +3606,11 @@
         "next": "Continuar",
         "profit": "Ganaste {n} fichas",
         "deficit": "Perdiste {n} fichas"
+      },
+      "game_logic_rules": "Elige uno o seis mazos y apuesta fichas virtuales en cada ronda. Pide carta, plántate, dobla o divide cuando esté permitido. La banca pide carta por debajo de 17. Juega hasta diez rondas. En solitario, gana si terminas con más de 1.000 fichas. En una mesa multijugador, gana el saldo más alto.",
+      "game_ui_rules": "Elige uno o seis mazos y apuesta fichas virtuales en cada ronda. Pide carta, plántate, dobla o divide cuando esté permitido. La banca pide carta por debajo de 17. Juega hasta diez rondas. En solitario, gana si terminas con más de 1.000 fichas. En una mesa multijugador, gana el saldo más alto.",
+      "tutorial_strings": {
+        "Choose one or six decks and wager virtual chips on each round. Use hit, stand, double or split when eligible. The dealer draws below 17. Play up to ten rounds. In solo, finish above 1,000 chips to win. At a multiplayer table the highest balance wins.": "Elige uno o seis mazos y apuesta fichas virtuales en cada ronda. Pide carta, plántate, dobla o divide cuando esté permitido. La banca pide carta por debajo de 17. Juega hasta diez rondas. En solitario, gana si terminas con más de 1.000 fichas. En una mesa multijugador, gana el saldo más alto."
       }
     },
     "fr": {
@@ -3633,6 +3638,11 @@
         "next": "Continuer",
         "profit": "Gain de {n} jetons",
         "deficit": "Perte de {n} jetons"
+      },
+      "game_logic_rules": "Choisissez un ou six jeux et misez des jetons virtuels à chaque manche. Tirez, restez, doublez ou séparez lorsque c’est permis. La banque tire en dessous de 17. Jouez jusqu’à dix manches. En solo, gagnez en terminant avec plus de 1 000 jetons. À plusieurs, le meilleur solde l’emporte.",
+      "game_ui_rules": "Choisissez un ou six jeux et misez des jetons virtuels à chaque manche. Tirez, restez, doublez ou séparez lorsque c’est permis. La banque tire en dessous de 17. Jouez jusqu’à dix manches. En solo, gagnez en terminant avec plus de 1 000 jetons. À plusieurs, le meilleur solde l’emporte.",
+      "tutorial_strings": {
+        "Choose one or six decks and wager virtual chips on each round. Use hit, stand, double or split when eligible. The dealer draws below 17. Play up to ten rounds. In solo, finish above 1,000 chips to win. At a multiplayer table the highest balance wins.": "Choisissez un ou six jeux et misez des jetons virtuels à chaque manche. Tirez, restez, doublez ou séparez lorsque c’est permis. La banque tire en dessous de 17. Jouez jusqu’à dix manches. En solo, gagnez en terminant avec plus de 1 000 jetons. À plusieurs, le meilleur solde l’emporte."
       }
     },
     "de": {
@@ -3660,6 +3670,11 @@
         "next": "Weiter",
         "profit": "{n} Chips gewonnen",
         "deficit": "{n} Chips verloren"
+      },
+      "game_logic_rules": "Wähle ein oder sechs Kartendecks und setze in jeder Runde virtuelle Chips. Ziehe, bleibe stehen, verdopple oder teile, wenn es erlaubt ist. Die Bank zieht unter 17. Spiele bis zu zehn Runden. Allein gewinnst du mit mehr als 1.000 Chips. Am Mehrspielertisch gewinnt der höchste Chipstand.",
+      "game_ui_rules": "Wähle ein oder sechs Kartendecks und setze in jeder Runde virtuelle Chips. Ziehe, bleibe stehen, verdopple oder teile, wenn es erlaubt ist. Die Bank zieht unter 17. Spiele bis zu zehn Runden. Allein gewinnst du mit mehr als 1.000 Chips. Am Mehrspielertisch gewinnt der höchste Chipstand.",
+      "tutorial_strings": {
+        "Choose one or six decks and wager virtual chips on each round. Use hit, stand, double or split when eligible. The dealer draws below 17. Play up to ten rounds. In solo, finish above 1,000 chips to win. At a multiplayer table the highest balance wins.": "Wähle ein oder sechs Kartendecks und setze in jeder Runde virtuelle Chips. Ziehe, bleibe stehen, verdopple oder teile, wenn es erlaubt ist. Die Bank zieht unter 17. Spiele bis zu zehn Runden. Allein gewinnst du mit mehr als 1.000 Chips. Am Mehrspielertisch gewinnt der höchste Chipstand."
       }
     },
     "pt": {
@@ -3687,6 +3702,11 @@
         "next": "Continuar",
         "profit": "Ganhou {n} fichas",
         "deficit": "Perdeu {n} fichas"
+      },
+      "game_logic_rules": "Escolha um ou seis baralhos e aposte fichas virtuais a cada rodada. Peça carta, pare, dobre ou divida quando permitido. A banca compra com menos de 17. Jogue até dez rodadas. No jogo solo, vença terminando com mais de 1.000 fichas. Na mesa multijogador, vence quem tiver o maior saldo.",
+      "game_ui_rules": "Escolha um ou seis baralhos e aposte fichas virtuais a cada rodada. Peça carta, pare, dobre ou divida quando permitido. A banca compra com menos de 17. Jogue até dez rodadas. No jogo solo, vença terminando com mais de 1.000 fichas. Na mesa multijogador, vence quem tiver o maior saldo.",
+      "tutorial_strings": {
+        "Choose one or six decks and wager virtual chips on each round. Use hit, stand, double or split when eligible. The dealer draws below 17. Play up to ten rounds. In solo, finish above 1,000 chips to win. At a multiplayer table the highest balance wins.": "Escolha um ou seis baralhos e aposte fichas virtuais a cada rodada. Peça carta, pare, dobre ou divida quando permitido. A banca compra com menos de 17. Jogue até dez rodadas. No jogo solo, vença terminando com mais de 1.000 fichas. Na mesa multijogador, vence quem tiver o maior saldo."
       }
     },
     "zh": {
@@ -3714,6 +3734,11 @@
         "next": "继续",
         "profit": "赢得 {n} 筹码",
         "deficit": "输掉 {n} 筹码"
+      },
+      "game_logic_rules": "选择一副或六副牌，每轮下注虚拟筹码。条件允许时，可以要牌、停牌、加倍或分牌。庄家不足17点时继续要牌。最多玩十轮。单人模式中，结束时筹码超过1,000即获胜。多人牌桌上，余额最高者获胜。",
+      "game_ui_rules": "选择一副或六副牌，每轮下注虚拟筹码。条件允许时，可以要牌、停牌、加倍或分牌。庄家不足17点时继续要牌。最多玩十轮。单人模式中，结束时筹码超过1,000即获胜。多人牌桌上，余额最高者获胜。",
+      "tutorial_strings": {
+        "Choose one or six decks and wager virtual chips on each round. Use hit, stand, double or split when eligible. The dealer draws below 17. Play up to ten rounds. In solo, finish above 1,000 chips to win. At a multiplayer table the highest balance wins.": "选择一副或六副牌，每轮下注虚拟筹码。条件允许时，可以要牌、停牌、加倍或分牌。庄家不足17点时继续要牌。最多玩十轮。单人模式中，结束时筹码超过1,000即获胜。多人牌桌上，余额最高者获胜。"
       }
     },
     "hi": {
@@ -3741,6 +3766,11 @@
         "next": "आगे बढ़ें",
         "profit": "{n} चिप जीते",
         "deficit": "{n} चिप हारे"
+      },
+      "game_logic_rules": "एक या छह डेक चुनें और हर राउंड में आभासी चिप लगाएँ। अनुमति होने पर पत्ता लें, रुकें, दाँव दोगुना करें या जोड़ी बाँटें। डीलर 17 से कम पर पत्ता लेता है। अधिकतम दस राउंड खेलें। एकल खेल में 1,000 से अधिक चिप के साथ समाप्त करने पर जीत मिलती है। कई खिलाड़ियों की मेज़ पर सबसे अधिक चिप वाला जीतता है।",
+      "game_ui_rules": "एक या छह डेक चुनें और हर राउंड में आभासी चिप लगाएँ। अनुमति होने पर पत्ता लें, रुकें, दाँव दोगुना करें या जोड़ी बाँटें। डीलर 17 से कम पर पत्ता लेता है। अधिकतम दस राउंड खेलें। एकल खेल में 1,000 से अधिक चिप के साथ समाप्त करने पर जीत मिलती है। कई खिलाड़ियों की मेज़ पर सबसे अधिक चिप वाला जीतता है।",
+      "tutorial_strings": {
+        "Choose one or six decks and wager virtual chips on each round. Use hit, stand, double or split when eligible. The dealer draws below 17. Play up to ten rounds. In solo, finish above 1,000 chips to win. At a multiplayer table the highest balance wins.": "एक या छह डेक चुनें और हर राउंड में आभासी चिप लगाएँ। अनुमति होने पर पत्ता लें, रुकें, दाँव दोगुना करें या जोड़ी बाँटें। डीलर 17 से कम पर पत्ता लेता है। अधिकतम दस राउंड खेलें। एकल खेल में 1,000 से अधिक चिप के साथ समाप्त करने पर जीत मिलती है। कई खिलाड़ियों की मेज़ पर सबसे अधिक चिप वाला जीतता है।"
       }
     },
     "ar": {
@@ -3768,6 +3798,11 @@
         "next": "تابع",
         "profit": "ربحت {n} رقاقة",
         "deficit": "خسرت {n} رقاقة"
+      },
+      "game_logic_rules": "اختر رزمة واحدة أو ست رزم وراهن برقائق افتراضية في كل جولة. اسحب أو توقّف أو ضاعف أو اقسم الزوج عندما يُسمح بذلك. يسحب الموزّع عندما يكون مجموعه أقل من 17. العب حتى عشر جولات. في اللعب الفردي تفوز إذا أنهيت بأكثر من 1,000 رقاقة. على طاولة متعددة اللاعبين يفوز صاحب أعلى رصيد.",
+      "game_ui_rules": "اختر رزمة واحدة أو ست رزم وراهن برقائق افتراضية في كل جولة. اسحب أو توقّف أو ضاعف أو اقسم الزوج عندما يُسمح بذلك. يسحب الموزّع عندما يكون مجموعه أقل من 17. العب حتى عشر جولات. في اللعب الفردي تفوز إذا أنهيت بأكثر من 1,000 رقاقة. على طاولة متعددة اللاعبين يفوز صاحب أعلى رصيد.",
+      "tutorial_strings": {
+        "Choose one or six decks and wager virtual chips on each round. Use hit, stand, double or split when eligible. The dealer draws below 17. Play up to ten rounds. In solo, finish above 1,000 chips to win. At a multiplayer table the highest balance wins.": "اختر رزمة واحدة أو ست رزم وراهن برقائق افتراضية في كل جولة. اسحب أو توقّف أو ضاعف أو اقسم الزوج عندما يُسمح بذلك. يسحب الموزّع عندما يكون مجموعه أقل من 17. العب حتى عشر جولات. في اللعب الفردي تفوز إذا أنهيت بأكثر من 1,000 رقاقة. على طاولة متعددة اللاعبين يفوز صاحب أعلى رصيد."
       }
     }
   },
