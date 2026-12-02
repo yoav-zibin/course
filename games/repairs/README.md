@@ -78,6 +78,8 @@ match winner.
 | Block Dominoes | 4 | `2ffcbf31-e894-4cf7-a59e-8d49924c53fb` |
 | Brazilian Draughts | 3 | `2d9e678c-9315-4263-b1c6-02db2658b758` |
 | Sittuyin | 6 | `05029c9d-c266-426e-b96c-b6dac311d90c` |
+| Sittuyin | 8 | `05029c9d-c266-426e-b96c-b6dac311d90c` |
+| Sittuyin | 9 | `05029c9d-c266-426e-b96c-b6dac311d90c` |
 | Senet | 5 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
 | Alhambra | 9 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 | Aurora Stations | 4 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
@@ -134,6 +136,10 @@ When present, `rules.json` and `tutorial.json` are the authoring package's
 For the Sergeant Major patches, sort JSON object keys and extract the rules and UI
 instructions as plain text. The complete current source is [Sergeant Major](../declarative/sergeant_major.json).
 For the Aurora Stations v5 patch, sort object keys in the extracted board JSON.
+For Sittuyin v8, extract `server_code` to `server.js`. For v9, extract
+`boards`, `viewport`, `piece_types`, and `strings` from `declarative_ui`
+alongside `ui.js`. Sort object keys in its JSON files and omit the synthesized
+English entry from the authoring translations.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
