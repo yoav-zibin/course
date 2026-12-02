@@ -25,7 +25,7 @@ match winner.
 | Alhambra | 5 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 | Alhambra | 6 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 | Clue Master Detective | 3 | `440d928a-1ea4-4725-b791-3a3fb2f8c0b2` |
-| Uno | 6 | `b167b753-0bde-4ce8-960b-063b658bcce4` |
+| Uno | 6, 8 | `b167b753-0bde-4ce8-960b-063b658bcce4` |
 | Pig (30 points) | 4 | `e88b208a-a60f-47f2-954e-84fb2e03985a` |
 | Codenames | 3, 7, 8 | `43c459a8-10f6-42ff-a147-32a16eb1d916` |
 | American Mahjong | 4 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
@@ -144,6 +144,8 @@ For the Dots and Boxes and Blackjack results patches, extract
 `declarative_ui.strings` to `strings.json` and the authored translations
 to `translations.json`. Sort object keys for these two files and omit the
 synthesized English translation.
+For Uno v8, sort JSON object keys, omit the synthesized English translation,
+and extract the UI instructions as plain text.
 For the other patches, extract the matching fields for the files listed in the diff.
 Serialize JSON with two-space indentation and unescaped Unicode.
 For the Go, Snakes and Ladders, and Cee-lo patches, sort JSON object keys.
