@@ -1,100 +1,192 @@
-const GAME="blackjack";
-const TITLE="Blackjack";
-function cardName(c){if(typeof c==='string'){const m=/^(10|[2-9]|A|J|Q|K)([CDSH])$/i.exec(c);if(!m)return c;return m[1].toUpperCase()+({C:'♣',D:'♦',S:'♠',H:'♥'}[m[2].toUpperCase()]||'');}if(c&&typeof c==='object'){const suit={C:'♣',D:'♦',S:'♠',H:'♥'}[c.s]||'♣';return ['?','A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.r]+suit;}const r=c%13+1;return ['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1]+['♣','♦','♠','♥'][Math.floor(c/13)];}
-function cardType(c){let suit;if(typeof c==='string'){const m=/([CDSH])$/i.exec(c);suit=m?m[1].toUpperCase():'C';}else if(c&&typeof c==='object')suit=String(c.s||'C').toUpperCase();else suit=['C','D','S','H'][Math.floor(Number(c)/13)]||'C';return suit==='D'||suit==='H'?'red-card':'black-card';}
-function centeredX(text,font,center=300){return Math.max(16,center-String(text).length*font*.27);}
-function shortName(name){return String(name||'Player').length>16?String(name).slice(0,15)+'…':String(name||'Player');}
-var gameUI={reduce(message,localState){
-const m=message.type==='ui_event'?(message.state_changed||{}):message,v=m.view||m.state||{},e=message.type==='ui_event'?(message.event||{}):{};
-const active=m.status==='ongoing'&&!m.replay&&Number.isInteger(m.acting_for_player_index),seat=Number.isInteger(m.acting_for_player_index)?m.acting_for_player_index:(m.my_player_index||0);
-const pieces=[],labels=[],controls=[],suits=['♣','♦','♠','♥'],names=(m.players||[]).map(p=>shortName(p.name||p.display_name));
-let make_move, next={};
-const label=(id,text,y,size=20,x=300,color='#dfede5')=>labels.push({id,text:String(text),x:centeredX(text,size,x),y,font_size:size,color});
-const button=(id,text)=>controls.push({id,kind:'button',label:text});
-const card=(id,c,x,y,ok=false,extra={})=>pieces.push({id,type:cardType(c),board:'table',position:{x,y},text:cardName(c),face:'front',actions:ok?['tap']:[],aria_label:(ok?'Play ':'')+cardName(c),animation:{kind:'move',key:id+'-'+String(c&&typeof c==='object'?JSON.stringify(c):c).replace(/[^A-Za-z0-9_.:-]/g,'_'),duration_ms:380},...extra});
-const hand=(cards,legal,y=490)=>{
- cards.forEach((c,index)=>card('hand-'+c,c,300,y,active&&legal.includes(c),
-   {hand:{index,count:cards.length,columns:6,spacing:88,row_spacing:112}}));
- return Math.ceil(cards.length/6);
-};
-label('title',TITLE,24,30,300,'#fff1d6');
-label('turn',m.status==='over'?(GAME==='old-maid'?(names[v.loser]==='You'?'You hold the Old Maid':`${names[v.loser]||'Player'} holds the Old Maid`):Number.isInteger(v.winner)?(names[v.winner]==='You'?'You win':`${names[v.winner]||'Player'} wins`):'Round complete'):active?'Your turn':`Waiting for ${names[v.turnIdx??v.turn??v.cur??(m.turn_of_player_indices||[])[0]]||'player'}`,70);
-if(GAME==='crazy-eights'){
- const cards=v.hand||[],legal=v.playable||[];let pending=localState&&localState.moveCount===m.move_count?localState.pendingEight:null;
- if(!legal.includes(pending))pending=null;
- if(active&&e.type==='tap'){
-  if(e.id&&e.id.startsWith('hand-')){const c=Number(e.id.slice(5));if(legal.includes(c)){if(c%13+1===8)pending=c;else{make_move={card:c};pending=null;}}}
-  if(e.id==='cancel-suit')pending=null;
-  if(/^suit-[0-3]$/.test(e.id||'')&&pending!=null){make_move={card:pending,chosenSuit:Number(e.id.slice(5))};pending=null;}
-  if((e.id==='draw'||e.id==='stock')&&!legal.length)make_move='draw';
- }
- names.forEach((name,i)=>label('score-'+i,`${name} · ${(v.counts||[])[i]||0}`,110+Math.floor(i/3)*26,17,300+(i%3-(Math.min(3,names.length-Math.floor(i/3)*3)-1)/2)*190));
- pieces.push({id:'stock',type:'stock',count:v.deckCount||0,board:'table',position:{x:205,y:270},face:'back',actions:active&&!legal.length&&v.deckCount>0?['tap']:[],aria_label:'Draw a card'});
- card('hand-'+v.top,v.top,395,270,false,{animation:{kind:'move',key:'discard-'+v.top,duration_ms:440}});
- label('stock-label',`Draw · ${v.deckCount||0}`,343,18,205);label('discard-label','Discard',343,18,395);
- label('suit',`Match ${suits[v.suit??v.currentSuit??Math.floor(v.top/13)]||''} or rank · 8 is wild`,385,19,300,'#ffe28a');
- label('hand-label',`Your hand · ${cards.length} cards`,415,20);
- hand(cards,legal,505);label('hint',m.status==='over'?'Round complete · the winning hand is empty.':pending!=null?'Choose a suit below to play your 8.':'Tap a highlighted card to play.',690,19,300,'#ffe28a');
- if(active&&!legal.length)button('draw','Draw a card');
- if(pending!=null){for(let s=0;s<4;s++)button('suit-'+s,suits[s]+' '+['Clubs','Diamonds','Spades','Hearts'][s]);button('cancel-suit','Cancel suit choice');}
- next={moveCount:m.move_count,pendingEight:pending};
-}else if(GAME==='hearts'){
- const cards=v.hand||[],legal=v.legal||[],trick=(v.trick||[]).length?v.trick:(v.lastTrick||[]),low=Math.min(...(v.taken||[0])),leaders=(v.taken||[]).map((score,i)=>score===low?i:-1).filter(i=>i>=0);
- if(m.status==='over'&&leaders.length>1){const turn=labels.find(l=>l.id==='turn');turn.text=`Tie · ${low} points`;turn.x=centeredX(turn.text,turn.font_size);}
- names.forEach((name,i)=>label('score-'+i,`${name} · ${(v.taken||[])[i]||0} pts`,112+Math.floor(i/2)*28,18,155+(i%2)*290,m.status==='over'&&leaders.includes(i)?'#ffe28a':'#dfede5'));
- label('trick-label',`Trick ${Math.min(13,(v.trickNum||0)+1)} of 13`,185,20,300,'#ffe28a');
- const places=[[190,265],[410,265],[190,380],[410,380]];
- trick.forEach(t=>{const [x,y]=places[t.player%4];card('hand-'+t.card,t.card,x,y,false,{scale:.8});label('played-'+t.player,names[t.player]||'Player',y+48,16,x);});
- label('hand-label','Your hand · follow the suit led',460,20);hand(cards,legal,560);
- if(active&&e.type==='tap'&&legal.includes(e.id?.slice(5))&&e.id.startsWith('hand-'))make_move={card:e.id.slice(5)};
- label('hint',m.status==='over'?(leaders.length>1?`Shared lowest score · ${low} points`:`Winner · ${names[v.winner]||'—'}`):'One round · ♥ = 1 · Q♠ = 13 · lowest score wins',860,18,300,'#ffe28a');
-}else if(GAME==='michigan'){
- const cards=v.hand||[],legal=v.legal||[],rows=v.rows||[],symbols=['♣','♦','♥','♠'];
- label('objective','Build each suit outward from 7',110,20,300,'#ffe28a');for(let r=1;r<=13;r++)label('rank-'+r,['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1],137,14,82+(r-1)*38,'#9abcae');
- rows.forEach((row,s)=>{label('suit-'+s,symbols[s],163+s*72,24,35);for(let r=1;r<=13;r++){const x=82+(r-1)*38,y=180+s*72;if(row.low!==null&&r>=row.low&&r<=row.high)card('hand-'+(s*13+r-1),s*13+r-1,x,y,false,{scale:.43,text:['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1]+symbols[s],type:s===1||s===2?'red-card':'black-card'});}});
- label('hand-label',`Your hand · ${cards.length} cards`,430,20);hand(cards,legal,520);for(const piece of pieces.filter(p=>p.id.startsWith('hand-'))){const c=Number(piece.id.slice(5)),s=Math.floor(c/13);piece.text=['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c%13]+symbols[s];piece.type=s===1||s===2?'red-card':'black-card';piece.aria_label=(piece.actions.length?'Play ':'')+piece.text;}
- label('hint',m.status==='over'?'Round complete · the sequences remain on the table.':'Tap a highlighted card to extend a sequence.',1065,18,300,'#ffe28a');
- if(active&&!legal.length)button('pass','Pass · no playable cards');
- if(active&&e.type==='tap'){const c=Number((e.id||'').slice(5));if(e.id?.startsWith('hand-')&&legal.includes(c))make_move={card:c};if(e.id==='pass'&&!legal.length)make_move={pass:true};}
-}else if(GAME==='casino-war'){
- label('round',`Hand ${v.round||1} of 10`,110,21);label('score',`You ${v.playerWins||0} · Dealer ${v.dealerWins||0} · Ties ${v.ties||0}`,150,20,300,'#ffe28a');
- label('you','You',220,22,170);label('dealer','Dealer',220,22,430);
- for(const [who,c,x] of [['player',v.playerCard,170],['dealer',v.dealerCard,430]]){
- if(c)card(who+'-card',c,x,330,false,{type:c.suit===1||c.suit===3?'red-card':'black-card',text:['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank-1]+suits[c.suit],aria_label:who+' '+['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank-1]+suits[c.suit],animation:{kind:'move',key:`${v.round}-${c.rank}-${c.suit}`,duration_ms:560}});
- else pieces.push({id:who+'-card',type:'back',board:'table',position:{x,y:330},face:'back',actions:[]});
- }
- const high=c=>c.rank===1?14:c.rank;
- const result=v.phase==='result'?(high(v.playerCard)>high(v.dealerCard)?'You win the hand':high(v.playerCard)<high(v.dealerCard)?'Dealer wins the hand':'Tie · no winner this hand'):v.phase==='over'?(v.winner==null?'Match tied':v.winner===0?'You win!':'Dealer wins!'):v.phase==='dealer'?'Your card is revealed. Flip the dealer.':'Higher card wins the hand.';
- label('result',result,455,23,300,'#ffe28a');
- if(active){if(v.phase==='deal')button('deal','Deal your card');if(v.phase==='dealer')button('dealer-flip','Reveal dealer');if(v.phase==='result')button('next','Next hand');
- if(e.type==='tap'){if(e.id==='deal'&&v.phase==='deal')make_move={kind:'deal'};if(e.id==='dealer-flip'&&v.phase==='dealer')make_move={kind:'flip'};if(e.id==='next'&&v.phase==='result')make_move={kind:'next'};}}
-}else if(GAME==='old-maid'){
- const cards=v.hand||[],opponents=v.opponents||[],cols=opponents.length===1?1:2,rows=Math.ceil(opponents.length/cols);
- opponents.forEach((opp,k)=>{const ok=active&&(v.legalTargets||[]).includes(opp.seat),cx=300,cy=310,gap=Math.min(50,460/Math.max(1,opp.count-1));
- label('opp-name-'+opp.seat,`${names[opp.seat]||'Player'} · ${opp.count}`,110+Math.floor(k/2)*28,18,cols===1?300:155+(k%2)*290,ok?'#ffe28a':'#dfede5');
- if(ok||(!active&&k===0))for(let j=0;j<opp.count;j++)pieces.push({id:`opp-${opp.seat}-${j}`,type:'back',board:'table',position:{x:cx+(j-(opp.count-1)/2)*gap,y:cy},scale:.8,face:'back',actions:ok?['tap']:[],aria_label:`Draw card ${j+1} from ${names[opp.seat]||'opponent'}`});
- if(ok&&e.type==='tap'&&e.id?.startsWith(`opp-${opp.seat}-`)){const i=Number(e.id.split('-')[2]);if(Number.isInteger(i)&&i>=0&&i<opp.count)make_move={target:opp.seat,cardIndex:i};}
- });
- const y=450;label('hand-label',`Your hand · ${cards.length} cards`,y-30,20);hand(cards,[],y+50);
- label('hint',m.status==='over'?'Round complete · pairs have been cleared.':'Draw one hidden card · matching pairs clear automatically.',y+Math.max(1,Math.ceil(cards.length/6))*112+38,18,300,'#ffe28a');
-}else if(GAME==='blackjack'){
- const hs=(v.hands||[])[seat]||[],hi=v.curP===seat&&Number.isInteger(v.curH)?Math.max(0,Math.min(v.curH,hs.length-1)):0,h=hs[hi]||hs[0]||{},cards=h.cards||[],dealer=v.dealer||[];
- const value=cs=>{let t=0,a=0;cs.forEach(c=>{t+=c.r===1?11:Math.min(c.r,10);if(c.r===1)a++;});while(t>21&&a-->0)t-=10;return t;};
- const leaders=(v.chips||[]).map((chips,i)=>chips===Math.max(...(v.chips||[0]))?i:-1).filter(i=>i>=0);
- const phase={setup:'Ready to play',betting:'Place your bet',play:active?'Hit or stand':'Waiting for the other hand',roundOver:'Round complete',gameOver:leaders.length>1?'Game over · tied chip totals':v.winners===seat?'Game over · You win':`Game over · ${names[v.winners]||'Winner'} wins`}[v.phase]||'';
- labels.splice(1,1);label('phase',phase,70,22);label('bank',`Round ${v.round||1} · Chips ${(v.chips||[])[seat]||0} · Bet ${h.bet||(v.pendingBets||{})[seat]||0}`,115,19,300,'#ffe28a');
- label('dealer-label',v.holeHidden?'Dealer · one card hidden':`Dealer · ${dealer.length?value(dealer):'—'}`,170,21);
- const dc=dealer.length+(v.holeHidden?1:0),step=Math.min(90,480/Math.max(1,dc-1));
- dealer.forEach((c,i)=>card('dealer-'+i,c,300+(i-(dc-1)/2)*step,265,false,{animation:{kind:'move',key:`${v.round}-${i}-${c.r}-${c.s}`,duration_ms:560}}));
- if(v.holeHidden)pieces.push({id:'dealer-1',type:'back',board:'table',position:{x:300+(dc-1)/2*step,y:265},face:'back',actions:[]});
- label('hand-label',`${names[seat]||'You'} · Hand ${hi+1} of ${Math.max(1,hs.length)}`,370,21);label('hand-value',cards.length?`Value ${value(cards)}${value(cards)>21?' · Bust':''}`:'Get as close to 21 as you can.',406,20,300,'#ffe28a');
- const ps=Math.min(90,480/Math.max(1,cards.length-1));cards.forEach((c,i)=>card(`player-${seat}-${hi}-${i}`,c,300+(i-(cards.length-1)/2)*ps,510));
- ((v.results||[])[seat]||'Dealer draws to 17').split(' | ').forEach((text,i)=>label('result-'+i,hs.length>1?`Hand ${i+1} · ${value((hs[i]||{}).cards||[])} · ${text}`:text,610+i*26,18,300,'#ffe28a'));
- if(v.phase==='play'&&hs.length>1)hs.forEach((other,i)=>label('split-hand-'+i,`Hand ${i+1} · ${value(other.cards||[])} · Bet ${other.bet} · ${i===hi?'Playing':other.done?'Done':'Waiting'}`,640+i*24,16));
- const available=[];if(active){if(v.phase==='setup')available.push(['start','Start game']);if(v.phase==='betting'){const chips=(v.chips||[])[seat]||0;if(chips>0)available.push(['bet',`Bet ${Math.min(10,chips)}`]);for(const amount of [25,50,100])if(chips>=amount)available.push(['bet-'+amount,`Bet ${amount}`]);}if(v.phase==='roundOver')available.push(['next','Next round']);if(v.phase==='play'){
- available.push(['hit','Hit'],['stand','Stand']);const afford=(v.chips||[])[seat]>=h.bet;
- if(cards.length===2&&afford)available.push(['double','Double']);if(cards.length===2&&afford&&cards[0].r===cards[1].r&&hs.length<4)available.push(['split','Split']);
- }}available.forEach(([id,text])=>button(id,text));if(e.type==='tap'&&available.some(([id])=>id===e.id))make_move=e.id==='bet'?{kind:'bet',amount:Math.min(10,(v.chips||[])[seat]||10)}:e.id.startsWith('bet-')?{kind:'bet',amount:Number(e.id.slice(4))}:{kind:e.id};
+const SOURCE_STRINGS = {"title": "Blackjack", "review_handoff": "Pass the device to {player}", "review_ready": "I’m ready", "review_round_for": "Round result for {player}", "review_pass": "Pass the device", "review_next": "Next round", "seat": "Player {n}", "choose": "{name} chooses the deck", "one": "Start · 1 deck", "six": "Start · 6 decks", "goal": "Beat the dealer without going over 21.", "limit": "Up to 10 rounds · Most chips wins", "round": "Round {n} / 10", "betting": "{name} to bet", "bet": "Bet {n}", "stacks": "Players · Chips", "playing": "{name} to play", "winner": "{name} wins", "tie": "Tie · {n} chips", "finish": "Final standings", "hit": "Hit · draw one", "stand": "Stand · keep hand", "double": "Double down", "split": "Split pair", "upcard": "Dealer shows {n}", "dealer": "Dealer · {n}", "hidden": "Dealer’s hidden card", "hand": "{name} · Hand {n}/{count}", "value": "Total {n} · Bet {bet} · Chips {chips}", "out": "No chips left", "detail": "{n}.   {total}   ·   {result}", "splitrow": "Hand {n} · Total {total} · Bet {bet}", "result_15": "Bust · −{p1}", "result_16": "Blackjack · +{p1}", "result_17": "Dealer blackjack · −{p1}", "result_18": "Both blackjack · bet returned", "result_19": "Dealer busts · +{p1}", "result_20": "Win {p1}–{p2} · +{p3}", "result_21": "Tie on {p1} · bet returned", "result_22": "Loss {p1}–{p2} · −{p3}"};
+
+function total(cards) {
+  let sum = 0, aces = 0;
+  for (const card of cards) {
+    sum += card.r === 1 ? 11 : Math.min(10, card.r);
+    if (card.r === 1) aces++;
+  }
+  while (sum > 21 && aces > 0) { sum -= 10; aces--; }
+  return sum;
 }
-const out={scene:{pieces,labels,controls,targets:[]},local_state:next};if(make_move!==undefined)out.make_move=make_move;return out;
+
+const gameUI = {reduce(message, localState) {
+  const m = message.type === 'ui_event' ? message.state_changed : message;
+  const tap = message.event?.type === 'tap' ? message.event.id : null;
+  const v = m.view || m.state || {};
+  const strings = {...SOURCE_STRINGS, ...m.strings};
+  const t = (id, args = {}) => strings[id].replace(/\{(\w+)\}/g, (_, key) => String(args[key]));
+  const labels = [], pieces = [], controls = [], animations = [];
+  const out = {scene: {pieces, labels, controls, targets: []}, local_state: {}};
+  const gold = '#ffe39a', light = '#fff8e6', muted = '#d2e8df';
+  const label = (id, text, y, size = 21, color = light, x = 17) =>
+    labels.push({id, text, x, y, font_size: size, color});
+  const players = m.players || [];
+  const actor = m.turn_of_player_indices?.[0] ?? m.acting_for_player_index ?? v.curP ?? 0;
+  const active = m.status === 'ongoing' && !m.replay && Number.isInteger(m.acting_for_player_index);
+  const chips = v.chips || [];
+  const name = i => {
+    const full = v.customNames?.[i] || players[i]?.name || players[i]?.display_name || t('seat', {n: i + 1});
+    const chars = Array.from(full);
+    return chars.length > 17 ? chars.slice(0, 16).join('') + '…' : full;
+  };
+  const round = v.round || 1;
+  let seat = active ? m.acting_for_player_index : m.my_player_index;
+  if (!Number.isInteger(seat)) seat = v.curP ?? 0;
+  const options = [];
+  function option(id, text, move) {
+    if (active) options.push({id, text, move});
+  }
+  function buttons() {
+    options.forEach(({id, text, move}, index) => {
+      const x = options.length === 1 ? 220 : 113 + 214 * (index % 2);
+      pieces.push({id, text, aria_label: text, type: 'table-action', board: 'table',
+        position: {x, y: 100 + 62 * Math.floor(index / 2)}, actions: ['tap'], z: 5});
+      if (tap === id && move) out.make_move = move;
+    });
+  }
+  function standings(y, ranked = false) {
+    const seats = chips.map((_, i) => i);
+    if (ranked) seats.sort((a, b) => chips[b] - chips[a] || a - b);
+    label('standings', t('stacks'), y, 19, muted);
+    seats.forEach((i, row) => {
+      const top = ranked && chips[i] === chips[seats[0]];
+      const color = top || (!ranked && actor === i) ? gold : light;
+      const wager = v.pendingBets?.[i] || 0;
+      label('name-' + i, name(i), y + 34 + 39 * row, 21, color);
+      label('stack-' + i, String(chips[i]), y + 34 + 39 * row, 21, color, 244);
+      if (!ranked && wager) label('wager-' + i, t('bet', {n: wager}), y + 34 + 39 * row, 17, muted, 315);
+    });
+  }
+  function fan(id, cards, hidden, y) {
+    const count = cards.length + Number(hidden);
+    const compact = count > 6;
+    const columns = compact ? 8 : 6;
+    for (let i = 0; i < count; i++) {
+      const row = Math.floor(i / columns);
+      const rowCount = Math.min(columns, count - row * columns);
+      const step = Math.min(compact ? 49 : 70, 355 / Math.max(1, rowCount - 1));
+      const c = cards[i];
+      const mark = c && (['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'][c.r] +
+        ({C:'♣',D:'♦',H:'♥',S:'♠'}[c.s]));
+      const color = c && (c.s === 'H' || c.s === 'D') ? 'red' : 'black';
+      const piece = {id: id + '-' + i, board: 'table', type: c ? color + (compact ? '-small' : '-card') : 'back',
+        position: {x: 220 + (i % columns - (rowCount - 1) / 2) * step, y: y + (compact ? row * 40 - 20 : 0)},
+        face: c ? 'front' : 'back', aria_label: c ? mark : t('hidden'), actions: []};
+      if (c) {
+        piece.text = mark;
+        if (message.type === 'state_changed' && !m.replay) {
+          animations.push({piece_id: piece.id, key: 'deal-' + round + '-' + piece.id + '-' + c.r + c.s,
+            from: {position: {x: 400, y: 215}, rotation: 10}, duration_ms: 275, delay_ms: Math.min(i, 4) * 35});
+        }
+      }
+      pieces.push(piece);
+    }
+  }
+
+  const phase = v.phase;
+  const terminal = phase === 'gameOver';
+  label('round', phase === 'setup' ? t('title') : t('round', {n: round}), 10, 20, muted);
+  if (phase === 'setup') {
+    label('turn', t('choose', {name: name(actor)}), 40, 23, gold);
+    option('start', t('one'), {kind:'start', names:[], six:false});
+    option('start-six', t('six'), {kind:'start', names:[], six:true});
+    buttons();
+    label('goal', t('goal'), 165, 21);
+    label('limit', t('limit'), 200, 18, muted);
+    standings(255);
+    return out;
+  }
+  if (phase === 'betting') {
+    label('turn', t('betting', {name: name(actor)}), 40, 23, gold);
+    if (active && chips[seat] > 0) {
+      const min = Math.min(10, chips[seat]);
+      for (const n of [min, 25, 50, 100].filter(n => n <= chips[seat]))
+        option('bet-' + n, t('bet', {n}), {kind:'bet', amount:n});
+    }
+    buttons();
+    standings(211);
+    return out;
+  }
+  if (terminal) {
+    const best = Math.max(...chips);
+    const leaders = chips.map((value, i) => i).filter(i => chips[i] === best);
+    label('outcome', leaders.length === 1 ? t('winner', {name:name(leaders[0])}) : t('tie', {n:best}), 48, 26, gold);
+    standings(124, true);
+    return out;
+  }
+
+  const review = phase === 'roundOver';
+  const reviewSeats = players.filter(p => p.kind === 'human').map(p => p.player_index);
+  let more = false;
+  if (review && active && m.local_play_mode === 'pass' && reviewSeats.length > 1 && reviewSeats.includes(seat)) {
+    const start = reviewSeats.indexOf(seat);
+    const order = reviewSeats.slice(start).concat(reviewSeats.slice(0, start));
+    const saved = localState?.roundReview;
+    const state = saved?.moveCount === m.move_count && Number.isInteger(saved.index) && saved.index >= 0 && saved.index < order.length
+      ? {...saved} : {moveCount:m.move_count, index:0, ready:true};
+    if (state.ready && tap === 'review-pass' && state.index < order.length - 1) {
+      state.index++;
+      state.ready = false;
+    } else if (tap === 'review-ready') state.ready = true;
+    out.local_state.roundReview = state;
+    seat = order[state.index];
+    if (!state.ready) {
+      label('handoff', t('review_handoff', {player:name(seat)}), 44, 21, gold);
+      option('review-ready', t('review_ready'));
+      buttons();
+      return out;
+    }
+    more = state.index < order.length - 1;
+  }
+  const hands = v.hands?.[seat] || [];
+  const hi = phase === 'play' && seat === v.curP ? v.curH || 0 : 0;
+  const hand = hands[hi], cards = hand?.cards || [];
+  const dealer = v.dealer || [];
+  label('turn', review ? t('review_round_for', {player:name(seat)}) : t('playing', {name:name(actor)}), 40, 22, gold);
+  if (review) {
+    if (more) option('review-pass', t('review_pass'));
+    else option('next', t(round >= 10 || chips.filter(n => n > 0).length <= 1 ? 'finish' : 'review_next'), {kind:'next'});
+  } else if (phase === 'play' && seat === v.curP && hand && !hand.done) {
+    option('hit', t('hit'), {kind:'hit'});
+    option('stand', t('stand'), {kind:'stand'});
+    if (cards.length === 2 && chips[seat] >= hand.bet) {
+      option('double', t('double'), {kind:'double'});
+      if (hands.length < 4 && cards[0].r === cards[1].r) option('split', t('split'), {kind:'split'});
+    }
+  }
+  buttons();
+  label('dealer', t(v.holeHidden ? 'upcard' : 'dealer', {n: total(dealer)}), 207, 21);
+  if (v.deckCount > 0) pieces.push({id:'shoe', type:'shoe', board:'table', position:{x:403,y:216},
+    face:'back', count:v.deckCount, actions:[]});
+  fan('dealer', dealer, !!v.holeHidden, 285);
+  label('hand', hand ? t('hand', {name:name(seat), n:hi + 1, count:hands.length}) : name(seat), 348, 21);
+  if (hand) {
+    label('value', t('value', {n:total(cards), bet:hand.bet, chips:chips[seat]}), 380, 19, gold);
+    fan('player-' + seat + '-' + hi, cards, false, 451);
+  } else label('out', t('out'), 386, 22, gold);
+  if (review) {
+    const results = (v.results?.[seat] || '').split(' | ');
+    hands.forEach((h, i) => {
+      const msg = results[i] || '';
+      const result = translateResult(msg, strings);
+      label('result-' + i, t('detail', {n:i + 1, total:total(h.cards), result}), 513 + i * 26, 18, gold);
+    });
+  } else if (hands.length > 1) {
+    hands.forEach((h, i) => label('split-' + i, t('splitrow', {n:i + 1, total:total(h.cards), bet:h.bet}),
+      513 + i * 26, 18, i === hi ? gold : muted));
+  }
+  if (animations.length) out.animations = animations;
+  return out;
 }};
+
+function translateResult(raw, strings) {
+  const patterns = [/^Bust\(-([0-9]+)\)$/, /^BLACKJACK! \+([0-9]+)$/, /^Dealer BJ \(-([0-9]+)\)$/,
+    /^Push BJ$/, /^Dealer bust Win \+([0-9]+)$/, /^Win ([0-9]+)v([0-9]+) \+([0-9]+)$/,
+    /^Push ([0-9]+)$/, /^Lose ([0-9]+)v([0-9]+) \(-([0-9]+)\)$/];
+  for (let i = 0; i < patterns.length; i++) {
+    const match = raw.match(patterns[i]);
+    if (match) return strings['result_' + (15 + i)].replace(/\{p(\d)\}/g, (_, n) => match[Number(n)]);
+  }
+  return raw;
+}

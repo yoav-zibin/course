@@ -126,7 +126,7 @@ match winner.
 | Guess Who | 11 | `3edeeff4-d411-4ed6-b6f3-4f38ae235492` |
 | Crazy Eights | 5 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
 | Dominion: Prosperity | 7 | `66859bb0-89fa-408f-aed3-3aab01eacb6a` |
-| Blackjack | 5, 6 | `a51c6c5b-30f4-46b4-b061-0621ff598588` |
+| Blackjack | 5, 6, 7 | `a51c6c5b-30f4-46b4-b061-0621ff598588` |
 | Sebastopol | 4, 5 | `f06011b5-3444-4a20-af9d-83eac8d9de25` |
 | Sergeant Major | 6, 7 | `1659e2f4-64da-4001-b57d-83f38ae1f909` |
 | Ingenious | 5, 6, 7 | `fd0d9e26-e912-4777-a13d-d03a30f7ab24` |
@@ -183,6 +183,9 @@ alongside `ui.js`. Sort object keys in its JSON files and omit the synthesized
 English entry from the authoring translations.
 For Codenames v8, extract UI instructions as plain text and sort JSON keys.
 Omit the synthesized English translation.
+For Blackjack v6 and v7, use the current [Blackjack source](../declarative/card-table/blackjack.json).
+For the v7 diff, extract the named presentation fields, sort JSON keys, and omit
+the synthesized English translation. Extract rules, UI instructions and description as plain text.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
