@@ -96,6 +96,7 @@ match winner.
 | Karuba | 3 | `6c7f8716-06ca-42d2-9691-061e81fa14bd` |
 | Twelve Men's Morris | 5 | `f8845bc0-a552-491f-b2ef-abbd7582246a` |
 | Go Fish (Declarative) | 2 | `6d9d0269-1e83-4d38-9529-6735e6eb1919` |
+| Go Fish (Alternate Edition) | 5 | `6d9d0269-1e83-4d38-9529-6735e6eb1919` |
 | Go Fish | 6, 7 | `9449f538-4042-4a0a-a961-c1acb29f4ab5` |
 | Block Dominoes | 4 | `2ffcbf31-e894-4cf7-a59e-8d49924c53fb` |
 | Brazilian Draughts | 3 | `2d9e678c-9315-4263-b1c6-02db2658b758` |
@@ -307,3 +308,7 @@ builds those candidates, runs the randomized desktop and touch checks, and
 generates publication playthroughs. Its [candidate script](../../audit/game-repair.py)
 also inserts Boggle's current rules dictionary and translations.
 | Catch the Ten | 5 | `4c198ba6-8c6e-4950-b670-59fe235e33b9` |
+
+For Go Fish (Alternate Edition) v5, sort JSON object keys, omit synthesized
+English from the authored translations, and extract the rules and UI
+instructions as plain text.
