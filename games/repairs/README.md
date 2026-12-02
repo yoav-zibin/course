@@ -41,7 +41,7 @@ match winner.
 | Elder Sign | 4 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
 | Samurai | 3 | `6ab87318-7e51-495c-981e-5de9065fc290` |
 | Banqi | 4 | `4d5a12b7-ff99-4b8a-890f-aea9315edd4f` |
-| All Fives | 4, 7 | `c7d6cbeb-e209-4260-a1b5-fcb0cf14ed0e` |
+| All Fives | 4, 7, 8 | `c7d6cbeb-e209-4260-a1b5-fcb0cf14ed0e` |
 | Guandan | 3 | `50ebb440-5eda-4cd8-85f2-c171e28f8e88` |
 | Chaturaji | 4 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
 | Dara | 4 | `a3d6d097-216d-4c8e-aa8c-16cc3d8c2d10` |
@@ -154,7 +154,9 @@ the authored translations. Extract UI instructions, rules and description as
 plain text. The v7 metadata patch applies after the v6 presentation repair.
 For Connect Four v9, sort JSON object keys and omit the synthesized English
 entry from `translations.json`. Extract the named UI fields from `declarative_ui`.
-For All Fives v7, extract `server.js` and `unit_tests.json` with sorted JSON keys.
+For All Fives v7 and v8, sort JSON keys. For v7, extract the server and unit test package.
+For v8, extract the named presentation fields, the tutorial, and the authored translations
+without synthesized English. Extract rules, description and UI instructions as plain text.
 For the Aurora Stations v5 patch, sort object keys in the extracted board JSON.
 For Sebastopol, sort the JSON keys, omit the synthesized English translation,
 and write the description and UI instructions to `description.txt` and
