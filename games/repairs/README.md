@@ -138,7 +138,7 @@ match winner.
 | Memory pairs | 4 | `5cb0e5e5-6583-404f-b5e4-a0c70d396873` |
 | Rummy 500 | 6, 7, 8 | `d340f1d1-31b3-4bde-b5f5-2d10c4a0591d` |
 | Old Maid | 3, 4 | `22c1e198-40dc-414f-b51c-054809ccad52` |
-| Elder Sign | 6 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
+| Elder Sign | 6, 7 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
 | Guess Who | 11 | `3edeeff4-d411-4ed6-b6f3-4f38ae235492` |
 | Crazy Eights | 5, 6, 7 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
 | Dominion: Prosperity | 7, 8 | `66859bb0-89fa-408f-aed3-3aab01eacb6a` |
@@ -391,6 +391,14 @@ as v6. [Looney Labs’ rules](https://www.looneylabs.com/content/zendo) provide
 the reference for the opposing opening examples, public marks and victory
 by deduction. BuildPlay uses a server moderator, 16 fixed hypotheses,
 elimination on a wrong guess and a 30-build limit.
+
+For Elder Sign v7, export the pinned server and UI JavaScript and plain-text UI
+instructions. Serialize boards, piece types, strings, viewport, the existing
+unit-test examples and the seven authored translations as sorted JSON. The
+repair publishes as v8. The BuildPlay variant uses original rooms, two to four
+investigators and a shared goal of eight signs before ten doom or 30 attempts.
+Fantasy Flight Games documents assigning dice, rerolling and adventure failure
+in the [revised rulebook](https://www.fantasyflightgames.com/ffg_content/Elder%20Sign/support/SL05_ES_Revised_Rulebook.pdf).
 
 Normalize each source file to
 one final newline before applying the corresponding diff with
