@@ -39,7 +39,7 @@ match winner.
 | Quoridor | 2 | `9edbc3e1-03d3-4a05-9861-ad64372bd133` |
 | Yut Nori | 4 | `d6b9ecb6-957f-4d1f-8d50-f999faf91047` |
 | Shatranj | 4 | `69f949b3-80f8-4022-824a-19957dc2cbad` |
-| Tantrix | 2 | `d823dfb0-7629-40f4-8ac2-25e2251a0b89` |
+| Tantrix | 2, 5 | `d823dfb0-7629-40f4-8ac2-25e2251a0b89` |
 | Junqi | 3 | `f39c5a1c-99cd-4e45-abf0-2c396dd18972` |
 | Elder Sign | 4 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
 | Samurai | 3 | `6ab87318-7e51-495c-981e-5de9065fc290` |
@@ -194,6 +194,9 @@ For Blackjack v6 and v7, use the current [Blackjack source](../declarative/card-
 For the v7 diff, extract the named presentation fields, sort JSON keys, and omit
 the synthesized English translation. Extract rules, UI instructions and description as plain text.
 For Through the Desert v6, extract server and UI JavaScript, rules and UI instructions as plain text. Export the named presentation fields, unit tests and seven authoring translations as sorted, two-space-indented UTF-8 JSON.
+For Tantrix v6, extract server and UI JavaScript, UI instructions as plain text,
+and the named presentation fields, unit tests, and seven authored translations
+as sorted JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
