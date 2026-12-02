@@ -17,7 +17,7 @@ HIDDEN_FIXTURES = {"battleship", "catan", "crazy_eights", "go_fish", "quartets",
                    "dos", "catch_the_ten", "mille_bornes",
                    "sergeant_major", "mau_mau", "conquian", "snap", "slapjack",
                    "whist", "scopa", "cartographers",
-                   "lanterntrails", "crownfields", "walledmeadows", "carioca", "threethirteen", "codenames", "love_letter",
+                   "lanterntrails", "crownfields", "walledmeadows", "carioca", "threethirteen", "castlerows", "codenames", "love_letter",
                    "mastermind", "scattergories", "ticket_to_ride_europe",
                    "aurora_stations", "lantern_quay", "beacon_blackout", "tidepool_atlas"}
 
