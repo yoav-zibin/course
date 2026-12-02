@@ -654,6 +654,40 @@ def _capture_table_event(ui, message, frame, move):
     return frame if frame.get("make_move") == move else None
 
 
+def _adventure_event(ui, message, frame, move):
+    """Follow the displayed route, vehicle, and cargo choices."""
+    view = message["view"]
+    if "options" in view and "boats" in view and "action" in move:
+        action = move["action"]
+        plan = json.loads(view["options"][action])
+        plan = plan["play"] if plan["type"] == "start" else plan
+        points = []
+        if plan["type"] == "canoe":
+            matching = []
+            for i, value in enumerate(view["options"]):
+                other = json.loads(value)
+                other = other["play"] if other["type"] == "start" else other
+                if other["type"] == "canoe" and other["boat"] == plan["boat"] and other["to"] == plan["to"]:
+                    matching.append(i)
+            points = [f"niagara_boat_{plan['boat']}", f"niagara_to_{plan['to']}",
+                      *(["niagara_next"] * (matching.index(action) // 11))]
+        points.append(f"niagara_action_{action}")
+    elif "cars" in view and "lane" in move:
+        points = [f"race_card_{move['card']}", f"race_lane_{move['lane']}"]
+    elif "deck_count" in view and "track" in view and "from" in move:
+        points = [f"smuggle_from_{move['from']}",
+                  "smuggle_back" if move["kind"] == "back" else f"smuggle_play_{move['card']}"]
+    else:
+        return None
+    for identifier in points:
+        event = {"type": "tap", "id": identifier}
+        if event not in offered_events(frame["scene"]):
+            return None
+        frame = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                          frame.get("local_state"))
+    return frame if frame.get("make_move") == move else None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -664,6 +698,10 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """
     if isinstance(move, dict):
         view = message["view"]
+        if any(key in view for key in ("boats", "cars", "track")):
+            result = _adventure_event(ui, message, frame, move)
+            if result is not None:
+                return result
         if "foundClues" in view and move.get("action") == "accuse":
             staged = frame
             points = ["deduce_start", *(f"deduce_pick_{move[key]}" for key in ("culprit", "weapon", "motive")),
