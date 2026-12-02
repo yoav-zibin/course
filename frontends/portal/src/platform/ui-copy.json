@@ -908,6 +908,60 @@
     "hi": "मैच छोड़ें",
     "ar": "مغادرة المباراة"
   },
+  "Rematch · {v0} tokens": {
+    "es": "Revancha · {v0} fichas",
+    "fr": "Revanche · {v0} jetons",
+    "de": "Revanche · {v0} Token",
+    "pt": "Revanche · {v0} fichas",
+    "zh": "重赛 · {v0} 代币",
+    "hi": "दोबारा खेलें · {v0} टोकन",
+    "ar": "إعادة المباراة · {v0} رموز"
+  },
+  "Accept rematch": {
+    "es": "Aceptar la revancha",
+    "fr": "Accepter la revanche",
+    "de": "Revanche annehmen",
+    "pt": "Aceitar a revanche",
+    "zh": "接受重赛",
+    "hi": "दोबारा खेलने का अनुरोध स्वीकार करें",
+    "ar": "قبول إعادة المباراة"
+  },
+  "Decline rematch": {
+    "es": "Rechazar la revancha",
+    "fr": "Refuser la revanche",
+    "de": "Revanche ablehnen",
+    "pt": "Recusar a revanche",
+    "zh": "拒绝重赛",
+    "hi": "दोबारा खेलने का अनुरोध ठुकराएँ",
+    "ar": "رفض إعادة المباراة"
+  },
+  "Waiting for rematch confirmation": {
+    "es": "Esperando que se confirme la revancha",
+    "fr": "En attente de confirmation de la revanche",
+    "de": "Revanche wartet auf Bestätigung",
+    "pt": "Aguardando a confirmação da revanche",
+    "zh": "等待确认重赛",
+    "hi": "दोबारा खेलने की पुष्टि का इंतज़ार है",
+    "ar": "بانتظار تأكيد إعادة المباراة"
+  },
+  "The match starts once every original player accepts the stake.": {
+    "es": "La partida empieza cuando todos los jugadores de la partida anterior acepten la apuesta.",
+    "fr": "La partie commence lorsque tous les joueurs de la partie précédente acceptent la mise.",
+    "de": "Die Partie beginnt, sobald alle Spieler der vorherigen Partie den Einsatz akzeptiert haben.",
+    "pt": "A partida começa quando todos os jogadores da partida anterior aceitarem a aposta.",
+    "zh": "上一局的所有玩家都接受赌注后，比赛就会开始。",
+    "hi": "पिछले मैच के सभी खिलाड़ियों के दाँव स्वीकार करने पर मैच शुरू होगा।",
+    "ar": "تبدأ المباراة عندما يقبل جميع لاعبي المباراة السابقة الرهان."
+  },
+  "Rematch declined. Any stakes were returned.": {
+    "es": "Se rechazó la revancha. Se devolvieron las apuestas.",
+    "fr": "La revanche a été refusée. Les mises ont été rendues.",
+    "de": "Die Revanche wurde abgelehnt. Alle Einsätze wurden zurückerstattet.",
+    "pt": "A revanche foi recusada. As apostas foram devolvidas.",
+    "zh": "重赛已被拒绝，已退回所有赌注。",
+    "hi": "दोबारा खेलने का अनुरोध ठुकरा दिया गया। दाँव वापस कर दिए गए।",
+    "ar": "رُفضت إعادة المباراة. أُعيدت جميع الرهانات."
+  },
   "Play again": {
     "es": "Jugar de nuevo",
     "fr": "Rejouer",

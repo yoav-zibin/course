@@ -132,6 +132,33 @@ test('a free rematch starts with both players and the opponent can open it from 
   const joined=await request.get(`/matches/${next.id}`,{headers:headers(bob)});expect((await joined.json()).players.some((player:any)=>player.user_id===bob.id)).toBe(true);
 });
 
+test('opening a paid rematch request leaves the stake untouched until the opponent accepts',async({page,request},info)=>{
+  const wallet=(name:string)=>({id:`paid-${info.project.name}-${info.retry}-${name}`,password:'paid-match-test-wallet'});
+  const alice=wallet('alice'),bob=wallet('bob'),gameId=await createGame(request,uniqueName('Paid rematch'));
+  const original=await request.post('/matches',{headers:headers(bob),data:{game_id:gameId,bet_per_player:1}});
+  expect(original.ok(),await original.text()).toBeTruthy();
+  const match=await original.json();
+  await acceptInvite(request,bob,alice,match.id);
+  for(const [index,cell]of [0,3,1,4,2].entries())await move(request,index%2?bob:alice,match.id,cell,index);
+  const profile=async()=>(await request.get(`/users/${bob.id}`,{headers:headers(bob)})).json();
+  const before=await profile();
+  const response=await request.post(`/matches/${match.id}/rematch`,{headers:headers(alice)});
+  expect(response.ok(),await response.text()).toBeTruthy();
+  const next=await response.json();
+  const entry=(await inbox(request,bob)).items.find((item:any)=>item.event==='rematch_request'&&item.match_id===next.id);
+  expect(entry).toBeTruthy();
+  await loginAs(page,{...before,...bob});await page.goto('/portal#matches');
+  await page.getByRole('button',{name:'Notifications',exact:true}).click();
+  await page.getByTestId(`notification-${entry.id}`).click();
+  await expect(page).toHaveURL(new RegExp(`/invite/match-${next.id}$`));
+  await expect(page.getByText('1 tokens per person',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Decline rematch',exact:true})).toBeVisible();
+  expect((await profile()).token_balance).toBe(before.token_balance);
+  await page.getByRole('button',{name:'Accept rematch',exact:true}).click();
+  await expect(page.getByTestId('game-stage')).toBeVisible();
+  expect((await profile()).token_balance).toBe(before.token_balance-1);
+});
+
 test('the inbox updates automatically, keeps one named opponent update per match, and clears it when opened',async({page,request})=>{
   test.setTimeout(90000);
   const alice=await createUser(request,uniqueName('Moving opponent')),bob=await createUser(request,uniqueName('Inbox player'));
