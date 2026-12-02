@@ -16,7 +16,8 @@ from game_platform.tests.helpers import Api, TEST_GAME_SECRET, login_google_admi
 def test_stats_count_users_games_and_matches(api: Api) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")
     game_id = api.new_game(owner=alice)
-    api.ok("PATCH", f"/games/{game_id}", as_user=alice, json={"name": "Poker 2", "game_addition_request_id_and_secret": TEST_GAME_SECRET})
+    api.ok("PATCH", f"/games/{game_id}", as_user=alice, json={"name": "Poker 2", "all_state_public": True,
+        "game_addition_request_id_and_secret": TEST_GAME_SECRET})
     match_id = api.new_match(owner=alice, game_id=game_id, joiners=[bob], start=True)
     api.move(match_id, as_user=alice, next_turn=1, state={"n": 1})
     api.new_match(owner=bob, game_id=game_id)

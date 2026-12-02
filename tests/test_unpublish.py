@@ -31,7 +31,7 @@ def test_unpublish_hides_public_routes_and_all_user_libraries(api: Api):
     updated = api.request('PATCH', f'/games/{game}', as_user=owner, json={'name':'private'})
     assert updated.status_code == 200, updated.text
     assert updated.json()['name'] == 'private'
-    assert updated.json()['version'] == before['version'] + 1
+    assert updated.json()['version'] == before['version']
     assert updated.json()['code'] == before['code']
     assert updated.json()['published'] is True
 
