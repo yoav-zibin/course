@@ -21,6 +21,15 @@ The patch marks legal moves and check, keeps the previous move visible,
 and shows honour counts and the reason a match ended. The published opening
 jumps, promotion rank and automatic honour rules are retained.
 
+For Hex v6, apply `hex-v5.patch` to the authoring package pinned at v5
+(`23d06957-0e6e-4845-a187-64209e17e6e6`). Extract the UI code as `ui.js`
+and the UI instructions as `ui_instructions.txt`. Serialize the UI's assets,
+boards, piece types, strings and viewport, plus the seven authored translations,
+as sorted, two-space UTF-8 JSON. After applying the patch, base64-encode
+`hex-board.svg` as a `data:image/svg+xml;base64,` URI and put it in
+`assets.hex_board.uri`. The board shows the fixed goals, legal cells, last
+placement and winning chain for the existing 7×7 game with no opening swap.
+
 The [match outcome catalog](match-outcomes.json) records the pinned source and
 terminal result rule for each candidate. `tools/update_game_outcomes.py`
 generates the server-code edit, verifies its version, and submits it through
