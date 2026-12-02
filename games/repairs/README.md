@@ -71,6 +71,7 @@ match winner.
 | Poker | 5 | `52558ab7-e15e-4295-832a-31088ccd2ad1` |
 | Poker | 6 | `52558ab7-e15e-4295-832a-31088ccd2ad1` |
 | Kismet | 4 | `75023fd2-244e-4386-bab7-ed69a743e660` |
+| Whist | 7 | `495cfc33-148a-4ffd-98e7-14b0a494bc52` |
 | Hearts | 5 | `c5ef8730-9876-4874-8a4d-0cf4065d5a9c` |
 | Call Bridge | 5, 7 | `9bfbf1d3-1138-44e6-a937-7bf7dc281bbf` |
 | Hong Kong Mahjong | 7, 8, 9 | `db333716-cdc9-442f-aa4d-6e2f3899ffbd` |
@@ -628,3 +629,16 @@ penalties on the table, explains legal play, and reports tied low scores as a
 draw to the Portal.
 [Bicycle Cards rules](https://bicyclecards.com/how-to-play/hearts)
 [Pagat rules and variants](https://www.pagat.com/reverse/hearts.html)
+
+
+For Whist v7, export the pinned server and UI JavaScript and plain-text UI
+instructions. Serialize the assets, boards, piece types, strings, viewport,
+approved examples and schemas (`unit_tests.json`), and seven authored
+translations as sorted, two-space-indented UTF-8 JSON. Apply
+`whist-v7.patch` to build v8. Remove the optional assets field when its
+patched value is `null`. BuildPlay plays one thirteen-trick hand with
+opposite-seat partners and a majority-of-tricks finish. The repair shows
+the turned trump in the opening trick, highlights legal cards, and reports
+each completed trick and the final partnership totals.
+[Bicycle Cards](https://bicyclecards.com/how-to-play/whist) and
+[Pagat](https://www.pagat.com/whist/whist.html) document the deal and trick play.
