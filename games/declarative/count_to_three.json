@@ -17,8 +17,8 @@
   },
   "images": [
     {
-      "caption": "Cover",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 90\"><circle cx=\"80\" cy=\"45\" r=\"30\"/></svg>"
+      "caption": "Distinct piles of counters show the take-away mechanic.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\"><defs><radialGradient id=\"light\"><stop stop-color=\"#623f44\"/><stop offset=\"1\" stop-color=\"#302832\"/></radialGradient><linearGradient id=\"glint\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff\" stop-opacity=\".15\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"800\" height=\"450\" rx=\"0\" fill=\"url(#light)\"/><ellipse cx=\"400\" cy=\"367\" rx=\"285\" ry=\"37\" fill=\"#080d1b\" opacity=\"0.24\"/><path d=\"M27 86V26H87M713 26H773V86M27 364V424H87M713 424H773V364\" fill=\"none\" stroke=\"#e7a1ad\" stroke-width=\"2\" opacity=\"0.31\"/><path d=\"M49 351Q229 95 400 71T751 104M53 366Q239 117 400 91T746 125\" fill=\"none\" stroke=\"#e7a1ad\" stroke-width=\"1.50\" opacity=\"0.16\"/><polygon points=\"245.0,172.0 258.3,201.7 290.7,205.2 266.5,227.0 273.2,258.8 245.0,242.6 216.8,258.8 223.5,227.0 199.3,205.2 231.7,201.7\" fill=\"#e7a1ad\"/><polygon points=\"400.0,172.0 413.3,201.7 445.7,205.2 421.5,227.0 428.2,258.8 400.0,242.6 371.8,258.8 378.5,227.0 354.3,205.2 386.7,201.7\" fill=\"#fbd59f\"/><polygon points=\"555.0,172.0 568.3,201.7 600.7,205.2 576.5,227.0 583.2,258.8 555.0,242.6 526.8,258.8 533.5,227.0 509.3,205.2 541.7,201.7\" fill=\"#a4cfd1\"/></svg>"
     },
     {
       "caption": "Before: Alice",
