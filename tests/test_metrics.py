@@ -10,6 +10,7 @@ from game_platform.metrics import (
     LATENCY_BOUNDS_SECONDS,
     LATENCY_METRIC_TYPE,
     METRIC_TYPE,
+    USERS_METRIC_TYPE,
     ApiCallCounter,
     ApiCallMetricsMiddleware,
     ApiMetricsReporter,
@@ -28,6 +29,22 @@ def test_counter_aggregates_by_function_and_status() -> None:
         ("get_user", 404): 1,
         ("create_match", 201): 1,
     }
+
+
+def test_user_window_counts_each_user_once_across_routes_and_expires_errors() -> None:
+    now = [1000.0]
+    counter = ApiCallCounter(clock=lambda: now[0])
+    for _ in range(300):
+        counter.record("notifications", 401, user_id="one")
+        counter.record("matches", 401, user_id="one")
+    counter.record("matches", 200, user_id="two")
+    counter.record("health", 400, user_id="probe")
+    counter.record("matches", 401)
+    assert counter.user_window_snapshot() == {"active": 2, "with_4xx": 1}
+    now[0] += 300
+    counter.record("matches", 200, user_id="one")
+    now[0] += 301
+    assert counter.user_window_snapshot() == {"active": 1, "with_4xx": 0}
 
 
 def test_counter_buckets_latencies_by_function() -> None:
@@ -100,6 +117,23 @@ def test_middleware_counts_the_platforms_own_handlers() -> None:
     assert counter.snapshot() == {("health", 200): 1}
 
 
+def test_failed_session_retries_count_once_by_claimed_user_id() -> None:
+    from game_platform.api import create_app
+
+    counter = ApiCallCounter()
+    app = create_app()
+    app.add_middleware(ApiCallMetricsMiddleware, counter=counter)
+    client = TestClient(app)
+    headers = {
+        "X-User-Id": "8b08f8ba-9cae-41df-b515-d04097248950",
+        "X-User-Password": "invalid-test-password",
+    }
+    for _ in range(3):
+        assert client.get("/users/me/notifications", headers=headers).status_code == 401
+    assert client.get("/users/me/notifications").status_code == 401
+    assert counter.user_window_snapshot() == {"active": 1, "with_4xx": 1}
+
+
 class _FakeMonitoringClient:
     def __init__(self) -> None:
         self.writes: list[list] = []
@@ -123,7 +157,8 @@ def test_flush_writes_cumulative_series_with_function_and_code_labels() -> None:
     counter.record("create_match", 404)
     reporter, client = _reporter_with(counter)
     reporter.flush()
-    (write,) = client.writes
+    write, users = client.writes
+    assert {s.metric.type for s in users} == {USERS_METRIC_TYPE}
     by_labels = {
         (s.metric.labels["function_name"], s.metric.labels["response_code"]): s
         for s in write
@@ -144,7 +179,7 @@ def test_flush_writes_latency_distribution_series() -> None:
     counter.record("create_match", 404)  # counted but never timed: no series
     reporter, client = _reporter_with(counter)
     reporter.flush()
-    counts_write, latency_write = client.writes
+    counts_write, latency_write, _ = client.writes
     assert {s.metric.type for s in counts_write} == {METRIC_TYPE}
     (series,) = latency_write
     assert series.metric.type == LATENCY_METRIC_TYPE
@@ -165,7 +200,21 @@ def test_flush_chunks_writes_at_200_series() -> None:
         counter.record(f"handler_{index}", 200)
     reporter, client = _reporter_with(counter)
     reporter.flush()
-    assert [len(write) for write in client.writes] == [200, 50]
+    assert [len(write) for write in client.writes] == [200, 50, 2]
+
+
+def test_flush_reports_only_aggregate_user_window_counts() -> None:
+    counter = ApiCallCounter()
+    counter.record("get_user", 401, user_id="one")
+    counter.record("get_user", 200, user_id="two")
+    reporter, client = _reporter_with(counter)
+    reporter.flush()
+    series = client.writes[-1]
+    assert all(set(s.metric.labels) == {"population"} for s in series)
+    assert {s.metric.labels["population"]: s.points[0].value.int64_value for s in series} == {
+        "active": 2,
+        "with_4xx": 1,
+    }
 
 
 def test_flush_with_no_calls_writes_nothing() -> None:

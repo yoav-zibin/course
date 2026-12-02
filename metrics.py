@@ -24,6 +24,7 @@ import bisect
 import logging
 import threading
 import time
+import uuid
 from collections import Counter
 from dataclasses import dataclass
 from typing import Any
@@ -32,6 +33,9 @@ logger = logging.getLogger(__name__)
 
 METRIC_TYPE = "custom.googleapis.com/game_platform/api_calls"
 LATENCY_METRIC_TYPE = "custom.googleapis.com/game_platform/api_call_latency"
+USERS_METRIC_TYPE = "custom.googleapis.com/game_platform/api_users_10m"
+USER_WINDOW_SECONDS = 600
+MAX_TRACKED_USERS = 50_000
 # Bucket bounds (seconds) for the latency distribution: fine-grained where
 # calls normally land, with 1.0 as an explicit edge so the share of calls
 # over the one-second goal is readable straight from the distribution.
@@ -86,15 +90,18 @@ class ApiCallCounter:
     """Thread-safe cumulative counts of API calls by (function, status),
     plus a cumulative latency distribution per function."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, clock=time.monotonic) -> None:
         self._lock = threading.Lock()
         self._counts: Counter[tuple[str, int]] = Counter()
         self._latency: dict[str, _LatencyAccumulator] = {}
+        self._users: dict[str, tuple[float, float | None]] = {}
+        self._clock = clock
         # All series of a cumulative metric share this start time.
         self.started_at = time.time()
 
     def record(
-        self, function_name: str, status: int, *, duration_seconds: float | None = None
+        self, function_name: str, status: int, *, duration_seconds: float | None = None,
+        user_id: str | None = None,
     ) -> None:
         with self._lock:
             self._counts[(function_name, status)] += 1
@@ -102,6 +109,25 @@ class ApiCallCounter:
                 self._latency.setdefault(function_name, _LatencyAccumulator()).add(
                     duration_seconds
                 )
+            if user_id and function_name != "health":
+                previous = self._users.get(user_id)
+                if previous is not None or len(self._users) < MAX_TRACKED_USERS:
+                    now = self._clock()
+                    error_at = now if 400 <= status < 500 else previous[1] if previous else None
+                    self._users[user_id] = (now, error_at)
+
+    def user_window_snapshot(self) -> dict[str, int]:
+        """One vote per user for activity and one for any 4xx in the last ten minutes."""
+        with self._lock:
+            cutoff = self._clock() - USER_WINDOW_SECONDS
+            self._users = {
+                user_id: times for user_id, times in self._users.items() if times[0] > cutoff
+            }
+            return {
+                "active": len(self._users),
+                "with_4xx": sum(error_at is not None and error_at > cutoff
+                                for _, error_at in self._users.values()),
+            }
 
     def snapshot(self) -> dict[tuple[str, int], int]:
         with self._lock:
@@ -126,6 +152,22 @@ def function_name_for_scope(scope: dict[str, Any]) -> str | None:
     if not getattr(endpoint, "__module__", "").startswith("game_platform."):
         return None
     return getattr(endpoint, "__name__", None)
+
+
+def _user_id_for_scope(scope: dict[str, Any], status: int) -> str | None:
+    authenticated = scope.get("state", {}).get("metrics_user_id")
+    if authenticated:
+        return authenticated
+    if 400 <= status < 500:
+        # An expired or deleted session can still identify its claimed account.
+        # Count only UUID-shaped claims and never publish IDs as metric labels.
+        for key, value in scope.get("headers", ()):
+            if key == b"x-user-id" and len(value) == 36:
+                try:
+                    return str(uuid.UUID(value.decode("ascii")))
+                except ValueError:
+                    break
+    return None
 
 
 class ApiCallMetricsMiddleware:
@@ -157,6 +199,7 @@ class ApiCallMetricsMiddleware:
                     name,
                     status or 500,
                     duration_seconds=time.perf_counter() - started,
+                    user_id=_user_id_for_scope(scope, status or 500),
                 )
 
 
@@ -264,6 +307,18 @@ class ApiMetricsReporter:
                 ),
                 display_name="Game platform API call latency",
             ),
+            metric_pb2.MetricDescriptor(
+                type=USERS_METRIC_TYPE,
+                labels=[label_pb2.LabelDescriptor(
+                    key="population",
+                    description="Active users or users with at least one client error",
+                )],
+                metric_kind=metric_pb2.MetricDescriptor.MetricKind.GAUGE,
+                value_type=metric_pb2.MetricDescriptor.ValueType.INT64,
+                unit="1",
+                description="Distinct API user IDs in the preceding ten minutes",
+                display_name="Game platform API users over 10 minutes",
+            ),
         ]
         for descriptor in descriptors:
             try:
@@ -354,6 +409,19 @@ class ApiMetricsReporter:
                 )
             )
         self._write(latency_series)
+        self._write([
+            monitoring_v3.TimeSeries(
+                metric=metric_pb2.Metric(type=USERS_METRIC_TYPE, labels={"population": population}),
+                resource=resource,
+                metric_kind=metric_pb2.MetricDescriptor.MetricKind.GAUGE,
+                value_type=metric_pb2.MetricDescriptor.ValueType.INT64,
+                points=[monitoring_v3.Point(
+                    interval=monitoring_v3.TimeInterval(end_time=end),
+                    value=monitoring_v3.TypedValue(int64_value=value),
+                )],
+            )
+            for population, value in self.counter.user_window_snapshot().items()
+        ])
 
     def _write(self, series: list) -> None:
         for offset in range(0, len(series), _MAX_SERIES_PER_WRITE):

@@ -131,18 +131,22 @@ Platform = Annotated[GamePlatform, Depends(_get_platform)]
 
 def _get_authenticated_user(
     platform: Platform,
+    request: Request,
     x_user_id: Annotated[str | None, Header()] = None,
     x_user_password: Annotated[str | None, Header()] = None,
 ) -> User:
-    return platform.authenticate(user_id=x_user_id, password=x_user_password)
+    user = platform.authenticate(user_id=x_user_id, password=x_user_password)
+    request.state.metrics_user_id = user.id
+    return user
 
 
 def _get_caller_id(
     platform: Platform,
+    request: Request,
     x_user_id: Annotated[str | None, Header()] = None,
     x_user_password: Annotated[str | None, Header()] = None,
 ) -> str:
-    return _get_authenticated_user(platform, x_user_id, x_user_password).id
+    return _get_authenticated_user(platform, request, x_user_id, x_user_password).id
 
 
 CallerId = Annotated[str, Depends(_get_caller_id)]
@@ -150,6 +154,7 @@ CallerId = Annotated[str, Depends(_get_caller_id)]
 
 def _get_caller_id_or_none(
     platform: Platform,
+    request: Request,
     x_user_id: Annotated[str | None, Header()] = None,
     x_user_password: Annotated[str | None, Header()] = None,
 ) -> str | None:
@@ -157,7 +162,7 @@ def _get_caller_id_or_none(
     an authenticated call links the new credential to that account (merging another
     account that already holds it); an anonymous call logs in or signs up."""
     try:
-        return platform.authenticate(user_id=x_user_id, password=x_user_password).id
+        return _get_authenticated_user(platform, request, x_user_id, x_user_password).id
     except AccountDeletionInProgressError:
         raise
     except UnauthorizedError:
