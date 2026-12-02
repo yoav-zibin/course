@@ -100,6 +100,7 @@ match winner.
 | Crownfields | 3 | `3aa17272-bb44-48a2-8396-f59b3fe66304` |
 | Crazy Eights | 4 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
 | Dots and Boxes | 6 | `ee37f000-e93c-4454-ae5b-32bc0d215ab0` |
+| Aggravation | 6 | `51ac3ade-c79d-4e17-a57e-1d087c50453f` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
