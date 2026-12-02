@@ -141,6 +141,7 @@ match winner.
 | Old Maid | 3, 4 | `22c1e198-40dc-414f-b51c-054809ccad52` |
 | Elder Sign | 6, 7, 9 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
 | Joking Hazard | 5 | `6c3f56da-2fb8-4f5c-925b-8f71131d5454` |
+| What Do You Meme? | 4 | `1a265560-3e73-4efb-ad9b-c6e2e6ed48f7` |
 | Mia | 7 | `3903561a-7257-4d5a-8786-a547dcb420ee` |
 | Guess Who | 11 | `3edeeff4-d411-4ed6-b6f3-4f38ae235492` |
 | Crazy Eights | 5, 6, 7 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
@@ -428,6 +429,16 @@ three- or four-player original text-panel edition with five-card hands, a
 prewritten two-panel setup, a rotating judge and a five-point goal. Compare
 [Explosm's round rules](https://rules.dized.com/game/-fNFrVjSTYayA5YRw9ua3g/2LqaKZIdTiGitP4xd1b9mA/playing-a-round)
 and [FAQ](https://rules.dized.com/game/-fNFrVjSTYayA5YRw9ua3g/faq).
+
+For What Do You Meme? v4, extract the server and UI JavaScript and plain-text
+UI instructions. Serialize the named presentation fields, approved examples
+and schemas, and seven authored translations as sorted JSON. Omit the
+presentation's assets and motion fields when the patched values are `null`.
+The repair publishes as v5. BuildPlay uses original text scenes and captions,
+three or four seats, five-card hands and a five-point goal. The
+[Relatable rules](https://relatable.com/products/what-do-you-meme-core-game)
+and [core instruction sheet](https://www.gameon.cafe/Pdf/GameInstructions/What%20do%20You%20Meme_EN.pdf)
+describe anonymous caption submission, judge rotation and round scoring.
 
 For Mia v7, export the pinned server and UI JavaScript, rules and UI
 instructions as plain text. Serialize the assets, boards, piece types,
