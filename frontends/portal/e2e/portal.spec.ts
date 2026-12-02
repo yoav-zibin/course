@@ -242,9 +242,16 @@ test('the first play-mode tap works while an uncached game is downloading',async
 test('browser Back from a local match restores its game detail screen and play controls',async({page,request})=>{
   const created=await game(request,uniqueName('History game'));await page.goto(`/portal#game=${created.id}`);
   await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).click();await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
-  await expect(page).toHaveURL(/#match=local-/);await page.goBack();
+  await expect(page).toHaveURL(/#match=local-/);const matchUrl=page.url();await page.goBack();
   await expect(page).toHaveURL(new RegExp(`#game=${created.id}$`));await expect(page.getByRole('heading',{name:created.name,exact:true})).toBeVisible();
   await expect(page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true})).toBeVisible();
+  await page.goto('/portal');
+  await expect(page.getByTestId('game-stage')).toHaveCount(0);
+  await page.goto(matchUrl);
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/portal$/);
+  await expect(page.getByTestId('game-stage')).toHaveCount(0);
 });
 
 test('full localized instructions remain available between public turns, at game end and read-only replay',async({page,request})=>{

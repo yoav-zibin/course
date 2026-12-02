@@ -20,7 +20,7 @@ if(!html.includes('<head>')||!html.includes('<script data-portal-entry ')){
   throw new Error('Web export must include a head and a marked startup script');
 }
 html=html.replace('<head>','<head><script>'+startup+'</script>');
-html=html.replace('</head>','<meta name="theme-color" content="#10141f"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/static/app/manifest.webmanifest"><link rel="apple-touch-icon" href="/static/portal-icon-180.png"></head>');
+html=html.replace('</head>','<meta name="theme-color" content="#10141f"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/static/app/manifest.webmanifest"><link rel="apple-touch-icon" href="/static/portal-icon-180.png"><style>html,body,body *{scrollbar-color:#526577 #10141f}</style></head>');
 writeFileSync(path.join(out,'index.html'),html);
 const scripts=[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(match=>match[1]);
 const styles=[...html.matchAll(/<link[^>]+href="([^"]+\.css[^\"]*)"/g)].map(match=>match[1]);

@@ -223,8 +223,9 @@ export function Matches() {
     <LocalMatchCarousels/>
     {!p.account&&<Button onPress={openAccount}>{t('ui.auth.log_in','Log in to see your matches')}</Button>}
 
-    {multiplayer.length>0&&<Title small>{copyText('Multiplayer')}</Title>}
-    {groups.map(group=><View key={group.id} style={{gap:12}}><Title small>{group.title} · {group.matches.length}</Title>{group.matches.length?<MatchCarousel matches={group.matches} testID={`multiplayer-${group.id}-carousel`}/>:<Empty>{copyText("No matches here yet.")}</Empty>}</View>)}
+    {p.account&&<Title small>{copyText('Multiplayer')}</Title>}
+    {multiplayer.length>0?groups.map(group=><View key={group.id} style={{gap:12}}><Title small>{group.title} · {group.matches.length}</Title>{group.matches.length?<MatchCarousel matches={group.matches} testID={`multiplayer-${group.id}-carousel`}/>:<Empty>{copyText("No matches here yet.")}</Empty>}</View>)
+      :p.account?<Empty>{copyText("No multiplayer matches yet.")}</Empty>:null}
     {p.cursors.myMatches&&<Button secondary onPress={()=>run(()=>p.actions.loadMore('myMatches'))}>{copyText("Load more matches")}</Button>}
     <PreservedAppData/>
   </>;

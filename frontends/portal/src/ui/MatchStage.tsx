@@ -1,7 +1,6 @@
 import {copyText} from '../platform/i18n';
 import React,{useEffect,useRef,useState,type ReactNode} from 'react';
 import {Image,Platform,Text,View,useWindowDimensions} from 'react-native';
-import * as Clipboard from 'expo-clipboard';
 import {shareInvite} from '../platform/share';
 import {matchInviteUrl} from '../core/links';
 import {performInviteShare,type InviteShareChannel} from '../core/invite-sharing';
@@ -84,7 +83,6 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
   const inviteUrl=!singlePlayer&&waiting&&!match.cloud_pending&&!awaitingRematch&&match.invite_code?matchInviteUrl(match.invite_code,p.baseUrl):null;
   const recordShare=(channel:InviteShareChannel)=>p.account&&currentSharingScope.current===sharingScope?p.actions.recordInviteShare(match.id,channel):Promise.resolve();
   const shareMatch=()=>run(async()=>{if(inviteUrl&&await performInviteShare('share_link',()=>shareInvite(inviteUrl),recordShare)==='copied')notify(copyText('Invite link copied.'));});
-  const copyCode=()=>run(async()=>{await performInviteShare('copy_code',async()=>{await Clipboard.setStringAsync(match.invite_code!);return 'copied';},recordShare);notify(copyText('Invite code copied.'));});
   const submit=async(move:any)=>{if(local)await p.actions.practiceMove(move,{waitForSave:false});else await p.actions.submitMove(move);};
   const playAgain=()=>run(async()=>{
     if(rematchInFlight.current)return;
@@ -131,7 +129,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
         {playAgainButton}
       </Row>
     </Card>}
-    {inviteUrl&&<Card><Title small>{copyText('Invite friends')}</Title>{match.invite_code&&<Copy selectable style={{fontSize:28,fontWeight:'700',letterSpacing:4,direction:'ltr'}}>{match.invite_code}</Copy>}<Copy selectable style={{direction:'ltr'}}>{inviteUrl}</Copy><Row>{match.invite_code&&<Button secondary onPress={copyCode}>{copyText('Copy code')}</Button>}<Button onPress={shareMatch}>{copyText('Share link')}</Button></Row><Copy small muted>{copyText('Friends who open this link join an available seat or watch the match.')}</Copy></Card>}
+    {inviteUrl&&<Card><Title small>{copyText('Invite friends')}</Title><Copy selectable style={{direction:'ltr'}}>{inviteUrl}</Copy><Row><Button onPress={shareMatch}>{copyText('Share link')}</Button></Row><Copy small muted>{copyText('Friends who open this link join an available seat or watch the match.')}</Copy></Card>}
     {hasInstructions&&<Row><View style={{flex:1}}/><Button compact secondary onPress={()=>setHelp(true)}>{t('ui.game.rules','How to play')}</Button></Row>}
     </View>;
   if(declined)return <Card><Title>{gameTitle}</Title><Notice>{copyText('Rematch declined. Any stakes were returned.')}</Notice>

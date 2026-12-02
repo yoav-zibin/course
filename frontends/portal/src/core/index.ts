@@ -521,7 +521,7 @@ export class PortalStore {
       const carousels = cachedCarousels(snapshot.responses, !!account);
       this.categoryCarousels = carousels.gameCategories.length > 0;
       this.patch({ games: savedList(snapshot.responses['/games']), myMatches: savedList<Match>(snapshot.responses['/matches']).filter(match=>!hidden.has(match.id)), savedGames: savedList(snapshot.responses['/users/me/saved-games']), authConfig:snapshot.responses['/auth/config']||{}, ...carousels });
-      if (!initialMatchId && snapshot.selectedId && !removedSavedMatch(snapshot,snapshot.selectedId)) {
+      if (!initialMatchId && (openMatchLink || !initialUrl) && snapshot.selectedId && !removedSavedMatch(snapshot,snapshot.selectedId)) {
         const match = snapshot.local[snapshot.selectedId] || snapshot.responses[`/matches/${snapshot.selectedId}`];
         if (match) {
           const token=this.selection,guard=this.capture();

@@ -37,9 +37,8 @@ export function playerLink(raw: string, baseUrl: string): PlayerLink | null {
   }
   const screen = url.hash.slice(1);
   if (['games', 'matches', 'local'].includes(screen)) return {kind: 'screen', id: screen as 'games' | 'matches' | 'local'};
-  // Retired Portal destinations return to the catalog. An empty fragment
-  // leaves cold-start restoration of a saved match undisturbed.
-  return screen ? {kind: 'screen', id: 'games'} : null;
+  // A bare web Portal address and retired destinations open the catalog.
+  return screen || url.protocol !== 'buildplay:' ? {kind: 'screen', id: 'games'} : null;
 }
 
 export function matchInvitePath(code: string): string | null {
