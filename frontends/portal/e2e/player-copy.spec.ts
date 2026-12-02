@@ -57,8 +57,8 @@ test('legacy title tags stay hidden for cached pinned matches after the catalog 
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
   await expect.poll(()=>cachedName(page,gameId,1)).toEqual({id:gameId,version:1,name:rawName});
 
-  // Only a disposable fixture is renamed through the required PATCH contract.
-  const updated=await request.patch(`/games/${gameId}`,{data:{name,game_addition_request_id_and_secret:E2E_ADMIN_CREDENTIALS.password}});
+  // A visibility change creates a later package while the older match stays pinned.
+  const updated=await request.patch(`/games/${gameId}`,{data:{name,all_state_public:!original.all_state_public,game_addition_request_id_and_secret:E2E_ADMIN_CREDENTIALS.password}});
   expect(updated.status(),await updated.text()).toBe(200);expect((await updated.json()).version).toBe(2);
   await page.route(`**/games/${gameId}/versions/1`,route=>route.abort());
   await page.reload();

@@ -15,8 +15,8 @@ async function cachedPackageIdentity(page:Page,gameId:string,version:number){
   },{gameId,version});
 }
 
-async function updateDescription(request:APIRequestContext,gameId:string,description:string){
-  const data={description,game_addition_request_id_and_secret:E2E_ADMIN_CREDENTIALS.password};
+async function updatePackage(request:APIRequestContext,gameId:string,description:string,allStatePublic:boolean){
+  const data={description,all_state_public:allStatePublic,game_addition_request_id_and_secret:E2E_ADMIN_CREDENTIALS.password};
   let response=await request.patch(`/games/${gameId}`,{data});
   for(let attempt=0;response.status()===429&&attempt<10;attempt++){
     await new Promise(resolve=>setTimeout(resolve,1000));response=await request.patch(`/games/${gameId}`,{data});
@@ -52,8 +52,8 @@ test('player screens hide game revisions while saved matches retain their exact 
   }
   await expect.poll(()=>cachedPackageIdentity(page,gameId,1)).toEqual({id:gameId,version:1});
 
-  // A later catalog revision must not change the older match's saved package.
-  expect((await updateDescription(request,gameId,'Updated catalog wording for a later release.')).version).toBe(2);
+  // State visibility changes the playable package; wording alone keeps its version.
+  expect((await updatePackage(request,gameId,'Updated catalog wording for a later release.',!game.all_state_public)).version).toBe(2);
   await page.goto(`/portal#match=${match.id}`);
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();await ensureMatchMenuOpen(page);
   await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
