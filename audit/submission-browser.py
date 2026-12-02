@@ -4,6 +4,7 @@ import base64
 import hashlib
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -81,8 +82,18 @@ def browser_report(candidate, *, vm=False):
             env.update(CI="1", CHAOS_VM="1")
             command = [str(REPO / "node_modules/.bin/playwright"),
                        "test", "-c", "playwright.chaos.config.ts", "--workers=1"]
-        subprocess.run(command, cwd=REPO, env=env, timeout=1140 if vm else 480,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        with subprocess.Popen(command, cwd=REPO, env=env, start_new_session=True,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as process:
+            try:
+                process.wait(timeout=1140 if vm else 480)
+            except subprocess.TimeoutExpired:
+                # Chromium and the disposable web server can outlive the npm process.
+                # Stop the entire candidate before another tries to use the same port.
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                raise
         runs = []
         replays = []
         offline_startups = 0
