@@ -61,7 +61,7 @@ match winner.
 | Kismet | 4 | `75023fd2-244e-4386-bab7-ed69a743e660` |
 | Call Bridge | 5 | `9bfbf1d3-1138-44e6-a937-7bf7dc281bbf` |
 | Hong Kong Mahjong | 7, 8, 9 | `db333716-cdc9-442f-aa4d-6e2f3899ffbd` |
-| Riichi Mahjong | 5, 7 | `e370e114-3822-4aa3-b760-f84b89f651f5` |
+| Riichi Mahjong | 5, 7, 8 | `e370e114-3822-4aa3-b760-f84b89f651f5` |
 | Azul | 1 | `881012c7-c713-4dba-a617-0f7d9b82a48f` |
 | Boggle | 2 | `7ef83fe8-54d9-4e5b-aedc-3a22ea3a7bae` |
 | Catan | 5 | `eef4cdd2-ab5a-4e00-a3c9-9e801e7239c9` |
