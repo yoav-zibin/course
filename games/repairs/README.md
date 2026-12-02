@@ -1072,3 +1072,20 @@ elimination when a seat has no legal move, and the 24-turn material result.
 For v7, apply `four-player-chess-v6.patch` to `ui.js` from pinned v6.
 It explicitly marks decorative squares as having no actions, so the renderer
 only exposes legal pieces and destinations as interactive.
+
+For Shatar v6 (`a80478f8-b0be-4a4a-96aa-fbb5a3427c4c`), export the pinned
+authoring package. Extract `server.js`, `ui.js` (the package's `ui_code`),
+and `ui_instructions.txt` as text. Serialize the boards, motion, piece types,
+strings, viewport, public-state flag, approved examples and schemas
+(`unit_tests.json`), and seven authored translations as sorted two-space
+UTF-8 JSON. End each file with a newline and apply `shatar-v6.patch`
+with `patch -p1` to build v7.
+
+The public board opens directly in pass-and-play. It shows the active side,
+legal moves and captures, checked kings, the last move and the result.
+Authoritative rules validate the exact move shape and report wins and draws
+for zero-token matches as well as staked matches. BuildPlay's simplified
+Shatar allows optional initial d- and e-file pawn double steps, promotes pawns
+to bers, and draws after mori mate, stalemate or 160 plies.
+[AncientChess rules](https://ancientchess.com/page/play-shatar.htm) ·
+[Historical Chess Variants](https://www.chessvariants.org/historic.dir/HistoricalChessVariants.pdf#page=9)
