@@ -1,6 +1,6 @@
 {
   "name": "Spit",
-  "description": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
+  "description": "Build runs of up to three cards and empty your cards before your rival.",
   "language": "en",
   "allowed_player_counts": [
     2
@@ -9,7 +9,7 @@
   "allows_leave_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
+  "rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.",
   "ui_instructions": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
   "unit_tests": {
     "cases": [
@@ -104,7 +104,7 @@
               ]
             ]
           ],
-          "seat": 1,
+          "seat": 0,
           "stocks": [
             [
               24,
@@ -132,13 +132,14 @@
             ]
           ],
           "turns": 1,
-          "winners": []
+          "winners": [],
+          "run": 1
         },
         "expected_turn": [
-          "u2"
+          "u1"
         ],
         "expected_view_of_mover": {
-          "seat": 1,
+          "seat": 0,
           "winners": [],
           "counts": [
             14,
@@ -155,10 +156,19 @@
             7,
             46
           ],
-          "choices": []
+          "choices": [
+            {
+              "from": 1,
+              "to": 0
+            },
+            {
+              "from": 1,
+              "to": 1
+            }
+          ]
         },
         "expected_view_of_other": {
-          "seat": 1,
+          "seat": 0,
           "winners": [],
           "counts": [
             14,
@@ -168,19 +178,8 @@
             44,
             3
           ],
-          "row": [
-            12,
-            38,
-            35,
-            19,
-            48
-          ],
-          "choices": [
-            {
-              "from": 3,
-              "to": 0
-            }
-          ]
+          "row": [],
+          "choices": []
         },
         "images": [
           {
@@ -206,7 +205,7 @@
           "to": 0
         },
         "name": "initial move",
-        "other_player_id": "u2",
+        "other_player_id": null,
         "player_id": "u1",
         "state": {
           "center": [
@@ -302,7 +301,8 @@
             ]
           ],
           "turns": 0,
-          "winners": []
+          "winners": [],
+          "run": 0
         },
         "view_of_mover": {
           "seat": 0,
@@ -340,13 +340,7 @@
             30,
             3
           ],
-          "row": [
-            12,
-            38,
-            35,
-            19,
-            48
-          ],
+          "row": [],
           "choices": []
         }
       },
@@ -447,7 +441,7 @@
               ]
             ]
           ],
-          "seat": 1,
+          "seat": 0,
           "stocks": [
             [
               24,
@@ -465,13 +459,14 @@
             ]
           ],
           "turns": 31,
-          "winners": []
+          "winners": [],
+          "run": 2
         },
         "expected_turn": [
-          "u2"
+          "u1"
         ],
         "expected_view_of_mover": {
-          "seat": 1,
+          "seat": 0,
           "winners": [],
           "counts": [
             5,
@@ -488,10 +483,15 @@
             34,
             28
           ],
-          "choices": []
+          "choices": [
+            {
+              "from": 4,
+              "to": 0
+            }
+          ]
         },
         "expected_view_of_other": {
-          "seat": 1,
+          "seat": 0,
           "winners": [],
           "counts": [
             5,
@@ -501,23 +501,8 @@
             14,
             50
           ],
-          "row": [
-            -1,
-            27,
-            5,
-            15,
-            2
-          ],
-          "choices": [
-            {
-              "from": 3,
-              "to": 0
-            },
-            {
-              "from": 4,
-              "to": 0
-            }
-          ]
+          "row": [],
+          "choices": []
         },
         "images": [
           {
@@ -543,7 +528,7 @@
           "to": 0
         },
         "name": "intermediate move",
-        "other_player_id": "u2",
+        "other_player_id": null,
         "player_id": "u1",
         "state": {
           "center": [
@@ -635,7 +620,8 @@
             ]
           ],
           "turns": 30,
-          "winners": []
+          "winners": [],
+          "run": 1
         },
         "view_of_mover": {
           "seat": 0,
@@ -673,13 +659,7 @@
             26,
             50
           ],
-          "row": [
-            -1,
-            27,
-            5,
-            15,
-            2
-          ],
+          "row": [],
           "choices": []
         }
       },
@@ -799,7 +779,8 @@
           "winners": [
             0,
             1
-          ]
+          ],
+          "run": 0
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -839,13 +820,7 @@
             24,
             49
           ],
-          "row": [
-            -1,
-            -1,
-            -1,
-            6,
-            -1
-          ],
+          "row": [],
           "choices": []
         },
         "images": [
@@ -871,7 +846,7 @@
           "pass": true
         },
         "name": "terminal move",
-        "other_player_id": "u1",
+        "other_player_id": null,
         "player_id": "u2",
         "state": {
           "center": [
@@ -957,7 +932,8 @@
             []
           ],
           "turns": 59,
-          "winners": []
+          "winners": [],
+          "run": 1
         },
         "view_of_mover": {
           "seat": 1,
@@ -994,13 +970,7 @@
             24,
             49
           ],
-          "row": [
-            -1,
-            -1,
-            -1,
-            6,
-            -1
-          ],
+          "row": [],
           "choices": []
         },
         "expected_outcome": {
@@ -1111,6 +1081,11 @@
           },
           "maxItems": 2,
           "type": "array"
+        },
+        "run": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
         }
       },
       "required": [
@@ -1120,7 +1095,8 @@
         "stocks",
         "center",
         "passed",
-        "turns"
+        "turns",
+        "run"
       ],
       "type": "object"
     },
@@ -1221,8 +1197,8 @@
     }
   },
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.</p>",
-    "text": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops."
+    "text": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.",
+    "html": "<html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><p>Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.</p></body></html>"
   },
   "images": [
     {
@@ -1242,15 +1218,15 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
     }
   ],
-  "server_code": "const top=p=>p[p.length-1];\nconst adjacent=(a,b)=>Number.isInteger(b)&&[1,12].includes(Math.abs(a%13-b%13));\nfunction legal(s){\n const moves=[];\n s.rows[s.seat].forEach((p,from)=>{if(p.length)s.center.forEach((q,to)=>{if(adjacent(top(p),top(q)))moves.push({from,to});});});\n return moves.length?moves:[{pass:true}];\n}\nfunction setup(cards){\n let offset=0;\n const rows=Array.from({length:5},(_,i)=>{const row=cards.slice(offset,offset+i+1);offset+=i+1;return row;});\n return {rows,stock:cards.slice(offset)};\n}\nconst game={\n newMatch(ctx){\n  const deck=Array.from({length:52},(_,i)=>i);\n  for(let i=51;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n  const players=[setup(deck.slice(0,26)),setup(deck.slice(26))];\n  return {state:{rows:players.map(p=>p.rows),stocks:players.map(p=>p.stock),center:players.map(p=>[p.stock.pop()]),seat:0,passed:false,turns:0,winners:[]},turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  if(!m||s.winners.length||ctx.players[s.seat].id!==id||!legal(s).some(o=>Object.keys(o).length===Object.keys(m).length&&Object.keys(o).every(k=>o[k]===m[k])))throw new InvalidMove(\"Choose a legal move on your turn.\");\n  const i=s.seat;\n  const state={...s,rows:s.rows.map(r=>r.map(p=>[...p])),stocks:s.stocks.map(p=>[...p]),center:s.center.map(p=>[...p]),seat:1-i,turns:s.turns+1};\n  let done=false;\n  if(m.pass){\n   if(s.passed){\n    done=state.stocks.every(p=>!p.length);\n    state.stocks.forEach((p,j)=>{if(p.length)state.center[j].push(p.pop());});\n    state.passed=false;\n   }else state.passed=true;\n  }else{\n   state.center[m.to].push(state.rows[i][m.from].pop());\n   state.passed=false;\n   done=state.rows[i].every(p=>!p.length);\n  }\n  if(done||state.turns===100){\n   const remaining=state.rows.map(r=>r.reduce((n,p)=>n+p.length,0));\n   state.winners=remaining.flatMap((v,j)=>v===Math.min(...remaining)?[j]:[]);\n   const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n   const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n   const paid=winners.length?winners:humans;\n   return {state,turn:null,payouts:Object.fromEntries(paid.map((p,j)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(j<ctx.pot%paid.length)]))};\n  }\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n  const i=ctx.players.findIndex(p=>p.id===id);\n  return {seat:s.seat,winners:s.winners,counts:s.rows.map(r=>r.reduce((n,p)=>n+p.length,0)),\n   tops:s.center.map(top),row:s.rows[i]?.map(p=>top(p)??-1)??[],choices:i===s.seat&&!s.winners.length?legal(s):[]};\n },\n computerMove(s){return legal(s)[0];},\n randomMove(s,id,ctx){const options=legal(s);return options[Math.floor(ctx.random()*options.length)];}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const top=p=>p[p.length-1];\nconst adjacent=(a,b)=>Number.isInteger(b)&&[1,12].includes(Math.abs(a%13-b%13));\nfunction legal(s){\n const moves=[];\n s.rows[s.seat].forEach((p,from)=>{if(p.length)s.center.forEach((q,to)=>{if(adjacent(top(p),top(q)))moves.push({from,to});});});\n return moves.length?moves:[{pass:true}];\n}\nfunction setup(cards){\n let offset=0;\n const rows=Array.from({length:5},(_,i)=>{const row=cards.slice(offset,offset+i+1);offset+=i+1;return row;});\n return {rows,stock:cards.slice(offset)};\n}\nconst game={\n newMatch(ctx){\n  const deck=Array.from({length:52},(_,i)=>i);\n  for(let i=51;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n  const players=[setup(deck.slice(0,26)),setup(deck.slice(26))];\n  return {state:{rows:players.map(p=>p.rows),stocks:players.map(p=>p.stock),center:players.map(p=>[p.stock.pop()]),seat:0,passed:false,run:0,turns:0,winners:[]},turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  if(!m||s.winners.length||ctx.players[s.seat].id!==id||!legal(s).some(o=>Object.keys(o).length===Object.keys(m).length&&Object.keys(o).every(k=>o[k]===m[k])))throw new InvalidMove(\"Choose a legal move on your turn.\");\n  const i=s.seat;\n  const state={...s,run:0,rows:s.rows.map(r=>r.map(p=>[...p])),stocks:s.stocks.map(p=>[...p]),center:s.center.map(p=>[...p]),seat:1-i,turns:s.turns+1};\n  let done=false;\n  if(m.pass){\n   if(s.passed){\n    done=state.stocks.every(p=>!p.length);\n    state.stocks.forEach((p,j)=>{if(p.length)state.center[j].push(p.pop());});\n    state.passed=false;\n   }else state.passed=true;\n  }else{\n   state.center[m.to].push(state.rows[i][m.from].pop());\n   state.passed=false;\n   done=state.rows[i].every(p=>!p.length);\n   if (!done && s.run < 2 && !legal({...state, seat: i})[0].pass) {\n    state.seat = i;\n    state.run = s.run + 1;\n   }\n  }\n  if(done||state.turns===100){\n   const remaining=state.rows.map(r=>r.reduce((n,p)=>n+p.length,0));\n   state.winners=remaining.flatMap((v,j)=>v===Math.min(...remaining)?[j]:[]);\n   const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n   const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n   const paid=winners.length?winners:humans;\n   return {state,turn:null,payouts:Object.fromEntries(paid.map((p,j)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(j<ctx.pot%paid.length)]))};\n  }\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n  const i=ctx.players.findIndex(p=>p.id===id);\n  return {seat:s.seat,winners:s.winners,counts:s.rows.map(r=>r.reduce((n,p)=>n+p.length,0)),\n   tops:s.center.map(top),row:s.rows[i]?.map(p=>top(p)??-1)??[],choices:i===s.seat&&!s.winners.length?legal(s):[]};\n },\n computerMove(s){return legal(s)[0];},\n randomMove(s,id,ctx){const options=legal(s);return options[Math.floor(ctx.random()*options.length)];}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "Spit",
-      "short_description": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
-      "game_logic_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
+      "short_description": "العب حتى ثلاث بطاقات متتالية وتخلّص من بطاقاتك قبل خصمك.",
+      "game_logic_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. العب حتى ثلاث بطاقات متتالية. إذا كانت لديك حركة قانونية بعد البطاقة الأولى أو الثانية، فواصل اللعب. وإلا ينتقل الدور إلى خصمك.",
       "game_ui_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
       "tutorial_strings": {
-        "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops."
+        "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. العب حتى ثلاث بطاقات متتالية. إذا كانت لديك حركة قانونية بعد البطاقة الأولى أو الثانية، فواصل اللعب. وإلا ينتقل الدور إلى خصمك."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -1279,11 +1255,11 @@
     },
     "de": {
       "display_name": "Spit",
-      "short_description": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
-      "game_logic_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
+      "short_description": "Spiele bis zu drei Karten in Folge und werde deine Karten vor deinem Gegenüber los.",
+      "game_logic_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Spiele bis zu drei Karten pro Zug. Wenn du nach der ersten oder zweiten Karte noch eine Karte legen kannst, spiel weiter. Sonst ist dein Gegenüber am Zug.",
       "game_ui_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
       "tutorial_strings": {
-        "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops."
+        "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Spiele bis zu drei Karten pro Zug. Wenn du nach der ersten oder zweiten Karte noch eine Karte legen kannst, spiel weiter. Sonst ist dein Gegenüber am Zug."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -1312,11 +1288,11 @@
     },
     "es": {
       "display_name": "Spit",
-      "short_description": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
-      "game_logic_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
+      "short_description": "Encadena hasta tres cartas y quédate sin cartas antes que tu rival.",
+      "game_logic_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Juega hasta tres cartas por turno. Si tienes una jugada legal tras la primera o segunda carta, sigue jugando. Si no, le toca a tu rival.",
       "game_ui_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
       "tutorial_strings": {
-        "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops."
+        "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Juega hasta tres cartas por turno. Si tienes una jugada legal tras la primera o segunda carta, sigue jugando. Si no, le toca a tu rival."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1345,11 +1321,11 @@
     },
     "fr": {
       "display_name": "Spit",
-      "short_description": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
-      "game_logic_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
+      "short_description": "Enchaînez jusqu’à trois cartes et videz votre jeu avant votre adversaire.",
+      "game_logic_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Jouez jusqu’à trois cartes par tour. Si un coup est possible après votre première ou deuxième carte, continuez. Sinon, votre adversaire prend la main.",
       "game_ui_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
       "tutorial_strings": {
-        "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops."
+        "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Jouez jusqu’à trois cartes par tour. Si un coup est possible après votre première ou deuxième carte, continuez. Sinon, votre adversaire prend la main."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -1378,11 +1354,11 @@
     },
     "hi": {
       "display_name": "Spit",
-      "short_description": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
-      "game_logic_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
+      "short_description": "लगातार तीन कार्ड तक खेलें और प्रतिद्वंद्वी से पहले अपने कार्ड खत्म करें।",
+      "game_logic_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. एक बारी में लगातार तीन कार्ड तक खेलें। पहला या दूसरा कार्ड खेलने के बाद अगर कोई वैध चाल है तो जारी रखें। वरना बारी प्रतिद्वंद्वी की है।",
       "game_ui_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
       "tutorial_strings": {
-        "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops."
+        "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. एक बारी में लगातार तीन कार्ड तक खेलें। पहला या दूसरा कार्ड खेलने के बाद अगर कोई वैध चाल है तो जारी रखें। वरना बारी प्रतिद्वंद्वी की है।"
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -1411,11 +1387,11 @@
     },
     "pt": {
       "display_name": "Spit",
-      "short_description": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
-      "game_logic_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
+      "short_description": "Jogue até três cartas seguidas e seja o primeiro a ficar sem cartas.",
+      "game_logic_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Jogue até três cartas por turno. Se houver uma jogada válida após a primeira ou segunda carta, continue. Caso contrário, é a vez do seu adversário.",
       "game_ui_rules": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.",
       "tutorial_strings": {
-        "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops."
+        "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.": "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Jogue até três cartas por turno. Se houver uma jogada válida após a primeira ou segunda carta, continue. Caso contrário, é a vez do seu adversário."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1444,11 +1420,11 @@
     },
     "zh": {
       "display_name": "Spit",
-      "short_description": "轮流操作的单局变体。从你的五个牌堆中选一张顶牌，放到点数相差一级的任一中央堆。两人跳过后翻新牌。清空牌堆获胜，无法继续时剩牌少者获胜。",
-      "game_logic_rules": "轮流操作的单局变体。从你的五个牌堆中选一张顶牌，放到点数相差一级的任一中央堆。两人跳过后翻新牌。清空牌堆获胜，无法继续时剩牌少者获胜。",
+      "short_description": "一次最多连出三张牌，争取比对手先出完。",
+      "game_logic_rules": "轮流操作的单局变体。从你的五个牌堆中选一张顶牌，放到点数相差一级的任一中央堆。两人跳过后翻新牌。清空牌堆获胜，无法继续时剩牌少者获胜。 每回合最多连续打出三张牌。打出第一张或第二张后，如果还有合法出牌，就继续。否则轮到对手。",
       "game_ui_rules": "轮流操作的单局变体。从你的五个牌堆中选一张顶牌，放到点数相差一级的任一中央堆。两人跳过后翻新牌。清空牌堆获胜，无法继续时剩牌少者获胜。",
       "tutorial_strings": {
-        "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops.": "轮流操作的单局变体。从你的五个牌堆中选一张顶牌，放到点数相差一级的任一中央堆。两人跳过后翻新牌。清空牌堆获胜，无法继续时剩牌少者获胜。"
+        "Play the turn-based single-deal variant. Move a top card from one of your five piles onto either center pile if it is one rank higher or lower. Two passes flip new center cards. Clear your piles to win, or finish with fewer cards when play stops. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.": "轮流操作的单局变体。从你的五个牌堆中选一张顶牌，放到点数相差一级的任一中央堆。两人跳过后翻新牌。清空牌堆获胜，无法继续时剩牌少者获胜。 每回合最多连续打出三张牌。打出第一张或第二张后，如果还有合法出牌，就继续。否则轮到对手。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",

@@ -1,6 +1,6 @@
 {
   "name": "Speed",
-  "description": "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns.",
+  "description": "Build runs of up to three cards and empty your cards before your rival.",
   "language": "en",
   "allowed_player_counts": [
     2
@@ -9,7 +9,7 @@
   "allows_leave_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns.",
+  "rules": "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.",
   "ui_instructions": "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns.",
   "unit_tests": {
     "cases": [
@@ -118,16 +118,15 @@
               11
             ]
           ],
-          "winners": []
+          "winners": [],
+          "run": 0
         },
         "expected_turn": [
           "u2"
         ],
         "expected_view_of_mover": {
-          "counts": [
-            19,
-            20
-          ],
+          "seat": 1,
+          "winners": [],
           "hand": [
             4,
             44,
@@ -135,42 +134,29 @@
             8,
             25
           ],
-          "legal": [],
-          "seat": 1,
-          "tops": [
-            36,
-            49
-          ],
-          "winners": []
-        },
-        "expected_view_of_other": {
           "counts": [
             19,
             20
           ],
-          "hand": [
-            26,
-            9,
-            0,
-            47,
-            43
-          ],
-          "legal": [
-            {
-              "card": 9,
-              "p": 0
-            },
-            {
-              "card": 9,
-              "p": 1
-            }
-          ],
-          "seat": 1,
           "tops": [
             36,
             49
           ],
-          "winners": []
+          "legal": []
+        },
+        "expected_view_of_other": {
+          "seat": 1,
+          "winners": [],
+          "hand": [],
+          "counts": [
+            19,
+            20
+          ],
+          "tops": [
+            36,
+            49
+          ],
+          "legal": []
         },
         "images": [
           {
@@ -196,7 +182,7 @@
           "p": 0
         },
         "name": "initial move",
-        "other_player_id": "u2",
+        "other_player_id": null,
         "player_id": "u1",
         "state": {
           "hands": [
@@ -278,19 +264,26 @@
               11
             ]
           ],
-          "winners": []
+          "winners": [],
+          "run": 0
         },
         "view_of_mover": {
-          "counts": [
-            20,
-            20
-          ],
+          "seat": 0,
+          "winners": [],
           "hand": [
             36,
             4,
             44,
             33,
             8
+          ],
+          "counts": [
+            20,
+            20
+          ],
+          "tops": [
+            48,
+            49
           ],
           "legal": [
             {
@@ -301,33 +294,21 @@
               "card": 8,
               "p": 0
             }
-          ],
-          "seat": 0,
-          "tops": [
-            48,
-            49
-          ],
-          "winners": []
+          ]
         },
         "view_of_other": {
+          "seat": 0,
+          "winners": [],
+          "hand": [],
           "counts": [
             20,
             20
           ],
-          "hand": [
-            26,
-            9,
-            0,
-            47,
-            43
-          ],
-          "legal": [],
-          "seat": 0,
           "tops": [
             48,
             49
           ],
-          "winners": []
+          "legal": []
         }
       },
       {
@@ -402,7 +383,7 @@
             ]
           ],
           "ply": 23,
-          "seat": 1,
+          "seat": 0,
           "side": [
             [
               22,
@@ -435,16 +416,15 @@
               11
             ]
           ],
-          "winners": []
+          "winners": [],
+          "run": 2
         },
         "expected_turn": [
-          "u2"
+          "u1"
         ],
         "expected_view_of_mover": {
-          "counts": [
-            9,
-            13
-          ],
+          "seat": 0,
+          "winners": [],
           "hand": [
             14,
             42,
@@ -452,42 +432,34 @@
             21,
             24
           ],
-          "legal": [],
-          "seat": 1,
-          "tops": [
-            29,
-            46
-          ],
-          "winners": []
-        },
-        "expected_view_of_other": {
           "counts": [
             9,
             13
           ],
-          "hand": [
-            43,
-            30,
-            38,
-            5,
-            35
-          ],
-          "legal": [
-            {
-              "card": 43,
-              "p": 0
-            },
-            {
-              "card": 30,
-              "p": 0
-            }
-          ],
-          "seat": 1,
           "tops": [
             29,
             46
           ],
-          "winners": []
+          "legal": [
+            {
+              "card": 21,
+              "p": 1
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "seat": 0,
+          "winners": [],
+          "hand": [],
+          "counts": [
+            9,
+            13
+          ],
+          "tops": [
+            29,
+            46
+          ],
+          "legal": []
         },
         "images": [
           {
@@ -513,7 +485,7 @@
           "p": 1
         },
         "name": "intermediate move",
-        "other_player_id": "u2",
+        "other_player_id": null,
         "player_id": "u1",
         "state": {
           "hands": [
@@ -595,13 +567,12 @@
               11
             ]
           ],
-          "winners": []
+          "winners": [],
+          "run": 1
         },
         "view_of_mover": {
-          "counts": [
-            10,
-            13
-          ],
+          "seat": 0,
+          "winners": [],
           "hand": [
             14,
             42,
@@ -609,38 +580,34 @@
             21,
             46
           ],
+          "counts": [
+            10,
+            13
+          ],
+          "tops": [
+            29,
+            34
+          ],
           "legal": [
             {
               "card": 46,
               "p": 1
             }
-          ],
-          "seat": 0,
-          "tops": [
-            29,
-            34
-          ],
-          "winners": []
+          ]
         },
         "view_of_other": {
+          "seat": 0,
+          "winners": [],
+          "hand": [],
           "counts": [
             10,
             13
           ],
-          "hand": [
-            43,
-            30,
-            38,
-            5,
-            35
-          ],
-          "legal": [],
-          "seat": 0,
           "tops": [
             29,
             34
           ],
-          "winners": []
+          "legal": []
         }
       },
       {
@@ -750,45 +717,41 @@
           ],
           "winners": [
             0
-          ]
+          ],
+          "run": 0
         },
         "expected_turn": null,
         "expected_view_of_mover": {
-          "counts": [
-            0,
-            4
+          "seat": 1,
+          "winners": [
+            0
           ],
           "hand": [],
-          "legal": [],
-          "seat": 1,
-          "tops": [
-            19,
-            40
-          ],
-          "winners": [
-            0
-          ]
-        },
-        "expected_view_of_other": {
           "counts": [
             0,
             4
           ],
-          "hand": [
-            16,
-            17,
-            2,
-            11
-          ],
-          "legal": [],
-          "seat": 1,
           "tops": [
             19,
             40
           ],
+          "legal": []
+        },
+        "expected_view_of_other": {
+          "seat": 1,
           "winners": [
             0
-          ]
+          ],
+          "hand": [],
+          "counts": [
+            0,
+            4
+          ],
+          "tops": [
+            19,
+            40
+          ],
+          "legal": []
         },
         "images": [
           {
@@ -814,7 +777,7 @@
           "p": 1
         },
         "name": "terminal move",
-        "other_player_id": "u2",
+        "other_player_id": null,
         "player_id": "u1",
         "state": {
           "hands": [
@@ -894,47 +857,43 @@
             [],
             []
           ],
-          "winners": []
+          "winners": [],
+          "run": 1
         },
         "view_of_mover": {
+          "seat": 0,
+          "winners": [],
+          "hand": [
+            40
+          ],
           "counts": [
             1,
             4
           ],
-          "hand": [
-            40
+          "tops": [
+            19,
+            15
           ],
           "legal": [
             {
               "card": 40,
               "p": 1
             }
-          ],
-          "seat": 0,
-          "tops": [
-            19,
-            15
-          ],
-          "winners": []
+          ]
         },
         "view_of_other": {
+          "seat": 0,
+          "winners": [],
+          "hand": [],
           "counts": [
             1,
             4
           ],
-          "hand": [
-            16,
-            17,
-            2,
-            11
-          ],
-          "legal": [],
-          "seat": 0,
           "tops": [
             19,
             15
           ],
-          "winners": []
+          "legal": []
         },
         "expected_outcome": {
           "kind": "win",
@@ -1056,6 +1015,11 @@
           },
           "maxItems": 2,
           "type": "array"
+        },
+        "run": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
         }
       },
       "required": [
@@ -1066,7 +1030,8 @@
         "piles",
         "side",
         "passed",
-        "ply"
+        "ply",
+        "run"
       ],
       "type": "object"
     },
@@ -1151,8 +1116,8 @@
     }
   },
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns.</p>",
-    "text": "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns."
+    "text": "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.",
+    "html": "<html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><p>Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.</p></body></html>"
   },
   "images": [
     {
@@ -1172,15 +1137,15 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
     }
   ],
-  "server_code": "const adjacent=(a,b)=>[1,12].includes(Math.abs(a%13-b%13));\nfunction plays(s,i){\n return s.hands[i].flatMap(card=>s.piles.flatMap((pile,p)=>adjacent(card,pile[pile.length-1])?[{card,p}]:[]));\n}\nfunction finish(s,ctx){\n const remaining=s.hands.map((h,i)=>h.length+s.stocks[i].length);\n const best=Math.min(...remaining);\n s.winners=remaining.flatMap((n,i)=>n===best?[i]:[]);\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n const winners=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n const paid=winners.length?winners:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n newMatch(ctx){\n  const deck=Array.from({length:52},(_,i)=>i);\n  for(let i=51;i>0;i--){\n   const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];\n  }\n  const state={hands:[deck.slice(0,5),deck.slice(20,25)],stocks:[deck.slice(5,20),deck.slice(25,40)],\n   piles:[[deck[40]],[deck[41]]],side:[deck.slice(42,47),deck.slice(47)],seat:0,passed:false,ply:0,winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  if(!m||s.winners.length||ctx.players[s.seat].id!==id)fail();\n  const i=s.seat;\n  const options=plays(s,i);\n  const state={...s,seat:1-i,ply:s.ply+1,hands:s.hands.map(h=>[...h]),stocks:s.stocks.map(h=>[...h]),\n   piles:s.piles.map(h=>[...h]),side:s.side.map(h=>[...h])};\n  if(m.pass===true&&Object.keys(m).length===1&&!options.length){\n   if(s.passed){\n    if(!state.side.some(h=>h.length)){\n     state.side=state.piles.map(p=>p.splice(0,p.length-1));\n     if(!state.side.some(h=>h.length))return finish(state,ctx);\n    }\n    for(let p=0;p<2;p++)if(state.side[p].length)state.piles[p].push(state.side[p].pop());\n    state.passed=false;\n   }else state.passed=true;\n  }else{\n   if(Object.keys(m).length!==2||!options.some(o=>o.card===m.card&&o.p===m.p))fail();\n   const hand=state.hands[i];hand.splice(hand.indexOf(m.card),1);\n   state.piles[m.p].push(m.card);\n   if(state.stocks[i].length)hand.push(state.stocks[i].shift());\n   if(!hand.length)return finish(state,ctx);\n   state.passed=false;\n  }\n  if(state.ply===120)return finish(state,ctx);\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n  const i=ctx.players.findIndex(p=>p.id===id);\n  return {seat:s.seat,winners:s.winners,hand:s.hands[i]??[],counts:s.hands.map((h,j)=>h.length+s.stocks[j].length),\n   tops:s.piles.map(p=>p[p.length-1]),legal:i===s.seat&&!s.winners.length?plays(s,i):[]};\n },\n computerMove(s){return plays(s,s.seat)[0]??{pass:true};},\n randomMove(s,id,ctx){const options=plays(s,s.seat);return options[Math.floor(ctx.random()*options.length)]??{pass:true};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const adjacent=(a,b)=>[1,12].includes(Math.abs(a%13-b%13));\nfunction plays(s,i){\n return s.hands[i].flatMap(card=>s.piles.flatMap((pile,p)=>adjacent(card,pile[pile.length-1])?[{card,p}]:[]));\n}\nfunction finish(s,ctx){\n const remaining=s.hands.map((h,i)=>h.length+s.stocks[i].length);\n const best=Math.min(...remaining);\n s.winners=remaining.flatMap((n,i)=>n===best?[i]:[]);\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n const winners=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n const paid=winners.length?winners:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n newMatch(ctx){\n  const deck=Array.from({length:52},(_,i)=>i);\n  for(let i=51;i>0;i--){\n   const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];\n  }\n  const state={hands:[deck.slice(0,5),deck.slice(20,25)],stocks:[deck.slice(5,20),deck.slice(25,40)],\n   piles:[[deck[40]],[deck[41]]],side:[deck.slice(42,47),deck.slice(47)],seat:0,passed:false,run:0,ply:0,winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  if(!m||s.winners.length||ctx.players[s.seat].id!==id)fail();\n  const i=s.seat;\n  const options=plays(s,i);\n  const state={...s,run:0,seat:1-i,ply:s.ply+1,hands:s.hands.map(h=>[...h]),stocks:s.stocks.map(h=>[...h]),\n   piles:s.piles.map(h=>[...h]),side:s.side.map(h=>[...h])};\n  if(m.pass===true&&Object.keys(m).length===1&&!options.length){\n   if(s.passed){\n    if(!state.side.some(h=>h.length)){\n     state.side=state.piles.map(p=>p.splice(0,p.length-1));\n     if(!state.side.some(h=>h.length))return finish(state,ctx);\n    }\n    for(let p=0;p<2;p++)if(state.side[p].length)state.piles[p].push(state.side[p].pop());\n    state.passed=false;\n   }else state.passed=true;\n  }else{\n   if(Object.keys(m).length!==2||!options.some(o=>o.card===m.card&&o.p===m.p))fail();\n   const hand=state.hands[i];hand.splice(hand.indexOf(m.card),1);\n   state.piles[m.p].push(m.card);\n   if(state.stocks[i].length)hand.push(state.stocks[i].shift());\n   if(!hand.length)return finish(state,ctx);\n   state.passed=false;\n   if (s.run < 2 && plays(state, i).length) {\n    state.seat = i;\n    state.run = s.run + 1;\n   }\n  }\n  if(state.ply===120)return finish(state,ctx);\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n  const i=ctx.players.findIndex(p=>p.id===id);\n  return {seat:s.seat,winners:s.winners,hand:s.hands[i]??[],counts:s.hands.map((h,j)=>h.length+s.stocks[j].length),\n   tops:s.piles.map(p=>p[p.length-1]),legal:i===s.seat&&!s.winners.length?plays(s,i):[]};\n },\n computerMove(s){return plays(s,s.seat)[0]??{pass:true};},\n randomMove(s,id,ctx){const options=plays(s,s.seat);return options[Math.floor(ctx.random()*options.length)]??{pass:true};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "Speed",
-      "short_description": "سبيد بالأدوار. العب بطاقة أعلى أو أدنى برتبة من إحدى الكومتين. يربط الآس الملك والاثنين. أكمل إلى خمس. إذا مرّ الاثنان فجدّد الوسط. أفرغ يدك ومخزونك أو احصل على أقل البطاقات بعد 120 دوراً.",
-      "game_logic_rules": "سبيد بالأدوار. العب بطاقة أعلى أو أدنى برتبة من إحدى الكومتين. يربط الآس الملك والاثنين. أكمل إلى خمس. إذا مرّ الاثنان فجدّد الوسط. أفرغ يدك ومخزونك أو احصل على أقل البطاقات بعد 120 دوراً.",
+      "short_description": "العب حتى ثلاث بطاقات متتالية وتخلّص من بطاقاتك قبل خصمك.",
+      "game_logic_rules": "سبيد بالأدوار. العب بطاقة أعلى أو أدنى برتبة من إحدى الكومتين. يربط الآس الملك والاثنين. أكمل إلى خمس. إذا مرّ الاثنان فجدّد الوسط. أفرغ يدك ومخزونك أو احصل على أقل البطاقات بعد 120 دوراً. العب حتى ثلاث بطاقات متتالية. إذا كانت لديك حركة قانونية بعد البطاقة الأولى أو الثانية، فواصل اللعب. وإلا ينتقل الدور إلى خصمك.",
       "game_ui_rules": "سبيد بالأدوار. العب بطاقة أعلى أو أدنى برتبة من إحدى الكومتين. يربط الآس الملك والاثنين. أكمل إلى خمس. إذا مرّ الاثنان فجدّد الوسط. أفرغ يدك ومخزونك أو احصل على أقل البطاقات بعد 120 دوراً.",
       "tutorial_strings": {
-        "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns.": "سبيد بالأدوار. العب بطاقة أعلى أو أدنى برتبة من إحدى الكومتين. يربط الآس الملك والاثنين. أكمل إلى خمس. إذا مرّ الاثنان فجدّد الوسط. أفرغ يدك ومخزونك أو احصل على أقل البطاقات بعد 120 دوراً."
+        "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.": "سبيد بالأدوار. العب بطاقة أعلى أو أدنى برتبة من إحدى الكومتين. يربط الآس الملك والاثنين. أكمل إلى خمس. إذا مرّ الاثنان فجدّد الوسط. أفرغ يدك ومخزونك أو احصل على أقل البطاقات بعد 120 دوراً. العب حتى ثلاث بطاقات متتالية. إذا كانت لديك حركة قانونية بعد البطاقة الأولى أو الثانية، فواصل اللعب. وإلا ينتقل الدور إلى خصمك."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -1209,11 +1174,11 @@
     },
     "de": {
       "display_name": "Speed",
-      "short_description": "Speed mit Zugfolge. Spiele einen Rang über oder unter einem Mittelstapel. Das Ass verbindet König und Zwei. Ziehe auf fünf nach. Passen beide, wird die Mitte erneuert. Leere Hand und Vorrat oder habe nach 120 Zügen am wenigsten Karten.",
-      "game_logic_rules": "Speed mit Zugfolge. Spiele einen Rang über oder unter einem Mittelstapel. Das Ass verbindet König und Zwei. Ziehe auf fünf nach. Passen beide, wird die Mitte erneuert. Leere Hand und Vorrat oder habe nach 120 Zügen am wenigsten Karten.",
+      "short_description": "Spiele bis zu drei Karten in Folge und werde deine Karten vor deinem Gegenüber los.",
+      "game_logic_rules": "Speed mit Zugfolge. Spiele einen Rang über oder unter einem Mittelstapel. Das Ass verbindet König und Zwei. Ziehe auf fünf nach. Passen beide, wird die Mitte erneuert. Leere Hand und Vorrat oder habe nach 120 Zügen am wenigsten Karten. Spiele bis zu drei Karten pro Zug. Wenn du nach der ersten oder zweiten Karte noch eine Karte legen kannst, spiel weiter. Sonst ist dein Gegenüber am Zug.",
       "game_ui_rules": "Speed mit Zugfolge. Spiele einen Rang über oder unter einem Mittelstapel. Das Ass verbindet König und Zwei. Ziehe auf fünf nach. Passen beide, wird die Mitte erneuert. Leere Hand und Vorrat oder habe nach 120 Zügen am wenigsten Karten.",
       "tutorial_strings": {
-        "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns.": "Speed mit Zugfolge. Spiele einen Rang über oder unter einem Mittelstapel. Das Ass verbindet König und Zwei. Ziehe auf fünf nach. Passen beide, wird die Mitte erneuert. Leere Hand und Vorrat oder habe nach 120 Zügen am wenigsten Karten."
+        "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.": "Speed mit Zugfolge. Spiele einen Rang über oder unter einem Mittelstapel. Das Ass verbindet König und Zwei. Ziehe auf fünf nach. Passen beide, wird die Mitte erneuert. Leere Hand und Vorrat oder habe nach 120 Zügen am wenigsten Karten. Spiele bis zu drei Karten pro Zug. Wenn du nach der ersten oder zweiten Karte noch eine Karte legen kannst, spiel weiter. Sonst ist dein Gegenüber am Zug."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -1242,11 +1207,11 @@
     },
     "es": {
       "display_name": "Speed",
-      "short_description": "Speed por turnos. Juega una carta un valor mayor o menor que una pila central. El as enlaza rey y dos. Repón hasta cinco. Si ambos pasan, renueva el centro. Vacía mano y reserva para ganar, o ten menos cartas tras 120 turnos.",
-      "game_logic_rules": "Speed por turnos. Juega una carta un valor mayor o menor que una pila central. El as enlaza rey y dos. Repón hasta cinco. Si ambos pasan, renueva el centro. Vacía mano y reserva para ganar, o ten menos cartas tras 120 turnos.",
+      "short_description": "Encadena hasta tres cartas y quédate sin cartas antes que tu rival.",
+      "game_logic_rules": "Speed por turnos. Juega una carta un valor mayor o menor que una pila central. El as enlaza rey y dos. Repón hasta cinco. Si ambos pasan, renueva el centro. Vacía mano y reserva para ganar, o ten menos cartas tras 120 turnos. Juega hasta tres cartas por turno. Si tienes una jugada legal tras la primera o segunda carta, sigue jugando. Si no, le toca a tu rival.",
       "game_ui_rules": "Speed por turnos. Juega una carta un valor mayor o menor que una pila central. El as enlaza rey y dos. Repón hasta cinco. Si ambos pasan, renueva el centro. Vacía mano y reserva para ganar, o ten menos cartas tras 120 turnos.",
       "tutorial_strings": {
-        "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns.": "Speed por turnos. Juega una carta un valor mayor o menor que una pila central. El as enlaza rey y dos. Repón hasta cinco. Si ambos pasan, renueva el centro. Vacía mano y reserva para ganar, o ten menos cartas tras 120 turnos."
+        "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.": "Speed por turnos. Juega una carta un valor mayor o menor que una pila central. El as enlaza rey y dos. Repón hasta cinco. Si ambos pasan, renueva el centro. Vacía mano y reserva para ganar, o ten menos cartas tras 120 turnos. Juega hasta tres cartas por turno. Si tienes una jugada legal tras la primera o segunda carta, sigue jugando. Si no, le toca a tu rival."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1275,11 +1240,11 @@
     },
     "fr": {
       "display_name": "Speed",
-      "short_description": "Speed au tour par tour. Jouez un rang au-dessus ou au-dessous d’une pile centrale. L’as relie roi et deux. Complétez à cinq. Si les deux passent, renouvelez le centre. Videz main et réserve, ou ayez le moins après 120 tours.",
-      "game_logic_rules": "Speed au tour par tour. Jouez un rang au-dessus ou au-dessous d’une pile centrale. L’as relie roi et deux. Complétez à cinq. Si les deux passent, renouvelez le centre. Videz main et réserve, ou ayez le moins après 120 tours.",
+      "short_description": "Enchaînez jusqu’à trois cartes et videz votre jeu avant votre adversaire.",
+      "game_logic_rules": "Speed au tour par tour. Jouez un rang au-dessus ou au-dessous d’une pile centrale. L’as relie roi et deux. Complétez à cinq. Si les deux passent, renouvelez le centre. Videz main et réserve, ou ayez le moins après 120 tours. Jouez jusqu’à trois cartes par tour. Si un coup est possible après votre première ou deuxième carte, continuez. Sinon, votre adversaire prend la main.",
       "game_ui_rules": "Speed au tour par tour. Jouez un rang au-dessus ou au-dessous d’une pile centrale. L’as relie roi et deux. Complétez à cinq. Si les deux passent, renouvelez le centre. Videz main et réserve, ou ayez le moins après 120 tours.",
       "tutorial_strings": {
-        "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns.": "Speed au tour par tour. Jouez un rang au-dessus ou au-dessous d’une pile centrale. L’as relie roi et deux. Complétez à cinq. Si les deux passent, renouvelez le centre. Videz main et réserve, ou ayez le moins après 120 tours."
+        "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.": "Speed au tour par tour. Jouez un rang au-dessus ou au-dessous d’une pile centrale. L’as relie roi et deux. Complétez à cinq. Si les deux passent, renouvelez le centre. Videz main et réserve, ou ayez le moins après 120 tours. Jouez jusqu’à trois cartes par tour. Si un coup est possible après votre première ou deuxième carte, continuez. Sinon, votre adversaire prend la main."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -1308,11 +1273,11 @@
     },
     "hi": {
       "display_name": "Speed",
-      "short_description": "बारी वाला स्पीड। किसी मध्य ढेर से एक अंक ऊपर या नीचे खेलें। इक्का राजा और दो को जोड़ता है। पाँच तक भरें। दोनों पास करें तो बीच के पत्ते बदलें। हाथ और भंडार खाली करें या 120 बारियों पर सबसे कम पत्ते रखें।",
-      "game_logic_rules": "बारी वाला स्पीड। किसी मध्य ढेर से एक अंक ऊपर या नीचे खेलें। इक्का राजा और दो को जोड़ता है। पाँच तक भरें। दोनों पास करें तो बीच के पत्ते बदलें। हाथ और भंडार खाली करें या 120 बारियों पर सबसे कम पत्ते रखें।",
+      "short_description": "लगातार तीन कार्ड तक खेलें और प्रतिद्वंद्वी से पहले अपने कार्ड खत्म करें।",
+      "game_logic_rules": "बारी वाला स्पीड। किसी मध्य ढेर से एक अंक ऊपर या नीचे खेलें। इक्का राजा और दो को जोड़ता है। पाँच तक भरें। दोनों पास करें तो बीच के पत्ते बदलें। हाथ और भंडार खाली करें या 120 बारियों पर सबसे कम पत्ते रखें। एक बारी में लगातार तीन कार्ड तक खेलें। पहला या दूसरा कार्ड खेलने के बाद अगर कोई वैध चाल है तो जारी रखें। वरना बारी प्रतिद्वंद्वी की है।",
       "game_ui_rules": "बारी वाला स्पीड। किसी मध्य ढेर से एक अंक ऊपर या नीचे खेलें। इक्का राजा और दो को जोड़ता है। पाँच तक भरें। दोनों पास करें तो बीच के पत्ते बदलें। हाथ और भंडार खाली करें या 120 बारियों पर सबसे कम पत्ते रखें।",
       "tutorial_strings": {
-        "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns.": "बारी वाला स्पीड। किसी मध्य ढेर से एक अंक ऊपर या नीचे खेलें। इक्का राजा और दो को जोड़ता है। पाँच तक भरें। दोनों पास करें तो बीच के पत्ते बदलें। हाथ और भंडार खाली करें या 120 बारियों पर सबसे कम पत्ते रखें।"
+        "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.": "बारी वाला स्पीड। किसी मध्य ढेर से एक अंक ऊपर या नीचे खेलें। इक्का राजा और दो को जोड़ता है। पाँच तक भरें। दोनों पास करें तो बीच के पत्ते बदलें। हाथ और भंडार खाली करें या 120 बारियों पर सबसे कम पत्ते रखें। एक बारी में लगातार तीन कार्ड तक खेलें। पहला या दूसरा कार्ड खेलने के बाद अगर कोई वैध चाल है तो जारी रखें। वरना बारी प्रतिद्वंद्वी की है।"
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -1341,11 +1306,11 @@
     },
     "pt": {
       "display_name": "Speed",
-      "short_description": "Speed por turnos. Joga um valor acima ou abaixo de uma pilha central. O ás liga rei e dois. Repõe até cinco. Se ambos passarem, renova o centro. Esvazia mão e reserva ou tem menos cartas após 120 turnos.",
-      "game_logic_rules": "Speed por turnos. Joga um valor acima ou abaixo de uma pilha central. O ás liga rei e dois. Repõe até cinco. Se ambos passarem, renova o centro. Esvazia mão e reserva ou tem menos cartas após 120 turnos.",
+      "short_description": "Jogue até três cartas seguidas e seja o primeiro a ficar sem cartas.",
+      "game_logic_rules": "Speed por turnos. Joga um valor acima ou abaixo de uma pilha central. O ás liga rei e dois. Repõe até cinco. Se ambos passarem, renova o centro. Esvazia mão e reserva ou tem menos cartas após 120 turnos. Jogue até três cartas por turno. Se houver uma jogada válida após a primeira ou segunda carta, continue. Caso contrário, é a vez do seu adversário.",
       "game_ui_rules": "Speed por turnos. Joga um valor acima ou abaixo de uma pilha central. O ás liga rei e dois. Repõe até cinco. Se ambos passarem, renova o centro. Esvazia mão e reserva ou tem menos cartas após 120 turnos.",
       "tutorial_strings": {
-        "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns.": "Speed por turnos. Joga um valor acima ou abaixo de uma pilha central. O ás liga rei e dois. Repõe até cinco. Se ambos passarem, renova o centro. Esvazia mão e reserva ou tem menos cartas após 120 turnos."
+        "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.": "Speed por turnos. Joga um valor acima ou abaixo de uma pilha central. O ás liga rei e dois. Repõe até cinco. Se ambos passarem, renova o centro. Esvazia mão e reserva ou tem menos cartas após 120 turnos. Jogue até três cartas por turno. Se houver uma jogada válida após a primeira ou segunda carta, continue. Caso contrário, é a vez do seu adversário."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1374,11 +1339,11 @@
     },
     "zh": {
       "display_name": "Speed",
-      "short_description": "轮流版 Speed。打出比任一中央牌堆顶牌大或小一级的牌，A 可接 K 和 2。有库存时补到五张。两人都跳过就刷新中央。清空手牌和库存获胜，120 回合后剩牌最少者获胜。",
-      "game_logic_rules": "轮流版 Speed。打出比任一中央牌堆顶牌大或小一级的牌，A 可接 K 和 2。有库存时补到五张。两人都跳过就刷新中央。清空手牌和库存获胜，120 回合后剩牌最少者获胜。",
+      "short_description": "一次最多连出三张牌，争取比对手先出完。",
+      "game_logic_rules": "轮流版 Speed。打出比任一中央牌堆顶牌大或小一级的牌，A 可接 K 和 2。有库存时补到五张。两人都跳过就刷新中央。清空手牌和库存获胜，120 回合后剩牌最少者获胜。 每回合最多连续打出三张牌。打出第一张或第二张后，如果还有合法出牌，就继续。否则轮到对手。",
       "game_ui_rules": "轮流版 Speed。打出比任一中央牌堆顶牌大或小一级的牌，A 可接 K 和 2。有库存时补到五张。两人都跳过就刷新中央。清空手牌和库存获胜，120 回合后剩牌最少者获胜。",
       "tutorial_strings": {
-        "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns.": "轮流版 Speed。打出比任一中央牌堆顶牌大或小一级的牌，A 可接 K 和 2。有库存时补到五张。两人都跳过就刷新中央。清空手牌和库存获胜，120 回合后剩牌最少者获胜。"
+        "Turn-based Speed. Play a card one rank higher or lower than either center pile, with aces connecting kings and twos. Draw back up to five while your stock lasts. If both pass, refresh the center. Empty your stock and hand to win. Fewest remaining cards wins after 120 turns. Play up to three cards in a run. If you have a legal play after your first or second card, keep playing. Otherwise your rival takes over.": "轮流版 Speed。打出比任一中央牌堆顶牌大或小一级的牌，A 可接 K 和 2。有库存时补到五张。两人都跳过就刷新中央。清空手牌和库存获胜，120 回合后剩牌最少者获胜。 每回合最多连续打出三张牌。打出第一张或第二张后，如果还有合法出牌，就继续。否则轮到对手。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",
