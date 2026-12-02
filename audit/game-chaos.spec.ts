@@ -148,12 +148,18 @@ for(const {game,players} of cases)test(`${game.name} [${game.id}@${game.version}
       await setup.getByRole('button',{name:'Pass and play',exact:true}).click({timeout:15_000});
     }
     const stage=page.getByTestId('game-stage');
+    const ready=page.getByRole('button',{name:'I’m ready',exact:true});
+    // Private hands use the same handoff screen before the first turn.
+    await expect(stage.or(ready)).toBeVisible({timeout:12_000});
+    if(await ready.isVisible()){
+      actions.push({kind:'handoff',label:'I’m ready'});
+      await ready.click();
+    }
     await expect(stage).toBeVisible({timeout:12_000});
     await expect(stage.getByLabel('Loading game board')).toBeHidden({timeout:12_000});
     initialBoard=true;
     const touch=isMobile?await page.context().newCDPSession(page):null;
     const passDevice=page.getByRole('button',{name:'Pass the device',exact:true});
-    const ready=page.getByRole('button',{name:'I’m ready',exact:true});
     const finished=page.getByTestId('finished-match-actions');
     const alerts=page.getByRole('alert');
     for(let i=0;i<72;i++){
