@@ -137,6 +137,7 @@ match winner.
 | Sebastopol | 4, 5 | `f06011b5-3444-4a20-af9d-83eac8d9de25` |
 | Sergeant Major | 6, 7 | `1659e2f4-64da-4001-b57d-83f38ae1f909` |
 | Ingenious | 5, 6, 7 | `fd0d9e26-e912-4777-a13d-d03a30f7ab24` |
+| Ticket to Ride: Europe | 5 | `12cf77d0-60a9-4e88-8ce3-e59b2dcba445` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -222,6 +223,9 @@ authored translations as sorted JSON.
 For Balut v6, extract server and UI JavaScript and plain-text UI instructions.
 Serialize the named presentation fields, unit tests and seven authored
 translations as sorted JSON.
+For Ticket to Ride: Europe v5, use the current [game source](../declarative/ticket_to_ride_europe.json).
+Extract the server and UI JavaScript, description, rules and UI instructions as plain text.
+Serialize the named presentation fields, unit tests and seven authored translations as sorted JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
