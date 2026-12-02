@@ -101,6 +101,7 @@ match winner.
 | Crazy Eights | 4 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
 | Dots and Boxes | 6 | `ee37f000-e93c-4454-ae5b-32bc0d215ab0` |
 | Aggravation | 6 | `51ac3ade-c79d-4e17-a57e-1d087c50453f` |
+| Chickenfoot | 5 | `bd04e481-919c-4a25-8f17-81921e5d5fbf` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
