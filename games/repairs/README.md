@@ -67,6 +67,10 @@ four-peg, six-color code with repeats and two kinds of feedback. BuildPlay
 plays one round with fixed roles, automatic black/white feedback, and a
 ten-guess limit.
 
+For Mastermind v7, apply `mastermind-v6.patch` to v6's `ui.js`. Only the
+draft slots and palette colors accept board taps. The secret row, guess
+history and feedback counts remain available as display elements.
+
 [mastermind-rules]: https://www.hasbro.com/common/documents/430e4f3f6bfd10148a8ef35124427085/E0A7EB4950569047F5C0080A51F685F8.pdf#page=2
 
 The [match outcome catalog](match-outcomes.json) records the pinned source and
