@@ -34,22 +34,29 @@ const gameCardLayout = (_: ArrayLike<Game> | null | undefined, index: number) =>
 
 function GameCarouselRow({kind, title, viewport}: {kind: GameCarousel; title: string; viewport: CatalogViewport}) {
   const {p}=useApp();
+  const element = useRef<React.ComponentRef<typeof View>>(null);
   const layout = useRef<{y:number; height:number} | null>(null);
   const visible = useRef(false);
   const [near, setNear] = useState(false);
   const [revealed, setRevealed] = useState(false);
-  const updateVisibility = useCallback(() => {
-    const row = layout.current;
-    const next = !!row && viewport.includes(row.y, row.height);
+  const reportVisibility = useCallback((next: boolean) => {
     if (next === visible.current) return;
     visible.current = next;
     setNear(next);
     if (next) setRevealed(true);
-  }, [viewport]);
+  }, []);
+  const updateVisibility = useCallback(() => {
+    const row = layout.current;
+    reportVisibility(!!row && viewport.includes(row.y, row.height));
+  }, [viewport, reportVisibility]);
+  const observesElement = Platform.OS === 'web' && typeof IntersectionObserver === 'function';
   useEffect(() => {
+    if (observesElement && element.current) {
+      return viewport.observeElement(element.current as unknown as Element, reportVisibility);
+    }
     updateVisibility();
     return viewport.subscribe(updateVisibility);
-  }, [viewport, updateVisibility]);
+  }, [viewport, observesElement, reportVisibility, updateVisibility]);
   useEffect(() => {
     if (near && p.network) return p.actions.observeGamesCarousel(kind);
   }, [near, p.network, p.account?.id, p.actions, kind]);
@@ -62,19 +69,19 @@ function GameCarouselRow({kind, title, viewport}: {kind: GameCarousel; title: st
     if (viewableItems.some(item => typeof item.index === 'number' && item.index >= index)) loadMore();
   }).current;
   const viewabilityConfig = useRef({itemVisiblePercentThreshold: 50}).current;
-  if (!games.length && (p.cursors[kind] !== undefined || !p.network)) return null;
-  return <View style={{gap:22}} onLayout={event=>{
+  const hidden = !games.length && (p.cursors[kind] !== undefined || !p.network);
+  return <View ref={element} style={hidden ? {height:1,marginBottom:-23} : {gap:22}} onLayout={observesElement ? undefined : event=>{
     layout.current=event.nativeEvent.layout;
     updateVisibility();
   }}>
-    <Title small>{title}</Title>
+    {!hidden && <><Title small>{title}</Title>
     {revealed && games.length ? <FlatList testID={kind} horizontal keyboardShouldPersistTaps="handled"
       data={games} keyExtractor={game=>game.id}
       renderItem={({item})=><GameCard game={item}/>}
       ItemSeparatorComponent={GameCardSeparator} getItemLayout={gameCardLayout}
       viewabilityConfig={viewabilityConfig} onViewableItemsChanged={onViewableItemsChanged}
       onEndReachedThreshold={0.35} onEndReached={loadMore}/>
-      : <View style={{height:260}} accessibilityState={{busy:near}} />}
+      : <View style={{height:260}} accessibilityState={{busy:near}} />}</>}
   </View>;
 }
 

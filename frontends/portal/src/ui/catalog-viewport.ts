@@ -1,9 +1,13 @@
 const CAROUSEL_LOOKAHEAD = 160;
 
 export class CatalogViewport {
+  constructor(private scrollElement: () => Element | null) {}
+
   private top = 0;
   private height = 0;
   private listeners = new Set<() => void>();
+  private observer?: IntersectionObserver;
+  private webRows = new Map<Element, (visible: boolean) => void>();
 
   update(top: number, height: number) {
     if (top === this.top && height === this.height) return;
@@ -24,5 +28,18 @@ export class CatalogViewport {
   subscribe(listener: () => void) {
     this.listeners.add(listener);
     return () => { this.listeners.delete(listener); };
+  }
+
+  observeElement(element: Element, listener: (visible: boolean) => void) {
+    this.observer ??= new IntersectionObserver(entries => {
+      for (const entry of entries) this.webRows.get(entry.target)?.(entry.isIntersecting);
+    }, {root: this.scrollElement(), rootMargin: `${CAROUSEL_LOOKAHEAD}px 0px`});
+    const observer = this.observer;
+    this.webRows.set(element, listener);
+    observer.observe(element);
+    return () => {
+      observer.unobserve(element);
+      this.webRows.delete(element);
+    };
   }
 }

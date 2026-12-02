@@ -301,7 +301,9 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   const showDetails = !boardVisible;
   // New destinations start at the top; updates within a match keep its position.
   const contentKey = gameVisible ? `match:${p.selectedMatch!.id}` : screen === 'games' && p.selectedGameId ? `game:${p.selectedGameId}` : screen;
-  const catalogViewport = useMemo(() => new CatalogViewport(), [contentKey]);
+  const catalogViewport = useMemo(() => new CatalogViewport(
+    () => (content.current?.getScrollableNode() ?? null) as unknown as Element | null,
+  ), [contentKey]);
   const openHeaderDialog=(destination:'account'|'inbox')=>{
     // iOS presents sibling modals after the current modal finishes dismissing.
     if(Platform.OS==='ios'&&matchMenuOpen){setMenuDestination(destination);onCloseMatchMenu();return;}
