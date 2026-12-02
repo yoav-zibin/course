@@ -11,14 +11,321 @@
   "all_state_public": false,
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
-  "server_code": "const suit=c=>Math.floor(c/13);\nconst rank=c=>c%13+2;\nconst points={10:10,11:11,12:2,13:3,14:4};\nfunction deal(s,ctx){\n  const deck=Array.from({length:52},(_,i)=>i).filter(c=>rank(c)>=6);\n  for(let i=35;i>0;i--){\n    const j=Math.floor(ctx.random()*(i+1));\n    [deck[i],deck[j]]=[deck[j],deck[i]];\n  }\n  s.hands=Array.from({length:4},(_,i)=>deck.slice(i*9,i*9+9));\n  s.up=deck[35];s.trump=suit(s.up);s.seat=(s.dealer+1)%4;s.trick=[];\n}\nfunction legal(s){\n  const hand=s.hands[s.seat];\n  const follow=s.trick.length?hand.filter(c=>suit(c)===suit(s.trick[0].card)):[];\n  return follow.length?follow:hand;\n}\nconst game={\n  newMatch(ctx){\n    const state={dealer:3,round:0,scores:[0,0],winners:[]};\n    deal(state,ctx);\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[s.seat].id!==id||!legal(s).includes(m.card))\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const state={...s,seat:(s.seat+1)%4,scores:[...s.scores],\n      hands:s.hands.map((h,i)=>i===s.seat?h.filter(c=>c!==m.card):h),\n      trick:[...s.trick,{seat:s.seat,card:m.card}]};\n    if(state.trick.length===4){\n      const lead=suit(state.trick[0].card);\n      const strength=c=>suit(c)===s.trump?50+(rank(c)===11?15:rank(c)):suit(c)===lead?25+rank(c):rank(c);\n      state.seat=state.trick.reduce((a,b)=>strength(b.card)>strength(a.card)?b:a).seat;\n      state.scores[state.seat%2]+=state.trick.reduce((sum,p)=>sum+(suit(p.card)===s.trump?points[rank(p.card)]??0:0),0);\n      state.trick=[];\n      if(Math.max(...state.scores)>=41){\n        state.winners=ctx.players.flatMap((_,i)=>state.scores[i%2]>=41?[i]:[]);\n        const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n        const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n        const paid=winners.length?winners:humans;\n        return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n          Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n      }\n      if(state.hands.every(h=>!h.length)){\n        state.round++;\n        state.dealer=(state.dealer+1)%4;\n        deal(state,ctx);\n      }\n    }\n    return {state,turn:[ctx.players[state.seat].id]};\n  },\n  viewFor(s,id,ctx){\n    const {hands,seed,...visible}=s;\n    const i=ctx.players.findIndex(p=>p.id===id);\n    return {...visible,hand:hands[i]??[],legal:i===s.seat?legal(s):[]};\n  },\n  computerMove(s){\n    const strength=c=>suit(c)===s.trump?50+(rank(c)===11?15:rank(c)):rank(c);\n    return {card:[...legal(s)].sort((a,b)=>strength(b)-strength(a))[0]};\n  },\n  randomMove(s,id,ctx){\n    const options=legal(s);\n    return {card:options[Math.floor(ctx.random()*options.length)]};\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return win(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const suit=c=>Math.floor(c/13);\nconst rank=c=>c%13+2;\nconst points={10:10,11:11,12:2,13:3,14:4};\nfunction deal(s,ctx){\n  const deck=Array.from({length:52},(_,i)=>i).filter(c=>rank(c)>=6);\n  for(let i=35;i>0;i--){\n    const j=Math.floor(ctx.random()*(i+1));\n    [deck[i],deck[j]]=[deck[j],deck[i]];\n  }\n  s.hands = [[], [], [], []];\n  deck.forEach((card, i) => s.hands[(s.dealer + 1 + i) % 4].push(card));\n  s.up=deck[35];s.trump=suit(s.up);s.seat=(s.dealer+1)%4;s.trick=[];\n}\nfunction legal(s){\n  const hand=s.hands[s.seat];\n  const follow=s.trick.length?hand.filter(c=>suit(c)===suit(s.trick[0].card)):[];\n  return follow.length?follow:hand;\n}\nconst game={\n  newMatch(ctx){\n    const state={dealer:3,round:0,scores:[0,0],winners:[],lastTrick:null};\n    deal(state,ctx);\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[s.seat].id!==id||!legal(s).includes(m.card))\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const state={...s,seat:(s.seat+1)%4,scores:[...s.scores],\n      hands:s.hands.map((h,i)=>i===s.seat?h.filter(c=>c!==m.card):h),\n      trick:[...s.trick,{seat:s.seat,card:m.card}]};\n    if(state.trick.length===4){\n      const lead=suit(state.trick[0].card);\n      const strength=c=>suit(c)===s.trump?50+(rank(c)===11?15:rank(c)):suit(c)===lead?25+rank(c):rank(c);\n      state.seat=state.trick.reduce((a,b)=>strength(b.card)>strength(a.card)?b:a).seat;\n      const captured = state.trick.reduce((sum, play) =>\n        sum + (suit(play.card) === s.trump ? points[rank(play.card)] ?? 0 : 0), 0);\n      state.lastTrick = { cards: state.trick, winner: state.seat, points: captured, round: s.round };\n      state.scores[state.seat % 2] += captured;\n      state.trick=[];\n      if(Math.max(...state.scores)>=41){\n        state.winners=ctx.players.flatMap((_,i)=>state.scores[i%2]>=41?[i]:[]);\n        const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n        const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n        const paid=winners.length?winners:humans;\n        const outcome = { kind: \"win\", winner_ids: state.winners.map(i => ctx.players[i].id) };\n        return {state,turn:null,outcome,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n          Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n      }\n      if(state.hands.every(h=>!h.length)){\n        state.round++;\n        state.dealer=(state.dealer+1)%4;\n        deal(state,ctx);\n      }\n    }\n    return {state,turn:[ctx.players[state.seat].id]};\n  },\n  viewFor(s,id,ctx){\n    const {hands,...visible}=s;\n    const i=ctx.players.findIndex(p=>p.id===id);\n    return {...visible,hand:hands[i]??[],legal:i===s.seat&&!s.winners.length?legal(s):[]};\n  },\n  computerMove(s){\n    const strength=c=>suit(c)===s.trump?50+(rank(c)===11?15:rank(c)):rank(c);\n    return {card:[...legal(s)].sort((a,b)=>strength(b)-strength(a))[0]};\n  },\n  randomMove(s,id,ctx){\n    const options=legal(s);\n    return {card:options[Math.floor(ctx.random()*options.length)]};\n  }\n};\n",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 480,
-      "height": 700,
-      "camera_enabled": false
+    "assets": {
+      "card_0": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTEwIiByPSIxMCIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjQiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTAiIGN5PSI0IiByPSIxMCIvPjxwYXRoIGQ9Ik0tNCAzaDhsMiAyMEgtNnoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_1": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTEwIiByPSIxMCIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjQiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTAiIGN5PSI0IiByPSIxMCIvPjxwYXRoIGQ9Ik0tNCAzaDhsMiAyMEgtNnoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_10": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+UTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTEwIiByPSIxMCIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjQiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTAiIGN5PSI0IiByPSIxMCIvPjxwYXRoIGQ9Ik0tNCAzaDhsMiAyMEgtNnoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+UTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_11": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTEwIiByPSIxMCIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjQiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTAiIGN5PSI0IiByPSIxMCIvPjxwYXRoIGQ9Ik0tNCAzaDhsMiAyMEgtNnoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_12": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+QTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTEwIiByPSIxMCIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjQiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTAiIGN5PSI0IiByPSIxMCIvPjxwYXRoIGQ9Ik0tNCAzaDhsMiAyMEgtNnoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+QTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_13": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yMSAxNSAwIDAgMjEtMTUgMHoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_14": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yMSAxNSAwIDAgMjEtMTUgMHoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_15": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NDwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yMSAxNSAwIDAgMjEtMTUgMHoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NDwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_16": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yMSAxNSAwIDAgMjEtMTUgMHoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_17": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yMSAxNSAwIDAgMjEtMTUgMHoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_18": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yMSAxNSAwIDAgMjEtMTUgMHoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_19": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+ODwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yMSAxNSAwIDAgMjEtMTUgMHoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+ODwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_2": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NDwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTEwIiByPSIxMCIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjQiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTAiIGN5PSI0IiByPSIxMCIvPjxwYXRoIGQ9Ik0tNCAzaDhsMiAyMEgtNnoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NDwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_20": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+OTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yMSAxNSAwIDAgMjEtMTUgMHoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+OTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_21": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MTA8L3RleHQ+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkgNDMpIHNjYWxlKC4yNykiPjxwYXRoIGQ9Ik0wLTIxIDE1IDAgMCAyMS0xNSAweiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0OCA3NCkgc2NhbGUoMS4xKSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk2IDEzNikgcm90YXRlKDE4MCkiPjx0ZXh0IHg9IjEyIiB5PSIyOSIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9ImJvbGQiPjEwPC90ZXh0PjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5IDQzKSBzY2FsZSguMjcpIj48cGF0aCBkPSJNMC0yMSAxNSAwIDAgMjEtMTUgMHoiLz48L2c+PC9nPjwvZz48L3N2Zz4=",
+        "width": 100
+      },
+      "card_22": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yMSAxNSAwIDAgMjEtMTUgMHoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_23": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+UTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yMSAxNSAwIDAgMjEtMTUgMHoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+UTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_24": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yMSAxNSAwIDAgMjEtMTUgMHoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_25": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+QTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yMSAxNSAwIDAgMjEtMTUgMHoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+QTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjEgMTUgMCAwIDIxLTE1IDB6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_26": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMCAxOUMtMzctNS0xMy0zMSAwLTE0QzEzLTMxIDM3LTUgMCAxOXoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_27": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMCAxOUMtMzctNS0xMy0zMSAwLTE0QzEzLTMxIDM3LTUgMCAxOXoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_28": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NDwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMCAxOUMtMzctNS0xMy0zMSAwLTE0QzEzLTMxIDM3LTUgMCAxOXoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NDwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_29": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMCAxOUMtMzctNS0xMy0zMSAwLTE0QzEzLTMxIDM3LTUgMCAxOXoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_3": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTEwIiByPSIxMCIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjQiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTAiIGN5PSI0IiByPSIxMCIvPjxwYXRoIGQ9Ik0tNCAzaDhsMiAyMEgtNnoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_30": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMCAxOUMtMzctNS0xMy0zMSAwLTE0QzEzLTMxIDM3LTUgMCAxOXoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_31": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMCAxOUMtMzctNS0xMy0zMSAwLTE0QzEzLTMxIDM3LTUgMCAxOXoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_32": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+ODwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMCAxOUMtMzctNS0xMy0zMSAwLTE0QzEzLTMxIDM3LTUgMCAxOXoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+ODwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_33": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+OTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMCAxOUMtMzctNS0xMy0zMSAwLTE0QzEzLTMxIDM3LTUgMCAxOXoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+OTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_34": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MTA8L3RleHQ+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkgNDMpIHNjYWxlKC4yNykiPjxwYXRoIGQ9Ik0wIDE5Qy0zNy01LTEzLTMxIDAtMTRDMTMtMzEgMzctNSAwIDE5eiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0OCA3NCkgc2NhbGUoMS4xKSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk2IDEzNikgcm90YXRlKDE4MCkiPjx0ZXh0IHg9IjEyIiB5PSIyOSIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9ImJvbGQiPjEwPC90ZXh0PjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5IDQzKSBzY2FsZSguMjcpIj48cGF0aCBkPSJNMCAxOUMtMzctNS0xMy0zMSAwLTE0QzEzLTMxIDM3LTUgMCAxOXoiLz48L2c+PC9nPjwvZz48L3N2Zz4=",
+        "width": 100
+      },
+      "card_35": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMCAxOUMtMzctNS0xMy0zMSAwLTE0QzEzLTMxIDM3LTUgMCAxOXoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_36": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+UTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMCAxOUMtMzctNS0xMy0zMSAwLTE0QzEzLTMxIDM3LTUgMCAxOXoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+UTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_37": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMCAxOUMtMzctNS0xMy0zMSAwLTE0QzEzLTMxIDM3LTUgMCAxOXoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_38": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhZTQ1NGMiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjYWU0NTRjIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+QTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMCAxOUMtMzctNS0xMy0zMSAwLTE0QzEzLTMxIDM3LTUgMCAxOXoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+QTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAgMTlDLTM3LTUtMTMtMzEgMC0xNEMxMy0zMSAzNy01IDAgMTl6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_39": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yM0MtNi0xMi0yOSAzLTE1IDE0Qy04IDIwLTEgMTItMSA2TC01IDIzSDVMMSA2QzEgMTIgOCAyMCAxNSAxNEMyOSAzIDYtMTIgMC0yM3oiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_4": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTEwIiByPSIxMCIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjQiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTAiIGN5PSI0IiByPSIxMCIvPjxwYXRoIGQ9Ik0tNCAzaDhsMiAyMEgtNnoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_40": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yM0MtNi0xMi0yOSAzLTE1IDE0Qy04IDIwLTEgMTItMSA2TC01IDIzSDVMMSA2QzEgMTIgOCAyMCAxNSAxNEMyOSAzIDYtMTIgMC0yM3oiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_41": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NDwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yM0MtNi0xMi0yOSAzLTE1IDE0Qy04IDIwLTEgMTItMSA2TC01IDIzSDVMMSA2QzEgMTIgOCAyMCAxNSAxNEMyOSAzIDYtMTIgMC0yM3oiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NDwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_42": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yM0MtNi0xMi0yOSAzLTE1IDE0Qy04IDIwLTEgMTItMSA2TC01IDIzSDVMMSA2QzEgMTIgOCAyMCAxNSAxNEMyOSAzIDYtMTIgMC0yM3oiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_43": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yM0MtNi0xMi0yOSAzLTE1IDE0Qy04IDIwLTEgMTItMSA2TC01IDIzSDVMMSA2QzEgMTIgOCAyMCAxNSAxNEMyOSAzIDYtMTIgMC0yM3oiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_44": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yM0MtNi0xMi0yOSAzLTE1IDE0Qy04IDIwLTEgMTItMSA2TC01IDIzSDVMMSA2QzEgMTIgOCAyMCAxNSAxNEMyOSAzIDYtMTIgMC0yM3oiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_45": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+ODwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yM0MtNi0xMi0yOSAzLTE1IDE0Qy04IDIwLTEgMTItMSA2TC01IDIzSDVMMSA2QzEgMTIgOCAyMCAxNSAxNEMyOSAzIDYtMTIgMC0yM3oiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+ODwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_46": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+OTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yM0MtNi0xMi0yOSAzLTE1IDE0Qy04IDIwLTEgMTItMSA2TC01IDIzSDVMMSA2QzEgMTIgOCAyMCAxNSAxNEMyOSAzIDYtMTIgMC0yM3oiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+OTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_47": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MTA8L3RleHQ+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkgNDMpIHNjYWxlKC4yNykiPjxwYXRoIGQ9Ik0wLTIzQy02LTEyLTI5IDMtMTUgMTRDLTggMjAtMSAxMi0xIDZMLTUgMjNINUwxIDZDMSAxMiA4IDIwIDE1IDE0QzI5IDMgNi0xMiAwLTIzeiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0OCA3NCkgc2NhbGUoMS4xKSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk2IDEzNikgcm90YXRlKDE4MCkiPjx0ZXh0IHg9IjEyIiB5PSIyOSIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9ImJvbGQiPjEwPC90ZXh0PjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5IDQzKSBzY2FsZSguMjcpIj48cGF0aCBkPSJNMC0yM0MtNi0xMi0yOSAzLTE1IDE0Qy04IDIwLTEgMTItMSA2TC01IDIzSDVMMSA2QzEgMTIgOCAyMCAxNSAxNEMyOSAzIDYtMTIgMC0yM3oiLz48L2c+PC9nPjwvZz48L3N2Zz4=",
+        "width": 100
+      },
+      "card_48": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yM0MtNi0xMi0yOSAzLTE1IDE0Qy04IDIwLTEgMTItMSA2TC01IDIzSDVMMSA2QzEgMTIgOCAyMCAxNSAxNEMyOSAzIDYtMTIgMC0yM3oiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_49": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+UTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yM0MtNi0xMi0yOSAzLTE1IDE0Qy04IDIwLTEgMTItMSA2TC01IDIzSDVMMSA2QzEgMTIgOCAyMCAxNSAxNEMyOSAzIDYtMTIgMC0yM3oiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+UTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_5": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTEwIiByPSIxMCIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjQiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTAiIGN5PSI0IiByPSIxMCIvPjxwYXRoIGQ9Ik0tNCAzaDhsMiAyMEgtNnoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+NzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_50": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yM0MtNi0xMi0yOSAzLTE1IDE0Qy04IDIwLTEgMTItMSA2TC01IDIzSDVMMSA2QzEgMTIgOCAyMCAxNSAxNEMyOSAzIDYtMTIgMC0yM3oiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SzwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_51": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+QTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48cGF0aCBkPSJNMC0yM0MtNi0xMi0yOSAzLTE1IDE0Qy04IDIwLTEgMTItMSA2TC01IDIzSDVMMSA2QzEgMTIgOCAyMCAxNSAxNEMyOSAzIDYtMTIgMC0yM3oiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+QTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PHBhdGggZD0iTTAtMjNDLTYtMTItMjkgMy0xNSAxNEMtOCAyMC0xIDEyLTEgNkwtNSAyM0g1TDEgNkMxIDEyIDggMjAgMTUgMTRDMjkgMyA2LTEyIDAtMjN6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_6": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+ODwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTEwIiByPSIxMCIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjQiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTAiIGN5PSI0IiByPSIxMCIvPjxwYXRoIGQ9Ik0tNCAzaDhsMiAyMEgtNnoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+ODwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_7": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+OTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTEwIiByPSIxMCIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjQiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTAiIGN5PSI0IiByPSIxMCIvPjxwYXRoIGQ9Ik0tNCAzaDhsMiAyMEgtNnoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+OTwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      },
+      "card_8": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+MTA8L3RleHQ+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkgNDMpIHNjYWxlKC4yNykiPjxjaXJjbGUgY3g9IjAiIGN5PSItMTAiIHI9IjEwIi8+PGNpcmNsZSBjeD0iLTEwIiBjeT0iNCIgcj0iMTAiLz48Y2lyY2xlIGN4PSIxMCIgY3k9IjQiIHI9IjEwIi8+PHBhdGggZD0iTS00IDNoOGwyIDIwSC02eiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0OCA3NCkgc2NhbGUoMS4xKSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk2IDEzNikgcm90YXRlKDE4MCkiPjx0ZXh0IHg9IjEyIiB5PSIyOSIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9ImJvbGQiPjEwPC90ZXh0PjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5IDQzKSBzY2FsZSguMjcpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTEwIiByPSIxMCIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjQiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTAiIGN5PSI0IiByPSIxMCIvPjxwYXRoIGQ9Ik0tNCAzaDhsMiAyMEgtNnoiLz48L2c+PC9nPjwvZz48L3N2Zz4=",
+        "width": 100
+      },
+      "card_9": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNiIgcng9IjExIiBmaWxsPSIjMDMxYjI0IiBvcGFjaXR5PSIuMjIiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iMTM0IiByeD0iMTAiIGZpbGw9IiNmZmZjZjMiIHN0cm9rZT0iI2Q1ZDljYiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjQiIHJ4PSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMDNlNGQiIHN0cm9rZS1vcGFjaXR5PSIuMTIiLz48ZyBmaWxsPSIjMjAzZTRkIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ4IDc0KSBzY2FsZSgxLjEpIj48Y2lyY2xlIGN4PSIwIiBjeT0iLTEwIiByPSIxMCIvPjxjaXJjbGUgY3g9Ii0xMCIgY3k9IjQiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTAiIGN5PSI0IiByPSIxMCIvPjxwYXRoIGQ9Ik0tNCAzaDhsMiAyMEgtNnoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMTM2KSByb3RhdGUoMTgwKSI+PHRleHQgeD0iMTIiIHk9IjI5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iYm9sZCI+SjwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOSA0Mykgc2NhbGUoLjI3KSI+PGNpcmNsZSBjeD0iMCIgY3k9Ii0xMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSItMTAiIGN5PSI0IiByPSIxMCIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iNCIgcj0iMTAiLz48cGF0aCBkPSJNLTQgM2g4bDIgMjBILTZ6Ii8+PC9nPjwvZz48L2c+PC9zdmc+",
+        "width": 100
+      }
     },
     "boards": [
       {
@@ -27,174 +334,107 @@
         "x": 0,
         "y": 0,
         "width": 480,
-        "height": 700,
-        "color": "#0c2630",
-        "line_color": "#0c2630"
+        "height": 620,
+        "color": "#102d2a",
+        "line_color": "#102d2a"
       }
     ],
+    "format": "buildplay-ui",
+    "motion": {
+      "easing": "ease-out",
+      "move_ms": 240
+    },
     "piece_types": {
-      "table_art": {
-        "shape": "image",
-        "asset": "table_art",
+      "background": {
+        "shape": "rect",
         "width": 480,
-        "height": 700,
-        "text_color": "#fffbec",
-        "font_size": 20,
+        "height": 620,
+        "color": "#102d2a",
+        "border_color": "#102d2a",
         "action_outline": "none"
       },
-      "seat_active": {
-        "shape": "image",
-        "asset": "seat_active",
-        "width": 134,
-        "height": 44,
-        "text_color": "#fffbec",
-        "font_size": 20,
+      "team": {
+        "shape": "rect",
+        "width": 214,
+        "height": 88,
+        "color": "#194139",
+        "border_color": "#3e695a",
         "action_outline": "none"
       },
-      "seat_idle": {
-        "shape": "image",
-        "asset": "seat_idle",
-        "width": 134,
-        "height": 44,
-        "text_color": "#fffbec",
-        "font_size": 20,
+      "winning_team": {
+        "shape": "rect",
+        "width": 214,
+        "height": 88,
+        "color": "#3f5138",
+        "border_color": "#ffe097",
         "action_outline": "none"
       },
-      "primary_button": {
-        "shape": "image",
-        "asset": "primary_button",
-        "width": 340,
-        "height": 66,
-        "text_color": "#fffbec",
-        "font_size": 20,
+      "slot": {
+        "shape": "rect",
+        "width": 60,
+        "height": 68,
+        "color": "#1a3a34",
+        "border_color": "#3e695a",
         "action_outline": "none"
       },
-      "gold_button": {
-        "shape": "image",
-        "asset": "gold_button",
-        "width": 340,
-        "height": 66,
-        "text_color": "#163d3c",
-        "font_size": 20,
+      "won_slot": {
+        "shape": "rect",
+        "width": 60,
+        "height": 68,
+        "color": "#ffe097",
+        "border_color": "#ffe097",
         "action_outline": "none"
       },
-      "take_button": {
-        "shape": "image",
-        "asset": "take_button",
-        "width": 130,
-        "height": 52,
-        "text_color": "#fffbec",
-        "font_size": 20,
-        "action_outline": "none"
-      },
-      "result_panel": {
-        "shape": "image",
-        "asset": "result_panel",
-        "width": 370,
-        "height": 115,
-        "text_color": "#fffbec",
-        "font_size": 20,
-        "action_outline": "none"
-      },
-      "gem": {
-        "shape": "image",
-        "asset": "gem",
-        "width": 65,
-        "height": 54,
-        "text_color": "#fffbec",
-        "font_size": 20,
+      "legal_card": {
+        "shape": "rect",
+        "width": 79,
+        "height": 96,
+        "color": "#ffe097",
+        "border_color": "#ffe097",
         "action_outline": "none"
       },
       "hand_card": {
-        "shape": "card",
-        "width": 57,
-        "height": 83
+        "shape": "image",
+        "width": 74,
+        "height": 91
       },
-      "table_card": {
-        "shape": "card",
-        "width": 75,
-        "height": 108
-      },
-      "large_card": {
-        "shape": "card",
-        "width": 100,
-        "height": 144
-      },
-      "pile": {
-        "shape": "card_pile",
-        "width": 75,
-        "height": 108
-      }
-    },
-    "assets": {
-      "table_art": {
-        "media_type": "image/svg+xml",
-        "width": 480,
-        "height": 700,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iNzAwIiB2aWV3Qm94PSIwIDAgNDgwIDcwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDI9Ii44IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE3M2Y0MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA5MWYyOSIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJmZWx0Ij48c3RvcCBzdG9wLWNvbG9yPSIjMjg2MzViIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTc0NDNmIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSI3MDAiIHJ4PSIyNiIgZmlsbD0idXJsKCNiZykiLz48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSI0NjAiIGhlaWdodD0iNjgwIiByeD0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I5ZDVjMCIgc3Ryb2tlLW9wYWNpdHk9Ii4xNCIvPjxwYXRoIGQ9Ik0yNiA2N0g0NTQiIHN0cm9rZT0iI2Q5YzI5MCIgc3Ryb2tlLW9wYWNpdHk9Ii4yOCIvPjxlbGxpcHNlIGN4PSIyNDAiIGN5PSIzMDAiIHJ4PSIyMTQiIHJ5PSIxMTUiIGZpbGw9IiMwNjFkMjIiIG9wYWNpdHk9Ii40Ii8+PGVsbGlwc2UgY3g9IjI0MCIgY3k9IjI4OSIgcng9IjIxMSIgcnk9IjExMiIgZmlsbD0idXJsKCNmZWx0KSIgc3Ryb2tlPSIjYjdiNDhhIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iMjQwIiBjeT0iMjg5IiByeD0iMTk5IiByeT0iMTAxIiBmaWxsPSIjMjA1MTQ5IiBmaWxsLW9wYWNpdHk9Ii4xMiIgc3Ryb2tlPSIjYzlkOWI5IiBzdHJva2Utb3BhY2l0eT0iLjE1Ii8+PHJlY3QgeD0iMjAiIHk9IjQ0MiIgd2lkdGg9IjQ0MCIgaGVpZ2h0PSIyMzEiIHJ4PSIxOCIgZmlsbD0iIzA2MWIyNCIgZmlsbC1vcGFjaXR5PSIuNTYiIHN0cm9rZT0iI2IwY2NjMCIgc3Ryb2tlLW9wYWNpdHk9Ii4xMiIvPjxwYXRoIGQ9Ik00MCA0NzRINDQwIiBzdHJva2U9IiNhNWM1YmEiIHN0cm9rZS1vcGFjaXR5PSIuMTYiLz48cGF0aCBkPSJNMjE5IDM2OWwyMS0xMiAyMSAxMi0yMSAxMnoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q0YzA4YiIgc3Ryb2tlLW9wYWNpdHk9Ii4zNSIvPjwvc3ZnPg=="
-      },
-      "seat_active": {
-        "media_type": "image/svg+xml",
-        "width": 134,
-        "height": 44,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzQiIGhlaWdodD0iNDQiIHZpZXdCb3g9IjAgMCAxMzQgNDQiPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIxMzIiIGhlaWdodD0iMzkiIHJ4PSIxMyIgZmlsbD0iIzA0MTkxZSIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjEzMiIgaGVpZ2h0PSIzOSIgcng9IjEzIiBmaWxsPSIjMzQ1ZDUwIiBzdHJva2U9IiNkOGJkNzciIHN0cm9rZS1vcGFjaXR5PSIuOCIvPjwvc3ZnPg=="
-      },
-      "seat_idle": {
-        "media_type": "image/svg+xml",
-        "width": 134,
-        "height": 44,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzQiIGhlaWdodD0iNDQiIHZpZXdCb3g9IjAgMCAxMzQgNDQiPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIxMzIiIGhlaWdodD0iMzkiIHJ4PSIxMyIgZmlsbD0iIzA0MTkxZSIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjEzMiIgaGVpZ2h0PSIzOSIgcng9IjEzIiBmaWxsPSIjMTMzNjNiIiBzdHJva2U9IiMzMzU0NTYiIHN0cm9rZS1vcGFjaXR5PSIuOCIvPjwvc3ZnPg=="
-      },
-      "primary_button": {
-        "media_type": "image/svg+xml",
-        "width": 340,
-        "height": 66,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNDAiIGhlaWdodD0iNjYiIHZpZXdCb3g9IjAgMCAzNDAgNjYiPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIzMzgiIGhlaWdodD0iNjEiIHJ4PSIxMyIgZmlsbD0iIzA0MTkxZSIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjMzOCIgaGVpZ2h0PSI2MSIgcng9IjEzIiBmaWxsPSIjMzE3NTYyIiBzdHJva2U9IiM3NGI2OTUiIHN0cm9rZS1vcGFjaXR5PSIuOCIvPjwvc3ZnPg=="
-      },
-      "gold_button": {
-        "media_type": "image/svg+xml",
-        "width": 340,
-        "height": 66,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNDAiIGhlaWdodD0iNjYiIHZpZXdCb3g9IjAgMCAzNDAgNjYiPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIzMzgiIGhlaWdodD0iNjEiIHJ4PSIxMyIgZmlsbD0iIzA0MTkxZSIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjMzOCIgaGVpZ2h0PSI2MSIgcng9IjEzIiBmaWxsPSIjZDdiYzc3IiBzdHJva2U9IiNmNGRlYTQiIHN0cm9rZS1vcGFjaXR5PSIuOCIvPjwvc3ZnPg=="
-      },
-      "take_button": {
-        "media_type": "image/svg+xml",
-        "width": 130,
-        "height": 52,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzAiIGhlaWdodD0iNTIiIHZpZXdCb3g9IjAgMCAxMzAgNTIiPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIxMjgiIGhlaWdodD0iNDciIHJ4PSIxMyIgZmlsbD0iIzA0MTkxZSIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjEyOCIgaGVpZ2h0PSI0NyIgcng9IjEzIiBmaWxsPSIjMzE1OTU0IiBzdHJva2U9IiM3OGI1YTAiIHN0cm9rZS1vcGFjaXR5PSIuOCIvPjwvc3ZnPg=="
-      },
-      "result_panel": {
-        "media_type": "image/svg+xml",
-        "width": 370,
-        "height": 115,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNzAiIGhlaWdodD0iMTE1IiB2aWV3Qm94PSIwIDAgMzcwIDExNSI+PHJlY3QgeD0iMSIgeT0iNCIgd2lkdGg9IjM2OCIgaGVpZ2h0PSIxMTAiIHJ4PSIxMyIgZmlsbD0iIzA0MTkxZSIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM2OCIgaGVpZ2h0PSIxMTAiIHJ4PSIxMyIgZmlsbD0iIzE3M2UzZSIgc3Ryb2tlPSIjYzliMTZkIiBzdHJva2Utb3BhY2l0eT0iLjgiLz48L3N2Zz4="
-      },
-      "gem": {
-        "media_type": "image/svg+xml",
-        "width": 70,
-        "height": 58,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MCIgaGVpZ2h0PSI1OCIgdmlld0JveD0iMCAwIDcwIDU4Ij48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImciIGN4PSIuMyIgY3k9Ii4yIj48c3RvcCBzdG9wLWNvbG9yPSIjZTRmZmRmIi8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNhOGUwYmMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzYzg4N2MiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48ZWxsaXBzZSBjeD0iMzUiIGN5PSI0MyIgcng9IjI3IiByeT0iMTAiIGZpbGw9IiMwMzFmMjgiIG9wYWNpdHk9Ii4yOCIvPjxlbGxpcHNlIGN4PSIzNCIgY3k9IjI5IiByeD0iMjciIHJ5PSIyNCIgZmlsbD0idXJsKCNnKSIgc3Ryb2tlPSIjZTVmZmQ5IiBzdHJva2Utb3BhY2l0eT0iLjciLz48ZWxsaXBzZSBjeD0iMjUiIGN5PSIxNyIgcng9IjExIiByeT0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjUiLz48L3N2Zz4="
+      "trick_card": {
+        "shape": "image",
+        "width": 51,
+        "height": 61
       }
     },
     "strings": {
-      "title": "Catch the Ten",
-      "cards": "Cards: {cards}",
-      "pile": "Pile: {cards}",
-      "turn": "Player {name}'s turn",
-      "winners": "{names} wins",
-      "server_illegal": "Choose a legal move on your turn.",
       "polish_hand": "YOUR HAND",
-      "polish_table": "TABLE",
-      "polish_finished": "ROUND COMPLETE"
+      "server_illegal": "Choose a legal move on your turn.",
+      "title": "Catch the Ten",
+      "turn": "Player {name}'s turn",
+      "goal": "First to {points}",
+      "trump": "Trump {suit} · Turn-up {card}",
+      "team_score": "Team {number} · {score}",
+      "seat": "Seat {number}",
+      "you": "{name} (you)",
+      "ended": "Match ended",
+      "win": "Team {number} wins",
+      "your_turn": "Your turn",
+      "follow": "Follow {suit}. Tap a highlighted card.",
+      "lead": "Lead the trick. Tap any card.",
+      "any": "You can tap any card.",
+      "led": "Lead suit {suit}",
+      "deal": "Deal {number}",
+      "last_points": "{name} won the last trick · +{points}",
+      "last_zero": "{name} won the last trick",
+      "first": "Waiting for the first lead"
     },
-    "ui_code": "const KIND = \"catch_the_ten\";\nconst SOURCE_STRINGS = {\"title\": \"Catch the Ten\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\"};\nconst baseGameUI = {\n  reduce(message, previous) {\n    const match = message.type === \"ui_event\" ? message.state_changed : message;\n    const v = match.view || match.state;\n    const over = match.status === \"over\";\n    const actor = match.acting_for_player_index;\n    const active = !over && !match.replay && Number.isInteger(actor) &&\n      match.turn_of_player_indices?.includes(actor);\n    const click = message.event?.type === \"tap\" ? message.event.id : null;\n    const strings = { ...SOURCE_STRINGS, ...match.strings };\n    const t = (key, values = {}) => (strings[key] || key)\n      .replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name] ?? \"\"));\n    const who = seat => match.players?.[seat]?.name || String(seat + 1);\n    const suits = [\"♣\", \"♦\", \"♥\", \"♠\"];\n    const faces = [\"25\",\"50\",\"75\",\"100\",\"200\",\"⛽\",\"🛞\",\"💥\",\"🛑\",\"🚧\",\"🛢\",\"🔧\",\"🚑\",\"🟢\",\"🏁\",\"🛡⛽\",\"🛡🛞\",\"🛡💥\",\"🛡🚦\"];\n    const face = c => KIND === \"mille_bornes\" ? faces[c] :\n      c >= 104 ? \"🃏\" : [\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"J\",\"Q\",\"K\",\"A\"][c % 13] +\n      suits[Math.floor((c % 52) / 13)];\n    const scene = { labels: [], pieces: [], controls: [] };\n    const moves = new Map();\n    const label = (id,text,y,size = 19) => scene.labels.push({id,text,x:20,y,font_size:size});\n    const button = (id,text,move) => {\n      if (!active) return;\n      scene.controls.push({id,kind:\"button\",label:String(text)});\n      moves.set(id,move);\n    };\n    const winners = v.winners || [];\n    label(\"status\", over ? winners.length ? t(\"winners\",{names:winners.map(who).join(\", \")}) :\n      (strings.tie || \"Game over\") : t(\"turn\",{name:who(v.seat)}), 15, 24);\n    const scores = v.totals || v.miles || v.scores || v.counts;\n    if (scores) label(\"scores\",t(\"cards\",{cards:scores.join(\" · \")}),50);\n    const table = v.table || v.trick?.map(play => play.card) || [];\n    const publicCards = KIND === \"catch_the_ten\" ? [v.up,...table] :\n      KIND === \"conquian\" && v.top >= 0 ? [v.top] : table;\n    const trump = v.trump >= 0 ? suits[v.trump] + \"  \" : \"\";\n    label(\"table\",t(\"pile\",{cards:trump + publicCards.map(face).join(\" \")}),78);\n    let picked = previous?.moveCount === match.move_count && previous?.actor === actor\n      ? previous.picked || [] : [];\n    const hand = v.hand || [];\n    if (KIND === \"big_two\" && active && /^hand_\\d+$/.test(click || \"\")) {\n      const card = Number(click.slice(5));\n      if (hand.includes(card)) {\n        if (picked.includes(card)) picked = picked.filter(value => value !== card);\n        else if (picked.length < 5) picked = [...picked,card];\n      }\n    }\n    const direct = v.discarding ? hand : v.legal || [];\n    hand.forEach((card, i) => {\n      const directMove = active && direct.includes(card);\n      const id = KIND === \"big_two\" ? \"hand_\" + card : \"hand_\" + i;\n      scene.pieces.push({\n        id,type:\"card\",board:\"hand\",text:face(card),\n        position:{x:32+(i%8)*64,y:39+Math.floor(i/8)*80},\n        actions:active && (KIND === \"big_two\" || directMove) ? [\"tap\"] : [],\n        selected:picked.includes(card)\n      });\n      if (directMove) moves.set(id,v.discarding ? {discard:card} : {card});\n    });\n    if (KIND === \"big_two\") {\n      if (picked.length) button(\"play\",t(\"playSelected\"),{cards:picked});\n      if (table.length) button(\"pass\",t(\"pass\"),{pass:true});\n    }\n    if (KIND === \"pedro\" && v.phase === 0) {\n      for (let bid = Math.max(7,v.bid+1); bid <= 14; bid++) button(\"bid_\"+bid,t(\"bid\",{number:bid}),{bid});\n      if (v.bid || v.bids < 3) button(\"pass\",t(\"pass\"),{pass:true});\n    }\n    if ((v.trump < 0 && [\"court_piece\",\"sergeant_major\"].includes(KIND)) ||\n        (KIND === \"pedro\" && v.phase === 1)) {\n      suits.forEach((symbol,trump) => button(\"trump_\"+trump,symbol,{trump}));\n    }\n    if (KIND === \"sergeant_major\" && v.bids[v.seat] < 0) {\n      for (let bid=2; bid<=8; bid++) button(\"bid_\"+bid,bid,{bid});\n    }\n    (v.choices || []).forEach((move,index) => {\n      let caption;\n      if (KIND === \"conquian\") {\n        caption = move.pass ? t(\"pass\") : move.draw !== undefined ? t(move.draw ? \"take\" : \"stock\") :\n          move.cards ? t(\"meld\",{cards:move.cards.map(face).join(\" \")}) :\n          move.discard !== undefined ? t(\"discard\",{card:face(move.discard)}) :\n          move.close !== undefined ? t(\"close\",{card:face(move.close)}) :\n          t(\"append\",{card:face(move.append ? move.append[1] : v.top),number:(move.append ? move.append[0] : move.extend)+1});\n      } else {\n        caption = move.draw ? t(\"stock\") :\n          move.attack ? face(hand[move.attack[0]])+\" → \"+who(move.attack[1]) :\n          move.discard !== undefined ? t(\"discard\",{card:face(hand[move.discard])}) : face(hand[move.play]);\n      }\n      button(\"choice_\"+index,caption,move);\n    });\n    const result = {scene,local_state:{moveCount:match.move_count,actor,picked}};\n    if (moves.has(click)) result.make_move = moves.get(click);\n    return result;\n  }\n};\n\nconst POLISH_KIND=\"catch_the_ten\";\nconst POLISH_TITLE=\"Catch the Ten\";\nconst POLISH_STRINGS={\"polish_hand\": \"YOUR HAND\", \"polish_table\": \"TABLE\", \"polish_finished\": \"ROUND COMPLETE\"};\n\n// JIAYI_POLISH_BEGIN\nconst gameUI = {\n reduce(message, previous) {\n  const result=baseGameUI.reduce(message,previous), m=message.type==='ui_event'?message.state_changed:message;\n  const v=m.view||m.state||{}, old=result.scene, strings={...SOURCE_STRINGS,...m.strings};\n  const kind=POLISH_KIND, nim=kind==='nim_single_heap', snap=kind==='snap'||kind==='slapjack';\n  const scene={pieces:[],labels:[],controls:old.controls||[],targets:old.targets||[],paths:old.paths||[]};\n  const add=(id,type,x,y,extra={})=>scene.pieces.push({id,type,board:'surface',position:{x,y},actions:[],...extra});\n  const label=(id,text,x,y,size=17,color='#f4f2dd')=>scene.labels.push({id,text:String(text),x,y,font_size:size,color});\n  const text=k=>strings[k]||POLISH_STRINGS[k]||'';\n  const adjacent=message.type==='state_changed'&&Number.isSafeInteger(previous?.motion_move_count)&&\n    Number.isSafeInteger(m.move_count)&&previous.motion_move_count+1===m.move_count&&\n    previous.motion_viewer===m.my_player_index;\n  const token=value=>{\n   const raw=value&&typeof value==='object'?JSON.stringify([value.id??'',value.r??'',value.s??'',value.v??'']):`${typeof value}:${String(value)}`;\n   return Array.from(raw).map(ch=>ch.codePointAt(0).toString(16)).join('_').slice(0,48);\n  };\n  const point=piece=>{\n   const p={...(piece.position||{})};\n   if(piece.hand){const {index,count,spacing,columns=count,row_spacing=0}=piece.hand,row=Math.floor(index/columns),rowSize=Math.min(columns,count-row*columns);\n    p.x=(p.x||0)+(index%columns-(rowSize-1)/2)*spacing;p.y=(p.y||0)+row*row_spacing;}\n   return {board:piece.board,position:p,scale:piece.scale??1,opacity:piece.opacity??1};\n  };\n  const previousFrames=previous?.motion_positions||{};\n  const animations=[];\n  const motionHand=Array.isArray(previous?.motion_hand)?previous.motion_hand:[];\n  const usedHand=new Set();\n  const hand=Array.isArray(v.hand)?v.hand:[];\n  const handRecords=hand.map((card,index)=>{\n   const key=token(card),found=motionHand.findIndex((record,i)=>!usedHand.has(i)&&record.token===key);\n   if(found>=0)usedHand.add(found);\n   return {card,token:key,id:kind==='big_two'?`hand_${card}`:found>=0?motionHand[found].id:`hand_card_${key}_${m.move_count}_${index}`};\n  });\n  const removedHand=motionHand.filter((_,index)=>!usedHand.has(index));\n  let shownCards=[];\n  add('polish_background','table_art',240,350,{z:-100});\n  label('polish_title',strings.title||POLISH_TITLE,26,22,28);\n  const status=(old.labels||[]).find(l=>l.id==='status'||l.id==='turn');\n  const playing=m.turn_of_player_indices||[v.seat];\n  const players=m.players||[],counts=v.counts||[],scores=v.totals||v.miles||v.scores;\n  players.forEach((p,i)=>{\n   const x=26+(i%3)*147,y=86+Math.floor(i/3)*51;\n   add('polish_seat_'+i,playing.includes(i)&&m.status==='ongoing'?'seat_active':'seat_idle',x+67,y+21,{z:-10});\n   label('polish_name_'+i,String(p.name||p.display_name||i+1).slice(0,13),x+11,y+7,14,playing.includes(i)?'#f8e3a7':'#d0dfd7');\n   const amount=scores?.[i]??counts[i];\n   label('polish_score_'+i,amount===undefined?'—':String(amount),x+11,y+25,15,'#ffffff');\n  });\n  label('polish_status',status?.text||text(m.status==='over'?'polish_finished':'polish_table'),27,407,17,'#e5d5a7');\n  const face = c => kind === 'mille_bornes' ? {asset:'card_'+c} :\n    {text:['2','3','4','5','6','7','8','9','10','J','Q','K','A'][c%13]+['♣','♦','♥','♠'][Math.floor(c/13)]};\n  if(!nim&&!snap)label('polish_hand_title',text('polish_hand'),37,452,15,'#a8c9bb');\n  if(nim){\n   label('polish_stones',String(v.n),208,187,48,'#f3e2b9');\n   (old.pieces||[]).forEach((p,i)=>add(p.id,'gem',160+(i%3)*80,265+Math.floor(i/3)*45,{...p,type:'gem',board:'surface',position:{x:160+(i%3)*80,y:265+Math.floor(i/3)*45}}));\n   const controls=old.controls||[];scene.controls=[];\n   controls.forEach((c,i)=>{\n    const x=98+(i%3)*142,y=508+Math.floor(i/3)*65;\n    add(c.id,'take_button',x,y,{actions:['tap'],aria_label:c.label,text:c.label});\n   });\n  }else if(snap){\n   const top=kind==='snap'?(v.top||[]):v.top===null||v.top===undefined?[]:[v.top];\n   const latest=top[top.length-1];\n   if(top.length>1)add('polish_previous','large_card',168,286,{...face(top[0]),rotation:-5});\n   add('polish_deck','pile',top.length>1?306:240,286,{\n     ...(latest===undefined?{}:face(latest)),count:v.pileCount,rotation:top.length>1?5:0});\n   scene.controls=[];\n   (old.controls||[]).forEach((c,i)=>add(c.id,i?'gold_button':'primary_button',240,510+i*86,{actions:['tap'],aria_label:c.label,text:c.label}));\n  }else{\n   (old.pieces||[]).forEach((p,i)=>{\n    const card=hand[i],columns=hand.length>14?9:7,record=handRecords[i];\n    scene.pieces.push({...p,type:'hand_card',board:'surface',\n      position:{x:240,y:529-(p.selected?12:0)},text:'',...face(card),\n      hand:{index:i,count:hand.length,columns,spacing:columns===9?47:60,row_spacing:103},\n      id:record?.id||p.id,aria_label:p.aria_label||p.text||String(card),z:20+i,rotation:0,opacity:p.actions?.length||p.selected?1:.78});\n   });\n   const table=v.table||v.trick?.map(p=>p.card)||((kind==='conquian'&&v.top>=0)?[v.top]:[]);\n   const shown=kind==='catch_the_ten'?[v.up,...table].filter(c=>Number.isInteger(c)):table;\n   const previousTable=Array.isArray(previous?.motion_table)?previous.motion_table:[],usedTable=new Set();\n   shownCards=shown.slice(-5).map((card,i)=>{\n    const key=token(card),oldIndex=previousTable.findIndex((record,j)=>!usedTable.has(j)&&record.token===key);\n    if(oldIndex>=0)usedTable.add(oldIndex);\n    const playedIndex=removedHand.findIndex(record=>record.token===key);\n    const played=playedIndex>=0?removedHand.splice(playedIndex,1)[0]:null;\n    const id=oldIndex>=0?previousTable[oldIndex].id:played?.id||`table_card_${key}_${m.move_count}_${i}`;\n    return {card,token:key,id,x:240-(Math.min(shown.length,5)-1)*38+i*76,y:282};\n   });\n   shownCards.forEach((record,i)=>add(record.id,'table_card',record.x,record.y,{...face(record.card),rotation:(i-(shown.length-1)/2)*4,z:i}));\n   if(kind==='mille_bornes'&&adjacent&&removedHand.length){\n    const record=removedHand[0];\n    add(`played_card_${m.move_count}`,'table_card',240,282,{...face(record.card),z:10});\n   }\n   if(!shown.length)add('polish_deck','pile',240,282,{count:0,opacity:.8});\n   if(Number.isInteger(v.trump)&&v.trump>=0)label('polish_trump',['♣','♦','♥','♠'][v.trump],409,204,27,'#e4c480');\n  }\n  if(m.status==='over'){\n   add('polish_result_panel','result_panel',240,281,{z:70});\n   label('polish_result',String(status?.text||text('polish_finished')).slice(0,44),55,272,24,'#f6e3ac');\n  }\n  if(nim&&adjacent){\n   const present=new Set(scene.pieces.map(piece=>piece.id));\n   const gone=Object.entries(previousFrames).filter(([id])=>/^stone_/.test(id)&&!present.has(id));\n   gone.forEach(([oldId,from],index)=>{\n    const id=`taken_${m.move_count}_${index}`;\n    const count=gone.length,x=240+(index-(count-1)/2)*20,y=414;\n    add(id,'gem',x,y,{scale:.34});\n    animations.push({piece_id:id,key:`taken-${m.move_count}-${index}`,\n      from:{board:from.board,position:from.position,scale:1,opacity:1},duration_ms:560});\n   });\n  }\n  if(adjacent){\n   const frames={};\n   for(const piece of scene.pieces){\n    const now=point(piece),before=previousFrames[piece.id];frames[piece.id]=now;\n    if(before&&(before.board!==now.board||JSON.stringify(before.position)!==JSON.stringify(now.position)))\n     animations.push({piece_id:piece.id,key:`move-${m.move_count}-${piece.id}`,\n       from:{board:before.board,position:before.position,scale:before.scale,opacity:before.opacity},duration_ms:480});\n    else if(!before&&/^(hand_card_|table_card_|played_card_|square_|penguin_)/.test(piece.id)){\n     const from=piece.id.startsWith('table_card_')\n       ?{board:'surface',position:{x:26+((m.last_move_player_index||0)%3)*147+67,y:86+Math.floor((m.last_move_player_index||0)/3)*51+21},scale:.78,opacity:.75}\n       :piece.id.startsWith('played_card_')&&removedHand.length&&previousFrames[removedHand[0].id]\n       ?{...previousFrames[removedHand[0].id],scale:.82,opacity:.85}\n       :{board:'surface',position:{x:240,y:282},scale:.08,opacity:0};\n     animations.push({piece_id:piece.id,key:`enter-${m.move_count}-${piece.id}`,from,duration_ms:500});\n    }\n   }\n   result.animations=animations;\n  }\n  const positions=Object.fromEntries(scene.pieces.map(piece=>[piece.id,point(piece)]));\n  result.scene=scene;\n  result.local_state={...(result.local_state||{}),motion_move_count:m.move_count,motion_viewer:m.my_player_index,\n   motion_positions:positions,motion_hand:handRecords.map((record,index)=>({...record,index})),\n   motion_table:shownCards||[]};\n  return result;\n }\n};\n",
-    "motion": {
-      "move_ms": 520,
-      "easing": "ease-out"
+    "ui_code": "const WORDS = {\n  \"polish_hand\": \"YOUR HAND\",\n  \"server_illegal\": \"Choose a legal move on your turn.\",\n  \"title\": \"Catch the Ten\",\n  \"turn\": \"Player {name}'s turn\",\n  \"goal\": \"First to {points}\",\n  \"trump\": \"Trump {suit} · Turn-up {card}\",\n  \"team_score\": \"Team {number} · {score}\",\n  \"seat\": \"Seat {number}\",\n  \"you\": \"{name} (you)\",\n  \"ended\": \"Match ended\",\n  \"win\": \"Team {number} wins\",\n  \"your_turn\": \"Your turn\",\n  \"follow\": \"Follow {suit}. Tap a highlighted card.\",\n  \"lead\": \"Lead the trick. Tap any card.\",\n  \"any\": \"You can tap any card.\",\n  \"led\": \"Lead suit {suit}\",\n  \"deal\": \"Deal {number}\",\n  \"last_points\": \"{name} won the last trick · +{points}\",\n  \"last_zero\": \"{name} won the last trick\",\n  \"first\": \"Waiting for the first lead\"\n};\nconst SUITS = ['♣', '♦', '♥', '♠'];\nconst RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];\nconst GOLD = '#ffe097';\nconst PALE = '#e7f4ec';\nconst MINT = '#b5eacb';\n\nconst suitOf = card => Math.floor(card / 13);\nconst faceOf = card => RANKS[card % 13] + SUITS[suitOf(card)];\n\nfunction clipped(value, count) {\n  const chars = Array.from(value);\n  return chars.length <= count ? value : chars.slice(0, count - 1).join('') + '…';\n}\n\nconst gameUI = {\n  reduce(message) {\n    const isEvent = message.type === 'ui_event';\n    const match = isEvent ? message.state_changed : message;\n    const view = match.view || match.state || {};\n    const turn = match.turn_of_player_indices?.[0];\n    const actor = match.acting_for_player_index;\n    const viewer = match.my_player_index;\n    const over = match.status === 'over';\n    const active = match.status === 'ongoing' && !match.replay &&\n      Number.isInteger(actor) && actor === turn;\n    const words = { ...WORDS, ...match.strings };\n    const t = (key, values = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name]));\n    const name = (seat, length = 14) => clipped(\n      String(match.players?.[seat]?.name || t('seat', { number: seat + 1 })), length\n    );\n    const scene = { labels: [], pieces: [] };\n    const label = (id, text, x, y, size, color = PALE) =>\n      scene.labels.push({ id, text, x, y, font_size: size, color });\n    const piece = (id, type, x, y, extra = {}) =>\n      scene.pieces.push({ id, type, board: 'surface', position: { x, y }, ...extra });\n    const cardId = (round, value) => 'card_' + round + '_' + value;\n    const card = (value, round, type, x, y, extra = {}) =>\n      piece(cardId(round, value), type, x, y, { asset: 'card_' + value, aria_label: faceOf(value), ...extra });\n\n    piece('polish_background', 'background', 240, 310, { z: -10 });\n    label('score-goal', t('goal', { points: 41 }), 20, 13, 18);\n    if (Number.isInteger(view.up)) {\n      label('trump', t('trump', { suit: SUITS[view.trump], card: faceOf(view.up) }), 277, 13, 18, GOLD);\n    }\n\n    for (let team = 0; team < 2; team++) {\n      const x = 20 + team * 226;\n      const won = over && view.winners?.includes(team);\n      piece('team-panel-' + team, won ? 'winning_team' : 'team', x + 107, 83);\n      label('team-score-' + team, t('team_score', {\n        number: team + 1, score: view.scores?.[team] ?? 0\n      }), x + 10, 45, 20, won ? GOLD : PALE);\n      for (const seat of [team, team + 2]) {\n        const line = seat === viewer ? t('you', { name: name(seat, 12) }) : name(seat, 16);\n        label('player-' + seat, (turn === seat && !over ? '● ' : '') + line,\n          x + 10, seat === team ? 75 : 99, 16, turn === seat && !over ? GOLD : PALE);\n      }\n    }\n\n    let status = words.ended;\n    if (over && view.winners?.length) status = t('win', { number: view.winners[0] % 2 + 1 });\n    if (!over && Number.isInteger(turn)) {\n      status = turn === viewer ? words.your_turn : t('turn', { name: name(turn, 19) });\n    }\n    label('status', status, 20, 136, 23, GOLD);\n\n    const trick = view.trick || [];\n    const lead = trick[0]?.card;\n    if (active) {\n      const mustFollow = lead !== undefined && view.legal?.some(value => suitOf(value) === suitOf(lead));\n      label('play-hint', mustFollow ? t('follow', { suit: SUITS[suitOf(lead)] }) :\n        lead === undefined ? words.lead : words.any, 20, 165, 17, MINT);\n    } else if (!over && lead !== undefined) {\n      label('play-hint', t('led', { suit: SUITS[suitOf(lead)] }), 20, 165, 17, MINT);\n    } else if (!over && Number.isInteger(view.round)) {\n      label('play-hint', t('deal', { number: view.round + 1 }), 20, 165, 17, MINT);\n    }\n\n    function drawTrick(plays, round, y, finished = null) {\n      for (let index = 0; index < 4; index++) {\n        const play = plays[index];\n        const x = 68 + index * 114;\n        const winningCard = play && play.seat === finished;\n        piece('slot_' + y + '_' + index, winningCard ? 'won_slot' : 'slot', x, y);\n        if (!play) continue;\n        card(play.card, round, 'trick_card', x, y, { z: 2 });\n        label('played_' + y + '_' + index, name(play.seat, 10),\n          x - 46, y + 35, 14, winningCard ? GOLD : PALE);\n      }\n    }\n\n    if (!over) drawTrick(trick, view.round, 224);\n    const last = view.lastTrick;\n    if (last) {\n      const heading = last.points > 0 ?\n        t('last_points', { name: name(last.winner, 13), points: last.points }) :\n        t('last_zero', { name: name(last.winner, 15) });\n      label('last-trick', heading, 20, over ? 184 : 281, 18, GOLD);\n      drawTrick(last.cards, last.round, over ? 251 : 340, last.winner);\n    } else if (!over && !trick.length) {\n      label('first-trick', words.first, 20, 281, 17, PALE);\n    }\n\n    const allowed = new Set(active ? view.legal || [] : []);\n    const hand = [...(view.hand || [])].sort((a, b) => a - b);\n    const playable = new Map();\n    if (hand.length) label('hand', words.polish_hand, 20, 397, 18, PALE);\n    for (let index = 0; index < hand.length; index++) {\n      const value = hand[index];\n      const row = Math.floor(index / 5);\n      const inRow = Math.min(5, hand.length - row * 5);\n      const x = 240 + (index % 5 - (inRow - 1) / 2) * 86;\n      const y = 466 + row * 100;\n      if (allowed.has(value)) {\n        playable.set(cardId(view.round, value), value);\n        piece('legal_' + value, 'legal_card', x, y, { z: 1 });\n      }\n      card(value, view.round, 'hand_card', x, y, {\n        z: 2, actions: allowed.has(value) ? ['tap'] : [],\n        opacity: active && !allowed.has(value) ? 0.38 : 1\n      });\n    }\n\n    const result = { scene };\n    if (isEvent && message.event?.type === 'tap' && playable.has(message.event.id)) {\n      result.make_move = { card: playable.get(message.event.id) };\n    }\n    return result;\n  }\n};\n",
+    "version": 1,
+    "viewport": {
+      "width": 480,
+      "height": 620
     }
   },
-  "rules": "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.",
-  "ui_instructions": "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.",
+  "rules": "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins. Only captured trump honors score. The match ends as soon as a team reaches 41, even during a deal.",
+  "ui_instructions": "Tap a highlighted card on your turn. Match the lead suit if you can. The last trick shows who took it and how many trump points they scored.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.</p>",
     "text": "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins."
@@ -268,48 +508,49 @@
             0
           ],
           "winners": [],
+          "lastTrick": null,
           "hands": [
             [
-              10,
-              18,
-              31,
+              37,
               24,
-              23,
-              44,
-              36,
-              45
-            ],
-            [
-              22,
-              47,
-              49,
+              45,
               33,
-              50,
-              6,
-              8,
               21,
-              11
-            ],
-            [
-              5,
-              51,
-              35,
-              9,
-              17,
-              7,
               20,
-              43,
-              38
+              32,
+              48
             ],
             [
-              19,
-              32,
+              10,
+              23,
+              22,
+              50,
+              11,
+              9,
+              43,
               30,
+              25
+            ],
+            [
+              18,
+              44,
+              47,
+              6,
+              5,
+              17,
+              38,
               12,
+              4
+            ],
+            [
+              31,
+              36,
+              49,
+              8,
+              51,
+              7,
+              19,
               46,
-              48,
-              25,
-              4,
               34
             ]
           ],
@@ -319,7 +560,7 @@
           "trick": [
             {
               "seat": 0,
-              "card": 37
+              "card": 35
             }
           ]
         },
@@ -334,24 +575,25 @@
             0
           ],
           "winners": [],
+          "lastTrick": null,
           "up": 34,
           "trump": 2,
           "seat": 1,
           "trick": [
             {
               "seat": 0,
-              "card": 37
+              "card": 35
             }
           ],
           "hand": [
-            10,
-            18,
-            31,
+            37,
             24,
-            23,
-            44,
-            36,
-            45
+            45,
+            33,
+            21,
+            20,
+            32,
+            48
           ],
           "legal": []
         },
@@ -363,28 +605,29 @@
             0
           ],
           "winners": [],
+          "lastTrick": null,
           "up": 34,
           "trump": 2,
           "seat": 1,
           "trick": [
             {
               "seat": 0,
-              "card": 37
+              "card": 35
             }
           ],
           "hand": [
+            10,
+            23,
             22,
-            47,
-            49,
-            33,
             50,
-            6,
-            8,
-            21,
-            11
+            11,
+            9,
+            43,
+            30,
+            25
           ],
           "legal": [
-            33
+            30
           ]
         },
         "images": [
@@ -407,7 +650,7 @@
         ],
         "kind": "initial",
         "move": {
-          "card": 37
+          "card": 35
         },
         "name": "initial move",
         "other_player_id": "u2",
@@ -420,49 +663,50 @@
             0
           ],
           "winners": [],
+          "lastTrick": null,
           "hands": [
             [
               37,
-              10,
-              18,
-              31,
               24,
-              23,
-              44,
-              36,
-              45
-            ],
-            [
-              22,
-              47,
-              49,
+              45,
               33,
-              50,
-              6,
-              8,
               21,
-              11
-            ],
-            [
-              5,
-              51,
               35,
-              9,
-              17,
-              7,
               20,
-              43,
-              38
+              32,
+              48
             ],
             [
-              19,
-              32,
+              10,
+              23,
+              22,
+              50,
+              11,
+              9,
+              43,
               30,
+              25
+            ],
+            [
+              18,
+              44,
+              47,
+              6,
+              5,
+              17,
+              38,
               12,
+              4
+            ],
+            [
+              31,
+              36,
+              49,
+              8,
+              51,
+              7,
+              19,
               46,
-              48,
-              25,
-              4,
               34
             ]
           ],
@@ -479,31 +723,32 @@
             0
           ],
           "winners": [],
+          "lastTrick": null,
           "up": 34,
           "trump": 2,
           "seat": 0,
           "trick": [],
           "hand": [
             37,
-            10,
-            18,
-            31,
             24,
-            23,
-            44,
-            36,
-            45
+            45,
+            33,
+            21,
+            35,
+            20,
+            32,
+            48
           ],
           "legal": [
             37,
-            10,
-            18,
-            31,
             24,
-            23,
-            44,
-            36,
-            45
+            45,
+            33,
+            21,
+            35,
+            20,
+            32,
+            48
           ]
         },
         "view_of_other": {
@@ -514,20 +759,21 @@
             0
           ],
           "winners": [],
+          "lastTrick": null,
           "up": 34,
           "trump": 2,
           "seat": 0,
           "trick": [],
           "hand": [
+            10,
+            23,
             22,
-            47,
-            49,
-            33,
             50,
-            6,
-            8,
-            21,
-            11
+            11,
+            9,
+            43,
+            30,
+            25
           ],
           "legal": []
         }
@@ -640,7 +886,8 @@
           ],
           "trump": 3,
           "up": 45,
-          "winners": []
+          "winners": [],
+          "lastTrick": null
         },
         "expected_turn": [
           "u1"
@@ -670,6 +917,7 @@
           "trump": 3,
           "up": 45,
           "winners": [],
+          "lastTrick": null,
           "hand": [
             9,
             33,
@@ -707,6 +955,7 @@
           "trump": 3,
           "up": 45,
           "winners": [],
+          "lastTrick": null,
           "hand": [
             4,
             48,
@@ -812,7 +1061,8 @@
           ],
           "trump": 3,
           "up": 45,
-          "winners": []
+          "winners": [],
+          "lastTrick": null
         },
         "view_of_mover": {
           "dealer": 0,
@@ -835,6 +1085,7 @@
           "trump": 3,
           "up": 45,
           "winners": [],
+          "lastTrick": null,
           "hand": [
             9,
             33,
@@ -872,6 +1123,7 @@
           "trump": 3,
           "up": 45,
           "winners": [],
+          "lastTrick": null,
           "hand": [
             4,
             48,
@@ -987,7 +1239,30 @@
           "winners": [
             0,
             2
-          ]
+          ],
+          "lastTrick": {
+            "cards": [
+              {
+                "card": 35,
+                "seat": 2
+              },
+              {
+                "card": 38,
+                "seat": 3
+              },
+              {
+                "card": 31,
+                "seat": 0
+              },
+              {
+                "seat": 1,
+                "card": 32
+              }
+            ],
+            "winner": 2,
+            "points": 15,
+            "round": 2
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -1005,6 +1280,29 @@
             0,
             2
           ],
+          "lastTrick": {
+            "cards": [
+              {
+                "card": 35,
+                "seat": 2
+              },
+              {
+                "card": 38,
+                "seat": 3
+              },
+              {
+                "card": 31,
+                "seat": 0
+              },
+              {
+                "seat": 1,
+                "card": 32
+              }
+            ],
+            "winner": 2,
+            "points": 15,
+            "round": 2
+          },
           "hand": [
             50,
             5,
@@ -1032,6 +1330,29 @@
             0,
             2
           ],
+          "lastTrick": {
+            "cards": [
+              {
+                "card": 35,
+                "seat": 2
+              },
+              {
+                "card": 38,
+                "seat": 3
+              },
+              {
+                "card": 31,
+                "seat": 0
+              },
+              {
+                "seat": 1,
+                "card": 32
+              }
+            ],
+            "winner": 2,
+            "points": 15,
+            "round": 2
+          },
           "hand": [
             12,
             48,
@@ -1136,7 +1457,8 @@
           ],
           "trump": 2,
           "up": 30,
-          "winners": []
+          "winners": [],
+          "lastTrick": null
         },
         "view_of_mover": {
           "dealer": 1,
@@ -1163,6 +1485,7 @@
           "trump": 2,
           "up": 30,
           "winners": [],
+          "lastTrick": null,
           "hand": [
             50,
             5,
@@ -1203,6 +1526,7 @@
           "trump": 2,
           "up": 30,
           "winners": [],
+          "lastTrick": null,
           "hand": [
             12,
             48,
@@ -1214,6 +1538,13 @@
             23
           ],
           "legal": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1",
+            "u3"
+          ]
         }
       }
     ],
@@ -1313,6 +1644,61 @@
           },
           "maxItems": 4,
           "type": "array"
+        },
+        "lastTrick": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cards": {
+              "type": "array",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 51,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "seat": {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "seat",
+                  "card"
+                ],
+                "type": "object"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "winner": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "points": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "round": {
+              "maximum": 2,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cards",
+            "winner",
+            "points",
+            "round"
+          ]
         }
       },
       "required": [
@@ -1324,7 +1710,8 @@
         "scores",
         "trick",
         "winners",
-        "hands"
+        "hands",
+        "lastTrick"
       ],
       "type": "object"
     },
@@ -1415,6 +1802,61 @@
           },
           "maxItems": 4,
           "type": "array"
+        },
+        "lastTrick": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cards": {
+              "type": "array",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 51,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "seat": {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "seat",
+                  "card"
+                ],
+                "type": "object"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "winner": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "points": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "round": {
+              "maximum": 2,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cards",
+            "winner",
+            "points",
+            "round"
+          ]
         }
       },
       "required": [
@@ -1427,7 +1869,8 @@
         "trick",
         "winners",
         "hand",
-        "legal"
+        "legal",
+        "lastTrick"
       ],
       "type": "object"
     }
@@ -1436,141 +1879,218 @@
     "ar": {
       "display_name": "Catch the Ten",
       "short_description": "يجلس الشريكان متقابلين. تحدد آخر بطاقة موزعة الحكم. اتبع النوع إن أمكن. ولد الحكم الأقوى ويعطي إحدى عشرة نقطة. العشرة بعشر والآس بأربع والملك بثلاث والملكة باثنتين. يفوز أول فريق يبلغ 41.",
-      "game_logic_rules": "يجلس الشريكان متقابلين. تحدد آخر بطاقة موزعة الحكم. اتبع النوع إن أمكن. ولد الحكم الأقوى ويعطي إحدى عشرة نقطة. العشرة بعشر والآس بأربع والملك بثلاث والملكة باثنتين. يفوز أول فريق يبلغ 41.",
-      "game_ui_rules": "يجلس الشريكان متقابلين. تحدد آخر بطاقة موزعة الحكم. اتبع النوع إن أمكن. ولد الحكم الأقوى ويعطي إحدى عشرة نقطة. العشرة بعشر والآس بأربع والملك بثلاث والملكة باثنتين. يفوز أول فريق يبلغ 41.",
+      "game_logic_rules": "يجلس الشريكان متقابلين. تحدد آخر بطاقة موزعة الحكم. اتبع النوع إن أمكن. ولد الحكم الأقوى ويعطي إحدى عشرة نقطة. العشرة بعشر والآس بأربع والملك بثلاث والملكة باثنتين. يفوز أول فريق يبلغ 41. تُحتسب النقاط فقط لأوراق الطرنيب ذات القيمة التي كسبها الفريق. تنتهي المباراة فور بلوغ أحد الفريقين 41 نقطة، حتى أثناء التوزيع.",
+      "game_ui_rules": "المس بطاقة مميزة في دورك. اتبع نوع أول بطاقة إن أمكن. تعرض اللمّة السابقة الفائز بها ونقاط الطرنيب التي أحرزها.",
       "tutorial_strings": {
         "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "يجلس الشريكان متقابلين. تحدد آخر بطاقة موزعة الحكم. اتبع النوع إن أمكن. ولد الحكم الأقوى ويعطي إحدى عشرة نقطة. العشرة بعشر والآس بأربع والملك بثلاث والملكة باثنتين. يفوز أول فريق يبلغ 41."
       },
       "client_strings": {
-        "cards": "البطاقات: {cards}",
-        "pile": "الكومة: {cards}",
+        "polish_hand": "أوراقك",
         "server_illegal": "اختر حركة قانونية في دورك.",
         "title": "Catch the Ten",
         "turn": "دور {name}",
-        "winners": "الفائز: {names}",
-        "polish_hand": "أوراقك",
-        "polish_table": "الطاولة",
-        "polish_finished": "انتهت الجولة"
+        "goal": "أول فريق إلى {points}",
+        "trump": "الطرنيب {suit} · المكشوفة {card}",
+        "team_score": "الفريق {number} · {score}",
+        "seat": "المقعد {number}",
+        "you": "{name} (أنت)",
+        "ended": "انتهت المباراة",
+        "win": "فاز الفريق {number}",
+        "your_turn": "دورك",
+        "follow": "اتبع {suit}. المس بطاقة مميزة.",
+        "lead": "ابدأ اللمّة. المس أي بطاقة.",
+        "any": "يمكنك لعب أي بطاقة.",
+        "led": "نوع البطاقة الأولى {suit}",
+        "deal": "التوزيع {number}",
+        "last_points": "فاز {name} باللمّة السابقة · +{points}",
+        "last_zero": "فاز {name} باللمّة السابقة",
+        "first": "بانتظار أول بطاقة"
       }
     },
     "de": {
       "display_name": "Catch the Ten",
       "short_description": "Partner sitzen gegenüber. Die letzte ausgeteilte Karte bestimmt Trumpf. Bediene die Farbe, wenn möglich. Trumpf-Bube ist am höchsten und zählt elf. Zehn zählt zehn, Ass vier, König drei und Dame zwei. Das erste Team bei 41 gewinnt.",
-      "game_logic_rules": "Partner sitzen gegenüber. Die letzte ausgeteilte Karte bestimmt Trumpf. Bediene die Farbe, wenn möglich. Trumpf-Bube ist am höchsten und zählt elf. Zehn zählt zehn, Ass vier, König drei und Dame zwei. Das erste Team bei 41 gewinnt.",
-      "game_ui_rules": "Partner sitzen gegenüber. Die letzte ausgeteilte Karte bestimmt Trumpf. Bediene die Farbe, wenn möglich. Trumpf-Bube ist am höchsten und zählt elf. Zehn zählt zehn, Ass vier, König drei und Dame zwei. Das erste Team bei 41 gewinnt.",
+      "game_logic_rules": "Partner sitzen gegenüber. Die letzte ausgeteilte Karte bestimmt Trumpf. Bediene die Farbe, wenn möglich. Trumpf-Bube ist am höchsten und zählt elf. Zehn zählt zehn, Ass vier, König drei und Dame zwei. Das erste Team bei 41 gewinnt. Nur gefangene Trumpf-Ehren zählen. Die Partie endet, sobald ein Team 41 erreicht, auch mitten in einer Gebrunde.",
+      "game_ui_rules": "Tippe am Zug auf eine markierte Karte. Bediene die ausgespielte Farbe, wenn du kannst. Beim letzten Stich siehst du, wer ihn gewonnen und wie viele Trumpfpunkte erzielt hat.",
       "tutorial_strings": {
         "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "Partner sitzen gegenüber. Die letzte ausgeteilte Karte bestimmt Trumpf. Bediene die Farbe, wenn möglich. Trumpf-Bube ist am höchsten und zählt elf. Zehn zählt zehn, Ass vier, König drei und Dame zwei. Das erste Team bei 41 gewinnt."
       },
       "client_strings": {
-        "cards": "Karten: {cards}",
-        "pile": "Stapel: {cards}",
+        "polish_hand": "DEINE HAND",
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
         "title": "Catch the Ten",
         "turn": "{name} ist am Zug",
-        "winners": "Gewonnen: {names}",
-        "polish_hand": "DEINE HAND",
-        "polish_table": "TISCH",
-        "polish_finished": "RUNDE BEENDET"
+        "goal": "Ziel: {points} Punkte",
+        "trump": "Trumpf {suit} · Karte {card}",
+        "team_score": "Team {number} · {score}",
+        "seat": "Platz {number}",
+        "you": "{name} (du)",
+        "ended": "Partie beendet",
+        "win": "Team {number} gewinnt",
+        "your_turn": "Du bist am Zug",
+        "follow": "Bediene {suit}. Tippe auf eine markierte Karte.",
+        "lead": "Spiele zum Stich aus. Tippe auf eine Karte.",
+        "any": "Du kannst eine beliebige Karte spielen.",
+        "led": "Ausgespielt {suit}",
+        "deal": "Gebrunde {number}",
+        "last_points": "Letzter Stich an {name} · +{points}",
+        "last_zero": "Letzter Stich an {name}",
+        "first": "Warten auf das erste Ausspiel"
       }
     },
     "es": {
       "display_name": "Catch the Ten",
       "short_description": "Las parejas se sientan enfrente. La última carta repartida fija el triunfo. Sigue el palo si puedes. La jota de triunfo es la más alta y vale once. El diez vale diez, as cuatro, rey tres y dama dos. Gana el primer equipo a 41.",
-      "game_logic_rules": "Las parejas se sientan enfrente. La última carta repartida fija el triunfo. Sigue el palo si puedes. La jota de triunfo es la más alta y vale once. El diez vale diez, as cuatro, rey tres y dama dos. Gana el primer equipo a 41.",
-      "game_ui_rules": "Las parejas se sientan enfrente. La última carta repartida fija el triunfo. Sigue el palo si puedes. La jota de triunfo es la más alta y vale once. El diez vale diez, as cuatro, rey tres y dama dos. Gana el primer equipo a 41.",
+      "game_logic_rules": "Las parejas se sientan enfrente. La última carta repartida fija el triunfo. Sigue el palo si puedes. La jota de triunfo es la más alta y vale once. El diez vale diez, as cuatro, rey tres y dama dos. Gana el primer equipo a 41. Solo puntúan los triunfos de valor capturados. La partida acaba en cuanto un equipo llega a 41, incluso a mitad de un reparto.",
+      "game_ui_rules": "En tu turno, toca una carta resaltada. Sigue el palo de salida si puedes. La última baza muestra quién la ganó y cuántos puntos de triunfo obtuvo.",
       "tutorial_strings": {
         "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "Las parejas se sientan enfrente. La última carta repartida fija el triunfo. Sigue el palo si puedes. La jota de triunfo es la más alta y vale once. El diez vale diez, as cuatro, rey tres y dama dos. Gana el primer equipo a 41."
       },
       "client_strings": {
-        "cards": "Cartas: {cards}",
-        "pile": "Pila: {cards}",
+        "polish_hand": "TU MANO",
         "server_illegal": "Elige una jugada válida en tu turno.",
         "title": "Catch the Ten",
         "turn": "Turno de {name}",
-        "winners": "Gana: {names}",
-        "polish_hand": "TU MANO",
-        "polish_table": "MESA",
-        "polish_finished": "RONDA TERMINADA"
+        "goal": "Gana quien llegue a {points}",
+        "trump": "Triunfo {suit} · Sale {card}",
+        "team_score": "Equipo {number} · {score}",
+        "seat": "Asiento {number}",
+        "you": "{name} (tú)",
+        "ended": "Partida terminada",
+        "win": "Gana el equipo {number}",
+        "your_turn": "Tu turno",
+        "follow": "Sigue el palo {suit}. Toca una carta resaltada.",
+        "lead": "Abre la baza. Toca cualquier carta.",
+        "any": "Puedes tocar cualquier carta.",
+        "led": "Palo de salida {suit}",
+        "deal": "Reparto {number}",
+        "last_points": "{name} ganó la última baza · +{points}",
+        "last_zero": "{name} ganó la última baza",
+        "first": "Esperando la primera salida"
       }
     },
     "fr": {
       "display_name": "Catch the Ten",
       "short_description": "Les partenaires se font face. La dernière carte distribuée fixe l’atout. Fournissez si possible. Le valet d’atout est le plus fort et vaut onze. Le dix vaut dix, l’as quatre, le roi trois et la dame deux. La première équipe à 41 gagne.",
-      "game_logic_rules": "Les partenaires se font face. La dernière carte distribuée fixe l’atout. Fournissez si possible. Le valet d’atout est le plus fort et vaut onze. Le dix vaut dix, l’as quatre, le roi trois et la dame deux. La première équipe à 41 gagne.",
-      "game_ui_rules": "Les partenaires se font face. La dernière carte distribuée fixe l’atout. Fournissez si possible. Le valet d’atout est le plus fort et vaut onze. Le dix vaut dix, l’as quatre, le roi trois et la dame deux. La première équipe à 41 gagne.",
+      "game_logic_rules": "Les partenaires se font face. La dernière carte distribuée fixe l’atout. Fournissez si possible. Le valet d’atout est le plus fort et vaut onze. Le dix vaut dix, l’as quatre, le roi trois et la dame deux. La première équipe à 41 gagne. Seuls les honneurs d’atout capturés rapportent des points. La partie se termine dès qu’une équipe atteint 41, même en cours de donne.",
+      "game_ui_rules": "À votre tour, touchez une carte en surbrillance. Suivez la couleur demandée si possible. Le dernier pli indique qui l’a remporté et combien de points d’atout ont été marqués.",
       "tutorial_strings": {
         "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "Les partenaires se font face. La dernière carte distribuée fixe l’atout. Fournissez si possible. Le valet d’atout est le plus fort et vaut onze. Le dix vaut dix, l’as quatre, le roi trois et la dame deux. La première équipe à 41 gagne."
       },
       "client_strings": {
-        "cards": "Cartes : {cards}",
-        "pile": "Pile : {cards}",
+        "polish_hand": "VOTRE MAIN",
         "server_illegal": "Choisissez un coup légal à votre tour.",
         "title": "Catch the Ten",
         "turn": "Tour de {name}",
-        "winners": "Victoire : {names}",
-        "polish_hand": "VOTRE MAIN",
-        "polish_table": "TABLE",
-        "polish_finished": "MANCHE TERMINÉE"
+        "goal": "Premier à {points}",
+        "trump": "Atout {suit} · Carte {card}",
+        "team_score": "Équipe {number} · {score}",
+        "seat": "Place {number}",
+        "you": "{name} (vous)",
+        "ended": "Partie terminée",
+        "win": "L’équipe {number} gagne",
+        "your_turn": "À vous",
+        "follow": "Suivez à {suit}. Touchez une carte en surbrillance.",
+        "lead": "Entamez le pli. Touchez une carte.",
+        "any": "Vous pouvez jouer n’importe quelle carte.",
+        "led": "Couleur demandée {suit}",
+        "deal": "Donne {number}",
+        "last_points": "{name} a gagné le dernier pli · +{points}",
+        "last_zero": "{name} a gagné le dernier pli",
+        "first": "En attente de l’entame"
       }
     },
     "hi": {
       "display_name": "Catch the Ten",
       "short_description": "साझेदार आमने-सामने बैठते हैं। आखिरी बाँटा पत्ता तुरुप तय करता है। संभव हो तो उसी सूट का पत्ता खेलें। तुरुप का गुलाम सबसे बड़ा और ग्यारह अंक का है। दस के दस, इक्के के चार, राजा के तीन और रानी के दो अंक हैं। 41 पर पहली टीम जीतती है।",
-      "game_logic_rules": "साझेदार आमने-सामने बैठते हैं। आखिरी बाँटा पत्ता तुरुप तय करता है। संभव हो तो उसी सूट का पत्ता खेलें। तुरुप का गुलाम सबसे बड़ा और ग्यारह अंक का है। दस के दस, इक्के के चार, राजा के तीन और रानी के दो अंक हैं। 41 पर पहली टीम जीतती है।",
-      "game_ui_rules": "साझेदार आमने-सामने बैठते हैं। आखिरी बाँटा पत्ता तुरुप तय करता है। संभव हो तो उसी सूट का पत्ता खेलें। तुरुप का गुलाम सबसे बड़ा और ग्यारह अंक का है। दस के दस, इक्के के चार, राजा के तीन और रानी के दो अंक हैं। 41 पर पहली टीम जीतती है।",
+      "game_logic_rules": "साझेदार आमने-सामने बैठते हैं। आखिरी बाँटा पत्ता तुरुप तय करता है। संभव हो तो उसी सूट का पत्ता खेलें। तुरुप का गुलाम सबसे बड़ा और ग्यारह अंक का है। दस के दस, इक्के के चार, राजा के तीन और रानी के दो अंक हैं। 41 पर पहली टीम जीतती है। जीते गए अंक वाले तुरुप के पत्तों से ही अंक मिलते हैं। जैसे ही कोई टीम 41 अंक पाती है, मैच समाप्त हो जाता है, भले ही हाथ चल रहा हो।",
+      "game_ui_rules": "अपनी बारी में चमकता पत्ता चुनें। पहला सूट हो तो उसी का पत्ता दें। पिछली चाल में विजेता और उसे मिले तुरुप के अंक दिखते हैं।",
       "tutorial_strings": {
         "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "साझेदार आमने-सामने बैठते हैं। आखिरी बाँटा पत्ता तुरुप तय करता है। संभव हो तो उसी सूट का पत्ता खेलें। तुरुप का गुलाम सबसे बड़ा और ग्यारह अंक का है। दस के दस, इक्के के चार, राजा के तीन और रानी के दो अंक हैं। 41 पर पहली टीम जीतती है।"
       },
       "client_strings": {
-        "cards": "पत्ते: {cards}",
-        "pile": "ढेर: {cards}",
+        "polish_hand": "आपके पत्ते",
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
         "title": "Catch the Ten",
         "turn": "{name} की बारी",
-        "winners": "विजेता: {names}",
-        "polish_hand": "आपके पत्ते",
-        "polish_table": "मेज़",
-        "polish_finished": "दौर समाप्त"
+        "goal": "पहले {points} अंक",
+        "trump": "तुरुप {suit} · खुला पत्ता {card}",
+        "team_score": "टीम {number} · {score}",
+        "seat": "स्थान {number}",
+        "you": "{name} (आप)",
+        "ended": "मैच समाप्त",
+        "win": "टीम {number} जीती",
+        "your_turn": "आपकी बारी",
+        "follow": "{suit} का पत्ता दें। चमकते पत्ते पर टैप करें।",
+        "lead": "चाल शुरू करें। कोई भी पत्ता चुनें।",
+        "any": "आप कोई भी पत्ता खेल सकते हैं।",
+        "led": "पहला सूट {suit}",
+        "deal": "बँटाई {number}",
+        "last_points": "पिछली चाल {name} ने जीती · +{points}",
+        "last_zero": "पिछली चाल {name} ने जीती",
+        "first": "पहले पत्ते की प्रतीक्षा"
       }
     },
     "pt": {
       "display_name": "Catch the Ten",
       "short_description": "Parceiros sentam-se frente a frente. A última carta determina trunfo. Segue o naipe se puderes. O valete de trunfo é o mais forte e vale onze. O dez vale dez, ás quatro, rei três e dama dois. Vence a primeira equipa a 41.",
-      "game_logic_rules": "Parceiros sentam-se frente a frente. A última carta determina trunfo. Segue o naipe se puderes. O valete de trunfo é o mais forte e vale onze. O dez vale dez, ás quatro, rei três e dama dois. Vence a primeira equipa a 41.",
-      "game_ui_rules": "Parceiros sentam-se frente a frente. A última carta determina trunfo. Segue o naipe se puderes. O valete de trunfo é o mais forte e vale onze. O dez vale dez, ás quatro, rei três e dama dois. Vence a primeira equipa a 41.",
+      "game_logic_rules": "Parceiros sentam-se frente a frente. A última carta determina trunfo. Segue o naipe se puderes. O valete de trunfo é o mais forte e vale onze. O dez vale dez, ás quatro, rei três e dama dois. Vence a primeira equipa a 41. Só os trunfos de valor capturados dão pontos. A partida termina assim que uma equipe chega a 41, mesmo durante uma distribuição.",
+      "game_ui_rules": "Toque numa carta destacada na sua vez. Siga o naipe de saída se puder. A última vaza mostra quem a ganhou e quantos pontos de trunfo marcou.",
       "tutorial_strings": {
         "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "Parceiros sentam-se frente a frente. A última carta determina trunfo. Segue o naipe se puderes. O valete de trunfo é o mais forte e vale onze. O dez vale dez, ás quatro, rei três e dama dois. Vence a primeira equipa a 41."
       },
       "client_strings": {
-        "cards": "Cartas: {cards}",
-        "pile": "Pilha: {cards}",
+        "polish_hand": "SUA MÃO",
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
         "title": "Catch the Ten",
         "turn": "Vez de {name}",
-        "winners": "Vitória: {names}",
-        "polish_hand": "SUA MÃO",
-        "polish_table": "MESA",
-        "polish_finished": "RODADA CONCLUÍDA"
+        "goal": "Primeiro a {points}",
+        "trump": "Trunfo {suit} · Virada {card}",
+        "team_score": "Equipe {number} · {score}",
+        "seat": "Lugar {number}",
+        "you": "{name} (você)",
+        "ended": "Partida encerrada",
+        "win": "A equipe {number} venceu",
+        "your_turn": "Sua vez",
+        "follow": "Siga o naipe {suit}. Toque numa carta destacada.",
+        "lead": "Abra a vaza. Toque em qualquer carta.",
+        "any": "Pode tocar em qualquer carta.",
+        "led": "Naipe de saída {suit}",
+        "deal": "Distribuição {number}",
+        "last_points": "{name} ganhou a última vaza · +{points}",
+        "last_zero": "{name} ganhou a última vaza",
+        "first": "Aguardando a primeira saída"
       }
     },
     "zh": {
       "display_name": "Catch the Ten",
       "short_description": "对座搭档。最后发出的牌决定主花色。能跟花色就必须跟。主花色 J 最大，值 11 分。主花色 10 值 10 分，A 值 4 分，K 值 3 分，Q 值 2 分。先到 41 分的队伍获胜。",
-      "game_logic_rules": "对座搭档。最后发出的牌决定主花色。能跟花色就必须跟。主花色 J 最大，值 11 分。主花色 10 值 10 分，A 值 4 分，K 值 3 分，Q 值 2 分。先到 41 分的队伍获胜。",
-      "game_ui_rules": "对座搭档。最后发出的牌决定主花色。能跟花色就必须跟。主花色 J 最大，值 11 分。主花色 10 值 10 分，A 值 4 分，K 值 3 分，Q 值 2 分。先到 41 分的队伍获胜。",
+      "game_logic_rules": "对座搭档。最后发出的牌决定主花色。能跟花色就必须跟。主花色 J 最大，值 11 分。主花色 10 值 10 分，A 值 4 分，K 值 3 分，Q 值 2 分。先到 41 分的队伍获胜。 只有赢得的将牌分牌才计分。任一队达到 41 分时立即结束，即使本次发牌还没打完。",
+      "game_ui_rules": "轮到你时，点选高亮的牌。有首出花色时必须跟牌。上一墩会显示赢家和所得的将牌分。",
       "tutorial_strings": {
         "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "对座搭档。最后发出的牌决定主花色。能跟花色就必须跟。主花色 J 最大，值 11 分。主花色 10 值 10 分，A 值 4 分，K 值 3 分，Q 值 2 分。先到 41 分的队伍获胜。"
       },
       "client_strings": {
-        "cards": "手牌：{cards}",
-        "pile": "牌堆：{cards}",
+        "polish_hand": "你的手牌",
         "server_illegal": "请在自己的回合选择合法走法。",
         "title": "Catch the Ten",
         "turn": "轮到 {name}",
-        "winners": "获胜：{names}",
-        "polish_hand": "你的手牌",
-        "polish_table": "牌桌",
-        "polish_finished": "本局结束"
+        "goal": "先到 {points} 分",
+        "trump": "将牌 {suit} · 翻开 {card}",
+        "team_score": "第 {number} 队 · {score}",
+        "seat": "座位 {number}",
+        "you": "{name}（你）",
+        "ended": "对局结束",
+        "win": "第 {number} 队获胜",
+        "your_turn": "轮到你了",
+        "follow": "请跟 {suit}，点选高亮的牌。",
+        "lead": "你先出牌，点选任意一张。",
+        "any": "可以点选任意一张牌。",
+        "led": "首出花色 {suit}",
+        "deal": "第 {number} 次发牌",
+        "last_points": "{name} 赢得上一墩 · +{points}",
+        "last_zero": "{name} 赢得上一墩",
+        "first": "等待首张牌"
       }
     }
   }

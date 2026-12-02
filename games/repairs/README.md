@@ -224,3 +224,4 @@ their catalog versions. [The repair workflow](../../.github/workflows/game-repai
 builds those candidates, runs the randomized desktop and touch checks, and
 generates publication playthroughs. Its [candidate script](../../audit/game-repair.py)
 also inserts Boggle's current rules dictionary and translations.
+| Catch the Ten | 5 | `4c198ba6-8c6e-4950-b670-59fe235e33b9` |
