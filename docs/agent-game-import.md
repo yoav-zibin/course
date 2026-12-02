@@ -412,7 +412,8 @@ the browser result for that candidate’s recorded gameplay.
 Production queues audits for an isolated VM worker. Editing requests return
 HTTP 202 while the worker tests desktop and mobile emulation for every
 supported roster. Two candidate slots run independently with a shared resource
-cap. The GitHub workflow can audit available jobs as a fallback.
+cap. Drafts for the same existing game use at most one VM slot. The GitHub
+workflow can audit available jobs as a fallback.
 `PATCH /games/{game_id}` publishes only after the exact candidate passes the
 required checks. The authenticated result includes the seed and failure
 replays. Re-record the candidate after fixing an issue. Text and catalog

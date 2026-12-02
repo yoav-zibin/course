@@ -273,13 +273,20 @@ def test_vm_lease_and_retry_do_not_delay_another_candidate(store, body):
                                  body_dict={**payload, "game_id": "game-one"}, browser_version=2)
     second = gt.record_submission(store, secret=SECRET, game_name=body.name,
                                   body_dict={**payload, "game_id": "game-two"}, browser_version=2)
+    another_first = gt.record_submission(
+        store, secret=SECRET, game_name=body.name,
+        body_dict={**payload, "game_id": "game-one", "description": "A newer draft"},
+        browser_version=2,
+    )
     now = time.time()
     first_id, second_id = first["id"], second["id"]
     assert audit.claim(store, first_id, "worker-one", now, 120)
     assert audit.claim(store, first_id, "other-worker", now, 120) is None
-    audit.defer(store, first_id, "worker-one", now)
-    claimed, = browser_audit_worker.take_jobs(store, 2, now)
+    claimed, = browser_audit_worker.take_jobs(store, 1, now, {"game-one"})
     assert claimed["submission_id"] == second_id
+    audit.defer(store, first_id, "worker-one", now)
+    assert list(browser_audit_worker.take_jobs(store, 1, now, {"game-one"})) == []
+    assert audit.available(store.raw_get(audit.audit_ref(store, another_first["id"])), now)
     assert audit.claim(store, first_id, "retry", now, 120) is None
     assert audit.claim(store, first_id, "retry", now + 31, 120)
 

@@ -20,10 +20,11 @@ SLOTS = 2
 LEASE_SECONDS = 1320
 
 
-def take_jobs(store, limit, now):
-    """Scan past leased and deferred candidates, including on short pages."""
+def take_jobs(store, limit, now, active_game_ids=()):
+    """Scan past unavailable jobs and allow one active audit per existing game."""
     after = None
     remaining = limit
+    scheduled_games = set(active_game_ids)
     while remaining:
         docs = store._query(game_traces.TRACE_KIND, (("kind", "==", audit.PENDING),),
                             limit=24, after=after)
@@ -31,11 +32,14 @@ def take_jobs(store, limit, now):
             return
         for doc in docs:
             job = doc.to_dict()
-            if not audit.available(job, now):
+            game_id = job["game_id"]
+            if game_id in scheduled_games or not audit.available(job, now):
                 continue
             token = secrets.token_hex(16)
             leased = audit.claim(store, job["submission_id"], token, now, LEASE_SECONDS)
             if leased:
+                if game_id is not None:
+                    scheduled_games.add(game_id)
                 yield leased
                 remaining -= 1
                 if not remaining:
@@ -90,15 +94,16 @@ def verify_job(store, job):
 
 def serve(store):
     with concurrent.futures.ThreadPoolExecutor(max_workers=SLOTS) as workers:
-        active = set()
+        active = {}
         while True:
             for future in tuple(active):
                 if future.done():
                     future.result()
-                    active.remove(future)
+                    del active[future]
             if len(active) < SLOTS:
-                for job in take_jobs(store, SLOTS - len(active), time.time()):
-                    active.add(workers.submit(verify_job, store, job))
+                active_games = {game_id for game_id in active.values() if game_id is not None}
+                for job in take_jobs(store, SLOTS - len(active), time.time(), active_games):
+                    active[workers.submit(verify_job, store, job)] = job["game_id"]
             if active:
                 concurrent.futures.wait(active, timeout=15, return_when=concurrent.futures.FIRST_COMPLETED)
             else:
