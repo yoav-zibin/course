@@ -40,17 +40,17 @@ def call(path, *, payload=None):
         return json.load(response) if response.status != 204 else None
 
 
-def pending_submissions():
-    """Retry queue reads through a short production restart."""
+def read_audit(path):
+    """Retry catalog audit reads through a short production restart."""
     for delay in (2, 4, 8, 16):
         try:
-            return call(QUEUE_PAGE)["submissions"]
+            return call(path)
         except HTTPError as error:
             if error.code not in (502, 503, 504):
                 raise
-            print(f"Browser audit queue returned HTTP {error.code}; retrying in {delay}s", flush=True)
+            print(f"Browser audit read returned HTTP {error.code}; retrying in {delay}s", flush=True)
             time.sleep(delay)
-    return call(QUEUE_PAGE)["submissions"]
+    return call(path)
 
 
 def test_runs(suite):
@@ -150,7 +150,7 @@ def main():
         return
     if args.mode == "queue":
         try:
-            queued = pending_submissions()
+            queued = read_audit(QUEUE_PAGE)["submissions"]
         except HTTPError as error:
             if error.code != 404:
                 raise
@@ -179,7 +179,7 @@ def drain_queue(shard, shards):
     deadline = time.monotonic() + 18 * 60
     idle_deadline = None
     while time.monotonic() < deadline:
-        pending = pending_submissions()
+        pending = read_audit(QUEUE_PAGE)["submissions"]
         if not pending:
             break
         queued = [job for job in pending if job not in attempted and int(job, 16) % shards == shard]
@@ -199,7 +199,7 @@ def drain_queue(shard, shards):
             path = "/jobs/" + quote(submission_id, safe="")
             stage = "fetch candidate"
             try:
-                candidate = call(path)
+                candidate = read_audit(path)
                 stage = "run browser checks"
                 report = browser_report(candidate)
                 stage = "record result"
