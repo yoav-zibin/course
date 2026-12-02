@@ -582,11 +582,19 @@ export class PortalStore {
       const jobs: Promise<any>[] = [updateAuth(), this.loadCatalogCarousels(),
         ...Array.from(this.visibleCarousels, kind => this.refreshCarousel(kind))];
       if (!this.categoryCarousels || this.state.query) jobs.push(this.list('games'));
+      // Older servers provide small, unpaged discovery lists that also seed
+      // offline suggestions before a catalog screen has mounted.
+      if (!this.categoryCarousels && !this.paginatedCarousels) {
+        jobs.push(this.refreshCarousel('popularGames'));
+        if (this.state.account) jobs.push(this.refreshCarousel('recentGames'));
+      }
       if (this.state.account) jobs.push(this.refreshNotifications(), this.list('myMatches'), this.list('savedGames'), this.refreshProfile());
       const results = await Promise.allSettled(jobs); guard();
       await this.claimDailyLogin().catch(() => {}); guard();
       const first = results.find(r => r.status === 'rejected') as PromiseRejectedResult | undefined;
-      if (first && !this.state.games.length) this.patch({ error: first.reason?.message || 'Could not refresh' });
+      if (first && !this.state.games.length && !this.state.gameCategories.length) {
+        this.patch({ error: first.reason?.message || 'Could not refresh' });
+      }
       await this.loadProfiles().catch(() => {});
       guard();this.startOfflineDownloads();
     })().finally(() => { if (this.refreshPromise === pending) this.refreshPromise = null; });
