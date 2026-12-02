@@ -5869,6 +5869,8 @@ class GamePlatform:
             invite = self._store.get_invite(match.invite_code)
             if invite is not None and invite.match_id == match.id and not invite.revoked:
                 expiry = None if match.status == "ongoing" else match.updated_at + INVITE_MAX_AGE
-                self._store.put_invite(replace(invite, expires_at=expiry))
+                invite = replace(invite, expires_at=expiry)
+                self._store.put_invite(invite)
+                conversion_funnel.archive_invite(self._store, invite)
         self._store.put_match(match)
         return match
