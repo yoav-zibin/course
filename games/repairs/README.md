@@ -190,6 +190,7 @@ match winner.
 | Spirit Island: Branch & Claw | 2 | `c06a9726-1f3d-49ba-a734-fb97dc3c12d8` |
 | Sungka | 7 | `49b3a3f1-ebd1-43d2-ae79-f8cbcc54a3c9` |
 | Ubongo | 3 | `b85fa4c1-70e6-410c-9e09-c99f8557a065` |
+| Dice Throne | 4 | `ae0341d0-c1c5-4c2f-a6f4-a14f7fde0297` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -1001,3 +1002,19 @@ and report terminal outcomes with or without stakes. BuildPlay retains
 sequential turns on separate islands, a recreated 36-tile deck, fixed
 5/4/3/2 temple scoring with same-round compensation, and draws on tied scores.
 [HABA's Karuba rulebook](https://cdn.1j1ju.com/medias/44/3b/7a-karuba-rulebook.pdf)
+
+For Dice Throne v4 (`ae0341d0-c1c5-4c2f-a6f4-a14f7fde0297`), export the
+pinned authoring package. Extract `server.js`, `ui.js` (the package's
+`ui_code`), `rules.txt`, and `ui_instructions.txt` as plain text. Serialize
+`boards`, `piece_types`, `strings`, `viewport`, the existing approved
+examples and schemas (`unit_tests.json`), and the seven authored
+`translations` as sorted two-space UTF-8 JSON. End each file with a newline
+and apply `dice-throne-v4.patch` with `patch -p1`.
+
+BuildPlay's two original heroes keep their 30-HP duel, automatic defense,
+card deck and status rules. The compact board shows both heroes' status,
+the currently legal abilities, the effects of cards and abilities, and
+combat and turn-start results. The server reports wins in free and staked
+matches, including forfeits. A queued Lucky Charm must be used before
+playing another, and bonus-only attack cards are playable before the
+attack window closes. [Publisher rules reference](https://dice-throne.rulepop.com/)
