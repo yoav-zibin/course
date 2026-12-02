@@ -572,3 +572,13 @@ order. A 1 loses the turn total, and the first player to bank at least 100
 wins. Holding at zero passes, and a departure awards the match to the
 highest-scoring remaining player, with join order breaking ties.
 [Neller and Presser’s rules](https://cupola.gettysburg.edu/csfac/7/)
+
+For Las Vegas v7 (`3755c93c-2997-4157-a662-936bdde2b517`), extract the
+pinned server and UI JavaScript, rules and UI instructions as plain text.
+Serialize the named presentation fields, approved examples and schemas, and
+seven authored translations as sorted JSON. The repair publishes as v8.
+BuildPlay uses four rounds for two to four seats, eight dice per seat, an
+unlimited bank and a draw on equal final cash. The
+[Ravensburger/alea rulebook](https://www.ravensburger.org/spielanleitungen/ecm/Spielanleitungen/26938_Vegas_EN.pdf)
+documents choosing all dice of one face and dropping all tied counts before
+awarding bills.
