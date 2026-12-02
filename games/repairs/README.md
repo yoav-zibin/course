@@ -86,7 +86,7 @@ match winner.
 | Zendo | 3, 5 | `a389a6e9-c04e-4ec3-a41a-4a7876108bb7` |
 | Generala | 5 | `00d3e5dd-95b6-4972-abf3-f9da0f7d6982` |
 | Uckers | 5 | `356fb234-ea98-4051-a8b4-cac28b91f8af` |
-| Matador | 4 | `d80987cb-cda0-4861-97ee-e294dded92c1` |
+| Matador | 4, 6 | `d80987cb-cda0-4861-97ee-e294dded92c1` |
 | Patolli | 5 | `b3ed58bc-d084-409d-b8d7-1a8a905fd222` |
 | Royal Game of Ur | 5 | `c147e88e-6922-4044-8d99-90d48709022b` |
 | Zombie Dice | 5 | `1da3b140-022d-43d5-961f-3e44fd8dcd41` |
@@ -534,6 +534,17 @@ players, wedge awards for headquarters and every second correct answer in a
 streak, and a final question after earning all six wedges.
 [Hasbro’s Classic Edition rules](https://instructions.hasbro.com/en-au/instruction/trivial-pursuit-game-classic-edition)
 document the category and wedge goal.
+
+For Matador v6, export the pinned server and UI JavaScript and plain-text UI
+instructions. Serialize the boards, piece types, strings, viewport, existing
+approved examples and schemas, and seven authored translations as sorted JSON.
+The repair publishes as v7. It keeps the two- to four-seat, single-hand draw
+variant with five tiles each, a free opening play by the highest-double holder
+(or highest tile holder), and lowest-pip scoring when blocked. The
+[Cardinal instructions](https://s3.amazonaws.com/cardinalcdn/instructions/T98405_0096_20096632_NBL_IS_R1_CGI_Dom_Dbl9_Color_Dot_Dom_Blk_Gld_Tin_OL.pdf)
+document the sum-of-seven rule, four wild tiles and in-line doubles.
+[Pagat](https://www.pagat.com/domino/line/matador.html) documents wild-tile
+orientation, blocked-hand scoring and deal and draw variants.
 
 For Trivial Pursuit v5, extract the pinned UI JavaScript and sorted piece
 types. The follow-up publishes as v6 and fits Arabic scene labels to the
