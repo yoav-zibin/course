@@ -73,6 +73,7 @@ match winner.
 | Kismet | 4 | `75023fd2-244e-4386-bab7-ed69a743e660` |
 | Whist | 7 | `495cfc33-148a-4ffd-98e7-14b0a494bc52` |
 | Hearts | 5 | `c5ef8730-9876-4874-8a4d-0cf4065d5a9c` |
+| Spades | 3 | `bd529179-8b31-4710-ae50-75e66a48d8b0` |
 | Connect6 | 7 | `ab31bf7f-484a-43bc-826d-386b496e921f` |
 | Call Bridge | 5, 7 | `9bfbf1d3-1138-44e6-a937-7bf7dc281bbf` |
 | Hong Kong Mahjong | 7, 8, 9 | `db333716-cdc9-442f-aa4d-6e2f3899ffbd` |
@@ -691,3 +692,16 @@ low twos in straights, a new lead after three passes, and an immediate win
 for the first empty hand.
 [Pagat's Big Two rules](https://www.pagat.com/climbing/bigtwo.html)
 [playte's Big Two rulebook](https://gamers-hq.de/media/pdf/c2/03/7c/Big2_rule_v2-EN.pdf)
+
+For Spades v3, export the pinned authoring package. Extract `server.js`,
+`ui.js`, `rules.txt`, and `ui_instructions.txt` as plain text. Serialize the
+boards, piece types, strings, viewport, approved examples and schemas
+(`unit_tests.json`), and the seven authored translations as sorted, two-space
+UTF-8 JSON. Apply `spades-v3.patch` to build v4. BuildPlay uses one 13-trick
+deal with four individual seats, free suit choice, and manual trick
+collection. The repair highlights playable cards, keeps the completed trick
+and its winner visible, shows the final result, and limits redeal and AI
+mode changes to the acting seat in free games.
+[Bicycle Cards](https://bicyclecards.com/how-to-play/spades/) and
+[Pagat](https://www.pagat.com/auctionwhist/spades.html) document trump and
+trick ranking and describe conventional bidding and suit restrictions.
