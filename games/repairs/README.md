@@ -26,6 +26,7 @@ match winner.
 | Alhambra | 6 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 | Clue Master Detective | 3 | `440d928a-1ea4-4725-b791-3a3fb2f8c0b2` |
 | Uno | 6, 8 | `b167b753-0bde-4ce8-960b-063b658bcce4` |
+| Farkle | 6 | `7ef98cb4-dc49-462e-8141-42d725910de4` |
 | Pig (30 points) | 4 | `e88b208a-a60f-47f2-954e-84fb2e03985a` |
 | Codenames | 3, 7, 8 | `43c459a8-10f6-42ff-a147-32a16eb1d916` |
 | American Mahjong | 4 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
@@ -197,6 +198,9 @@ For Through the Desert v6, extract server and UI JavaScript, rules and UI instru
 For Tantrix v6, extract server and UI JavaScript, UI instructions as plain text,
 and the named presentation fields, unit tests, and seven authored translations
 as sorted JSON.
+For Farkle v6, extract server and UI JavaScript, rules and UI instructions as
+plain text. Export the named presentation fields, unit tests, public-state flag,
+and seven authored translations as sorted, two-space-indented UTF-8 JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
