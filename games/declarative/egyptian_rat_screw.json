@@ -1808,7 +1808,7 @@
               "s": "J"
             }
           ],
-          "turn": 0,
+          "turn": 1,
           "challenge": null,
           "slap": {
             "reason": "JOKER!"
@@ -1822,8 +1822,8 @@
         "move": {
           "type": "slap"
         },
-        "player_id": "u2",
-        "other_player_id": "u1",
+        "player_id": "u1",
+        "other_player_id": "u2",
         "expected_state": {
           "hands": [
             [
@@ -2038,29 +2038,26 @@
               {
                 "r": 99,
                 "s": "J"
-              }
-            ],
-            [
+              },
               {
                 "r": 99,
                 "s": "J"
               }
-            ]
+            ],
+            []
           ],
           "pile": [],
-          "turn": 1,
+          "turn": 0,
           "challenge": null,
           "slap": null,
           "log": [
             "Cards dealt! Player 1 starts.",
-            "Player 2 SLAPPED and takes 1 cards!"
+            "Player 1 SLAPPED and takes 1 cards!"
           ],
-          "winner": null,
+          "winner": 0,
           "flips": 0
         },
-        "expected_turn": [
-          "u2"
-        ],
+        "expected_turn": null,
         "view_of_mover": {
           "counts": [
             53,
@@ -2072,7 +2069,7 @@
               "s": "J"
             }
           ],
-          "flipper": 0,
+          "flipper": 1,
           "challenge": null,
           "slap": {
             "reason": "JOKER!"
@@ -2094,7 +2091,7 @@
               "s": "J"
             }
           ],
-          "flipper": 0,
+          "flipper": 1,
           "challenge": null,
           "slap": {
             "reason": "JOKER!"
@@ -2107,34 +2104,34 @@
         },
         "expected_view_of_mover": {
           "counts": [
-            53,
-            1
+            54,
+            0
           ],
           "pile": [],
-          "flipper": 1,
+          "flipper": 0,
           "challenge": null,
           "slap": null,
           "log": [
             "Cards dealt! Player 1 starts.",
-            "Player 2 SLAPPED and takes 1 cards!"
+            "Player 1 SLAPPED and takes 1 cards!"
           ],
-          "winner": null,
+          "winner": 0,
           "flips": 0
         },
         "expected_view_of_other": {
           "counts": [
-            53,
-            1
+            54,
+            0
           ],
           "pile": [],
-          "flipper": 1,
+          "flipper": 0,
           "challenge": null,
           "slap": null,
           "log": [
             "Cards dealt! Player 1 starts.",
-            "Player 2 SLAPPED and takes 1 cards!"
+            "Player 1 SLAPPED and takes 1 cards!"
           ],
-          "winner": null,
+          "winner": 0,
           "flips": 0
         },
         "images": [
