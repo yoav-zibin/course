@@ -43,7 +43,7 @@ match winner.
 | American Mahjong (printed house card) | 6 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | American Mahjong (play and rack) | 6 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | American Mahjong (discard history and winning line) | 7 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
-| Monopoly City | 4 | `1a94829a-e417-4c3f-b344-c6581412dcb7` |
+| Monopoly City | 4, 6 | `1a94829a-e417-4c3f-b344-c6581412dcb7` |
 | Alquerque | 7, 8 | `ed313b19-3bb0-45b9-906a-e119e5456fe7` |
 | Mu Torere | 7, 8 | `dfe6fffd-d226-4e73-ab59-7e76d3700631` |
 | Quarriors! | 4, 5 | `466f4538-0022-4296-b006-b4a1002b559a` |
@@ -583,6 +583,17 @@ unlimited bank and a draw on equal final cash. The
 [Ravensburger/alea rulebook](https://www.ravensburger.org/spielanleitungen/ecm/Spielanleitungen/26938_Vegas_EN.pdf)
 documents choosing all dice of one face and dropping all tied counts before
 awarding bills.
+
+For Monopoly City v6, export the pinned server and UI JavaScript, rules and UI
+instructions as plain text. Serialize boards, piece types, strings, viewport,
+the approved examples and schemas (`unit_tests.json`), and the seven authored
+translations as sorted, two-space-indented UTF-8 JSON. Apply
+`monopoly-city-v6.patch` to build v7. BuildPlay uses a 16-space loop with
+direct purchases, one rent-doubling tower per district, and a 20-round
+net-worth finish. The patch numbers pawns and ownership, keeps roll and
+purchase feedback on the board, and reports whether the free-tower draw
+placed a tower. [Hasbro's rulebook](https://instructions.hasbro.com/en-us/instruction/monopoly-city)
+documents the tabletop edition's districts, development, Chance and rent.
 
 For Call Bridge v7, export the pinned server and UI JavaScript and plain-text
 UI instructions. Serialize boards, piece types, strings, viewport, the approved
