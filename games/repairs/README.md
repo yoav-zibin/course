@@ -63,6 +63,7 @@ match winner.
 | Jungle | 6 | `b2fd2252-182a-4946-b61f-e687acb2b825` |
 | Janggi | 4 | `544109aa-ca2e-4ee3-b057-8d6165708992` |
 | Shatar | 4 | `a80478f8-b0be-4a4a-96aa-fbb5a3427c4c` |
+| Craps | 6 | `cb76dfc6-a1a9-4a2a-9d0c-b978d9bad2d8` |
 | Chu Shogi | 4 | `90645e1d-9893-4502-a489-f3a448e22eaf` |
 | Chaturanga | 6, 7 | `578a73cd-2ba0-4da5-bc14-6fb233fe6a70` |
 | Makruk | 6 | `06970fa5-bfbe-47d8-8adb-0735ea322f64` |
@@ -192,6 +193,14 @@ unit-test examples, and seven authored translations as sorted JSON. The repair
 publishes as v8 and keeps the nine-box grid, two to four seats, and draws on a
 tie for first. [ThinkFun's rulesheet](https://legacy.thinkfun.com/wp-content/uploads/2015/10/GameNightMats-EDU0001-DotsandBoxesChallenges.pdf)
 documents the consecutive moves after claiming a box and the most-boxes win.
+
+For Craps v6, export the pinned server and UI JavaScript, rules and UI
+instructions as plain text. Serialize the named presentation fields, approved
+examples and schemas, and seven authored translations as sorted JSON. The
+repair publishes as v7. BuildPlay uses only the pass line, with starting
+stacks of 100 chips, a rotating shooter and two rounds per player. The
+[New Jersey Division of Gaming Enforcement rules](https://www.nj.gov/oag/ge/docs/Regulations/CHAPTER69.pdf)
+describe pass-line settlement on the come-out roll and after a point is set.
 
 For Dots v5, extract the server and UI JavaScript, rules and UI instructions as
 plain text. Serialize boards, piece types, strings, viewport, the existing
