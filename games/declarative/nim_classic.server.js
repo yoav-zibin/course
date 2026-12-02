@@ -9,15 +9,20 @@ const game = {
         !Number.isInteger(m.take) || m.take<1 || m.take>s.piles[m.pile])
       throw new InvalidMove('Choose a legal move on your turn.');
     const piles=s.piles.slice();piles[m.pile]-=m.take;
+    const last = {seat: s.seat, pile: m.pile, take: m.take};
     if(piles.some(n=>n>0)) {
       const seat=1-s.seat;
-      return {state:{piles,seat,winner:null},turn:[ctx.players[seat].id]};
+      return {state:{piles,seat,winner:null,last},turn:[ctx.players[seat].id]};
     }
     const winner=s.seat;
     const recipient=ctx.players.find(p=>p.id===id&&p.kind==='human'&&p.active!==false)
       ||ctx.players.find(p=>p.kind==='human'&&p.active!==false);
-    return {state:{piles,seat:winner,winner},turn:null,
-      payouts:recipient?{[recipient.id]:ctx.pot}:{}};
+    return {
+      state: {piles, seat: winner, winner, last},
+      turn: null,
+      payouts: recipient ? {[recipient.id]: ctx.pot} : {},
+      outcome: {kind: 'win', winner_ids: [id]}
+    };
   },
   viewFor(s){return s;},
   computerMove(s){
@@ -35,27 +40,3 @@ const game = {
     return {pile,take:1+Math.floor(ctx.random()*s.piles[pile])};
   }
 };
-
-// Report the game's outcome independently of its token settlement.
-{
-  function matchOutcomeFromRules(state, ctx) {
-    const roster = ctx.players;
-    const win = winners => {
-      const ids = winners.map(winner => {
-        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);
-        if (!player) throw new Error('Match winner must be a roster player');
-        return player.id;
-      });
-      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};
-    };
-    const single = winner => winner == null || winner === -1 || winner === 'draw'
-      ? {kind: 'draw'} : win([winner]);
-    return single(state.winner);
-  }
-  const applyMove = game.applyMove;
-  game.applyMove = function (state, playerId, move, ctx) {
-    const result = applyMove.call(this, state, playerId, move, ctx);
-    if (result.turn !== null || result.outcome !== undefined) return result;
-    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };
-  };
-}

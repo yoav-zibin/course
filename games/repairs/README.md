@@ -117,6 +117,7 @@ match winner.
 | Alhambra | 13 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 | Aurora Stations | 4 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Take-away Nim | 4 | `ff4a4668-8ec4-4274-b2d3-508cc64b282c` |
+| Nim | 8 | `56bc0171-f7f5-4a54-bf43-97b798a32d8f` |
 | Domineering | 4 | `a5275b2a-5fab-4d10-ad98-722537e06f94` |
 | Shut the Box | 6, 8, 9 | `6f5251ee-c77b-4273-9c96-3768895698ee` |
 | Ship, Captain, and Crew | 5, 7 | `4e0269b3-aab1-431d-b0da-cfd04c94a0f6` |
@@ -887,3 +888,14 @@ closes when the viewer loses the turn. The rules report a winner in free
 matches. Play remains a single game without a doubling cube, using one
 opening die per seat and allowing undo within an unfinished turn.
 [U.S. Backgammon Federation rules](https://usbgf.org/backgammon-basics-how-to-play/)
+
+For Nim v8, extract `server.js` and `ui.js` as text from the pinned
+authoring package. Serialize the declarative assets, boards, piece types,
+strings and viewport, the seven authored translations, and the approved
+examples and schemas (`unit_tests.json`) as sorted, two-space UTF-8 JSON.
+Apply `nim-v8.patch` to build v9. The compact board marks legal piles and
+shows only the selected pile's legal amounts. The next seat can see the last
+removal and which stones it took. The final board names the winner and
+retains the last removal. BuildPlay uses two players and fixed piles of
+3, 5 and 7, with the last stone winning.
+[Bouton's original rules](https://webdocs.cs.ualberta.ca/~hayward/cgt/asn/bouton1901.pdf#page=2)
