@@ -30,6 +30,17 @@ as sorted, two-space UTF-8 JSON. After applying the patch, base64-encode
 `assets.hex_board.uri`. The board shows the fixed goals, legal cells, last
 placement and winning chain for the existing 7×7 game with no opening swap.
 
+For Twelve Men's Morris v8, apply `twelve-men-s-morris-v7.patch` to the
+authoring package pinned at v7 (`f8845bc0-a552-491f-b2ef-abbd7582246a`).
+Extract the server and UI code as `server.js` and `ui.js`, and the UI
+instructions as `ui_instructions.txt`. Serialize the UI's boards, motion,
+piece types, strings and viewport, plus the approved examples and schemas
+(`unit_tests.json`) and seven authored translations, as sorted, two-space UTF-8
+JSON. The board uses shared graph cells for its lines and touch targets. The
+repair shows the active player, reserves, legal captures, previous move and
+result. It preserves diagonal mills, capture protection, three-piece flying,
+the full-board draw and BuildPlay's 40-turn capture-free draw.
+
 The [match outcome catalog](match-outcomes.json) records the pinned source and
 terminal result rule for each candidate. `tools/update_game_outcomes.py`
 generates the server-code edit, verifies its version, and submits it through
