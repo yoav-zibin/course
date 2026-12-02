@@ -9,7 +9,7 @@
   "allows_leave_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Roles are dealt in secret: one Mafia, one Detective and two Villagers. Each night the Mafia secretly chooses a victim, then the Detective secretly investigates one player and learns whether they are the Mafia. The victim is announced at dawn and leaves the game. Each day the living players vote in turn to eliminate one suspect; a unique plurality is eliminated and their role is revealed, while a tie eliminates nobody. The village wins by voting the Mafia out; the Mafia wins by surviving until they are at least half of the living players. Eliminated players watch but no longer act.",
+  "rules": "Roles are dealt in secret: one Mafia, one Detective and two Villagers. Each night the Mafia secretly chooses a victim, then the Detective secretly investigates one player and learns whether they are the Mafia. The victim is announced at dawn and leaves the game. Each day the living players vote in turn to eliminate one suspect; a unique plurality is eliminated and their role is revealed, while a tie eliminates nobody. The village wins by voting the Mafia out; the Mafia wins by surviving until they are at least half of the living players. Eliminated players watch but no longer act. During a private night, every living player acts once. Mafia and Detective submit their own secret choices. Villagers mark themselves ready.",
   "ui_instructions": "At night or by day, click the name of your target. Your role, and the detective's investigation results, appear only in your own view.",
   "unit_tests": {
     "cases": [
@@ -83,52 +83,52 @@
           "u4"
         ],
         "expected_view_of_mover": {
+          "your_seat": 0,
+          "seat": 3,
+          "phase": "night_detective",
+          "your_role": "mafia",
+          "roles": null,
           "alive": [
             true,
             true,
             true,
             true
           ],
-          "draw": false,
-          "investigations": [],
-          "last_day": null,
-          "last_night_victim": null,
-          "mafia_name": null,
-          "mafia_seat": null,
-          "mafia_won": false,
-          "options": [],
-          "over": false,
-          "phase": "night_detective",
-          "roles": null,
-          "seat": 3,
           "votes": [],
+          "investigations": [],
+          "last_night_victim": null,
+          "last_day": null,
+          "over": false,
           "winner": null,
-          "your_role": "mafia",
-          "your_seat": 0
+          "mafia_seat": null,
+          "mafia_name": null,
+          "mafia_won": false,
+          "draw": false,
+          "options": []
         },
         "expected_view_of_other": {
+          "your_seat": 1,
+          "seat": 3,
+          "phase": "night_detective",
+          "your_role": "villager",
+          "roles": null,
           "alive": [
             true,
             true,
             true,
             true
           ],
-          "draw": false,
-          "investigations": [],
-          "last_day": null,
-          "last_night_victim": null,
-          "mafia_name": null,
-          "mafia_seat": null,
-          "mafia_won": false,
-          "options": [],
-          "over": false,
-          "phase": "night_detective",
-          "roles": null,
-          "seat": 3,
           "votes": [],
+          "investigations": [],
+          "last_night_victim": null,
+          "last_day": null,
+          "over": false,
           "winner": null,
-          "your_role": "villager",
-          "your_seat": 1
+          "mafia_seat": null,
+          "mafia_name": null,
+          "mafia_won": false,
+          "draw": false,
+          "options": []
         },
         "images": [
           {
@@ -185,52 +185,62 @@
           "winner": null
         },
         "view_of_mover": {
+          "your_seat": 0,
+          "seat": 0,
+          "phase": "night_mafia",
+          "your_role": "mafia",
+          "roles": null,
           "alive": [
             true,
             true,
             true,
             true
           ],
-          "draw": false,
-          "investigations": [],
-          "last_day": null,
-          "last_night_victim": null,
-          "mafia_name": null,
-          "mafia_seat": null,
-          "mafia_won": false,
-          "options": [],
-          "over": false,
-          "phase": "night_mafia",
-          "roles": null,
-          "seat": 0,
           "votes": [],
+          "investigations": [],
+          "last_night_victim": null,
+          "last_day": null,
+          "over": false,
           "winner": null,
-          "your_role": "mafia",
-          "your_seat": 0
+          "mafia_seat": null,
+          "mafia_name": null,
+          "mafia_won": false,
+          "draw": false,
+          "options": [
+            {
+              "pick": 1
+            },
+            {
+              "pick": 2
+            },
+            {
+              "pick": 3
+            }
+          ]
         },
         "view_of_other": {
+          "your_seat": 1,
+          "seat": 0,
+          "phase": "night_mafia",
+          "your_role": "villager",
+          "roles": null,
           "alive": [
             true,
             true,
             true,
             true
           ],
-          "draw": false,
-          "investigations": [],
-          "last_day": null,
-          "last_night_victim": null,
-          "mafia_name": null,
-          "mafia_seat": null,
-          "mafia_won": false,
-          "options": [],
-          "over": false,
-          "phase": "night_mafia",
-          "roles": null,
-          "seat": 0,
           "votes": [],
+          "investigations": [],
+          "last_night_victim": null,
+          "last_day": null,
+          "over": false,
           "winner": null,
-          "your_role": "villager",
-          "your_seat": 1
+          "mafia_seat": null,
+          "mafia_name": null,
+          "mafia_won": false,
+          "draw": false,
+          "options": []
         }
       },
       {
@@ -314,62 +324,62 @@
           "u3"
         ],
         "expected_view_of_mover": {
+          "your_seat": 0,
+          "seat": 2,
+          "phase": "day",
+          "your_role": "mafia",
+          "roles": null,
           "alive": [
             true,
             false,
             true,
             true
           ],
-          "draw": false,
-          "investigations": [],
-          "last_day": null,
-          "last_night_victim": 1,
-          "mafia_name": null,
-          "mafia_seat": null,
-          "mafia_won": false,
-          "options": [],
-          "over": false,
-          "phase": "day",
-          "roles": null,
-          "seat": 2,
           "votes": [
             {
               "pick": 2,
               "seat": 0
             }
           ],
+          "investigations": [],
+          "last_night_victim": 1,
+          "last_day": null,
+          "over": false,
           "winner": null,
-          "your_role": "mafia",
-          "your_seat": 0
+          "mafia_seat": null,
+          "mafia_name": null,
+          "mafia_won": false,
+          "draw": false,
+          "options": []
         },
         "expected_view_of_other": {
+          "your_seat": 1,
+          "seat": 2,
+          "phase": "day",
+          "your_role": "villager",
+          "roles": null,
           "alive": [
             true,
             false,
             true,
             true
           ],
-          "draw": false,
-          "investigations": [],
-          "last_day": null,
-          "last_night_victim": 1,
-          "mafia_name": null,
-          "mafia_seat": null,
-          "mafia_won": false,
-          "options": [],
-          "over": false,
-          "phase": "day",
-          "roles": null,
-          "seat": 2,
           "votes": [
             {
               "pick": 2,
               "seat": 0
             }
           ],
+          "investigations": [],
+          "last_night_victim": 1,
+          "last_day": null,
+          "over": false,
           "winner": null,
-          "your_role": "villager",
-          "your_seat": 1
+          "mafia_seat": null,
+          "mafia_name": null,
+          "mafia_won": false,
+          "draw": false,
+          "options": []
         },
         "images": [
           {
@@ -433,52 +443,59 @@
           "winner": null
         },
         "view_of_mover": {
+          "your_seat": 0,
+          "seat": 0,
+          "phase": "day",
+          "your_role": "mafia",
+          "roles": null,
           "alive": [
             true,
             false,
             true,
             true
           ],
-          "draw": false,
-          "investigations": [],
-          "last_day": null,
-          "last_night_victim": 1,
-          "mafia_name": null,
-          "mafia_seat": null,
-          "mafia_won": false,
-          "options": [],
-          "over": false,
-          "phase": "day",
-          "roles": null,
-          "seat": 0,
           "votes": [],
+          "investigations": [],
+          "last_night_victim": 1,
+          "last_day": null,
+          "over": false,
           "winner": null,
-          "your_role": "mafia",
-          "your_seat": 0
+          "mafia_seat": null,
+          "mafia_name": null,
+          "mafia_won": false,
+          "draw": false,
+          "options": [
+            {
+              "pick": 2
+            },
+            {
+              "pick": 3
+            }
+          ]
         },
         "view_of_other": {
+          "your_seat": 1,
+          "seat": 0,
+          "phase": "day",
+          "your_role": "villager",
+          "roles": null,
           "alive": [
             true,
             false,
             true,
             true
           ],
-          "draw": false,
-          "investigations": [],
-          "last_day": null,
-          "last_night_victim": 1,
-          "mafia_name": null,
-          "mafia_seat": null,
-          "mafia_won": false,
-          "options": [],
-          "over": false,
-          "phase": "day",
-          "roles": null,
-          "seat": 0,
           "votes": [],
+          "investigations": [],
+          "last_night_victim": 1,
+          "last_day": null,
+          "over": false,
           "winner": null,
-          "your_role": "villager",
-          "your_seat": 1
+          "mafia_seat": null,
+          "mafia_name": null,
+          "mafia_won": false,
+          "draw": false,
+          "options": []
         }
       },
       {
@@ -574,82 +591,72 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
+          "your_seat": 3,
+          "seat": 3,
+          "phase": "day",
+          "your_role": "detective",
+          "roles": [
+            "mafia",
+            "villager",
+            "villager",
+            "detective"
+          ],
           "alive": [
             false,
             false,
             true,
             true
           ],
-          "draw": false,
+          "votes": [
+            {
+              "pick": 2,
+              "seat": 0
+            },
+            {
+              "pick": 0,
+              "seat": 2
+            },
+            {
+              "pick": 0,
+              "seat": 3
+            }
+          ],
           "investigations": [
             {
               "is_mafia": true,
               "seat": 0
             }
           ],
+          "last_night_victim": 1,
           "last_day": {
             "eliminated": 0,
             "role": "mafia"
           },
-          "last_night_victim": 1,
-          "mafia_name": "Alice",
-          "mafia_seat": 0,
-          "mafia_won": false,
-          "options": [],
           "over": true,
+          "winner": null,
+          "mafia_seat": 0,
+          "mafia_name": "Alice",
+          "mafia_won": false,
+          "draw": false,
+          "options": []
+        },
+        "expected_view_of_other": {
+          "your_seat": 0,
+          "seat": 3,
           "phase": "day",
+          "your_role": "mafia",
           "roles": [
             "mafia",
             "villager",
             "villager",
             "detective"
           ],
-          "seat": 3,
-          "votes": [
-            {
-              "pick": 2,
-              "seat": 0
-            },
-            {
-              "pick": 0,
-              "seat": 2
-            },
-            {
-              "pick": 0,
-              "seat": 3
-            }
-          ],
-          "winner": null,
-          "your_role": "detective",
-          "your_seat": 3
-        },
-        "expected_view_of_other": {
           "alive": [
             false,
             false,
             true,
             true
           ],
-          "draw": false,
-          "investigations": [],
-          "last_day": {
-            "eliminated": 0,
-            "role": "mafia"
-          },
-          "last_night_victim": 1,
-          "mafia_name": "Alice",
-          "mafia_seat": 0,
-          "mafia_won": false,
-          "options": [],
-          "over": true,
-          "phase": "day",
-          "roles": [
-            "mafia",
-            "villager",
-            "villager",
-            "detective"
-          ],
-          "seat": 3,
           "votes": [
             {
               "pick": 2,
@@ -664,9 +671,19 @@
               "seat": 3
             }
           ],
+          "investigations": [],
+          "last_night_victim": 1,
+          "last_day": {
+            "eliminated": 0,
+            "role": "mafia"
+          },
+          "over": true,
           "winner": null,
-          "your_role": "mafia",
-          "your_seat": 0
+          "mafia_seat": 0,
+          "mafia_name": "Alice",
+          "mafia_won": false,
+          "draw": false,
+          "options": []
         },
         "images": [
           {
@@ -737,62 +754,62 @@
           "winner": null
         },
         "view_of_mover": {
+          "your_seat": 3,
+          "seat": 3,
+          "phase": "day",
+          "your_role": "detective",
+          "roles": null,
           "alive": [
             true,
             false,
             true,
             true
           ],
-          "draw": false,
+          "votes": [
+            {
+              "pick": 2,
+              "seat": 0
+            },
+            {
+              "pick": 0,
+              "seat": 2
+            }
+          ],
           "investigations": [
             {
               "is_mafia": true,
               "seat": 0
             }
           ],
-          "last_day": null,
           "last_night_victim": 1,
-          "mafia_name": null,
-          "mafia_seat": null,
-          "mafia_won": false,
-          "options": [],
+          "last_day": null,
           "over": false,
-          "phase": "day",
-          "roles": null,
-          "seat": 3,
-          "votes": [
+          "winner": null,
+          "mafia_seat": null,
+          "mafia_name": null,
+          "mafia_won": false,
+          "draw": false,
+          "options": [
             {
-              "pick": 2,
-              "seat": 0
+              "pick": 0
             },
             {
-              "pick": 0,
-              "seat": 2
+              "pick": 2
             }
-          ],
-          "winner": null,
-          "your_role": "detective",
-          "your_seat": 3
+          ]
         },
         "view_of_other": {
+          "your_seat": 0,
+          "seat": 3,
+          "phase": "day",
+          "your_role": "mafia",
+          "roles": null,
           "alive": [
             true,
             false,
             true,
             true
           ],
-          "draw": false,
-          "investigations": [],
-          "last_day": null,
-          "last_night_victim": 1,
-          "mafia_name": null,
-          "mafia_seat": null,
-          "mafia_won": false,
-          "options": [],
-          "over": false,
-          "phase": "day",
-          "roles": null,
-          "seat": 3,
           "votes": [
             {
               "pick": 2,
@@ -803,9 +820,16 @@
               "seat": 2
             }
           ],
+          "investigations": [],
+          "last_night_victim": 1,
+          "last_day": null,
+          "over": false,
           "winner": null,
-          "your_role": "mafia",
-          "your_seat": 0
+          "mafia_seat": null,
+          "mafia_name": null,
+          "mafia_won": false,
+          "draw": false,
+          "options": []
         },
         "expected_outcome": {
           "kind": "win",
@@ -983,6 +1007,26 @@
             "integer",
             "null"
           ]
+        },
+        "private_night": {
+          "type": "boolean"
+        },
+        "night_choices": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
         }
       },
       "required": [
@@ -1092,8 +1136,19 @@
           "type": "boolean"
         },
         "options": {
-          "maxItems": 0,
-          "type": "array"
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pick": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          }
         },
         "over": {
           "type": "boolean"
@@ -1120,7 +1175,7 @@
         },
         "seat": {
           "maximum": 3,
-          "minimum": 0,
+          "minimum": -1,
           "type": "integer"
         },
         "votes": {
@@ -1212,7 +1267,7 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#0d1021\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#5c6bc0\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#5c6bc0\"/></svg>"
     }
   ],
-  "server_code": "\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\n\nfunction settleTeam(teamSeats, ctx) {\n  const hs = activeHumans(ctx).filter((p) => teamSeats.includes(ctx.players.findIndex((q) => q.id === p.id)));\n  const out = {};\n  for (const p of activeHumans(ctx)) out[p.id] = 0;\n  if (!hs.length) return settle(null, ctx);\n  const base = Math.floor(ctx.pot / hs.length);\n  let rem = ctx.pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem -= 1; }\n  return out;\n}\n\nfunction stream(key) { let h = hashStr(key); return () => { h = (Math.imul(h, 1103515245) + 12345) >>> 0; return h; }; }\nfunction aliveSeats(state) { return state.alive.map((a, i) => (a ? i : null)).filter((x) => x !== null); }\nfunction checkEnd(s, ctx) {\n  const alive = aliveSeats(s);\n  const mafiaAlive = alive.filter((i) => s.roles[i] === \"mafia\");\n  if (!mafiaAlive.length) {\n    s.over = true; s.mafia_won = false;\n    const team = ctx.players.map((_, i) => i).filter((i) => s.roles[i] !== \"mafia\");\n    return { state: s, turn: null, payouts: settleTeam(team, ctx) };\n  }\n  if (mafiaAlive.length >= alive.length - mafiaAlive.length) {\n    s.over = true; s.mafia_won = true;\n    const m = s.roles.indexOf(\"mafia\");\n    return { state: s, turn: null, payouts: settle(ctx.players[m].id, ctx) };\n  }\n  return null;\n}\nfunction startDay(s, ctx) {\n  s.phase = \"day\";\n  s.votes = [];\n  s.to_act = aliveSeats(s);\n  s.seat = s.to_act[0];\n}\nconst game = {\n  newMatch(ctx) {\n    const roles = [\"mafia\", \"detective\", \"villager\", \"villager\"];\n    for (let i = roles.length - 1; i > 0; i--) { const j = Math.floor(ctx.random()*(i + 1)); const t = roles[i]; roles[i] = roles[j]; roles[j] = t; }\n    const mafiaSeat = roles.indexOf(\"mafia\");\n    const state = { roles, alive: ctx.players.map(() => true), phase: \"night_mafia\", to_act: [mafiaSeat],\n      victim: null, votes: [], investigations: [], last_night_victim: null, last_day: null,\n      seat: mafiaSeat, over: false, winner: null, mafia_won: false, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[mafiaSeat].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const s = JSON.parse(JSON.stringify(state));\n    s.plies += 1;\n    if (s.phase === \"night_mafia\" || s.phase === \"night_detective\" || s.phase === \"day\") {\n      if (!Number.isInteger(move.pick) || move.pick < 0 || move.pick >= ctx.players.length\n        || !s.alive[move.pick] || move.pick === seat) throw new InvalidMove(\"that move is not allowed\");\n    } else throw new InvalidMove(\"that move is not allowed\");\n    if (s.phase === \"night_mafia\") {\n      s.victim = move.pick;\n      const det = s.roles.indexOf(\"detective\");\n      if (s.alive[det]) { s.phase = \"night_detective\"; s.seat = det; s.to_act = [det]; }\n      else {\n        s.alive[s.victim] = false;\n        s.last_night_victim = s.victim;\n        s.victim = null;\n        const end = checkEnd(s, ctx);\n        if (end) return end;\n        startDay(s, ctx);\n      }\n      return { state: s, turn: [ctx.players[s.seat].id] };\n    }\n    if (s.phase === \"night_detective\") {\n      s.investigations.push({ seat: move.pick, is_mafia: s.roles[move.pick] === \"mafia\" });\n      s.alive[s.victim] = false;\n      s.last_night_victim = s.victim;\n      s.victim = null;\n      const end = checkEnd(s, ctx);\n      if (end) return end;\n      startDay(s, ctx);\n      return { state: s, turn: [ctx.players[s.seat].id] };\n    }\n    s.votes.push({ seat, pick: move.pick });\n    s.to_act = s.to_act.slice(1);\n    if (s.to_act.length) { s.seat = s.to_act[0]; return { state: s, turn: [ctx.players[s.seat].id] }; }\n    const tally = {};\n    for (const v of s.votes) tally[v.pick] = (tally[v.pick] || 0) + 1;\n    const top = Math.max(...Object.values(tally));\n    const tops = Object.keys(tally).filter((k) => tally[k] === top);\n    if (tops.length === 1) {\n      const elim = Number(tops[0]);\n      s.alive[elim] = false;\n      s.last_day = { eliminated: elim, role: s.roles[elim] };\n    } else {\n      s.last_day = { eliminated: null, role: null };\n    }\n    const end = checkEnd(s, ctx);\n    if (end) return end;\n    const mafiaSeat = s.roles.indexOf(\"mafia\");\n    s.phase = \"night_mafia\";\n    s.victim = null;\n    s.votes = [];\n    s.to_act = [mafiaSeat];\n    s.seat = mafiaSeat;\n    return { state: s, turn: [ctx.players[s.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const alive = aliveSeats(state).filter((i) => i !== seat);\n    if (state.phase === \"day\" && state.roles[seat] === \"detective\") {\n      const known = state.investigations.find((x) => x.is_mafia);\n      if (known && state.alive[known.seat]) return { pick: known.seat };\n    }\n    return { pick: alive[Math.floor(ctx.random() * alive.length)] };\n  },\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const alive = aliveSeats(state).filter((i) => i !== seat);\n    return { pick: alive[Math.floor(ctx.random() * alive.length)] };\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const over = state.over;\n    const mafiaSeat = state.roles.indexOf(\"mafia\");\n    return {\n      your_seat: seat,\n      seat: state.seat,\n      phase: state.phase,\n      your_role: seat >= 0 ? state.roles[seat] : null,\n      roles: over ? state.roles : null,\n      alive: state.alive,\n      votes: state.votes,\n      investigations: seat >= 0 && state.roles[seat] === \"detective\" ? state.investigations : [],\n      last_night_victim: state.last_night_victim,\n      last_day: state.last_day,\n      over,\n      winner: state.winner,\n      mafia_seat: over ? mafiaSeat : null,\n      mafia_name: over ? ctx.players[mafiaSeat].display_name : null,\n      mafia_won: state.mafia_won,\n      draw: state.draw,\n      options: [],\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.draw ? {kind:\"draw\"} : win(roster.flatMap((_,i)=>(state.roles[i]===\"mafia\")===state.mafia_won?[i]:[]));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\n\nfunction settleTeam(teamSeats, ctx) {\n  const hs = activeHumans(ctx).filter((p) => teamSeats.includes(ctx.players.findIndex((q) => q.id === p.id)));\n  const out = {};\n  for (const p of activeHumans(ctx)) out[p.id] = 0;\n  if (!hs.length) return settle(null, ctx);\n  const base = Math.floor(ctx.pot / hs.length);\n  let rem = ctx.pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem -= 1; }\n  return out;\n}\n\nfunction stream(key) { let h = hashStr(key); return () => { h = (Math.imul(h, 1103515245) + 12345) >>> 0; return h; }; }\nfunction aliveSeats(state) { return state.alive.map((a, i) => (a ? i : null)).filter((x) => x !== null); }\nfunction checkEnd(s, ctx) {\n  const alive = aliveSeats(s);\n  const mafiaAlive = alive.filter((i) => s.roles[i] === \"mafia\");\n  if (!mafiaAlive.length) {\n    s.over = true; s.mafia_won = false;\n    const team = ctx.players.map((_, i) => i).filter((i) => s.roles[i] !== \"mafia\");\n    return { state: s, turn: null, payouts: settleTeam(team, ctx) };\n  }\n  if (mafiaAlive.length >= alive.length - mafiaAlive.length) {\n    s.over = true; s.mafia_won = true;\n    const m = s.roles.indexOf(\"mafia\");\n    return { state: s, turn: null, payouts: settle(ctx.players[m].id, ctx) };\n  }\n  return null;\n}\nfunction startDay(s, ctx) {\n  s.phase = \"day\";\n  s.votes = [];\n  s.to_act = aliveSeats(s);\n  s.seat = s.to_act[0];\n}\nconst game = {\n  newMatch(ctx) {\n    const roles = [\"mafia\", \"detective\", \"villager\", \"villager\"];\n    for (let i = roles.length - 1; i > 0; i--) { const j = Math.floor(ctx.random()*(i + 1)); const t = roles[i]; roles[i] = roles[j]; roles[j] = t; }\n    const mafiaSeat = roles.indexOf(\"mafia\");\n    const state = { roles, alive: ctx.players.map(() => true), phase: \"night_mafia\", to_act: [mafiaSeat],\n      victim: null, votes: [], investigations: [], last_night_victim: null, last_day: null,\n      seat: mafiaSeat, over: false, winner: null, mafia_won: false, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[mafiaSeat].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const s = JSON.parse(JSON.stringify(state));\n    s.plies += 1;\n    if (s.phase === \"night_mafia\" || s.phase === \"night_detective\" || s.phase === \"day\") {\n      if (!Number.isInteger(move.pick) || move.pick < 0 || move.pick >= ctx.players.length\n        || !s.alive[move.pick] || move.pick === seat) throw new InvalidMove(\"that move is not allowed\");\n    } else throw new InvalidMove(\"that move is not allowed\");\n    if (s.phase === \"night_mafia\") {\n      s.victim = move.pick;\n      const det = s.roles.indexOf(\"detective\");\n      if (s.alive[det]) { s.phase = \"night_detective\"; s.seat = det; s.to_act = [det]; }\n      else {\n        s.alive[s.victim] = false;\n        s.last_night_victim = s.victim;\n        s.victim = null;\n        const end = checkEnd(s, ctx);\n        if (end) return end;\n        startDay(s, ctx);\n      }\n      return { state: s, turn: [ctx.players[s.seat].id] };\n    }\n    if (s.phase === \"night_detective\") {\n      s.investigations.push({ seat: move.pick, is_mafia: s.roles[move.pick] === \"mafia\" });\n      s.alive[s.victim] = false;\n      s.last_night_victim = s.victim;\n      s.victim = null;\n      const end = checkEnd(s, ctx);\n      if (end) return end;\n      startDay(s, ctx);\n      return { state: s, turn: [ctx.players[s.seat].id] };\n    }\n    s.votes.push({ seat, pick: move.pick });\n    s.to_act = s.to_act.slice(1);\n    if (s.to_act.length) { s.seat = s.to_act[0]; return { state: s, turn: [ctx.players[s.seat].id] }; }\n    const tally = {};\n    for (const v of s.votes) tally[v.pick] = (tally[v.pick] || 0) + 1;\n    const top = Math.max(...Object.values(tally));\n    const tops = Object.keys(tally).filter((k) => tally[k] === top);\n    if (tops.length === 1) {\n      const elim = Number(tops[0]);\n      s.alive[elim] = false;\n      s.last_day = { eliminated: elim, role: s.roles[elim] };\n    } else {\n      s.last_day = { eliminated: null, role: null };\n    }\n    const end = checkEnd(s, ctx);\n    if (end) return end;\n    const mafiaSeat = s.roles.indexOf(\"mafia\");\n    s.phase = \"night_mafia\";\n    s.victim = null;\n    s.votes = [];\n    s.to_act = [mafiaSeat];\n    s.seat = mafiaSeat;\n    return { state: s, turn: [ctx.players[s.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const alive = aliveSeats(state).filter((i) => i !== seat);\n    if (state.phase === \"day\" && state.roles[seat] === \"detective\") {\n      const known = state.investigations.find((x) => x.is_mafia);\n      if (known && state.alive[known.seat]) return { pick: known.seat };\n    }\n    return { pick: alive[Math.floor(ctx.random() * alive.length)] };\n  },\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const alive = aliveSeats(state).filter((i) => i !== seat);\n    return { pick: alive[Math.floor(ctx.random() * alive.length)] };\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const over = state.over;\n    const mafiaSeat = state.roles.indexOf(\"mafia\");\n    return {\n      your_seat: seat,\n      seat: state.seat,\n      phase: state.phase,\n      your_role: seat >= 0 ? state.roles[seat] : null,\n      roles: over ? state.roles : null,\n      alive: state.alive,\n      votes: state.votes,\n      investigations: seat >= 0 && state.roles[seat] === \"detective\" ? state.investigations : [],\n      last_night_victim: state.last_night_victim,\n      last_day: state.last_day,\n      over,\n      winner: state.winner,\n      mafia_seat: over ? mafiaSeat : null,\n      mafia_name: over ? ctx.players[mafiaSeat].display_name : null,\n      mafia_won: state.mafia_won,\n      draw: state.draw,\n      options: [],\n    };\n  },\n};\n\n{\n  const originalNew=game.newMatch, originalApply=game.applyMove;\n  const originalComputer=game.computerMove, originalRandom=game.randomMove, originalView=game.viewFor;\n  const atNight=state=>state.private_night&&state.phase==='night_mafia';\n  const prompts=(state,seat)=>{\n    if(state.over||!state.to_act.includes(seat))return [];\n    if(atNight(state)&&state.roles[seat]==='villager')return [{pick:seat}];\n    return aliveSeats(state).filter(i=>i!==seat).map(pick=>({pick}));\n  };\n  function beginNight(state,ctx) {\n    state.to_act=aliveSeats(state);\n    state.seat=state.to_act[0];\n    state.night_choices=Array(ctx.players.length).fill(null);\n    return {state,turn:state.to_act.map(i=>ctx.players[i].id)};\n  }\n  game.newMatch=function(ctx){\n    const {state}=originalNew.call(this,ctx);\n    state.private_night=true;\n    return beginNight(state,ctx);\n  };\n  game.applyMove=function(state,id,move,ctx){\n    if(!atNight(state)||state.over){\n      const result=originalApply.call(this,state,id,move,ctx);\n      return state.private_night&&result.turn&&result.state.phase==='night_mafia'?\n        beginNight(result.state,ctx):result;\n    }\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    if(!state.to_act.includes(seat))throw new InvalidMove('it is not your turn');\n    if(!move||!prompts(state,seat).some(p=>p.pick===move.pick))throw new InvalidMove('that move is not allowed');\n    const s=JSON.parse(JSON.stringify(state));\n    s.plies++;\n    s.night_choices[seat]=move.pick;\n    s.to_act=s.to_act.filter(i=>i!==seat);\n    if(s.to_act.length){\n      s.seat=s.to_act[0];\n      return {state:s,turn:s.to_act.map(i=>ctx.players[i].id)};\n    }\n    const detective=s.roles.indexOf('detective');\n    if(s.alive[detective]){\n      const pick=s.night_choices[detective];\n      s.investigations.push({seat:pick,is_mafia:s.roles[pick]==='mafia'});\n    }\n    const victim=s.night_choices[s.roles.indexOf('mafia')];\n    s.alive[victim]=false;\n    s.last_night_victim=victim;\n    s.night_choices.fill(null);\n    const end=checkEnd(s,ctx);\n    if(end)return end;\n    startDay(s,ctx);\n    return {state:s,turn:[ctx.players[s.seat].id]};\n  };\n  function bot(fn,state,id,ctx){\n    if(!atNight(state))return fn.call(game,state,id,ctx);\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    const options=prompts(state,seat);\n    return options[Math.floor(ctx.random()*options.length)];\n  }\n  game.computerMove=(state,id,ctx)=>bot(originalComputer,state,id,ctx);\n  game.randomMove=(state,id,ctx)=>bot(originalRandom,state,id,ctx);\n  game.viewFor=function(state,id,ctx){\n    const v=originalView.call(this,state,id,ctx);\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {...v,seat:atNight(state)?-1:v.seat,options:seat>=0?prompts(state,seat):[]};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.draw ? {kind:\"draw\"} : win(roster.flatMap((_,i)=>(state.roles[i]===\"mafia\")===state.mafia_won?[i]:[]));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "المافيا",
@@ -1248,7 +1303,8 @@
         "night_wait": "مرحلة الليل",
         "name_mafia": "المافيا",
         "name_detective": "المحقق",
-        "name_villager": "قروي"
+        "name_villager": "قروي",
+        "night_ready": "جاهز للصباح"
       }
     },
     "de": {
@@ -1285,7 +1341,8 @@
         "night_wait": "Nachtphase",
         "name_mafia": "Mafia",
         "name_detective": "Detektiv",
-        "name_villager": "Dorfbewohner"
+        "name_villager": "Dorfbewohner",
+        "night_ready": "Bereit für den Morgen"
       }
     },
     "es": {
@@ -1322,7 +1379,8 @@
         "night_wait": "Fase nocturna",
         "name_mafia": "Mafia",
         "name_detective": "Detective",
-        "name_villager": "Aldeano"
+        "name_villager": "Aldeano",
+        "night_ready": "Listo para la mañana"
       }
     },
     "fr": {
@@ -1359,7 +1417,8 @@
         "night_wait": "Phase nocturne",
         "name_mafia": "Mafia",
         "name_detective": "Détective",
-        "name_villager": "Villageois"
+        "name_villager": "Villageois",
+        "night_ready": "Prêt pour le matin"
       }
     },
     "hi": {
@@ -1396,7 +1455,8 @@
         "night_wait": "रात का चरण",
         "name_mafia": "माफ़िया",
         "name_detective": "जासूस",
-        "name_villager": "गाँववाला"
+        "name_villager": "गाँववाला",
+        "night_ready": "सुबह के लिए तैयार"
       }
     },
     "pt": {
@@ -1433,7 +1493,8 @@
         "night_wait": "Fase noturna",
         "name_mafia": "Máfia",
         "name_detective": "Detetive",
-        "name_villager": "Aldeão"
+        "name_villager": "Aldeão",
+        "night_ready": "Pronto para o dia"
       }
     },
     "zh": {
@@ -1470,7 +1531,8 @@
         "night_wait": "夜晚阶段",
         "name_mafia": "黑手党",
         "name_detective": "侦探",
-        "name_villager": "村民"
+        "name_villager": "村民",
+        "night_ready": "等候天亮"
       }
     }
   },
@@ -1603,8 +1665,9 @@
       "night_wait": "Night phase",
       "name_mafia": "Mafia",
       "name_detective": "Detective",
-      "name_villager": "Villager"
+      "name_villager": "Villager",
+      "night_ready": "Ready for morning"
     },
-    "ui_code": "const BOARD = {\"mode\": \"mafia\"};\nconst WORDS = {\"role_mafia\": \"You are the Mafia. Eliminate the village.\", \"role_detective\": \"You are the Detective. Find the Mafia.\", \"role_villager\": \"You are a Villager. Vote the Mafia out.\", \"night_mafia_turn\": \"Night. Mafia, choose your victim.\", \"night_detective_turn\": \"Night. Detective, choose who to investigate.\", \"day_turn\": \"Day. Vote to eliminate a suspect.\", \"waiting\": \"{name} is playing.\", \"alive_label\": \"Alive: {names}\", \"night_result\": \"In the night, {name} was eliminated.\", \"day_result_eliminated\": \"The village eliminated {name}, who was {role}.\", \"day_result_tie\": \"The vote tied. Nobody was eliminated.\", \"investigation_line\": \"You investigated {name}: {result}\", \"result_mafia\": \"Mafia\", \"result_not_mafia\": \"not Mafia\", \"mafia_wins\": \"The Mafia, {name}, takes the village!\", \"village_wins\": \"The village finds the Mafia, {name}!\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"title\": \"Mafia\", \"board_draw\": \"Draw\", \"night_wait\": \"Night phase\", \"name_mafia\": \"Mafia\", \"name_detective\": \"Detective\", \"name_villager\": \"Villager\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const input = message.event;\n    const event = input?.type === 'tap' ? input.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const code = mode === 'codenames';\n    const mafia = mode === 'mafia';\n    const spy = mode === 'spyfall';\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat + ':' + view.phase;\n    let draft = active && key === previous?.key ? previous.draft : '';\n    const field = code ? 'clue_text' : view.phase === 'hint' ? 'hint' : 'guess_location';\n    if (input?.type === 'change' && input.id === field && active) draft=String(input.value).slice(0,code?30:40);\n    const w={...WORDS,...state.strings};\n    const t=(key,args={})=>w[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names=state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene={labels:[],pieces:[],targets:[],controls:[]};\n    const moves=new Map();\n    const label=(id,text,x,y,font_size,color='#f1e9de')=>scene.labels.push({id,text,x,y,font_size,color});\n    const tile=(id,type,x,y,text)=>scene.pieces.push({id,type,board:'main',position:{x,y},text});\n    const target=(id,x,y,aria_label,move,width=100,height=55)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#f7d99358',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      moves.set(id,move);\n    };\n    const control=(id,label,move,disabled=false)=>{\n      scene.controls.push({id,label,kind:'button',disabled});\n      if (!disabled) moves.set(id,move);\n    };\n    const textbox=(caption,submit)=>{\n      scene.controls.push({id:field,kind:'text',label:t(caption),value:draft});\n      control('submit',t(submit),{[field]:draft.trim()},!draft.trim());\n    };\n    const team=n=>t(n===0?'team_red':'team_blue');\n    const role=(n,sty)=>label('role',n,25,94,17,sty ?? '#f3d38e');\n    const placeNames=()=>names.forEach((name,i)=>{\n      const x=107+i*143,y=202;\n      tile('seat_'+i,mafia && !view.alive[i]?'dim':i===view.seat?'selected':'badge',x,y,String(i+1));\n      label('name_'+i,name,x-53,y+40,15);\n    });\n    label('title',t('title'),25,18,32);\n    let status;\n    if (over) {\n      if (view.draw) status=t('board_draw');\n      else if (code) status=t('won_line',{team:team(view.winner_team)});\n      else if (mafia) status=t(view.mafia_won?'mafia_wins':'village_wins',{name:view.mafia_name});\n      else status=t(view.spy_won?'spy_wins':spy?'group_wins':'resistance_wins',{name:view.spy_name ?? names[view.spy]});\n    } else {\n      if (code) status=active?t(view.phase==='clue'?'clue_turn':'guess_turn'):t('waiting',{name:names[view.seat]});\n      else if (mafia) status=active?t(view.phase+'_turn'):view.phase.startsWith('night')?t('night_wait'):t('waiting',{name:names[view.seat]});\n      else if (spy) status=t(active?view.phase+'_turn':'waiting_'+view.phase,{name:names[view.seat]});\n      else status=active?t(view.phase+'_turn'):t('waiting',{name:names[view.seat]});\n    }\n    label('status',status,25,61,17,'#bfdbd6');\n    if (code) {\n      if (view.your_team!=null) role(t('your_team',{team:team(view.your_team)})+' · '+\n        t(view.you_are_spymaster?'role_spymaster':'role_operative'));\n      label('remaining',t('remaining_label',{red:view.remaining[0],blue:view.remaining[1]}),25,126,17);\n      if (view.clue) label('clue',t('clue_line',{word:view.clue.word,count:view.clue.count}),25,156,20,'#f3d38e');\n      const choices=new Map((active?view.options:[]).filter(m=>m.guess!==undefined).map(m=>[m.guess,m]));\n      for (const [i,word] of view.words.entries()) {\n        const x=75+(i%5)*123,y=225+Math.floor(i/5)*65;\n        const color=(view.key??view.key_masked)?.[i];\n        tile('word_'+i,color==null?'word':'word_'+color,x,y,word);\n        if (view.revealed[i]) tile('revealed_'+i,'seal',x+42,y-16,'✓');\n        if (choices.has(i)) target('guess_'+i,x,y,word,choices.get(i),112,48);\n      }\n      if (active && view.phase==='clue') textbox('placeholder','submit');\n      if (active && view.options.some(move=>move.pass)) control('pass',t('pass_label'),{pass:true});\n    } else if (mafia) {\n      if (view.your_role) role(t('role_'+view.your_role));\n      placeNames();\n      if (view.last_night_victim!=null) label('night',t('night_result',{name:names[view.last_night_victim]}),25,300,16);\n      if (view.last_day) {\n        const eliminated=view.last_day.eliminated;\n        const desc=eliminated==null?t('day_result_tie'):t('day_result_eliminated',\n          {name:names[eliminated],role:t('name_'+view.last_day.role)});\n        label('day',desc,25,330,16);\n      }\n      const history=view.investigations.slice(-5);\n      history.forEach((result,i)=>label('case_'+i,t('investigation_line',\n        {name:names[result.seat],result:t(result.mafia??result.is_mafia?'result_mafia':'result_not_mafia')}),\n        25,365+i*24,16,'#e5cd9a'));\n      if (active) for (const move of view.options) {\n        target('pick_'+move.pick,107+move.pick*143,202,names[move.pick],move,84,65);\n      }\n    } else if (spy) {\n      if (view.you_are_spy) role(t('you_are_spy'));\n      else if (view.your_location) role(t('your_location',{loc:view.your_location}));\n      placeNames();\n      view.hints.slice(-6).forEach((hint,i)=>label('hint_'+i,t('hint_line',\n        {name:names[hint.seat],word:hint.hint??hint.word}),25,287+i*28,16,'#ebd4a4'));\n      if (active && view.text_entry) textbox(view.phase==='hint'?'placeholder_hint':'placeholder_guess',\n        view.phase==='hint'?'submit_hint':'submit_guess');\n      if (active) for (const move of view.options) {\n        if (move.vote!==undefined) target('vote_'+move.vote,107+move.vote*143,202,names[move.vote],move,84,65);\n      }\n    } else {\n      if (view.your_seat>=0) role(t(view.you_are_spy?'your_role_spy':'your_role_resistance'));\n      placeNames();\n      label('mission',t('mission_label',{n:view.mission+1,size:view.mission_size,\n        results:view.results.map(x=>x?'✓':'×').join(' ')||'—'}),25,291,17,'#e5cd9a');\n      label('team',t('team_label',{names:view.team.map(i=>names[i]).join(' · ')||'—'}),25,329,17);\n      view.votes.forEach((vote,i)=>label('vote_'+i,t('vote_line',{name:names[vote.seat],\n        vote:t(vote.approve?'approve':'reject')}),25,371+i*24,16,'#bfdbd6'));\n      if (active) for (const move of view.options) {\n        if (move.pick!==undefined) target('pick_'+move.pick,107+move.pick*143,202,names[move.pick],move,84,65);\n        else if (move.approve!==undefined) {\n          const id=move.approve?'approve':'reject';\n          control(id,t(id),move);\n        } else if (move.card) control(move.card,t(move.card+'_card'),move);\n      }\n    }\n    const move=active?moves.get(event):null;\n    return {scene,local_state:{key,draft},...(move?{make_move:move}:{})};\n  },\n};\n"
+    "ui_code": "const BOARD = {\"mode\": \"mafia\"};\nconst WORDS = {\"role_mafia\": \"You are the Mafia. Eliminate the village.\", \"role_detective\": \"You are the Detective. Find the Mafia.\", \"role_villager\": \"You are a Villager. Vote the Mafia out.\", \"night_mafia_turn\": \"Night. Mafia, choose your victim.\", \"night_detective_turn\": \"Night. Detective, choose who to investigate.\", \"day_turn\": \"Day. Vote to eliminate a suspect.\", \"waiting\": \"{name} is playing.\", \"alive_label\": \"Alive: {names}\", \"night_result\": \"In the night, {name} was eliminated.\", \"day_result_eliminated\": \"The village eliminated {name}, who was {role}.\", \"day_result_tie\": \"The vote tied. Nobody was eliminated.\", \"investigation_line\": \"You investigated {name}: {result}\", \"result_mafia\": \"Mafia\", \"result_not_mafia\": \"not Mafia\", \"mafia_wins\": \"The Mafia, {name}, takes the village!\", \"village_wins\": \"The village finds the Mafia, {name}!\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"title\": \"Mafia\", \"board_draw\": \"Draw\", \"night_wait\": \"Night phase\", \"name_mafia\": \"Mafia\", \"name_detective\": \"Detective\", \"name_villager\": \"Villager\", \"night_ready\": \"Ready for morning\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const input = message.event;\n    const event = input?.type === 'tap' ? input.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const code = mode === 'codenames';\n    const mafia = mode === 'mafia';\n    const spy = mode === 'spyfall';\n    const over = state.status === 'over' || view.over;\n    const privateNight=mafia&&view.seat<0;\n    const acting=state.acting_for_player_index;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      (privateNight?state.turn_of_player_indices?.includes(acting)&&view.options.length>0:acting===view.seat);\n    const key = state.move_count + ':' + view.seat + ':' + view.phase;\n    let draft = active && key === previous?.key ? previous.draft : '';\n    const field = code ? 'clue_text' : view.phase === 'hint' ? 'hint' : 'guess_location';\n    if (input?.type === 'change' && input.id === field && active) draft=String(input.value).slice(0,code?30:40);\n    const w={...WORDS,...state.strings};\n    const t=(key,args={})=>w[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names=state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene={labels:[],pieces:[],targets:[],controls:[]};\n    const moves=new Map();\n    const label=(id,text,x,y,font_size,color='#f1e9de')=>scene.labels.push({id,text,x,y,font_size,color});\n    const tile=(id,type,x,y,text)=>scene.pieces.push({id,type,board:'main',position:{x,y},text});\n    const target=(id,x,y,aria_label,move,width=100,height=55)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#f7d99358',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      moves.set(id,move);\n    };\n    const control=(id,label,move,disabled=false)=>{\n      scene.controls.push({id,label,kind:'button',disabled});\n      if (!disabled) moves.set(id,move);\n    };\n    const textbox=(caption,submit)=>{\n      scene.controls.push({id:field,kind:'text',label:t(caption),value:draft});\n      control('submit',t(submit),{[field]:draft.trim()},!draft.trim());\n    };\n    const team=n=>t(n===0?'team_red':'team_blue');\n    const role=(n,sty)=>label('role',n,25,94,17,sty ?? '#f3d38e');\n    const placeNames=()=>names.forEach((name,i)=>{\n      const x=107+i*143,y=202;\n      tile('seat_'+i,mafia && !view.alive[i]?'dim':i===view.seat?'selected':'badge',x,y,String(i+1));\n      label('name_'+i,name,x-53,y+40,15);\n    });\n    label('title',t('title'),25,18,32);\n    let status;\n    if (over) {\n      if (view.draw) status=t('board_draw');\n      else if (code) status=t('won_line',{team:team(view.winner_team)});\n      else if (mafia) status=t(view.mafia_won?'mafia_wins':'village_wins',{name:view.mafia_name});\n      else status=t(view.spy_won?'spy_wins':spy?'group_wins':'resistance_wins',{name:view.spy_name ?? names[view.spy]});\n    } else {\n      if (code) status=active?t(view.phase==='clue'?'clue_turn':'guess_turn'):t('waiting',{name:names[view.seat]});\n      else if (mafia) {\n        if(privateNight)status=t(!active||view.your_role==='villager'?'night_wait':'night_'+view.your_role+'_turn');\n        else status=active?t(view.phase+'_turn'):view.phase.startsWith('night')?t('night_wait'):t('waiting',{name:names[view.seat]});\n      }\n      else if (spy) status=t(active?view.phase+'_turn':'waiting_'+view.phase,{name:names[view.seat]});\n      else status=active?t(view.phase+'_turn'):t('waiting',{name:names[view.seat]});\n    }\n    label('status',status,25,61,17,'#bfdbd6');\n    if (code) {\n      if (view.your_team!=null) role(t('your_team',{team:team(view.your_team)})+' · '+\n        t(view.you_are_spymaster?'role_spymaster':'role_operative'));\n      label('remaining',t('remaining_label',{red:view.remaining[0],blue:view.remaining[1]}),25,126,17);\n      if (view.clue) label('clue',t('clue_line',{word:view.clue.word,count:view.clue.count}),25,156,20,'#f3d38e');\n      const choices=new Map((active?view.options:[]).filter(m=>m.guess!==undefined).map(m=>[m.guess,m]));\n      for (const [i,word] of view.words.entries()) {\n        const x=75+(i%5)*123,y=225+Math.floor(i/5)*65;\n        const color=(view.key??view.key_masked)?.[i];\n        tile('word_'+i,color==null?'word':'word_'+color,x,y,word);\n        if (view.revealed[i]) tile('revealed_'+i,'seal',x+42,y-16,'✓');\n        if (choices.has(i)) target('guess_'+i,x,y,word,choices.get(i),112,48);\n      }\n      if (active && view.phase==='clue') textbox('placeholder','submit');\n      if (active && view.options.some(move=>move.pass)) control('pass',t('pass_label'),{pass:true});\n    } else if (mafia) {\n      if (view.your_role) role(t('role_'+view.your_role));\n      placeNames();\n      if (view.last_night_victim!=null) label('night',t('night_result',{name:names[view.last_night_victim]}),25,300,16);\n      if (view.last_day) {\n        const eliminated=view.last_day.eliminated;\n        const desc=eliminated==null?t('day_result_tie'):t('day_result_eliminated',\n          {name:names[eliminated],role:t('name_'+view.last_day.role)});\n        label('day',desc,25,330,16);\n      }\n      const history=view.investigations.slice(-5);\n      history.forEach((result,i)=>label('case_'+i,t('investigation_line',\n        {name:names[result.seat],result:t(result.mafia??result.is_mafia?'result_mafia':'result_not_mafia')}),\n        25,365+i*24,16,'#e5cd9a'));\n      if (active) for (const move of view.options) {\n        if(privateNight&&move.pick===acting)control('ready',t('night_ready'),move);\n        else target('pick_'+move.pick,107+move.pick*143,202,names[move.pick],move,84,65);\n      }\n    } else if (spy) {\n      if (view.you_are_spy) role(t('you_are_spy'));\n      else if (view.your_location) role(t('your_location',{loc:view.your_location}));\n      placeNames();\n      view.hints.slice(-6).forEach((hint,i)=>label('hint_'+i,t('hint_line',\n        {name:names[hint.seat],word:hint.hint??hint.word}),25,287+i*28,16,'#ebd4a4'));\n      if (active && view.text_entry) textbox(view.phase==='hint'?'placeholder_hint':'placeholder_guess',\n        view.phase==='hint'?'submit_hint':'submit_guess');\n      if (active) for (const move of view.options) {\n        if (move.vote!==undefined) target('vote_'+move.vote,107+move.vote*143,202,names[move.vote],move,84,65);\n      }\n    } else {\n      if (view.your_seat>=0) role(t(view.you_are_spy?'your_role_spy':'your_role_resistance'));\n      placeNames();\n      label('mission',t('mission_label',{n:view.mission+1,size:view.mission_size,\n        results:view.results.map(x=>x?'✓':'×').join(' ')||'—'}),25,291,17,'#e5cd9a');\n      label('team',t('team_label',{names:view.team.map(i=>names[i]).join(' · ')||'—'}),25,329,17);\n      view.votes.forEach((vote,i)=>label('vote_'+i,t('vote_line',{name:names[vote.seat],\n        vote:t(vote.approve?'approve':'reject')}),25,371+i*24,16,'#bfdbd6'));\n      if (active) for (const move of view.options) {\n        if (move.pick!==undefined) target('pick_'+move.pick,107+move.pick*143,202,names[move.pick],move,84,65);\n        else if (move.approve!==undefined) {\n          const id=move.approve?'approve':'reject';\n          control(id,t(id),move);\n        } else if (move.card) control(move.card,t(move.card+'_card'),move);\n      }\n    }\n    const move=active?moves.get(event):null;\n    return {scene,local_state:{key,draft},...(move?{make_move:move}:{})};\n  },\n};\n"
   }
 }

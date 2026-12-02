@@ -9,7 +9,10 @@ const gameUI = {
     const mafia = mode === 'mafia';
     const spy = mode === 'spyfall';
     const over = state.status === 'over' || view.over;
-    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index === view.seat;
+    const privateNight=mafia&&view.seat<0;
+    const acting=state.acting_for_player_index;
+    const active = !over && state.status === 'ongoing' && !state.replay &&
+      (privateNight?state.turn_of_player_indices?.includes(acting)&&view.options.length>0:acting===view.seat);
     const key = state.move_count + ':' + view.seat + ':' + view.phase;
     let draft = active && key === previous?.key ? previous.draft : '';
     const field = code ? 'clue_text' : view.phase === 'hint' ? 'hint' : 'guess_location';
@@ -50,7 +53,10 @@ const gameUI = {
       else status=t(view.spy_won?'spy_wins':spy?'group_wins':'resistance_wins',{name:view.spy_name ?? names[view.spy]});
     } else {
       if (code) status=active?t(view.phase==='clue'?'clue_turn':'guess_turn'):t('waiting',{name:names[view.seat]});
-      else if (mafia) status=active?t(view.phase+'_turn'):view.phase.startsWith('night')?t('night_wait'):t('waiting',{name:names[view.seat]});
+      else if (mafia) {
+        if(privateNight)status=t(!active||view.your_role==='villager'?'night_wait':'night_'+view.your_role+'_turn');
+        else status=active?t(view.phase+'_turn'):view.phase.startsWith('night')?t('night_wait'):t('waiting',{name:names[view.seat]});
+      }
       else if (spy) status=t(active?view.phase+'_turn':'waiting_'+view.phase,{name:names[view.seat]});
       else status=active?t(view.phase+'_turn'):t('waiting',{name:names[view.seat]});
     }
@@ -85,7 +91,8 @@ const gameUI = {
         {name:names[result.seat],result:t(result.mafia??result.is_mafia?'result_mafia':'result_not_mafia')}),
         25,365+i*24,16,'#e5cd9a'));
       if (active) for (const move of view.options) {
-        target('pick_'+move.pick,107+move.pick*143,202,names[move.pick],move,84,65);
+        if(privateNight&&move.pick===acting)control('ready',t('night_ready'),move);
+        else target('pick_'+move.pick,107+move.pick*143,202,names[move.pick],move,84,65);
       }
     } else if (spy) {
       if (view.you_are_spy) role(t('you_are_spy'));
