@@ -1112,3 +1112,19 @@ any stake. This is the two-player 9×9 game, with 10 walls per player, edge
 sidesteps when the straight jump is blocked, and Player 1 opening consistently.
 [Gigamic's rules](https://export.gigamic.com/wp-content/uploads/2021/01/INS-RULES-QUORIDOR_10-2016.pdf#page=2)
 · [Board Game Arena's edge-jump reference](https://boardgamearena.com/gamepanel?game=quoridor)
+
+For Zamma v6 (`f23bbd6a-c5f3-4aa7-83e9-aa5c99812aff`), export the pinned
+authoring package. Extract `server.js`, `ui.js` (the package's `ui_code`),
+`rules.txt`, `ui_instructions.txt`, and `tutorial.html` as text. Serialize
+boards, motion, piece types, strings, viewport, unit tests, translations and
+the public-state flag as sorted two-space UTF-8 JSON using the field names as
+filenames. End each file with a newline and apply `zamma-v6.patch` with
+`patch -p1` to build v7.
+
+This public-information board opens directly in pass-and-play. Legal starting
+pieces, the remaining jumps in a compulsory capture, and the previous move
+are marked on a viewport sized around the 9×9 board. The variant uses the
+Mauritanian immediate-removal rule, a free opening, enforced longest
+captures, and a draw after 20 consecutive turns without a capture.
+[MindSports Zamma rules](https://www.mindsports.nl/index.php/on-the-evolution-of-draughts-variants/draughts-variants/505-zamma) ·
+[OuglSoft Dhamet rules](https://ouglsoft.com/en/legal/dhamet/rules/)
