@@ -90,7 +90,7 @@ match winner.
 | Aurora Stations | 3 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Zendo | 3, 5 | `a389a6e9-c04e-4ec3-a41a-4a7876108bb7` |
 | Generala | 5, 8 | `00d3e5dd-95b6-4972-abf3-f9da0f7d6982` |
-| Uckers | 5 | `356fb234-ea98-4051-a8b4-cac28b91f8af` |
+| Uckers | 5, 7 | `356fb234-ea98-4051-a8b4-cac28b91f8af` |
 | Matador | 4, 6 | `d80987cb-cda0-4861-97ee-e294dded92c1` |
 | Patolli | 5 | `b3ed58bc-d084-409d-b8d7-1a8a905fd222` |
 | Royal Game of Ur | 5 | `c147e88e-6922-4044-8d99-90d48709022b` |
@@ -816,3 +816,17 @@ Banking requires a complete 6–5–4, and rerolling replaces both cargo dice.
 [Bicycle's rules](https://bicyclecards.com/how-to-play/ship-captain-and-crew)
 cover the core turn. BuildPlay plays five rounds with 2–4 players and draws
 when leaders tie.
+
+For Uckers v7 (`356fb234-ea98-4051-a8b4-cac28b91f8af`), export `server.js`,
+`ui.js`, `rules.txt`, and `ui_instructions.txt` from the pinned authoring
+package. Serialize assets, boards, motion, piece types, strings, viewport,
+approved examples and schemas, the seven authored translations, and
+`all_state_public` as sorted, two-space UTF-8 JSON. Apply `uckers-v7.patch` to
+build v8. The shared cross board shows the clockwise ring, safe doorsteps,
+stacked bits, and each private home lane. The repair preserves individual
+2–4 seat play and automatic rolls, blocks base entry through an opposing
+blob, preserves an earned extra roll when a die cannot be used, and reports
+the outcome on home, move-limit and forfeit finishes. The safeguard applies
+on the 150th accepted move.
+[Uckers.com rules](https://uckers.com/pages/the-rules-of-uckers) ·
+[Royal Naval Association](https://www.royal-naval-association.co.uk/get-on-board-these-world-championships)
