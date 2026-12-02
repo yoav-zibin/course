@@ -6,7 +6,7 @@ from build_archived_tactical_cards import tile
 
 TABLES = {
     "a_few_acres_of_snow": ("acres", "Acres", "#273e43", (12, 135, 656, 420), "#d8e1c7", 770),
-    "dragon_castle": ("dragon_castle", "Dragon", "#203d39", (12, 156, 656, 344), "#456c5e", 680),
+    "dragon_castle": ("dragon_castle", "Dragon", "#203d39", (12, 156, 656, 344), "#456c5e", 710),
     "oath": ("oath", "Oath", "#303e49", (12, 155, 656, 430), "#4c5958", 770),
 }
 
@@ -43,8 +43,12 @@ def rebuild(package, kind):
         # The renderer needs move validation, and receives only its viewer's projected hand.
         common = common[:common.index("function afRng")]
     elif kind == "dragon_castle":
-        common = ("class InvalidMove extends Error {}\n" +
-                  code.split("'use strict';", 1)[1].split("// Report the game's outcome", 1)[0])
+        public_rules = code.split("'use strict';", 1)[1].split("// Report the game's outcome", 1)[0]
+        definitions = public_rules[:public_rules.index("function dview")]
+        legality = public_rules[public_rules.index("function dcanonical"):public_rules.index(" newMatch(ctx)")]
+        apply_move = public_rules[public_rules.index(" applyMove(state"):public_rules.index(" viewFor(s,id,ctx)")]
+        policy = public_rules[public_rules.index("// All policies operate"):public_rules.index("function dragonSpiritMoves")]
+        common = "class InvalidMove extends Error {}\n" + definitions + legality + apply_move + "};\n" + policy
     else:
         common = (PACKAGES / "archived_oath_data.js").read_text(encoding="utf-8")
     strings = package["declarative_ui"]["strings"]

@@ -7,8 +7,15 @@ function renderDragon({v,t,names,active,tap,local,label,piece,hit,button,choice}
   const face=c=>c==='.'?t('empty'):c==='_'?t('facedown'):
     t(HOUSE_KEYS[dtype(c)])+' '+(DC.faces[DA.indexOf(c)]?.number??DA.indexOf(c)+1);
   const glyph=c=>c==='.'?'':c==='_'?'◆':dnumber(c)||['風','春','龍'][dtype(c)-3];
-  const cell=i=>t('cell',{n:i+1,cell:i+1});
+  const cell=i=>{
+    const at=DC.realm_cells[i];
+    return t('cell',{row:Math.floor(at/6)+1,col:at%6+1});
+  };
+  const central=i=>t('cell',{row:Math.floor(i/castle.width)+1,col:i%castle.width+1});
   const legal=m=>active&&dragonLegal(v,m);
+  const publicState=dragonPublicState(v);
+  const eligible=new Set(active&&['start','second'].includes(v.phase)?
+    dcandidates(publicState,v.phase==='start',v.elegance):[]);
   const action=(id,title,move)=>{if(legal(move))button(id,title,move);};
   const realm=v.seat>=0?v.seat:Math.max(0,v.actor);
   const p=v.players[realm], heights=p.height.split(',');
@@ -27,8 +34,10 @@ function renderDragon({v,t,names,active,tap,local,label,piece,hit,button,choice}
     for(let h=1;h<height;h++)piece('stack_'+i+'_'+h,'tile_stack',x+2*h,y+3*h);
     piece('top_'+i,type(c),x,y,String(glyph(c)));
     label('castle_height_'+i,String(height),x+9,y+4,10,'#2b4140');
-    const move=v.phase==='start'?M('take',i,-2):v.phase==='second'?M('pair',i,-2):null;
-    if(active)hit('dragon_castle_'+i,x,y,33,31,face(c)+' · '+t('floor',{n:height}),move&&legal(move)?move:null);
+    const move=!eligible.has(i)?null:v.phase==='start'?M('take',i,-2):
+      c===v.held?M('pair',i,-2):null;
+    if(active)hit('dragon_castle_'+i,x,y,33,31,face(c)+' · '+t('floor',{n:height}),
+      move&&(v.phase==='start'||legal(move))?move:null);
   }
   const held=v.phase==='place'&&active?+choice('dragon_held',t('held'),[...v.held].map((c,i)=>[i,face(c)]),0):0;
   const realmSelect=/^dragon_realm_(\d+)$/.exec(tap);
@@ -39,6 +48,7 @@ function renderDragon({v,t,names,active,tap,local,label,piece,hit,button,choice}
     const c=DA[+realmSelect[1]];
     local.shrines=local.shrines.includes(c)?local.shrines.replace(c,''):local.shrines+c;
   }
+  const free=new Set(v.phase==='place'&&active?dfree(publicState.players[realm]):[]);
   for(const [i,position] of DC.realm_cells.entries()){
     const x=484+position%6*30,y=189+Math.floor(position/6)*38,c=p.top[i];
     const selected=local.shrines.includes(DA[i]);
@@ -46,7 +56,7 @@ function renderDragon({v,t,names,active,tap,local,label,piece,hit,button,choice}
     if(Number(heights[i])>0)label('realm_height_'+i,heights[i],x+8,y+6,9,'#2b4140');
     const move=M('place',held,i);
     if(active&&(v.phase!=='shrine'||shrineSet.includes(DA[i])))hit('dragon_realm_'+i,x,y,31,34,cell(i)+' · '+face(c),
-      v.phase==='place'&&legal(move)?move:null);
+      free.has(i)&&legal(move)?move:null);
   }
   label('spirit_name',t('spirit')+' · '+t('spirit'+v.spirit),471,422,16,'#f1d78d');
   label('dragon_name',t('dragon')+' · '+t('dragon'+v.dragon),471,452,16,'#e9b2a0');
@@ -56,13 +66,16 @@ function renderDragon({v,t,names,active,tap,local,label,piece,hit,button,choice}
     label('supply_'+i,t('supplies',{pool:q.pool,shrines:[...q.shrines].filter(c=>c==='1').length,tokens:q.countdown}),x,y+21,13);
   });
   label('hint',t('help_'+v.phase),22,621,16);
+  label('dragon_effect',t('dragon_effect'+v.dragon),22,650,13);
   if(!active)return;
-  const recommendation=rankDragonView(v);
+  const recommendation=v.recommendation;
   if(recommendation){
     const key={take:'take_action',pair:'pair_action',place:'place_action',end:'end_turn',consolidate:'consolidate_action',
       goal:'confirm_goal',shrine:'shrine_action',spirit:'activate'}[recommendation.type]??recommendation.type;
-    button('table_recommend',t('suggested',{action:t(key,{tile:face(v.castleTop[recommendation.a]??'.'),
-      cell:cell(recommendation.b),n:recommendation.cells.length})}),recommendation);
+    const {type,a,b,cells}=recommendation;
+    const tile=face((type==='place'?v.held[a]:v.castleTop[a])??'.');
+    const coord=type==='place'?cell(b):type==='consolidate'?cell(a):central(a);
+    button('table_recommend',t('suggested',{action:t(key,{tile,cell:coord,n:cells.length})}),recommendation);
   }
   if(v.phase==='start')action('dragon_summon',t('summon'),M('summon'));
   if(v.phase==='second'){
@@ -70,7 +83,7 @@ function renderDragon({v,t,names,active,tap,local,label,piece,hit,button,choice}
     action('dragon_discard',t('discard'),M('discard'));
   }
   if(v.phase==='consolidate'){
-    dnormal(dragonPublicState(v).players[realm]).forEach(g=>action('dragon_group_'+g[0],
+    dnormal(publicState.players[realm]).forEach(g=>action('dragon_group_'+g[0],
       t('consolidate_action',{n:g.length,cell:cell(g[0])})+' · '+g.map(i=>i+1).join('/'),M('consolidate',g[0],-2)));
   }
   if(v.phase==='shrine'){
@@ -119,5 +132,5 @@ function renderDragon({v,t,names,active,tap,local,label,piece,hit,button,choice}
     else move=M('spirit',cost,at);
   }
   if(move)action('dragon_activate',t('activate'),move);
-  label('spirit_effect',t('spirit_effect'+v.spirit),22,652,15);
+  label('spirit_effect',t('spirit_effect'+v.spirit),22,679,13);
 }
