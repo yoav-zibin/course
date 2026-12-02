@@ -3,6 +3,10 @@
 (function (root) {
   "use strict";
   const prefix = "buildplay.bug-report.v1.";
+  function storageIsFull(error) {
+    return error?.name === "QuotaExceededError" || error?.name === "NS_ERROR_DOM_QUOTA_REACHED";
+  }
+
   function createOutbox(storage, exclusive, makeId, isOnline) {
     const inFlight = new Map();
 
@@ -49,12 +53,24 @@
     async function submit(scope, body, send) {
       const id = makeId();
       const key = prefix + (body.automatic ? "auto." : "manual.") + id;
-      await exclusive(async () => {
+      const saved = await exclusive(async () => {
         const keys = (await storage.keys()).filter(item => item.startsWith(prefix));
         const count = keys.filter(item => item.startsWith(prefix + (body.automatic ? "auto." : "manual."))).length;
         if (count >= (body.automatic ? 10 : 5)) throw new Error("The saved bug report queue is full.");
-        await storage.setItem(key, JSON.stringify({id, scope, body}));
+        try {
+          await storage.setItem(key, JSON.stringify({id, scope, body}));
+          return true;
+        } catch (error) {
+          if (!storageIsFull(error)) throw error;
+          return false;
+        }
       });
+      if (!saved) {
+        // The caller retains the draft on error. A queued result would clear it
+        // and claim that an entry which could not be written will send later.
+        if (!isOnline()) throw new Error("Device storage is full. Reconnect and try sending the report again.");
+        return send(body, id);
+      }
       return deliver(key, scope, send);
     }
 
