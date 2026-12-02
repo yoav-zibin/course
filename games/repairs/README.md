@@ -159,6 +159,7 @@ match winner.
 | Love Letter | 6 | `ba21b9ca-1a64-4805-978c-4c39aa9467a5` |
 | King of New York | 4 | `62abade0-90f9-4e59-9673-9c3db6f60a3f` |
 | Clue Master Detective | 6 | `440d928a-1ea4-4725-b791-3a3fb2f8c0b2` |
+| Spirit Island: Branch & Claw | 2 | `c06a9726-1f3d-49ba-a734-fb97dc3c12d8` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -344,6 +345,13 @@ unit-test examples and seven authored translations as sorted JSON.
 For King of New York v4, extract the server and UI JavaScript, rules and UI
 instructions as plain text. Serialize boards, piece types, strings, viewport,
 unit tests and the seven authored translations as sorted JSON.
+For Spirit Island: Branch & Claw, export the v2 server and UI JavaScript and
+plain-text UI instructions. Serialize boards, piece types, strings, viewport,
+unit-test examples and the seven authored translations as sorted JSON. This
+repair publishes as v3. The BuildPlay variant uses nine lands, shared powers
+and a fixed Blight limit. The [base rulebook](https://shop.greaterthangames.com/products/spirit-island)
+and [expansion rulebook](https://shop.greaterthangames.com/products/spirit-island-branch-claw)
+provide the reference for Ravage, Build, Explore and the defeat timing.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
