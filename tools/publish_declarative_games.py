@@ -514,6 +514,35 @@ def _tactical_cards_event(ui, message, frame, move, available):
     return frame if frame.get("make_move") == move else None
 
 
+def _punct_event(ui, message, frame, move):
+    """Select the piece, try each displayed orientation, and tap the marked dot's destination."""
+    kind = "p" if "place" in move else "m"
+    identifier = f"pick_{kind}_{move['place' if kind == 'p' else 'move']}"
+    entry = {"type": "tap", "id": identifier}
+    if entry not in offered_events(frame["scene"]):
+        return None
+
+    def tap(current, event):
+        return ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                         current.get("local_state"))
+
+    frame = tap(frame, entry)
+    destination = {"type": "tap", "id": f"punct_to_{move['punct']}"}
+    rotation = {"type": "tap", "id": "rotate"}
+    for _ in range(6):
+        events = offered_events(frame["scene"])
+        if destination in events:
+            result = tap(frame, destination)
+            if result.get("make_move") == move:
+                return result
+        if rotation not in events:
+            return None
+        frame = tap(frame, rotation)
+        if frame["local_state"]["orientation"] == 0:
+            break
+    return None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -523,6 +552,10 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     move's values are tried first; the reducer must still emit the exact move.
     """
     if isinstance(move, dict):
+        if "punct" in move and ("place" in move or "move" in move):
+            result = _punct_event(ui, message, frame, move)
+            if result is not None:
+                return result
         action = move.get("action")
         if (isinstance(action, str) and action.startswith("discard:") and
                 any(item["id"].startswith("contract_hand_") for item in frame["scene"].get("targets", ()))):

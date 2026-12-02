@@ -55,6 +55,7 @@ HIDDEN_FIXTURES.update({
     "balloon_cup", "dead_mans_draw", "hanamikoji", "sea_salt_and_paper",
     "pai_gow", "tapp_tarock",
     "blackjack_table", "brazilian_truco",
+    "punct", "rithmomachy",
     "elfer_raus", "speed", "spit",
     "cabo", "golf_face_up_columns", "schwimmen",
     "goita", "nain_jaune", "spellbinder", "the_little_orchard", "yahtzee",
