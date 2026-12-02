@@ -142,8 +142,8 @@ If several categories change, their validations all apply. Existing fields
 remain available to validate dependencies: for example, changed unit tests run
 against the retained server code, and changed server code uses retained tests.
 A patch cannot remove required code or leave the stored package and runtime
-schemas inconsistent. Versions already used by matches retain their original
-code, presentation and metadata.
+schemas inconsistent. Matches retain their pinned code and presentation. A
+metadata edit is visible on matches pinned to the version being edited.
 
 For a presentation update, construct the complete resulting import payload,
 record the full test flow for it under the credential used by PATCH, and then
@@ -166,8 +166,10 @@ response.raise_for_status()
 updated = response.json()
 ```
 
-A successful PATCH returns 200 with `GameOut`; an actual content change creates
-a new version. Before this change, both POST routes could update by secret and
+A successful PATCH returns 200 with `GameOut`. Metadata-only changes update the
+latest version in place. Changes to the playable package (code, presentation,
+test contract, runtime rules, or state visibility) create a new version, so
+matches and offline clients can keep their pinned gameplay behavior. Before this change, both POST routes could update by secret and
 PATCH accepted owner credentials. Migrate existing update clients to PATCH,
 retain the published game ID, and include the game secret or master password
 in every update.

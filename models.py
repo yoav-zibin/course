@@ -207,10 +207,10 @@ class GameRules:
 
 @dataclass(frozen=True, kw_only=True)
 class Game:
-    """One version of a platform-owned game. Every update creates a new version."""
+    """One playable version of a platform-owned game."""
 
     id: str
-    # Starts at 1 and increases by one with every update.
+    # Starts at 1 and increases when the playable package changes.
     version: int
     name: str
     description: str

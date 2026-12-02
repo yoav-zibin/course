@@ -2,6 +2,7 @@
 
 import base64
 import datetime as dt
+import hashlib
 from typing import Annotated, Final, Generic, Literal, TypeVar
 from urllib.parse import urlsplit
 
@@ -509,6 +510,12 @@ class GameSummaryOut(BaseModel):
 
     @classmethod
     def of(cls, game: Game, *, include_schemas: bool = True) -> "GameSummaryOut":
+        images = (game.import_package or {}).get("images") if game.is_declarative else None
+        cover_url = ""
+        cover_svg = images[0].get("svg") if isinstance(images, list) and images and isinstance(images[0], dict) else None
+        if isinstance(cover_svg, str) and cover_svg:
+            digest = hashlib.sha256(cover_svg.encode()).hexdigest()
+            cover_url = f"/games/{game.id}/versions/{game.version}/cover?v={digest}"
         return cls(
             id=game.id,
             version=game.version,
@@ -526,7 +533,7 @@ class GameSummaryOut(BaseModel):
             deleted=game.deleted,
             published=game.published,
             supports_local_practice=game.is_declarative,
-            cover_url=f"/games/{game.id}/versions/{game.version}/cover" if game.is_declarative and (game.import_package or {}).get("images") else "",
+            cover_url=cover_url,
             renderer_type="declarative" if game.is_declarative else "html",
         )
 

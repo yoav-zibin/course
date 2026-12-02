@@ -73,11 +73,11 @@ def test_public_state_metadata_patch_preserves_pinned_versions_and_omitted_value
     # An unrelated partial update keeps the classification, and an identical
     # flag is a no-op. The fixture deliberately has no server test artifacts.
     renamed = api.ok("PATCH", path, json={**secret, "name": "Visible board"})
-    assert renamed["all_state_public"] is True and renamed["version"] == 3
+    assert renamed["all_state_public"] is True and renamed["version"] == 2
     same = api.ok("PATCH", path, json={**secret, "all_state_public": True})
-    assert same["version"] == 3
+    assert same["version"] == 2
     private = api.ok("PATCH", path, json={**secret, "all_state_public": False})
-    assert private["all_state_public"] is False and private["version"] == 4
+    assert private["all_state_public"] is False and private["version"] == 3
     assert api.ok("GET", path + "/versions/2")["all_state_public"] is True
 
 

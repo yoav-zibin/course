@@ -122,8 +122,8 @@ class Store(Protocol):
         ...
 
     def put_game_version(self, game: Game) -> None:
-        """Replaces an existing game version in place, keeping its version number
-        (new content goes through [add_game_version])."""
+        """Replaces an existing game version in place, also updating the catalog
+        if this is the latest version."""
         ...
 
     def get_game(self, game_id: str) -> Game | None:

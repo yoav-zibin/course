@@ -587,7 +587,7 @@ def test_logic_edit_queues_merged_candidate_but_metadata_does_not(api):
     from game_platform.game_browser_audit import worker_identity
     api.client.app.dependency_overrides[worker_identity] = lambda: "43"
     candidate = api.client.get(base + "/jobs/" + response.json()["submission_id"]).json()["game"]
-    assert (candidate["id"], candidate["version"]) == (game.id, 3)
+    assert (candidate["id"], candidate["version"]) == (game.id, game.version + 1)
     assert candidate["declarative_ui"] == original.declarative_ui
     assert candidate["server_code"] == change["server_code"]
     # A second edit with the same credential must not hide this audit.

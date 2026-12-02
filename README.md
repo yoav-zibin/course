@@ -1437,5 +1437,5 @@ field. All content fields are optional; omitted fields are retained. Changes to
 server logic, unit tests or mechanical rules run server checks and random walks;
 presentation changes require recorded test-flow evidence for the merged payload.
 Name, rules text, images and other metadata changes use relevant lightweight
-validation. An actual change creates a new version; unchanged values do not. See [GAME_DEVELOPMENT_GUIDE.md](GAME_DEVELOPMENT_GUIDE.md) and
+validation. Playable package changes create a new version. Metadata edits update the latest version in place. See [GAME_DEVELOPMENT_GUIDE.md](GAME_DEVELOPMENT_GUIDE.md) and
 [API usage and agent instructions](docs/agent-game-import.md).

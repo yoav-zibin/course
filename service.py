@@ -1906,7 +1906,7 @@ class GamePlatform:
         existing_game_id: str | None = None,
         preserve_secret: bool = False,
         _create_only: bool = False,
-        _expected_version: int | None = None,
+        _expected_game: Game | None = None,
     ) -> Game:
         """Creates a published game, or updates the one imported with [request_id]
         (see agent_import). The find and the create/update happen under one lock, so
@@ -1932,10 +1932,8 @@ class GamePlatform:
                 existing = self.find_game_by_addition_request_id(request_id)
             if existing is not None and _create_only:
                 raise ConflictError(f"game already exists; use PATCH /games/{existing.id}")
-            if _expected_version is not None and (
-                existing is None or existing.version != _expected_version
-            ):
-                raise ConflictError("game changed during validation; retry the PATCH against its latest version")
+            if _expected_game is not None and existing != _expected_game:
+                raise ConflictError("game changed during validation; retry the PATCH against its latest content")
             # Only the request id's hash is ever stored: a resubmission is
             # found by comparing hashes, so the plaintext never persists,
             # whatever the package itself carried.
@@ -2598,7 +2596,7 @@ class GamePlatform:
         _publishing: bool = False,
         _import_package: Any = UNSET,
     ) -> Game:
-        """Creates a new version of the game, unless nothing changes.
+        """Updates the latest game. Changes to its playable package create a new version.
 
         Fields left as [None] are unchanged, except [server_code]: it is
         unchanged unless a value is passed explicitly, and it can never be
@@ -2672,34 +2670,41 @@ class GamePlatform:
                     "Update declarative game code, rules or schemas through "
                     "PATCH /games/{game_id} with its secret or the master password"
                 )
-            if updated.code != game.code:
-                self._require_translatable(updated.code, updated.server_code)
-            if updated.server_code and (
+            server_contract_changed = (
                 updated.server_code != game.server_code
                 or updated.game_schemas != game.game_schemas
                 or updated.rules != game.rules
-                or (updated.import_package or {}).get('unit_tests')
-                != (game.import_package or {}).get('unit_tests')
-            ):
-                # New or re-ruled server code must pass its tests before
-                # the new version is published (Phase 5 gate). An update
-                # that carries a new import package is gated on THAT
-                # package's tests: the stored package's contract describes
-                # the old design and can never pass against redesigned
-                # code (an import that renames a state field, say).
+                or (updated.import_package or {}).get("unit_tests")
+                != (game.import_package or {}).get("unit_tests")
+            )
+            client_code_changed = updated.code != game.code
+            if client_code_changed:
+                self._require_translatable(updated.code, updated.server_code)
+            if server_contract_changed:
                 self._gate_server_code(
                     game_id,
                     updated.server_code,
                     updated.rules,
                     updated.game_schemas,
-                    contract=(updated.import_package or {}).get('unit_tests')
+                    contract=(updated.import_package or {}).get("unit_tests")
                     if _import_package is not UNSET
                     else None,
                 )
-            updated = replace(
-                updated, version=game.version + 1, updated_at=self._clock()
+            # Matches and offline clients pin the executable package and its
+            # state-visibility policy to a game version.
+            playable_package_changed = (
+                server_contract_changed
+                or client_code_changed
+                or updated.all_state_public != game.all_state_public
+                or (updated.import_package or {}).get("declarative_ui")
+                != (game.import_package or {}).get("declarative_ui")
             )
-            self._store.add_game_version(updated)
+            updated = replace(updated, updated_at=self._clock())
+            if playable_package_changed:
+                updated = replace(updated, version=game.version + 1)
+                self._store.add_game_version(updated)
+            else:
+                self._store.put_game_version(updated)
             return updated
 
     def delete_game(self, *, game_id: str) -> None:

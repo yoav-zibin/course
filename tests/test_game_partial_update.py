@@ -79,25 +79,29 @@ def test_metadata_changes_skip_test_page_and_logic_checks(api, imported_game, mo
         if field == "tutorial":
             value["text"] = "A clearer tutorial description."
         elif field == "images":
-            value[1]["caption"] = "A clearer supporting image caption"
+            cover_before = api.client.get(f"/games/{game.id}").json()["cover_url"]
+            value[0]["svg"] = value[0]["svg"].replace("<svg ", '<svg aria-label="Updated cover" ', 1)
         else:
             value["es"]["display_name"] = "Nombre actualizado"
     result = patch_game(api, game, **{field: value})
     assert result.status_code == 200, result.text
-    assert result.json()["version"] == 2
+    assert result.json()["version"] == game.version
     assert checks == []
     stored = api.platform.find_game_by_id(game.id)
     assert stored.server_code == game.server_code
     assert stored.game_schemas == game.game_schemas
     assert stored.code == game.code
     assert stored.import_package["unit_tests"] == game.import_package["unit_tests"]
-    old = api.client.get(f"/games/{game.id}/versions/1").json()
-    assert old["name"] == game.name and old["description"] == game.description
-    if field == "hidden_alternative_names":
+    current = api.client.get(f"/games/{game.id}/versions/{game.version}").json()
+    assert current == result.json()
+    if field == "images":
+        assert current["cover_url"] != cover_before
+        assert api.client.get(current["cover_url"]).text == value[0]["svg"]
+        assert stored.import_package["images"] == value
+    elif field == "hidden_alternative_names":
         assert result.json()[field] == value
         assert result.json()["alternative_names"] == []
-        assert field not in old
-        assert patch_game(api, game, **{field: value}).json()["version"] == 2
+        assert patch_game(api, game, **{field: value}).json()["version"] == game.version
         assert field not in patch_game(api, game, **{field: []}).json()
     elif field == "rules":
         assert result.json()["game_logic_rules"] == value
@@ -242,7 +246,7 @@ def test_master_password_preserves_secret_and_owner(api, imported_game, monkeypa
     assert "game_addition_request_id_and_secret" not in stored.import_package
     second = patch_game(api, game, description="Updated with the original secret")
     assert second.status_code == 200, second.text
-    assert second.json()["version"] == 3
+    assert second.json()["version"] == game.version
     assert checks == []
 
 
@@ -273,7 +277,7 @@ def test_change_after_validation_started_cannot_be_overwritten(api, imported_gam
     result = patch_game(api, game, description="A candidate based on the stale version")
     assert result.status_code == 409, result.text
     stored = api.platform.find_game_by_id(game.id)
-    assert stored.version == 2
+    assert stored.version == game.version
     assert stored.name == "Concurrent accepted name"
     assert stored.description == game.description
     assert api.platform._store.list_translations() == translations_before
@@ -315,8 +319,8 @@ def test_name_only_change_replaces_stale_foreign_names_without_translations(
     assert result.json()["name"] == name
     assert all(item["display_name"] == name for item in result.json()["translations"].values())
     assert result.json()["translations"]["es"]["short_description"] == raw["translations"]["es"]["short_description"]
-    old = api.client.get(f"/games/{game.id}/versions/1").json()
-    assert old["translations"]["es"]["display_name"] == raw["translations"]["es"]["display_name"]
+    current = api.client.get(f"/games/{game.id}/versions/{game.version}").json()
+    assert current["translations"]["es"]["display_name"] == name
     assert checks == []
 
 

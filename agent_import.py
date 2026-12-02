@@ -631,7 +631,7 @@ def make_router(platform_dependency):
             all_state_public=body.all_state_public,
             rules=body.game_rules(), code=body.client_code, server_code=body.server_code,
             game_schemas=schemas, import_package=package, existing_game_id=game_id,
-            preserve_secret=True, _expected_version=target.version)
+            preserve_secret=True, _expected_game=target)
         return GameOut.of(game)
 
     @router.get('/games/schema')
