@@ -77,22 +77,26 @@ def browser_report(candidate, *, vm=False):
         env.update(E2E_GAME_CATALOG=str(catalog), CHAOS_ALL_ROSTERS="1", CHAOS_SEED=str(SEED),
                    CHAOS_EXTENDED_CASES="1",
                    CHAOS_REPORT=str(report), CHAOS_OUTPUT_DIR=str(directory / "results"))
-        command = ["npx", "--no-install", "playwright", "test", "-c", "playwright.chaos.config.ts"]
+        command = [str(REPO / "node_modules/.bin/playwright"),
+                   "test", "-c", "playwright.chaos.config.ts"]
         if vm:
             env.update(CI="1", CHAOS_VM="1")
-            command = [str(REPO / "node_modules/.bin/playwright"),
-                       "test", "-c", "playwright.chaos.config.ts", "--workers=1"]
+            command.append("--workers=1")
         with subprocess.Popen(command, cwd=REPO, env=env, start_new_session=True,
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as process:
             try:
                 process.wait(timeout=1140 if vm else 480)
             except subprocess.TimeoutExpired:
-                # Chromium and the disposable web server can outlive the npm process.
-                # Stop the entire candidate before another tries to use the same port.
+                # Playwright starts the disposable server in its own process group.
+                # Let its interrupt handler tear down that server before killing the runner.
+                process.send_signal(signal.SIGINT)
                 try:
-                    os.killpg(process.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
+                    process.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
                 raise
         runs = []
         replays = []
