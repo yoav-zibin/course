@@ -157,6 +157,7 @@ match winner.
 | Court Piece | 5, 6 | `2fe3cc92-540f-4096-92c4-ced7877f4d35` |
 | Texas 42 | 5 | `7b3a7298-e909-4dde-af22-6a57551ab9b9` |
 | Love Letter | 6 | `ba21b9ca-1a64-4805-978c-4c39aa9467a5` |
+| King of New York | 4 | `62abade0-90f9-4e59-9673-9c3db6f60a3f` |
 | Clue Master Detective | 6 | `440d928a-1ea4-4725-b791-3a3fb2f8c0b2` |
 
 To reproduce a repair, export the base package and write
@@ -340,6 +341,9 @@ tests, and seven authored translations as sorted JSON.
 For Love Letter v6, extract the server and UI JavaScript, rules and UI
 instructions as plain text. Serialize the named presentation fields, existing
 unit-test examples and seven authored translations as sorted JSON.
+For King of New York v4, extract the server and UI JavaScript, rules and UI
+instructions as plain text. Serialize boards, piece types, strings, viewport,
+unit tests and the seven authored translations as sorted JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
