@@ -162,6 +162,135 @@ function boardFor(kind) {
   return {viewport:{width:600,height:680},boards:[{id:'table',kind:'free',x:0,y:0,width:600,height:680,color:'#145b4e',line_color:'#6ee7b7'}]};
 }
 
+function installMoveFeedback(kind) {
+  if (!['quoridor','crazy_eights','go_fish','hearts','spades','guess_who'].includes(kind)) return;
+  const reduce = gameUI.reduce;
+  gameUI.reduce = function(message, localState) {
+    const frame = reduce(message, localState);
+    const m = message.type === 'ui_event' ? message.state_changed : message;
+    const view = m.view || m.state || {};
+    const viewer = Number.isInteger(m.my_player_index) ? m.my_player_index : 0;
+    const adjacent = message.type === 'state_changed' && Number.isInteger(localState?.motion_move_count) &&
+      Number.isInteger(m.move_count) && localState.motion_move_count + 1 === m.move_count &&
+      localState.motion_viewer === viewer;
+    const hand = Array.isArray(view.hand) ? view.hand.slice() : [];
+    const fishIds = kind === 'go_fish'
+      ? hand.map(card => 'fish_card_' + Array.from(String(card), ch => ch.codePointAt(0).toString(16)).join('_'))
+      : [];
+    if (kind === 'go_fish') {
+      for (const piece of frame.scene.pieces || []) {
+        const match = /^hand_(\d+)$/.exec(piece.id);
+        if (match) piece.id = fishIds[Number(match[1])] || piece.id;
+      }
+    }
+    const points = item => {
+      const position = item?.position || {};
+      return {board:item.board, position:{...position}};
+    };
+    const oldPositions = localState?.motion_positions || {};
+    const animations = [];
+    if (adjacent) {
+      for (const piece of frame.scene.pieces || []) {
+        const before = oldPositions[piece.id];
+        if (!before) continue;
+        const now = points(piece);
+        if (before.board !== now.board || JSON.stringify(before.position) !== JSON.stringify(now.position))
+          animations.push({piece_id:piece.id,key:`move-${m.move_count}-${piece.id}`,
+            from:{board:before.board,position:before.position},duration_ms:460});
+      }
+    }
+    if (kind === 'go_fish') {
+      if (adjacent) {
+        const oldHand = Array.isArray(localState.motion_hand) ? localState.motion_hand : [];
+        const remaining = oldHand.slice();
+        for (let i=0;i<hand.length;i++) {
+          const at=remaining.indexOf(hand[i]);
+          if(at>=0) remaining.splice(at,1);
+          else {
+            const id=fishIds[i], piece=(frame.scene.pieces||[]).find(item=>item.id===id);
+            if(piece) animations.push({piece_id:id,key:`fish-${m.move_count}-${id}`,
+              from:{board:'table',position:{x:565,y:57},scale:.18,opacity:0},duration_ms:520});
+          }
+        }
+      }
+    }
+    if (kind === 'quoridor' && adjacent && Array.isArray(view.walls)) {
+      const previousCount = Number(localState?.motion_wall_count) || 0;
+      const added = view.walls.slice(previousCount);
+      for (const [index, wall] of added.entries()) {
+        const horizontal = wall.o === 'H';
+        const piece = {id:`wall_drop_${m.move_count}_${index}`,
+          type:horizontal?'wall_flash_h':'wall_flash_v',board:'main',
+          position:horizontal
+            ?{x:98+wall.c*54,y:112+(wall.r+.5)*54}
+            :{x:44+(wall.c+.5)*54,y:112+(wall.r+1)*54},actions:[]};
+        frame.scene.pieces.push(piece);
+        animations.push({piece_id:piece.id,key:`wall-${m.move_count}-${index}`,
+          from:{board:'main',position:piece.position,scale:.08,opacity:0},duration_ms:460});
+      }
+    }
+    if (kind === 'crazy_eights') {
+      const token=String(view.top);
+      const piece={id:`crazy_top_${token}`,type:'played',board:'table',position:{x:382,y:222},
+        text:cardText(cardFromNumber(view.top)),actions:[]};
+      frame.scene.pieces.push(piece);
+      if (adjacent && localState.motion_top !== view.top) {
+        const oldHand=Array.isArray(localState.motion_hand)?localState.motion_hand:[];
+        const index=oldHand.indexOf(view.top);
+        const actor=Number.isInteger(m.last_move_player_index)?m.last_move_player_index:
+          ((Number(view.seat)||0)+Math.max(1,(m.players||[]).length)-1)%(m.players||[]).length;
+        const origin=index>=0?cardPos(index):{x:300+actor*48,y:454};
+        animations.push({piece_id:piece.id,key:`crazy-top-${m.move_count}`,
+          from:{board:'table',position:origin,scale:.9,opacity:.7},duration_ms:520});
+      }
+    }
+    if (kind === 'hearts' || kind === 'spades') {
+      const trick=Array.isArray(view.trick)?view.trick:[];
+      const previousLength=Number(localState?.motion_trick_length)||0;
+      if (adjacent && trick.length > previousLength) {
+        const index=trick.length-1, play=trick[index], id=`trick_${index}`;
+        const piece=(frame.scene.pieces||[]).find(item=>item.id===id);
+        if(piece) {
+          const oldHand=Array.isArray(localState.motion_hand)?localState.motion_hand:[];
+          const cardIndex=oldHand.indexOf(play.card);
+          const seat=Number.isInteger(play.player)?play.player:Number(play.seat)||0;
+          const origin=seat===viewer&&cardIndex>=0?cardPos(cardIndex):{x:300+seat*72,y:474};
+          animations.push({piece_id:id,key:`trick-${m.move_count}-${id}`,
+            from:{board:'table',position:origin,scale:.9,opacity:.75},duration_ms:480});
+        }
+      }
+    }
+    if (kind === 'guess_who' && adjacent) {
+      const history=Array.isArray(view.hist)?view.hist:[];
+      const oldCount=Number(localState?.motion_history_count)||0;
+      if(history.length>oldCount) {
+        const item=history[history.length-1];
+        if(Number.isInteger(item.guess)) {
+          const target=(frame.scene.pieces||[]).find(piece=>piece.position?.cell===String(item.guess));
+          if(target) animations.push({piece_id:target.id,key:`guess-${m.move_count}-${item.guess}`,
+            from:{board:target.board,position:target.position,scale:.08,opacity:0},duration_ms:520});
+        } else if(Number.isInteger(item.q)) {
+          const id='guess_answer';
+          const type=item.ans?'answer_yes':'answer_no';
+          const existing=(frame.scene.pieces||[]).find(piece=>piece.id===id);
+          if(existing) Object.assign(existing,{type,text:item.ans?'✓':'×'});
+          else frame.scene.pieces.push({id,type,board:'main',position:{x:535,y:520},text:item.ans?'✓':'×',actions:[]});
+          animations.push({piece_id:id,key:`answer-${m.move_count}-${item.ans?'yes':'no'}`,
+            from:{board:'main',position:{x:535,y:520},scale:.05,opacity:0},duration_ms:460});
+        }
+      }
+    }
+    if (adjacent && animations.length) frame.animations=animations;
+    const positions=Object.fromEntries((frame.scene.pieces||[]).map(piece=>[piece.id,points(piece)]));
+    frame.local_state={...(frame.local_state||{}),motion_move_count:m.move_count,motion_viewer:viewer,
+      motion_positions:positions,motion_hand:hand,motion_top:view.top,
+      motion_wall_count:Array.isArray(view.walls)?view.walls.length:0,
+      motion_trick_length:Array.isArray(view.trick)?view.trick.length:0,
+      motion_history_count:Array.isArray(view.hist)?view.hist.length:0};
+    return frame;
+  };
+}
+
 function installChessPresentation() {
   const reduce = gameUI.reduce;
   const destinationId = move => 'chess-drop-' + (move.tr * 8 + move.tc);
@@ -295,13 +424,25 @@ function makeSpec(entry) {
     typeValues.white_piece = {shape:'image',width:58,height:58};
     typeValues.black_piece = {shape:'image',width:58,height:58};
   }
+  if (entry.kind === 'guess_who') {
+    typeValues.answer_yes = {shape:'circle',width:40,height:40,color:'#42b883',text_color:'#10352c',font_size:28,border_color:'#c9ffe4'};
+    typeValues.answer_no = {shape:'circle',width:40,height:40,color:'#ef7889',text_color:'#4b1420',font_size:28,border_color:'#ffe0e4'};
+  }
+  if (entry.kind === 'quoridor') {
+    typeValues.wall_flash_h = {shape:'rect',width:96,height:10,color:'#fbbf24',border_color:'#fff0a8'};
+    typeValues.wall_flash_v = {shape:'rect',width:10,height:96,color:'#fbbf24',border_color:'#fff0a8'};
+  }
   if (['go_fish','crazy_eights'].includes(entry.kind)) typeValues.stock = {shape:'card_pile',width:48,height:64};
   if (entry.kind === 'quoridor') { typeValues.p0 = TYPES.pawn; typeValues.p1 = TYPES.pawn_red; }
   return {format:'buildplay-ui',version:1,viewport:layout.viewport,boards:layout.boards,
     piece_types:typeValues,strings:{...ENGLISH,...sourceStrings(entry)},
     ...(entry.kind === 'chess' ? {assets:chessArtwork()} : {}),
+    motion:['quoridor','crazy_eights','go_fish','hearts','spades','guess_who'].includes(entry.kind)
+      ? {move_ms:480,easing:'ease-out'} : undefined,
     ui_code:`const KIND=${JSON.stringify(entry.kind)};\nconst SOURCE_STRINGS=${JSON.stringify({title:entry.source + ' (Declarative)'})};\nconst SOURCE_KEYS=${JSON.stringify(STRING_KEYS)};\n` + SOURCE_UI +
-      (entry.kind === 'chess' ? `\n(${installChessPresentation.toString()})();\n` : '')};
+      (entry.kind === 'chess' ? `\n(${installChessPresentation.toString()})();\n` : '') +
+      (['quoridor','crazy_eights','go_fish','hearts','spades','guess_who'].includes(entry.kind)
+        ? `\n(${installMoveFeedback.toString()})(${JSON.stringify(entry.kind)});\n` : '')};
 }
 
 

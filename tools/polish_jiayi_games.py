@@ -30,6 +30,31 @@ const gameUI = {
   const add=(id,type,x,y,extra={})=>scene.pieces.push({id,type,board:'surface',position:{x,y},actions:[],...extra});
   const label=(id,text,x,y,size=17,color='#f4f2dd')=>scene.labels.push({id,text:String(text),x,y,font_size:size,color});
   const text=k=>strings[k]||POLISH_STRINGS[k]||'';
+  const adjacent=message.type==='state_changed'&&Number.isSafeInteger(previous?.motion_move_count)&&
+    Number.isSafeInteger(m.move_count)&&previous.motion_move_count+1===m.move_count&&
+    previous.motion_viewer===m.my_player_index;
+  const token=value=>{
+   const raw=value&&typeof value==='object'?JSON.stringify([value.id??'',value.r??'',value.s??'',value.v??'']):`${typeof value}:${String(value)}`;
+   return Array.from(raw).map(ch=>ch.codePointAt(0).toString(16)).join('_').slice(0,48);
+  };
+  const point=piece=>{
+   const p={...(piece.position||{})};
+   if(piece.hand){const {index,count,spacing,columns=count,row_spacing=0}=piece.hand,row=Math.floor(index/columns),rowSize=Math.min(columns,count-row*columns);
+    p.x=(p.x||0)+(index%columns-(rowSize-1)/2)*spacing;p.y=(p.y||0)+row*row_spacing;}
+   return {board:piece.board,position:p,scale:piece.scale??1,opacity:piece.opacity??1};
+  };
+  const previousFrames=previous?.motion_positions||{};
+  const animations=[];
+  const motionHand=Array.isArray(previous?.motion_hand)?previous.motion_hand:[];
+  const usedHand=new Set();
+  const hand=Array.isArray(v.hand)?v.hand:[];
+  const handRecords=hand.map((card,index)=>{
+   const key=token(card),found=motionHand.findIndex((record,i)=>!usedHand.has(i)&&record.token===key);
+   if(found>=0)usedHand.add(found);
+   return {card,token:key,id:kind==='big_two'?`hand_${card}`:found>=0?motionHand[found].id:`hand_card_${key}_${m.move_count}_${index}`};
+  });
+  const removedHand=motionHand.filter((_,index)=>!usedHand.has(index));
+  let shownCards=[];
   add('polish_background','table_art',240,350,{z:-100});
   label('polish_title',strings.title||POLISH_TITLE,26,22,28);
   const status=(old.labels||[]).find(l=>l.id==='status'||l.id==='turn');
@@ -43,7 +68,6 @@ const gameUI = {
    label('polish_score_'+i,amount===undefined?'—':String(amount),x+11,y+25,15,'#ffffff');
   });
   label('polish_status',status?.text||text(m.status==='over'?'polish_finished':'polish_table'),27,407,17,'#e5d5a7');
-  const hand=v.hand||[];
   const face = c => kind === 'mille_bornes' ? {asset:'card_'+c} :
     {text:['2','3','4','5','6','7','8','9','10','J','Q','K','A'][c%13]+['♣','♦','♥','♠'][Math.floor(c/13)]};
   if(!nim&&!snap)label('polish_hand_title',text('polish_hand'),37,452,15,'#a8c9bb');
@@ -65,15 +89,28 @@ const gameUI = {
    (old.controls||[]).forEach((c,i)=>add(c.id,i?'gold_button':'primary_button',240,510+i*86,{actions:['tap'],aria_label:c.label,text:c.label}));
   }else{
    (old.pieces||[]).forEach((p,i)=>{
-    const card=hand[i],columns=hand.length>14?9:7;
+    const card=hand[i],columns=hand.length>14?9:7,record=handRecords[i];
     scene.pieces.push({...p,type:'hand_card',board:'surface',
       position:{x:240,y:529-(p.selected?12:0)},text:'',...face(card),
       hand:{index:i,count:hand.length,columns,spacing:columns===9?47:60,row_spacing:103},
-      aria_label:p.aria_label||p.text||String(card),z:20+i,rotation:0,opacity:p.actions?.length||p.selected?1:.78});
+      id:record?.id||p.id,aria_label:p.aria_label||p.text||String(card),z:20+i,rotation:0,opacity:p.actions?.length||p.selected?1:.78});
    });
    const table=v.table||v.trick?.map(p=>p.card)||((kind==='conquian'&&v.top>=0)?[v.top]:[]);
    const shown=kind==='catch_the_ten'?[v.up,...table].filter(c=>Number.isInteger(c)):table;
-   shown.slice(-5).forEach((c,i)=>add('polish_table_'+i,'table_card',240-(Math.min(shown.length,5)-1)*38+i*76,282,{...face(c),rotation:(i-(shown.length-1)/2)*4,z:i,animation:{kind:'move',duration_ms:180,key:'trick_'+m.move_count+'_'+i}}));
+   const previousTable=Array.isArray(previous?.motion_table)?previous.motion_table:[],usedTable=new Set();
+   shownCards=shown.slice(-5).map((card,i)=>{
+    const key=token(card),oldIndex=previousTable.findIndex((record,j)=>!usedTable.has(j)&&record.token===key);
+    if(oldIndex>=0)usedTable.add(oldIndex);
+    const playedIndex=removedHand.findIndex(record=>record.token===key);
+    const played=playedIndex>=0?removedHand.splice(playedIndex,1)[0]:null;
+    const id=oldIndex>=0?previousTable[oldIndex].id:played?.id||`table_card_${key}_${m.move_count}_${i}`;
+    return {card,token:key,id,x:240-(Math.min(shown.length,5)-1)*38+i*76,y:282};
+   });
+   shownCards.forEach((record,i)=>add(record.id,'table_card',record.x,record.y,{...face(record.card),rotation:(i-(shown.length-1)/2)*4,z:i}));
+   if(kind==='mille_bornes'&&adjacent&&removedHand.length){
+    const record=removedHand[0];
+    add(`played_card_${m.move_count}`,'table_card',240,282,{...face(record.card),z:10});
+   }
    if(!shown.length)add('polish_deck','pile',240,282,{count:0,opacity:.8});
    if(Number.isInteger(v.trump)&&v.trump>=0)label('polish_trump',['♣','♦','♥','♠'][v.trump],409,204,27,'#e4c480');
   }
@@ -81,14 +118,48 @@ const gameUI = {
    add('polish_result_panel','result_panel',240,281,{z:70});
    label('polish_result',String(status?.text||text('polish_finished')).slice(0,44),55,272,24,'#f6e3ac');
   }
-  result.scene=scene;return result;
+  if(nim&&adjacent){
+   const present=new Set(scene.pieces.map(piece=>piece.id));
+   const gone=Object.entries(previousFrames).filter(([id])=>/^stone_/.test(id)&&!present.has(id));
+   gone.forEach(([oldId,from],index)=>{
+    const id=`taken_${m.move_count}_${index}`;
+    const count=gone.length,x=240+(index-(count-1)/2)*20,y=414;
+    add(id,'gem',x,y,{scale:.34});
+    animations.push({piece_id:id,key:`taken-${m.move_count}-${index}`,
+      from:{board:from.board,position:from.position,scale:1,opacity:1},duration_ms:560});
+   });
+  }
+  if(adjacent){
+   const frames={};
+   for(const piece of scene.pieces){
+    const now=point(piece),before=previousFrames[piece.id];frames[piece.id]=now;
+    if(before&&(before.board!==now.board||JSON.stringify(before.position)!==JSON.stringify(now.position)))
+     animations.push({piece_id:piece.id,key:`move-${m.move_count}-${piece.id}`,
+       from:{board:before.board,position:before.position,scale:before.scale,opacity:before.opacity},duration_ms:480});
+    else if(!before&&/^(hand_card_|table_card_|played_card_|square_|penguin_)/.test(piece.id)){
+     const from=piece.id.startsWith('table_card_')
+       ?{board:'surface',position:{x:26+((m.last_move_player_index||0)%3)*147+67,y:86+Math.floor((m.last_move_player_index||0)/3)*51+21},scale:.78,opacity:.75}
+       :piece.id.startsWith('played_card_')&&removedHand.length&&previousFrames[removedHand[0].id]
+       ?{...previousFrames[removedHand[0].id],scale:.82,opacity:.85}
+       :{board:'surface',position:{x:240,y:282},scale:.08,opacity:0};
+     animations.push({piece_id:piece.id,key:`enter-${m.move_count}-${piece.id}`,from,duration_ms:500});
+    }
+   }
+   result.animations=animations;
+  }
+  const positions=Object.fromEntries(scene.pieces.map(piece=>[piece.id,point(piece)]));
+  result.scene=scene;
+  result.local_state={...(result.local_state||{}),motion_move_count:m.move_count,motion_viewer:m.my_player_index,
+   motion_positions:positions,motion_hand:handRecords.map((record,index)=>({...record,index})),
+   motion_table:shownCards||[]};
+  return result;
  }
 };
 '''
 LANGS={'en':['YOUR HAND','TABLE','ROUND COMPLETE'],'es':['TU MANO','MESA','RONDA TERMINADA'],'fr':['VOTRE MAIN','TABLE','MANCHE TERMINÉE'],'de':['DEINE HAND','TISCH','RUNDE BEENDET'],'pt':['SUA MÃO','MESA','RODADA CONCLUÍDA'],'zh':['你的手牌','牌桌','本局结束'],'hi':['आपके पत्ते','मेज़','दौर समाप्त'],'ar':['أوراقك','الطاولة','انتهت الجولة']}
 
-def build():
- for kind in KINDS:
+def build(kinds=KINDS):
+ for kind in kinds:
   path=ROOT/'games/declarative'/f'{kind}.json';a=json.loads(path.read_text());spec=a['declarative_ui'];code=spec['ui_code']
   if kind=='nim_single_heap' and 'piles' in a['unit_tests']['state_schema']['properties']:continue
   if '// JIAYI_POLISH_BEGIN' in code:code=code.split('// JIAYI_POLISH_BEGIN')[0].rstrip()
@@ -99,7 +170,7 @@ def build():
   spec['ui_code']=code+'\nconst POLISH_KIND='+json.dumps(kind)+';\nconst POLISH_TITLE='+json.dumps(a['name'])+';\nconst POLISH_STRINGS='+json.dumps(strings)+';\n'+WRAPPER
   spec['strings'].update(strings)
   for locale,t in a.get('translations',{}).items():t['client_strings'].update(dict(zip(strings,LANGS.get(locale,LANGS['en']))))
-  spec['motion']={'move_ms':180,'easing':'ease-out'}
+  spec['motion']={'move_ms':520,'easing':'ease-out'}
   spec['viewport']={'width':480,'height':700,'camera_enabled':False}
   spec['boards']=[{'id':'surface','kind':'free','x':0,'y':0,'width':480,'height':700,'color':'#0c2630','line_color':'#0c2630'}]
   assets={'table_art':svg(BACKGROUND)}
@@ -117,4 +188,9 @@ def build():
   spec['piece_types']['pile']={'shape':'card_pile','width':75,'height':108}
   path.write_text(json.dumps(a,ensure_ascii=False,indent=2)+'\n')
 
-if __name__=='__main__':build()
+if __name__=='__main__':
+ import sys
+ requested=tuple(sys.argv[1:]) or KINDS
+ unknown=set(requested)-set(KINDS)
+ if unknown:raise SystemExit('Unknown game(s): '+', '.join(sorted(unknown)))
+ build(requested)
