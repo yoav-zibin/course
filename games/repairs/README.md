@@ -72,7 +72,7 @@ match winner.
 | Poker | 6 | `52558ab7-e15e-4295-832a-31088ccd2ad1` |
 | Kismet | 4 | `75023fd2-244e-4386-bab7-ed69a743e660` |
 | Hearts | 5 | `c5ef8730-9876-4874-8a4d-0cf4065d5a9c` |
-| Call Bridge | 5 | `9bfbf1d3-1138-44e6-a937-7bf7dc281bbf` |
+| Call Bridge | 5, 7 | `9bfbf1d3-1138-44e6-a937-7bf7dc281bbf` |
 | Hong Kong Mahjong | 7, 8, 9 | `db333716-cdc9-442f-aa4d-6e2f3899ffbd` |
 | Riichi Mahjong | 5, 7, 8 | `e370e114-3822-4aa3-b760-f84b89f651f5` |
 | Azul | 1 | `881012c7-c713-4dba-a617-0f7d9b82a48f` |
@@ -583,6 +583,16 @@ unlimited bank and a draw on equal final cash. The
 [Ravensburger/alea rulebook](https://www.ravensburger.org/spielanleitungen/ecm/Spielanleitungen/26938_Vegas_EN.pdf)
 documents choosing all dice of one face and dropping all tied counts before
 awarding bills.
+
+For Call Bridge v7, export the pinned server and UI JavaScript and plain-text
+UI instructions. Serialize boards, piece types, strings, viewport, the approved
+examples and schemas (`unit_tests.json`), and the seven authored translations as
+sorted, two-space-indented UTF-8 JSON. Apply `call-bridge-v7.patch` to build v8.
+BuildPlay uses four individual seats, one deal, bids from 2 to 8 and integer
+scoring with an overtrick bonus. The board fits two rows of cards, shows bids,
+tricks and final points, and keeps the most recently completed trick public.
+[Pagat's contributor rules](https://www.pagat.com/auctionwhist/call_bridge.html)
+document following suit, compulsory winning trump and the overtrick variant.
 
 For Junqi v7, export `server.js`, `ui.js` and `ui_instructions.txt` as text.
 Serialize the boards, piece types, strings, viewport, approved examples and
