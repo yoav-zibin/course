@@ -61,7 +61,7 @@ match winner.
 | Dara | 4 | `a3d6d097-216d-4c8e-aa8c-16cc3d8c2d10` |
 | Parcheesi | 4 | `cfc7c8bd-ce8f-4399-a6ab-f51237f438d0` |
 | Ouk Chatrang | 4 | `c867fdb8-3f5c-449d-a438-708e82a99613` |
-| Jungle | 6 | `b2fd2252-182a-4946-b61f-e687acb2b825` |
+| Jungle | 6, 8 | `b2fd2252-182a-4946-b61f-e687acb2b825` |
 | Janggi | 4 | `544109aa-ca2e-4ee3-b057-8d6165708992` |
 | Shatar | 4 | `a80478f8-b0be-4a4a-96aa-fbb5a3427c4c` |
 | Craps | 6 | `cb76dfc6-a1a9-4a2a-9d0c-b978d9bad2d8` |
@@ -596,6 +596,18 @@ net-worth finish. The patch numbers pawns and ownership, keeps roll and
 purchase feedback on the board, and reports whether the free-tower draw
 placed a tower. [Hasbro's rulebook](https://instructions.hasbro.com/en-us/instruction/monopoly-city)
 documents the tabletop edition's districts, development, Chance and rent.
+
+For Jungle v8, export `server.js`, `ui.js` and `ui_instructions.txt` as text.
+Serialize boards, viewport, piece types, strings, the approved examples and
+schemas (`unit_tests.json`), and the seven authored translations as sorted,
+two-space-indented UTF-8 JSON. Apply `jungle-v8.patch` to build v9.
+The layout gives the board more space, marks legal sources and destinations,
+and records the last move, capture and ending reason. A rat in an enemy trap
+loses its special attack against an elephant. The variant keeps Wolf above
+Dog, reciprocal Rat–Elephant captures on land, loss when blocked, and a
+240-ply draw limit. [Yellow Mountain Imports](https://www.ymimports.com/pages/how-to-play-jungle)
+describes the board and terrain. [Leiden University](https://liacs.leidenuniv.nl/~visjk/doushouqi/about.html)
+documents variation in ranks and capture rules.
 
 For Call Bridge v7, export the pinned server and UI JavaScript and plain-text
 UI instructions. Serialize boards, piece types, strings, viewport, the approved
