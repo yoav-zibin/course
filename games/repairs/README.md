@@ -65,7 +65,7 @@ match winner.
 | Janggi | 4 | `544109aa-ca2e-4ee3-b057-8d6165708992` |
 | Shatar | 4 | `a80478f8-b0be-4a4a-96aa-fbb5a3427c4c` |
 | Craps | 6 | `cb76dfc6-a1a9-4a2a-9d0c-b978d9bad2d8` |
-| Chu Shogi | 4, 6 | `90645e1d-9893-4502-a489-f3a448e22eaf` |
+| Chu Shogi | 4, 6, 7 | `90645e1d-9893-4502-a489-f3a448e22eaf` |
 | Chaturanga | 6, 7 | `578a73cd-2ba0-4da5-bc14-6fb233fe6a70` |
 | Makruk | 6, 8 | `06970fa5-bfbe-47d8-8adb-0735ea322f64` |
 | Poker | 5 | `52558ab7-e15e-4295-832a-31088ccd2ad1` |
@@ -724,6 +724,10 @@ promotion in place on the last rank for stranded pawns and lances, the classic
 counterstrike restriction, and a 200-ply draw.
 [Japanese Chu Shogi Federation competition rules](https://www.chushogi-renmei.com/kouza/rule2007.htm)
 · [Lishogi Chu Shogi rules](https://lishogi.org/variant/chushogi)
+
+For Chu Shogi v7, extract the pinned `ui.js` and apply `chu-shogi-v7.patch` to
+build v8. The markers are decorative and the selected piece exposes its
+selection state to the Portal.
 
 For Cee-lo v9, export the pinned server and UI JavaScript as plain text.
 Serialize the boards, piece types, strings, viewport, approved examples and
