@@ -16,13 +16,13 @@
     7,
     8
   ],
-  "server_code": "\"use strict\";\nfunction mShuffle(deck,ctx){for(let i=deck.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}return deck;}\nfunction mLegal(s,seat){return s.hands[seat].filter(c=>{const r=c%13+1, suit=Math.floor(c/13),row=s.rows[suit];return row.low===null?r===7:r===row.low-1||r===row.high+1;});}\nfunction mWinner(s,ctx,seat){s.done=true;s.winner=seat;s.turn=0;const humans=ctx.players.filter(p=>p.kind==='human'&&p.active!==false),pot=ctx.pot||0,out={};const p=ctx.players[seat];const recipients=p&&p.kind==='human'&&p.active!==false?[p]:humans;if(recipients.length)recipients.forEach((x,i)=>out[x.id]=Math.floor(pot/recipients.length)+(i<pot%recipients.length?1:0));return {state:s,turn:null,payouts:out};}\nconst game={\n newMatch(ctx){const deck=mShuffle(Array.from({length:52},(_,i)=>i),ctx),n=ctx.players.length,hands=Array.from({length:n},()=>[]);deck.forEach((c,i)=>hands[i%n].push(c));let start=0;for(let p=0;p<n;p++)if(hands[p].includes(6)){start=p;break;}return {state:{hands,rows:Array.from({length:4},()=>({low:null,high:null})),turn:start,passes:0,done:false,winner:null},turn:[ctx.players[start].id]};},\n applyMove(s,pid,move,ctx){if(s.done)throw new InvalidMove('game over');const seat=ctx.players.findIndex(p=>p.id===pid);if(seat!==s.turn)throw new InvalidMove('not your turn');s={hands:s.hands.map(h=>h.slice()),rows:s.rows.map(r=>({...r})),turn:s.turn,passes:s.passes,done:s.done,winner:s.winner};const legal=mLegal(s,seat),n=ctx.players.length;if(move&&Number.isInteger(move.card)){const c=move.card,i=s.hands[seat].indexOf(c);if(i<0||!legal.includes(c))throw new InvalidMove('illegal card');s.hands[seat].splice(i,1);const r=c%13+1,row=s.rows[Math.floor(c/13)];if(row.low===null)row.low=row.high=7;else if(r<row.low)row.low=r;else row.high=r;s.passes=0;if(s.hands[seat].length===0)return mWinner(s,ctx,seat);}else if(move&&move.pass===true&&Object.keys(move).length===1){if(legal.length)throw new InvalidMove('you have a playable card');s.passes++;if(s.passes>=n){let winner=0;for(let i=1;i<n;i++)if(s.hands[i].length<s.hands[winner].length)winner=i;return mWinner(s,ctx,winner);}}else throw new InvalidMove('bad move');s.turn=(seat+1)%n;return {state:s,turn:[ctx.players[s.turn].id]};},\n computerMove(s,pid,ctx){const seat=ctx.players.findIndex(p=>p.id===pid),legal=mLegal(s,seat);return legal.length?{card:legal[0]}:{pass:true};},randomMove(s,pid,ctx){const seat=ctx.players.findIndex(p=>p.id===pid),legal=mLegal(s,seat);return legal.length?{card:legal[Math.floor(ctx.random()*legal.length)]}:{pass:true};},\n viewFor(s,pid,ctx){const seat=ctx.players.findIndex(p=>p.id===pid);return {hand:seat>=0?s.hands[seat].slice():[],counts:s.hands.map(h=>h.length),rows:s.rows.map(r=>({...r})),turn:s.turn,passes:s.passes,done:s.done,winner:s.winner,legal:seat===s.turn&&!s.done?mLegal(s,seat):[]};}\n};\n",
+  "server_code": "\"use strict\";\nfunction mShuffle(deck,ctx){for(let i=deck.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}return deck;}\nfunction mLegal(s,seat){return s.hands[seat].filter(c=>{const r=c%13+1, suit=Math.floor(c/13),row=s.rows[suit];return row.low===null?r===7:r===row.low-1||r===row.high+1;});}\nfunction mWinner(s,ctx,seat){s.done=true;s.winner=seat;s.turn=0;const humans=ctx.players.filter(p=>p.kind==='human'&&p.active!==false),pot=ctx.pot||0,out={};const p=ctx.players[seat];const recipients=p&&p.kind==='human'&&p.active!==false?[p]:humans;if(recipients.length)recipients.forEach((x,i)=>out[x.id]=Math.floor(pot/recipients.length)+(i<pot%recipients.length?1:0));return {state:s,turn:null,payouts:out};}\nconst game={\n newMatch(ctx){const deck=mShuffle(Array.from({length:52},(_,i)=>i),ctx),n=ctx.players.length,hands=Array.from({length:n},()=>[]);deck.forEach((c,i)=>hands[i%n].push(c));let start=0;for(let p=0;p<n;p++)if(hands[p].includes(6)){start=p;break;}return {state:{hands,rows:Array.from({length:4},()=>({low:null,high:null})),turn:start,passes:0,done:false,winner:null},turn:[ctx.players[start].id]};},\n applyMove(s,pid,move,ctx){if(s.done)throw new InvalidMove('game over');const seat=ctx.players.findIndex(p=>p.id===pid);if(seat!==s.turn)throw new InvalidMove('not your turn');s={hands:s.hands.map(h=>h.slice()),rows:s.rows.map(r=>({...r})),turn:s.turn,passes:s.passes,done:s.done,winner:s.winner};if(!move||typeof move!=='object'||Array.isArray(move)||Object.keys(move).length!==1)throw new InvalidMove('bad move');const legal=mLegal(s,seat),n=ctx.players.length;if(move&&Number.isInteger(move.card)){const c=move.card,i=s.hands[seat].indexOf(c);if(i<0||!legal.includes(c))throw new InvalidMove('illegal card');s.hands[seat].splice(i,1);const r=c%13+1,row=s.rows[Math.floor(c/13)];if(row.low===null)row.low=row.high=7;else if(r<row.low)row.low=r;else row.high=r;s.passes=0;s.last_move={seat,card:c};if(s.hands[seat].length===0)return mWinner(s,ctx,seat);}else if(move&&move.pass===true){if(legal.length)throw new InvalidMove('you have a playable card');s.passes++;s.last_move={seat};if(s.passes>=n){let winner=0;for(let i=1;i<n;i++)if(s.hands[i].length<s.hands[winner].length)winner=i;return mWinner(s,ctx,winner);}}else throw new InvalidMove('bad move');s.turn=(seat+1)%n;return {state:s,turn:[ctx.players[s.turn].id]};},\n computerMove(s,pid,ctx){const seat=ctx.players.findIndex(p=>p.id===pid),legal=mLegal(s,seat);return legal.length?{card:legal[0]}:{pass:true};},randomMove(s,pid,ctx){const seat=ctx.players.findIndex(p=>p.id===pid),legal=mLegal(s,seat);return legal.length?{card:legal[Math.floor(ctx.random()*legal.length)]}:{pass:true};},\n viewFor(s,pid,ctx){const seat=ctx.players.findIndex(p=>p.id===pid);return {hand:seat>=0?s.hands[seat].slice():[],counts:s.hands.map(h=>h.length),rows:s.rows.map(r=>({...r})),turn:s.turn,passes:s.passes,done:s.done,winner:s.winner,...(s.last_move?{last_move:{...s.last_move}}:{}),legal:seat===s.turn&&!s.done?mLegal(s,seat):[]};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
       "width": 600,
-      "height": 1120,
+      "height": 655,
       "camera_enabled": true
     },
     "motion": {
@@ -37,55 +37,167 @@
         "x": 0,
         "y": 0,
         "width": 600,
-        "height": 1120,
-        "color": "#164b3d",
+        "height": 655,
+        "color": "#103c34",
         "line_color": "#a58a55"
       }
     ],
     "piece_types": {
-      "card": {
-        "shape": "card",
-        "width": 78,
-        "height": 104,
-        "color": "#fff6df",
-        "text_color": "#202c42",
-        "border_color": "#d3ad62"
+      "seat": {
+        "shape": "rect",
+        "width": 138,
+        "height": 25,
+        "color": "#1b5044",
+        "text_color": "#f0f8f3",
+        "border_color": "#3d6c5f",
+        "font_size": 16
       },
-      "red-card": {
-        "shape": "card",
-        "width": 78,
-        "height": 104,
-        "color": "#fff6df",
-        "text_color": "#b72f4c",
-        "border_color": "#d3ad62"
+      "seat-active": {
+        "shape": "rect",
+        "width": 138,
+        "height": 25,
+        "color": "#f8d77e",
+        "text_color": "#152a25",
+        "border_color": "#f8d77e",
+        "font_size": 16
       },
-      "black-card": {
-        "shape": "card",
-        "width": 78,
-        "height": 104,
-        "color": "#fff6df",
-        "text_color": "#202c42",
-        "border_color": "#d3ad62"
+      "pass": {
+        "shape": "rect",
+        "width": 152,
+        "height": 72,
+        "color": "#ffdf8c",
+        "text_color": "#192721",
+        "border_color": "#fff2cd",
+        "font_size": 25
       },
-      "back": {
-        "shape": "card",
+      "next": {
+        "shape": "rect",
+        "width": 38,
+        "height": 29,
+        "color": "#18473d",
+        "text_color": "#d6dcb3",
+        "border_color": "#9ba980",
+        "font_size": 18
+      },
+      "hand-red": {
+        "shape": "rect",
         "width": 78,
-        "height": 104
+        "height": 73,
+        "color": "#e7ede6",
+        "text_color": "#a51f38",
+        "border_color": "#8ea99b",
+        "font_size": 30
+      },
+      "play-red": {
+        "shape": "rect",
+        "width": 78,
+        "height": 73,
+        "color": "#ffdf8c",
+        "text_color": "#a51f38",
+        "border_color": "#fff3d0",
+        "font_size": 32
+      },
+      "table-red": {
+        "shape": "rect",
+        "width": 38,
+        "height": 29,
+        "color": "#f3f5ed",
+        "text_color": "#a51f38",
+        "border_color": "#ccd9ca",
+        "font_size": 19
+      },
+      "last-red": {
+        "shape": "rect",
+        "width": 38,
+        "height": 29,
+        "color": "#ffdf8c",
+        "text_color": "#a51f38",
+        "border_color": "#fff3d0",
+        "font_size": 19
+      },
+      "hand-black": {
+        "shape": "rect",
+        "width": 78,
+        "height": 73,
+        "color": "#e7ede6",
+        "text_color": "#152939",
+        "border_color": "#8ea99b",
+        "font_size": 30
+      },
+      "play-black": {
+        "shape": "rect",
+        "width": 78,
+        "height": 73,
+        "color": "#ffdf8c",
+        "text_color": "#152939",
+        "border_color": "#fff3d0",
+        "font_size": 32
+      },
+      "table-black": {
+        "shape": "rect",
+        "width": 38,
+        "height": 29,
+        "color": "#f3f5ed",
+        "text_color": "#152939",
+        "border_color": "#ccd9ca",
+        "font_size": 19
+      },
+      "last-black": {
+        "shape": "rect",
+        "width": 38,
+        "height": 29,
+        "color": "#ffdf8c",
+        "text_color": "#152939",
+        "border_color": "#fff3d0",
+        "font_size": 19
       }
     },
-    "assets": {},
+    "assets": {
+      "back": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjMjQzZDY4IiBzdHJva2U9IiNlNGM0NzciIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI2OCIgaGVpZ2h0PSI5OCIgcng9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjFkNiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTEyIDU1IDQwIDE0IDY4IDU1IDQwIDk2WiIgZmlsbD0iI2I5NDY1YSIgc3Ryb2tlPSIjZmZmMWQ2IiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjU1IiByPSI2IiBmaWxsPSIjZjJjZjdiIi8+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "Decorative card back"
+      }
+    },
     "strings": {
       "title": "Michigan",
       "server_message_1": "game over",
       "server_message_2": "not your turn",
       "server_message_3": "illegal card",
       "server_message_4": "you have a playable card",
-      "server_message_5": "bad move"
+      "server_message_5": "bad move",
+      "seat": "Player {seat}",
+      "seat_count": "{player} · Cards left: {count}",
+      "turn": "{player} to play",
+      "winner": "{player} wins",
+      "ended": "Match ended",
+      "waiting": "Waiting for players",
+      "empty_win": "The winner emptied their hand.",
+      "history": "Move history",
+      "blocked": "No playable cards.",
+      "open_seven": "Play a highlighted 7.",
+      "play_highlight": "Play a highlighted card.",
+      "goal": "First to empty their hand wins.",
+      "pass": "Pass",
+      "pass_move": "Pass your turn",
+      "played": "{player} played {card}",
+      "passed": "{player} passed",
+      "opens_with_seven": "Each suit starts with a 7.",
+      "card": "{rank} of {suit}",
+      "play_card": "Play {card}",
+      "next_rank": "Open spot for {card}",
+      "hand": "Your hand · {count}",
+      "clubs": "clubs",
+      "diamonds": "diamonds",
+      "hearts": "hearts",
+      "spades": "spades"
     },
-    "ui_code": "const GAME=\"michigan\";\nconst TITLE=\"Michigan\";\nfunction cardName(c){if(typeof c==='string'){const m=/^(10|[2-9]|A|J|Q|K)([CDSH])$/i.exec(c);if(!m)return c;return m[1].toUpperCase()+({C:'♣',D:'♦',S:'♠',H:'♥'}[m[2].toUpperCase()]||'');}if(c&&typeof c==='object'){const suit={C:'♣',D:'♦',S:'♠',H:'♥'}[c.s]||'♣';return ['?','A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.r]+suit;}const r=c%13+1;return ['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1]+['♣','♦','♠','♥'][Math.floor(c/13)];}\nfunction cardType(c){let suit;if(typeof c==='string'){const m=/([CDSH])$/i.exec(c);suit=m?m[1].toUpperCase():'C';}else if(c&&typeof c==='object')suit=String(c.s||'C').toUpperCase();else suit=['C','D','S','H'][Math.floor(Number(c)/13)]||'C';return suit==='D'||suit==='H'?'red-card':'black-card';}\nfunction centeredX(text,font,center=300){return Math.max(16,center-String(text).length*font*.27);}\nfunction shortName(name){return String(name||'Player').length>16?String(name).slice(0,15)+'…':String(name||'Player');}\nvar gameUI={reduce(message,localState){\nconst m=message.type==='ui_event'?(message.state_changed||{}):message,v=m.view||m.state||{},e=message.type==='ui_event'?(message.event||{}):{};\nconst active=m.status==='ongoing'&&!m.replay&&Number.isInteger(m.acting_for_player_index),seat=Number.isInteger(m.acting_for_player_index)?m.acting_for_player_index:(m.my_player_index||0);\nconst pieces=[],labels=[],controls=[],suits=['♣','♦','♠','♥'],names=(m.players||[]).map(p=>shortName(p.name||p.display_name));\nlet make_move, next={};\nconst label=(id,text,y,size=20,x=300,color='#dfede5')=>labels.push({id,text:String(text),x:centeredX(text,size,x),y,font_size:size,color});\nconst button=(id,text)=>controls.push({id,kind:'button',label:text});\nconst card=(id,c,x,y,ok=false,extra={})=>pieces.push({id,type:cardType(c),board:'table',position:{x,y},text:cardName(c),face:'front',actions:ok?['tap']:[],aria_label:(ok?'Play ':'')+cardName(c),animation:{kind:'move',key:id+'-'+String(c&&typeof c==='object'?JSON.stringify(c):c).replace(/[^A-Za-z0-9_.:-]/g,'_'),duration_ms:380},...extra});\nconst hand=(cards,legal,y=490)=>{\n cards.forEach((c,index)=>card('hand-'+c,c,300,y,active&&legal.includes(c),\n   {hand:{index,count:cards.length,columns:6,spacing:88,row_spacing:112}}));\n return Math.ceil(cards.length/6);\n};\nlabel('title',TITLE,24,30,300,'#fff1d6');\nlabel('turn',m.status==='over'?(GAME==='old-maid'?(names[v.loser]==='You'?'You hold the Old Maid':`${names[v.loser]||'Player'} holds the Old Maid`):Number.isInteger(v.winner)?(names[v.winner]==='You'?'You win':`${names[v.winner]||'Player'} wins`):'Round complete'):active?'Your turn':`Waiting for ${names[v.turnIdx??v.turn??v.cur??(m.turn_of_player_indices||[])[0]]||'player'}`,70);\nif(GAME==='crazy-eights'){\n const cards=v.hand||[],legal=v.playable||[];let pending=localState&&localState.moveCount===m.move_count?localState.pendingEight:null;\n if(!legal.includes(pending))pending=null;\n if(active&&e.type==='tap'){\n  if(e.id&&e.id.startsWith('hand-')){const c=Number(e.id.slice(5));if(legal.includes(c)){if(c%13+1===8)pending=c;else{make_move={card:c};pending=null;}}}\n  if(e.id==='cancel-suit')pending=null;\n  if(/^suit-[0-3]$/.test(e.id||'')&&pending!=null){make_move={card:pending,chosenSuit:Number(e.id.slice(5))};pending=null;}\n  if((e.id==='draw'||e.id==='stock')&&!legal.length)make_move='draw';\n }\n names.forEach((name,i)=>label('score-'+i,`${name} · ${(v.counts||[])[i]||0}`,110+Math.floor(i/3)*26,17,300+(i%3-(Math.min(3,names.length-Math.floor(i/3)*3)-1)/2)*190));\n pieces.push({id:'stock',type:'stock',count:v.deckCount||0,board:'table',position:{x:205,y:270},face:'back',actions:active&&!legal.length&&v.deckCount>0?['tap']:[],aria_label:'Draw a card'});\n card('hand-'+v.top,v.top,395,270,false,{animation:{kind:'move',key:'discard-'+v.top,duration_ms:440}});\n label('stock-label',`Draw · ${v.deckCount||0}`,343,18,205);label('discard-label','Discard',343,18,395);\n label('suit',`Match ${suits[v.suit??v.currentSuit??Math.floor(v.top/13)]||''} or rank · 8 is wild`,385,19,300,'#ffe28a');\n label('hand-label',`Your hand · ${cards.length} cards`,415,20);\n hand(cards,legal,505);label('hint',m.status==='over'?'Round complete · the winning hand is empty.':pending!=null?'Choose a suit below to play your 8.':'Tap a highlighted card to play.',690,19,300,'#ffe28a');\n if(active&&!legal.length)button('draw','Draw a card');\n if(pending!=null){for(let s=0;s<4;s++)button('suit-'+s,suits[s]+' '+['Clubs','Diamonds','Spades','Hearts'][s]);button('cancel-suit','Cancel suit choice');}\n next={moveCount:m.move_count,pendingEight:pending};\n}else if(GAME==='hearts'){\n const cards=v.hand||[],legal=v.legal||[],trick=(v.trick||[]).length?v.trick:(v.lastTrick||[]),low=Math.min(...(v.taken||[0])),leaders=(v.taken||[]).map((score,i)=>score===low?i:-1).filter(i=>i>=0);\n if(m.status==='over'&&leaders.length>1){const turn=labels.find(l=>l.id==='turn');turn.text=`Tie · ${low} points`;turn.x=centeredX(turn.text,turn.font_size);}\n names.forEach((name,i)=>label('score-'+i,`${name} · ${(v.taken||[])[i]||0} pts`,112+Math.floor(i/2)*28,18,155+(i%2)*290,m.status==='over'&&leaders.includes(i)?'#ffe28a':'#dfede5'));\n label('trick-label',`Trick ${Math.min(13,(v.trickNum||0)+1)} of 13`,185,20,300,'#ffe28a');\n const places=[[190,265],[410,265],[190,380],[410,380]];\n trick.forEach(t=>{const [x,y]=places[t.player%4];card('hand-'+t.card,t.card,x,y,false,{scale:.8});label('played-'+t.player,names[t.player]||'Player',y+48,16,x);});\n label('hand-label','Your hand · follow the suit led',460,20);hand(cards,legal,560);\n if(active&&e.type==='tap'&&legal.includes(e.id?.slice(5))&&e.id.startsWith('hand-'))make_move={card:e.id.slice(5)};\n label('hint',m.status==='over'?(leaders.length>1?`Shared lowest score · ${low} points`:`Winner · ${names[v.winner]||'—'}`):'One round · ♥ = 1 · Q♠ = 13 · lowest score wins',860,18,300,'#ffe28a');\n}else if(GAME==='michigan'){\n const cards=v.hand||[],legal=v.legal||[],rows=v.rows||[],symbols=['♣','♦','♥','♠'];\n label('objective','Build each suit outward from 7',110,20,300,'#ffe28a');for(let r=1;r<=13;r++)label('rank-'+r,['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1],137,14,82+(r-1)*38,'#9abcae');\n rows.forEach((row,s)=>{label('suit-'+s,symbols[s],163+s*72,24,35);for(let r=1;r<=13;r++){const x=82+(r-1)*38,y=180+s*72;if(row.low!==null&&r>=row.low&&r<=row.high)card('hand-'+(s*13+r-1),s*13+r-1,x,y,false,{scale:.43,text:['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1]+symbols[s],type:s===1||s===2?'red-card':'black-card'});}});\n label('hand-label',`Your hand · ${cards.length} cards`,430,20);hand(cards,legal,520);for(const piece of pieces.filter(p=>p.id.startsWith('hand-'))){const c=Number(piece.id.slice(5)),s=Math.floor(c/13);piece.text=['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c%13]+symbols[s];piece.type=s===1||s===2?'red-card':'black-card';piece.aria_label=(piece.actions.length?'Play ':'')+piece.text;}\n label('hint',m.status==='over'?'Round complete · the sequences remain on the table.':'Tap a highlighted card to extend a sequence.',1065,18,300,'#ffe28a');\n if(active&&!legal.length)button('pass','Pass · no playable cards');\n if(active&&e.type==='tap'){const c=Number((e.id||'').slice(5));if(e.id?.startsWith('hand-')&&legal.includes(c))make_move={card:c};if(e.id==='pass'&&!legal.length)make_move={pass:true};}\n}else if(GAME==='casino-war'){\n label('round',`Hand ${v.round||1} of 10`,110,21);label('score',`You ${v.playerWins||0} · Dealer ${v.dealerWins||0} · Ties ${v.ties||0}`,150,20,300,'#ffe28a');\n label('you','You',220,22,170);label('dealer','Dealer',220,22,430);\n for(const [who,c,x] of [['player',v.playerCard,170],['dealer',v.dealerCard,430]]){\n if(c)card(who+'-card',c,x,330,false,{type:c.suit===1||c.suit===3?'red-card':'black-card',text:['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank-1]+suits[c.suit],aria_label:who+' '+['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank-1]+suits[c.suit],animation:{kind:'move',key:`${v.round}-${c.rank}-${c.suit}`,duration_ms:560}});\n else pieces.push({id:who+'-card',type:'back',board:'table',position:{x,y:330},face:'back',actions:[]});\n }\n const high=c=>c.rank===1?14:c.rank;\n const result=v.phase==='result'?(high(v.playerCard)>high(v.dealerCard)?'You win the hand':high(v.playerCard)<high(v.dealerCard)?'Dealer wins the hand':'Tie · no winner this hand'):v.phase==='over'?(v.winner==null?'Match tied':v.winner===0?'You win!':'Dealer wins!'):v.phase==='dealer'?'Your card is revealed. Flip the dealer.':'Higher card wins the hand.';\n label('result',result,455,23,300,'#ffe28a');\n if(active){if(v.phase==='deal')button('deal','Deal your card');if(v.phase==='dealer')button('dealer-flip','Reveal dealer');if(v.phase==='result')button('next','Next hand');\n if(e.type==='tap'){if(e.id==='deal'&&v.phase==='deal')make_move={kind:'deal'};if(e.id==='dealer-flip'&&v.phase==='dealer')make_move={kind:'flip'};if(e.id==='next'&&v.phase==='result')make_move={kind:'next'};}}\n}else if(GAME==='old-maid'){\n const cards=v.hand||[],opponents=v.opponents||[],cols=opponents.length===1?1:2,rows=Math.ceil(opponents.length/cols);\n opponents.forEach((opp,k)=>{const ok=active&&(v.legalTargets||[]).includes(opp.seat),cx=300,cy=310,gap=Math.min(50,460/Math.max(1,opp.count-1));\n label('opp-name-'+opp.seat,`${names[opp.seat]||'Player'} · ${opp.count}`,110+Math.floor(k/2)*28,18,cols===1?300:155+(k%2)*290,ok?'#ffe28a':'#dfede5');\n if(ok||(!active&&k===0))for(let j=0;j<opp.count;j++)pieces.push({id:`opp-${opp.seat}-${j}`,type:'back',board:'table',position:{x:cx+(j-(opp.count-1)/2)*gap,y:cy},scale:.8,face:'back',actions:ok?['tap']:[],aria_label:`Draw card ${j+1} from ${names[opp.seat]||'opponent'}`});\n if(ok&&e.type==='tap'&&e.id?.startsWith(`opp-${opp.seat}-`)){const i=Number(e.id.split('-')[2]);if(Number.isInteger(i)&&i>=0&&i<opp.count)make_move={target:opp.seat,cardIndex:i};}\n });\n const y=450;label('hand-label',`Your hand · ${cards.length} cards`,y-30,20);hand(cards,[],y+50);\n label('hint',m.status==='over'?'Round complete · pairs have been cleared.':'Draw one hidden card · matching pairs clear automatically.',y+Math.max(1,Math.ceil(cards.length/6))*112+38,18,300,'#ffe28a');\n}else if(GAME==='blackjack'){\n const hs=(v.hands||[])[seat]||[],hi=v.curP===seat&&Number.isInteger(v.curH)?Math.max(0,Math.min(v.curH,hs.length-1)):0,h=hs[hi]||hs[0]||{},cards=h.cards||[],dealer=v.dealer||[];\n const value=cs=>{let t=0,a=0;cs.forEach(c=>{t+=c.r===1?11:Math.min(c.r,10);if(c.r===1)a++;});while(t>21&&a-->0)t-=10;return t;};\n const leaders=(v.chips||[]).map((chips,i)=>chips===Math.max(...(v.chips||[0]))?i:-1).filter(i=>i>=0);\n const phase={setup:'Ready to play',betting:'Place your bet',play:active?'Hit or stand':'Waiting for the other hand',roundOver:'Round complete',gameOver:leaders.length>1?'Game over · tied chip totals':v.winners===seat?'Game over · You win':`Game over · ${names[v.winners]||'Winner'} wins`}[v.phase]||'';\n labels.splice(1,1);label('phase',phase,70,22);label('bank',`Round ${v.round||1} · Chips ${(v.chips||[])[seat]||0} · Bet ${h.bet||(v.pendingBets||{})[seat]||0}`,115,19,300,'#ffe28a');\n label('dealer-label',v.holeHidden?'Dealer · one card hidden':`Dealer · ${dealer.length?value(dealer):'—'}`,170,21);\n const dc=dealer.length+(v.holeHidden?1:0),step=Math.min(90,480/Math.max(1,dc-1));\n dealer.forEach((c,i)=>card('dealer-'+i,c,300+(i-(dc-1)/2)*step,265,false,{animation:{kind:'move',key:`${v.round}-${i}-${c.r}-${c.s}`,duration_ms:560}}));\n if(v.holeHidden)pieces.push({id:'dealer-1',type:'back',board:'table',position:{x:300+(dc-1)/2*step,y:265},face:'back',actions:[]});\n label('hand-label',`${names[seat]||'You'} · Hand ${hi+1} of ${Math.max(1,hs.length)}`,370,21);label('hand-value',cards.length?`Value ${value(cards)}${value(cards)>21?' · Bust':''}`:'Get as close to 21 as you can.',406,20,300,'#ffe28a');\n const ps=Math.min(90,480/Math.max(1,cards.length-1));cards.forEach((c,i)=>card(`player-${seat}-${hi}-${i}`,c,300+(i-(cards.length-1)/2)*ps,510));\n ((v.results||[])[seat]||'Dealer draws to 17').split(' | ').forEach((text,i)=>label('result-'+i,hs.length>1?`Hand ${i+1} · ${value((hs[i]||{}).cards||[])} · ${text}`:text,610+i*26,18,300,'#ffe28a'));\n if(v.phase==='play'&&hs.length>1)hs.forEach((other,i)=>label('split-hand-'+i,`Hand ${i+1} · ${value(other.cards||[])} · Bet ${other.bet} · ${i===hi?'Playing':other.done?'Done':'Waiting'}`,640+i*24,16));\n const available=[];if(active){if(v.phase==='setup')available.push(['start','Start game']);if(v.phase==='betting'){const chips=(v.chips||[])[seat]||0;if(chips>0)available.push(['bet',`Bet ${Math.min(10,chips)}`]);for(const amount of [25,50,100])if(chips>=amount)available.push(['bet-'+amount,`Bet ${amount}`]);}if(v.phase==='roundOver')available.push(['next','Next round']);if(v.phase==='play'){\n available.push(['hit','Hit'],['stand','Stand']);const afford=(v.chips||[])[seat]>=h.bet;\n if(cards.length===2&&afford)available.push(['double','Double']);if(cards.length===2&&afford&&cards[0].r===cards[1].r&&hs.length<4)available.push(['split','Split']);\n }}available.forEach(([id,text])=>button(id,text));if(e.type==='tap'&&available.some(([id])=>id===e.id))make_move=e.id==='bet'?{kind:'bet',amount:Math.min(10,(v.chips||[])[seat]||10)}:e.id.startsWith('bet-')?{kind:'bet',amount:Number(e.id.slice(4))}:{kind:e.id};\n}\nconst out={scene:{pieces,labels,controls,targets:[]},local_state:next};if(make_move!==undefined)out.make_move=make_move;return out;\n}};\n"
+    "ui_code": "const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];\nconst SUITS = ['♣', '♦', '♥', '♠'];\nconst SUIT_KEYS = ['clubs', 'diamonds', 'hearts', 'spades'];\nconst SOURCE_STRINGS = {\n  \"title\": \"Michigan\",\n  \"server_message_1\": \"game over\",\n  \"server_message_2\": \"not your turn\",\n  \"server_message_3\": \"illegal card\",\n  \"server_message_4\": \"you have a playable card\",\n  \"server_message_5\": \"bad move\",\n  \"seat\": \"Player {seat}\",\n  \"seat_count\": \"{player} · Cards left: {count}\",\n  \"turn\": \"{player} to play\",\n  \"winner\": \"{player} wins\",\n  \"ended\": \"Match ended\",\n  \"waiting\": \"Waiting for players\",\n  \"empty_win\": \"The winner emptied their hand.\",\n  \"history\": \"Move history\",\n  \"blocked\": \"No playable cards.\",\n  \"open_seven\": \"Play a highlighted 7.\",\n  \"play_highlight\": \"Play a highlighted card.\",\n  \"goal\": \"First to empty their hand wins.\",\n  \"pass\": \"Pass\",\n  \"pass_move\": \"Pass your turn\",\n  \"played\": \"{player} played {card}\",\n  \"passed\": \"{player} passed\",\n  \"opens_with_seven\": \"Each suit starts with a 7.\",\n  \"card\": \"{rank} of {suit}\",\n  \"play_card\": \"Play {card}\",\n  \"next_rank\": \"Open spot for {card}\",\n  \"hand\": \"Your hand · {count}\",\n  \"clubs\": \"clubs\",\n  \"diamonds\": \"diamonds\",\n  \"hearts\": \"hearts\",\n  \"spades\": \"spades\"\n};\n\nfunction cardText(card) {\n  return RANKS[card % 13] + SUITS[Math.floor(card / 13)];\n}\n\nfunction shorten(text, limit) {\n  const chars = Array.from(text);\n  return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : text;\n}\n\nconst gameUI = {\n  reduce(message) {\n    const m = message.type === 'ui_event' ? message.state_changed : message;\n    const view = m.view || m.state || {};\n    const strings = { ...SOURCE_STRINGS, ...m.strings };\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, field) => String(values[field] ?? ''));\n    const done = m.status === 'over' || view.done;\n    const active = m.status === 'ongoing' && !done && !m.replay &&\n      Number.isInteger(view.turn) && m.acting_for_player_index === view.turn;\n    const legal = active ? view.legal || [] : [];\n    const canPass = active && legal.length === 0;\n    const hand = (view.hand || []).slice().sort((a, b) => a - b);\n    const rows = view.rows || [];\n    const counts = view.counts || [];\n    const pieces = [], labels = [];\n    const light = '#f5faf6', muted = '#b8d4cb', gold = '#ffe19d';\n    const name = seat => {\n      const player = (m.players || [])[seat];\n      return player?.name || player?.display_name || t('seat', { seat: seat + 1 });\n    };\n    const label = (id, text, x, y, size, color = light) =>\n      labels.push({ id, text, x, y, font_size: size, color });\n    const piece = (id, type, text, x, y, aria, enabled = false) =>\n      pieces.push({ id, type, board: 'table', position: { x, y }, text, aria_label: aria,\n        actions: enabled ? ['tap'] : [] });\n\n    const winner = view.winner;\n    const turn = Number.isInteger(view.turn) ? view.turn : (m.turn_of_player_indices || [])[0];\n    const status = done ? Number.isInteger(winner)\n      ? t('winner', { player: shorten(name(winner), 20) }) : t('ended')\n      : Number.isInteger(turn) ? t('turn', { player: shorten(name(turn), 20) }) : t('waiting');\n    label('turn', status, 16, 29, 27, gold);\n    const isOpening = rows.length > 0 && rows.every(row => row.low === null);\n    const hint = done ? (counts[winner] === 0 ? t('empty_win') : '')\n      : m.replay ? t('history')\n      : active ? t(canPass ? 'blocked' : isOpening ? 'open_seven' : 'play_highlight')\n      : t('goal');\n    if (hint) label('hint', hint, 16, 59, 21);\n    if (canPass) piece('pass', 'pass', t('pass'), 509, 45, t('pass_move'), true);\n\n    counts.forEach((count, seat) => {\n      const marker = done ? winner === seat : turn === seat;\n      piece('seat-' + seat, marker ? 'seat-active' : 'seat', shorten(name(seat), 8) + ' · ' + count,\n        78 + (seat % 4) * 148, 89 + Math.floor(seat / 4) * 28,\n        t('seat_count', { player: name(seat), count }));\n    });\n    const last = view.last_move;\n    if (last) {\n      const player = shorten(name(last.seat), 16);\n      label('last-move', Number.isInteger(last.card)\n        ? t('played', { player, card: cardText(last.card) }) : t('passed', { player }), 16, 147, 22, light);\n    } else if (isOpening) {\n      label('last-move', t('opens_with_seven'), 16, 147, 21, muted);\n    }\n\n    const xFor = rank => 58 + (rank - 1) * 42.5;\n    RANKS.forEach((rank, index) =>\n      label('rank-' + index, rank, xFor(index + 1) - (rank.length === 2 ? 10 : 5), 177, 17, index === 6 ? gold : muted));\n    rows.forEach((row, suit) => {\n      const y = 200 + suit * 35;\n      const color = suit === 1 || suit === 2 ? 'red' : 'black';\n      label('suit-' + suit, SUITS[suit], 15, y + 8, 26, color === 'red' ? '#ffacb3' : light);\n      for (let rank = 1; rank <= 13; rank++) {\n        const card = suit * 13 + rank - 1;\n        const played = row.low !== null && rank >= row.low && rank <= row.high;\n        const next = row.low === null ? rank === 7 : rank === row.low - 1 || rank === row.high + 1;\n        const x = xFor(rank);\n        const cardName = t('card', { rank: RANKS[rank - 1], suit: t(SUIT_KEYS[suit]) });\n        if (played) {\n          piece('hand-' + card, (last?.card === card ? 'last-' : 'table-') + color,\n            RANKS[rank - 1], x, y, cardName);\n        } else if (!done && next) {\n          piece('next-' + card, 'next', RANKS[rank - 1], x, y, t('next_rank', { card: cardName }));\n        }\n      }\n    });\n\n    const hasSeat = active || (Number.isInteger(m.my_player_index) && m.my_player_index >= 0) || hand.length > 0;\n    if (hasSeat) label('hand', t('hand', { count: hand.length }), 16, 340, 24);\n    hand.forEach((card, index) => {\n      const suit = Math.floor(card / 13);\n      const color = suit === 1 || suit === 2 ? 'red' : 'black';\n      const enabled = legal.includes(card);\n      const cardName = t('card', { rank: RANKS[card % 13], suit: t(SUIT_KEYS[suit]) });\n      piece('hand-' + card, (enabled ? 'play-' : 'hand-') + color, cardText(card),\n        51 + (index % 7) * 83, 387 + Math.floor(index / 7) * 77,\n        enabled ? t('play_card', { card: cardName }) : cardName, enabled);\n    });\n\n    const result = { scene: { pieces, labels, controls: [], targets: [] }, local_state: {} };\n    if (active && message.type === 'ui_event' && message.event.type === 'tap') {\n      const id = message.event.id;\n      const card = legal.find(option => id === 'hand-' + option);\n      if (card !== undefined) result.make_move = { card };\n      else if (canPass && id === 'pass') result.make_move = { pass: true };\n    }\n    return result;\n  }\n};\n"
   },
-  "rules": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-  "ui_instructions": "Play a highlighted legal card from your hand. The center rows show the ranks already built for each suit; pass only when no card is playable.",
+  "rules": "This 2–8 player Sevens variant deals the entire deck. The holder of the 7♣ takes the first turn and can play any 7 in their hand. Each suit opens with its 7. After that, add the next lower or higher card of that suit. Aces are low. Play one card per turn or pass only if you cannot play. The first player to empty their hand wins.",
+  "ui_instructions": "Play a highlighted card or use Pass when no card is playable. Outlined spaces mark the next ranks each suit can take. The table shows whose turn it is, the last move and how many cards each player has left.",
   "tutorial": {
     "text": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
     "html": "<!doctype html><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><main><h1>Michigan</h1><p>Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.</p></main>"
@@ -413,7 +525,11 @@
           "turn": 1,
           "passes": 0,
           "done": false,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "seat": 0,
+            "card": 32
+          }
         },
         "expected_turn": [
           "p1"
@@ -472,7 +588,11 @@
           "passes": 0,
           "done": false,
           "winner": null,
-          "legal": []
+          "legal": [],
+          "last_move": {
+            "seat": 0,
+            "card": 32
+          }
         },
         "expected_view_of_other": {
           "hand": [],
@@ -502,7 +622,11 @@
           "passes": 0,
           "done": false,
           "winner": null,
-          "legal": []
+          "legal": [],
+          "last_move": {
+            "seat": 0,
+            "card": 32
+          }
         },
         "images": [
           {
@@ -803,7 +927,11 @@
           "turn": 0,
           "passes": 0,
           "done": false,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "seat": 1,
+            "card": 45
+          }
         },
         "expected_turn": [
           "p0"
@@ -862,7 +990,11 @@
           "passes": 0,
           "done": false,
           "winner": null,
-          "legal": []
+          "legal": [],
+          "last_move": {
+            "seat": 1,
+            "card": 45
+          }
         },
         "expected_view_of_other": {
           "hand": [],
@@ -892,7 +1024,11 @@
           "passes": 0,
           "done": false,
           "winner": null,
-          "legal": []
+          "legal": [],
+          "last_move": {
+            "seat": 1,
+            "card": 45
+          }
         },
         "images": [
           {
@@ -1071,7 +1207,11 @@
           "turn": 0,
           "passes": 0,
           "done": true,
-          "winner": 0
+          "winner": 0,
+          "last_move": {
+            "seat": 0,
+            "card": 15
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -1102,7 +1242,11 @@
           "passes": 0,
           "done": true,
           "winner": 0,
-          "legal": []
+          "legal": [],
+          "last_move": {
+            "seat": 0,
+            "card": 15
+          }
         },
         "expected_view_of_other": {
           "hand": [],
@@ -1132,7 +1276,11 @@
           "passes": 0,
           "done": true,
           "winner": 0,
-          "legal": []
+          "legal": [],
+          "last_move": {
+            "seat": 0,
+            "card": 15
+          }
         },
         "images": [
           {
@@ -1154,6 +1302,12 @@
         ],
         "expected_payouts": {
           "p0": 0
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "p0"
+          ]
         }
       }
     ]
@@ -1162,8 +1316,8 @@
     "es": {
       "display_name": "Michigan",
       "short_description": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-      "game_logic_rules": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-      "game_ui_rules": "Play a highlighted legal card from your hand. The center rows show the ranks already built for each suit; pass only when no card is playable.",
+      "game_logic_rules": "En esta variante de Sietes para 2 a 8 jugadores se reparte toda la baraja. Empieza quien tiene el 7♣ y puede jugar cualquier 7 de su mano. Cada palo se abre con su 7. Luego añade la carta inmediatamente inferior o superior de ese palo. El as es la carta más baja. Juega una carta por turno y pasa solo si no puedes jugar. Gana quien se quede primero sin cartas.",
+      "game_ui_rules": "Juega una carta resaltada o elige Pasar si no puedes jugar. Los espacios delineados indican qué valores puede recibir cada palo. La mesa muestra de quién es el turno, la última jugada y las cartas que le quedan a cada jugador.",
       "tutorial_strings": {
         "Michigan": "Michigan",
         "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins."
@@ -1174,14 +1328,39 @@
         "server_message_2": "not your turn",
         "server_message_3": "illegal card",
         "server_message_4": "you have a playable card",
-        "server_message_5": "bad move"
+        "server_message_5": "bad move",
+        "seat": "Jugador {seat}",
+        "seat_count": "{player} · Cartas restantes: {count}",
+        "turn": "Turno de {player}",
+        "winner": "{player} gana",
+        "ended": "Partida terminada",
+        "waiting": "Esperando a los jugadores",
+        "empty_win": "El ganador se quedó sin cartas.",
+        "history": "Historial de jugadas",
+        "blocked": "No puedes jugar ninguna carta.",
+        "open_seven": "Juega un 7 resaltado.",
+        "play_highlight": "Juega una carta resaltada.",
+        "goal": "Gana quien se quede primero sin cartas.",
+        "pass": "Pasar",
+        "pass_move": "Pasa tu turno",
+        "played": "{player} jugó {card}",
+        "passed": "{player} pasó",
+        "opens_with_seven": "Cada palo empieza con un 7.",
+        "card": "{rank} de {suit}",
+        "play_card": "Juega {card}",
+        "next_rank": "Espacio libre para {card}",
+        "hand": "Tu mano · {count}",
+        "clubs": "tréboles",
+        "diamonds": "diamantes",
+        "hearts": "corazones",
+        "spades": "picas"
       }
     },
     "fr": {
       "display_name": "Michigan",
       "short_description": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-      "game_logic_rules": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-      "game_ui_rules": "Play a highlighted legal card from your hand. The center rows show the ranks already built for each suit; pass only when no card is playable.",
+      "game_logic_rules": "Dans cette variante du jeu des Sept pour 2 à 8 joueurs, toutes les cartes sont distribuées. Le détenteur du 7♣ joue en premier et peut poser n’importe quel 7 de sa main. Chaque couleur débute avec son 7. Ensuite, ajoutez la carte immédiatement inférieure ou supérieure de cette couleur. L’as est la carte la plus basse. Jouez une carte par tour et passez seulement si vous ne pouvez pas jouer. Le premier à vider sa main gagne.",
+      "game_ui_rules": "Jouez une carte surlignée ou choisissez Passer si vous ne pouvez pas jouer. Les cases bordées indiquent les prochains rangs possibles pour chaque couleur. La table affiche le joueur actif, le dernier coup et le nombre de cartes restant à chacun.",
       "tutorial_strings": {
         "Michigan": "Michigan",
         "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins."
@@ -1192,14 +1371,39 @@
         "server_message_2": "not your turn",
         "server_message_3": "illegal card",
         "server_message_4": "you have a playable card",
-        "server_message_5": "bad move"
+        "server_message_5": "bad move",
+        "seat": "Joueur {seat}",
+        "seat_count": "{player} · Cartes restantes : {count}",
+        "turn": "Au tour de {player}",
+        "winner": "{player} gagne",
+        "ended": "Partie terminée",
+        "waiting": "En attente des joueurs",
+        "empty_win": "Le gagnant a vidé sa main.",
+        "history": "Historique des coups",
+        "blocked": "Aucune carte jouable.",
+        "open_seven": "Jouez un 7 surligné.",
+        "play_highlight": "Jouez une carte surlignée.",
+        "goal": "Le premier à vider sa main gagne.",
+        "pass": "Passer",
+        "pass_move": "Passez votre tour",
+        "played": "{player} a joué {card}",
+        "passed": "{player} a passé",
+        "opens_with_seven": "Chaque couleur commence par un 7.",
+        "card": "{rank} de {suit}",
+        "play_card": "Jouer {card}",
+        "next_rank": "Place libre pour {card}",
+        "hand": "Votre main · {count}",
+        "clubs": "trèfle",
+        "diamonds": "carreau",
+        "hearts": "cœur",
+        "spades": "pique"
       }
     },
     "de": {
       "display_name": "Michigan",
       "short_description": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-      "game_logic_rules": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-      "game_ui_rules": "Play a highlighted legal card from your hand. The center rows show the ranks already built for each suit; pass only when no card is playable.",
+      "game_logic_rules": "Bei dieser Siebener-Variante für 2 bis 8 Spieler werden alle Karten ausgeteilt. Wer die 7♣ hat, beginnt und darf eine beliebige 7 aus der Hand spielen. Jede Farbe beginnt mit ihrer 7. Danach legt man die nächstniedrigere oder nächsthöhere Karte derselben Farbe an. Das Ass ist die niedrigste Karte. Pro Zug spielt man eine Karte. Passen ist nur erlaubt, wenn kein Zug möglich ist. Wer zuerst alle Karten ablegt, gewinnt.",
+      "game_ui_rules": "Spiele eine markierte Karte oder wähle Passen, wenn du keine Karte legen kannst. Umrandete Felder zeigen, welche Karten als Nächstes an jede Farbe passen. Auf dem Tisch siehst du, wer am Zug ist, was zuletzt gespielt wurde und wie viele Karten jeder noch hat.",
       "tutorial_strings": {
         "Michigan": "Michigan",
         "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins."
@@ -1210,14 +1414,39 @@
         "server_message_2": "not your turn",
         "server_message_3": "illegal card",
         "server_message_4": "you have a playable card",
-        "server_message_5": "bad move"
+        "server_message_5": "bad move",
+        "seat": "Spieler {seat}",
+        "seat_count": "{player} · Übrige Karten: {count}",
+        "turn": "{player} ist am Zug",
+        "winner": "{player} gewinnt",
+        "ended": "Partie beendet",
+        "waiting": "Warte auf Mitspieler",
+        "empty_win": "Der Sieger hat alle Karten abgelegt.",
+        "history": "Zugverlauf",
+        "blocked": "Keine spielbare Karte.",
+        "open_seven": "Spiele eine markierte 7.",
+        "play_highlight": "Spiele eine markierte Karte.",
+        "goal": "Wer zuerst keine Karten mehr hat, gewinnt.",
+        "pass": "Passen",
+        "pass_move": "Setze diese Runde aus",
+        "played": "{player} spielte {card}",
+        "passed": "{player} hat gepasst",
+        "opens_with_seven": "Jede Farbe beginnt mit einer 7.",
+        "card": "{suit} {rank}",
+        "play_card": "{card} spielen",
+        "next_rank": "Freier Platz für {card}",
+        "hand": "Deine Hand · {count}",
+        "clubs": "Kreuz",
+        "diamonds": "Karo",
+        "hearts": "Herz",
+        "spades": "Pik"
       }
     },
     "pt": {
       "display_name": "Michigan",
       "short_description": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-      "game_logic_rules": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-      "game_ui_rules": "Play a highlighted legal card from your hand. The center rows show the ranks already built for each suit; pass only when no card is playable.",
+      "game_logic_rules": "Nesta variante de Setes para 2 a 8 jogadores, todas as cartas são distribuídas. Quem tem o 7♣ começa e pode jogar qualquer 7 da sua mão. Cada naipe começa com o seu 7. Em seguida, jogue a carta imediatamente inferior ou superior do mesmo naipe. O ás é a carta mais baixa. Jogue uma carta por vez e passe só se não puder jogar. Ganha quem ficar sem cartas primeiro.",
+      "game_ui_rules": "Jogue uma carta destacada ou escolha Passar se não puder jogar. Os espaços contornados mostram as próximas cartas que cada naipe pode receber. A mesa mostra de quem é a vez, a última jogada e quantas cartas restam a cada jogador.",
       "tutorial_strings": {
         "Michigan": "Michigan",
         "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins."
@@ -1228,14 +1457,39 @@
         "server_message_2": "not your turn",
         "server_message_3": "illegal card",
         "server_message_4": "you have a playable card",
-        "server_message_5": "bad move"
+        "server_message_5": "bad move",
+        "seat": "Jogador {seat}",
+        "seat_count": "{player} · Cartas restantes: {count}",
+        "turn": "Vez de {player}",
+        "winner": "{player} vence",
+        "ended": "Partida encerrada",
+        "waiting": "Aguardando jogadores",
+        "empty_win": "O vencedor ficou sem cartas.",
+        "history": "Histórico de jogadas",
+        "blocked": "Nenhuma carta jogável.",
+        "open_seven": "Jogue um 7 destacado.",
+        "play_highlight": "Jogue uma carta destacada.",
+        "goal": "Vence quem ficar sem cartas primeiro.",
+        "pass": "Passar",
+        "pass_move": "Passe a vez",
+        "played": "{player} jogou {card}",
+        "passed": "{player} passou",
+        "opens_with_seven": "Cada naipe começa com um 7.",
+        "card": "{rank} de {suit}",
+        "play_card": "Jogar {card}",
+        "next_rank": "Espaço livre para {card}",
+        "hand": "Sua mão · {count}",
+        "clubs": "paus",
+        "diamonds": "ouros",
+        "hearts": "copas",
+        "spades": "espadas"
       }
     },
     "zh": {
       "display_name": "密歇根牌",
       "short_description": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-      "game_logic_rules": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-      "game_ui_rules": "Play a highlighted legal card from your hand. The center rows show the ranks already built for each suit; pass only when no card is playable.",
+      "game_logic_rules": "这是适合 2 至 8 人的七接龙变体。发完所有牌。拿到 7♣ 的玩家先出牌，可以打出手中的任意一张 7。每种花色从 7 开始，之后接同花色中紧邻序列下端或上端的牌。A 最小。每回合出一张牌，只有无牌可出时才跳过。先出完手牌的玩家获胜。",
+      "game_ui_rules": "打出高亮的牌，没有可出的牌时选择跳过。带边框的空位表示每种花色接下来可接的点数。牌桌显示当前玩家、上一手动作和各玩家的剩余牌数。",
       "tutorial_strings": {
         "Michigan": "密歇根牌",
         "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins."
@@ -1246,14 +1500,39 @@
         "server_message_2": "not your turn",
         "server_message_3": "illegal card",
         "server_message_4": "you have a playable card",
-        "server_message_5": "bad move"
+        "server_message_5": "bad move",
+        "seat": "玩家 {seat}",
+        "seat_count": "{player} · 剩余 {count} 张牌",
+        "turn": "轮到 {player}",
+        "winner": "{player} 获胜",
+        "ended": "对局结束",
+        "waiting": "等待玩家",
+        "empty_win": "获胜者已出完手牌。",
+        "history": "出牌记录",
+        "blocked": "没有可出的牌。",
+        "open_seven": "打出一张高亮的 7。",
+        "play_highlight": "打出一张高亮的牌。",
+        "goal": "先出完手牌者获胜。",
+        "pass": "跳过",
+        "pass_move": "跳过本回合",
+        "played": "{player} 打出了 {card}",
+        "passed": "{player} 跳过了回合",
+        "opens_with_seven": "每种花色从 7 开始。",
+        "card": "{suit}{rank}",
+        "play_card": "打出 {card}",
+        "next_rank": "{card} 的可用位置",
+        "hand": "你的手牌 · {count}",
+        "clubs": "梅花",
+        "diamonds": "方块",
+        "hearts": "红桃",
+        "spades": "黑桃"
       }
     },
     "hi": {
       "display_name": "मिशिगन",
       "short_description": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-      "game_logic_rules": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-      "game_ui_rules": "Play a highlighted legal card from your hand. The center rows show the ranks already built for each suit; pass only when no card is playable.",
+      "game_logic_rules": "सेवन्स के इस रूप में 2 से 8 खिलाड़ी खेलते हैं और सारे पत्ते बाँटे जाते हैं। जिसके पास 7♣ है, वह पहले खेलता है और अपने हाथ का कोई भी 7 चला सकता है। हर सूट अपने 7 से शुरू होता है। फिर उसी सूट का ठीक अगला छोटा या बड़ा पत्ता जोड़ें। इक्का सबसे छोटा है। हर बारी में एक पत्ता खेलें। बारी तभी छोड़ें जब कोई पत्ता न चल सके। जो पहले अपने सारे पत्ते खेल दे, वह जीतता है।",
+      "game_ui_rules": "चमकता हुआ पत्ता खेलें या कोई पत्ता न चल सके तो पास चुनें। किनारे वाली खाली जगहें दिखाती हैं कि हर सूट में अगला कौन-सा पत्ता लग सकता है। मेज़ पर मौजूदा बारी, पिछली चाल और हर खिलाड़ी के बचे पत्तों की संख्या दिखती है।",
       "tutorial_strings": {
         "Michigan": "मिशिगन",
         "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins."
@@ -1264,14 +1543,39 @@
         "server_message_2": "not your turn",
         "server_message_3": "illegal card",
         "server_message_4": "you have a playable card",
-        "server_message_5": "bad move"
+        "server_message_5": "bad move",
+        "seat": "खिलाड़ी {seat}",
+        "seat_count": "{player} · बचे पत्ते: {count}",
+        "turn": "{player} की बारी",
+        "winner": "{player} की जीत",
+        "ended": "मैच समाप्त",
+        "waiting": "खिलाड़ियों की प्रतीक्षा",
+        "empty_win": "विजेता ने सारे पत्ते खेल दिए।",
+        "history": "चालों का इतिहास",
+        "blocked": "कोई पत्ता नहीं चल सकता।",
+        "open_seven": "चमकता हुआ 7 खेलें।",
+        "play_highlight": "चमकता हुआ पत्ता खेलें।",
+        "goal": "जो पहले सारे पत्ते खेल दे, वह जीतेगा।",
+        "pass": "पास",
+        "pass_move": "अपनी बारी छोड़ें",
+        "played": "{player} ने {card} खेला",
+        "passed": "{player} ने बारी छोड़ी",
+        "opens_with_seven": "हर सूट 7 से शुरू होता है।",
+        "card": "{suit} का {rank}",
+        "play_card": "{card} खेलें",
+        "next_rank": "{card} के लिए खाली जगह",
+        "hand": "आपके पत्ते · {count}",
+        "clubs": "चिड़ी",
+        "diamonds": "ईंट",
+        "hearts": "पान",
+        "spades": "हुकुम"
       }
     },
     "ar": {
       "display_name": "ميشيغان",
       "short_description": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-      "game_logic_rules": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.",
-      "game_ui_rules": "Play a highlighted legal card from your hand. The center rows show the ranks already built for each suit; pass only when no card is playable.",
+      "game_logic_rules": "في هذه النسخة من لعبة السبعات، يلعب من لاعبين إلى ثمانية وتُوزّع كل البطاقات. يبدأ حامل 7♣ ويجوز له لعب أي سبعة في يده. تبدأ كل مجموعة ببطاقة 7، ثم تضاف البطاقة التي تلي طرف التسلسل أو تسبقه مباشرة من المجموعة نفسها. الآس هو الأدنى. العب بطاقة واحدة في دورك ولا تتخطّه إلا إذا تعذّر اللعب. يفوز أول من يلعب كل بطاقاته.",
+      "game_ui_rules": "العب بطاقة مميزة أو اختر تمرير إذا تعذّر اللعب. توضح الخانات المحددة الرتب التي يمكن إضافتها إلى كل مجموعة. تعرض الطاولة صاحب الدور والحركة الأخيرة وعدد البطاقات المتبقية لكل لاعب.",
       "tutorial_strings": {
         "Michigan": "ميشيغان",
         "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins.": "Build four suit sequences outward from 7. On your turn, play a card one rank above or below its suit sequence; if you cannot play, pass. First to empty their hand wins."
@@ -1282,7 +1586,32 @@
         "server_message_2": "not your turn",
         "server_message_3": "illegal card",
         "server_message_4": "you have a playable card",
-        "server_message_5": "bad move"
+        "server_message_5": "bad move",
+        "seat": "اللاعب {seat}",
+        "seat_count": "{player} · البطاقات المتبقية: {count}",
+        "turn": "دور {player}",
+        "winner": "فاز {player}",
+        "ended": "انتهت المباراة",
+        "waiting": "بانتظار اللاعبين",
+        "empty_win": "لعب الفائز كل بطاقاته.",
+        "history": "سجل الحركات",
+        "blocked": "لا توجد بطاقات قابلة للعب.",
+        "open_seven": "العب بطاقة 7 مميزة.",
+        "play_highlight": "العب بطاقة مميزة.",
+        "goal": "يفوز أول من يلعب كل بطاقاته.",
+        "pass": "تمرير",
+        "pass_move": "تخطّ دورك",
+        "played": "لعب {player} بطاقة {card}",
+        "passed": "تخطّى {player} دوره",
+        "opens_with_seven": "تبدأ كل مجموعة ببطاقة 7.",
+        "card": "{rank} من {suit}",
+        "play_card": "العب {card}",
+        "next_rank": "خانة متاحة لبطاقة {card}",
+        "hand": "بطاقاتك · {count}",
+        "clubs": "السباتي",
+        "diamonds": "الديناري",
+        "hearts": "الكبة",
+        "spades": "البستوني"
       }
     }
   }
