@@ -113,6 +113,7 @@ match winner.
 | Crazy Eights | 5 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
 | Dominion: Prosperity | 7 | `66859bb0-89fa-408f-aed3-3aab01eacb6a` |
 | Blackjack | 5 | `a51c6c5b-30f4-46b4-b061-0621ff598588` |
+| Sergeant Major | 6, 7 | `1659e2f4-64da-4001-b57d-83f38ae1f909` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -130,6 +131,8 @@ Serialize JSON with two-space indentation and unescaped Unicode.
 For the Go, Snakes and Ladders, and Cee-lo patches, sort JSON object keys.
 When present, `rules.json` and `tutorial.json` are the authoring package's
 `rules` and `tutorial` fields.
+For the Sergeant Major patches, sort JSON object keys and extract the rules and UI
+instructions as plain text. The complete current source is [Sergeant Major](../declarative/sergeant_major.json).
 For the Aurora Stations v5 patch, sort object keys in the extracted board JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with

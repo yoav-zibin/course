@@ -1,10 +1,10 @@
-"""Apply portable artwork/layout to Jiayi's ten packages without changing rules."""
+"""Apply portable artwork/layout to Jiayi's nine packages without changing rules."""
 import json
 import base64
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-KINDS=('nim_single_heap','conquian','big_two','catch_the_ten','court_piece','sergeant_major','pedro','mille_bornes','snap','slapjack')
+KINDS=('nim_single_heap','conquian','big_two','catch_the_ten','court_piece','pedro','mille_bornes','snap','slapjack')
 
 def svg(body,w=480,h=700):
  return {'media_type':'image/svg+xml','width':w,'height':h,'uri':'data:image/svg+xml;base64,'+base64.b64encode(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>'.encode()).decode()}

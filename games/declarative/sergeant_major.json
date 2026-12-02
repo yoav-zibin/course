@@ -14,188 +14,140 @@
   "allows_join_mid_match": false,
   "server_code": "const bridge = \"sergeant-major\" === \"call-bridge\";\nconst rank = card => card % 13;\nconst suit = card => Math.floor(card / 13);\nconst seatCount = bridge ? 4 : 3;\nconst handSize = bridge ? 13 : 16;\nfunction legal(s) {\n  const hand = s.hands[s.seat];\n  if (!s.trick.length) return hand;\n  const follow = hand.filter(c=>suit(c)===suit(s.trick[0].card));\n  if(follow.length)return follow;\n  if(!bridge)return hand;\n  const spades=hand.filter(c=>suit(c)===3);\n  const high=Math.max(-1,...s.trick.filter(x=>suit(x.card)===3).map(x=>rank(x.card)));\n  const beating=spades.filter(c=>rank(c)>high);\n  return beating.length?beating:hand;\n}\nconst game={\n newMatch(ctx){\n  const deck=Array.from({length:52},(_,i)=>i);\n  for(let i=51;i>0;i--){\n      const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n  const hands=ctx.players.map((_,i)=>deck.slice(i*handSize,(i+1)*handSize));\n  return {state:{hands,kitty:deck.slice(seatCount*handSize),seat:0,trump:bridge?3:-1,bids:bridge?[-1,-1,-1,-1]:[8,5,3],scores:ctx.players.map(()=>0),trick:[],winners:[]},turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const invalid=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  if(!m||Object.keys(m).length!==1||s.winners.length||id!==ctx.players[s.seat].id)invalid();\n  const next={...s,seat:(s.seat+1)%seatCount};\n  if(bridge&&s.bids[s.seat]<0){\n   if(!Number.isInteger(m.bid)||m.bid<2||m.bid>8)invalid();\n   next.bids=[...s.bids];next.bids[s.seat]=m.bid;\n   return {state:next,turn:[ctx.players[next.seat].id]};\n  }\n  if(!bridge&&s.trump<0){\n   if(!Number.isInteger(m.trump)||m.trump<0||m.trump>3)invalid();\n   next.trump=m.trump;\n   next.kitty=[];\n   next.hands=s.hands.map((hand,i)=>i===0?[...hand,...s.kitty]:hand);\n   next.seat=0;\n   return {state:next,turn:[id]};\n  }\n  if(!bridge&&s.hands[0].length>handSize){\n   if(!s.hands[0].includes(m.discard))invalid();\n   next.hands=s.hands.map((hand,i)=>i===0?hand.filter(c=>c!==m.discard):hand);\n   next.seat=next.hands[0].length===handSize?1:0;\n   return {state:next,turn:[ctx.players[next.seat].id]};\n  }\n  if(!legal(s).includes(m.card))invalid();\n  next.hands=s.hands.map((hand,i)=>i===s.seat?hand.filter(c=>c!==m.card):hand);\n  delete next.lastTrick;\n  next.trick=[...s.trick,{seat:s.seat,card:m.card}];\n  if(next.trick.length===seatCount){\n   const lead=suit(next.trick[0].card);\n   const strength=c=>rank(c)+(suit(c)===s.trump?26:suit(c)===lead?13:0);\n   next.seat=next.trick.reduce((a,b)=>strength(b.card)>strength(a.card)?b:a).seat;\n   next.lastTrick=next.trick;\n   next.trick=[];\n   next.scores=[...s.scores];next.scores[next.seat]++;\n   if(next.hands.every(h=>!h.length)){\n    const totals=next.scores.map((tricks,i)=>bridge?\n      (tricks>=s.bids[i]?10*s.bids[i]+tricks-s.bids[i]:-10*s.bids[i]):tricks-s.bids[i]);\n    next.winners=totals.flatMap((score,i)=>score===Math.max(...totals)?[i]:[]);\n   }\n  }\n  if(!next.winners.length)return {state:next,turn:[ctx.players[next.seat].id]};\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const eligible=humans.filter(p=>next.winners.includes(ctx.players.indexOf(p)));\n  const paid=eligible.length?eligible:humans;\n  return {state:next,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n },\n viewFor(s,id,ctx){\n  const {hands,kitty,...visible}=s;\n  const i=ctx.players.findIndex(p=>p.id===id);\n  return {...visible,hand:hands[i]??[],legal:i===s.seat&&!s.winners.length&&(bridge||s.trump>=0)?legal(s):[],discarding:!bridge&&hands[0].length>handSize};\n },\n computerMove(s){\n  if(bridge&&s.bids[s.seat]<0)return {bid:Math.max(2,Math.min(8,s.hands[s.seat].filter(c=>rank(c)>=10).length))};\n  if(!bridge&&s.trump<0)return {trump:suit(s.hands[0][0])};\n  if(!bridge&&s.hands[0].length>handSize)return {discard:s.hands[0][0]};\n  return {card:legal(s)[0]};\n },\n randomMove(s,id,ctx){\n  if((bridge&&s.bids[s.seat]<0)||(!bridge&&(s.trump<0||s.hands[0].length>handSize)))return this.computerMove(s);\n  const cards=legal(s);return {card:cards[Math.floor(ctx.random()*cards.length)]};\n }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 480,
-      "height": 700,
-      "camera_enabled": false
+    "assets": {
+      "table_art": {
+        "height": 700,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iNzAwIiB2aWV3Qm94PSIwIDAgNDgwIDcwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDI9Ii44IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE3M2Y0MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA5MWYyOSIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJmZWx0Ij48c3RvcCBzdG9wLWNvbG9yPSIjMjg2MzViIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTc0NDNmIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSI3MDAiIHJ4PSIyNiIgZmlsbD0idXJsKCNiZykiLz48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSI0NjAiIGhlaWdodD0iNjgwIiByeD0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I5ZDVjMCIgc3Ryb2tlLW9wYWNpdHk9Ii4xNCIvPjxwYXRoIGQ9Ik0yMCA1MUg0NjAiIHN0cm9rZT0iI2Q5YzI5MCIgc3Ryb2tlLW9wYWNpdHk9Ii4yOCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMzQpIHNjYWxlKDEgLjY4KSI+PGVsbGlwc2UgY3g9IjI0MCIgY3k9IjMwMCIgcng9IjIxNCIgcnk9IjExNSIgZmlsbD0iIzA2MWQyMiIgb3BhY2l0eT0iLjQiLz48ZWxsaXBzZSBjeD0iMjQwIiBjeT0iMjg5IiByeD0iMjExIiByeT0iMTEyIiBmaWxsPSJ1cmwoI2ZlbHQpIiBzdHJva2U9IiNiN2I0OGEiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSIyNDAiIGN5PSIyODkiIHJ4PSIxOTkiIHJ5PSIxMDEiIGZpbGw9IiMyMDUxNDkiIGZpbGwtb3BhY2l0eT0iLjEyIiBzdHJva2U9IiNjOWQ5YjkiIHN0cm9rZS1vcGFjaXR5PSIuMTUiLz48L2c+PHJlY3QgeD0iMTAiIHk9IjMzMCIgd2lkdGg9IjQ2MCIgaGVpZ2h0PSIzNTUiIHJ4PSIxOCIgZmlsbD0iIzA2MWIyNCIgZmlsbC1vcGFjaXR5PSIuNTYiIHN0cm9rZT0iI2IwY2NjMCIgc3Ryb2tlLW9wYWNpdHk9Ii4xMiIvPjwvc3ZnPg==",
+        "width": 480
+      },
+      "seat_active": {
+        "height": 44,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzQiIGhlaWdodD0iNDQiIHZpZXdCb3g9IjAgMCAxMzQgNDQiPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIxMzIiIGhlaWdodD0iMzkiIHJ4PSIxMyIgZmlsbD0iIzA0MTkxZSIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjEzMiIgaGVpZ2h0PSIzOSIgcng9IjEzIiBmaWxsPSIjMzQ1ZDUwIiBzdHJva2U9IiNkOGJkNzciIHN0cm9rZS1vcGFjaXR5PSIuOCIvPjwvc3ZnPg==",
+        "width": 134
+      },
+      "seat_idle": {
+        "height": 44,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzQiIGhlaWdodD0iNDQiIHZpZXdCb3g9IjAgMCAxMzQgNDQiPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIxMzIiIGhlaWdodD0iMzkiIHJ4PSIxMyIgZmlsbD0iIzA0MTkxZSIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjEzMiIgaGVpZ2h0PSIzOSIgcng9IjEzIiBmaWxsPSIjMTMzNjNiIiBzdHJva2U9IiMzMzU0NTYiIHN0cm9rZS1vcGFjaXR5PSIuOCIvPjwvc3ZnPg==",
+        "width": 134
+      },
+      "card_back": {
+        "height": 144,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQ0IiB2aWV3Qm94PSIwIDAgMTAwIDE0NCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijk0IiBoZWlnaHQ9IjEzNCIgcng9IjEwIiBmaWxsPSIjZThlOWRjIi8+PHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9Ijg0IiBoZWlnaHQ9IjEyNCIgcng9IjciIGZpbGw9IiMyMTU2NWIiLz48cGF0aCBkPSJNNDggMzBsMjUgMzgtMjUgMzgtMjUtMzh6TTQ4IDQ1bDE1IDIzLTE1IDIzLTE1LTIzeiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGJjYTkzIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTYgMTZoNjR2MTA0SDE2eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGJjYTkzIiBzdHJva2Utb3BhY2l0eT0iLjM1Ii8+PC9zdmc+",
+        "width": 100
+      }
     },
     "boards": [
       {
+        "color": "#0c2630",
+        "height": 700,
         "id": "surface",
         "kind": "free",
-        "x": 0,
-        "y": 0,
+        "line_color": "#0c2630",
         "width": 480,
-        "height": 700,
-        "color": "#0c2630",
-        "line_color": "#0c2630"
+        "x": 0,
+        "y": 0
       }
     ],
+    "format": "buildplay-ui",
+    "motion": {
+      "easing": "ease-out",
+      "move_ms": 180
+    },
     "piece_types": {
       "table_art": {
-        "shape": "image",
+        "action_outline": "none",
         "asset": "table_art",
-        "width": 480,
-        "height": 700,
-        "text_color": "#fffbec",
         "font_size": 20,
-        "action_outline": "none"
+        "height": 700,
+        "shape": "image",
+        "text_color": "#fffbec",
+        "width": 480
       },
       "seat_active": {
-        "shape": "image",
+        "action_outline": "none",
         "asset": "seat_active",
-        "width": 134,
-        "height": 44,
-        "text_color": "#fffbec",
         "font_size": 20,
-        "action_outline": "none"
+        "height": 60,
+        "shape": "image",
+        "text_color": "#fffbec",
+        "width": 140
       },
       "seat_idle": {
-        "shape": "image",
+        "action_outline": "none",
         "asset": "seat_idle",
-        "width": 134,
-        "height": 44,
-        "text_color": "#fffbec",
         "font_size": 20,
-        "action_outline": "none"
-      },
-      "primary_button": {
+        "height": 60,
         "shape": "image",
-        "asset": "primary_button",
-        "width": 340,
-        "height": 66,
         "text_color": "#fffbec",
-        "font_size": 20,
-        "action_outline": "none"
-      },
-      "gold_button": {
-        "shape": "image",
-        "asset": "gold_button",
-        "width": 340,
-        "height": 66,
-        "text_color": "#163d3c",
-        "font_size": 20,
-        "action_outline": "none"
-      },
-      "take_button": {
-        "shape": "image",
-        "asset": "take_button",
-        "width": 130,
-        "height": 52,
-        "text_color": "#fffbec",
-        "font_size": 20,
-        "action_outline": "none"
-      },
-      "result_panel": {
-        "shape": "image",
-        "asset": "result_panel",
-        "width": 370,
-        "height": 115,
-        "text_color": "#fffbec",
-        "font_size": 20,
-        "action_outline": "none"
-      },
-      "gem": {
-        "shape": "image",
-        "asset": "gem",
-        "width": 65,
-        "height": 54,
-        "text_color": "#fffbec",
-        "font_size": 20,
-        "action_outline": "none"
-      },
-      "hand_card": {
-        "shape": "card",
-        "width": 57,
-        "height": 83
+        "width": 140
       },
       "table_card": {
-        "shape": "card",
-        "width": 75,
-        "height": 108
+        "height": 84,
+        "shape": "image",
+        "width": 58
       },
-      "large_card": {
-        "shape": "card",
-        "width": 100,
-        "height": 144
+      "black_card": {
+        "shape": "rect",
+        "width": 76,
+        "height": 68,
+        "color": "#fff9e9",
+        "border_color": "#d9bf80",
+        "text_color": "#173843",
+        "font_size": 30
       },
-      "pile": {
-        "shape": "card_pile",
-        "width": 75,
-        "height": 108
-      }
-    },
-    "assets": {
-      "table_art": {
-        "media_type": "image/svg+xml",
-        "width": 480,
-        "height": 700,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iNzAwIiB2aWV3Qm94PSIwIDAgNDgwIDcwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDI9Ii44IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzE3M2Y0MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA5MWYyOSIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJmZWx0Ij48c3RvcCBzdG9wLWNvbG9yPSIjMjg2MzViIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTc0NDNmIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSI3MDAiIHJ4PSIyNiIgZmlsbD0idXJsKCNiZykiLz48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSI0NjAiIGhlaWdodD0iNjgwIiByeD0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I5ZDVjMCIgc3Ryb2tlLW9wYWNpdHk9Ii4xNCIvPjxwYXRoIGQ9Ik0yNiA2N0g0NTQiIHN0cm9rZT0iI2Q5YzI5MCIgc3Ryb2tlLW9wYWNpdHk9Ii4yOCIvPjxlbGxpcHNlIGN4PSIyNDAiIGN5PSIzMDAiIHJ4PSIyMTQiIHJ5PSIxMTUiIGZpbGw9IiMwNjFkMjIiIG9wYWNpdHk9Ii40Ii8+PGVsbGlwc2UgY3g9IjI0MCIgY3k9IjI4OSIgcng9IjIxMSIgcnk9IjExMiIgZmlsbD0idXJsKCNmZWx0KSIgc3Ryb2tlPSIjYjdiNDhhIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iMjQwIiBjeT0iMjg5IiByeD0iMTk5IiByeT0iMTAxIiBmaWxsPSIjMjA1MTQ5IiBmaWxsLW9wYWNpdHk9Ii4xMiIgc3Ryb2tlPSIjYzlkOWI5IiBzdHJva2Utb3BhY2l0eT0iLjE1Ii8+PHJlY3QgeD0iMjAiIHk9IjQ0MiIgd2lkdGg9IjQ0MCIgaGVpZ2h0PSIyMzEiIHJ4PSIxOCIgZmlsbD0iIzA2MWIyNCIgZmlsbC1vcGFjaXR5PSIuNTYiIHN0cm9rZT0iI2IwY2NjMCIgc3Ryb2tlLW9wYWNpdHk9Ii4xMiIvPjxwYXRoIGQ9Ik00MCA0NzRINDQwIiBzdHJva2U9IiNhNWM1YmEiIHN0cm9rZS1vcGFjaXR5PSIuMTYiLz48cGF0aCBkPSJNMjE5IDM2OWwyMS0xMiAyMSAxMi0yMSAxMnoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q0YzA4YiIgc3Ryb2tlLW9wYWNpdHk9Ii4zNSIvPjwvc3ZnPg=="
-      },
-      "seat_active": {
-        "media_type": "image/svg+xml",
-        "width": 134,
-        "height": 44,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzQiIGhlaWdodD0iNDQiIHZpZXdCb3g9IjAgMCAxMzQgNDQiPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIxMzIiIGhlaWdodD0iMzkiIHJ4PSIxMyIgZmlsbD0iIzA0MTkxZSIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjEzMiIgaGVpZ2h0PSIzOSIgcng9IjEzIiBmaWxsPSIjMzQ1ZDUwIiBzdHJva2U9IiNkOGJkNzciIHN0cm9rZS1vcGFjaXR5PSIuOCIvPjwvc3ZnPg=="
-      },
-      "seat_idle": {
-        "media_type": "image/svg+xml",
-        "width": 134,
-        "height": 44,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzQiIGhlaWdodD0iNDQiIHZpZXdCb3g9IjAgMCAxMzQgNDQiPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIxMzIiIGhlaWdodD0iMzkiIHJ4PSIxMyIgZmlsbD0iIzA0MTkxZSIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjEzMiIgaGVpZ2h0PSIzOSIgcng9IjEzIiBmaWxsPSIjMTMzNjNiIiBzdHJva2U9IiMzMzU0NTYiIHN0cm9rZS1vcGFjaXR5PSIuOCIvPjwvc3ZnPg=="
-      },
-      "primary_button": {
-        "media_type": "image/svg+xml",
-        "width": 340,
-        "height": 66,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNDAiIGhlaWdodD0iNjYiIHZpZXdCb3g9IjAgMCAzNDAgNjYiPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIzMzgiIGhlaWdodD0iNjEiIHJ4PSIxMyIgZmlsbD0iIzA0MTkxZSIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjMzOCIgaGVpZ2h0PSI2MSIgcng9IjEzIiBmaWxsPSIjMzE3NTYyIiBzdHJva2U9IiM3NGI2OTUiIHN0cm9rZS1vcGFjaXR5PSIuOCIvPjwvc3ZnPg=="
-      },
-      "gold_button": {
-        "media_type": "image/svg+xml",
-        "width": 340,
-        "height": 66,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNDAiIGhlaWdodD0iNjYiIHZpZXdCb3g9IjAgMCAzNDAgNjYiPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIzMzgiIGhlaWdodD0iNjEiIHJ4PSIxMyIgZmlsbD0iIzA0MTkxZSIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjMzOCIgaGVpZ2h0PSI2MSIgcng9IjEzIiBmaWxsPSIjZDdiYzc3IiBzdHJva2U9IiNmNGRlYTQiIHN0cm9rZS1vcGFjaXR5PSIuOCIvPjwvc3ZnPg=="
-      },
-      "take_button": {
-        "media_type": "image/svg+xml",
-        "width": 130,
-        "height": 52,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzAiIGhlaWdodD0iNTIiIHZpZXdCb3g9IjAgMCAxMzAgNTIiPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIxMjgiIGhlaWdodD0iNDciIHJ4PSIxMyIgZmlsbD0iIzA0MTkxZSIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjEyOCIgaGVpZ2h0PSI0NyIgcng9IjEzIiBmaWxsPSIjMzE1OTU0IiBzdHJva2U9IiM3OGI1YTAiIHN0cm9rZS1vcGFjaXR5PSIuOCIvPjwvc3ZnPg=="
-      },
-      "result_panel": {
-        "media_type": "image/svg+xml",
-        "width": 370,
-        "height": 115,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNzAiIGhlaWdodD0iMTE1IiB2aWV3Qm94PSIwIDAgMzcwIDExNSI+PHJlY3QgeD0iMSIgeT0iNCIgd2lkdGg9IjM2OCIgaGVpZ2h0PSIxMTAiIHJ4PSIxMyIgZmlsbD0iIzA0MTkxZSIgb3BhY2l0eT0iLjI4Ii8+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM2OCIgaGVpZ2h0PSIxMTAiIHJ4PSIxMyIgZmlsbD0iIzE3M2UzZSIgc3Ryb2tlPSIjYzliMTZkIiBzdHJva2Utb3BhY2l0eT0iLjgiLz48L3N2Zz4="
-      },
-      "gem": {
-        "media_type": "image/svg+xml",
-        "width": 70,
-        "height": 58,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MCIgaGVpZ2h0PSI1OCIgdmlld0JveD0iMCAwIDcwIDU4Ij48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImciIGN4PSIuMyIgY3k9Ii4yIj48c3RvcCBzdG9wLWNvbG9yPSIjZTRmZmRmIi8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNhOGUwYmMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzYzg4N2MiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48ZWxsaXBzZSBjeD0iMzUiIGN5PSI0MyIgcng9IjI3IiByeT0iMTAiIGZpbGw9IiMwMzFmMjgiIG9wYWNpdHk9Ii4yOCIvPjxlbGxpcHNlIGN4PSIzNCIgY3k9IjI5IiByeD0iMjciIHJ5PSIyNCIgZmlsbD0idXJsKCNnKSIgc3Ryb2tlPSIjZTVmZmQ5IiBzdHJva2Utb3BhY2l0eT0iLjciLz48ZWxsaXBzZSBjeD0iMjUiIGN5PSIxNyIgcng9IjExIiByeT0iNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjUiLz48L3N2Zz4="
+      "red_card": {
+        "shape": "rect",
+        "width": 76,
+        "height": 68,
+        "color": "#fff9e9",
+        "border_color": "#d9bf80",
+        "text_color": "#a62342",
+        "font_size": 30
       }
     },
     "strings": {
       "title": "Sergeant Major",
-      "cards": "Cards: {cards}",
-      "pile": "Pile: {cards}",
       "turn": "Player {name}'s turn",
       "winners": "{names} wins",
-      "server_illegal": "Choose a legal move on your turn.",
       "polish_hand": "YOUR HAND",
-      "polish_table": "TABLE",
-      "polish_finished": "ROUND COMPLETE"
+      "polish_finished": "ROUND COMPLETE",
+      "server_illegal": "Choose a legal move on your turn.",
+      "clubs": "Clubs",
+      "diamonds": "Diamonds",
+      "hearts": "Hearts",
+      "spades": "Spades",
+      "card_name": "{rank} · {suit}",
+      "tallies": "Tricks won / target",
+      "trump": "Trump {suit}",
+      "choose": "Choose trump",
+      "choose_hint": "Tap the suit you want as trump.",
+      "dealer_chooses": "The dealer is choosing trump.",
+      "kitty": "Kitty pickup",
+      "discard": "Tap a card to discard · {count} left",
+      "dealer_discards": "The dealer is discarding.",
+      "trick": "Trick {number} / 16",
+      "took": "{name} took the trick",
+      "waiting": "Waiting for {name} to play.",
+      "lead": "Lead any card.",
+      "follow": "Follow {suit} · tap a lit card.",
+      "free": "Void in the led suit · play any card.",
+      "draw": "Draw",
+      "net_heading": "Final score · tricks minus target"
     },
-    "ui_code": "const KIND = \"sergeant_major\";\nconst SOURCE_STRINGS = {\"title\": \"Sergeant Major\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\"};\nconst baseGameUI = {\n  reduce(message, previous) {\n    const match = message.type === \"ui_event\" ? message.state_changed : message;\n    const v = match.view || match.state;\n    const over = match.status === \"over\";\n    const actor = match.acting_for_player_index;\n    const active = !over && !match.replay && Number.isInteger(actor) &&\n      match.turn_of_player_indices?.includes(actor);\n    const click = message.event?.type === \"tap\" ? message.event.id : null;\n    const strings = { ...SOURCE_STRINGS, ...match.strings };\n    const t = (key, values = {}) => (strings[key] || key)\n      .replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name] ?? \"\"));\n    const who = seat => match.players?.[seat]?.name || String(seat + 1);\n    const suits = [\"♣\", \"♦\", \"♥\", \"♠\"];\n    const faces = [\"25\",\"50\",\"75\",\"100\",\"200\",\"⛽\",\"🛞\",\"💥\",\"🛑\",\"🚧\",\"🛢\",\"🔧\",\"🚑\",\"🟢\",\"🏁\",\"🛡⛽\",\"🛡🛞\",\"🛡💥\",\"🛡🚦\"];\n    const face = c => KIND === \"mille_bornes\" ? faces[c] :\n      c >= 104 ? \"🃏\" : [\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"J\",\"Q\",\"K\",\"A\"][c % 13] +\n      suits[Math.floor((c % 52) / 13)];\n    const scene = { labels: [], pieces: [], controls: [] };\n    const moves = new Map();\n    const label = (id,text,y,size = 19) => scene.labels.push({id,text,x:20,y,font_size:size});\n    const button = (id,text,move) => {\n      if (!active) return;\n      scene.controls.push({id,kind:\"button\",label:String(text)});\n      moves.set(id,move);\n    };\n    const winners = v.winners || [];\n    label(\"status\", over ? winners.length ? t(\"winners\",{names:winners.map(who).join(\", \")}) :\n      (strings.tie || \"Game over\") : t(\"turn\",{name:who(v.seat)}), 15, 24);\n    const scores = v.totals || v.miles || v.scores || v.counts;\n    if (scores) label(\"scores\",t(\"cards\",{cards:scores.join(\" · \")}),50);\n    const table = v.table || v.trick?.map(play => play.card) || [];\n    const publicCards = KIND === \"catch_the_ten\" ? [v.up,...table] :\n      KIND === \"conquian\" && v.top >= 0 ? [v.top] : table;\n    const trump = v.trump >= 0 ? suits[v.trump] + \"  \" : \"\";\n    label(\"table\",t(\"pile\",{cards:trump + publicCards.map(face).join(\" \")}),78);\n    let picked = previous?.moveCount === match.move_count && previous?.actor === actor\n      ? previous.picked || [] : [];\n    const hand = v.hand || [];\n    if (KIND === \"big_two\" && active && /^hand_\\d+$/.test(click || \"\")) {\n      const card = Number(click.slice(5));\n      if (hand.includes(card)) {\n        if (picked.includes(card)) picked = picked.filter(value => value !== card);\n        else if (picked.length < 5) picked = [...picked,card];\n      }\n    }\n    const direct = v.discarding ? hand : v.legal || [];\n    hand.forEach((card, i) => {\n      const directMove = active && direct.includes(card);\n      const id = KIND === \"big_two\" ? \"hand_\" + card : \"hand_\" + i;\n      scene.pieces.push({\n        id,type:\"card\",board:\"hand\",text:face(card),\n        position:{x:32+(i%8)*64,y:39+Math.floor(i/8)*80},\n        actions:active && (KIND === \"big_two\" || directMove) ? [\"tap\"] : [],\n        selected:picked.includes(card)\n      });\n      if (directMove) moves.set(id,v.discarding ? {discard:card} : {card});\n    });\n    if (KIND === \"big_two\") {\n      if (picked.length) button(\"play\",t(\"playSelected\"),{cards:picked});\n      if (table.length) button(\"pass\",t(\"pass\"),{pass:true});\n    }\n    if (KIND === \"pedro\" && v.phase === 0) {\n      for (let bid = Math.max(7,v.bid+1); bid <= 14; bid++) button(\"bid_\"+bid,t(\"bid\",{number:bid}),{bid});\n      if (v.bid || v.bids < 3) button(\"pass\",t(\"pass\"),{pass:true});\n    }\n    if ((v.trump < 0 && [\"court_piece\",\"sergeant_major\"].includes(KIND)) ||\n        (KIND === \"pedro\" && v.phase === 1)) {\n      suits.forEach((symbol,trump) => button(\"trump_\"+trump,symbol,{trump}));\n    }\n    if (KIND === \"sergeant_major\" && v.bids[v.seat] < 0) {\n      for (let bid=2; bid<=8; bid++) button(\"bid_\"+bid,bid,{bid});\n    }\n    (v.choices || []).forEach((move,index) => {\n      let caption;\n      if (KIND === \"conquian\") {\n        caption = move.pass ? t(\"pass\") : move.draw !== undefined ? t(move.draw ? \"take\" : \"stock\") :\n          move.cards ? t(\"meld\",{cards:move.cards.map(face).join(\" \")}) :\n          move.discard !== undefined ? t(\"discard\",{card:face(move.discard)}) :\n          move.close !== undefined ? t(\"close\",{card:face(move.close)}) :\n          t(\"append\",{card:face(move.append ? move.append[1] : v.top),number:(move.append ? move.append[0] : move.extend)+1});\n      } else {\n        caption = move.draw ? t(\"stock\") :\n          move.attack ? face(hand[move.attack[0]])+\" → \"+who(move.attack[1]) :\n          move.discard !== undefined ? t(\"discard\",{card:face(hand[move.discard])}) : face(hand[move.play]);\n      }\n      button(\"choice_\"+index,caption,move);\n    });\n    const result = {scene,local_state:{moveCount:match.move_count,actor,picked}};\n    if (moves.has(click)) result.make_move = moves.get(click);\n    return result;\n  }\n};\n\nconst POLISH_KIND=\"sergeant_major\";\nconst POLISH_TITLE=\"Sergeant Major\";\nconst POLISH_STRINGS={\"polish_hand\": \"YOUR HAND\", \"polish_table\": \"TABLE\", \"polish_finished\": \"ROUND COMPLETE\"};\n\n// JIAYI_POLISH_BEGIN\nconst gameUI = {\n reduce(message, previous) {\n  const result=baseGameUI.reduce(message,previous), m=message.type==='ui_event'?message.state_changed:message;\n  const v=m.view||m.state||{}, old=result.scene, strings={...SOURCE_STRINGS,...m.strings};\n  const kind=POLISH_KIND, nim=kind==='nim_single_heap', snap=kind==='snap'||kind==='slapjack';\n  const scene={pieces:[],labels:[],controls:old.controls||[],targets:old.targets||[],paths:old.paths||[]};\n  const add=(id,type,x,y,extra={})=>scene.pieces.push({id,type,board:'surface',position:{x,y},actions:[],...extra});\n  const label=(id,text,x,y,size=17,color='#f4f2dd')=>scene.labels.push({id,text:String(text),x,y,font_size:size,color});\n  const text=k=>strings[k]||POLISH_STRINGS[k]||'';\n  const adjacent=message.type==='state_changed'&&Number.isSafeInteger(previous?.motion_move_count)&&\n    Number.isSafeInteger(m.move_count)&&previous.motion_move_count+1===m.move_count&&\n    previous.motion_viewer===m.my_player_index;\n  const token=value=>{\n   const raw=value&&typeof value==='object'?JSON.stringify([value.id??'',value.r??'',value.s??'',value.v??'']):`${typeof value}:${String(value)}`;\n   return Array.from(raw).map(ch=>ch.codePointAt(0).toString(16)).join('_').slice(0,48);\n  };\n  const point=piece=>{\n   const p={...(piece.position||{})};\n   if(piece.hand){const {index,count,spacing,columns=count,row_spacing=0}=piece.hand,row=Math.floor(index/columns),rowSize=Math.min(columns,count-row*columns);\n    p.x=(p.x||0)+(index%columns-(rowSize-1)/2)*spacing;p.y=(p.y||0)+row*row_spacing;}\n   return {board:piece.board,position:p,scale:piece.scale??1,opacity:piece.opacity??1};\n  };\n  const previousFrames=previous?.motion_positions||{};\n  const animations=[];\n  const motionHand=Array.isArray(previous?.motion_hand)?previous.motion_hand:[];\n  const usedHand=new Set();\n  const hand=Array.isArray(v.hand)?v.hand:[];\n  const handRecords=hand.map((card,index)=>{\n   const key=token(card),found=motionHand.findIndex((record,i)=>!usedHand.has(i)&&record.token===key);\n   if(found>=0)usedHand.add(found);\n   return {card,token:key,id:kind==='big_two'?`hand_${card}`:found>=0?motionHand[found].id:`hand_card_${key}_${m.move_count}_${index}`};\n  });\n  const removedHand=motionHand.filter((_,index)=>!usedHand.has(index));\n  let shownCards=[];\n  add('polish_background','table_art',240,350,{z:-100});\n  label('polish_title',strings.title||POLISH_TITLE,26,22,28);\n  const status=(old.labels||[]).find(l=>l.id==='status'||l.id==='turn');\n  const playing=m.turn_of_player_indices||[v.seat];\n  const players=m.players||[],counts=v.counts||[],scores=v.totals||v.miles||v.scores;\n  players.forEach((p,i)=>{\n   const x=26+(i%3)*147,y=86+Math.floor(i/3)*51;\n   add('polish_seat_'+i,playing.includes(i)&&m.status==='ongoing'?'seat_active':'seat_idle',x+67,y+21,{z:-10});\n   label('polish_name_'+i,String(p.name||p.display_name||i+1).slice(0,13),x+11,y+7,14,playing.includes(i)?'#f8e3a7':'#d0dfd7');\n   const amount=scores?.[i]??counts[i];\n   label('polish_score_'+i,amount===undefined?'—':String(amount),x+11,y+25,15,'#ffffff');\n  });\n  label('polish_status',status?.text||text(m.status==='over'?'polish_finished':'polish_table'),27,407,17,'#e5d5a7');\n  const face = c => kind === 'mille_bornes' ? {asset:'card_'+c} :\n    {text:['2','3','4','5','6','7','8','9','10','J','Q','K','A'][c%13]+['♣','♦','♥','♠'][Math.floor(c/13)]};\n  if(!nim&&!snap)label('polish_hand_title',text('polish_hand'),37,452,15,'#a8c9bb');\n  if(nim){\n   label('polish_stones',String(v.n),208,187,48,'#f3e2b9');\n   (old.pieces||[]).forEach((p,i)=>add(p.id,'gem',160+(i%3)*80,265+Math.floor(i/3)*45,{...p,type:'gem',board:'surface',position:{x:160+(i%3)*80,y:265+Math.floor(i/3)*45}}));\n   const controls=old.controls||[];scene.controls=[];\n   controls.forEach((c,i)=>{\n    const x=98+(i%3)*142,y=508+Math.floor(i/3)*65;\n    add(c.id,'take_button',x,y,{actions:['tap'],aria_label:c.label,text:c.label});\n   });\n  }else if(snap){\n   const top=kind==='snap'?(v.top||[]):v.top===null||v.top===undefined?[]:[v.top];\n   const latest=top[top.length-1];\n   if(top.length>1)add('polish_previous','large_card',168,286,{...face(top[0]),rotation:-5});\n   add('polish_deck','pile',top.length>1?306:240,286,{\n     ...(latest===undefined?{}:face(latest)),count:v.pileCount,rotation:top.length>1?5:0});\n   scene.controls=[];\n   (old.controls||[]).forEach((c,i)=>add(c.id,i?'gold_button':'primary_button',240,510+i*86,{actions:['tap'],aria_label:c.label,text:c.label}));\n  }else{\n   (old.pieces||[]).forEach((p,i)=>{\n    const card=hand[i],columns=hand.length>14?9:7,record=handRecords[i];\n    scene.pieces.push({...p,type:'hand_card',board:'surface',\n      position:{x:240,y:529-(p.selected?12:0)},text:'',...face(card),\n      hand:{index:i,count:hand.length,columns,spacing:columns===9?47:60,row_spacing:103},\n      id:record?.id||p.id,aria_label:p.aria_label||p.text||String(card),z:20+i,rotation:0,opacity:p.actions?.length||p.selected?1:.78});\n   });\n   const table=v.table||v.trick?.map(p=>p.card)||((kind==='conquian'&&v.top>=0)?[v.top]:[]);\n   const shown=kind==='catch_the_ten'?[v.up,...table].filter(c=>Number.isInteger(c)):table;\n   const previousTable=Array.isArray(previous?.motion_table)?previous.motion_table:[],usedTable=new Set();\n   shownCards=shown.slice(-5).map((card,i)=>{\n    const key=token(card),oldIndex=previousTable.findIndex((record,j)=>!usedTable.has(j)&&record.token===key);\n    if(oldIndex>=0)usedTable.add(oldIndex);\n    const playedIndex=removedHand.findIndex(record=>record.token===key);\n    const played=playedIndex>=0?removedHand.splice(playedIndex,1)[0]:null;\n    const id=oldIndex>=0?previousTable[oldIndex].id:played?.id||`table_card_${key}_${m.move_count}_${i}`;\n    return {card,token:key,id,x:240-(Math.min(shown.length,5)-1)*38+i*76,y:282};\n   });\n   shownCards.forEach((record,i)=>add(record.id,'table_card',record.x,record.y,{...face(record.card),rotation:(i-(shown.length-1)/2)*4,z:i}));\n   if(kind==='mille_bornes'&&adjacent&&removedHand.length){\n    const record=removedHand[0];\n    add(`played_card_${m.move_count}`,'table_card',240,282,{...face(record.card),z:10});\n   }\n   if(!shown.length)add('polish_deck','pile',240,282,{count:0,opacity:.8});\n   if(Number.isInteger(v.trump)&&v.trump>=0)label('polish_trump',['♣','♦','♥','♠'][v.trump],409,204,27,'#e4c480');\n  }\n  if(m.status==='over'){\n   add('polish_result_panel','result_panel',240,281,{z:70});\n   label('polish_result',String(status?.text||text('polish_finished')).slice(0,44),55,272,24,'#f6e3ac');\n  }\n  if(nim&&adjacent){\n   const present=new Set(scene.pieces.map(piece=>piece.id));\n   const gone=Object.entries(previousFrames).filter(([id])=>/^stone_/.test(id)&&!present.has(id));\n   gone.forEach(([oldId,from],index)=>{\n    const id=`taken_${m.move_count}_${index}`;\n    const count=gone.length,x=240+(index-(count-1)/2)*20,y=414;\n    add(id,'gem',x,y,{scale:.34});\n    animations.push({piece_id:id,key:`taken-${m.move_count}-${index}`,\n      from:{board:from.board,position:from.position,scale:1,opacity:1},duration_ms:560});\n   });\n  }\n  if(adjacent){\n   const frames={};\n   for(const piece of scene.pieces){\n    const now=point(piece),before=previousFrames[piece.id];frames[piece.id]=now;\n    if(before&&(before.board!==now.board||JSON.stringify(before.position)!==JSON.stringify(now.position)))\n     animations.push({piece_id:piece.id,key:`move-${m.move_count}-${piece.id}`,\n       from:{board:before.board,position:before.position,scale:before.scale,opacity:before.opacity},duration_ms:480});\n    else if(!before&&/^(hand_card_|table_card_|played_card_|square_|penguin_)/.test(piece.id)){\n     const from=piece.id.startsWith('table_card_')\n       ?{board:'surface',position:{x:26+((m.last_move_player_index||0)%3)*147+67,y:86+Math.floor((m.last_move_player_index||0)/3)*51+21},scale:.78,opacity:.75}\n       :piece.id.startsWith('played_card_')&&removedHand.length&&previousFrames[removedHand[0].id]\n       ?{...previousFrames[removedHand[0].id],scale:.82,opacity:.85}\n       :{board:'surface',position:{x:240,y:282},scale:.08,opacity:0};\n     animations.push({piece_id:piece.id,key:`enter-${m.move_count}-${piece.id}`,from,duration_ms:500});\n    }\n   }\n   result.animations=animations;\n  }\n  const positions=Object.fromEntries(scene.pieces.map(piece=>[piece.id,point(piece)]));\n  result.scene=scene;\n  result.local_state={...(result.local_state||{}),motion_move_count:m.move_count,motion_viewer:m.my_player_index,\n   motion_positions:positions,motion_hand:handRecords.map((record,index)=>({...record,index})),\n   motion_table:shownCards||[]};\n  return result;\n }\n};\n",
-    "motion": {
-      "move_ms": 520,
-      "easing": "ease-out"
+    "ui_code": "const SOURCE_STRINGS = {\"title\": \"Sergeant Major\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"polish_hand\": \"YOUR HAND\", \"polish_finished\": \"ROUND COMPLETE\", \"server_illegal\": \"Choose a legal move on your turn.\", \"clubs\": \"Clubs\", \"diamonds\": \"Diamonds\", \"hearts\": \"Hearts\", \"spades\": \"Spades\", \"card_name\": \"{rank} · {suit}\", \"tallies\": \"Tricks won / target\", \"trump\": \"Trump {suit}\", \"choose\": \"Choose trump\", \"choose_hint\": \"Tap the suit you want as trump.\", \"dealer_chooses\": \"The dealer is choosing trump.\", \"kitty\": \"Kitty pickup\", \"discard\": \"Tap a card to discard · {count} left\", \"dealer_discards\": \"The dealer is discarding.\", \"trick\": \"Trick {number} / 16\", \"took\": \"{name} took the trick\", \"waiting\": \"Waiting for {name} to play.\", \"lead\": \"Lead any card.\", \"follow\": \"Follow {suit} · tap a lit card.\", \"free\": \"Void in the led suit · play any card.\", \"draw\": \"Draw\", \"net_heading\": \"Final score · tricks minus target\"};\nconst suits = [\"♣\", \"♦\", \"♥\", \"♠\"];\nconst suitKeys = [\"clubs\", \"diamonds\", \"hearts\", \"spades\"];\nconst ranks = [\"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"10\", \"J\", \"Q\", \"K\", \"A\"];\nconst suitOf = card => Math.floor(card / 13);\nconst seatX = seat => 88 + 152 * seat;\nconst cardId = card => \"card_\" + card;\n\nconst gameUI = {\n  reduce(message) {\n    const match = message.type === \"ui_event\" ? message.state_changed : message;\n    const view = match.view || match.state;\n    const turn = view.seat;\n    const over = match.status === \"over\";\n    const active = !over && !match.replay && match.acting_for_player_index === turn &&\n      match.turn_of_player_indices?.includes(turn);\n    const tap = message.type === \"ui_event\" && message.event.type === \"tap\" ? message.event.id : null;\n    const t = (key, args = {}) => (match.strings?.[key] || SOURCE_STRINGS[key])\n      .replace(/\\{(\\w+)\\}/g, (_, name) => String(args[name]));\n    const name = (seat, limit = 13) => {\n      const player = match.players?.find(p => p.player_index === seat) || match.players?.[seat];\n      const chars = Array.from(player?.name || player?.display_name || String(seat + 1));\n      return chars.length > limit ? chars.slice(0, limit - 1).join(\"\") + \"…\" : chars.join(\"\");\n    };\n    const scene = { pieces: [], labels: [], controls: [] };\n    const result = { scene, local_state: {} };\n    const piece = (id, type, x, y, extra = {}) => scene.pieces.push({\n      id, type, board: \"surface\", position: { x, y }, actions: [], ...extra\n    });\n    const label = (id, text, x, y, font_size = 21, color = \"#f9f3da\") =>\n      scene.labels.push({ id, text, x, y, font_size, color });\n    const cardPiece = (card, x, y, interactive, muted = false) => {\n      const suit = suitOf(card), rank = ranks[card % 13];\n      piece(cardId(card), suit === 1 || suit === 2 ? \"red_card\" : \"black_card\", x, y, {\n        text: rank + suits[suit], aria_label: t(\"card_name\", { rank, suit: t(suitKeys[suit]) }),\n        actions: interactive ? [\"tap\"] : [], opacity: muted ? 0.40 : 1\n      });\n    };\n    const completed = view.scores.reduce((n, score) => n + score, 0);\n    const last = !view.trick.length && view.lastTrick?.length === 3;\n    const trick = last ? view.lastTrick : view.trick;\n    const choosing = view.trump < 0;\n    const winners = view.winners;\n    piece(\"polish_background\", \"table_art\", 240, 350, { z: -100 });\n    const status = over ? winners.length > 1 ? t(\"draw\") :\n      winners.length ? t(\"winners\", { names: name(winners[0], 17) }) : t(\"polish_finished\") :\n      t(\"turn\", { name: name(turn, 16) });\n    label(\"status\", status, 20, 16, 24);\n    if (!choosing) label(\"trump\", t(\"trump\", { suit: suits[view.trump] }), 322, 59, 18, \"#ffe0a1\");\n    label(\"tallies\", t(\"tallies\"), 22, 60, 17, \"#d2e5dc\");\n    for (let seat = 0; seat < 3; seat++) {\n      const x = seatX(seat);\n      piece(\"seat_\" + seat, !over && seat === turn || over && winners.includes(seat) ?\n        \"seat_active\" : \"seat_idle\", x, 112, { z: -5 });\n      label(\"name_\" + seat, name(seat, 10), x - 59, 89, 16);\n      label(\"score_\" + seat, view.scores[seat] + \" / \" + view.bids[seat], x - 59, 112, 20);\n    }\n    if (choosing) {\n      label(\"phase\", t(\"choose\"), 22, 155);\n      for (let suit = 0; suit < suits.length; suit++) {\n        const id = \"trump_\" + suit;\n        piece(id, suit === 1 || suit === 2 ? \"red_card\" : \"black_card\", 87 + 102 * suit, 232, {\n          text: suits[suit], aria_label: t(suitKeys[suit]), actions: active ? [\"tap\"] : []\n        });\n        if (active && tap === id) result.make_move = { trump: suit };\n      }\n    } else if (view.discarding) {\n      label(\"phase\", t(\"kitty\"), 22, 155);\n      piece(\"kitty\", \"table_card\", 240, 226, { asset: \"card_back\" });\n    } else {\n      const number = Math.min(16, last ? completed : completed + 1);\n      label(\"phase\", t(\"trick\", { number }), 22, 155);\n      trick.forEach(play => {\n        const x = seatX(play.seat);\n        cardPiece(play.card, x, 225, false);\n        label(\"played_by_\" + play.seat, name(play.seat, 10), x - 54, 267, 16);\n      });\n    }\n    if (last) label(\"capture\", t(\"took\", { name: name(turn, 11) }), 192, 155, 17, \"#ffe0a1\");\n    if (over) {\n      if (winners.length) {\n        label(\"results\", t(\"net_heading\"), 25, 344, 23);\n        for (let seat = 0; seat < 3; seat++) {\n          const score = view.scores[seat] - view.bids[seat];\n          const y = 405 + seat * 82;\n          label(\"result_name_\" + seat, name(seat, 14), 33, y, 20);\n          label(\"result_math_\" + seat, view.scores[seat] + \" − \" + view.bids[seat] + \" = \" +\n            (score > 0 ? \"+\" : \"\") + score, 256, y, 23, winners.includes(seat) ? \"#ffe0a1\" : \"#eff7f0\");\n        }\n      }\n      return result;\n    }\n\n    let instruction;\n    if (choosing) instruction = active ? t(\"choose_hint\") : t(\"dealer_chooses\");\n    else if (view.discarding) instruction = active ?\n      t(\"discard\", { count: view.hand.length - 16 }) : t(\"dealer_discards\");\n    else if (!active) instruction = t(\"waiting\", { name: name(turn, 16) });\n    else if (!view.trick.length) instruction = t(\"lead\");\n    else {\n      const led = suitOf(view.trick[0].card);\n      instruction = view.hand.some(card => suitOf(card) === led) ? t(\"follow\", { suit: suits[led] }) : t(\"free\");\n    }\n    label(\"instruction\", instruction, 22, 299, 19, \"#ffe0a1\");\n\n    const hand = [...view.hand].sort((a, b) => suitOf(a) - suitOf(b) || b % 13 - a % 13);\n    if (hand.length) label(\"hand\", t(\"polish_hand\"), 22, 339, 17, \"#c9e4d7\");\n    hand.forEach((card, i) => {\n      const playable = active && !choosing && (view.discarding || view.legal.includes(card));\n      const row = Math.floor(i / 5), columns = Math.min(5, hand.length - row * 5);\n      const x = 240 + (i % 5 - (columns - 1) / 2) * 88;\n      cardPiece(card, x, 393 + row * 82, playable, active && !choosing && !playable);\n      if (playable && tap === cardId(card)) result.make_move = view.discarding ? { discard: card } : { card };\n    });\n    return result;\n  },\n\n  getLastMoveAnimations(view, scene) {\n    const plays = view.trick.length ? view.trick : view.lastTrick;\n    if (!plays?.length) return [];\n    const last = plays[plays.length - 1];\n    const card = scene.pieces.find(p => p.id === cardId(last.card));\n    if (!card) return [];\n    return [{ piece_id: card.id, duration_ms: 600, path: [\n      { board: \"surface\", position: { x: seatX(last.seat), y: 112 } },\n      { board: \"surface\", position: card.position }\n    ] }];\n  }\n};\n",
+    "version": 1,
+    "viewport": {
+      "camera_enabled": true,
+      "height": 700,
+      "width": 480
     }
   },
-  "rules": "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.",
-  "ui_instructions": "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.",
+  "rules": "Play one deal with three players. Each gets 16 cards. The dealer names trump, picks up the four-card kitty, then discards four. The player to the dealer’s left leads first. Follow the led suit if you can. If you cannot, play any card. The highest trump wins the trick, or the highest card of the led suit if nobody trumps. Aces are high. The winner leads next. After 16 tricks, subtract each seat’s target from its tricks won. The targets are 8 for the dealer, 5 for the first leader and 3 for the third player. The highest score wins. A tie for highest score is a draw.",
+  "ui_instructions": "Tap a suit to choose trump. As dealer, tap four cards to discard them one at a time. During tricks, tap a lit card in your hand to play it. Each seat shows tricks won and its target. When a trick ends, its three cards and winner stay on the table until the next lead.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.</p>",
     "text": "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins."
@@ -1499,141 +1451,267 @@
     "ar": {
       "display_name": "Sergeant Major",
       "short_description": "يختار الموزع النوع الرابح ويأخذ الاحتياط ويرمي أربع بطاقات. الأهداف ثماني وخمس وثلاث لفات. يفوز من يتجاوز هدفه بأكبر قدر.",
-      "game_logic_rules": "يختار الموزع النوع الرابح ويأخذ الاحتياط ويرمي أربع بطاقات. الأهداف ثماني وخمس وثلاث لفات. يفوز من يتجاوز هدفه بأكبر قدر.",
-      "game_ui_rules": "يختار الموزع النوع الرابح ويأخذ الاحتياط ويرمي أربع بطاقات. الأهداف ثماني وخمس وثلاث لفات. يفوز من يتجاوز هدفه بأكبر قدر.",
+      "game_logic_rules": "يلعب ثلاثة لاعبين توزيعة واحدة، ويحصل كل منهم على 16 ورقة. يختار الموزّع نوع الحكم ثم يأخذ أوراق الوسط الأربع ويستبعد أربع أوراق. يبدأ اللاعب الجالس إلى يساره. يجب اتباع نوع الورقة الأولى إن أمكن، وإلا فيجوز لعب أي ورقة. تفوز أعلى ورقة حكم بالأكلة، أو أعلى ورقة من النوع الأول إذا لم يُلعب حكم. الآس هو الأعلى. يبدأ الفائز بالأكلة التالية. بعد 16 أكلة يُطرح الهدف من عدد الأكلات التي فاز بها كل لاعب. الهدف 8 للموزّع و5 لمن بدأ اللعب و3 للاعب الثالث. يفوز صاحب أعلى نتيجة، وتنتهي المباراة بالتعادل عند تساوي أعلى نتيجتين أو أكثر.",
+      "game_ui_rules": "المس نوعًا لاختيار الحكم. إذا كنت الموزّع فالمس أربع أوراق واحدة تلو الأخرى لاستبعادها. أثناء اللعب المس ورقة مضيئة من يدك لتلعبها. يظهر عند كل مقعد عدد الأكلات التي فاز بها اللاعب وهدفه. تبقى الورقات الثلاث واسم الفائز بالأكلة ظاهرين حتى بداية الأكلة التالية.",
       "tutorial_strings": {
         "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "يختار الموزع النوع الرابح ويأخذ الاحتياط ويرمي أربع بطاقات. الأهداف ثماني وخمس وثلاث لفات. يفوز من يتجاوز هدفه بأكبر قدر."
       },
       "client_strings": {
-        "cards": "البطاقات: {cards}",
-        "pile": "الكومة: {cards}",
-        "server_illegal": "اختر حركة قانونية في دورك.",
         "title": "Sergeant Major",
         "turn": "دور {name}",
         "winners": "الفائز: {names}",
         "polish_hand": "أوراقك",
-        "polish_table": "الطاولة",
-        "polish_finished": "انتهت الجولة"
+        "polish_finished": "انتهت الجولة",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "clubs": "سباتي",
+        "diamonds": "ديناري",
+        "hearts": "قلوب",
+        "spades": "بستوني",
+        "card_name": "{rank} · {suit}",
+        "tallies": "الأكلات / الهدف",
+        "trump": "الحكم {suit}",
+        "choose": "اختيار الحكم",
+        "choose_hint": "المس نوع الورق الذي تريده حكمًا.",
+        "dealer_chooses": "الموزّع يختار الحكم.",
+        "kitty": "أخذ أوراق الوسط",
+        "discard": "المس ورقة لاستبعادها · المتبقي {count}",
+        "dealer_discards": "الموزّع يستبعد أوراقًا.",
+        "trick": "الأكلة {number} / 16",
+        "took": "الأكلة من نصيب {name}",
+        "waiting": "بانتظار أن يلعب {name}.",
+        "lead": "ابدأ بأي ورقة.",
+        "follow": "اتبع {suit} · المس ورقة مضيئة.",
+        "free": "ليس لديك من النوع المطلوب · العب أي ورقة.",
+        "draw": "تعادل",
+        "net_heading": "النتيجة · الأكلات ناقص الهدف"
       }
     },
     "de": {
       "display_name": "Sergeant Major",
       "short_description": "Der Geber wählt Trumpf, nimmt den Talon und legt vier Karten ab. Die Ziele sind acht, fünf und drei Stiche. Wer sein Ziel am meisten übertrifft, gewinnt.",
-      "game_logic_rules": "Der Geber wählt Trumpf, nimmt den Talon und legt vier Karten ab. Die Ziele sind acht, fünf und drei Stiche. Wer sein Ziel am meisten übertrifft, gewinnt.",
-      "game_ui_rules": "Der Geber wählt Trumpf, nimmt den Talon und legt vier Karten ab. Die Ziele sind acht, fünf und drei Stiche. Wer sein Ziel am meisten übertrifft, gewinnt.",
+      "game_logic_rules": "Drei Personen spielen eine einzelne Runde mit je 16 Karten. Der Geber bestimmt Trumpf, nimmt die vier Karten des Talons auf und legt vier Karten ab. Links vom Geber beginnt das Spiel. Wer die angespielte Farbe hat, muss sie bedienen. Wer sie nicht hat, darf jede Karte spielen. Der höchste Trumpf gewinnt den Stich, sonst die höchste Karte der angespielten Farbe. Das Ass ist am höchsten. Wer den Stich gewinnt, spielt als Nächstes aus. Nach 16 Stichen wird vom eigenen Stichgewinn das Ziel abgezogen: 8 für den Geber, 5 für die erste ausspielende Person und 3 für die dritte Person. Die höchste Punktzahl gewinnt. Ein geteilter Höchststand ergibt ein Unentschieden.",
+      "game_ui_rules": "Tippe auf eine Farbe, um Trumpf zu bestimmen. Als Geber tippst du nacheinander vier Karten zum Ablegen an. Tippe beim Stichspiel auf eine helle Handkarte, um sie zu spielen. An jedem Platz stehen die gewonnenen Stiche und das Ziel. Die drei Karten des letzten Stichs und sein Gewinner bleiben bis zum nächsten Ausspiel sichtbar.",
       "tutorial_strings": {
         "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "Der Geber wählt Trumpf, nimmt den Talon und legt vier Karten ab. Die Ziele sind acht, fünf und drei Stiche. Wer sein Ziel am meisten übertrifft, gewinnt."
       },
       "client_strings": {
-        "cards": "Karten: {cards}",
-        "pile": "Stapel: {cards}",
-        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
         "title": "Sergeant Major",
         "turn": "{name} ist am Zug",
         "winners": "Gewonnen: {names}",
         "polish_hand": "DEINE HAND",
-        "polish_table": "TISCH",
-        "polish_finished": "RUNDE BEENDET"
+        "polish_finished": "RUNDE BEENDET",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "clubs": "Kreuz",
+        "diamonds": "Karo",
+        "hearts": "Herz",
+        "spades": "Pik",
+        "card_name": "{rank} · {suit}",
+        "tallies": "Gewonnene Stiche / Ziel",
+        "trump": "Trumpf {suit}",
+        "choose": "Trumpf wählen",
+        "choose_hint": "Tippe auf die gewünschte Trumpffarbe.",
+        "dealer_chooses": "Der Geber wählt die Trumpffarbe.",
+        "kitty": "Aufnahme des Talons",
+        "discard": "Tippe eine Karte zum Ablegen an · noch {count}",
+        "dealer_discards": "Der Geber legt Karten ab.",
+        "trick": "Stich {number} / 16",
+        "took": "Stich für {name}",
+        "waiting": "Warten auf {name}.",
+        "lead": "Spiele eine beliebige Karte aus.",
+        "follow": "Bediene {suit} · tippe eine helle Karte an.",
+        "free": "Du bist frei · spiele eine beliebige Karte.",
+        "draw": "Unentschieden",
+        "net_heading": "Endstand · Stiche abzüglich Ziel"
       }
     },
     "es": {
       "display_name": "Sergeant Major",
       "short_description": "El repartidor elige triunfo, toma la reserva y descarta cuatro cartas. Los objetivos son ocho, cinco y tres bazas. Gana quien más supera su objetivo.",
-      "game_logic_rules": "El repartidor elige triunfo, toma la reserva y descarta cuatro cartas. Los objetivos son ocho, cinco y tres bazas. Gana quien más supera su objetivo.",
-      "game_ui_rules": "El repartidor elige triunfo, toma la reserva y descarta cuatro cartas. Los objetivos son ocho, cinco y tres bazas. Gana quien más supera su objetivo.",
+      "game_logic_rules": "Se juega una mano entre tres. Cada persona recibe 16 cartas. Quien reparte elige el triunfo, toma las cuatro cartas del talón y descarta cuatro. Sale primero quien está a su izquierda. Hay que asistir al palo de salida si se puede. De lo contrario se puede jugar cualquier carta. Gana la baza el triunfo más alto o, si no hay triunfos, la carta más alta del palo de salida. El as es la carta más alta. Quien gana sale en la baza siguiente. Tras 16 bazas se resta el objetivo a las bazas ganadas: 8 para quien repartió, 5 para quien salió primero y 3 para la tercera persona. Gana la mayor puntuación. Si varias personas comparten el máximo, hay empate.",
+      "game_ui_rules": "Toca un palo para elegir triunfo. Si repartes, toca cuatro cartas de una en una para descartarlas. En cada baza, toca una carta iluminada de tu mano para jugarla. Cada puesto muestra las bazas ganadas y el objetivo. Las tres cartas de la última baza y su ganador siguen en la mesa hasta la siguiente salida.",
       "tutorial_strings": {
         "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "El repartidor elige triunfo, toma la reserva y descarta cuatro cartas. Los objetivos son ocho, cinco y tres bazas. Gana quien más supera su objetivo."
       },
       "client_strings": {
-        "cards": "Cartas: {cards}",
-        "pile": "Pila: {cards}",
-        "server_illegal": "Elige una jugada válida en tu turno.",
         "title": "Sergeant Major",
         "turn": "Turno de {name}",
         "winners": "Gana: {names}",
         "polish_hand": "TU MANO",
-        "polish_table": "MESA",
-        "polish_finished": "RONDA TERMINADA"
+        "polish_finished": "RONDA TERMINADA",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "clubs": "Tréboles",
+        "diamonds": "Diamantes",
+        "hearts": "Corazones",
+        "spades": "Picas",
+        "card_name": "{rank} · {suit}",
+        "tallies": "Bazas ganadas / objetivo",
+        "trump": "Triunfo {suit}",
+        "choose": "Elegir triunfo",
+        "choose_hint": "Toca el palo que quieras como triunfo.",
+        "dealer_chooses": "Quien reparte está eligiendo el triunfo.",
+        "kitty": "Recogida del talón",
+        "discard": "Toca una carta para descartarla · quedan {count}",
+        "dealer_discards": "Quien reparte se está descartando.",
+        "trick": "Baza {number} / 16",
+        "took": "Baza de {name}",
+        "waiting": "Esperando a que juegue {name}.",
+        "lead": "Sal con cualquier carta.",
+        "follow": "Sigue el palo {suit} · toca una carta iluminada.",
+        "free": "Sin cartas del palo de salida · juega cualquiera.",
+        "draw": "Empate",
+        "net_heading": "Resultado · bazas menos objetivo"
       }
     },
     "fr": {
       "display_name": "Sergeant Major",
       "short_description": "Le donneur choisit l’atout, prend le talon et écarte quatre cartes. Les objectifs sont huit, cinq et trois plis. Gagne qui dépasse le plus son objectif.",
-      "game_logic_rules": "Le donneur choisit l’atout, prend le talon et écarte quatre cartes. Les objectifs sont huit, cinq et trois plis. Gagne qui dépasse le plus son objectif.",
-      "game_ui_rules": "Le donneur choisit l’atout, prend le talon et écarte quatre cartes. Les objectifs sont huit, cinq et trois plis. Gagne qui dépasse le plus son objectif.",
+      "game_logic_rules": "La partie se joue à trois en une donne. Chacun reçoit 16 cartes. Le donneur choisit l’atout, prend les quatre cartes du talon puis écarte quatre cartes. Le joueur à sa gauche entame. Il faut fournir la couleur demandée si possible. À défaut, on peut jouer toute carte. Le plus fort atout remporte le pli ou, sans atout, la plus forte carte de la couleur demandée. L’as est la carte la plus forte. Le gagnant du pli entame le suivant. Après 16 plis, on soustrait l’objectif aux plis gagnés : 8 pour le donneur, 5 pour le premier à entamer et 3 pour le troisième joueur. Le meilleur score gagne. En cas d’égalité en tête, la partie est nulle.",
+      "game_ui_rules": "Touchez une couleur pour choisir l’atout. Si vous donnez, touchez quatre cartes une à une pour les écarter. Pendant le jeu, touchez une carte éclairée de votre main pour la jouer. Chaque place indique les plis gagnés et l’objectif. Les trois cartes du pli terminé et son gagnant restent visibles jusqu’à l’entame suivante.",
       "tutorial_strings": {
         "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "Le donneur choisit l’atout, prend le talon et écarte quatre cartes. Les objectifs sont huit, cinq et trois plis. Gagne qui dépasse le plus son objectif."
       },
       "client_strings": {
-        "cards": "Cartes : {cards}",
-        "pile": "Pile : {cards}",
-        "server_illegal": "Choisissez un coup légal à votre tour.",
         "title": "Sergeant Major",
         "turn": "Tour de {name}",
         "winners": "Victoire : {names}",
         "polish_hand": "VOTRE MAIN",
-        "polish_table": "TABLE",
-        "polish_finished": "MANCHE TERMINÉE"
+        "polish_finished": "MANCHE TERMINÉE",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "clubs": "Trèfle",
+        "diamonds": "Carreau",
+        "hearts": "Cœur",
+        "spades": "Pique",
+        "card_name": "{rank} · {suit}",
+        "tallies": "Plis gagnés / objectif",
+        "trump": "Atout {suit}",
+        "choose": "Choix de l’atout",
+        "choose_hint": "Touchez la couleur à choisir comme atout.",
+        "dealer_chooses": "Le donneur choisit l’atout.",
+        "kitty": "Prise du talon",
+        "discard": "Touchez une carte à écarter · reste : {count}",
+        "dealer_discards": "Le donneur écarte ses cartes.",
+        "trick": "Pli {number} / 16",
+        "took": "Pli pour {name}",
+        "waiting": "En attente de {name}.",
+        "lead": "Entamez avec la carte de votre choix.",
+        "follow": "Fournissez du {suit} · touchez une carte éclairée.",
+        "free": "Vous ne pouvez pas fournir · jouez librement.",
+        "draw": "Égalité",
+        "net_heading": "Score final · plis moins objectif"
       }
     },
     "hi": {
       "display_name": "Sergeant Major",
       "short_description": "डीलर तुरुप चुनकर बची गड्डी लेता है और चार पत्ते हटाता है। लक्ष्य आठ, पाँच और तीन बाज़ियाँ हैं। लक्ष्य से सबसे अधिक आगे वाला जीतता है।",
-      "game_logic_rules": "डीलर तुरुप चुनकर बची गड्डी लेता है और चार पत्ते हटाता है। लक्ष्य आठ, पाँच और तीन बाज़ियाँ हैं। लक्ष्य से सबसे अधिक आगे वाला जीतता है।",
-      "game_ui_rules": "डीलर तुरुप चुनकर बची गड्डी लेता है और चार पत्ते हटाता है। लक्ष्य आठ, पाँच और तीन बाज़ियाँ हैं। लक्ष्य से सबसे अधिक आगे वाला जीतता है।",
+      "game_logic_rules": "तीन खिलाड़ी एक ही डील खेलते हैं। सभी को 16 पत्ते मिलते हैं। बाँटने वाला तुरुप चुनता है, किट्टी के चार पत्ते उठाता है और चार पत्ते हटा देता है। उसके बाईं ओर बैठा खिलाड़ी पहली बाज़ी शुरू करता है। यदि पहले चले गए रंग का पत्ता हो तो वही रंग चलना ज़रूरी है। नहीं हो तो कोई भी पत्ता चल सकते हैं। सबसे बड़ा तुरुप बाज़ी जीतता है। तुरुप न हो तो पहले चले गए रंग का सबसे बड़ा पत्ता जीतता है। इक्का सबसे बड़ा है। विजेता अगली बाज़ी शुरू करता है। 16 बाज़ियों के बाद जीती गई बाज़ियों में से अपना लक्ष्य घटाएँ। बाँटने वाले का लक्ष्य 8, पहली चाल चलने वाले का 5 और तीसरे खिलाड़ी का 3 है। सबसे अधिक अंक पाने वाला जीतता है। शीर्ष पर बराबर अंक होने पर मैच बराबरी पर समाप्त होता है।",
+      "game_ui_rules": "तुरुप चुनने के लिए रंग पर टैप करें। यदि आपने पत्ते बाँटे हैं तो चार पत्ते एक-एक करके टैप कर हटाएँ। बाज़ी के दौरान अपने हाथ में चमकता पत्ता टैप करके चलें। हर सीट पर जीती गई बाज़ियाँ और लक्ष्य दिखते हैं। पिछली बाज़ी के तीनों पत्ते और विजेता अगली चाल शुरू होने तक मेज़ पर दिखते हैं।",
       "tutorial_strings": {
         "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "डीलर तुरुप चुनकर बची गड्डी लेता है और चार पत्ते हटाता है। लक्ष्य आठ, पाँच और तीन बाज़ियाँ हैं। लक्ष्य से सबसे अधिक आगे वाला जीतता है।"
       },
       "client_strings": {
-        "cards": "पत्ते: {cards}",
-        "pile": "ढेर: {cards}",
-        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
         "title": "Sergeant Major",
         "turn": "{name} की बारी",
         "winners": "विजेता: {names}",
         "polish_hand": "आपके पत्ते",
-        "polish_table": "मेज़",
-        "polish_finished": "दौर समाप्त"
+        "polish_finished": "दौर समाप्त",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "clubs": "चिड़ी",
+        "diamonds": "ईंट",
+        "hearts": "पान",
+        "spades": "हुकुम",
+        "card_name": "{suit} · {rank}",
+        "tallies": "जीती बाज़ियाँ / लक्ष्य",
+        "trump": "तुरुप {suit}",
+        "choose": "तुरुप चुनें",
+        "choose_hint": "तुरुप चुनने के लिए रंग पर टैप करें।",
+        "dealer_chooses": "बाँटने वाला तुरुप चुन रहा है।",
+        "kitty": "किट्टी उठाई गई",
+        "discard": "हटाने के लिए पत्ता टैप करें · शेष {count}",
+        "dealer_discards": "बाँटने वाला पत्ते हटा रहा है।",
+        "trick": "बाज़ी {number} / 16",
+        "took": "बाज़ी जीती · {name}",
+        "waiting": "{name} की चाल का इंतज़ार है।",
+        "lead": "किसी भी पत्ते से शुरुआत करें।",
+        "follow": "{suit} चलें · चमकते पत्ते पर टैप करें।",
+        "free": "इस रंग का पत्ता नहीं है · कोई भी पत्ता चलें।",
+        "draw": "बराबरी",
+        "net_heading": "अंतिम अंक · जीती बाज़ियाँ घटा लक्ष्य"
       }
     },
     "pt": {
       "display_name": "Sergeant Major",
       "short_description": "O dador escolhe trunfo, recolhe a reserva e descarta quatro cartas. As metas são oito, cinco e três vazas. Vence quem mais superar a meta.",
-      "game_logic_rules": "O dador escolhe trunfo, recolhe a reserva e descarta quatro cartas. As metas são oito, cinco e três vazas. Vence quem mais superar a meta.",
-      "game_ui_rules": "O dador escolhe trunfo, recolhe a reserva e descarta quatro cartas. As metas são oito, cinco e três vazas. Vence quem mais superar a meta.",
+      "game_logic_rules": "Três pessoas jogam uma única mão com 16 cartas cada. Quem distribui escolhe o trunfo, recolhe as quatro cartas do monte e descarta quatro. A pessoa à sua esquerda faz a primeira saída. É obrigatório seguir o naipe da saída sempre que possível. Caso contrário, pode-se jogar qualquer carta. O trunfo mais alto ganha a vaza. Se ninguém jogar trunfo, ganha a carta mais alta do naipe de saída. O ás é a carta mais alta. Quem ganha uma vaza inicia a próxima. Após 16 vazas, subtrai-se a meta de cada pessoa às vazas que ganhou: 8 para quem distribuiu, 5 para quem saiu primeiro e 3 para a terceira pessoa. A maior pontuação vence. Se houver igualdade no primeiro lugar, a partida termina empatada.",
+      "game_ui_rules": "Toque num naipe para escolher o trunfo. Se distribuiu, toque em quatro cartas, uma por vez, para as descartar. Durante as vazas, toque numa carta iluminada da sua mão para a jogar. Cada lugar mostra as vazas ganhas e a meta. As três cartas e o vencedor da última vaza ficam visíveis até à próxima saída.",
       "tutorial_strings": {
         "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "O dador escolhe trunfo, recolhe a reserva e descarta quatro cartas. As metas são oito, cinco e três vazas. Vence quem mais superar a meta."
       },
       "client_strings": {
-        "cards": "Cartas: {cards}",
-        "pile": "Pilha: {cards}",
-        "server_illegal": "Escolhe uma jogada válida na tua vez.",
         "title": "Sergeant Major",
         "turn": "Vez de {name}",
         "winners": "Vitória: {names}",
         "polish_hand": "SUA MÃO",
-        "polish_table": "MESA",
-        "polish_finished": "RODADA CONCLUÍDA"
+        "polish_finished": "RODADA CONCLUÍDA",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "clubs": "Paus",
+        "diamonds": "Ouros",
+        "hearts": "Copas",
+        "spades": "Espadas",
+        "card_name": "{rank} · {suit}",
+        "tallies": "Vazas ganhas / meta",
+        "trump": "Trunfo {suit}",
+        "choose": "Escolha do trunfo",
+        "choose_hint": "Toque no naipe que deseja como trunfo.",
+        "dealer_chooses": "Quem distribuiu escolhe o trunfo.",
+        "kitty": "Recolha do monte",
+        "discard": "Toque numa carta para descartar · faltam {count}",
+        "dealer_discards": "Quem distribuiu está descartando.",
+        "trick": "Vaza {number} / 16",
+        "took": "Vaza de {name}",
+        "waiting": "Aguardando a jogada de {name}.",
+        "lead": "Saia com qualquer carta.",
+        "follow": "Siga {suit} · toque numa carta iluminada.",
+        "free": "Sem cartas do naipe de saída · jogue qualquer uma.",
+        "draw": "Empate",
+        "net_heading": "Resultado · vazas menos a meta"
       }
     },
     "zh": {
       "display_name": "Sergeant Major",
       "short_description": "庄家选将，拿底牌并弃四张。目标分别是八、五、三墩。超过目标最多者获胜。",
-      "game_logic_rules": "庄家选将，拿底牌并弃四张。目标分别是八、五、三墩。超过目标最多者获胜。",
-      "game_ui_rules": "庄家选将，拿底牌并弃四张。目标分别是八、五、三墩。超过目标最多者获胜。",
+      "game_logic_rules": "三人只玩一副牌，每人 16 张。庄家先定主牌花色，再拿四张底牌，然后弃四张。庄家左手的玩家首攻。能跟首攻花色就必须跟，否则可以出任意牌。最大主牌赢得此墩；如无人出主牌，首攻花色中最大的一张获胜。A 最大。赢墩者领出下一墩。打完 16 墩后，以各自赢得的墩数减去目标墩数计分。庄家的目标是 8 墩，首攻者 5 墩，第三人 3 墩。得分最高者获胜；最高分并列时为平局。",
+      "game_ui_rules": "点击花色选择主牌。庄家依次点击四张手牌将其弃掉。开始打牌后，点击手中亮起的牌出牌。每个座位显示已赢墩数和目标。每一墩结束后，三张出牌和赢墩者会留在桌上，直到下一次领出。",
       "tutorial_strings": {
         "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "庄家选将，拿底牌并弃四张。目标分别是八、五、三墩。超过目标最多者获胜。"
       },
       "client_strings": {
-        "cards": "手牌：{cards}",
-        "pile": "牌堆：{cards}",
-        "server_illegal": "请在自己的回合选择合法走法。",
         "title": "Sergeant Major",
         "turn": "轮到 {name}",
         "winners": "获胜：{names}",
         "polish_hand": "你的手牌",
-        "polish_table": "牌桌",
-        "polish_finished": "本局结束"
+        "polish_finished": "本局结束",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "clubs": "梅花",
+        "diamonds": "方块",
+        "hearts": "红桃",
+        "spades": "黑桃",
+        "card_name": "{suit}{rank}",
+        "tallies": "已赢墩数 / 目标",
+        "trump": "主牌 {suit}",
+        "choose": "选择主牌花色",
+        "choose_hint": "点击要选作主牌的花色。",
+        "dealer_chooses": "庄家正在选择主牌花色。",
+        "kitty": "庄家收取底牌",
+        "discard": "点击手牌弃牌 · 还需弃 {count} 张",
+        "dealer_discards": "庄家正在弃牌。",
+        "trick": "第 {number} 墩 / 共 16 墩",
+        "took": "{name} 赢得此墩",
+        "waiting": "等待 {name} 出牌。",
+        "lead": "首攻可出任意一张手牌。",
+        "follow": "请跟出 {suit} · 点击亮起的手牌。",
+        "free": "没有首攻花色，可出任意牌。",
+        "draw": "平局",
+        "net_heading": "最终得分 · 赢墩数减去目标"
       }
     }
   }
