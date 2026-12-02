@@ -1,5 +1,5 @@
 {
-  "name": "Spoons",
+  "name": "Spoons (3–8 Players)",
   "description": "Pass one card at a time. With four of a kind, grab a spoon. After the first grab, anyone can grab. The player who misses a spoon gets a letter. Spell SPOONS and you are out. The last player left wins.",
   "language": "en",
   "allowed_player_counts": [
@@ -1529,7 +1529,7 @@
   "game_addition_request_id_and_secret": "unpublished-example-spoons",
   "translations": {
     "es": {
-      "display_name": "Cucharas",
+      "display_name": "Cucharas (3–8 jugadores)",
       "short_description": "Pasa una carta a la vez. Con cuatro iguales, toma una cuchara. Después de la primera, cualquiera puede tomar una. Quien se quede sin cuchara recibe una letra. Completar SPOONS elimina. Gana el último.",
       "game_logic_rules": "Pasa una carta a la vez. Con cuatro iguales, toma una cuchara. Después de la primera, cualquiera puede tomar una. Quien se quede sin cuchara recibe una letra. Completar SPOONS elimina. Gana el último.",
       "game_ui_rules": "Pasa una carta a la vez. Con cuatro iguales, toma una cuchara. Después de la primera, cualquiera puede tomar una. Quien se quede sin cuchara recibe una letra. Completar SPOONS elimina. Gana el último.",
@@ -1537,7 +1537,7 @@
         "Pass one card at a time. With four of a kind, grab a spoon. After the first grab, anyone can grab. The player who misses a spoon gets a letter. Spell SPOONS and you are out. The last player left wins.": "Pasa una carta a la vez. Con cuatro iguales, toma una cuchara. Después de la primera, cualquiera puede tomar una. Quien se quede sin cuchara recibe una letra. Completar SPOONS elimina. Gana el último."
       },
       "client_strings": {
-        "title": "Cucharas",
+        "title": "Cucharas (3–8 jugadores)",
         "wins": "Gana {name}",
         "draw": "Empate",
         "your_turn": "Tu turno",
@@ -1570,7 +1570,7 @@
       }
     },
     "fr": {
-      "display_name": "Cuillères",
+      "display_name": "Cuillères (3–8 joueurs)",
       "short_description": "Passez une carte à la fois. Avec un carré, prenez une cuillère. Après la première prise, tout le monde peut en prendre. Sans cuillère, vous recevez une lettre. SPOONS vous élimine. Le dernier gagne.",
       "game_logic_rules": "Passez une carte à la fois. Avec un carré, prenez une cuillère. Après la première prise, tout le monde peut en prendre. Sans cuillère, vous recevez une lettre. SPOONS vous élimine. Le dernier gagne.",
       "game_ui_rules": "Passez une carte à la fois. Avec un carré, prenez une cuillère. Après la première prise, tout le monde peut en prendre. Sans cuillère, vous recevez une lettre. SPOONS vous élimine. Le dernier gagne.",
@@ -1578,7 +1578,7 @@
         "Pass one card at a time. With four of a kind, grab a spoon. After the first grab, anyone can grab. The player who misses a spoon gets a letter. Spell SPOONS and you are out. The last player left wins.": "Passez une carte à la fois. Avec un carré, prenez une cuillère. Après la première prise, tout le monde peut en prendre. Sans cuillère, vous recevez une lettre. SPOONS vous élimine. Le dernier gagne."
       },
       "client_strings": {
-        "title": "Cuillères",
+        "title": "Cuillères (3–8 joueurs)",
         "wins": "{name} gagne",
         "draw": "Match nul",
         "your_turn": "À vous",
@@ -1611,7 +1611,7 @@
       }
     },
     "de": {
-      "display_name": "Löffel",
+      "display_name": "Löffel (3–8 Personen)",
       "short_description": "Gib eine Karte weiter. Mit einem Vierling nimmst du einen Löffel. Danach dürfen alle zugreifen. Wer leer ausgeht, bekommt einen Buchstaben. SPOONS scheidet aus. Wer übrig bleibt, gewinnt.",
       "game_logic_rules": "Gib eine Karte weiter. Mit einem Vierling nimmst du einen Löffel. Danach dürfen alle zugreifen. Wer leer ausgeht, bekommt einen Buchstaben. SPOONS scheidet aus. Wer übrig bleibt, gewinnt.",
       "game_ui_rules": "Gib eine Karte weiter. Mit einem Vierling nimmst du einen Löffel. Danach dürfen alle zugreifen. Wer leer ausgeht, bekommt einen Buchstaben. SPOONS scheidet aus. Wer übrig bleibt, gewinnt.",
@@ -1619,7 +1619,7 @@
         "Pass one card at a time. With four of a kind, grab a spoon. After the first grab, anyone can grab. The player who misses a spoon gets a letter. Spell SPOONS and you are out. The last player left wins.": "Gib eine Karte weiter. Mit einem Vierling nimmst du einen Löffel. Danach dürfen alle zugreifen. Wer leer ausgeht, bekommt einen Buchstaben. SPOONS scheidet aus. Wer übrig bleibt, gewinnt."
       },
       "client_strings": {
-        "title": "Löffel",
+        "title": "Löffel (3–8 Personen)",
         "wins": "{name} gewinnt",
         "draw": "Unentschieden",
         "your_turn": "Du bist dran",
@@ -1652,7 +1652,7 @@
       }
     },
     "pt": {
-      "display_name": "Colheres",
+      "display_name": "Colheres (3–8 jogadores)",
       "short_description": "Passe uma carta por vez. Com uma quadra, pegue uma colher. Depois da primeira, qualquer pessoa pode pegar. Quem ficar sem colher recebe uma letra. Completar SPOONS elimina. Ganha quem sobrar.",
       "game_logic_rules": "Passe uma carta por vez. Com uma quadra, pegue uma colher. Depois da primeira, qualquer pessoa pode pegar. Quem ficar sem colher recebe uma letra. Completar SPOONS elimina. Ganha quem sobrar.",
       "game_ui_rules": "Passe uma carta por vez. Com uma quadra, pegue uma colher. Depois da primeira, qualquer pessoa pode pegar. Quem ficar sem colher recebe uma letra. Completar SPOONS elimina. Ganha quem sobrar.",
@@ -1660,7 +1660,7 @@
         "Pass one card at a time. With four of a kind, grab a spoon. After the first grab, anyone can grab. The player who misses a spoon gets a letter. Spell SPOONS and you are out. The last player left wins.": "Passe uma carta por vez. Com uma quadra, pegue uma colher. Depois da primeira, qualquer pessoa pode pegar. Quem ficar sem colher recebe uma letra. Completar SPOONS elimina. Ganha quem sobrar."
       },
       "client_strings": {
-        "title": "Colheres",
+        "title": "Colheres (3–8 jogadores)",
         "wins": "{name} vence",
         "draw": "Empate",
         "your_turn": "Sua vez",
@@ -1693,7 +1693,7 @@
       }
     },
     "zh": {
-      "display_name": "抢勺子",
+      "display_name": "抢勺子 (3–8 人)",
       "short_description": "每次传一张牌。集齐四张同点牌即可抢勺。第一把勺被抢后，所有人都可以抢。没抢到就记一个字母。拼成 SPOONS 者淘汰。最后留下的人获胜。",
       "game_logic_rules": "每次传一张牌。集齐四张同点牌即可抢勺。第一把勺被抢后，所有人都可以抢。没抢到就记一个字母。拼成 SPOONS 者淘汰。最后留下的人获胜。",
       "game_ui_rules": "每次传一张牌。集齐四张同点牌即可抢勺。第一把勺被抢后，所有人都可以抢。没抢到就记一个字母。拼成 SPOONS 者淘汰。最后留下的人获胜。",
@@ -1701,7 +1701,7 @@
         "Pass one card at a time. With four of a kind, grab a spoon. After the first grab, anyone can grab. The player who misses a spoon gets a letter. Spell SPOONS and you are out. The last player left wins.": "每次传一张牌。集齐四张同点牌即可抢勺。第一把勺被抢后，所有人都可以抢。没抢到就记一个字母。拼成 SPOONS 者淘汰。最后留下的人获胜。"
       },
       "client_strings": {
-        "title": "抢勺子",
+        "title": "抢勺子 (3–8 人)",
         "wins": "{name} 获胜",
         "draw": "平局",
         "your_turn": "轮到你",
@@ -1734,7 +1734,7 @@
       }
     },
     "hi": {
-      "display_name": "चम्मच",
+      "display_name": "चम्मच (3–8 खिलाड़ी)",
       "short_description": "एक बार में एक पत्ता दें। चार समान रैंक मिलने पर चम्मच लें। पहला चम्मच उठते ही सभी ले सकते हैं। जिसे चम्मच न मिले उसे एक अक्षर मिलता है। SPOONS पूरा होने पर बाहर। अंत में बचा खिलाड़ी जीतता है।",
       "game_logic_rules": "एक बार में एक पत्ता दें। चार समान रैंक मिलने पर चम्मच लें। पहला चम्मच उठते ही सभी ले सकते हैं। जिसे चम्मच न मिले उसे एक अक्षर मिलता है। SPOONS पूरा होने पर बाहर। अंत में बचा खिलाड़ी जीतता है।",
       "game_ui_rules": "एक बार में एक पत्ता दें। चार समान रैंक मिलने पर चम्मच लें। पहला चम्मच उठते ही सभी ले सकते हैं। जिसे चम्मच न मिले उसे एक अक्षर मिलता है। SPOONS पूरा होने पर बाहर। अंत में बचा खिलाड़ी जीतता है।",
@@ -1742,7 +1742,7 @@
         "Pass one card at a time. With four of a kind, grab a spoon. After the first grab, anyone can grab. The player who misses a spoon gets a letter. Spell SPOONS and you are out. The last player left wins.": "एक बार में एक पत्ता दें। चार समान रैंक मिलने पर चम्मच लें। पहला चम्मच उठते ही सभी ले सकते हैं। जिसे चम्मच न मिले उसे एक अक्षर मिलता है। SPOONS पूरा होने पर बाहर। अंत में बचा खिलाड़ी जीतता है।"
       },
       "client_strings": {
-        "title": "चम्मच",
+        "title": "चम्मच (3–8 खिलाड़ी)",
         "wins": "{name} जीते",
         "draw": "ड्रॉ",
         "your_turn": "आपकी बारी",
@@ -1775,7 +1775,7 @@
       }
     },
     "ar": {
-      "display_name": "الملاعق",
+      "display_name": "الملاعق (3–8 لاعبين)",
       "short_description": "مرّر ورقة واحدة كل مرة. عندما تجمع أربع أوراق من الرتبة نفسها خذ ملعقة. بعد أخذ الأولى يستطيع الجميع الأخذ. من تفوته الملعقة يأخذ حرفًا. اكتمال SPOONS يعني الخروج. يفوز آخر لاعب.",
       "game_logic_rules": "مرّر ورقة واحدة كل مرة. عندما تجمع أربع أوراق من الرتبة نفسها خذ ملعقة. بعد أخذ الأولى يستطيع الجميع الأخذ. من تفوته الملعقة يأخذ حرفًا. اكتمال SPOONS يعني الخروج. يفوز آخر لاعب.",
       "game_ui_rules": "مرّر ورقة واحدة كل مرة. عندما تجمع أربع أوراق من الرتبة نفسها خذ ملعقة. بعد أخذ الأولى يستطيع الجميع الأخذ. من تفوته الملعقة يأخذ حرفًا. اكتمال SPOONS يعني الخروج. يفوز آخر لاعب.",
@@ -1783,7 +1783,7 @@
         "Pass one card at a time. With four of a kind, grab a spoon. After the first grab, anyone can grab. The player who misses a spoon gets a letter. Spell SPOONS and you are out. The last player left wins.": "مرّر ورقة واحدة كل مرة. عندما تجمع أربع أوراق من الرتبة نفسها خذ ملعقة. بعد أخذ الأولى يستطيع الجميع الأخذ. من تفوته الملعقة يأخذ حرفًا. اكتمال SPOONS يعني الخروج. يفوز آخر لاعب."
       },
       "client_strings": {
-        "title": "الملاعق",
+        "title": "الملاعق (3–8 لاعبين)",
         "wins": "فاز {name}",
         "draw": "تعادل",
         "your_turn": "دورك",
@@ -1896,7 +1896,7 @@
       }
     },
     "strings": {
-      "title": "Spoons",
+      "title": "Spoons (3–8 Players)",
       "wins": "{name} wins",
       "draw": "Draw",
       "your_turn": "Your turn",
@@ -1927,6 +1927,6 @@
       "server_only_dealer": "only dealer",
       "server_need_four_of_a_kind": "need four of a kind"
     },
-    "ui_code": "const BOARD = {\"kind\": \"spoons\"};\nconst WORDS = {\"title\": \"Spoons\", \"wins\": \"{name} wins\", \"draw\": \"Draw\", \"your_turn\": \"Your turn\", \"waiting\": \"Waiting {name}\", \"pass_card\": \"Pass {card}\", \"round\": \"Round {count}\", \"stake\": \"Cards in play · {count}\", \"war\": \"War · equal ranks\", \"flip\": \"Flip a card\", \"flip_war\": \"Play a war card\", \"slap\": \"Slap the pile\", \"bottom\": \"Bottom card\", \"challenge\": \"Attempts left · {count}\", \"spoons_left\": \"Spoons left · {count}\", \"hand\": \"Your hand\", \"grab\": \"Grab a spoon\", \"next_round\": \"Deal next round\", \"missed\": \"{name} missed a spoon\", \"server_not_seated\": \"not seated\", \"server_game_over\": \"game over\", \"server_eliminated\": \"eliminated\", \"server_pass_a_card_or_grab\": \"pass a card or grab\", \"server_already_passed\": \"already passed\", \"server_bad_card\": \"bad card\", \"server_grab_now\": \"grab now\", \"server_already_have_spoon\": \"already have spoon\", \"server_wait\": \"wait\", \"server_only_dealer\": \"only dealer\", \"server_need_four_of_a_kind\": \"need four of a kind\"};\n\nconst SUIT = {S:'♠', H:'♥', D:'♦', C:'♣'};\nconst RANK = {11:'J', 12:'Q', 13:'K', 14:'A'};\n\nfunction face(card) {\n  if (typeof card === 'string') return card;\n  if (card.r === 99) return '★';\n  return (RANK[card.r] ?? card.r) + (SUIT[card.s] ?? card.s);\n}\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (id,args={}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, key) => args[key] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0,13).join(''));\n    const seat = state.acting_for_player_index;\n    const turns = state.turn_of_player_indices ?? [];\n    const ongoing = state.status === 'ongoing';\n    const active = ongoing && !state.replay && turns.includes(seat);\n    const over = state.status === 'over';\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const commands = new Map();\n    const label = (id,text,x,y,font_size=20,color='#f4e7d1') =>\n      scene.labels.push({id,text,x,y,font_size,color});\n    const button = (id,label,move) => {\n      scene.controls.push({id,label,kind:'button'});\n      commands.set(id,move);\n    };\n    const piece = (id,type,x,y,text) => scene.pieces.push({id,type,board:'main',position:{x,y},text,actions:[]});\n    const card = (id,value,x,y,action = null) => {\n      const text = value == null ? '◇' : face(value);\n      const type = value == null ? 'back' : text.endsWith('♦') || text.endsWith('♥') ? 'red' : 'dark';\n      piece('body_'+id,type,x,y,text);\n      if (action) {\n        scene.targets.push({id,board:'main',position:{x,y},aria_label:t('pass_card',{card:text}),\n          color:'#00000000',hit_area:{x:-40,y:-49,width:80,height:98}});\n        commands.set(id,action);\n      }\n    };\n\n    label('title',t('title'),23,16,33);\n    const status = over ? v.winner >= 0 && v.winner != null ? t('wins',{name:names[v.winner]}) : t('draw') :\n      active ? t('your_turn') : t('waiting',{name:turns.length === 1 ? names[turns[0]] : ''});\n    label('status',status,24,58,20,'#a9d3c7');\n    const counts = v.counts ?? v.handCounts;\n    counts.forEach((count,i) => {\n      const turn = turns.includes(i);\n      const progress = v.letters?.[i];\n      const mark = v.spoons?.includes(i) ? ' ◆' : v.passed?.[i] ? ' ✓' : '';\n      const caption = names[i]+' · '+(progress || count)+mark;\n      label('player_'+i,caption,24+(i%3)*204,98+Math.floor(i/3)*25,16,turn?'#ffc879':'#eee1cb');\n    });\n\n    if (BOARD.kind === 'war') {\n      label('round',t('round',{count:v.round}),24,186,18);\n      label('stock',t('stake',{count:v.potCount}),455,186,18);\n      const shown = v.faceUp.some(Boolean) ? v.faceUp : v.lastFaceUp;\n      for (let i=0; i<2; i++) {\n        card('battle_'+i,shown?.[i],190+i*238,303);\n        label('battle_name_'+i,names[i],147+i*238,376,19);\n      }\n      if (v.warDepth) label('war',t('war'),24,414,20,'#ffc879');\n      if (active) button('flip',t(v.warDepth?'flip_war':'flip'),{flip:true});\n    } else if (BOARD.kind === 'ers') {\n      const pile = v.pile;\n      label('pile_count',t('stake',{count:pile.length}),24,186,18);\n      if (v.challenge) label('challenge',t('challenge',{count:v.challenge.left}),355,186,18);\n      const cards = pile.slice(-4);\n      if (pile.length > cards.length) {\n        card('bottom',pile[0],72,304);\n        label('bottom_label',t('bottom'),31,369,14,'#a9d3c7');\n      }\n      if (cards.length) cards.forEach((value,i) => card('pile_'+i,value,206+i*101,304));\n      else card('pile_empty',null,310,304);\n      if (v.slap) label('slap_call',t('slap'),24,404,26,'#ffc879');\n      if (active && !v.slap) button('flip',t('flip'),{type:'flip'});\n      if (active && pile.length) button('slap',t('slap'),{type:'slap'});\n    } else {\n      label('round',t('round',{count:v.round}),24,186,18);\n      label('spoons',t('spoons_left',{count:v.spoonsLeft}),410,186,18);\n      const spoons = Math.max(0,v.aliveCount-1);\n      for (let i=0; i<spoons; i++) {\n        const x = 49+i*82;\n        const color = i < v.spoons.length ? 'spoon_taken' : 'spoon';\n        piece('handle_'+i,color+'_handle',x,263);\n        piece('bowl_'+i,color+'_bowl',x,230);\n      }\n      const playerHand = v.hand ?? [];\n      if (playerHand.length) label('hand',t('hand'),24,310,19,'#a9d3c7');\n      playerHand.forEach((value,i) => card('hand_'+i,value,153+i*103,390,\n        active && v.phase === 'pass' ? {kind:'pass',card:value} : null));\n      const four = playerHand.length === 4 && playerHand.every(c=>c.slice(0,-1) === playerHand[0].slice(0,-1));\n      if (active && (v.phase === 'grab' || (v.phase === 'pass' && four))) button('grab',t('grab'),{kind:'grab'});\n      if (active && v.phase === 'roundEnd') button('next',t('next_round'),{kind:'next'});\n      if (v.phase === 'roundEnd' && v.loser != null) label('missed',t('missed',{name:names[v.loser]}),24,457,18);\n    }\n    const move = event?.type === 'tap' ? commands.get(event.id) : null;\n    return {scene,...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const BOARD = {\"kind\": \"spoons\"};\nconst WORDS = {\"title\": \"Spoons (3–8 Players)\", \"wins\": \"{name} wins\", \"draw\": \"Draw\", \"your_turn\": \"Your turn\", \"waiting\": \"Waiting {name}\", \"pass_card\": \"Pass {card}\", \"round\": \"Round {count}\", \"stake\": \"Cards in play · {count}\", \"war\": \"War · equal ranks\", \"flip\": \"Flip a card\", \"flip_war\": \"Play a war card\", \"slap\": \"Slap the pile\", \"bottom\": \"Bottom card\", \"challenge\": \"Attempts left · {count}\", \"spoons_left\": \"Spoons left · {count}\", \"hand\": \"Your hand\", \"grab\": \"Grab a spoon\", \"next_round\": \"Deal next round\", \"missed\": \"{name} missed a spoon\", \"server_not_seated\": \"not seated\", \"server_game_over\": \"game over\", \"server_eliminated\": \"eliminated\", \"server_pass_a_card_or_grab\": \"pass a card or grab\", \"server_already_passed\": \"already passed\", \"server_bad_card\": \"bad card\", \"server_grab_now\": \"grab now\", \"server_already_have_spoon\": \"already have spoon\", \"server_wait\": \"wait\", \"server_only_dealer\": \"only dealer\", \"server_need_four_of_a_kind\": \"need four of a kind\"};\n\nconst SUIT = {S:'♠', H:'♥', D:'♦', C:'♣'};\nconst RANK = {11:'J', 12:'Q', 13:'K', 14:'A'};\n\nfunction face(card) {\n  if (typeof card === 'string') return card;\n  if (card.r === 99) return '★';\n  return (RANK[card.r] ?? card.r) + (SUIT[card.s] ?? card.s);\n}\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (id,args={}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, key) => args[key] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0,13).join(''));\n    const seat = state.acting_for_player_index;\n    const turns = state.turn_of_player_indices ?? [];\n    const ongoing = state.status === 'ongoing';\n    const active = ongoing && !state.replay && turns.includes(seat);\n    const over = state.status === 'over';\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const commands = new Map();\n    const label = (id,text,x,y,font_size=20,color='#f4e7d1') =>\n      scene.labels.push({id,text,x,y,font_size,color});\n    const button = (id,label,move) => {\n      scene.controls.push({id,label,kind:'button'});\n      commands.set(id,move);\n    };\n    const piece = (id,type,x,y,text) => scene.pieces.push({id,type,board:'main',position:{x,y},text,actions:[]});\n    const card = (id,value,x,y,action = null) => {\n      const text = value == null ? '◇' : face(value);\n      const type = value == null ? 'back' : text.endsWith('♦') || text.endsWith('♥') ? 'red' : 'dark';\n      piece('body_'+id,type,x,y,text);\n      if (action) {\n        scene.targets.push({id,board:'main',position:{x,y},aria_label:t('pass_card',{card:text}),\n          color:'#00000000',hit_area:{x:-40,y:-49,width:80,height:98}});\n        commands.set(id,action);\n      }\n    };\n\n    label('title',t('title'),23,16,33);\n    const status = over ? v.winner >= 0 && v.winner != null ? t('wins',{name:names[v.winner]}) : t('draw') :\n      active ? t('your_turn') : t('waiting',{name:turns.length === 1 ? names[turns[0]] : ''});\n    label('status',status,24,58,20,'#a9d3c7');\n    const counts = v.counts ?? v.handCounts;\n    counts.forEach((count,i) => {\n      const turn = turns.includes(i);\n      const progress = v.letters?.[i];\n      const mark = v.spoons?.includes(i) ? ' ◆' : v.passed?.[i] ? ' ✓' : '';\n      const caption = names[i]+' · '+(progress || count)+mark;\n      label('player_'+i,caption,24+(i%3)*204,98+Math.floor(i/3)*25,16,turn?'#ffc879':'#eee1cb');\n    });\n\n    if (BOARD.kind === 'war') {\n      label('round',t('round',{count:v.round}),24,186,18);\n      label('stock',t('stake',{count:v.potCount}),455,186,18);\n      const shown = v.faceUp.some(Boolean) ? v.faceUp : v.lastFaceUp;\n      for (let i=0; i<2; i++) {\n        card('battle_'+i,shown?.[i],190+i*238,303);\n        label('battle_name_'+i,names[i],147+i*238,376,19);\n      }\n      if (v.warDepth) label('war',t('war'),24,414,20,'#ffc879');\n      if (active) button('flip',t(v.warDepth?'flip_war':'flip'),{flip:true});\n    } else if (BOARD.kind === 'ers') {\n      const pile = v.pile;\n      label('pile_count',t('stake',{count:pile.length}),24,186,18);\n      if (v.challenge) label('challenge',t('challenge',{count:v.challenge.left}),355,186,18);\n      const cards = pile.slice(-4);\n      if (pile.length > cards.length) {\n        card('bottom',pile[0],72,304);\n        label('bottom_label',t('bottom'),31,369,14,'#a9d3c7');\n      }\n      if (cards.length) cards.forEach((value,i) => card('pile_'+i,value,206+i*101,304));\n      else card('pile_empty',null,310,304);\n      if (v.slap) label('slap_call',t('slap'),24,404,26,'#ffc879');\n      if (active && !v.slap) button('flip',t('flip'),{type:'flip'});\n      if (active && pile.length) button('slap',t('slap'),{type:'slap'});\n    } else {\n      label('round',t('round',{count:v.round}),24,186,18);\n      label('spoons',t('spoons_left',{count:v.spoonsLeft}),410,186,18);\n      const spoons = Math.max(0,v.aliveCount-1);\n      for (let i=0; i<spoons; i++) {\n        const x = 49+i*82;\n        const color = i < v.spoons.length ? 'spoon_taken' : 'spoon';\n        piece('handle_'+i,color+'_handle',x,263);\n        piece('bowl_'+i,color+'_bowl',x,230);\n      }\n      const playerHand = v.hand ?? [];\n      if (playerHand.length) label('hand',t('hand'),24,310,19,'#a9d3c7');\n      playerHand.forEach((value,i) => card('hand_'+i,value,153+i*103,390,\n        active && v.phase === 'pass' ? {kind:'pass',card:value} : null));\n      const four = playerHand.length === 4 && playerHand.every(c=>c.slice(0,-1) === playerHand[0].slice(0,-1));\n      if (active && (v.phase === 'grab' || (v.phase === 'pass' && four))) button('grab',t('grab'),{kind:'grab'});\n      if (active && v.phase === 'roundEnd') button('next',t('next_round'),{kind:'next'});\n      if (v.phase === 'roundEnd' && v.loser != null) label('missed',t('missed',{name:names[v.loser]}),24,457,18);\n    }\n    const move = event?.type === 'tap' ? commands.get(event.id) : null;\n    return {scene,...(move ? {make_move:move} : {})};\n  },\n};\n"
   }
 }
