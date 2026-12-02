@@ -129,7 +129,7 @@ match winner.
 | Old Maid | 3 | `22c1e198-40dc-414f-b51c-054809ccad52` |
 | Elder Sign | 6 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
 | Guess Who | 11 | `3edeeff4-d411-4ed6-b6f3-4f38ae235492` |
-| Crazy Eights | 5 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
+| Crazy Eights | 5, 6 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
 | Dominion: Prosperity | 7 | `66859bb0-89fa-408f-aed3-3aab01eacb6a` |
 | Blackjack | 5, 6, 7 | `a51c6c5b-30f4-46b4-b061-0621ff598588` |
 | Sebastopol | 4, 5 | `f06011b5-3444-4a20-af9d-83eac8d9de25` |
@@ -209,6 +209,9 @@ and seven authored translations as sorted, two-space-indented UTF-8 JSON.
 For Mexican Train v5, extract server and UI JavaScript, rules and UI instructions
 as plain text. Export the named presentation fields, unit tests, and seven
 authored translations as sorted, two-space-indented UTF-8 JSON.
+For Crazy Eights v6, extract server and UI JavaScript, rules and UI instructions
+as plain text. Serialize the named presentation fields, unit tests, tutorial
+and seven authored translations as sorted JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
