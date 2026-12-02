@@ -137,13 +137,16 @@ for(const {game,players} of cases)test(`${game.name} [${game.id}@${game.version}
     await loginAs(page,owner);
     await page.goto(`/portal#game=${encodeURIComponent(game.id)}`);
     const pass=page.getByTestId('play-pass');
-    if(game.allowed_player_counts.length>1&&process.env.CHAOS_ALL_ROSTERS){
-      const count=pass.getByRole('button',{name:`Players: ${players}`,exact:true});
-      await count.click({timeout:15_000});
-      await expect(count).toHaveAttribute('aria-pressed','true');
+    await pass.getByRole('button',{name:/^(Pass and play|Start game)$/}).click({timeout:15_000});
+    if(game.allowed_player_counts.length>1){
+      const setup=page.getByRole('dialog',{name:'Pass and play',exact:true});
+      if(process.env.CHAOS_ALL_ROSTERS){
+        const count=setup.getByRole('button',{name:`Players: ${players}`,exact:true});
+        await count.click({timeout:15_000});
+        await expect(count).toHaveAttribute('aria-pressed','true');
+      }
+      await setup.getByRole('button',{name:'Pass and play',exact:true}).click({timeout:15_000});
     }
-    const start=pass.getByRole('button',{name:/^(Pass and play|Start game)$/});
-    await start.click({timeout:15_000});
     const stage=page.getByTestId('game-stage');
     await expect(stage).toBeVisible({timeout:12_000});
     await expect(stage.getByLabel('Loading game board')).toBeHidden({timeout:12_000});
