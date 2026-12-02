@@ -158,7 +158,7 @@ test('the address bar shares a multiplayer lobby and keeps the same link after p
   const creation=page.waitForRequest(request=>request.method()==='POST'&&new URL(request.url()).pathname==='/matches');
   await page.getByTestId('play-online').getByRole('button',{name:'Invite your friends to play',exact:true}).click();
   const submitted=await creation,body=submitted.postDataJSON();
-  expect(body).toEqual({game_id:created.id,bet_per_player:0,turn_seconds:null,match_kind:'multiplayer',num_computer_opponents:0,client_match_id:expect.any(String)});
+  expect(body).toEqual({game_id:created.id,bet_per_player:0,turn_seconds:null,match_kind:'multiplayer',target_player_count:2,num_computer_opponents:0,client_match_id:expect.any(String)});
   expect(body.client_match_id).toBeTruthy();expect(submitted.headers()['idempotency-key']).toBe(body.client_match_id);
   await expect(page.getByRole('button',{name:'Share link',exact:true})).toBeVisible();
   await expect(page.getByText(/^(?:Public match|Invite only)$/)).toHaveCount(0);
