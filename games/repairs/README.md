@@ -832,6 +832,24 @@ Banking requires a complete 6–5–4, and rerolling replaces both cargo dice.
 cover the core turn. BuildPlay plays five rounds with 2–4 players and draws
 when leaders tie.
 
+For Bao v6 (`9570c7f2-816b-4d34-b89e-f9f37553da16`), export the pinned
+authoring package. Extract `server.js`, `ui.js`, `rules.txt` and
+`ui_instructions.txt` as plain text. Serialize assets, boards, piece types,
+strings, viewport, catalog examples and schemas (`unit_tests.json`), tutorial,
+and the seven authored translations as sorted, two-space UTF-8 JSON. Apply
+`bao-v6.patch` to build v7.
+
+The repair aligns captures with the opposite inner pit and requires a
+previously occupied landing pit. Captured seeds enter from an inner end and
+sow inward. A long non-capturing sow follows the same compulsory-capture and
+inner-row rules as any other sow. The compact board highlights legal starts,
+previews the first drop, keeps the preceding move and capture count visible,
+and explains how the match ended. BuildPlay keeps Bao la kujifunza with two
+seeds per pit, automatic capture entry, end-of-turn row checks and a 400-turn
+draw limit.
+[Limiting Factor's Bao variants](https://limitingfactor.studio/games/bao/) ·
+[Donkers, Zanzibar Bao Rules for the Computer](https://cris.maastrichtuniversity.nl/ws/files/1739207/guid-4821b406-227f-42fd-8287-b23510b2c561-ASSET1.0.pdf#page=176)
+
 For Uckers v7 (`356fb234-ea98-4051-a8b4-cac28b91f8af`), export `server.js`,
 `ui.js`, `rules.txt`, and `ui_instructions.txt` from the pinned authoring
 package. Serialize assets, boards, motion, piece types, strings, viewport,
