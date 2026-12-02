@@ -128,7 +128,7 @@ match winner.
 | Go 9×9 | 1 | `2eae798e-0107-4bfb-b215-5e4568dd1162` |
 | Go 13×13 | 1 | `ffa5bba8-5996-48ca-87af-27d26919ef04` |
 | Snakes and Ladders | 5, 6 | `d01a55a5-c2d9-4f97-b727-efebdbe518f9` |
-| Cee-lo | 6 | `d5abb712-1eff-464a-9d1c-2dc4e9d1c15a` |
+| Cee-lo | 6, 9 | `d5abb712-1eff-464a-9d1c-2dc4e9d1c15a` |
 | Aurora Stations | 5 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Aurora Stations | 6 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Chaturaji | 6, 8 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
@@ -719,3 +719,16 @@ promotion in place on the last rank for stranded pawns and lances, the classic
 counterstrike restriction, and a 200-ply draw.
 [Japanese Chu Shogi Federation competition rules](https://www.chushogi-renmei.com/kouza/rule2007.htm)
 · [Lishogi Chu Shogi rules](https://lishogi.org/variant/chushogi)
+
+For Cee-lo v9, export the pinned server and UI JavaScript as plain text.
+Serialize the boards, piece types, strings, viewport, approved examples and
+schemas, seven authored translations, and `all_state_public` as sorted,
+two-space UTF-8 JSON. Apply `cee-lo-v9.patch` to build v10. The table keeps
+each player's dice and rank from the previous round until they roll again.
+It reports who scores or ties, highlights the active player, and publishes
+the match winner even in a free game. Public dice and scores allow continuous
+pass-and-play. BuildPlay keeps its 2–4 seat roll-off, triples above 4–5–6,
+scoreless ties, rotating opener and first-to-three finish.
+[Netexl’s non-banking rules](https://www.netexl.com/howtoplay/cee-lo/) and
+[Nordic Dice Games’ variants](https://nordicdicegames.com/games/cee-lo)
+document the shared roll-off structure and common ranking and tie variants.
