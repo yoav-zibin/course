@@ -47,7 +47,7 @@ match winner.
 | Uno | 6, 8 | `b167b753-0bde-4ce8-960b-063b658bcce4` |
 | Farkle | 6, 7 | `7ef98cb4-dc49-462e-8141-42d725910de4` |
 | Mexican Train | 4 | `97ac7f0f-5566-4f80-96fb-6d14001e1a50` |
-| Pig (30 points) | 4 | `e88b208a-a60f-47f2-954e-84fb2e03985a` |
+| Pig (30 points) | 4, 5 | `e88b208a-a60f-47f2-954e-84fb2e03985a` |
 | Pig (100 points) | 4 | `4cf1f12c-70ff-4a41-9df0-d4758a59b84b` |
 | Codenames | 3, 7, 8 | `43c459a8-10f6-42ff-a147-32a16eb1d916` |
 | American Mahjong | 4 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
