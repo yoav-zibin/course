@@ -17,7 +17,13 @@ COORDS = [(101, 244), (327, 232), (550, 245), (560, 372), (552, 515), (338, 548)
 
 def rebuild(package, kind, source):
     color, height = GAMES[kind]
-    strings = package["declarative_ui"]["strings"]
+    source_strings = package["declarative_ui"]["strings"]
+    # The platform's localized rules panel already contains the complete rules.
+    unused_rules = {key for key in source_strings if re.fullmatch(r"rule_?\d+", key)}
+    strings = {key: value for key, value in source_strings.items() if key not in unused_rules}
+    for translation in package["translations"].values():
+        for key in unused_rules:
+            translation["client_strings"].pop(key, None)
     code = package["server_code"]
     data = {"kind": kind}
     if kind == "domaine":
