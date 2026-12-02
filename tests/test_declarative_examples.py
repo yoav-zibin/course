@@ -46,6 +46,41 @@ def load(kind):
     return GameImport.model_validate(json.loads((EXAMPLES / (kind + '.json')).read_text()))
 
 
+def test_love_letter_target_outlines_leave_card_names_readable():
+    body = load('love_letter')
+    ui = DeclarativeLogic(body.declarative_ui)
+    play = {'card': 5, 'target': 'other', 'guess': None}
+    state = {
+        'type': 'state_changed', 'status': 'ongoing', 'move_count': 0,
+        'acting_for_player_index': 0,
+        'view': {
+            'myIndex': 0, 'round': 1, 'deckCount': 8, 'tokens': [0, 0],
+            'handCounts': [2, 1], 'myHand': [5, 5], 'playerIds': ['self', 'other'],
+            'removedUp': [1, 2, 3], 'active': [True, True], 'legal': [play],
+        },
+    }
+    scene = ui.reduce(state)['scene']
+    assert [target['position']['x'] for target in scene['targets']] == [170, 310]
+    for target in scene['targets']:
+        assert target['color'] == '#00000000' and 'label' not in target
+        assert target['aria_label']
+        assert target['hit_area'] == {'x': -48, 'y': -66, 'width': 96, 'height': 132}
+    removed = next(label for label in scene['labels'] if label['id'] == 'removed_label')
+    card = next(piece for piece in scene['pieces'] if piece['id'] == 'rem_0')
+    assert removed['y'] + removed['font_size'] < card['position']['y'] - 28
+
+    def tap(target, local_state=None):
+        return ui.reduce({
+            'type': 'ui_event', 'state_changed': state,
+            'event': {'type': 'tap', 'id': target['id']},
+        }, local_state)
+
+    selected = tap(scene['targets'][1])
+    opponent = next(target for target in selected['scene']['targets'] if target['id'] == 'tgt_1')
+    assert opponent['label'] and opponent['hit_area']['width'] > 44
+    assert tap(opponent, selected['local_state'])['make_move'] == play
+
+
 def message(logic, result, ctx, viewer):
     view=logic.call('viewFor',result['state'],viewer,ctx=ctx,seed=17)
     seat=next((i for i,p in enumerate(ctx['players']) if p['id']==viewer),None)
