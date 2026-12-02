@@ -126,10 +126,11 @@ test('a free rematch starts with both players and the opponent can open it from 
   await loginAs(page,bob);await page.goto('/portal');await page.getByRole('button',{name:'Notifications',exact:true}).click();
   await page.getByTestId(`notification-${entry.id}`).click();
   await expect(page).toHaveURL(new RegExp(`/invite/${next.invite_code}$`));
-  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
+  await expect(page.getByTestId('game-stage')).toBeVisible();
   await expect(page.getByRole('heading',{name:'Notifications',exact:true})).toHaveCount(0);
   expect((await inbox(request,bob)).items.some((item:any)=>item.id===entry.id)).toBe(false);
-  const joined=await request.get(`/matches/${next.id}`,{headers:headers(bob)});expect((await joined.json()).players.some((player:any)=>player.user_id===bob.id)).toBe(true);
+  await move(request,alice,next.id,0,0);
+  await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeEnabled();
 });
 
 test('opening a paid rematch request leaves the stake untouched until the opponent accepts',async({page,request},info)=>{

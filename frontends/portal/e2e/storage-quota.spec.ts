@@ -100,7 +100,12 @@ for(const fault of ['quota','cleanup-denied'] as const)test(`${fault}: cache fai
   expect(await sharedSaves(page)).toEqual(original.shared);expect(await credentialSaves(page)).toEqual(original.credentials);
   await page.screenshot({path:info.outputPath(`${fault}-authoritative-move-with-full-storage.png`),fullPage:true});
 
-  await page.goto(`/portal#game=${gameId}`);
+  // Match and catalog paths differ. Dispatch same-document navigation so the
+  // injected storage failure stays in effect for the catalog request.
+  await page.evaluate(id=>{
+    history.pushState(null,'',`/portal#game=${id}`);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  },gameId);
   await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Pass and play',exact:true})).toBeVisible();
   await expect(page.getByTestId('play-online').getByRole('button',{name:'Invite your friends to play',exact:true})).toBeEnabled();
