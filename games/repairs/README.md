@@ -121,7 +121,7 @@ match winner.
 | Cee-lo | 6 | `d5abb712-1eff-464a-9d1c-2dc4e9d1c15a` |
 | Aurora Stations | 5 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Aurora Stations | 6 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
-| Chaturaji | 6 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
+| Chaturaji | 6, 8 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
 | Junqi | 5 | `f39c5a1c-99cd-4e45-abf0-2c396dd18972` |
 | Senet | 6 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
 | Crownfields | 3 | `3aa17272-bb44-48a2-8396-f59b3fe66304` |
@@ -293,6 +293,9 @@ translations as sorted JSON from the version produced by the v6 patch.
 For Greed, extract the server and UI JavaScript, description, rules, and UI
 instructions as plain text. Serialize the named presentation fields, tutorial,
 and seven authored translations as sorted JSON.
+For Chaturaji v8, extract the server and UI JavaScript, rules, and UI
+instructions as plain text. Serialize the named presentation fields, public-state
+flag, existing unit-test examples, and seven authored translations as sorted JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
