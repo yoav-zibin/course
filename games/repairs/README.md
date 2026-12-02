@@ -41,6 +41,10 @@ repair shows the active player, reserves, legal captures, previous move and
 result. It preserves diagonal mills, capture protection, three-piece flying,
 the full-board draw and BuildPlay's 40-turn capture-free draw.
 
+For v9, apply `twelve-men-s-morris-v8.patch` to v8's `all_state_public.json`.
+The board, reserves, turn and move history are public to both players, so
+pass-and-play starts directly on the board and skips privacy handoffs.
+
 The [match outcome catalog](match-outcomes.json) records the pinned source and
 terminal result rule for each candidate. `tools/update_game_outcomes.py`
 generates the server-code edit, verifies its version, and submits it through
