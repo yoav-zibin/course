@@ -44,7 +44,7 @@ match winner.
 | Samurai | 3 | `6ab87318-7e51-495c-981e-5de9065fc290` |
 | Banqi | 4 | `4d5a12b7-ff99-4b8a-890f-aea9315edd4f` |
 | All Fives | 4, 7, 8 | `c7d6cbeb-e209-4260-a1b5-fcb0cf14ed0e` |
-| Guandan | 3 | `50ebb440-5eda-4cd8-85f2-c171e28f8e88` |
+| Guandan | 3, 5 | `50ebb440-5eda-4cd8-85f2-c171e28f8e88` |
 | Chaturaji | 4 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
 | Dara | 4 | `a3d6d097-216d-4c8e-aa8c-16cc3d8c2d10` |
 | Parcheesi | 4 | `cfc7c8bd-ce8f-4399-a6ab-f51237f438d0` |
