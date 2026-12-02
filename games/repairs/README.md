@@ -82,7 +82,7 @@ match winner.
 | Kings in the Corner | 2 | `dc5b8251-0b49-466f-b503-babaea9cfa78` |
 | Splendor | 2 | `56db43a3-4ec6-4707-aa76-cdc53c46cf5f` |
 | Aurora Stations | 3 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
-| Zendo | 3 | `a389a6e9-c04e-4ec3-a41a-4a7876108bb7` |
+| Zendo | 3, 5 | `a389a6e9-c04e-4ec3-a41a-4a7876108bb7` |
 | Generala | 5 | `00d3e5dd-95b6-4972-abf3-f9da0f7d6982` |
 | Uckers | 5 | `356fb234-ea98-4051-a8b4-cac28b91f8af` |
 | Matador | 4 | `d80987cb-cda0-4861-97ee-e294dded92c1` |
@@ -382,6 +382,15 @@ The repair publishes as v8. The [Cheshire East Filipino Community edition](https
 documents single-round play, and [de Voogt's Philippine Sungka study](https://asianethnology.org/article/149599-philippine-sungka-and-cultural-contact-in-southeast-asia/attachment/313510.pdf#page=4)
 documents relay sowing and capture across the board. BuildPlay keeps the
 sequential opening, the opposite-house capture condition and the 300-move limit.
+
+For Zendo v5, extract the server and UI JavaScript and plain-text UI
+instructions from the pinned authoring package. Serialize the named
+presentation fields, existing unit-test examples and seven authored
+translations as sorted, two-space-indented UTF-8 JSON. The repair publishes
+as v6. [Looney Labs’ rules](https://www.looneylabs.com/content/zendo) provide
+the reference for the opposing opening examples, public marks and victory
+by deduction. BuildPlay uses a server moderator, 16 fixed hypotheses,
+elimination on a wrong guess and a 30-build limit.
 
 Normalize each source file to
 one final newline before applying the corresponding diff with
