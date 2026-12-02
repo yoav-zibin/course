@@ -534,3 +534,7 @@ players, wedge awards for headquarters and every second correct answer in a
 streak, and a final question after earning all six wedges.
 [Hasbro’s Classic Edition rules](https://instructions.hasbro.com/en-au/instruction/trivial-pursuit-game-classic-edition)
 document the category and wedge goal.
+
+For Trivial Pursuit v5, extract the pinned UI JavaScript and sorted piece
+types. The follow-up publishes as v6 and fits Arabic scene labels to the
+renderer’s fixed text origin while keeping adjacent position markers apart.
