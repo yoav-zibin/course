@@ -620,6 +620,40 @@ def _expedition_event(ui, message, frame, move):
     return frame if frame.get("make_move") == move else None
 
 
+def _capture_table_event(ui, message, frame, move):
+    """Select actual fishing cards and builds, or resolve a flower-card pairing."""
+    view = message["view"]
+    action = move.get("action")
+    if "sweeps" in view and action in {"capture", "build", "trail"}:
+        points = [f"fish_hand_{move['card']}"]
+        selected = [(f"fish_loose_{card}", "card", card) for card in move.get("cards", ())]
+        builds = move.get("builds", [move["build"]] if "build" in move else [])
+        selected.extend((f"fish_build_{key}", "build", key) for key in builds)
+        page = 0
+        for identifier, field, value in selected:
+            index = next(i for i, item in enumerate(view["table"]) if item.get(field) == value)
+            next_page = index // 14
+            direction = "fish_next" if next_page > page else "fish_previous"
+            points.extend([direction] * abs(next_page - page))
+            points.append(identifier)
+            page = next_page
+        points.append(f"fish_make_{move['value']}" if action == "build" else f"fish_{action}")
+    elif "board_choices" in view and "floor" in view and move.get("take"):
+        index = view["floor"].index(move["take"])
+        points = [f"flower_hand_{move['card']}"] if action == "play" else []
+        points.extend(["flower_next"] * (index // 24))
+        points.append(f"flower_take_{move['take']}")
+    else:
+        return None
+    for identifier in points:
+        event = {"type": "tap", "id": identifier}
+        if event not in offered_events(frame["scene"]):
+            return None
+        frame = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                          frame.get("local_state"))
+    return frame if frame.get("make_move") == move else None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -630,6 +664,11 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """
     if isinstance(move, dict):
         view = message["view"]
+        if any(item["id"].startswith(("fish_hand_", "flower_take_", "flower_hand_"))
+               for item in frame["scene"].get("targets", ())):
+            result = _capture_table_event(ui, message, frame, move)
+            if result is not None:
+                return result
         if any(key in view for key in ("routeScores", "exps", "dealerPool")):
             result = _expedition_event(ui, message, frame, move)
             if result is not None:

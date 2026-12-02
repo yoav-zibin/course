@@ -58,6 +58,7 @@ HIDDEN_FIXTURES.update({
     "punct", "rithmomachy",
     "laser_reflection", "orapa_mine",
     "cinch", "lost_cities", "lost_cities_single_round",
+    "casino", "go_stop", "koi_koi",
     "elfer_raus", "speed", "spit",
     "cabo", "golf_face_up_columns", "schwimmen",
     "goita", "nain_jaune", "spellbinder", "the_little_orchard", "yahtzee",
