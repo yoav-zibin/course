@@ -137,7 +137,7 @@ match winner.
 | Elder Sign | 6 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
 | Guess Who | 11 | `3edeeff4-d411-4ed6-b6f3-4f38ae235492` |
 | Crazy Eights | 5, 6, 7 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
-| Dominion: Prosperity | 7 | `66859bb0-89fa-408f-aed3-3aab01eacb6a` |
+| Dominion: Prosperity | 7, 8 | `66859bb0-89fa-408f-aed3-3aab01eacb6a` |
 | Blackjack | 5, 6, 7 | `a51c6c5b-30f4-46b4-b061-0621ff598588` |
 | Sebastopol | 4, 5 | `f06011b5-3444-4a20-af9d-83eac8d9de25` |
 | Sergeant Major | 6, 7 | `1659e2f4-64da-4001-b57d-83f38ae1f909` |
@@ -241,6 +241,8 @@ translations as sorted JSON.
 For Ticket to Ride: Europe v5, use the current [game source](../declarative/ticket_to_ride_europe.json).
 Extract the server and UI JavaScript, description, rules and UI instructions as plain text.
 Serialize the named presentation fields, unit tests and seven authored translations as sorted JSON.
+For Dominion: Prosperity v8, extract the named presentation fields and seven authored
+translations as sorted JSON. Extract UI JavaScript and UI instructions as plain text.
 For Michigan v4, extract server and UI JavaScript, rules and UI instructions as plain text.
 Serialize the named presentation fields, unit tests and seven authored translations as sorted JSON.
 For v5, extract only the UI JavaScript. The current package is [Michigan](../declarative/card-table/michigan.json).
