@@ -12,7 +12,7 @@
 -const SOURCE_STRINGS={"title": "Pig (30 points)", "turn": "Player {n}", "finished": "Finished", "roll": "Roll", "hold": "Hold", "take": "Take {n}", "cell": "Cell {n}", "sow": "Sow pit {n}", "server_invalid": "Illegal move", "score": "{a} : {b}"};
 -// Prefix with KIND and SOURCE_STRINGS when packaging. Same script runs in
 -// QuickJS on native hosts and in the portal's isolated presentation worker.
-@@ -6,20 +2,24 @@
+@@ -6,20 +2,27 @@
 -  reduce(message, localState) {
 -    const m=message.type==='ui_event'?message.state_changed:message;
 -    const s=m.view||m.state;
@@ -38,12 +38,15 @@
 +    const state = frame.view || frame.state;
 +    const t = (key, values = {}) => (frame.strings?.[key] || key)
 +      .replace(/\{(\w+)\}/g, (_, name) => String(values[name]));
-+    const playerName = seat => {
-+      const name = frame.players?.find(player => player.player_index === seat)?.name;
-+      if (!name) return t('player', {n: seat + 1});
++    const names = state.scores.map((_, seat) => {
++      const name = frame.players?.find(player => player.player_index === seat)?.name || '';
 +      const characters = Array.from(name);
-+      return characters.length > 12 ? characters.slice(0, 12).join('') + '…' : name;
-+    };
++      return characters.length > 9
++        ? characters.slice(0, 5).join('') + '…' + characters.slice(-3).join('')
++        : name;
++    });
++    const playerName = seat => names[0] !== names[1] && names[seat]
++      ? names[seat] : t('player', {n: seat + 1});
 +    const playing = frame.status === 'ongoing' && !state.over;
 +    const canAct = playing && !frame.replay && frame.acting_for_player_index === state.turn;
 +    const legal = canAct ? state.legal || [] : [];
@@ -57,7 +60,7 @@
 +      ? legal.find(option => message.event.id === 'action_' + option.action)
 +      : undefined;
 +    if (move) controls.forEach(control => { control.disabled = true; });
-@@ -27,11 +27,7 @@
+@@ -27,11 +30,7 @@
 -      legal.forEach(move=>controls.push({id:keyOf(move),kind:'button',label:t(move.action)}));
 -    }else if(KIND==='mancala'){
 -      s.board.forEach((n,cell)=>pieces.push({id:'stonepit_'+cell,type:cell===6||cell===13?'store':'p0',board:'main',position:{cell:String(cell)},text:String(n),actions:legal.some(move=>move.pit===cell)?['tap']:[]}));
@@ -76,7 +79,7 @@
 +    if (closed) {
 +      turnText = t('finished');
 +      if (state.over) turnText = winner < 0 ? t('draw') : t('winner', {name: playerName(winner)});
-@@ -39,20 +35,7 @@
+@@ -39,20 +38,7 @@
 -    // Appearance alone is not an interaction. Placed counters, marks and dice
 -    // stay passive; legal destinations and enabled buttons supply their hints.
 -    for(const piece of pieces)if(!piece.actions)piece.actions=[];
@@ -104,13 +107,13 @@
 +    if (state.roll === 1) feedback = t('bust');
 +    if (state.roll > 1) {
 +      feedback = state.total === 0 ? t('banked_feedback') : t('safe_roll', {n: state.roll});
-@@ -60 +43,27 @@
+@@ -60 +46,27 @@
 -    return out;
 +    if (state.over && state.turns >= 300 && Math.max(...state.scores) < 30) feedback = t('limit');
 +    const labels = [];
 +    const label = (id, text, x, y, font_size, color = '#ffffff') =>
 +      labels.push({id, text, x, y, font_size, color});
-+    label('status', turnText, 22, 16, 27, '#fae092');
++    label('status', turnText, 22, 16, 24, '#fae092');
 +    label('goal', t('goal'), 22, 50, 20);
 +    label('banked-heading', t('banked'), 22, 88, 19, '#c5d5ec');
 +    state.scores.forEach((score, seat) => {
@@ -224,7 +227,7 @@
 +  "goal": "First to bank 30 wins",
 @@ -6,0 +11,5 @@
 +  "last_roll": "Last roll",
-+  "limit": "300 actions reached. Banked points count.",
++  "limit": "300 actions. Banked points count.",
 +  "named_turn": "{name}’s turn",
 +  "opening": "Roll to start. A 1 ends your turn.",
 +  "player": "Player {n}",
@@ -270,7 +273,7 @@
 +      "goal": "أول من يدّخر 30 نقطة يفوز",
 @@ -8,0 +13,5 @@
 +      "last_roll": "آخر رمية",
-+      "limit": "بلغت 300 حركة. تُحسب النقاط المدّخرة.",
++      "limit": "300 حركة. النقاط المدّخرة فقط.",
 +      "named_turn": "دور {name}",
 +      "opening": "ارمِ النرد. ظهور 1 ينهي دورك.",
 +      "player": "اللاعب {n}",
@@ -283,7 +286,7 @@
 -      "title": "بيغ (٣٠ نقطة)",
 -      "turn": "اللاعب {n}",
 -      "unbanked": "نقاط غير محفوظة في هذا الدور",
-+      "unbanked": "النقاط المعرّضة للخسارة",
++      "unbanked": "نقاط الدور",
 +      "winner": "فاز {name}",
 @@ -29,2 +35,5 @@
 -      "banking_help": "Mit Halten sicherst du Punkte. Ab 30 gewinnst du.",
@@ -324,7 +327,7 @@
 +      "goal": "Gana quien llegue a 30",
 @@ -58,0 +75,5 @@
 +      "last_roll": "Última tirada",
-+      "limit": "Límite de 300. Cuentan los puntos guardados.",
++      "limit": "300 jugadas. Puntos guardados.",
 +      "named_turn": "Turno de {name}",
 +      "opening": "Tira para empezar. Un 1 acaba tu turno.",
 +      "player": "Jugador {n}",
@@ -351,7 +354,7 @@
 +      "goal": "Le premier à 30 points gagne",
 @@ -83,0 +106,5 @@
 +      "last_roll": "Dernier lancer",
-+      "limit": "Limite de 300. Seuls les points acquis comptent.",
++      "limit": "300 actions. Points acquis seuls.",
 +      "named_turn": "Tour de {name}",
 +      "opening": "Lancez. Un 1 termine votre tour.",
 +      "player": "Joueur {n}",
@@ -375,10 +378,10 @@
 +      "die_value": "पासे पर {n} है",
 +      "draw": "बराबरी",
 @@ -107,0 +135 @@
-+      "goal": "पहले 30 अंक जमा करने वाला जीतेगा",
++      "goal": "पहले 30 जमा अंकों पर जीत",
 @@ -108,0 +137,5 @@
 +      "last_roll": "पिछला रोल",
-+      "limit": "300 चालें पूरी। जमा अंक गिने गए।",
++      "limit": "300 चालें। केवल जमा अंक।",
 +      "named_turn": "{name} की बारी",
 +      "opening": "रोल करें। 1 आने पर बारी खत्म।",
 +      "player": "खिलाड़ी {n}",
@@ -405,7 +408,7 @@
 +      "goal": "Quem guardar 30 pontos vence",
 @@ -133,0 +168,5 @@
 +      "last_roll": "Último lançamento",
-+      "limit": "Limite de 300. Valem os pontos guardados.",
++      "limit": "300 jogadas. Só os pontos guardados.",
 +      "named_turn": "Vez de {name}",
 +      "opening": "Lance. Um 1 encerra sua vez.",
 +      "player": "Jogador {n}",
