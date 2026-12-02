@@ -354,8 +354,8 @@
   },
   "images": [
     {
-      "caption": "Cover",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#233649\"/><rect x=\"10\" y=\"10\" width=\"236\" height=\"124\" rx=\"5\" fill=\"#1a2a39\"/><g fill=\"#e6d8be\" font-family=\"monospace\" font-size=\"11\"><text x=\"20\" y=\"31\">{</text><text x=\"20\" y=\"46\">  &quot;counter&quot;: 0,</text><text x=\"20\" y=\"61\">  &quot;note&quot;: &quot;&quot;</text><text x=\"20\" y=\"76\">}</text></g></svg>"
+      "caption": "A slate-blue diagnostic window with a highlighted status lamp and symbolic data rows.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\"><rect width=\"640\" height=\"360\" fill=\"#172737\"/><rect x=\"73\" y=\"45\" width=\"494\" height=\"270\" rx=\"18\" fill=\"#294258\" stroke=\"#688299\" stroke-width=\"3\"/><path d=\"M74 92h492\" stroke=\"#688299\" stroke-width=\"3\"/><circle cx=\"102\" cy=\"68\" r=\"8\" fill=\"#e7be75\"/><circle cx=\"129\" cy=\"68\" r=\"8\" fill=\"#91bbb6\"/><circle cx=\"156\" cy=\"68\" r=\"8\" fill=\"#b3c5df\"/><path d=\"M165 133l-24 18 24 18m306-36 24 18-24 18\" fill=\"none\" stroke=\"#e8c18a\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M185 151h67m26 0h53m25 0h80M212 195h98m23 0h60m-181 43h51m26 0h90m28 0h31m-253 42h88\" fill=\"none\" stroke=\"#a8c5cc\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M391 115l-24 52\" stroke=\"#ced9a2\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>"
     },
     {
       "caption": "After · mover",
