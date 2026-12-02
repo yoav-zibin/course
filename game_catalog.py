@@ -65,7 +65,7 @@ class GameCatalog:
                 game, code="", server_code=None,
                 import_package={
                     "declarative_ui": {},
-                    "images": bool((game.import_package or {}).get("images")),
+                    "cover_digest": game.cover_digest,
                 },
             )
             for game in games

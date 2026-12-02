@@ -33,15 +33,23 @@ def test_carousel_cache_is_shared_and_keeps_serving_during_background_refresh():
     try:
         # A normal edit may both rewrite and remove stored code chunks.
         # Neither operation changes public catalog visibility.
-        store.put_game_version(replace(game, code=game.code + ' ' * 200_000))
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><rect width="16" height="9" fill="blue"/></svg>'
+        initial_package = {**game.import_package, "images": [{"caption": "Cover", "svg": svg}]}
+        store.put_game_version(replace(game, code=game.code + ' ' * 200_000, import_package=initial_package))
         path = '/v2/games/carousels/miscellaneous'
         before = api.ok('GET', path)
         assert before['items'][0]['name'] == game.name
+        cover_url = before['items'][0]['cover_url']
+        assert cover_url.startswith(f'/games/{game.id}/versions/{game.version}/cover?v=')
+        assert api.client.get(cover_url).text == svg
+        assert 'images' not in store.game_catalog().games[game.id].import_package
         with patch.object(store, '_run_query', wraps=store._run_query) as query:
             # Account and language headers cannot cause another catalog load.
             assert api.ok('GET', path, as_user=owner) == before
             assert api.client.get(path, headers={'Accept-Language':'es'}).json() == before
-            store.put_game_version(replace(game, name='Updated catalog title'))
+            new_svg = svg.replace('blue', 'red')
+            package = {**initial_package, "images": [{"caption": "Cover", "svg": new_svg}]}
+            store.put_game_version(replace(game, name='Updated catalog title', import_package=package))
             assert api.ok('GET', path) == before
             clock[0] = 179
             assert api.ok('GET', path) == before
@@ -72,7 +80,11 @@ def test_carousel_cache_is_shared_and_keeps_serving_during_background_refresh():
                     finally:
                         release.set()
                     refresh.result(timeout=5)
-            assert api.ok('GET', path)['items'][0]['name'] == 'Updated catalog title'
+            refreshed = api.ok('GET', path)['items'][0]
+            assert refreshed['name'] == 'Updated catalog title'
+            assert refreshed['version'] == game.version
+            assert refreshed['cover_url'] != cover_url
+            assert api.client.get(refreshed['cover_url']).text == new_svg
             assert query.call_count == 1
     finally:
         api.client.close()

@@ -249,6 +249,23 @@ class Game:
         """Whether this stored version has the portable presentation contract."""
         return isinstance((self.import_package or {}).get("declarative_ui"), dict)
 
+    @property
+    def cover_digest(self) -> str | None:
+        if not self.is_declarative:
+            return None
+        package = self.import_package or {}
+        # Carousel projections retain only the digest, keeping SVGs out of the
+        # shared catalog cache while still identifying the current cover.
+        digest = package.get("cover_digest")
+        if isinstance(digest, str):
+            return digest
+        images = package.get("images")
+        if isinstance(images, list) and images and isinstance(images[0], dict):
+            svg = images[0].get("svg")
+            if isinstance(svg, str) and svg:
+                return hashlib.sha256(svg.encode()).hexdigest()
+        return None
+
 
 # The import package keys for the resubmission secret. Packages written
 # before the hash-only change carry the secret itself under
