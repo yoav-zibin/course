@@ -99,7 +99,7 @@ const num=(v,f=0)=>{ "worklet"; return Number.isFinite(v)?v:f; };
   }
   function checkElement(kind,item) {
     "worklet";
-    const fields={pieces:["id","type","board","position","text","aria_label","asset","rotation","scale","opacity","z","face","move_targets","selected","hidden","draggable","actions","animation","hand","parent","pivot","mirror_x","mirror_y","count","die_value"],targets:["id","board","position","label","aria_label","color","asset","hit_area","hit_shape","preview"],labels:["id","text","x","y","color","font_size"],controls:["id","label","kind","value","min","max","step","options","disabled"],paths:["id","points","color","width"]};
+    const fields={pieces:["id","type","board","position","text","aria_label","asset","rotation","scale","opacity","z","face","move_targets","selected","hidden","draggable","actions","animation","hand","parent","pivot","mirror_x","mirror_y","count","die_value"],targets:["id","board","position","label","aria_label","color","asset","hit_area","hit_shape","preview"],labels:["id","text","x","y","color","font_size","clock_deadline_ms"],controls:["id","label","kind","value","min","max","step","options","disabled"],paths:["id","points","color","width"]};
     const required={pieces:["id","type","board","position"],targets:["id","board","position"],labels:["id","text","x","y"],controls:["id","label","kind"],paths:["id","points"]};
     knownObject(item,fields[kind],required[kind]);
     for(const key of ["id","type","board","asset","parent"])if(key in item&&!isId(item[key]))throw new Error(t("ui.declarative.error.invalid_ui_identifier", {}, "Invalid UI identifier"));
@@ -108,6 +108,7 @@ const num=(v,f=0)=>{ "worklet"; return Number.isFinite(v)?v:f; };
     for(const key of ["selected","hidden","draggable","disabled","mirror_x","mirror_y"])if(key in item&&typeof item[key]!=="boolean")throw new Error(t("ui.declarative.error.invalid_ui_flag", {}, "Invalid UI flag"));
     for(const key of ["rotation","z","x","y","min","max"])if(key in item&&(typeof item[key]!=="number"||Math.abs(item[key])>100000))throw new Error(t("ui.declarative.error.invalid_numeric_geometry", {}, "Invalid numeric geometry"));
     for(const key of ["scale","font_size","width","step"])if(key in item&&(!(typeof item[key]==="number"&&item[key]>0)||item[key]>(key==="scale"?100:100000)))throw new Error(t("ui.declarative.error.invalid_positive_geometry", {}, "Invalid positive geometry"));
+    if("clock_deadline_ms" in item&&(!Number.isSafeInteger(item.clock_deadline_ms)||item.clock_deadline_ms<1))throw new Error(t("ui.declarative.error.invalid_ui_object_fields", {}, "Invalid UI object fields"));
     if("opacity" in item&&(typeof item.opacity!=="number"||item.opacity<0||item.opacity>1))throw new Error(t("ui.declarative.error.invalid_opacity", {}, "Invalid opacity"));
     if("face" in item&&!["front","back"].includes(item.face))throw new Error(t("ui.declarative.error.invalid_piece_face", {}, "Invalid piece face"));
     if("position" in item){
