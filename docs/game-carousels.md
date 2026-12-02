@@ -16,7 +16,7 @@ of the same game or gaming family and documented reach as rough signals. Keep
 close calls stable. The initial ordering used online reach and editorial
 estimates for smaller titles.
 
-The December 2, 2026 review assigned all 642 published games to a home row.
+The December 2, 2026 review assigned all 650 published games to a home row.
 Ordering within categories uses Board Game Arena's recent-play counts for
 matching titles and clearly identified editions of the same game, and Lichess
 weekly player counts for its chess variants. BuildPlay match starts and
