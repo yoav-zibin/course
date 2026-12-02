@@ -58,6 +58,7 @@ match winner.
 | Boggle | 2 | `7ef83fe8-54d9-4e5b-aedc-3a22ea3a7bae` |
 | Catan | 5 | `eef4cdd2-ab5a-4e00-a3c9-9e801e7239c9` |
 | Catan | 6 | `eef4cdd2-ab5a-4e00-a3c9-9e801e7239c9` |
+| Catan | 12 | `eef4cdd2-ab5a-4e00-a3c9-9e801e7239c9` |
 | Blackjack | 3 | `a51c6c5b-30f4-46b4-b061-0621ff598588` |
 | Kings in the Corner | 2 | `dc5b8251-0b49-466f-b503-babaea9cfa78` |
 | Splendor | 2 | `56db43a3-4ec6-4707-aa76-cdc53c46cf5f` |
@@ -138,6 +139,8 @@ Serialize JSON with two-space indentation and unescaped Unicode.
 For the Go, Snakes and Ladders, and Cee-lo patches, sort JSON object keys.
 When present, `rules.json` and `tutorial.json` are the authoring package's
 `rules` and `tutorial` fields.
+For Catan v12 onward, sort JSON object keys, use the authored translations without
+English, and extract the rules and UI instructions as plain text.
 For the Sergeant Major patches, sort JSON object keys and extract the rules and UI
 instructions as plain text. The complete current source is [Sergeant Major](../declarative/sergeant_major.json).
 For the Aurora Stations v5 patch, sort object keys in the extracted board JSON.
