@@ -127,7 +127,7 @@ match winner.
 | Senet | 6 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
 | Crownfields | 3, 4, 5 | `3aa17272-bb44-48a2-8396-f59b3fe66304` |
 | Crazy Eights | 4 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
-| Dots and Boxes | 6 | `ee37f000-e93c-4454-ae5b-32bc0d215ab0` |
+| Dots and Boxes | 6, 7 | `ee37f000-e93c-4454-ae5b-32bc0d215ab0` |
 | Dots (Kropki) | 5, 6 | `9dc613de-a407-4699-9500-6bc1c1c88554` |
 | Aggravation | 6 | `51ac3ade-c79d-4e17-a57e-1d087c50453f` |
 | Chickenfoot | 5 | `bd04e481-919c-4a25-8f17-81921e5d5fbf` |
@@ -175,6 +175,13 @@ For the Dots and Boxes and Blackjack results patches, extract
 `declarative_ui.strings` to `strings.json` and the authored translations
 to `translations.json`. Sort object keys for these two files and omit the
 synthesized English translation.
+For Dots and Boxes v7, extract the pinned server and UI JavaScript, rules and
+UI instructions. Serialize the boards, viewport, piece types, strings, existing
+unit-test examples, and seven authored translations as sorted JSON. The repair
+publishes as v8 and keeps the nine-box grid, two to four seats, and draws on a
+tie for first. [ThinkFun's rulesheet](https://legacy.thinkfun.com/wp-content/uploads/2015/10/GameNightMats-EDU0001-DotsandBoxesChallenges.pdf)
+documents the consecutive moves after claiming a box and the most-boxes win.
+
 For Dots v5, extract the server and UI JavaScript, rules and UI instructions as
 plain text. Serialize boards, piece types, strings, viewport, the existing
 unit-test examples and seven authored translations as sorted JSON. The repair
