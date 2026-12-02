@@ -1,0 +1,1942 @@
+{
+  "name": "Fury of Dracula",
+  "description": "Dracula moves secretly across Europe while hunters follow his trail to catch him before he survives all 12 rounds.",
+  "language": "en",
+  "allowed_player_counts": [
+    2,
+    3,
+    4
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Fury of Dracula is a hidden-movement game for 2 to 4 players on a map of ten European cities: London, Paris, Madrid, Rome, Vienna, Berlin, Warsaw, Budapest, Athens and Constantinople. Seat 0 is Dracula; the other seats are hunters. Dracula starts in a secret city chosen from the players and the pot, and the hunters start in London, Paris and Berlin. The game lasts 12 rounds. In each round Dracula moves first, in secret, to his own city or a neighbouring city, and leaves a trail: the hunters learn the city he just left, and the trail keeps his last three cities. Then each hunter in turn moves to their own city or a neighbouring city. If a hunter moves onto Dracula's city, Dracula is caught and the hunters win at once. If Dracula survives all 12 rounds, he matures and wins. Hunters see the trail and every hunter's position, but never Dracula's current city; Dracula sees everything. Spectators see what the hunters see. When the game ends, Dracula's city is revealed. A caught Dracula pays the pot to the human hunters, split equally; a surviving Dracula takes the whole pot if he is human, and if Dracula is a computer the pot returns to the human hunters. This BuildPlay version is 2 to 4 players: one Dracula and one to three hunters. It leaves out the real game's combat, cards, encounters and sea travel.",
+  "ui_instructions": "A map of ten European cities joined by roads. Tap your city to stay, or a neighbouring city to move there. Dracula's trail is listed below the map, with the round number and each player's position. Hunters never see Dracula's city until the game ends. The status line tells you whose turn it is and who won. Readable on phones, tablets and laptops, in portrait and landscape.",
+  "unit_tests": {
+    "cases": [
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Dracula moves from his secret starting city to a neighbouring city, leaving his first trail mark.",
+        "expected_state": {
+          "caught": false,
+          "dracula": 6,
+          "hunters": [
+            0
+          ],
+          "matured": false,
+          "over": false,
+          "round": 1,
+          "toMove": 1,
+          "trail": [
+            9
+          ]
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "dracula": 6,
+          "hunters": [
+            0
+          ],
+          "trail": [
+            9
+          ],
+          "round": 1,
+          "toMove": 1,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "dracula": -1,
+          "hunters": [
+            0
+          ],
+          "trail": [
+            9
+          ],
+          "round": 1,
+          "toMove": 1,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#7a1f1f\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before hunters",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#7a1f1f\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After hunters",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "city": 6
+        },
+        "name": "Dracula's first move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "caught": false,
+          "dracula": 9,
+          "hunters": [
+            0
+          ],
+          "matured": false,
+          "over": false,
+          "round": 1,
+          "toMove": 0,
+          "trail": []
+        },
+        "view_of_mover": {
+          "dracula": 9,
+          "hunters": [
+            0
+          ],
+          "trail": [],
+          "round": 1,
+          "toMove": 0,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "view_of_other": {
+          "dracula": -1,
+          "hunters": [
+            0
+          ],
+          "trail": [],
+          "round": 1,
+          "toMove": 0,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 0,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dave",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "With four players, Dracula makes his first secret move and the turn passes to the first hunter.",
+        "expected_state": {
+          "caught": false,
+          "dracula": 4,
+          "hunters": [
+            0,
+            1,
+            5
+          ],
+          "matured": false,
+          "over": false,
+          "round": 1,
+          "toMove": 1,
+          "trail": [
+            7
+          ]
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "dracula": 4,
+          "hunters": [
+            0,
+            1,
+            5
+          ],
+          "trail": [
+            7
+          ],
+          "round": 1,
+          "toMove": 1,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "dracula": -1,
+          "hunters": [
+            0,
+            1,
+            5
+          ],
+          "trail": [
+            7
+          ],
+          "round": 1,
+          "toMove": 1,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#7a1f1f\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before hunters",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#7a1f1f\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After hunters",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "city": 4
+        },
+        "name": "Dracula's first move with four players",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "caught": false,
+          "dracula": 7,
+          "hunters": [
+            0,
+            1,
+            5
+          ],
+          "matured": false,
+          "over": false,
+          "round": 1,
+          "toMove": 0,
+          "trail": []
+        },
+        "view_of_mover": {
+          "dracula": 7,
+          "hunters": [
+            0,
+            1,
+            5
+          ],
+          "trail": [],
+          "round": 1,
+          "toMove": 0,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "view_of_other": {
+          "dracula": -1,
+          "hunters": [
+            0,
+            1,
+            5
+          ],
+          "trail": [],
+          "round": 1,
+          "toMove": 0,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 1,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Bob moves from London to Paris, one step closer to the trail city Vienna.",
+        "expected_state": {
+          "caught": false,
+          "dracula": 6,
+          "hunters": [
+            1,
+            1
+          ],
+          "matured": false,
+          "over": false,
+          "round": 1,
+          "toMove": 2,
+          "trail": [
+            4
+          ]
+        },
+        "expected_turn": [
+          "u3"
+        ],
+        "expected_view_of_mover": {
+          "dracula": -1,
+          "hunters": [
+            1,
+            1
+          ],
+          "trail": [
+            4
+          ],
+          "round": 1,
+          "toMove": 2,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "dracula": -1,
+          "hunters": [
+            1,
+            1
+          ],
+          "trail": [
+            4
+          ],
+          "round": 1,
+          "toMove": 2,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before hunters",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After hunters",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "city": 1
+        },
+        "name": "Hunter follows the trail",
+        "other_player_id": "u3",
+        "player_id": "u2",
+        "state": {
+          "caught": false,
+          "dracula": 6,
+          "hunters": [
+            0,
+            1
+          ],
+          "matured": false,
+          "over": false,
+          "round": 1,
+          "toMove": 1,
+          "trail": [
+            4
+          ]
+        },
+        "view_of_mover": {
+          "dracula": -1,
+          "hunters": [
+            0,
+            1
+          ],
+          "trail": [
+            4
+          ],
+          "round": 1,
+          "toMove": 1,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "view_of_other": {
+          "dracula": -1,
+          "hunters": [
+            0,
+            1
+          ],
+          "trail": [
+            4
+          ],
+          "round": 1,
+          "toMove": 1,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 4,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dave",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Dracula moves from Budapest to Constantinople; the oldest trail city drops off and his last city joins the trail.",
+        "expected_state": {
+          "caught": false,
+          "dracula": 9,
+          "hunters": [
+            1,
+            5,
+            6
+          ],
+          "matured": false,
+          "over": false,
+          "round": 2,
+          "toMove": 1,
+          "trail": [
+            4,
+            6,
+            7
+          ]
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "dracula": 9,
+          "hunters": [
+            1,
+            5,
+            6
+          ],
+          "trail": [
+            4,
+            6,
+            7
+          ],
+          "round": 2,
+          "toMove": 1,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "dracula": -1,
+          "hunters": [
+            1,
+            5,
+            6
+          ],
+          "trail": [
+            4,
+            6,
+            7
+          ],
+          "round": 2,
+          "toMove": 1,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#7a1f1f\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before hunters",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#7a1f1f\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After hunters",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "city": 9
+        },
+        "name": "Dracula slips away",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "caught": false,
+          "dracula": 7,
+          "hunters": [
+            1,
+            5,
+            6
+          ],
+          "matured": false,
+          "over": false,
+          "round": 2,
+          "toMove": 0,
+          "trail": [
+            3,
+            4,
+            6
+          ]
+        },
+        "view_of_mover": {
+          "dracula": 7,
+          "hunters": [
+            1,
+            5,
+            6
+          ],
+          "trail": [
+            3,
+            4,
+            6
+          ],
+          "round": 2,
+          "toMove": 0,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "view_of_other": {
+          "dracula": -1,
+          "hunters": [
+            1,
+            5,
+            6
+          ],
+          "trail": [
+            3,
+            4,
+            6
+          ],
+          "round": 2,
+          "toMove": 0,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 1,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
+        },
+        "description": "Bob tries to move from London straight to Madrid; the move is rejected and nothing changes.",
+        "expected_error": "InvalidMove",
+        "expected_state": {
+          "caught": false,
+          "dracula": 6,
+          "hunters": [
+            0,
+            1
+          ],
+          "matured": false,
+          "over": false,
+          "round": 1,
+          "toMove": 1,
+          "trail": [
+            4
+          ]
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "dracula": -1,
+          "hunters": [
+            0,
+            1
+          ],
+          "trail": [
+            4
+          ],
+          "round": 1,
+          "toMove": 1,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "expected_view_of_other": {
+          "dracula": -1,
+          "hunters": [
+            0,
+            1
+          ],
+          "trail": [
+            4
+          ],
+          "round": 1,
+          "toMove": 1,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "images": [
+          {
+            "caption": "Before mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before hunters",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After hunters",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "intermediate",
+        "move": {
+          "city": 2
+        },
+        "name": "A far city is rejected",
+        "other_player_id": "u3",
+        "player_id": "u2",
+        "state": {
+          "caught": false,
+          "dracula": 6,
+          "hunters": [
+            0,
+            1
+          ],
+          "matured": false,
+          "over": false,
+          "round": 1,
+          "toMove": 1,
+          "trail": [
+            4
+          ]
+        },
+        "turn": [
+          "u2"
+        ],
+        "view_of_mover": {
+          "dracula": -1,
+          "hunters": [
+            0,
+            1
+          ],
+          "trail": [
+            4
+          ],
+          "round": 1,
+          "toMove": 1,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "view_of_other": {
+          "dracula": -1,
+          "hunters": [
+            0,
+            1
+          ],
+          "trail": [
+            4
+          ],
+          "round": 1,
+          "toMove": 1,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 5,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 30,
+          "seed": 1
+        },
+        "description": "Carol moves from Madrid onto Dracula in Rome; the hunters win and split the pot.",
+        "expected_payouts": {
+          "u1": 0,
+          "u2": 15,
+          "u3": 15
+        },
+        "expected_state": {
+          "caught": true,
+          "dracula": 3,
+          "hunters": [
+            1,
+            3
+          ],
+          "matured": false,
+          "over": true,
+          "round": 2,
+          "toMove": 2,
+          "trail": [
+            1,
+            2
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "dracula": 3,
+          "hunters": [
+            1,
+            3
+          ],
+          "trail": [
+            1,
+            2
+          ],
+          "round": 2,
+          "toMove": 2,
+          "caught": true,
+          "matured": false,
+          "over": true,
+          "winners": [
+            1,
+            2
+          ]
+        },
+        "expected_view_of_other": {
+          "dracula": 3,
+          "hunters": [
+            1,
+            3
+          ],
+          "trail": [
+            1,
+            2
+          ],
+          "round": 2,
+          "toMove": 2,
+          "caught": true,
+          "matured": false,
+          "over": true,
+          "winners": [
+            1,
+            2
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before hunters",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After hunters",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "city": 3
+        },
+        "name": "The hunters catch Dracula",
+        "other_player_id": "u1",
+        "player_id": "u3",
+        "state": {
+          "caught": false,
+          "dracula": 3,
+          "hunters": [
+            1,
+            2
+          ],
+          "matured": false,
+          "over": false,
+          "round": 2,
+          "toMove": 2,
+          "trail": [
+            1,
+            2
+          ]
+        },
+        "view_of_mover": {
+          "dracula": -1,
+          "hunters": [
+            1,
+            2
+          ],
+          "trail": [
+            1,
+            2
+          ],
+          "round": 2,
+          "toMove": 2,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "view_of_other": {
+          "dracula": 3,
+          "hunters": [
+            1,
+            2
+          ],
+          "trail": [
+            1,
+            2
+          ],
+          "round": 2,
+          "toMove": 2,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u2",
+            "u3"
+          ]
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 47,
+          "players": [
+            {
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Carol",
+              "id": "u3",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            },
+            {
+              "display_name": "Dave",
+              "id": "u4",
+              "kind": "human",
+              "max_loss": 10,
+              "picture_url": ""
+            }
+          ],
+          "pot": 40,
+          "seed": 1
+        },
+        "description": "On the last move of round 12 the hunter misses Dracula in Athens, so Dracula matures and takes the whole pot.",
+        "expected_payouts": {
+          "u1": 40,
+          "u2": 0,
+          "u3": 0,
+          "u4": 0
+        },
+        "expected_state": {
+          "caught": false,
+          "dracula": 8,
+          "hunters": [
+            3,
+            7,
+            7
+          ],
+          "matured": true,
+          "over": true,
+          "round": 12,
+          "toMove": 3,
+          "trail": [
+            6,
+            7,
+            3
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "dracula": 8,
+          "hunters": [
+            3,
+            7,
+            7
+          ],
+          "trail": [
+            6,
+            7,
+            3
+          ],
+          "round": 12,
+          "toMove": 3,
+          "caught": false,
+          "matured": true,
+          "over": true,
+          "winners": [
+            0
+          ]
+        },
+        "expected_view_of_other": {
+          "dracula": 8,
+          "hunters": [
+            3,
+            7,
+            7
+          ],
+          "trail": [
+            6,
+            7,
+            3
+          ],
+          "round": 12,
+          "toMove": 3,
+          "caught": false,
+          "matured": true,
+          "over": true,
+          "winners": [
+            0
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "Before hunters",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          },
+          {
+            "caption": "After hunters",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "city": 7
+        },
+        "name": "Dracula survives all twelve rounds",
+        "other_player_id": "u1",
+        "player_id": "u4",
+        "state": {
+          "caught": false,
+          "dracula": 8,
+          "hunters": [
+            3,
+            7,
+            9
+          ],
+          "matured": false,
+          "over": false,
+          "round": 12,
+          "toMove": 3,
+          "trail": [
+            6,
+            7,
+            3
+          ]
+        },
+        "view_of_mover": {
+          "dracula": -1,
+          "hunters": [
+            3,
+            7,
+            9
+          ],
+          "trail": [
+            6,
+            7,
+            3
+          ],
+          "round": 12,
+          "toMove": 3,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "view_of_other": {
+          "dracula": 8,
+          "hunters": [
+            3,
+            7,
+            9
+          ],
+          "trail": [
+            6,
+            7,
+            3
+          ],
+          "round": 12,
+          "toMove": 3,
+          "caught": false,
+          "matured": false,
+          "over": false,
+          "winners": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
+      }
+    ],
+    "move_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "city": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "city"
+      ],
+      "type": "object"
+    },
+    "state_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "caught": {
+          "type": "boolean"
+        },
+        "dracula": {
+          "maximum": 9,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hunters": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "type": "array"
+        },
+        "matured": {
+          "type": "boolean"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "round": {
+          "maximum": 12,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "toMove": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "trail": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "required": [
+        "dracula",
+        "hunters",
+        "trail",
+        "round",
+        "toMove",
+        "caught",
+        "matured",
+        "over"
+      ],
+      "type": "object"
+    },
+    "view_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "caught": {
+          "type": "boolean"
+        },
+        "dracula": {
+          "maximum": 9,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "hunters": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "type": "array"
+        },
+        "matured": {
+          "type": "boolean"
+        },
+        "over": {
+          "type": "boolean"
+        },
+        "round": {
+          "maximum": 12,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "toMove": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "trail": {
+          "items": {
+            "maximum": 9,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "minItems": 0,
+          "type": "array"
+        },
+        "winners": {
+          "items": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "dracula",
+        "hunters",
+        "trail",
+        "round",
+        "toMove",
+        "caught",
+        "matured",
+        "over",
+        "winners"
+      ],
+      "type": "object"
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><h1>How to play Fury of Dracula</h1><p>One player is Dracula and moves in secret across Europe. The other players are hunters.</p><p>Each round, Dracula moves to a neighbouring city and leaves a trail behind. Then each hunter moves to a neighbouring city.</p><p>If a hunter moves onto Dracula's city, the hunters win. If Dracula survives all 12 rounds, Dracula wins.</p><p>Play with 2 to 4 players: one Dracula and one to three hunters.</p>",
+    "text": "Dracula moves in secret and leaves a trail. Hunters follow the trail and move onto his city to catch him. Survive 12 rounds and Dracula wins."
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#f7f3e8\"/><g transform=\"translate(400,50) scale(2)\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#7a1f1f\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></g></svg>"
+    },
+    {
+      "caption": "The map",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+    },
+    {
+      "caption": "Dracula's trail",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+    },
+    {
+      "caption": "The catch",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"70\" y1=\"80\" x2=\"130\" y2=\"155\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"95\" y2=\"255\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"130\" y1=\"155\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"95\" y1=\"255\" x2=\"225\" y2=\"275\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"225\" y1=\"275\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"245\" y2=\"85\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"165\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"245\" y1=\"85\" x2=\"345\" y2=\"95\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"325\" y2=\"215\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"345\" y1=\"95\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"295\" y2=\"325\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"325\" y1=\"215\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><line x1=\"295\" y1=\"325\" x2=\"370\" y2=\"295\" stroke=\"#b9b2a0\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"80\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"155\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"130\" cy=\"155\" r=\"11\" fill=\"#3a86ff\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"255\" r=\"16\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"95\" cy=\"255\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"275\" r=\"11\" fill=\"#7a1f1f\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"165\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"85\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"345\" cy=\"95\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"325\" cy=\"215\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"325\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/><circle cx=\"370\" cy=\"295\" r=\"11\" fill=\"#fffdf6\" stroke=\"#6b4a4a\" stroke-width=\"2\"/></svg>"
+    }
+  ],
+  "server_code": "\"use strict\";\n\n// Fury of Dracula for BuildPlay, 2-4 players on a 10-city map of Europe.\n// Seat 0 is Dracula; seats 1.. are hunters. Dracula moves in secret,\n// leaving a trail of the cities he left (the last 3). Hunters move\n// openly. A hunter who moves onto Dracula's city catches him at once;\n// if Dracula survives all 12 rounds he matures and wins.\n// State: { dracula, hunters, trail, round, toMove, caught, matured, over }.\n// dracula: 0..9, hunters: [n-1] city indices, trail: [<=3] city indices,\n// round: 1..12, toMove: seat index, caught/matured/over: booleans.\n\nconst CITIES = [\"London\", \"Paris\", \"Madrid\", \"Rome\", \"Vienna\", \"Berlin\", \"Warsaw\", \"Budapest\", \"Athens\", \"Constantinople\"];\nconst ADJ = [\n  [1, 5],       // 0 London\n  [0, 2, 3, 5], // 1 Paris\n  [1, 3],       // 2 Madrid\n  [1, 2, 4, 8], // 3 Rome\n  [3, 5, 6, 7], // 4 Vienna\n  [0, 1, 4, 6], // 5 Berlin\n  [4, 5, 7, 9], // 6 Warsaw\n  [4, 6, 8, 9], // 7 Budapest\n  [3, 7, 9],    // 8 Athens\n  [6, 7, 8],    // 9 Constantinople\n];\nconst HUNTER_STARTS = [0, 1, 5]; // London, Paris, Berlin\nconst ROUNDS = 12;\nconst TRAIL_KEEP = 3;\n\n// All-pairs shortest road distances, computed once at load.\nconst DIST = (function () {\n  const d = [];\n  for (let a = 0; a < 10; a++) {\n    const row = [];\n    for (let b = 0; b < 10; b++) row.push(a === b ? 0 : 99);\n    const queue = [a];\n    while (queue.length > 0) {\n      const cur = queue.shift();\n      for (let k = 0; k < ADJ[cur].length; k++) {\n        const n = ADJ[cur][k];\n        if (row[n] === 99) {\n          row[n] = row[cur] + 1;\n          queue.push(n);\n        }\n      }\n    }\n    d.push(row);\n  }\n  return d;\n})();\n\nfunction hashContext(ctx) {\n  const s = ctx.players.map(function (p) { return p.id; }).join(\",\") + \"|\" + ctx.pot + \"|\" + ctx.players.length;\n  let h = 2166136261 >>> 0;\n  for (let i = 0; i < s.length; i++) {\n    h ^= s.charCodeAt(i);\n    h = Math.imul(h, 16777619) >>> 0;\n  }\n  return h;\n}\n\n// Dracula starts in a secret city: any city the hunters do not start in,\n// chosen deterministically from the players and the pot.\nfunction draculaStart(ctx) {\n  const taken = {};\n  for (let i = 0; i < HUNTER_STARTS.length; i++) taken[HUNTER_STARTS[i]] = true;\n  const candidates = [];\n  for (let c = 0; c < 10; c++) if (!taken[c]) candidates.push(c);\n  return candidates[Math.floor(ctx.random()*candidates.length)];\n}\n\nfunction legalMoves(state, seat) {\n  const cur = seat === 0 ? state.dracula : state.hunters[seat - 1];\n  return [cur].concat(ADJ[cur]);\n}\n\nfunction winnersOf(state) {\n  if (!state.over) return [];\n  if (state.caught) {\n    const w = [];\n    for (let s = 1; s < state.hunters.length + 1; s++) w.push(s);\n    return w;\n  }\n  return [0];\n}\n\nfunction endPayouts(state, ctx) {\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  const winners = winnersOf(state);\n  const humanWinners = [];\n  for (let i = 0; i < winners.length; i++) {\n    if (ctx.players[winners[i]] && ctx.players[winners[i]].kind === \"human\") {\n      humanWinners.push(ctx.players[winners[i]]);\n    }\n  }\n  const recipients = humanWinners.length > 0 ? humanWinners : humans;\n  const payouts = {};\n  for (let i = 0; i < humans.length; i++) payouts[humans[i].id] = 0;\n  const share = Math.floor(ctx.pot / recipients.length);\n  for (let i = 0; i < recipients.length; i++) {\n    payouts[recipients[i].id] =\n      share + (i < ctx.pot - share * recipients.length ? 1 : 0);\n  }\n  return payouts;\n}\n\nconst game = {\n  newMatch: function (ctx) {\n    const hunters = [];\n    for (let s = 1; s < ctx.players.length; s++) hunters.push(HUNTER_STARTS[s - 1]);\n    return {\n      state: {\n        dracula: draculaStart(ctx),\n        hunters: hunters,\n        trail: [],\n        round: 1,\n        toMove: 0,\n        caught: false,\n        matured: false,\n        over: false,\n      },\n      turn: [ctx.players[0].id],\n    };\n  },\n\n  applyMove: function (state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || !Number.isInteger(move.city) || move.city < 0 || move.city > 9) {\n      throw new InvalidMove(\"send a city from 0 to 9\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    if (seat !== state.toMove) throw new InvalidMove(\"that move is not allowed\");\n    const cur = seat === 0 ? state.dracula : state.hunters[seat - 1];\n    if (move.city !== cur && ADJ[cur].indexOf(move.city) === -1) {\n      throw new InvalidMove(\"that city is not adjacent\");\n    }\n    const next = {\n      dracula: state.dracula,\n      hunters: state.hunters.slice(),\n      trail: state.trail.slice(),\n      round: state.round,\n      toMove: state.toMove,\n      caught: false,\n      matured: false,\n      over: false,\n    };\n    if (seat === 0) {\n      next.trail = state.trail.concat([cur]).slice(-TRAIL_KEEP);\n      next.dracula = move.city;\n      next.toMove = 1;\n    } else {\n      next.hunters[seat - 1] = move.city;\n      if (move.city === state.dracula) {\n        next.caught = true;\n        next.over = true;\n      } else if (seat === ctx.players.length - 1) {\n        if (state.round >= ROUNDS) {\n          next.matured = true;\n          next.over = true;\n        } else {\n          next.round = state.round + 1;\n          next.toMove = 0;\n        }\n      } else {\n        next.toMove = seat + 1;\n      }\n    }\n    const result = {\n      state: next,\n      turn: next.over ? null : [ctx.players[next.toMove].id],\n    };\n    if (next.over) result.payouts = endPayouts(next, ctx);\n    return result;\n  },\n\n  computerMove: function (state, playerId, ctx) {\n    let seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) seat = 0;\n    const moves = legalMoves(state, seat);\n    if (seat === 0) {\n      // Dracula: maximise the distance to the nearest hunter.\n      let best = -1;\n      const tied = [];\n      for (let k = 0; k < moves.length; k++) {\n        let near = 99;\n        for (let h = 0; h < state.hunters.length; h++) {\n          if (DIST[moves[k]][state.hunters[h]] < near) near = DIST[moves[k]][state.hunters[h]];\n        }\n        if (near > best) {\n          best = near;\n          tied.length = 0;\n          tied.push(moves[k]);\n        } else if (near === best) {\n          tied.push(moves[k]);\n        }\n      }\n      return { city: tied[Math.floor(ctx.random() * tied.length)] };\n    }\n    // Hunter: move toward the last city on Dracula's trail.\n    const target = state.trail.length > 0\n      ? state.trail[state.trail.length - 1]\n      : state.hunters[seat - 1];\n    let best = 99;\n    const tied = [];\n    for (let k = 0; k < moves.length; k++) {\n      const d = DIST[moves[k]][target];\n      if (d < best) {\n        best = d;\n        tied.length = 0;\n        tied.push(moves[k]);\n      } else if (d === best) {\n        tied.push(moves[k]);\n      }\n    }\n    return { city: tied[Math.floor(ctx.random() * tied.length)] };\n  },\n\n  randomMove: function (state, playerId, ctx) {\n    let seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) seat = 0;\n    const moves = legalMoves(state, seat);\n    return { city: moves[Math.floor(ctx.random() * moves.length)] };\n  },\n\n  // Dracula sees everything. Hunters and spectators see the trail and\n  // every hunter's position, but never Dracula's current city; when the\n  // game ends his city is revealed.\n  viewFor: function (state, playerId, ctx) {\n    const seat = playerId === null ? -1 : ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const isDracula = seat === 0;\n    return {\n      dracula: isDracula || state.over ? state.dracula : -1,\n      hunters: state.hunters.slice(),\n      trail: state.trail.slice(),\n      round: state.round,\n      toMove: state.toMove,\n      caught: state.caught,\n      matured: state.matured,\n      over: state.over,\n      winners: winnersOf(state),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return win(winnersOf(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "ar": {
+      "display_name": "غضب دراكولا",
+      "short_description": "يتحرك دراكولا سرًا عبر أوروبا بينما يتبع الصيادون أثره للإمساك به قبل أن ينجو من الجولات الاثنتي عشرة.",
+      "game_logic_rules": "غضب دراكولا لعبة تحرك خفي للاعبين إلى 4 لاعبين على خريطة تضم عشر مدن أوروبية: لندن وباريس ومدريد وروما وفيينا وبرلين ووارسو وبودابست وأثينا والقسطنطينية. المقعد 0 هو دراكولا؛ والمقاعد الأخرى صيادون. يبدأ دراكولا في مدينة سرية تُختار من اللاعبين والرهان، ويبدأ الصيادون في لندن وباريس وبرلين. تستمر اللعبة 12 جولة. في كل جولة يتحرك دراكولا أولًا، سرًا، إلى مدينته أو مدينة مجاورة، ويترك أثرًا: يعرف الصيادون المدينة التي غادرها للتو، ويحتفظ الأثر بآخر ثلاث مدن زارها. ثم يتحرك كل صياد بدوره إلى مدينته أو مدينة مجاورة. إذا تحرك صياد إلى مدينة دراكولا، يُقبض على دراكولا ويفوز الصيادون فورًا. وإذا نجا دراكولا من الجولات الاثنتي عشرة، فإنه ينضج ويفوز. يرى الصيادون الأثر وموقع كل صياد، لكنهم لا يرون أبدًا مدينة دراكولا الحالية؛ أما دراكولا فيرى كل شيء. ويرى المتفرجون ما يراه الصيادون. وعند انتهاء اللعبة تُكشف مدينة دراكولا. ويدفع دراكولا المقبوض عليه الرهان للصيادين البشر بالتساوي؛ أما دراكولا الناجي فيأخذ الرهان كله إذا كان بشريًا، وإذا كان دراكولا حاسوبًا عاد الرهان إلى الصيادين البشر. هذه النسخة من BuildPlay للاعبين إلى 4 لاعبين: دراكولا واحد وصياد إلى ثلاثة صيادين. وهي تستبعد القتال والبطاقات والمواجهات والسفر البحري من اللعبة الحقيقية.",
+      "game_ui_rules": "خريطة تضم عشر مدن أوروبية تربطها طرق. المس مدينتك للبقاء، أو مدينة مجاورة للانتقال إليها. يظهر أثر دراكولا أسفل الخريطة، مع رقم الجولة وموقع كل لاعب. لا يرى الصيادون مدينة دراكولا أبدًا حتى تنتهي اللعبة. يُظهر سطر الحالة دور مَن ومن الفائز. مقروءة على الهواتف والأجهزة اللوحية وأجهزة الكمبيوتر المحمولة، في الوضعين العمودي والأفقي.",
+      "tutorial_strings": {
+        "Each round, Dracula moves to a neighbouring city and leaves a trail behind. Then each hunter moves to a neighbouring city.": "في كل جولة، يتحرك دراكولا إلى مدينة مجاورة ويترك أثرًا. ثم يتحرك كل صياد إلى مدينة مجاورة.",
+        "How to play Fury of Dracula": "كيفية لعب غضب دراكولا",
+        "If a hunter moves onto Dracula's city, the hunters win. If Dracula survives all 12 rounds, Dracula wins.": "إذا تحرك صياد إلى مدينة دراكولا، يفوز الصيادون. وإذا نجا دراكولا من الجولات الاثنتي عشرة، يفوز دراكولا.",
+        "One player is Dracula and moves in secret across Europe. The other players are hunters.": "لاعب واحد هو دراكولا ويتحرك سرًا عبر أوروبا. واللاعبون الآخرون صيادون.",
+        "Play with 2 to 4 players: one Dracula and one to three hunters.": "العب مع لاعبين إلى 4 لاعبين: دراكولا واحد وصياد إلى ثلاثة صيادين."
+      },
+      "client_strings": {
+        "city_0": "London",
+        "city_1": "Paris",
+        "city_2": "Madrid",
+        "city_3": "Rome",
+        "city_4": "Vienna",
+        "city_5": "Berlin",
+        "city_6": "Warsaw",
+        "city_7": "Budapest",
+        "city_8": "Athens",
+        "city_9": "Constantinople",
+        "dracula_here": "دراكولا في {city}.",
+        "dracula_hidden": "مدينة دراكولا مخفية.",
+        "legend_dracula": "دراكولا",
+        "legend_hunter": "صياد",
+        "legend_trail": "الأثر",
+        "over": "انتهت المباراة.",
+        "player_label": "{name} ({role})",
+        "player_line": "{name} ({role}): {city}",
+        "replay": "عرض النقلة {index} من {total} · للقراءة فقط",
+        "role_dracula": "دراكولا",
+        "role_hunter": "صياد",
+        "round_label": "الجولة {round} من {total}",
+        "server_send_a_city_from_0_to_9": "أرسل مدينة من 0 إلى 9",
+        "server_that_city_is_not_adjacent": "هذه المدينة ليست مجاورة",
+        "server_that_move_is_not_allowed": "هذه النقلة غير مسموح بها",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "server_you_are_not_in_this_match": "أنت لست في هذه المباراة",
+        "status_caught": "أمسك الصيادون بدراكولا في {city}!",
+        "status_dracula_turn": "دراكولا يتحرك سرًا…",
+        "status_matured": "نجا دراكولا من الجولات ال{rounds} وفاز!",
+        "tap_hint": "المس مدينتك للبقاء، أو مدينة مجاورة للانتقال.",
+        "title": "غضب دراكولا",
+        "trail_empty": "لم يترك دراكولا أي أثر بعد.",
+        "trail_label": "أثر دراكولا: {trail}",
+        "waiting_for": "في انتظار {names}.",
+        "waiting_platform": "في انتظار المنصة…",
+        "you_are_dracula": "أنت دراكولا. تحرك سرًا.",
+        "you_are_hunter": "أنت صياد. اتبع الأثر.",
+        "your_move": "دورك، {name}.",
+        "wins": "فاز {name}",
+        "tie": "تعادل"
+      }
+    },
+    "de": {
+      "display_name": "Die Wut des Dracula",
+      "short_description": "Dracula bewegt sich heimlich durch Europa, während die Jäger seiner Spur folgen, um ihn zu fangen, bevor er alle 12 Runden überlebt.",
+      "game_logic_rules": "Die Wut des Dracula ist ein Spiel mit verdeckter Bewegung für 2 bis 4 Spieler auf einer Karte mit zehn europäischen Städten: London, Paris, Madrid, Rom, Wien, Berlin, Warschau, Budapest, Athen und Konstantinopel. Sitz 0 ist Dracula; die anderen Sitze sind Jäger. Dracula beginnt in einer geheimen Stadt, die aus den Spielern und dem Topf gewählt wird, und die Jäger beginnen in London, Paris und Berlin. Das Spiel dauert 12 Runden. In jeder Runde bewegt sich Dracula zuerst, heimlich, in seine eigene Stadt oder eine Nachbarstadt, und hinterlässt eine Spur: Die Jäger erfahren, welche Stadt er gerade verlassen hat, und die Spur behält seine letzten drei Städte. Dann bewegt sich jeder Jäger der Reihe nach in seine eigene Stadt oder eine Nachbarstadt. Wenn ein Jäger auf Draculas Stadt zieht, wird Dracula gefangen und die Jäger gewinnen sofort. Wenn Dracula alle 12 Runden überlebt, reift er und gewinnt. Die Jäger sehen die Spur und die Position jedes Jägers, aber niemals Draculas aktuelle Stadt; Dracula sieht alles. Zuschauer sehen, was die Jäger sehen. Wenn das Spiel endet, wird Draculas Stadt enthüllt. Ein gefangener Dracula zahlt den Topf an die menschlichen Jäger, zu gleichen Teilen; ein überlebender Dracula nimmt den ganzen Topf, wenn er ein Mensch ist, und wenn Dracula ein Computer ist, geht der Topf an die menschlichen Jäger zurück. Diese BuildPlay-Version ist für 2 bis 4 Spieler: ein Dracula und ein bis drei Jäger. Sie lässt den Kampf, die Karten, die Begegnungen und die Seereisen des echten Spiels weg.",
+      "game_ui_rules": "Eine Karte mit zehn europäischen Städten, die durch Straßen verbunden sind. Tippe auf deine Stadt, um zu bleiben, oder auf eine Nachbarstadt, um dorthin zu ziehen. Draculas Spur steht unter der Karte, mit der Rundennummer und der Position jedes Spielers. Die Jäger sehen Draculas Stadt nie, bis das Spiel endet. Die Statuszeile zeigt an, wer am Zug ist und wer gewonnen hat. Lesbar auf Telefonen, Tablets und Laptops, im Hoch- und Querformat.",
+      "tutorial_strings": {
+        "Each round, Dracula moves to a neighbouring city and leaves a trail behind. Then each hunter moves to a neighbouring city.": "In jeder Runde zieht Dracula in eine Nachbarstadt und hinterlässt eine Spur. Dann zieht jeder Jäger in eine Nachbarstadt.",
+        "How to play Fury of Dracula": "So spielt man Die Wut des Dracula",
+        "If a hunter moves onto Dracula's city, the hunters win. If Dracula survives all 12 rounds, Dracula wins.": "Wenn ein Jäger auf Draculas Stadt zieht, gewinnen die Jäger. Wenn Dracula alle 12 Runden überlebt, gewinnt Dracula.",
+        "One player is Dracula and moves in secret across Europe. The other players are hunters.": "Ein Spieler ist Dracula und bewegt sich heimlich durch Europa. Die anderen Spieler sind Jäger.",
+        "Play with 2 to 4 players: one Dracula and one to three hunters.": "Spielt mit 2 bis 4 Spielern: ein Dracula und ein bis drei Jäger."
+      },
+      "client_strings": {
+        "city_0": "London",
+        "city_1": "Paris",
+        "city_2": "Madrid",
+        "city_3": "Rome",
+        "city_4": "Vienna",
+        "city_5": "Berlin",
+        "city_6": "Warsaw",
+        "city_7": "Budapest",
+        "city_8": "Athens",
+        "city_9": "Constantinople",
+        "dracula_here": "Dracula ist in {city}.",
+        "dracula_hidden": "Draculas Stadt ist verborgen.",
+        "legend_dracula": "Dracula",
+        "legend_hunter": "Jäger",
+        "legend_trail": "Spur",
+        "over": "Die Partie ist vorbei.",
+        "player_label": "{name} ({role})",
+        "player_line": "{name} ({role}): {city}",
+        "replay": "Zug {index} von {total} wird angezeigt · nur lesen",
+        "role_dracula": "Dracula",
+        "role_hunter": "Jäger",
+        "round_label": "Runde {round} von {total}",
+        "server_send_a_city_from_0_to_9": "sende eine Stadt von 0 bis 9",
+        "server_that_city_is_not_adjacent": "diese Stadt ist nicht benachbart",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "die Partie ist vorbei",
+        "server_you_are_not_in_this_match": "du bist nicht in dieser Partie",
+        "status_caught": "Die Jäger haben Dracula in {city} gefangen!",
+        "status_dracula_turn": "Dracula bewegt sich heimlich…",
+        "status_matured": "Dracula hat alle {rounds} Runden überlebt und gewinnt!",
+        "tap_hint": "Tippe auf deine Stadt, um zu bleiben, oder auf eine Nachbarstadt, um zu ziehen.",
+        "title": "Die Wut des Dracula",
+        "trail_empty": "Dracula hat noch keine Spur hinterlassen.",
+        "trail_label": "Draculas Spur: {trail}",
+        "waiting_for": "Warten auf {names}.",
+        "waiting_platform": "Warten auf die Plattform…",
+        "you_are_dracula": "Du bist Dracula. Bewege dich heimlich.",
+        "you_are_hunter": "Du bist ein Jäger. Folge der Spur.",
+        "your_move": "Du bist am Zug, {name}.",
+        "wins": "{name} gewinnt",
+        "tie": "Unentschieden"
+      }
+    },
+    "es": {
+      "display_name": "La furia de Drácula",
+      "short_description": "Drácula se mueve en secreto por Europa mientras los cazadores siguen su rastro para atraparlo antes de que sobreviva las 12 rondas.",
+      "game_logic_rules": "La furia de Drácula es un juego de movimiento oculto para 2 a 4 jugadores en un mapa de diez ciudades europeas: Londres, París, Madrid, Roma, Viena, Berlín, Varsovia, Budapest, Atenas y Constantinopla. El asiento 0 es Drácula; los demás asientos son cazadores. Drácula comienza en una ciudad secreta elegida a partir de los jugadores y el bote, y los cazadores comienzan en Londres, París y Berlín. El juego dura 12 rondas. En cada ronda, Drácula se mueve primero, en secreto, a su propia ciudad o a una ciudad vecina, y deja un rastro: los cazadores conocen la ciudad que acaba de dejar, y el rastro conserva sus últimas tres ciudades. Luego cada cazador, por turno, se mueve a su propia ciudad o a una ciudad vecina. Si un cazador se mueve a la ciudad de Drácula, Drácula es atrapado y los cazadores ganan de inmediato. Si Drácula sobrevive las 12 rondas, madura y gana. Los cazadores ven el rastro y la posición de cada cazador, pero nunca la ciudad actual de Drácula; Drácula lo ve todo. Los espectadores ven lo que ven los cazadores. Cuando termina el juego, se revela la ciudad de Drácula. Un Drácula atrapado paga el bote a los cazadores humanos, repartido por igual; un Drácula superviviente se lleva todo el bote si es humano, y si Drácula es un ordenador, el bote vuelve a los cazadores humanos. Esta versión de BuildPlay es para 2 a 4 jugadores: un Drácula y de uno a tres cazadores. Deja fuera el combate, las cartas, los encuentros y los viajes por mar del juego real.",
+      "game_ui_rules": "Un mapa de diez ciudades europeas unidas por carreteras. Toca tu ciudad para quedarte, o una ciudad vecina para moverte allí. El rastro de Drácula aparece debajo del mapa, con el número de ronda y la posición de cada jugador. Los cazadores nunca ven la ciudad de Drácula hasta que termina el juego. La línea de estado indica de quién es el turno y quién ganó. Legible en teléfonos, tabletas y portátiles, en vertical y horizontal.",
+      "tutorial_strings": {
+        "Each round, Dracula moves to a neighbouring city and leaves a trail behind. Then each hunter moves to a neighbouring city.": "En cada ronda, Drácula se mueve a una ciudad vecina y deja un rastro. Luego cada cazador se mueve a una ciudad vecina.",
+        "How to play Fury of Dracula": "Cómo jugar a La furia de Drácula",
+        "If a hunter moves onto Dracula's city, the hunters win. If Dracula survives all 12 rounds, Dracula wins.": "Si un cazador se mueve a la ciudad de Drácula, los cazadores ganan. Si Drácula sobrevive las 12 rondas, Drácula gana.",
+        "One player is Dracula and moves in secret across Europe. The other players are hunters.": "Un jugador es Drácula y se mueve en secreto por Europa. Los demás jugadores son cazadores.",
+        "Play with 2 to 4 players: one Dracula and one to three hunters.": "Juega con 2 a 4 jugadores: un Drácula y de uno a tres cazadores."
+      },
+      "client_strings": {
+        "city_0": "London",
+        "city_1": "Paris",
+        "city_2": "Madrid",
+        "city_3": "Rome",
+        "city_4": "Vienna",
+        "city_5": "Berlin",
+        "city_6": "Warsaw",
+        "city_7": "Budapest",
+        "city_8": "Athens",
+        "city_9": "Constantinople",
+        "dracula_here": "Drácula está en {city}.",
+        "dracula_hidden": "La ciudad de Drácula está oculta.",
+        "legend_dracula": "Drácula",
+        "legend_hunter": "Cazador",
+        "legend_trail": "Rastro",
+        "over": "La partida ha terminado.",
+        "player_label": "{name} ({role})",
+        "player_line": "{name} ({role}): {city}",
+        "replay": "Viendo el movimiento {index} de {total} · solo lectura",
+        "role_dracula": "Drácula",
+        "role_hunter": "Cazador",
+        "round_label": "Ronda {round} de {total}",
+        "server_send_a_city_from_0_to_9": "envía una ciudad del 0 al 9",
+        "server_that_city_is_not_adjacent": "esa ciudad no es vecina",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida ha terminado",
+        "server_you_are_not_in_this_match": "no estás en esta partida",
+        "status_caught": "¡Los cazadores atraparon a Drácula en {city}!",
+        "status_dracula_turn": "Drácula se está moviendo en secreto…",
+        "status_matured": "¡Drácula sobrevivió las {rounds} rondas y gana!",
+        "tap_hint": "Toca tu ciudad para quedarte, o una ciudad vecina para moverte.",
+        "title": "La furia de Drácula",
+        "trail_empty": "Drácula aún no ha dejado rastro.",
+        "trail_label": "Rastro de Drácula: {trail}",
+        "waiting_for": "Esperando a {names}.",
+        "waiting_platform": "Esperando a la plataforma…",
+        "you_are_dracula": "Eres Drácula. Muévete en secreto.",
+        "you_are_hunter": "Eres un cazador. Sigue el rastro.",
+        "your_move": "Tu turno, {name}.",
+        "wins": "Gana {name}",
+        "tie": "Empate"
+      }
+    },
+    "fr": {
+      "display_name": "La Fureur de Dracula",
+      "short_description": "Dracula se déplace en secret à travers l'Europe tandis que les chasseurs suivent sa piste pour le capturer avant qu'il ne survive aux 12 manches.",
+      "game_logic_rules": "La Fureur de Dracula est un jeu à déplacement caché pour 2 à 4 joueurs sur une carte de dix villes européennes : Londres, Paris, Madrid, Rome, Vienne, Berlin, Varsovie, Budapest, Athènes et Constantinople. Le siège 0 est Dracula ; les autres sièges sont des chasseurs. Dracula commence dans une ville secrète choisie à partir des joueurs et de la cagnotte, et les chasseurs commencent à Londres, Paris et Berlin. La partie dure 12 manches. À chaque manche, Dracula se déplace d'abord, en secret, vers sa propre ville ou une ville voisine, et laisse une piste : les chasseurs apprennent la ville qu'il vient de quitter, et la piste conserve ses trois dernières villes. Ensuite, chaque chasseur, à son tour, se déplace vers sa propre ville ou une ville voisine. Si un chasseur se déplace sur la ville de Dracula, Dracula est capturé et les chasseurs gagnent immédiatement. Si Dracula survit aux 12 manches, il mûrit et gagne. Les chasseurs voient la piste et la position de chaque chasseur, mais jamais la ville actuelle de Dracula ; Dracula voit tout. Les spectateurs voient ce que voient les chasseurs. À la fin de la partie, la ville de Dracula est révélée. Un Dracula capturé paie la cagnotte aux chasseurs humains, partagée à parts égales ; un Dracula survivant remporte toute la cagnotte s'il est humain, et si Dracula est un ordinateur, la cagnotte revient aux chasseurs humains. Cette version BuildPlay est pour 2 à 4 joueurs : un Dracula et un à trois chasseurs. Elle laisse de côté le combat, les cartes, les rencontres et les voyages en mer du vrai jeu.",
+      "game_ui_rules": "Une carte de dix villes européennes reliées par des routes. Touchez votre ville pour rester, ou une ville voisine pour vous y déplacer. La piste de Dracula est indiquée sous la carte, avec le numéro de manche et la position de chaque joueur. Les chasseurs ne voient jamais la ville de Dracula avant la fin de la partie. La ligne d'état indique à qui c'est le tour et qui a gagné. Lisible sur téléphones, tablettes et ordinateurs portables, en portrait et en paysage.",
+      "tutorial_strings": {
+        "Each round, Dracula moves to a neighbouring city and leaves a trail behind. Then each hunter moves to a neighbouring city.": "À chaque manche, Dracula se déplace vers une ville voisine et laisse une piste. Ensuite, chaque chasseur se déplace vers une ville voisine.",
+        "How to play Fury of Dracula": "Comment jouer à La Fureur de Dracula",
+        "If a hunter moves onto Dracula's city, the hunters win. If Dracula survives all 12 rounds, Dracula wins.": "Si un chasseur se déplace sur la ville de Dracula, les chasseurs gagnent. Si Dracula survit aux 12 manches, Dracula gagne.",
+        "One player is Dracula and moves in secret across Europe. The other players are hunters.": "Un joueur est Dracula et se déplace en secret à travers l'Europe. Les autres joueurs sont des chasseurs.",
+        "Play with 2 to 4 players: one Dracula and one to three hunters.": "Jouez avec 2 à 4 joueurs : un Dracula et un à trois chasseurs."
+      },
+      "client_strings": {
+        "city_0": "London",
+        "city_1": "Paris",
+        "city_2": "Madrid",
+        "city_3": "Rome",
+        "city_4": "Vienna",
+        "city_5": "Berlin",
+        "city_6": "Warsaw",
+        "city_7": "Budapest",
+        "city_8": "Athens",
+        "city_9": "Constantinople",
+        "dracula_here": "Dracula est à {city}.",
+        "dracula_hidden": "La ville de Dracula est cachée.",
+        "legend_dracula": "Dracula",
+        "legend_hunter": "Chasseur",
+        "legend_trail": "Piste",
+        "over": "La partie est terminée.",
+        "player_label": "{name} ({role})",
+        "player_line": "{name} ({role}) : {city}",
+        "replay": "Coup {index} sur {total} affiché · lecture seule",
+        "role_dracula": "Dracula",
+        "role_hunter": "Chasseur",
+        "round_label": "Manche {round} sur {total}",
+        "server_send_a_city_from_0_to_9": "envoyez une ville de 0 à 9",
+        "server_that_city_is_not_adjacent": "cette ville n'est pas voisine",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "server_you_are_not_in_this_match": "vous n'êtes pas dans cette partie",
+        "status_caught": "Les chasseurs ont capturé Dracula à {city} !",
+        "status_dracula_turn": "Dracula se déplace en secret…",
+        "status_matured": "Dracula a survécu aux {rounds} manches et gagne !",
+        "tap_hint": "Touchez votre ville pour rester, ou une ville voisine pour vous déplacer.",
+        "title": "La Fureur de Dracula",
+        "trail_empty": "Dracula n'a encore laissé aucune piste.",
+        "trail_label": "Piste de Dracula : {trail}",
+        "waiting_for": "En attente de {names}.",
+        "waiting_platform": "En attente de la plateforme…",
+        "you_are_dracula": "Vous êtes Dracula. Déplacez-vous en secret.",
+        "you_are_hunter": "Vous êtes un chasseur. Suivez la piste.",
+        "your_move": "À vous de jouer, {name}.",
+        "wins": "{name} gagne",
+        "tie": "Match nul"
+      }
+    },
+    "hi": {
+      "display_name": "ड्रैकुला का क्रोध",
+      "short_description": "ड्रैकुला यूरोप में गुप्त रूप से घूमता है, जबकि शिकारी उसके 12 दौरों तक जीवित रहने से पहले उसे पकड़ने के लिए उसका पीछा करते हैं।",
+      "game_logic_rules": "ड्रैकुला का क्रोध 2 से 4 खिलाड़ियों के लिए एक छिपी हुई चाल वाला खेल है, जो दस यूरोपीय शहरों के मानचित्र पर खेला जाता है: लंदन, पेरिस, मैड्रिड, रोम, वियना, बर्लिन, वारसॉ, बुडापेस्ट, एथेंस और कॉन्स्टेंटिनोपल। सीट 0 ड्रैकुला है; अन्य सीटें शिकारी हैं। ड्रैकुला खिलाड़ियों और पॉट से चुने गए एक गुप्त शहर से शुरू करता है, और शिकारी लंदन, पेरिस और बर्लिन से शुरू करते हैं। खेल 12 दौरों तक चलता है। हर दौर में ड्रैकुला पहले, गुप्त रूप से, अपने शहर या किसी पड़ोसी शहर में जाता है, और एक निशान छोड़ता है: शिकारियों को पता चलता है कि उसने अभी कौन सा शहर छोड़ा है, और निशान उसके अंतिम तीन शहरों को रखता है। फिर हर शिकारी बारी-बारी से अपने शहर या किसी पड़ोसी शहर में जाता है। यदि कोई शिकारी ड्रैकुला के शहर में जाता है, तो ड्रैकुला पकड़ा जाता है और शिकारी तुरंत जीत जाते हैं। यदि ड्रैकुला सभी 12 दौरों तक जीवित रहता है, तो वह परिपक्व हो जाता है और जीतता है। शिकारी निशान और हर शिकारी की स्थिति देखते हैं, लेकिन कभी ड्रैकुला का वर्तमान शहर नहीं देखते; ड्रैकुला सब कुछ देखता है। दर्शक वही देखते हैं जो शिकारी देखते हैं। खेल समाप्त होने पर ड्रैकुला का शहर दिखा दिया जाता है। पकड़ा गया ड्रैकुला पॉट मानव शिकारियों को बराबर-बराबर देता है; जीवित बचा ड्रैकुला यदि मानव है तो पूरा पॉट लेता है, और यदि ड्रैकुला कंप्यूटर है तो पॉट मानव शिकारियों को लौट जाता है। यह BuildPlay संस्करण 2 से 4 खिलाड़ियों के लिए है: एक ड्रैकुला और एक से तीन शिकारी। इसमें असली खेल की लड़ाई, पत्ते, मुठभेड़ें और समुद्री यात्रा शामिल नहीं हैं।",
+      "game_ui_rules": "सड़कों से जुड़े दस यूरोपीय शहरों का मानचित्र। रुकने के लिए अपने शहर पर टैप करें, या जाने के लिए किसी पड़ोसी शहर पर टैप करें। ड्रैकुला का निशान मानचित्र के नीचे दिखता है, जिसमें दौर संख्या और हर खिलाड़ी की स्थिति होती है। खेल समाप्त होने तक शिकारी कभी ड्रैकुला का शहर नहीं देखते। स्थिति पंक्ति बताती है कि किसकी बारी है और कौन जीता। फ़ोन, टैबलेट और लैपटॉप पर, पोर्ट्रेट और लैंडस्केप में पढ़ने योग्य।",
+      "tutorial_strings": {
+        "Each round, Dracula moves to a neighbouring city and leaves a trail behind. Then each hunter moves to a neighbouring city.": "हर दौर में ड्रैकुला किसी पड़ोसी शहर में जाता है और एक निशान छोड़ता है। फिर हर शिकारी किसी पड़ोसी शहर में जाता है।",
+        "How to play Fury of Dracula": "ड्रैकुला का क्रोध कैसे खेलें",
+        "If a hunter moves onto Dracula's city, the hunters win. If Dracula survives all 12 rounds, Dracula wins.": "यदि कोई शिकारी ड्रैकुला के शहर में जाता है, तो शिकारी जीत जाते हैं। यदि ड्रैकुला सभी 12 दौरों तक जीवित रहता है, तो ड्रैकुला जीतता है।",
+        "One player is Dracula and moves in secret across Europe. The other players are hunters.": "एक खिलाड़ी ड्रैकुला होता है और यूरोप में गुप्त रूप से घूमता है। अन्य खिलाड़ी शिकारी होते हैं।",
+        "Play with 2 to 4 players: one Dracula and one to three hunters.": "2 से 4 खिलाड़ियों के साथ खेलें: एक ड्रैकुला और एक से तीन शिकारी।"
+      },
+      "client_strings": {
+        "city_0": "London",
+        "city_1": "Paris",
+        "city_2": "Madrid",
+        "city_3": "Rome",
+        "city_4": "Vienna",
+        "city_5": "Berlin",
+        "city_6": "Warsaw",
+        "city_7": "Budapest",
+        "city_8": "Athens",
+        "city_9": "Constantinople",
+        "dracula_here": "ड्रैकुला {city} में है।",
+        "dracula_hidden": "ड्रैकुला का शहर छिपा हुआ है।",
+        "legend_dracula": "ड्रैकुला",
+        "legend_hunter": "शिकारी",
+        "legend_trail": "निशान",
+        "over": "मैच समाप्त हो गया है।",
+        "player_label": "{name} ({role})",
+        "player_line": "{name} ({role}): {city}",
+        "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ने के लिए",
+        "role_dracula": "ड्रैकुला",
+        "role_hunter": "शिकारी",
+        "round_label": "दौर {round} / {total}",
+        "server_send_a_city_from_0_to_9": "0 से 9 तक का शहर भेजें",
+        "server_that_city_is_not_adjacent": "वह शहर पड़ोसी नहीं है",
+        "server_that_move_is_not_allowed": "वह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "server_you_are_not_in_this_match": "आप इस मैच में नहीं हैं",
+        "status_caught": "शिकारियों ने ड्रैकुला को {city} में पकड़ लिया!",
+        "status_dracula_turn": "ड्रैकुला गुप्त रूप से चल रहा है…",
+        "status_matured": "ड्रैकुला सभी {rounds} दौरों तक जीवित रहा और जीत गया!",
+        "tap_hint": "रुकने के लिए अपने शहर पर टैप करें, या जाने के लिए किसी पड़ोसी शहर पर।",
+        "title": "ड्रैकुला का क्रोध",
+        "trail_empty": "ड्रैकुला ने अभी तक कोई निशान नहीं छोड़ा है।",
+        "trail_label": "ड्रैकुला का निशान: {trail}",
+        "waiting_for": "{names} की प्रतीक्षा हो रही है।",
+        "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा हो रही है…",
+        "you_are_dracula": "आप ड्रैकुला हैं। गुप्त रूप से चलें।",
+        "you_are_hunter": "आप शिकारी हैं। निशान का पीछा करें।",
+        "your_move": "आपकी बारी है, {name}।",
+        "wins": "{name} जीते",
+        "tie": "ड्रॉ"
+      }
+    },
+    "pt": {
+      "display_name": "A Fúria de Drácula",
+      "short_description": "Drácula move-se em segredo pela Europa enquanto os caçadores seguem seu rastro para capturá-lo antes que ele sobreviva às 12 rodadas.",
+      "game_logic_rules": "A Fúria de Drácula é um jogo de movimento oculto para 2 a 4 jogadores em um mapa de dez cidades europeias: Londres, Paris, Madri, Roma, Viena, Berlim, Varsóvia, Budapeste, Atenas e Constantinopla. O assento 0 é Drácula; os outros assentos são caçadores. Drácula começa em uma cidade secreta escolhida a partir dos jogadores e do pote, e os caçadores começam em Londres, Paris e Berlim. O jogo dura 12 rodadas. Em cada rodada, Drácula move-se primeiro, em segredo, para sua própria cidade ou uma cidade vizinha, e deixa um rastro: os caçadores ficam sabendo qual cidade ele acabou de deixar, e o rastro guarda suas últimas três cidades. Depois, cada caçador, por sua vez, move-se para sua própria cidade ou uma cidade vizinha. Se um caçador se mover para a cidade de Drácula, Drácula é capturado e os caçadores vencem na hora. Se Drácula sobreviver às 12 rodadas, ele amadurece e vence. Os caçadores veem o rastro e a posição de cada caçador, mas nunca a cidade atual de Drácula; Drácula vê tudo. Os espectadores veem o que os caçadores veem. Quando o jogo termina, a cidade de Drácula é revelada. Um Drácula capturado paga o pote aos caçadores humanos, dividido igualmente; um Drácula sobrevivente leva todo o pote se for humano, e se Drácula for um computador, o pote volta para os caçadores humanos. Esta versão de BuildPlay é para 2 a 4 jogadores: um Drácula e de um a três caçadores. Ela deixa de fora o combate, as cartas, os encontros e as viagens por mar do jogo real.",
+      "game_ui_rules": "Um mapa de dez cidades europeias ligadas por estradas. Toque em sua cidade para ficar, ou em uma cidade vizinha para se mover até ela. O rastro de Drácula aparece abaixo do mapa, com o número da rodada e a posição de cada jogador. Os caçadores nunca veem a cidade de Drácula até o jogo terminar. A linha de status informa de quem é a vez e quem venceu. Legível em telefones, tablets e laptops, em retrato e paisagem.",
+      "tutorial_strings": {
+        "Each round, Dracula moves to a neighbouring city and leaves a trail behind. Then each hunter moves to a neighbouring city.": "Em cada rodada, Drácula move-se para uma cidade vizinha e deixa um rastro. Depois, cada caçador move-se para uma cidade vizinha.",
+        "How to play Fury of Dracula": "Como jogar A Fúria de Drácula",
+        "If a hunter moves onto Dracula's city, the hunters win. If Dracula survives all 12 rounds, Dracula wins.": "Se um caçador se mover para a cidade de Drácula, os caçadores vencem. Se Drácula sobreviver às 12 rodadas, Drácula vence.",
+        "One player is Dracula and moves in secret across Europe. The other players are hunters.": "Um jogador é Drácula e move-se em segredo pela Europa. Os outros jogadores são caçadores.",
+        "Play with 2 to 4 players: one Dracula and one to three hunters.": "Jogue com 2 a 4 jogadores: um Drácula e de um a três caçadores."
+      },
+      "client_strings": {
+        "city_0": "London",
+        "city_1": "Paris",
+        "city_2": "Madrid",
+        "city_3": "Rome",
+        "city_4": "Vienna",
+        "city_5": "Berlin",
+        "city_6": "Warsaw",
+        "city_7": "Budapest",
+        "city_8": "Athens",
+        "city_9": "Constantinople",
+        "dracula_here": "Drácula está em {city}.",
+        "dracula_hidden": "A cidade de Drácula está oculta.",
+        "legend_dracula": "Drácula",
+        "legend_hunter": "Caçador",
+        "legend_trail": "Rastro",
+        "over": "A partida terminou.",
+        "player_label": "{name} ({role})",
+        "player_line": "{name} ({role}): {city}",
+        "replay": "Vendo a jogada {index} de {total} · somente leitura",
+        "role_dracula": "Drácula",
+        "role_hunter": "Caçador",
+        "round_label": "Rodada {round} de {total}",
+        "server_send_a_city_from_0_to_9": "envie uma cidade de 0 a 9",
+        "server_that_city_is_not_adjacent": "essa cidade não é vizinha",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "a partida terminou",
+        "server_you_are_not_in_this_match": "você não está nesta partida",
+        "status_caught": "Os caçadores capturaram Drácula em {city}!",
+        "status_dracula_turn": "Drácula está se movendo em segredo…",
+        "status_matured": "Drácula sobreviveu às {rounds} rodadas e vence!",
+        "tap_hint": "Toque em sua cidade para ficar, ou em uma cidade vizinha para se mover.",
+        "title": "A Fúria de Drácula",
+        "trail_empty": "Drácula ainda não deixou rastro.",
+        "trail_label": "Rastro de Drácula: {trail}",
+        "waiting_for": "Aguardando {names}.",
+        "waiting_platform": "Aguardando a plataforma…",
+        "you_are_dracula": "Você é Drácula. Mova-se em segredo.",
+        "you_are_hunter": "Você é um caçador. Siga o rastro.",
+        "your_move": "Sua vez, {name}.",
+        "wins": "{name} vence",
+        "tie": "Empate"
+      }
+    },
+    "zh": {
+      "display_name": "德古拉之怒",
+      "short_description": "德古拉秘密穿越欧洲，猎人们沿着他的踪迹追捕他，赶在他活过12轮之前抓住他。",
+      "game_logic_rules": "《德古拉之怒》是一款隐藏移动游戏，2至4名玩家在十座欧洲城市的地图上进行：伦敦、巴黎、马德里、罗马、维也纳、柏林、华沙、布达佩斯、雅典和君士坦丁堡。0号座位是德古拉，其他座位是猎人。德古拉从根据玩家和奖池选定的秘密城市出发，猎人从伦敦、巴黎和柏林出发。游戏共12轮。每轮德古拉先秘密移动到自己的城市或相邻城市，并留下一条踪迹：猎人得知他刚刚离开的城市，踪迹保留他最近去过的三座城市。然后每位猎人轮流移动到自己的城市或相邻城市。如果猎人移动到德古拉所在的城市，德古拉即被抓住，猎人立即获胜。如果德古拉活过全部12轮，他便成熟并获胜。猎人能看到踪迹和每位猎人的位置，但永远看不到德古拉当前所在的城市；德古拉则能看到一切。旁观者看到的内容与猎人相同。游戏结束时，德古拉所在的城市会被揭示。被抓住的德古拉将奖池平分给人类猎人；活下来的德古拉若是人类则独得全部奖池，若德古拉是电脑，奖池归还给人类猎人。本BuildPlay版本为2至4名玩家：一名德古拉和一至三名猎人，省略了原版游戏中的战斗、卡牌、遭遇和海上旅行。",
+      "game_ui_rules": "十座欧洲城市由道路连接的地图。点击自己的城市停留，或点击相邻城市移动过去。德古拉的踪迹显示在地图下方，附有轮次和每位玩家的位置。游戏结束前，猎人永远看不到德古拉所在的城市。状态栏会告诉你轮到谁以及谁获胜。在手机、平板和笔记本电脑上均可清晰阅读，支持竖屏和横屏。",
+      "tutorial_strings": {
+        "Each round, Dracula moves to a neighbouring city and leaves a trail behind. Then each hunter moves to a neighbouring city.": "每轮德古拉先移动到相邻城市并留下一条踪迹，然后每位猎人移动到相邻城市。",
+        "How to play Fury of Dracula": "如何玩德古拉之怒",
+        "If a hunter moves onto Dracula's city, the hunters win. If Dracula survives all 12 rounds, Dracula wins.": "如果猎人移动到德古拉所在的城市，猎人获胜；如果德古拉活过全部12轮，德古拉获胜。",
+        "One player is Dracula and moves in secret across Europe. The other players are hunters.": "一名玩家扮演德古拉，秘密穿越欧洲；其他玩家是猎人。",
+        "Play with 2 to 4 players: one Dracula and one to three hunters.": "2至4名玩家：一名德古拉和一至三名猎人。"
+      },
+      "client_strings": {
+        "city_0": "London",
+        "city_1": "Paris",
+        "city_2": "Madrid",
+        "city_3": "Rome",
+        "city_4": "Vienna",
+        "city_5": "Berlin",
+        "city_6": "Warsaw",
+        "city_7": "Budapest",
+        "city_8": "Athens",
+        "city_9": "Constantinople",
+        "dracula_here": "德古拉在{city}。",
+        "dracula_hidden": "德古拉所在的城市是隐藏的。",
+        "legend_dracula": "德古拉",
+        "legend_hunter": "猎人",
+        "legend_trail": "踪迹",
+        "over": "比赛已结束。",
+        "player_label": "{name}（{role}）",
+        "player_line": "{name}（{role}）：{city}",
+        "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
+        "role_dracula": "德古拉",
+        "role_hunter": "猎人",
+        "round_label": "第 {round} 轮，共 {total} 轮",
+        "server_send_a_city_from_0_to_9": "发送 0 到 9 之间的城市",
+        "server_that_city_is_not_adjacent": "该城市不相邻",
+        "server_that_move_is_not_allowed": "该移动不被允许",
+        "server_the_game_is_over": "比赛已结束",
+        "server_you_are_not_in_this_match": "你不在这场比赛中",
+        "status_caught": "猎人在{city}抓住了德古拉！",
+        "status_dracula_turn": "德古拉正在秘密移动…",
+        "status_matured": "德古拉活过了全部 {rounds} 轮并获胜！",
+        "tap_hint": "点击自己的城市停留，或点击相邻城市移动过去。",
+        "title": "德古拉之怒",
+        "trail_empty": "德古拉尚未留下踪迹。",
+        "trail_label": "德古拉的踪迹：{trail}",
+        "waiting_for": "等待{names}。",
+        "waiting_platform": "正在等待平台…",
+        "you_are_dracula": "你是德古拉，请秘密移动。",
+        "you_are_hunter": "你是猎人，请沿着踪迹追捕。",
+        "your_move": "轮到你了，{name}。",
+        "wins": "{name} 获胜",
+        "tie": "平局"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-fury_of_dracula",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 680,
+      "height": 782
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 680,
+        "height": 782,
+        "color": "#353646",
+        "line_color": "#353646"
+      },
+      {
+        "id": "paper",
+        "kind": "zone",
+        "x": 13,
+        "y": 193,
+        "width": 654,
+        "height": 395,
+        "color": "#454f61",
+        "line_color": "#a69477"
+      }
+    ],
+    "piece_types": {
+      "place": {
+        "shape": "rect",
+        "width": 104,
+        "height": 66,
+        "color": "#9c8877",
+        "font_size": 19,
+        "text_color": "#2c3544"
+      },
+      "place_active": {
+        "shape": "rect",
+        "width": 112,
+        "height": 71,
+        "color": "#9fceb5",
+        "font_size": 19,
+        "text_color": "#2c3544"
+      },
+      "place_flag": {
+        "shape": "rect",
+        "width": 104,
+        "height": 66,
+        "color": "#d6ad75",
+        "font_size": 19,
+        "text_color": "#2c3544"
+      },
+      "suspect": {
+        "shape": "rect",
+        "width": 150,
+        "height": 94,
+        "color": "#ddcfac",
+        "font_size": 19,
+        "text_color": "#2c3544"
+      },
+      "suspect_active": {
+        "shape": "rect",
+        "width": 150,
+        "height": 94,
+        "color": "#a7cfba",
+        "font_size": 19,
+        "text_color": "#2c3544"
+      },
+      "suspect_cleared": {
+        "shape": "rect",
+        "width": 150,
+        "height": 94,
+        "color": "#c5bab2",
+        "font_size": 19,
+        "text_color": "#2c3544"
+      },
+      "city_light": {
+        "shape": "rect",
+        "width": 87,
+        "height": 87,
+        "color": "#a4b5ad",
+        "font_size": 25,
+        "text_color": "#2c3544"
+      },
+      "city_dark": {
+        "shape": "rect",
+        "width": 87,
+        "height": 87,
+        "color": "#829ea7",
+        "font_size": 25,
+        "text_color": "#2c3544"
+      },
+      "area_hint": {
+        "shape": "rect",
+        "width": 87,
+        "height": 87,
+        "color": "#dae4b5",
+        "font_size": 25,
+        "text_color": "#2c3544"
+      },
+      "empty": {
+        "shape": "rect",
+        "width": 87,
+        "height": 87,
+        "color": "#7d8a91",
+        "font_size": 25,
+        "text_color": "#2c3544"
+      },
+      "evidence_0": {
+        "shape": "rect",
+        "width": 87,
+        "height": 87,
+        "color": "#d9cc9f",
+        "font_size": 28,
+        "text_color": "#2c3544"
+      },
+      "evidence_1": {
+        "shape": "rect",
+        "width": 87,
+        "height": 87,
+        "color": "#bacbe0",
+        "font_size": 28,
+        "text_color": "#2c3544"
+      },
+      "evidence_2": {
+        "shape": "rect",
+        "width": 87,
+        "height": 87,
+        "color": "#eac59f",
+        "font_size": 28,
+        "text_color": "#2c3544"
+      },
+      "seat_0": {
+        "shape": "circle",
+        "width": 27,
+        "height": 27,
+        "color": "#eda8ab",
+        "font_size": 17,
+        "text_color": "#2c3544"
+      },
+      "seat_1": {
+        "shape": "circle",
+        "width": 27,
+        "height": 27,
+        "color": "#b5c9f0",
+        "font_size": 17,
+        "text_color": "#2c3544"
+      },
+      "seat_2": {
+        "shape": "circle",
+        "width": 27,
+        "height": 27,
+        "color": "#f6d68c",
+        "font_size": 17,
+        "text_color": "#2c3544"
+      },
+      "seat_3": {
+        "shape": "circle",
+        "width": 27,
+        "height": 27,
+        "color": "#add6be",
+        "font_size": 17,
+        "text_color": "#2c3544"
+      }
+    },
+    "strings": {
+      "title": "Fury of Dracula",
+      "waiting_platform": "Waiting for the platform…",
+      "replay": "Viewing move {index} of {total} · read only",
+      "over": "The match is over.",
+      "your_move": "Your move, {name}.",
+      "waiting_for": "Waiting for {names}.",
+      "player_label": "{name} ({role})",
+      "player_line": "{name} ({role}): {city}",
+      "role_dracula": "Dracula",
+      "role_hunter": "Hunter",
+      "round_label": "Round {round} of {total}",
+      "trail_label": "Dracula's trail: {trail}",
+      "trail_empty": "Dracula has left no trail yet.",
+      "dracula_hidden": "Dracula's city is hidden.",
+      "dracula_here": "Dracula is in {city}.",
+      "you_are_dracula": "You are Dracula. Move in secret.",
+      "you_are_hunter": "You are a hunter. Follow the trail.",
+      "tap_hint": "Tap your city to stay, or a neighbouring city to move.",
+      "status_caught": "The hunters caught Dracula in {city}!",
+      "status_matured": "Dracula survived all {rounds} rounds and wins!",
+      "status_dracula_turn": "Dracula is moving in secret…",
+      "legend_dracula": "Dracula",
+      "legend_hunter": "Hunter",
+      "legend_trail": "Trail",
+      "city_0": "London",
+      "city_1": "Paris",
+      "city_2": "Madrid",
+      "city_3": "Rome",
+      "city_4": "Vienna",
+      "city_5": "Berlin",
+      "city_6": "Warsaw",
+      "city_7": "Budapest",
+      "city_8": "Athens",
+      "city_9": "Constantinople",
+      "server_the_game_is_over": "the game is over",
+      "server_send_a_city_from_0_to_9": "send a city from 0 to 9",
+      "server_you_are_not_in_this_match": "you are not in this match",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "server_that_city_is_not_adjacent": "that city is not adjacent",
+      "wins": "{name} wins",
+      "tie": "Draw"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"fury_of_dracula\", \"coords\": [[102, 257], [138, 393], [93, 535], [255, 523], [320, 396], [258, 237], [494, 246], [477, 414], [399, 548], [588, 540]], \"adj\": [[1, 5], [0, 2, 3, 5], [1, 3], [1, 2, 4, 8], [3, 5, 6, 7], [0, 1, 4, 6], [4, 5, 7, 9], [4, 6, 8, 9], [3, 7, 9], [6, 7, 8]], \"links\": [[0, 1], [0, 5], [1, 2], [1, 3], [1, 5], [2, 3], [3, 4], [3, 8], [4, 5], [4, 6], [4, 7], [5, 6], [6, 7], [6, 9], [7, 8], [7, 9], [8, 9]]};\nconst WORDS = {\"title\": \"Fury of Dracula\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"over\": \"The match is over.\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"{name} ({role})\", \"player_line\": \"{name} ({role}): {city}\", \"role_dracula\": \"Dracula\", \"role_hunter\": \"Hunter\", \"round_label\": \"Round {round} of {total}\", \"trail_label\": \"Dracula's trail: {trail}\", \"trail_empty\": \"Dracula has left no trail yet.\", \"dracula_hidden\": \"Dracula's city is hidden.\", \"dracula_here\": \"Dracula is in {city}.\", \"you_are_dracula\": \"You are Dracula. Move in secret.\", \"you_are_hunter\": \"You are a hunter. Follow the trail.\", \"tap_hint\": \"Tap your city to stay, or a neighbouring city to move.\", \"status_caught\": \"The hunters caught Dracula in {city}!\", \"status_matured\": \"Dracula survived all {rounds} rounds and wins!\", \"status_dracula_turn\": \"Dracula is moving in secret…\", \"legend_dracula\": \"Dracula\", \"legend_hunter\": \"Hunter\", \"legend_trail\": \"Trail\", \"city_0\": \"London\", \"city_1\": \"Paris\", \"city_2\": \"Madrid\", \"city_3\": \"Rome\", \"city_4\": \"Vienna\", \"city_5\": \"Berlin\", \"city_6\": \"Warsaw\", \"city_7\": \"Budapest\", \"city_8\": \"Athens\", \"city_9\": \"Constantinople\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_city_from_0_to_9\": \"send a city from 0 to 9\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_that_city_is_not_adjacent\": \"that city is not adjacent\", \"wins\": \"{name} wins\", \"tie\": \"Draw\"};\n\nfunction mapBoard(ctx,locations,nodes,canMove,move,flag=()=>false){\n  const {label,piece,hit,scene}=ctx;\n  const links=BOARD.links;\n  const coords=BOARD.coords;\n  for(const [i,j] of links){\n    const [a,b]=[coords[i],coords[j]];\n    scene.paths.push({id:'road_'+i+'_'+j,points:[{x:a[0],y:a[1]},{x:b[0],y:b[1]}],color:'#b19772',width:4});\n  }\n  for(const [i,name] of locations.entries()){\n    const [x,y]=coords[i],enabled=canMove(i);\n    const occupants=nodes.filter(token=>token.loc===i);\n    piece('loc_'+i,enabled?'place_active':flag(i)?'place_flag':'place',x,y);\n    label('loc_name_'+i,Array.from(name).slice(0,22).join(''),x-57,y+43,15);\n    occupants.forEach((token,j)=>{\n      const delta=(j-(occupants.length-1)/2)*20;\n      piece('pawn_'+token.id,token.kind,x+delta,y,token.text);\n    });\n    if(enabled)hit('route_'+i,x,y,116,70,name,move(i));\n  }\n}\n\nfunction cluedo(ctx){\n  const {v,t,names,active,label,button}=ctx;\n  const namesFor=v.card_names;\n  const rooms=namesFor.slice(12);\n  const phase=v.phase;\n  const occupants=v.positions.flatMap((loc,i)=>v.eliminated[i]?[]:[{id:i,kind:'seat_'+i,loc,text:String(i+1)}]);\n  mapBoard(ctx,rooms,occupants,i=>active&&v.reachable.includes(i),i=>({move_to:i}));\n  label('die',t('roll_label',{roll:v.roll}),24,105,19);\n  if(active)label('phase',t(phase+'_turn'),24,135,16);\n  names.forEach((name,i)=>label('seat_name_'+i,(i+1)+' · '+name,24+i*161,172,16,v.eliminated[i]?'#c0b0b7':'#ffe1a4'));\n  if(v.your_hand_labels.length){\n    label('hand',t('your_hand')+' · '+v.your_hand_labels.slice(0,5).join('  /  '),24,623,16);\n    if(v.your_hand_labels.length>5)label('extra_hand',v.your_hand_labels.slice(5).join('  /  '),24,644,16);\n  }\n  const evidence=v.shown_to_you.slice(-3);\n  evidence.forEach((rec,i)=>label('shown_'+i,t('shown_line',{by:names[rec.by],card:namesFor[rec.card]}),24,665+i*27,17));\n  const suggestion=v.suggestions.at(-1);\n  if(suggestion){\n    const {seat,suspect,weapon,room,shown_by}=suggestion;\n    label('suggestion',t('suggestion_line',{name:names[seat],suspect:namesFor[suspect],weapon:namesFor[weapon],\n      room:namesFor[room],result:shown_by==null?t('shown_none'):t('shown_by',{by:names[shown_by]})}),24,755,15);\n  }\n  if(!active)return;\n  if(phase==='move')button('accuse_start',t('accuse_button'),{accuse_start:true});\n  else {\n    const base=v.acc.suspect==null?0:v.acc.weapon==null?6:12;\n    const count=base===12?9:6;\n    for(let i=0;i<count;i++)button('pick_'+i,namesFor[base+i],{pick:i});\n    if(phase==='suggest'&&v.acc.suspect==null)button('skip',t('end_turn'),{skip:true});\n  }\n}\n\nfunction abbey(ctx){\n  const {v,t,names,active,actor,tap,local,label,button,piece,hit}=ctx;\n  const current=v.positions[actor];\n  if(active&&['find_move','find_question','find_accuse'].includes(tap))local.mode=tap.slice(5);\n  const rooms=BOARD.coords.map((_,i)=>t('room_'+i));\n  const occupants=v.positions.flatMap((loc,i)=>v.eliminated[i]?[]:[{id:i,kind:'seat_'+i,loc,text:String(i+1)}]);\n  mapBoard(ctx,rooms,occupants,i=>active&&local.mode==='move'&&BOARD.adj[current].includes(i),i=>({action:'move',room:i}));\n  label('round',t('round_label',{round:v.round,total:20}),24,104,19);\n  names.forEach((name,i)=>label('member_'+i,(i+1)+' · '+name+'  /  '+v.strikes[i],24+i*163,139,16));\n  const trait=(attr,value)=>attr===0?t('order_'+value):t(attr===1?value?'beard_yes':'beard_no':value?'build_thin':'build_fat');\n  const clue=v.clues.at(-1);\n  if(clue)label('latest',t('clue_reveal',{monk:t('monk_'+clue.monk),\n    attr:t('attr_'+['order','beard','build'][clue.attr]),value:trait(clue.attr,clue.value)}),24,507,17);\n  if(v.murderer>=0)label('culprit',t('murderer_revealed',{monk:t('monk_'+v.murderer)}),24,540,18);\n  for(const [i,monk] of v.monks.entries()){\n    const x=99+i%4*164,y=597+Math.floor(i/4)*112;\n    const action=local.mode==='accuse'&&!v.cleared[i]?'accuse':\n      local.mode==='question'&&monk.room===current&&!v.questioned[i]?'question':null;\n    const matches=!v.cleared[i]&&v.clues.every(c=>monk[['order','beard','build'][c.attr]]===c.value);\n    piece('monk_'+i,active&&action?'suspect_active':matches?'suspect':'suspect_cleared',x,y);\n    label('monk_name_'+i,t('monk_'+i),x-65,y-37,16,matches?'#2f3d45':'#5b5e62');\n    label('monk_order_'+i,trait(0,monk.order),x-65,y-12,14,'#35434a');\n    label('monk_look_'+i,trait(1,monk.beard)+' / '+trait(2,monk.build),x-65,y+10,12,'#35434a');\n    label('monk_room_'+i,rooms[monk.room],x-65,y+29,12,'#35434a');\n    if(active&&action)hit('monk_'+action+'_'+i,x,y,147,92,t('monk_'+i),{action,monk:i});\n  }\n  if(active){\n    for(const mode of ['move','question','accuse'])button('find_'+mode,t('mode_'+mode));\n    label('hint',t('hint_'+local.mode),24,772,17);\n  }\n}\n\nfunction dracula(ctx){\n  const {v,t,names,active,actor,label}=ctx;\n  const cities=BOARD.coords.map((_,i)=>t('city_'+i));\n  const source=actor===0?v.dracula:v.hunters[actor-1];\n  const tokens=v.hunters.map((loc,i)=>({id:i+1,kind:'seat_'+(i+1),loc,text:String(i+1)}));\n  if(v.dracula>=0)tokens.push({id:0,kind:'seat_0',loc:v.dracula,text:'◈'});\n  mapBoard(ctx,cities,tokens,i=>active&&(source===i||BOARD.adj[source].includes(i)),i=>({city:i}),i=>v.trail.includes(i));\n  label('round',t('round_label',{round:v.round,total:12}),24,103,19);\n  label('trail',v.trail.length?t('trail_label',{trail:v.trail.map(i=>cities[i]).join(' → ')}):t('trail_empty'),24,134,16);\n  for(const [i,name] of names.entries()){\n    const city=i===0?v.dracula:v.hunters[i-1];\n    const role=t(i===0?'role_dracula':'role_hunter');\n    label('hunter_'+i,city===-1?name+' · '+role:t('player_line',{name,role,city:cities[city]}),24+(i%2)*327,655+Math.floor(i/2)*32,16);\n  }\n  if(active)label('hint',t('tap_hint'),24,745,17);\n}\n\nfunction baker(ctx){\n  const {v,t,names,actor,active,tap,local,label,button}=ctx;\n  const locations=BOARD.coords.map((_,i)=>t('loc_'+i));\n  const canAccuse=active&&v.positions[actor]===0;\n  if(tap==='deduce_start'&&canAccuse)local.mode='accuse';\n  if(tap==='deduce_clear'){local.mode='move';local.picks=[];}\n  const picked=/^deduce_pick_(\\d+)$/.exec(tap);\n  if(canAccuse&&picked&&local.mode==='accuse'&&local.picks.length<3)local.picks=[...local.picks,+picked[1]];\n  const tokens=v.positions.flatMap((loc,i)=>v.eliminated[i]?[]:[{id:i,kind:'seat_'+i,loc,text:String(i+1)}]);\n  const found=new Set(v.foundClues.map(item=>item.location));\n  mapBoard(ctx,locations,tokens,i=>active&&local.mode==='move'&&BOARD.adj[v.positions[actor]].includes(i),\n    i=>({action:'move',to:i}),i=>found.has(i));\n  label('moves',t('moves_label',{count:v.moves}),24,104,18);\n  names.forEach((name,i)=>label('investigator_'+i,\n    v.eliminated[i]?t('player_out',{name}):t('player_line',{name,strikes:v.strikes[i],location:locations[v.positions[i]]}),\n    24+i%2*325,134+Math.floor(i/2)*27,15));\n  const facts=['culprit','weapon','motive'];\n  const values=['suspect','weapon','motive'];\n  for(const [i,c] of v.foundClues.entries()){\n    const which=c.kind%3, name=values[which];\n    const clue=t('clue_'+facts[which]+'_'+(c.kind<3?'not':'is'),{[name]:t(name+'_'+c.value)});\n    label('clue_'+i,t('clue_line',{location:locations[c.location],clue}),24,648+i*23,15);\n  }\n  if(v.solution)label('solution',t('solution_line',{culprit:t('suspect_'+v.solution.culprit),\n    weapon:t('weapon_'+v.solution.weapon),motive:t('motive_'+v.solution.motive)}),24,874,18);\n  if(canAccuse&&local.mode==='move')button('deduce_start',t('accuse_title'));\n  if(canAccuse&&local.mode==='accuse'){\n    const n=local.picks.length;\n    if(n<3){\n      for(let i=0;i<(n===0?6:4);i++)button('deduce_pick_'+i,t(values[n]+'_'+i));\n    }else{\n      const [culprit,weapon,motive]=local.picks;\n      button('deduce_submit',t('accuse_button'),{action:'accuse',culprit,weapon,motive});\n    }\n    if(n)label('selected',local.picks.map((value,i)=>t(values[i]+'_'+value)).join(' · '),24,874,17);\n    button('deduce_clear','×');\n  }\n}\n\nfunction micro(ctx){\n  const {v,t,names,active,tap,local,label,piece,hit,button}=ctx;\n  if(tap==='micro_search'||tap==='micro_answer')local.mode=tap.slice(6);\n  const selected=local.mode==='answer'?'answer':'search';\n  const [foundRow,foundCol]=v.clues[v.question]??[-1,-1];\n  label('question',t('current_question',{number:Math.min(3,v.question+1)}),23,105,21);\n  label('searches',t('searches_left',{count:v.searchesLeft}),317,109,17);\n  label('misses',t('strikes',{count:v.strikes}),508,109,17);\n  const marks=['≡','⋮','◆'];\n  for(let i=0;i<5;i++){\n    label('letter_'+i,String(i+1),142+i*94,160,16);\n    label('row_'+i,String(i+1),67,211+i*94,16);\n  }\n  for(const [i,value] of v.grid.entries()){\n    const r=Math.floor(i/5),c=i%5;\n    const x=151+c*94,y=227+r*94;\n    const group=value<0?-1:value===9?3:Math.floor(value/3);\n    const revealed=group>=0&&group<=2;\n    const marked=(foundRow===-1||foundRow===r)&&(foundCol===-1||foundCol===c)&&(foundRow>=0||foundCol>=0);\n    piece('cell_'+i,revealed?'evidence_'+group:group===3?'empty':marked?'area_hint':(r+c)%2?'city_light':'city_dark',x,y,\n      revealed?marks[group]+' '+(value%3+1):group===3?'·':'');\n    const key=['cell_row_clue','cell_col_clue','cell_answer','cell_empty'][group]??'cell_unsearched';\n    if(active&&(selected==='answer'||value<0))hit(selected+'_'+i,x,y,88,88,\n      t(key,{row:r+1,column:c+1,question:value%3+1}),{[selected]:i});\n  }\n  v.clues.forEach(([row,col],i)=>label('clue_'+i,t('question_line',{\n    number:i+1,row:row>=0?row+1:t('unknown'),column:col>=0?col+1:t('unknown')}),24,700+i*29,17));\n  if(active){\n    if(selected!=='search')button('micro_search',t('mode_search'));\n    if(selected!=='answer')button('micro_answer',t('mode_answer'));\n  }\n}\n\nconst gameUI={\n  reduce(message,previous){\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view,actor=state.acting_for_player_index,turn=state.turn_of_player_indices?.[0];\n    const active=state.status==='ongoing'&&!state.replay&&actor!=null&&actor===turn;\n    const tap=event?.type==='tap'?event.id:'';\n    const names=state.players.map(p=>Array.from(p.name).slice(0,14).join(''));\n    const strings={...WORDS,...state.strings};\n    const t=(key,args={})=>(strings[key]??key).replace(/\\{(\\w+)\\}/g,(_,arg)=>args[arg]??'');\n    const key=state.move_count+':'+actor;\n    const local=previous?.key===key?{...previous}:{key,mode:'move',picks:[]};\n    const scene={pieces:[],targets:[],controls:[],labels:[],paths:[]},moves=new Map();\n    const label=(id,text,x,y,font_size=18,color='#fbebd3')=>scene.labels.push({id,text,x,y,font_size,color});\n    const piece=(id,type,x,y,text)=>scene.pieces.push({id,type,text,position:{x,y},board:'main',actions:[]});\n    const hit=(id,x,y,width,height,aria_label,move)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#00000000',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      if(move)moves.set(id,move);\n    };\n    const button=(id,label,move)=>{\n      scene.controls.push({id,kind:'button',label});\n      if(move)moves.set(id,move);\n    };\n    const game=BOARD.kind;\n    const suspicion=game==='cluedo',cooperative=game==='micromacro';\n    const winning=v.winners??(v.winner==null?[]:[v.winner]);\n    let terminal;\n    if(suspicion){\n      terminal=v.draw?t('tie'):v.last_accusation?.right?t('won_line',{name:names[v.winner],suspect:v.card_names[v.solution?.[0]],\n        weapon:v.card_names[v.solution?.[1]],room:v.card_names[v.solution?.[2]]}):t('wins',{name:names[v.winner]});\n    }else if(game==='fury_of_dracula'){\n      terminal=v.caught?t('status_caught',{city:t('city_'+v.dracula)}):t('status_matured',{rounds:12});\n    }else if(cooperative)terminal=t(winning.length?'case_solved':'case_failed');\n    else terminal=winning.length===1?t('wins',{name:names[winning[0]]}):t('tie');\n    const args={name:names[turn],names:names[turn]};\n    const status=state.status==='over'?terminal:active?suspicion?names[turn]:t('your_move',args):\n      t(suspicion?'waiting':game==='fury_of_dracula'&&turn===0?'status_dracula_turn':'waiting_for',args);\n    label('title',t('title'),24,14,35);\n    label('status',status,24,62,20,'#f3cf8f');\n    const render={cluedo,mystery_of_the_abbey:abbey,fury_of_dracula:dracula,baker_street:baker,micromacro:micro};\n    render[game]({v,state,t,names,actor,active,tap,local,scene,label,piece,hit,button});\n    const move=active?moves.get(tap):null;\n    return {scene,local_state:local,...(move?{make_move:move}:{})};\n  },\n};\n"
+  }
+}

@@ -664,6 +664,18 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """
     if isinstance(move, dict):
         view = message["view"]
+        if "foundClues" in view and move.get("action") == "accuse":
+            staged = frame
+            points = ["deduce_start", *(f"deduce_pick_{move[key]}" for key in ("culprit", "weapon", "motive")),
+                      "deduce_submit"]
+            for ident in points:
+                event = {"type": "tap", "id": ident}
+                if event not in offered_events(staged["scene"]):
+                    break
+                staged = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                                   staged.get("local_state"))
+            if staged.get("make_move") == move:
+                return staged
         if any(item["id"].startswith(("fish_hand_", "flower_take_", "flower_hand_"))
                for item in frame["scene"].get("targets", ())):
             result = _capture_table_event(ui, message, frame, move)
