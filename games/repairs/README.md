@@ -52,7 +52,7 @@ match winner.
 | Tantrix | 2, 5 | `d823dfb0-7629-40f4-8ac2-25e2251a0b89` |
 | Junqi | 3 | `f39c5a1c-99cd-4e45-abf0-2c396dd18972` |
 | Elder Sign | 4 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
-| Samurai | 3 | `6ab87318-7e51-495c-981e-5de9065fc290` |
+| Samurai | 3, 6 | `6ab87318-7e51-495c-981e-5de9065fc290` |
 | Banqi | 4, 5, 6 | `4d5a12b7-ff99-4b8a-890f-aea9315edd4f` |
 | All Fives | 4, 7, 8 | `c7d6cbeb-e209-4260-a1b5-fcb0cf14ed0e` |
 | Guandan | 3, 5 | `50ebb440-5eda-4cd8-85f2-c171e28f8e88` |
@@ -173,6 +173,14 @@ two-space indentation and a trailing newline. For Checkers, write the first
 image’s SVG to `cover.svg`. For Tic-Tac-Toe, serialize
 `declarative_ui.piece_types` to `piece_types.json` and the
 `all_state_public` field to `metadata.json`.
+For Samurai v6, export the authoring package and write `server_code`,
+`declarative_ui.ui_code`, and `ui_instructions` to `server.js`, `ui.js`, and
+`ui_instructions.txt`. Export the presentation's `boards`, `piece_types`,
+`strings`, and `viewport`, plus the authored `translations`, `tutorial`, and
+`unit_tests` to their respective JSON files with sorted keys, two-space
+indentation, and a trailing newline. The repair preserves BuildPlay's
+nine-site variant, based on the
+[Fantasy Flight Games rules](https://images-cdn.fantasyflightgames.com/filer_public/58/58/5858c0b8-3ceb-49ab-880e-565e9c4eaadc/kn26_rulebook.pdf).
 For the Dots and Boxes and Blackjack results patches, extract
 `declarative_ui.strings` to `strings.json` and the authored translations
 to `translations.json`. Sort object keys for these two files and omit the
