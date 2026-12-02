@@ -451,6 +451,17 @@ documents the challenge and concede rules, and
 [SOL-EXPERT's eMäxchen manual](https://www.sol-expert-group.de/media/content/Produktanleitungen/76400_eM%C3%A4xchen_DINlang_EN%281%29.pdf#page=11)
 documents the roll ranking.
 
+For Funemployed v4, export the server and UI JavaScript and plain-text UI
+instructions. Serialize the viewport, boards, piece types, strings, assets,
+motion, existing unit-test examples and schemas, and seven authored translations
+as sorted JSON. Omit assets and motion when their patched values are `null`.
+The v5 repair keeps BuildPlay's three- or four-player variant with original
+job questions, one private qualification pitch per applicant, a rotating
+interviewer, and a five-point goal. The interviewer now receives a shuffled
+slate and unfinished pitches stay private on forfeit.
+[Mattel's instruction sheet](https://service.mattel.com/instruction_sheets/FFV29-Eng.pdf)
+documents the tabletop résumé-building and live interview rules.
+
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
