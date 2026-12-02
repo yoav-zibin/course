@@ -116,6 +116,7 @@ match winner.
 | Crazy Eights | 5 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
 | Dominion: Prosperity | 7 | `66859bb0-89fa-408f-aed3-3aab01eacb6a` |
 | Blackjack | 5 | `a51c6c5b-30f4-46b4-b061-0621ff598588` |
+| Sebastopol | 4, 5 | `f06011b5-3444-4a20-af9d-83eac8d9de25` |
 | Sergeant Major | 6, 7 | `1659e2f4-64da-4001-b57d-83f38ae1f909` |
 
 To reproduce a repair, export the base package and write
@@ -137,6 +138,10 @@ When present, `rules.json` and `tutorial.json` are the authoring package's
 For the Sergeant Major patches, sort JSON object keys and extract the rules and UI
 instructions as plain text. The complete current source is [Sergeant Major](../declarative/sergeant_major.json).
 For the Aurora Stations v5 patch, sort object keys in the extracted board JSON.
+For Sebastopol, sort the JSON keys, omit the synthesized English translation,
+and write the description and UI instructions to `description.txt` and
+`ui_instructions.txt`. The v4 patch updates the server and the existing authoring
+examples. The v5 patch updates the table, tile faces and localized instructions.
 For Sittuyin v8, extract `server_code` to `server.js`. For v9, extract
 `boards`, `viewport`, `piece_types`, and `strings` from `declarative_ui`
 alongside `ui.js`. Sort object keys in its JSON files and omit the synthesized
