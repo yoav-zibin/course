@@ -118,6 +118,7 @@ match winner.
 | Connect Four | 7, 9 | `e299b14e-480d-44f3-8132-74282a46cebc` |
 | Perudo | 5, 8 | `bab54337-6139-4f65-9c98-19574479e187` |
 | Can't Stop | 7, 9 | `429b0515-1cbe-4cd0-9519-e6a0242bec43` |
+| Rumis | 6 | `c5b9bbc7-9aa1-4df3-a80f-c07dc6013ad9` |
 | Go 9×9 | 1 | `2eae798e-0107-4bfb-b215-5e4568dd1162` |
 | Go 13×13 | 1 | `ffa5bba8-5996-48ca-87af-27d26919ef04` |
 | Snakes and Ladders | 5, 6 | `d01a55a5-c2d9-4f97-b727-efebdbe518f9` |
@@ -473,6 +474,14 @@ interviewer, and a five-point goal. The interviewer now receives a shuffled
 slate and unfinished pitches stay private on forfeit.
 [Mattel's instruction sheet](https://service.mattel.com/instruction_sheets/FFV29-Eng.pdf)
 documents the tabletop résumé-building and live interview rules.
+
+For Rumis v6, extract the pinned server and UI JavaScript and plain-text UI
+instructions. Serialize the named presentation fields, public-state flag,
+tutorial and seven authored translations as sorted, two-space-indented UTF-8
+JSON. The repair publishes as v7. BuildPlay uses a fixed stepped 6×6 tower for
+two to four players, gap-free stacks, and automatic turn skips. Compare
+[Murmel's fourth-edition rulebook](https://www.bambusspieleverlag.de/archiv/spiele/z_murmel/download/rumis_spielanleitung_e.pdf)
+for face contact and scoring.
 
 Normalize each source file to
 one final newline before applying the corresponding diff with
