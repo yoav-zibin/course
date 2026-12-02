@@ -46,7 +46,7 @@ export type Target = {
 export type Control = {
   id: string; label: string; kind: 'button' | 'number' | 'choice' | 'text';
   value?: string | number | boolean | null; min?: number; max?: number; step?: number;
-  disabled?: boolean; options?: { value: string | number | boolean; label: string }[];
+  disabled?: boolean; clock_deadline_ms?: number; options?: { value: string | number | boolean; label: string }[];
 };
 export type Scene = {
   pieces?: Piece[]; targets?: Target[]; controls?: Control[];

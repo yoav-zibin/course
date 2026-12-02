@@ -946,7 +946,12 @@ function SceneControl({control,enabled,dispatch}:{control:Control;enabled:boolea
     if(Object.is(last.current,value))return;
     last.current=value;dispatch({type:'change',id:control.id,value});
   };
-  if(control.kind==='button')return <Tool label={control.label} text={control.label} disabled={!enabled} onPress={()=>dispatch({type:'tap',id:control.id})}/>;
+  if(control.kind==='button'){
+    const press=()=>dispatch({type:'tap',id:control.id});
+    return control.clock_deadline_ms===undefined
+      ? <Tool label={control.label} text={control.label} disabled={!enabled} onPress={press}/>
+      : <DeadlineButton label={control.label} deadline={control.clock_deadline_ms} enabled={enabled} onPress={press}/>;
+  }
   return <View style={styles.field}>
     <Text style={styles.fieldLabel}>{playerText(control.label)}</Text>
     {control.kind==='choice'?<ScrollView horizontal contentContainerStyle={styles.row}>{control.options?.map((option,index)=><Pressable key={index} accessibilityRole="radio" accessibilityState={{checked:Object.is(option.value,control.value),disabled:!enabled}} disabled={!enabled}
@@ -954,6 +959,22 @@ function SceneControl({control,enabled,dispatch}:{control:Control;enabled:boolea
       <TextInput accessibilityLabel={playerText(control.label)} editable={enabled} value={draft} maxLength={control.kind==='number'?undefined:8000} keyboardType={control.kind==='number'?'numeric':'default'} onChangeText={value=>{setInvalid(false);setDraft(control.kind==='text'?Array.from(value).slice(0,4000).join(''):value);}} onEndEditing={submit} onSubmitEditing={submit} style={[styles.input,!enabled&&styles.disabled]}/>}
     {invalid&&enabled&&<Text accessibilityRole="alert" style={styles.inputError}>{invalidLabel}</Text>}
   </View>;
+}
+
+function DeadlineButton({label,deadline,enabled,onPress}: {label:string;deadline:number;enabled:boolean;onPress:()=>void}) {
+  const [now,setNow]=useState(Date.now);
+  useEffect(()=>{
+    let timer:ReturnType<typeof setTimeout>|undefined;
+    const check=()=>{
+      const current=Date.now();
+      setNow(current);
+      if(current<deadline)timer=setTimeout(check,Math.min(deadline-current,2_147_483_647));
+    };
+    check();
+    return ()=>clearTimeout(timer);
+  },[deadline]);
+  return <Tool label={label} text={label} disabled={!enabled||now<deadline}
+    onPress={()=>{if(Date.now()>=deadline)onPress();}}/>;
 }
 
 type SceneLabel = NonNullable<Scene['labels']>[number];

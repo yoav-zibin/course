@@ -127,9 +127,12 @@ const gameUI = {
         }
       }
       if (active) {
-        control('flag',text('clock_flag'));
+        if (view.stamp > 0 && turn != null) {
+          control('flag',text('clock_flag'));
+          scene.controls[scene.controls.length - 1].clock_deadline_ms = view.stamp+times[turn];
+          if (event==='flag') makeMove={timeout:true};
+        }
         control('resign',text('clock_resign'));
-        if (event==='flag') makeMove={timeout:true};
         if (event==='resign') makeMove={resign:true};
       }
     }
