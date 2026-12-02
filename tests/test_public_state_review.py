@@ -66,7 +66,7 @@ HIDDEN_FIXTURES.update({
     "princes_of_florence", "railway_1830", "through_the_ages",
     "back_to_the_future_back_in_time", "burgle_bros", "commands_and_colors_ancients", "domaine",
     "fresco", "lewis_and_clark", "wallenstein",
-    "a_few_acres_of_snow", "dragon_castle",
+    "a_few_acres_of_snow", "dragon_castle", "oath",
     "elfer_raus", "speed", "spit",
     "cabo", "golf_face_up_columns", "schwimmen",
     "goita", "nain_jaune", "spellbinder", "the_little_orchard", "yahtzee",
