@@ -71,6 +71,7 @@ match winner.
 | Poker | 5 | `52558ab7-e15e-4295-832a-31088ccd2ad1` |
 | Poker | 6 | `52558ab7-e15e-4295-832a-31088ccd2ad1` |
 | Kismet | 4 | `75023fd2-244e-4386-bab7-ed69a743e660` |
+| Hearts | 5 | `c5ef8730-9876-4874-8a4d-0cf4065d5a9c` |
 | Call Bridge | 5 | `9bfbf1d3-1138-44e6-a937-7bf7dc281bbf` |
 | Hong Kong Mahjong | 7, 8, 9 | `db333716-cdc9-442f-aa4d-6e2f3899ffbd` |
 | Riichi Mahjong | 5, 7, 8 | `e370e114-3822-4aa3-b760-f84b89f651f5` |
@@ -595,3 +596,14 @@ ranks from computer move scoring, and ends the match when a bomb takes a flag.
 documents the setup, movement and camp conventions.
 [Fog of Chinese Chess](https://fogofchinesechess.com/rule?game=luzhanqi&lang=en)
 documents the hidden-mode mine and flag interactions, including bomb captures.
+
+For Hearts v5, export the pinned authoring package. Extract `server.js`,
+`ui.js`, `rules.txt` and `ui_instructions.txt` as text. Serialize the boards,
+motion, piece types, strings, viewport, tutorial, approved examples and schemas
+(`unit_tests.json`), and seven authored translations as sorted, two-space UTF-8
+JSON. Apply `hearts-v5.patch` to build v6. BuildPlay plays one 13-trick hand with
+four players and no passing. The repair preserves the completed trick and its
+penalties on the table, explains legal play, and reports tied low scores as a
+draw to the Portal.
+[Bicycle Cards rules](https://bicyclecards.com/how-to-play/hearts)
+[Pagat rules and variants](https://www.pagat.com/reverse/hearts.html)
