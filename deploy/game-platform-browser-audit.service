@@ -2,6 +2,7 @@
 Description=BuildPlay game browser audit broker
 After=network-online.target game-platform.service
 Wants=network-online.target
+ConditionPathExists=!/etc/game-platform/browser-audits.disabled
 
 [Service]
 Type=simple

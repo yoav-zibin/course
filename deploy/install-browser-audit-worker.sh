@@ -8,6 +8,14 @@ if [[ "$EUID" -ne 0 ]]; then
 fi
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 test "$repo" = /opt/game-platform/game_platform
+if [[ -e /etc/game-platform/browser-audits.disabled ]]; then
+    if systemctl cat game-platform-browser-audit.service >/dev/null 2>&1; then
+        systemctl disable --now game-platform-browser-audit.service
+    fi
+    systemctl stop 'game-platform-browser-audit-run-*.service'
+    echo 'VM Playwright chaos audits are disabled by operator policy.'
+    exit 0
+fi
 cd /opt/game-platform
 python=/opt/game-platform/.venv/bin/python
 depot=/opt/buildplay-game-audit
