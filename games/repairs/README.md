@@ -936,3 +936,14 @@ capture to the first empty house below the hit, and the house 30 exit
 exception when houses 1–10 are empty.
 [Milwaukee Public Museum rules](https://www.mpm.edu/sites/default/files/images/content/education/programs/curiosity/may/senet_v3.pdf)
 · [Moddable Games rules](https://rules.moddable.games/senet/)
+
+For Dos v9 (`1273748c-c263-4080-bd5b-8a26c5390494`), export the pinned
+authoring package. Extract `server.js`, `ui.js`, and `ui_instructions.txt`
+as plain text. Serialize the declarative strings, approved examples and
+schemas (`unit_tests.json`), and seven authored translations as sorted,
+two-space UTF-8 JSON. Apply `dos-v9.patch` to build v10.
+
+BuildPlay uses the original center-row matching rules for a two-player,
+single-hand game. The repair uses seeded shuffles, highlights legal cards
+and targets, protects staged bonus cards, and shows the previous action,
+forced draws, and winner. [Mattel's original DOS rules](https://service.mattel.com/instruction_sheets/FRM36-Eng.pdf)
