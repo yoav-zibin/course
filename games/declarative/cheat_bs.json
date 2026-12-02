@@ -1409,7 +1409,9 @@
         "server_no_claim": "No hay anuncio",
         "server_wait_for_challenges": "Espera los desafíos",
         "server_already_passed": "Ya pasaste",
-        "server_unknown_move": "Jugada desconocida"
+        "server_unknown_move": "Jugada desconocida",
+        "server_caught_bluff": "¡Farol descubierto! {p1} jugó {p2} (declaró {p3})",
+        "server_false_accusation": "¡Acusación falsa! {p1} jugó {p2} (declaró {p3})"
       }
     },
     "fr": {
@@ -1451,7 +1453,9 @@
         "server_no_claim": "Aucune annonce",
         "server_wait_for_challenges": "Attendez les contestations",
         "server_already_passed": "Vous avez déjà passé",
-        "server_unknown_move": "Coup inconnu"
+        "server_unknown_move": "Coup inconnu",
+        "server_caught_bluff": "Bluff découvert ! {p1} a joué {p2} (annoncé {p3})",
+        "server_false_accusation": "Fausse accusation ! {p1} a joué {p2} (annoncé {p3})"
       }
     },
     "de": {
@@ -1493,7 +1497,9 @@
         "server_no_claim": "Keine Ansage",
         "server_wait_for_challenges": "Warte auf Einwände",
         "server_already_passed": "Du hast bereits gepasst",
-        "server_unknown_move": "Unbekannter Zug"
+        "server_unknown_move": "Unbekannter Zug",
+        "server_caught_bluff": "Bluff ertappt! {p1} spielte {p2} (angesagt: {p3})",
+        "server_false_accusation": "Falsche Anschuldigung! {p1} spielte {p2} (angesagt: {p3})"
       }
     },
     "pt": {
@@ -1535,7 +1541,9 @@
         "server_no_claim": "Não há anúncio",
         "server_wait_for_challenges": "Espere pelas contestações",
         "server_already_passed": "Você já passou",
-        "server_unknown_move": "Jogada desconhecida"
+        "server_unknown_move": "Jogada desconhecida",
+        "server_caught_bluff": "Blefe descoberto! {p1} jogou {p2} (declarou {p3})",
+        "server_false_accusation": "Acusação falsa! {p1} jogou {p2} (declarou {p3})"
       }
     },
     "zh": {
@@ -1577,7 +1585,9 @@
         "server_no_claim": "没有声明",
         "server_wait_for_challenges": "等待质疑",
         "server_already_passed": "你已跳过",
-        "server_unknown_move": "未知走法"
+        "server_unknown_move": "未知走法",
+        "server_caught_bluff": "诈牌被揭穿！{p1} 打了 {p2}（声称是 {p3}）",
+        "server_false_accusation": "指控错误！{p1} 打了 {p2}（声称是 {p3}）"
       }
     },
     "hi": {
@@ -1619,7 +1629,9 @@
         "server_no_claim": "कोई दावा नहीं",
         "server_wait_for_challenges": "चुनौतियों की प्रतीक्षा करें",
         "server_already_passed": "आप पास कर चुके हैं",
-        "server_unknown_move": "अनजान चाल"
+        "server_unknown_move": "अनजान चाल",
+        "server_caught_bluff": "झाँसा पकड़ा गया! {p1} ने {p2} खेले (दावा था {p3})",
+        "server_false_accusation": "गलत आरोप! {p1} ने {p2} खेले (दावा था {p3})"
       }
     },
     "ar": {
@@ -1661,7 +1673,9 @@
         "server_no_claim": "لا ادعاء",
         "server_wait_for_challenges": "انتظر الاعتراضات",
         "server_already_passed": "سبق أن مررت",
-        "server_unknown_move": "نقلة غير معروفة"
+        "server_unknown_move": "نقلة غير معروفة",
+        "server_caught_bluff": "كُشفت الخدعة! لعب {p1} أوراق {p2} (وقال إنها {p3})",
+        "server_false_accusation": "اتهام خاطئ! لعب {p1} أوراق {p2} (وقال إنها {p3})"
       }
     }
   },
@@ -1758,8 +1772,10 @@
       "server_no_claim": "no claim",
       "server_wait_for_challenges": "wait for challenges",
       "server_already_passed": "already passed",
-      "server_unknown_move": "unknown move"
+      "server_unknown_move": "unknown move",
+      "server_caught_bluff": "Caught Bluffing! {p1} played {p2} (claimed {p3})",
+      "server_false_accusation": "False Accusation! {p1} played {p2} (claimed {p3})"
     },
-    "ui_code": "const BOARD = {\"multi\": true};\nconst WORDS = {\"title\": \"Cheat (BS)\", \"bluff_win\": \"{name} wins\", \"bluff_draw\": \"Draw\", \"bluff_wait\": \"Waiting for the other players\", \"bluff_respond\": \"Challenge the claim or pass\", \"bluff_turn\": \"Your turn\", \"bluff_pile\": \"Face-down pile · {n}\", \"bluff_rank\": \"Claim rank · {rank}\", \"bluff_claim\": \"{name} claims {count} × {rank}\", \"bluff_lie\": \"Bluff caught\", \"bluff_true\": \"The claim was true\", \"bluff_hand\": \"Your hand\", \"bluff_back\": \"Previous cards\", \"bluff_more\": \"More cards\", \"bluff_clear\": \"Clear selection\", \"bluff_play\": \"Play {count} as {rank}\", \"bluff_challenge\": \"Challenge\", \"bluff_challenge_play\": \"Challenge and play if right\", \"bluff_pass\": \"Pass\", \"server_game_over\": \"game over\", \"server_unknown_player\": \"unknown player\", \"server_must_play\": \"must play\", \"server_not_your_turn\": \"not your turn\", \"server_pick_1_4_cards\": \"pick 1-4 cards\", \"server_bad_card\": \"bad card\", \"server_not_in_hand\": \"not in hand\", \"server_duplicate\": \"duplicate\", \"server_no_claim\": \"no claim\", \"server_wait_for_challenges\": \"wait for challenges\", \"server_already_passed\": \"already passed\", \"server_unknown_move\": \"unknown move\"};\n\nconst RANK = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];\nconst SUIT = '♠♥♦♣';\n\nfunction face(card) {\n  return typeof card==='number' ? RANK[Math.floor(card/4)]+SUIT[card%4] :\n    RANK[card.rank===14?0:card.rank-1]+SUIT[card.suit];\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view;\n    const strings={...WORDS,...state.strings};\n    const t=(id,args={})=>strings[id].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name]??'');\n    const multi=BOARD.multi;\n    const seat=state.acting_for_player_index;\n    const turns=state.turn_of_player_indices??[];\n    const active=state.status==='ongoing'&&!state.replay&&seat!=null&&turns.includes(seat);\n    const over=state.status==='over';\n    const phase=multi?v.phase:'play';\n    const hand=(multi?v.myHand:v.hand)??[];\n    const names=state.players.map(p=>Array.from(p.name).slice(0,14).join(''));\n    const key=state.move_count+':'+seat;\n    const before=previous?.key===key?previous:{page:0,selected:[]};\n    let {page,selected}=before;\n    const tap=event?.type==='tap'?event.id:'';\n    const maxPage=Math.max(0,Math.ceil(hand.length/14)-1);\n    if(tap==='bluff_back')page=Math.max(0,page-1);\n    if(tap==='bluff_more')page=Math.min(maxPage,page+1);\n    if(tap==='bluff_clear')selected=[];\n    const hit=/^bluff_card_(\\d+)$/.exec(tap);\n    if(active&&phase==='play'&&hit) {\n      const i=Number(hit[1]);\n      if(i<hand.length) {\n        if(selected.includes(i))selected=selected.filter(index=>index!==i);\n        else if(selected.length<4)selected=[...selected,i];\n      }\n    }\n\n    const scene={pieces:[],labels:[],targets:[],controls:[]};\n    const commands=new Map();\n    const label=(id,text,x,y,font_size=18,color='#f6ead6')=>scene.labels.push({id,text,x,y,font_size,color});\n    const button=(id,text,move)=>{scene.controls.push({id,label:text,kind:'button'});if(move)commands.set(id,move);};\n    const paint=(id,type,text,x,y)=>scene.pieces.push({id,type,text,board:'main',position:{x,y},actions:[]});\n    const card=(id,value,x,y,selected=false,hit=false)=>{\n      const name=value==null?'◇':face(value);\n      if(selected)paint('edge_'+id,'chosen','',x,y);\n      paint('body_'+id,value==null?'back':/[♥♦]$/.test(name)?'red':'dark',name,x,y);\n      if(hit)scene.targets.push({id,board:'main',position:{x,y},aria_label:name,color:'#00000000',\n        hit_area:{x:-36,y:-39,width:72,height:78}});\n    };\n    label('title',t('title'),24,16,32);\n    const status=over?v.winner>=0&&v.winner!=null?t('bluff_win',{name:names[v.winner]}):t('bluff_draw'):\n      active?t(multi&&phase==='challenge'?'bluff_respond':'bluff_turn'):t('bluff_wait');\n    label('status',status,24,57,21,'#bbd9d5');\n    v.counts.forEach((count,i)=>label('count_'+i,names[i]+' · '+count,24+i%3*195,97+Math.floor(i/3)*24,16,\n      turns.includes(i)?'#edc77e':'#f6ead6'));\n\n    const rank=multi?RANK[v.reqRank]:v.claimRank==null?'':RANK[v.claimRank===14?0:v.claimRank-1];\n    const claim=v.pending;\n    label('pile',t('bluff_pile',{n:multi?v.pileCount:v.pile}),24,163,19,'#edc77e');\n    if(!over&&phase==='play')label('rank',t('bluff_rank',{rank}),24,195,18);\n    if(claim) {\n      const claimed=multi?RANK[claim.claimed]:RANK[claim.rank===14?0:claim.rank-1];\n      label('claim',t('bluff_claim',{name:names[claim.player??claim.seat],count:claim.count,rank:claimed}),24,227,19);\n    }\n    const reveal=multi?v.lastResult?.cards:v.revealed_claim;\n    if(reveal?.length) {\n      const lie=multi?v.lastResult.bluff:!v.lastEvent.truthful;\n      label('reveal',t(lie?'bluff_lie':'bluff_true'),24,262,19,'#edc77e');\n      reveal.forEach((value,i)=>card('reveal_'+i,value,169+83*i,333));\n    } else {\n      for(let i=0;i<Math.min(claim?.count??0,4);i++)card('claim_'+i,null,169+83*i,333);\n    }\n\n    if(hand.length)label('hand',t('bluff_hand'),24,399,20,'#bbd9d5');\n    hand.slice(page*14,(page+1)*14).forEach((value,i)=>{\n      const index=page*14+i;\n      card('bluff_card_'+index,value,62+i%7*82,459+Math.floor(i/7)*90,selected.includes(index),\n        active&&phase==='play'&&(selected.length<4||selected.includes(index)));\n    });\n    if(page>0)button('bluff_back',t('bluff_back'));\n    if(page<maxPage)button('bluff_more',t('bluff_more'));\n    if(active&&selected.length) {\n      button('bluff_clear',t('bluff_clear'));\n      if(multi)button('bluff_play',t('bluff_play',{count:selected.length,rank}),\n        {kind:'play',cards:selected.map(index=>hand[index])});\n      else {\n        button('bluff_play',t('bluff_play',{count:selected.length,rank}),{challenge:false,play:{cards:selected}});\n        if(claim)button('bluff_challenge_play',t('bluff_challenge_play'),{challenge:true,play:{cards:selected}});\n      }\n    }\n    if(active&&claim)button('bluff_challenge',t('bluff_challenge'),multi?{kind:'bs'}:{challenge:true,play:null});\n    if(active&&multi&&phase==='challenge')button('bluff_pass',t('bluff_pass'),{kind:'pass'});\n    const move=active?commands.get(tap):null;\n    return {scene,local_state:{key,page,selected},...(move?{make_move:move}:{})};\n  },\n};\n"
+    "ui_code": "const BOARD = {\"multi\": true};\nconst WORDS = {\"title\": \"Cheat (BS)\", \"bluff_win\": \"{name} wins\", \"bluff_draw\": \"Draw\", \"bluff_wait\": \"Waiting for the other players\", \"bluff_respond\": \"Challenge the claim or pass\", \"bluff_turn\": \"Your turn\", \"bluff_pile\": \"Face-down pile · {n}\", \"bluff_rank\": \"Claim rank · {rank}\", \"bluff_claim\": \"{name} claims {count} × {rank}\", \"bluff_lie\": \"Bluff caught\", \"bluff_true\": \"The claim was true\", \"bluff_hand\": \"Your hand\", \"bluff_back\": \"Previous cards\", \"bluff_more\": \"More cards\", \"bluff_clear\": \"Clear selection\", \"bluff_play\": \"Play {count} as {rank}\", \"bluff_challenge\": \"Challenge\", \"bluff_challenge_play\": \"Challenge and play if right\", \"bluff_pass\": \"Pass\", \"server_game_over\": \"game over\", \"server_unknown_player\": \"unknown player\", \"server_must_play\": \"must play\", \"server_not_your_turn\": \"not your turn\", \"server_pick_1_4_cards\": \"pick 1-4 cards\", \"server_bad_card\": \"bad card\", \"server_not_in_hand\": \"not in hand\", \"server_duplicate\": \"duplicate\", \"server_no_claim\": \"no claim\", \"server_wait_for_challenges\": \"wait for challenges\", \"server_already_passed\": \"already passed\", \"server_unknown_move\": \"unknown move\", \"server_caught_bluff\": \"Caught Bluffing! {p1} played {p2} (claimed {p3})\", \"server_false_accusation\": \"False Accusation! {p1} played {p2} (claimed {p3})\"};\n\nconst RANK = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];\nconst SUIT = '♠♥♦♣';\n\nfunction face(card) {\n  return typeof card==='number' ? RANK[Math.floor(card/4)]+SUIT[card%4] :\n    RANK[card.rank===14?0:card.rank-1]+SUIT[card.suit];\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view;\n    const strings={...WORDS,...state.strings};\n    const t=(id,args={})=>strings[id].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name]??'');\n    const multi=BOARD.multi;\n    const seat=state.acting_for_player_index;\n    const turns=state.turn_of_player_indices??[];\n    const active=state.status==='ongoing'&&!state.replay&&seat!=null&&turns.includes(seat);\n    const over=state.status==='over';\n    const phase=multi?v.phase:'play';\n    const hand=(multi?v.myHand:v.hand)??[];\n    const names=state.players.map(p=>Array.from(p.name).slice(0,14).join(''));\n    const key=state.move_count+':'+seat;\n    const before=previous?.key===key?previous:{page:0,selected:[]};\n    let {page,selected}=before;\n    const tap=event?.type==='tap'?event.id:'';\n    const maxPage=Math.max(0,Math.ceil(hand.length/14)-1);\n    if(tap==='bluff_back')page=Math.max(0,page-1);\n    if(tap==='bluff_more')page=Math.min(maxPage,page+1);\n    if(tap==='bluff_clear')selected=[];\n    const hit=/^bluff_card_(\\d+)$/.exec(tap);\n    if(active&&phase==='play'&&hit) {\n      const i=Number(hit[1]);\n      if(i<hand.length) {\n        if(selected.includes(i))selected=selected.filter(index=>index!==i);\n        else if(selected.length<4)selected=[...selected,i];\n      }\n    }\n\n    const scene={pieces:[],labels:[],targets:[],controls:[]};\n    const commands=new Map();\n    const label=(id,text,x,y,font_size=18,color='#f6ead6')=>scene.labels.push({id,text,x,y,font_size,color});\n    const button=(id,text,move)=>{scene.controls.push({id,label:text,kind:'button'});if(move)commands.set(id,move);};\n    const paint=(id,type,text,x,y)=>scene.pieces.push({id,type,text,board:'main',position:{x,y},actions:[]});\n    const card=(id,value,x,y,selected=false,hit=false)=>{\n      const name=value==null?'◇':face(value);\n      if(selected)paint('edge_'+id,'chosen','',x,y);\n      paint('body_'+id,value==null?'back':/[♥♦]$/.test(name)?'red':'dark',name,x,y);\n      if(hit)scene.targets.push({id,board:'main',position:{x,y},aria_label:name,color:'#00000000',\n        hit_area:{x:-36,y:-39,width:72,height:78}});\n    };\n    label('title',t('title'),24,16,32);\n    const status=over?v.winner>=0&&v.winner!=null?t('bluff_win',{name:names[v.winner]}):t('bluff_draw'):\n      active?t(multi&&phase==='challenge'?'bluff_respond':'bluff_turn'):t('bluff_wait');\n    label('status',status,24,57,21,'#bbd9d5');\n    v.counts.forEach((count,i)=>label('count_'+i,names[i]+' · '+count,24+i%3*195,97+Math.floor(i/3)*24,16,\n      turns.includes(i)?'#edc77e':'#f6ead6'));\n\n    const rank=multi?RANK[v.reqRank]:v.claimRank==null?'':RANK[v.claimRank===14?0:v.claimRank-1];\n    const claim=v.pending;\n    label('pile',t('bluff_pile',{n:multi?v.pileCount:v.pile}),24,163,19,'#edc77e');\n    if(!over&&phase==='play')label('rank',t('bluff_rank',{rank}),24,195,18);\n    if(claim) {\n      const claimed=multi?RANK[claim.claimed]:RANK[claim.rank===14?0:claim.rank-1];\n      label('claim',t('bluff_claim',{name:names[claim.player??claim.seat],count:claim.count,rank:claimed}),24,227,19);\n    }\n    const reveal=multi?v.lastResult?.cards:v.revealed_claim;\n    if(reveal?.length) {\n      const lie=multi?v.lastResult.bluff:!v.lastEvent.truthful;\n      label('reveal',t(lie?'bluff_lie':'bluff_true'),24,262,19,'#edc77e');\n      reveal.forEach((value,i)=>card('reveal_'+i,value,169+83*i,333));\n    } else {\n      for(let i=0;i<Math.min(claim?.count??0,4);i++)card('claim_'+i,null,169+83*i,333);\n    }\n\n    if(hand.length)label('hand',t('bluff_hand'),24,399,20,'#bbd9d5');\n    hand.slice(page*14,(page+1)*14).forEach((value,i)=>{\n      const index=page*14+i;\n      card('bluff_card_'+index,value,62+i%7*82,459+Math.floor(i/7)*90,selected.includes(index),\n        active&&phase==='play'&&(selected.length<4||selected.includes(index)));\n    });\n    if(page>0)button('bluff_back',t('bluff_back'));\n    if(page<maxPage)button('bluff_more',t('bluff_more'));\n    if(active&&selected.length) {\n      button('bluff_clear',t('bluff_clear'));\n      if(multi)button('bluff_play',t('bluff_play',{count:selected.length,rank}),\n        {kind:'play',cards:selected.map(index=>hand[index])});\n      else {\n        button('bluff_play',t('bluff_play',{count:selected.length,rank}),{challenge:false,play:{cards:selected}});\n        if(claim)button('bluff_challenge_play',t('bluff_challenge_play'),{challenge:true,play:{cards:selected}});\n      }\n    }\n    if(active&&claim)button('bluff_challenge',t('bluff_challenge'),multi?{kind:'bs'}:{challenge:true,play:null});\n    if(active&&multi&&phase==='challenge')button('bluff_pass',t('bluff_pass'),{kind:'pass'});\n    const move=active?commands.get(tap):null;\n    return {scene,local_state:{key,page,selected},...(move?{make_move:move}:{})};\n  },\n};\n"
   }
 }
