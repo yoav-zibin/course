@@ -3164,7 +3164,8 @@ class GamePlatform:
                 num_computer_opponents=0,
             )
             if (existing is not None and existing.status == "waiting_for_players" and not stake
-                    and set(existing.human_user_ids).issubset(players)):
+                    and set(existing.human_user_ids).issubset(players)
+                    and existing.removed_user_ids.isdisjoint(players)):
                 rematch = replace(existing, seats=seats)
             else:
                 now = self._clock()
@@ -5807,13 +5808,12 @@ class GamePlatform:
         raise ConflictError("the match is full")
 
     def _save(self, match: Match) -> Match:
-        if match.effective_match_kind == "multiplayer":
+        if match.effective_match_kind == "multiplayer" and match.end_reason != "rematch_declined":
             previous = self._store.get_match(match.id)
             common = {"match_id": match.id, "owner_user_id": match.owner_user_id,
                       "participant_user_ids": list(match.human_user_ids),
                       "invite_allocation_id": self._allocation_for_token(match.invite_code)}
-            if ((previous is None or previous.status == "waiting_for_players")
-                    and match.status != "waiting_for_players" and match.end_reason != "rematch_declined"):
+            if (previous is None or previous.status == "waiting_for_players") and match.status != "waiting_for_players":
                 conversion_funnel.record_event(self._store, "match_started", at=self._clock(),
                     identity="started:" + match.id, **common)
             if previous is not None and not previous.moves and match.moves:
