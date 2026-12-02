@@ -13,6 +13,7 @@ match winner.
 | --- | --- | --- |
 | Chaupar | 8 | `ce9a2d4d-3bfd-46e0-94ce-f9d4ae10e500` |
 | Balut | 6 | `42bd63dd-baad-43b8-a354-c6d9b5d2e0be` |
+| Bunco | 7 | `ea7b11a5-0b81-488e-9fff-6b897e608bf9` |
 | Through the Desert | 6 | `84575973-a2e7-480b-8087-d6e6cb6b4979` |
 | Tsuro | 5, 6 | `1a9ff178-2195-48ef-9b43-b14197d37abd` |
 | Lantern Trails | 3 | `eb74d08e-b6a0-4986-8301-5dbad509378d` |
