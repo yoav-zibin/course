@@ -772,3 +772,18 @@ allow continuous pass-and-play. BuildPlay keeps its 2–4 seat, three-turn
 variant with draws for tied leaders. The core rules follow
 [Tactic’s dice rules](https://www.tactic.net/site/rules/UK/02480.pdf#page=7)
 and [Nice Dice](https://static1.squarespace.com/static/5f3fc1396908093397ea5bbb/t/5f649b5eab0bc632f08b1aee/1600428894278/nice-dice-english-4-drop-dead.pdf).
+
+For Pachisi v6 (`88763d72-3f53-4788-835e-89d6a64f8c59`), export `server.js`,
+`ui.js`, and `ui_instructions.txt` from the pinned authoring package.
+Serialize assets, boards, piece types, strings, viewport, approved examples and
+schemas, the seven authored translations, and `all_state_public` as sorted,
+two-space UTF-8 JSON. Apply `pachisi-v6.patch` to build v7.
+BuildPlay uses 2–4 individual seats, automatic six-cowrie throws, grace-only
+entry, protected castles, capture bonuses, bounce-back on overshoot, and a
+150-move safeguard. The repair preserves the bonus when a player passes on
+a grace, applies the safeguard on move 150, and reports the winner in free
+matches. The compact pawn table shows each pawn's location, legal choices,
+the selected destination, captures, passes, and the reason play ended.
+[Masters Traditional Games](https://www.mastersofgames.com/rules/pachisi-rules.htm)
+and [Islington Education Library Service](https://www.objectlessons.org/wp-content/uploads/2026/10/How_to_play_Pachisi.pdf#page=2)
+document the cowrie counts, castles, and capture rules.
