@@ -121,7 +121,7 @@ function orapa({v,t,label,piece,target,button,scene,active,tap,local,event}) {
     const note=v.my_notes[x+','+y];
     piece('grid_'+key,(x+y)%2?'mine_even':'mine_odd',...center);
     if(!own&&!place&&answer){
-      piece('answer_'+key,'mineral_'+answer.color,...center);
+      piece('answer_'+key,'mineral_'+(answer.color??'transparent'),...center);
     }
     if(!own&&!place&&note)label('written_'+key,note,center[0]-15,center[1]-11,13,'#263944');
     if(asking&&local.mode==='ask'&&!answer)target('ask_'+key,...center,42,42,t('ask_cell')+' '+coord(x,y),{type:'ask',col:x,row:y});
