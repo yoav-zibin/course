@@ -40,6 +40,19 @@ def call(path, *, payload=None):
         return json.load(response) if response.status != 204 else None
 
 
+def pending_submissions():
+    """Retry queue reads through a short production restart."""
+    for delay in (2, 4, 8, 16):
+        try:
+            return call(QUEUE_PAGE)["submissions"]
+        except HTTPError as error:
+            if error.code not in (502, 503, 504):
+                raise
+            print(f"Browser audit queue returned HTTP {error.code}; retrying in {delay}s", flush=True)
+            time.sleep(delay)
+    return call(QUEUE_PAGE)["submissions"]
+
+
 def test_runs(suite):
     for spec in suite.get("specs", []):
         for test in spec["tests"]:
@@ -129,7 +142,7 @@ def main():
         return
     if args.mode == "queue":
         try:
-            queued = call(QUEUE_PAGE)["submissions"]
+            queued = pending_submissions()
         except HTTPError as error:
             if error.code != 404:
                 raise
@@ -158,7 +171,7 @@ def drain_queue(shard, shards):
     deadline = time.monotonic() + 18 * 60
     idle_deadline = None
     while time.monotonic() < deadline:
-        pending = call(QUEUE_PAGE)["submissions"]
+        pending = pending_submissions()
         if not pending:
             break
         queued = [job for job in pending if job not in attempted and int(job, 16) % shards == shard]
