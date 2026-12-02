@@ -169,6 +169,7 @@ match winner.
 | Clue Master Detective | 6 | `440d928a-1ea4-4725-b791-3a3fb2f8c0b2` |
 | Spirit Island: Branch & Claw | 2 | `c06a9726-1f3d-49ba-a734-fb97dc3c12d8` |
 | Sungka | 7 | `49b3a3f1-ebd1-43d2-ae79-f8cbcc54a3c9` |
+| Ubongo | 3 | `b85fa4c1-70e6-410c-9e09-c99f8557a065` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -218,6 +219,11 @@ For Uno v8, sort JSON object keys, omit the synthesized English translation,
 and extract the UI instructions as plain text.
 For the other patches, extract the matching fields for the files listed in the diff.
 Serialize JSON with two-space indentation and unescaped Unicode.
+For Ubongo v3, extract the server and UI JavaScript and the plain-text UI
+instructions. Export its named presentation fields, approved examples and
+schemas, and seven authored translations as sorted JSON. The patch publishes
+as v4. BuildPlay retains six turn-based puzzles and the largest single-colour
+pile as the primary score, as in the [2005 Kosmos rules](https://tesera.ru/images/items/29817/Ubongo_rules.pdf).
 For Clue Master Detective v6, use the published v5 authoring package as the base.
 Export the server and UI code, rules and UI instructions as plain text, and
 serialize the named presentation fields, tutorial, existing examples and schemas,
