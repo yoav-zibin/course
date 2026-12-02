@@ -92,7 +92,7 @@ match winner.
 | Star Wars: Destiny | 5 | `035dea3e-2234-4b3d-b689-87d253075573` |
 | Fives and Threes | 4 | `7f433ce2-5af1-4d8a-b7b1-f447b3e8a872` |
 | Metro | 3 | `661b2b16-acb2-4923-aaf8-abd3f58c558e` |
-| Metro | 5 | `661b2b16-acb2-4923-aaf8-abd3f58c558e` |
+| Metro | 5, 6 | `661b2b16-acb2-4923-aaf8-abd3f58c558e` |
 | Karuba | 3 | `6c7f8716-06ca-42d2-9691-061e81fa14bd` |
 | Twelve Men's Morris | 5 | `f8845bc0-a552-491f-b2ef-abbd7582246a` |
 | Go Fish (Declarative) | 2 | `6d9d0269-1e83-4d38-9529-6735e6eb1919` |
@@ -286,6 +286,7 @@ For Bingo v6, extract only the UI JavaScript and sorted piece types.
 For Metro v5, extract the server and UI JavaScript, rules, and UI instructions
 as plain text. Serialize the named presentation fields, the existing unit-test
 examples, and the seven authored translations as sorted JSON.
+For Metro v6, extract only the UI JavaScript.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
