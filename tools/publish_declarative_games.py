@@ -688,6 +688,59 @@ def _adventure_event(ui, message, frame, move):
     return frame if frame.get("make_move") == move else None
 
 
+def _meld_project_event(ui, message, frame, move):
+    """Lay out exact physical card copies and staged meld groups through the table."""
+    view = message["view"]
+    action = move.get("type")
+    hand = view["hand"]
+    if isinstance(hand, str):
+        hand = [hand[i:i + 2] for i in range(0, len(hand), 2)]
+    points = []
+    if action in {"declare", "declare_hand"}:
+        points.append("arrange_hand")
+        groups = [(cards, "project_group") for cards in move["groups"]]
+        if "finish" in move:
+            groups = [([move["finish"]], "project_finish"), *groups]
+        finish = "project_submit"
+    elif "lay" in move:
+        groups = [(cards, "project_group") for cards in move["lay"].get("new", ())]
+        groups += [(cards, f"project_add_{index}") for index, cards in move["lay"].get("add", ())]
+        finish = "project_submit"
+    elif action in {"expose", "expose_secret", "sapaw"}:
+        finish = {"expose": "project_expose", "expose_secret": "project_secret",
+                  "sapaw": f"project_add_{move.get('meld')}"}[action]
+        groups = [(move["cards"], finish)]
+        finish = None
+    elif action == "discard" or "discard" in move:
+        groups = [([move.get("card", move.get("discard"))], "project_discard")]
+        finish = None
+    else:
+        return None
+    indices = set()
+    page = 0
+    for cards, commit in groups:
+        for card in cards:
+            index = next((i for i, held in enumerate(hand) if held == card and i not in indices), None)
+            if index is None:
+                return None
+            indices.add(index)
+            target_page = index // 16
+            direction = "project_next" if target_page > page else "project_previous"
+            points.extend([direction] * abs(target_page - page))
+            points.append(f"meld_project_card_{index}")
+            page = target_page
+        points.append(commit)
+    if finish:
+        points.append(finish)
+    for identifier in points:
+        event = {"type": "tap", "id": identifier}
+        if event not in offered_events(frame["scene"]):
+            return None
+        frame = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                          frame.get("local_state"))
+    return frame if frame.get("make_move") == move else None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -698,6 +751,11 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """
     if isinstance(move, dict):
         view = message["view"]
+        if "arrange_hand" in {item["id"] for item in frame["scene"].get("controls", ())} or any(
+                item["id"].startswith("meld_project_card_") for item in frame["scene"].get("targets", ())):
+            result = _meld_project_event(ui, message, frame, move)
+            if result is not None:
+                return result
         if any(key in view for key in ("boats", "cars", "track")):
             result = _adventure_event(ui, message, frame, move)
             if result is not None:
