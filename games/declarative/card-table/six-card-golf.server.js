@@ -105,7 +105,7 @@ const game = {
     let drew = null;
     if (state.drew) {
       if (over) drew = null;
-      else if (state.phase === 'play') drew = { r: state.drew.r, s: state.drew.s, uid: state.drew.uid, from: state.drew.from };
+      else if (state.phase === 'play' && myIdx === state.turn) drew = { r: state.drew.r, s: state.drew.s, uid: state.drew.uid, from: state.drew.from };
       else drew = { r: 0, s: 0, uid: state.drew.uid, from: state.drew.from, hidden: true };
     }
     const turn = over ? [] : [turnId(state, ctx)];
