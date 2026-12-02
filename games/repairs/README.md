@@ -156,6 +156,7 @@ match winner.
 | Scattergories | 4 | `ce92cc27-6aa1-4ea3-8432-ce3d9cc89ff9` |
 | Court Piece | 5, 6 | `2fe3cc92-540f-4096-92c4-ced7877f4d35` |
 | Texas 42 | 5 | `7b3a7298-e909-4dde-af22-6a57551ab9b9` |
+| Love Letter | 6 | `ba21b9ca-1a64-4805-978c-4c39aa9467a5` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -319,6 +320,9 @@ only the UI JavaScript.
 For Texas 42 v5, extract the server and UI JavaScript, description, rules, and
 UI instructions as plain text. Serialize the named presentation fields, unit
 tests, and seven authored translations as sorted JSON.
+For Love Letter v6, extract the server and UI JavaScript, rules and UI
+instructions as plain text. Serialize the named presentation fields, existing
+unit-test examples and seven authored translations as sorted JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
