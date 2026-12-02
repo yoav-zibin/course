@@ -976,3 +976,18 @@ pot. The rules retain the Niger-style placement ban on threes, protected
 enemy lines, and the 40-turn limit without a capture.
 [Digital Ludeme Project's Dra](https://ludii.games/details.php?keyword=Dra) ·
 [Lemery Games' Dara rulebook](https://c.tabletopia.com/games/ludos-africa/rules/dara-rulebook/en)
+
+For Karuba v6 (`6c7f8716-06ca-42d2-9691-061e81fa14bd`), export the
+pinned authoring package. Extract `server.js`, `ui.js`, and
+`ui_instructions.txt` as plain text. Serialize the assets, boards, piece
+types, strings, viewport, approved examples and schemas (`unit_tests.json`),
+and seven authored translations as sorted, two-space UTF-8 JSON. Apply
+`karuba-v6.patch` to build v7.
+
+The layout gives the island the full width and shows legal setup pairs,
+roads, movement steps, treasure, turn feedback, and final scores. The rules
+validate move shapes, prevent a route from returning to its starting tile,
+and report terminal outcomes with or without stakes. BuildPlay retains
+sequential turns on separate islands, a recreated 36-tile deck, fixed
+5/4/3/2 temple scoring with same-round compensation, and draws on tied scores.
+[HABA's Karuba rulebook](https://cdn.1j1ju.com/medias/44/3b/7a-karuba-rulebook.pdf)
