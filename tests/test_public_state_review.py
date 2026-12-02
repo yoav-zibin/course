@@ -56,6 +56,7 @@ HIDDEN_FIXTURES.update({
     "pai_gow", "tapp_tarock",
     "blackjack_table", "brazilian_truco",
     "punct", "rithmomachy",
+    "laser_reflection", "orapa_mine",
     "elfer_raus", "speed", "spit",
     "cabo", "golf_face_up_columns", "schwimmen",
     "goita", "nain_jaune", "spellbinder", "the_little_orchard", "yahtzee",

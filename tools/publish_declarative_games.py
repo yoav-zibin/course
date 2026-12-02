@@ -543,6 +543,54 @@ def _punct_event(ui, message, frame, move):
     return None
 
 
+def _optics_event(ui, message, frame, move):
+    """Configure the physical board through the displayed palette and vertices."""
+    def tap(current, identifier):
+        event = {"type": "tap", "id": identifier}
+        if event not in offered_events(current["scene"]):
+            return None
+        return ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                         current.get("local_state"))
+
+    action = move.get("action")
+    if action in {"place", "rotate", "remove", "move"} and "hypothesis" in message["view"]:
+        if action == "place":
+            points = [f"laser_type_{move['type']}"]
+            if move["rot"]:
+                points.append("laser_toggle")
+        else:
+            points = [f"laser_piece_{move.get('from_cell', move['cell'])}"]
+        points.append(action if action in {"rotate", "remove"} else f"laser_to_{move['cell']}")
+    elif "my_asks" in message["view"]:
+        kind = move.get("type")
+        if kind in {"place", "guess"}:
+            if kind == "guess" and message["view"]["phase"] != "final":
+                frame = tap(frame, "edit_guess")
+                if frame is None:
+                    return None
+            if frame["local_state"].get("draft"):
+                frame = tap(frame, "clear_draft")
+                if frame is None:
+                    return None
+            points = []
+            for item in move["pieces"]:
+                points += [f"gem_{item['piece']}", *(["rotation"] * item["o"]), f"vertex_{item['x']}_{item['y']}"]
+            points.append("lock_layout")
+        elif kind == "ask":
+            points = ["ask_mode", f"ask_{move['col']}_{move['row']}"]
+        elif kind == "wave":
+            points = ["wave_mode", f"wave_{move['entry']}"]
+        else:
+            return None
+    else:
+        return None
+    for identifier in points:
+        frame = tap(frame, identifier)
+        if frame is None:
+            return None
+    return frame if frame.get("make_move") == move else None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -552,6 +600,11 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     move's values are tried first; the reducer must still emit the exact move.
     """
     if isinstance(move, dict):
+        view = message["view"]
+        if "hypothesis" in view or "my_asks" in view:
+            result = _optics_event(ui, message, frame, move)
+            if result is not None:
+                return result
         if "punct" in move and ("place" in move or "move" in move):
             result = _punct_event(ui, message, frame, move)
             if result is not None:
