@@ -119,31 +119,23 @@ class ReadCache:
                 value = entry.value
             else:
                 value = _MISSING
-                loading = self._loading.setdefault(key, set())
-                token = object()
-                loading.add(token)
+                loading = self._begin_load_locked(key)
         if job is not None:
             self._submit(job)
         if value is not _MISSING:
             return self._copy_value(value)
         try:
             fresh = fetch()
-            size = estimate_size(fresh)
-            with self._lock:
-                if self._loading.get(key) is loading and key not in self._entries:
-                    self._put_locked(key, fresh, size)
+            self._cache_loaded(key, fresh, loading)
             return fresh
         finally:
-            with self._lock:
-                loading.discard(token)
-                if not loading and self._loading.get(key) is loading:
-                    del self._loading[key]
+            self._end_loads({key: loading})
 
     def get_or_fetch_many(self, keys, fetch_many):
         """{key: value} for every key in [keys]. [fetch_many] takes the keys
         that must be loaded synchronously (cache misses) and returns a value
         for each of them; stale hits are served and refreshed in one batch."""
-        keys = list(keys)
+        keys = list(dict.fromkeys(keys))
         job = None
         with self._lock:
             values = {}
@@ -172,13 +164,17 @@ class ReadCache:
                         seen[key] = self._entries[key]
                 if due:
                     job = lambda: self._refresh_many(due, fetch_many, seen)
+            loading = {key: self._begin_load_locked(key) for key in missing}
         if job is not None:
             self._submit(job)
         if missing:
-            fetched = fetch_many(missing)
-            for key in missing:
-                self.put(key, fetched[key])
-                values[key] = fetched[key]
+            try:
+                fetched = fetch_many(missing)
+                for key in missing:
+                    self._cache_loaded(key, fetched[key], loading[key])
+                    values[key] = fetched[key]
+            finally:
+                self._end_loads(loading)
         return {key: self._copy_value(values[key]) for key in keys}
 
     # -- writes ------------------------------------------------------------
@@ -189,6 +185,7 @@ class ReadCache:
         A single value larger than the whole budget is not cached."""
         size = estimate_size(value)
         with self._lock:
+            self._loading.pop(key, None)
             self._put_locked(key, value, size)
 
     def update_if_present(self, key, update):
@@ -251,6 +248,25 @@ class ReadCache:
             self._total_bytes = 0
 
     # -- internals ---------------------------------------------------------
+
+    def _begin_load_locked(self, key):
+        # Keep identity even if a key is invalidated and another read starts.
+        pending = self._loading.setdefault(key, [0])
+        pending[0] += 1
+        return pending
+
+    def _cache_loaded(self, key, value, pending):
+        size = estimate_size(value)
+        with self._lock:
+            if self._loading.get(key) is pending and key not in self._entries:
+                self._put_locked(key, value, size)
+
+    def _end_loads(self, loads):
+        with self._lock:
+            for key, pending in loads.items():
+                pending[0] -= 1
+                if not pending[0] and self._loading.get(key) is pending:
+                    del self._loading[key]
 
     def _interval(self, key):
         if self._refresh_seconds_for_key is not None:

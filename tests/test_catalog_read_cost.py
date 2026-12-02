@@ -27,6 +27,26 @@ def test_catalog_api_does_not_open_transactions_or_load_game_code():
     assert not any('/body/' in path for path in store.client.read_paths)
 
 
+def test_public_bundle_cache_reuses_etag_and_drops_unpublished_game():
+    store = query_store()
+    api = Api(store=store)
+    try:
+        owner = api.new_user("bundle owner")
+        game_id = api.new_game(owner=owner)
+        path = "/i18n/bundle/en"
+        first = api.request("GET", path)
+        assert game_id in first.json()["games"]
+        headers = {"If-None-Match": first.headers["etag"]}
+        with patch.object(api.platform, "translation_bundle", side_effect=AssertionError("rerendered warm bundle")):
+            assert api.client.get(path, headers=headers).status_code == 304
+        api.ok("POST", f"/games/{game_id}/unpublish", as_user=owner)
+        updated = api.client.get(path, headers=headers)
+        assert updated.status_code == 200
+        assert game_id not in updated.json()["games"]
+    finally:
+        store.close()
+
+
 def test_popularity_metadata_read_hides_unpublished_games_from_all_accounts():
     store = query_store()
     api = Api(store=store)

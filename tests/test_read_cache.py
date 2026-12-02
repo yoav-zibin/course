@@ -66,14 +66,20 @@ def test_game_reads_keep_a_longer_refresh_window_than_other_reads():
     assert cache.get_or_fetch(version, lambda: "unexpected") == "new"
 
 
-def test_cold_fetch_cannot_restore_an_invalidated_payload():
+@pytest.mark.parametrize("batched", [False, True])
+def test_cold_fetch_cannot_restore_an_invalidated_payload(batched):
     cache, _, _ = make_cache()
 
     def fetch():
         cache.clear()
         return "before deletion"
 
-    assert cache.get_or_fetch("bundle", fetch) == "before deletion"
+    if batched:
+        assert cache.get_or_fetch_many(["bundle"], lambda keys: {"bundle": fetch()}) == {
+            "bundle": "before deletion",
+        }
+    else:
+        assert cache.get_or_fetch("bundle", fetch) == "before deletion"
     assert cache.get_or_fetch("bundle", lambda: "after deletion") == "after deletion"
 
 
