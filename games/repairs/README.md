@@ -154,7 +154,7 @@ match winner.
 | Greed | 4 | `666416d0-a5e9-4eea-8bd7-7ed3fe0a58ed` |
 | Pedro | 5, 6 | `8cb79485-9d6e-4dcd-8ca9-4a89499b1149` |
 | Scattergories | 4 | `ce92cc27-6aa1-4ea3-8432-ce3d9cc89ff9` |
-| Court Piece | 5 | `2fe3cc92-540f-4096-92c4-ced7877f4d35` |
+| Court Piece | 5, 6 | `2fe3cc92-540f-4096-92c4-ced7877f4d35` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -310,7 +310,8 @@ translations as sorted JSON. For v6, extract the server JavaScript and serialize
 only the unit tests.
 For Court Piece v5, extract the server and UI JavaScript and UI instructions
 as plain text. Serialize the named presentation fields, existing unit-test
-examples, and seven authored translations as sorted JSON.
+examples, and seven authored translations as sorted JSON. For v6, extract
+only the UI JavaScript.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
