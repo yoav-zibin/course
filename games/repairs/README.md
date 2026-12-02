@@ -28,6 +28,7 @@ match winner.
 | Chess | 6 | `5ceeb4a4-da2f-4218-884e-d485968d9c78` |
 | Alhambra | 5 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 | Alhambra | 6 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
+| Carcassonne: The River | 3 | `7490fc55-5f88-4c05-ac55-f976b024555b` |
 | Clue Master Detective | 3 | `440d928a-1ea4-4725-b791-3a3fb2f8c0b2` |
 | Uno | 6, 8 | `b167b753-0bde-4ce8-960b-063b658bcce4` |
 | Farkle | 6, 7 | `7ef98cb4-dc49-462e-8141-42d725910de4` |
@@ -251,6 +252,9 @@ plain-text UI instructions, strings and seven authored translations in the same 
 For Roll for the Galaxy v5, extract the server and UI JavaScript and plain-text
 UI instructions. Serialize the named presentation fields, existing unit-test
 examples and seven authored translations as sorted, two-space-indented UTF-8 JSON.
+For Carcassonne: The River v3, extract server and UI JavaScript and plain-text
+UI instructions. Serialize boards, strings, viewport, unit tests and the seven
+authored translations as sorted JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
