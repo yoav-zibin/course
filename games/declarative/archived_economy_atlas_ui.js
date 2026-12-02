@@ -84,7 +84,7 @@ function atlas(ctx) {
   if(health){
     label('outbreaks',t('outbreaks',{count:v.outbreaks}),24,645,18);
     label('cards_left',t('draw_left',{count:v.drawLeft})+' · '+t('inf_left',{count:v.infLeft}),324,645,15);
-    CURES.forEach((name,i)=>label('cure_'+i,t('disease_'+name)+' '+(v.cured[i]?'✓':'–'),24+i*165,683,16));
+    CURES.forEach((name,i)=>label('cure_status_'+i,t('disease_'+name)+' '+(v.cured[i]?'✓':'–'),24+i*165,683,16));
     label('hand',t('hand_label')+' · '+v.hand.slice(0,8).map(c=>nodes[c]).join(' / '),24,724,16);
   }
   if(!active)return;
