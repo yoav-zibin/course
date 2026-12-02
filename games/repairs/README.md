@@ -27,6 +27,7 @@ match winner.
 | Clue Master Detective | 3 | `440d928a-1ea4-4725-b791-3a3fb2f8c0b2` |
 | Uno | 6, 8 | `b167b753-0bde-4ce8-960b-063b658bcce4` |
 | Farkle | 6 | `7ef98cb4-dc49-462e-8141-42d725910de4` |
+| Mexican Train | 4 | `97ac7f0f-5566-4f80-96fb-6d14001e1a50` |
 | Pig (30 points) | 4 | `e88b208a-a60f-47f2-954e-84fb2e03985a` |
 | Codenames | 3, 7, 8 | `43c459a8-10f6-42ff-a147-32a16eb1d916` |
 | American Mahjong | 4 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
@@ -201,6 +202,9 @@ as sorted JSON.
 For Farkle v6, extract server and UI JavaScript, rules and UI instructions as
 plain text. Export the named presentation fields, unit tests, public-state flag,
 and seven authored translations as sorted, two-space-indented UTF-8 JSON.
+For Mexican Train v5, extract server and UI JavaScript, rules and UI instructions
+as plain text. Export the named presentation fields, unit tests, and seven
+authored translations as sorted, two-space-indented UTF-8 JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
