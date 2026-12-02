@@ -159,7 +159,7 @@ for(const z of [undefined,0,1000000])test(`animation layer ${z??'legacy default'
   expect(await follows()).toBe(false);
 });
 
-test('the unchanged pinned Backgammon v1 presentation lifts a moving checker over its stacks and labels',async({page,request})=>{
+test('the unchanged pinned Backgammon v1 presentation lifts a moving checker over its stacks and labels',{tag:'@game-specific'},async({page,request})=>{
   const legacy=JSON.parse(readFileSync(path.resolve(__dirname,'../../../tests/fixtures/declarative/backgammon-v1-ui.json'),'utf8'));
   const current=JSON.parse(readFileSync(path.resolve(__dirname,'../../../games/declarative/backgammon.json'),'utf8'));
   const before=structuredClone(current.unit_tests.cases[0].view_of_mover);

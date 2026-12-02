@@ -9,6 +9,8 @@ from game_platform.declarative_ui import DeclarativeLogic
 from game_platform.game_logic import GameLogic, InvalidMoveError
 from game_platform.tools.publish_declarative_games import scene_event
 
+pytestmark = pytest.mark.game_specific
+
 EXAMPLES = Path(__file__).resolve().parents[1] / 'games' / 'declarative'
 KINDS = ('sim', 'paper_soccer', 'hackenbush', 'cartographers', 'dots_boxes')
 CTX = {'players': [{'id': 'a', 'kind': 'human', 'display_name': 'A', 'picture_url': '', 'max_loss': 0, 'active': True},

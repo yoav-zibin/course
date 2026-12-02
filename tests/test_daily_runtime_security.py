@@ -9,6 +9,8 @@ from game_platform.agent_import import GameImport
 from game_platform.declarative_ui import DeclarativeLogic
 from game_platform.game_logic import GameLogic, InvalidMoveError
 
+pytestmark = pytest.mark.game_specific
+
 
 DIRECTORY = Path(__file__).resolve().parents[1] / "games/declarative"
 

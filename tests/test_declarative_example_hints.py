@@ -6,6 +6,7 @@ import pytest
 
 from game_platform.agent_import import GameImport
 from game_platform.declarative_ui import DeclarativeLogic
+from game_platform.tests.game_cases import game_cases
 from game_platform.tools.declarative_demo import KINDS
 
 EXAMPLES=Path(__file__).resolve().parents[1]/'games'/'declarative'
@@ -20,7 +21,7 @@ def inputs(kind):
     return DeclarativeLogic(body.declarative_ui),message
 
 
-@pytest.mark.parametrize('kind', KINDS)
+@pytest.mark.parametrize('kind', game_cases(KINDS))
 def test_examples_declare_only_real_piece_actions(kind):
     logic,message=inputs(kind)
     scene=logic.reduce(message)['scene']
@@ -60,7 +61,7 @@ def test_examples_declare_only_real_piece_actions(kind):
             f"select_{move['from']}" for move in message['view']['legal']}
 
 
-@pytest.mark.parametrize('kind', KINDS)
+@pytest.mark.parametrize('kind', game_cases(KINDS))
 @pytest.mark.parametrize('mode', ['spectator','replay','over'])
 def test_examples_remove_action_hints_outside_live_turn(kind,mode):
     logic,message=inputs(kind)
@@ -73,6 +74,7 @@ def test_examples_remove_action_hints_outside_live_turn(kind,mode):
     assert all(piece['actions']==[]for piece in scene['pieces'])
 
 
+@pytest.mark.game_specific
 @pytest.mark.parametrize('kind', ['memory','mancala'])
 def test_examples_do_not_treat_rotation_or_scaling_as_a_move(kind):
     logic,message=inputs(kind)
@@ -111,6 +113,7 @@ def assert_hex_target_moves(logic,message,frame,cells):
     assert encode(emitted)==encode(expected)
 
 
+@pytest.mark.game_specific
 def test_chinese_checkers_selecting_another_marble_clears_the_previous_selection():
     logic,message=inputs('chinese_checkers')
     frame=logic.reduce(message)
@@ -123,6 +126,7 @@ def test_chinese_checkers_selecting_another_marble_clears_the_previous_selection
     assert_hex_target_moves(logic,message,second,[cells[1]])
 
 
+@pytest.mark.game_specific
 def test_abalone_group_can_be_deselected_and_selected_again_before_a_move():
     logic,message=inputs('abalone')
     original=json.dumps(message,sort_keys=True)

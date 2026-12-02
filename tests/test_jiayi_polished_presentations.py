@@ -6,6 +6,8 @@ from game_platform.agent_import import GameImport
 from game_platform.declarative_ui import DeclarativeLogic
 from game_platform.game_contract import ContractLogic
 from game_platform.tools.publish_declarative_games import offered_events, ui_message
+
+pytestmark = pytest.mark.game_specific
 ROOT=Path(__file__).resolve().parents[1]
 KINDS=('nim_single_heap','conquian','big_two','catch_the_ten','court_piece','sergeant_major','pedro','mille_bornes','snap','slapjack')
 

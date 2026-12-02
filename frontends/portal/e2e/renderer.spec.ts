@@ -155,7 +155,7 @@ test('board controls stay above the canvas and hexes and graph targets use board
   await expect(target.locator('rect')).toHaveAttribute('fill','transparent');
 });
 
-test('Catan setup keeps the score choice visible and its island and placement markers legible',async({page,request},info)=>{
+test('Catan setup keeps the score choice visible and its island and placement markers legible',{tag:'@game-specific'},async({page,request},info)=>{
   const catan=JSON.parse(readFileSync(path.resolve(__dirname,'../../../games/declarative/catan.json'),'utf8')).declarative_ui;
   const view={
     ph:'target',seat:0,winVp:10,setupIdx:0,setupSub:'settlement',setupVertex:-1,
@@ -213,7 +213,7 @@ test('scene labels keep their declared left edge in an Arabic document',async({p
   expect(box.x).toBeGreaterThanOrEqual(23);expect(box.x).toBeLessThanOrEqual(25);
 });
 
-test('Connect Four SVG discs stay centered in their rack holes with native nested-SVG positioning',async({page,request},info)=>{
+test('Connect Four SVG discs stay centered in their rack holes with native nested-SVG positioning',{tag:'@game-specific'},async({page,request},info)=>{
   const {game}=JSON.parse(readFileSync(path.resolve(__dirname,'../../../tests/fixtures/declarative/connect4-native-package.json'),'utf8'));
   const board=Array(42).fill(-1),disc_ids=Array(42).fill(-1);
   for(const [index,[cell,seat]] of [[35,0],[37,1],[38,0],[39,1],[40,0],[41,1],[32,0],[25,1]].entries()){
@@ -365,7 +365,7 @@ test('dense boards can opt in to single-pointer zoom without submitting a move',
   await expect(page.getByRole('button',{name:'Zoom in',exact:true})).toHaveCount(0);
 });
 
-test('Connect6 can enlarge a legal intersection and play it on a narrow screen',async({page,request,isMobile})=>{
+test('Connect6 can enlarge a legal intersection and play it on a narrow screen',{tag:'@game-specific'},async({page,request,isMobile})=>{
   await page.setViewportSize({width:390,height:844});
   const game=JSON.parse(readFileSync(path.resolve(__dirname,'../../../games/declarative/connect6.json'),'utf8'));
   const opening=game.unit_tests.cases.find((item:{kind:string})=>item.kind==='initial');
@@ -397,7 +397,7 @@ test('Connect6 can enlarge a legal intersection and play it on a narrow screen',
   await expect.poll(()=>moves(page)).toEqual([{cell:0}]);
 });
 
-test('a large Scopa table keeps its hand on the felt and supports a multi-card capture',async({page,request})=>{
+test('a large Scopa table keeps its hand on the felt and supports a multi-card capture',{tag:'@game-specific'},async({page,request})=>{
   await page.setViewportSize({width:390,height:844});
   const game=JSON.parse(readFileSync(path.resolve(__dirname,'../../../games/declarative/scopa.json'),'utf8'));
   const opening=game.unit_tests.cases.find((item:{kind:string})=>item.kind==='initial');
@@ -476,7 +476,7 @@ test('pinching cancels a held piece, zooms the board and leaves the move queue u
   expect(await moves(page)).toEqual([]);
 });
 
-test('downloaded Backgammon renders original artwork, physical dice and declared checker destinations',async({page,request},info)=>{
+test('downloaded Backgammon renders original artwork, physical dice and declared checker destinations',{tag:'@game-specific'},async({page,request},info)=>{
   const game=JSON.parse(readFileSync(path.resolve(__dirname,'../../../games/declarative/backgammon.json'),'utf8'));
   const view=structuredClone(game.unit_tests.cases[0].view_of_mover);
   for(const key of ['configured','opening','opening_roll','can_undo','cube','can_double','difficulty','goal','scores','round_winner','cube_enabled','undo_stack','last_roll','combinedMoves'])delete view[key];
@@ -609,7 +609,7 @@ test('reduced-motion replay settles immediately and remains read only',async({pa
   expect(await moves(page)).toEqual([]);
 });
 
-for(const kind of ['checkers','chess','four_player_chess'])test(`${kind} lets physical taps choose either source for a shared legal destination`,async({page,request})=>{
+for(const kind of ['checkers','chess','four_player_chess'])test(`${kind} lets physical taps choose either source for a shared legal destination`,{tag:'@game-specific'},async({page,request})=>{
   const game=JSON.parse(readFileSync(path.resolve(__dirname,`../../../games/declarative/${kind}.json`),'utf8'));
   const view=game.unit_tests.cases[0].view_of_mover;
   const legal=kind==='checkers'?view.moves.map((m:any)=>({from:m.from,to:m.to,move:{from:m.from,to:m.to}})):
@@ -628,7 +628,7 @@ for(const kind of ['checkers','chess','four_player_chess'])test(`${kind} lets ph
   }
 });
 
-test('Battleship requests a private automatic fleet and clears its cells when the viewer changes',async({page,request},info)=>{
+test('Battleship requests a private automatic fleet and clears its cells when the viewer changes',{tag:'@game-specific'},async({page,request},info)=>{
   const game=JSON.parse(readFileSync(path.resolve(__dirname,'../../../games/declarative/battleship.json'),'utf8'));
   const opening=game.unit_tests.cases[0],view=opening.view_of_mover;
   await mount(page,request,game.declarative_ui,state({view,state:view,strings:game.declarative_ui.strings,move_count:0}));
@@ -645,7 +645,7 @@ test('Battleship requests a private automatic fleet and clears its cells when th
   expect(await moves(page)).toEqual([{type:'auto_place'}]);
 });
 
-test('Guess Who portraits expose the public features used by translated questions',async({page,request},info)=>{
+test('Guess Who portraits expose the public features used by translated questions',{tag:'@game-specific'},async({page,request},info)=>{
   const game=JSON.parse(readFileSync(path.resolve(__dirname,'../../../games/declarative/guess_who.json'),'utf8'));
   const view=game.unit_tests.cases[0].view_of_mover;
   await mount(page,request,game.declarative_ui,state({view,state:view,strings:game.translations.es.client_strings,locale:'es'}));
@@ -658,7 +658,7 @@ test('Guess Who portraits expose the public features used by translated question
   await cleo.click();await expect.poll(()=>moves(page)).toEqual([{kind:'guess',idx:2}]);
 });
 
-test('Crosswind Cove offers sail targets, harbor trades, and rigged shortcuts', async ({page, request, isMobile}, info) => {
+test('Crosswind Cove offers sail targets, harbor trades, and rigged shortcuts',{tag:'@game-specific'}, async ({page, request, isMobile}, info) => {
   const game = JSON.parse(readFileSync(path.resolve(__dirname, '../../../games/declarative/crosswind_cove.json'), 'utf8'));
   const players = [{player_index: 0, name: 'Ada'}, {player_index: 1, name: 'Sam'}];
   const initial = {...game.unit_tests.cases[0].state, positions: [0, 4]};

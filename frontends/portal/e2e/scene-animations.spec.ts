@@ -180,7 +180,7 @@ test('an animated interaction submits one move and waits for its accepted snapsh
   expect(await page.evaluate(()=>(window as any).__moves)).toEqual([{angle:90}]);
 });
 
-test('Twist Five rotates the accepted own plate and all its marbles together',async({page,request},info)=>{
+test('Twist Five rotates the accepted own plate and all its marbles together',{tag:'@game-specific'},async({page,request},info)=>{
   const game=JSON.parse(readFileSync(path.resolve(__dirname,'../../../games/declarative/twistfive.json'),'utf8'));
   const flow=JSON.parse(readFileSync(path.resolve(__dirname,'../../../tests/fixtures/declarative/twistfive-animation-flow.json'),'utf8'));
   expect(flow.after.my_player_index).toBe(flow.after.last_move_player_index);

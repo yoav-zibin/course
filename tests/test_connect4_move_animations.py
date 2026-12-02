@@ -11,6 +11,8 @@ from game_platform.declarative_ui import DeclarativeLogic
 from game_platform.game_contract import verify_examples
 from game_platform.game_logic import GameLogic
 
+pytestmark = pytest.mark.game_specific
+
 
 PACKAGE = Path(__file__).resolve().parents[1] / 'games/declarative/connect4.json'
 

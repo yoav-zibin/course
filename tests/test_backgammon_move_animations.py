@@ -12,6 +12,8 @@ from game_platform.tests.test_declarative_backgammon import context
 from game_platform.tests.test_declarative_examples import message
 from game_platform.tools.build_declarative_backgammon import source_schemas
 
+pytestmark = pytest.mark.game_specific
+
 ROOT = Path(__file__).resolve().parents[1]
 
 

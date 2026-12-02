@@ -10,7 +10,7 @@ async function account(request:APIRequestContext,name:string){const response=awa
 async function restore(page:Page,user:any){await page.addInitScript(user=>{localStorage.setItem('game-platform.accounts.v1',JSON.stringify([user]));localStorage.setItem('game-platform.current-account.v1',user.id);},user);}
 async function game(request:APIRequestContext,name:string){const id=await createGame(request,name);const response=await request.get(`/games/${id}`);expect(response.ok(),await response.text()).toBeTruthy();return response.json();}
 
-test('Chess uses the landscape board area without a duplicate title and remains playable',async({page,request})=>{
+test('Chess uses the landscape board area without a duplicate title and remains playable',{tag:'@game-specific'},async({page,request})=>{
   const id='5ceeb4a4-da2f-4218-884e-d485968d9c78';
   const chess=JSON.parse(readFileSync(path.resolve(__dirname,'../../../games/declarative/chess.json'),'utf8'));
   const game={...chess,id,version:1,renderer_type:'declarative',

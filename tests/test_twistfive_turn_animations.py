@@ -6,6 +6,8 @@ import pytest
 
 from game_platform.tests.test_declarative_twistfive import BODY, UI, ctx, message, position, tap
 
+pytestmark = pytest.mark.game_specific
+
 
 @pytest.mark.parametrize('direction,angle,expected', [
     ('clockwise', 0, 90), ('counterclockwise', 0, -90),

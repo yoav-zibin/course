@@ -7,6 +7,11 @@ on:
     branches: [main]
   pull_request:
 
+concurrency:
+  group: platform-ci-${{ github.ref }}
+  # GitHub replaces the pending run. Let an active deployment finish.
+  cancel-in-progress: false
+
 jobs:
   portal-web:
     name: Shared portal and web build
@@ -44,9 +49,14 @@ jobs:
       - run: pip install -r game_platform/requirements.txt
       - run: python -c "import game_platform.main"
 
-  unit-tests:
+  backend-shards:
+    name: Backend tests (${{ matrix.shard }}/4)
     needs: portal-web
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,11 +73,25 @@ jobs:
           name: BuildPlay-web
           path: game_platform
       - run: tar -xzf game_platform/portal-web.tar.gz -C game_platform/static
-      - run: python -m pytest game_platform/tests
+      - run: python -m pytest game_platform/tests -m 'not game_specific' --ci-shard ${{ matrix.shard }}/4 --durations=15
 
-  ui-tests:
+  unit-tests:
+    needs: backend-shards
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${BACKEND_RESULT}" = success
+        env:
+          BACKEND_RESULT: ${{ needs.backend-shards.result }}
+
+  browser-shards:
+    name: Browser tests (${{ matrix.shard }}/4)
     needs: portal-web
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     defaults:
       run:
         working-directory: game_platform
@@ -93,23 +117,37 @@ jobs:
           path: game_platform
       - run: tar -xzf portal-web.tar.gz -C static
       - run: node --test tests/web/*.test.cjs
-      - run: npx playwright install --with-deps chromium
+        if: matrix.shard == 1
+      - run: npx playwright install --with-deps --only-shell chromium
       - name: Exercise the submission browser audit worker with a disposable candidate
+        if: matrix.shard == 1
         run: PYTHONPATH=.. python audit/submission-browser.py smoke
       - name: Check web cold time to first draw
+        if: matrix.shard == 1
         env:
           BUILDPLAY_PERF_PLATFORM: web
           BUILDPLAY_PERF_INPUT: ${{ runner.temp }}/web-first-draw.json
         run: |
           node tests/performance/measure-web-first-draw.mjs "$BUILDPLAY_PERF_INPUT"
           node --test tests/performance/cold-startup.test.mjs
-      - run: npx playwright test -c frontends/portal/playwright.config.ts
+      - run: npx playwright test -c frontends/portal/playwright.config.ts --shard ${{ matrix.shard }}/4
+        env:
+          PORTAL_PLATFORM_CI: '1'
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: game_platform/playwright-report/
           retention-days: 14
+
+  ui-tests:
+    needs: browser-shards
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${BROWSER_RESULT}" = success
+        env:
+          BROWSER_RESULT: ${{ needs.browser-shards.result }}
 
   deploy:
     needs: [unit-tests, ui-tests, production-runtime]

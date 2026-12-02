@@ -10,6 +10,8 @@ from game_platform.declarative_ui import DeclarativeLogic
 from game_platform.game_logic import GameLogic
 from game_platform.tools.publish_declarative_games import scene_event
 
+pytestmark = pytest.mark.game_specific
+
 PACKAGES = Path(__file__).resolve().parents[1] / "games/declarative"
 PRIVATE_SHUFFLES = ("big_two", "catch_the_ten", "conquian", "court_piece", "mille_bornes",
                     "pedro", "sergeant_major", "slapjack", "snap", "mau_mau", "dos", "thirty_one", "card-table/war")

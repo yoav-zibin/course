@@ -12,6 +12,8 @@ from game_platform.game_logic import GameLogic, GameLogicError, InvalidMoveError
 from game_platform.game_testing import test_server_code as run_random_walks
 from game_platform.models import GameRules
 
+pytestmark = pytest.mark.game_specific
+
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = json.loads((ROOT / 'games/declarative/twistfive.json').read_text())
 BODY = GameImport.model_validate(PACKAGE)

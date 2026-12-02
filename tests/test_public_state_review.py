@@ -133,6 +133,7 @@ def test_every_declarative_fixture_explicitly_classifies_its_gameplay_state():
     assert native["game"]["all_state_public"] is True
 
 
+@pytest.mark.game_specific
 @pytest.mark.parametrize("kind", ["abalone", "chinese_checkers", "havannah"])
 def test_public_hex_games_expose_the_complete_rules_state_to_every_viewer(kind):
     package = json.loads((ROOT / "games/declarative" / f"{kind}.json").read_text())

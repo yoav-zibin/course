@@ -9,6 +9,8 @@ from game_platform.declarative_ui import DeclarativeLogic
 from game_platform.game_logic import GameLogic
 from game_platform.tools.publish_declarative_games import offered_events, ui_message
 
+pytestmark = pytest.mark.game_specific
+
 
 PACKAGE = Path(__file__).resolve().parents[1] / "games/declarative/ticket_to_ride_europe.json"
 

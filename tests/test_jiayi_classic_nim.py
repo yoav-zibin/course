@@ -8,6 +8,8 @@ from game_platform.game_contract import ContractLogic
 from game_platform.declarative_ui import DeclarativeLogic
 from game_platform.tools.publish_declarative_games import play_trace, ui_message
 
+pytestmark = pytest.mark.game_specific
+
 ROOT=Path(__file__).resolve().parents[1]
 
 def fixture():

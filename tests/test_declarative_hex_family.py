@@ -10,6 +10,8 @@ from game_platform.declarative_ui import DeclarativeLogic
 from game_platform.game_logic import GameLogic
 from game_platform.game_text import server_text_problems
 
+pytestmark = pytest.mark.game_specific
+
 PACKAGES = Path(__file__).resolve().parents[1] / "games" / "declarative"
 
 

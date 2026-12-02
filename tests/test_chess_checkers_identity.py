@@ -7,6 +7,8 @@ import pytest
 
 from game_platform.declarative_ui import DeclarativeLogic
 
+pytestmark = pytest.mark.game_specific
+
 ROOT = Path(__file__).resolve().parents[1]
 
 

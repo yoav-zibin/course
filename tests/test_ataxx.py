@@ -8,6 +8,8 @@ from game_platform.game_logic import GameLogic, InvalidMoveError
 from game_platform.tests.test_declarative_example_hints import inputs
 from game_platform.tools.publish_declarative_games import scene_event
 
+pytestmark = pytest.mark.game_specific
+
 
 PACKAGE = Path(__file__).resolve().parents[1] / 'games' / 'declarative' / 'ataxx.json'
 

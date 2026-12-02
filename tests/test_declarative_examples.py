@@ -11,6 +11,7 @@ from game_platform.agent_import import GameImport, prepare
 from game_platform.declarative_ui import DeclarativeLogic
 from game_platform.game_contract import verify_examples
 from game_platform.game_logic import GameLogic, InvalidMoveError
+from game_platform.tests.game_cases import game_cases
 from game_platform.tools.declarative_demo import KINDS
 from game_platform.tools.publish_declarative_games import scene_event
 
@@ -46,6 +47,7 @@ def load(kind):
     return GameImport.model_validate(json.loads((EXAMPLES / (kind + '.json')).read_text()))
 
 
+@pytest.mark.game_specific
 def test_love_letter_target_outlines_leave_card_names_readable():
     body = load('love_letter')
     ui = DeclarativeLogic(body.declarative_ui)
@@ -92,7 +94,7 @@ def message(logic, result, ctx, viewer):
         'status':'over' if result['turn'] is None else 'ongoing','move_count':ctx['move_count'],'strings':{},'locale':'en','direction':'ltr'}
 
 
-@pytest.mark.parametrize('kind', KINDS)
+@pytest.mark.parametrize('kind', game_cases(KINDS))
 def test_games_play_to_completion_via_quickjs_ui_events(kind):
     body=load(kind)
     logic=GameLogic(body.server_code,game_schemas=body.game_schemas())
@@ -129,7 +131,7 @@ def test_games_play_to_completion_via_quickjs_ui_events(kind):
         pytest.fail(f'{kind} did not finish')
 
 
-@pytest.mark.parametrize('kind', KINDS)
+@pytest.mark.parametrize('kind', game_cases(KINDS))
 def test_documented_examples_match_real_rules_and_reject_malformed_moves(kind):
     body=load(kind)
     results=verify_examples(body.server_code,body.unit_tests)
@@ -141,7 +143,7 @@ def test_documented_examples_match_real_rules_and_reject_malformed_moves(kind):
             logic.call('applyMove',case['state'],case['player_id'],bad,ctx=case['ctx'],seed=11)
 
 
-@pytest.mark.parametrize('kind', ARCHIVED_HTML_KINDS)
+@pytest.mark.parametrize('kind', game_cases(ARCHIVED_HTML_KINDS))
 def test_archived_html_ui_can_emit_every_documented_legal_move(kind):
     body=load(kind)
     logic=GameLogic(body.server_code,game_schemas=body.game_schemas())
@@ -169,6 +171,7 @@ def test_four_by_four_tic_tac_toe_rejects_a_move_after_a_win():
                    ctx=won['ctx'], seed=11)
 
 
+@pytest.mark.game_specific
 @pytest.mark.parametrize('kind', ['alemungula', 'igisoro', 'katro'])
 def test_relay_limit_does_not_discard_seeds(kind):
     body = load(kind)
@@ -184,6 +187,7 @@ def test_relay_limit_does_not_discard_seeds(kind):
     assert sum(after['pits']) + sum(after['stores']) == sum(before['pits']) + sum(before['stores'])
 
 
+@pytest.mark.game_specific
 @pytest.mark.parametrize('kind', ['doppelkopf', 'jass', 'klaberjass', 'schafkopf', 'tarneeb'])
 def test_trick_actions_do_not_reveal_another_players_cards(kind):
     body = load(kind)
@@ -201,6 +205,7 @@ def test_trick_actions_do_not_reveal_another_players_cards(kind):
             assert view['re'] == []
 
 
+@pytest.mark.game_specific
 @pytest.mark.parametrize('kind', ['poker_dice', 'kitsune_bakuchi'])
 def test_dice_seed_depends_on_match_randomness_and_stays_private(kind):
     body = load(kind)
@@ -214,6 +219,7 @@ def test_dice_seed_depends_on_match_randomness_and_stays_private(kind):
         assert 'seed' not in view
 
 
+@pytest.mark.game_specific
 def test_morris_capture_choices_are_selected_on_the_board():
     body = load('six_mens_morris')
     ui = DeclarativeLogic(body.declarative_ui)
@@ -254,6 +260,7 @@ def test_morris_capture_choices_are_selected_on_the_board():
         assert all(not piece['actions'] for piece in scene['pieces'])
 
 
+@pytest.mark.game_specific
 @pytest.mark.parametrize(('kind','winner','draw','expected'), [
     ('mau_mau',1,False,'Winner: Bob'),
     ('dos',-1,False,'Draw'),
@@ -279,6 +286,7 @@ def test_game_results_announce_the_winner_or_draw(kind, winner, draw, expected):
     assert expected in [label['text'] for label in labels]
 
 
+@pytest.mark.game_specific
 def test_dos_cards_include_distinct_non_color_marks_and_names():
     import base64
     body = load('dos')
@@ -298,6 +306,7 @@ def test_dos_cards_include_distinct_non_color_marks_and_names():
         'Red 5','Blue 5','Green 5','Yellow 5'}
 
 
+@pytest.mark.game_specific
 def test_chutes_ladders_links_and_shared_square_tokens_remain_visible():
     body = load('chutes_ladders')
     ui = DeclarativeLogic(body.declarative_ui)
@@ -316,6 +325,7 @@ def test_chutes_ladders_links_and_shared_square_tokens_remain_visible():
     assert all(not piece['id'].startswith('square_') for piece in scene['pieces'])
 
 
+@pytest.mark.game_specific
 def test_chutes_reports_the_last_spin_and_movement():
     body = load('chutes_ladders')
     view = dict(body.unit_tests['cases'][0]['view_of_mover'])
@@ -326,6 +336,7 @@ def test_chutes_reports_the_last_spin_and_movement():
     assert next(item['text'] for item in labels if item['id']=='last-spin') == 'Last spin: 4 · 7 → 38'
 
 
+@pytest.mark.game_specific
 @pytest.mark.parametrize(('card','declaration'), [('R#', {'num':1}), ('WD', {'color':'R'})])
 def test_dos_wild_card_added_to_center_has_a_valid_declaration(card, declaration):
     body = load('dos')
@@ -356,6 +367,7 @@ def test_dos_wild_card_added_to_center_has_a_valid_declaration(card, declaration
     assert result['state']['hands'] == [['B5'], ['G7']]
 
 
+@pytest.mark.game_specific
 @pytest.mark.parametrize(('hand','center','move'), [
     (['R#','B#','WD'], [{'id':'Y5','num':5,'color':'Y'}],
      {'type':'match','placements':[{'pile':0,'cards':[{'i':0,'num':2},{'i':1,'num':3}]}],'bonus':[]}),
@@ -379,6 +391,7 @@ def test_dos_ui_can_choose_noncanonical_wild_declarations(hand, center, move):
     rules.call('applyMove',state,case['player_id'],emitted,ctx=case['ctx'],seed=17)
 
 
+@pytest.mark.game_specific
 def test_dos_add_center_can_declare_any_wild_number():
     body = load('dos')
     case = body.unit_tests['cases'][0]
@@ -399,6 +412,7 @@ def test_dos_add_center_can_declare_any_wild_number():
     assert result['state']['center'][-1]['num'] == 10
 
 
+@pytest.mark.game_specific
 def test_dos_centers_cards_and_offers_direct_card_targets():
     body = load('dos')
     ui = DeclarativeLogic(body.declarative_ui)
@@ -412,6 +426,7 @@ def test_dos_centers_cards_and_offers_direct_card_targets():
     assert not [control for control in scene['controls'] if control['id'].startswith('dos_pick_')]
 
 
+@pytest.mark.game_specific
 def test_thirty_one_direct_pile_and_card_actions_and_revealed_hands():
     body = load('thirty_one')
     ui = DeclarativeLogic(body.declarative_ui)
@@ -457,6 +472,7 @@ def test_thirty_one_direct_pile_and_card_actions_and_revealed_hands():
     assert {label['text'] for label in labels} >= {'A · 31', 'B · 30.5'}
 
 
+@pytest.mark.game_specific
 def test_gobblet_reserves_and_covered_own_pieces_are_reachable():
     body = load('gobblet')
     ui = DeclarativeLogic(body.declarative_ui)
@@ -491,10 +507,12 @@ def test_gobblet_reserves_and_covered_own_pieces_are_reachable():
         assert not frame['scene']['targets'] and not frame['scene']['controls']
 
 
+@pytest.mark.game_specific
 def test_kisolo_package_fits_the_authoring_limit():
     prepare(load('kisolo'))
 
 
+@pytest.mark.game_specific
 def test_kisolo_pit_targets_preserve_visible_seed_counts():
     body = load('kisolo')
     ui = DeclarativeLogic(body.declarative_ui)
@@ -520,6 +538,7 @@ def test_kisolo_pit_targets_preserve_visible_seed_counts():
     assert next(p for p in crowded_frame['scene']['pieces'] if p['id'] == 'pit_0')['text'] == '8'
 
 
+@pytest.mark.game_specific
 @pytest.mark.parametrize('kind', ['gobblet', 'six_mens_morris', 'ataxx'])
 def test_board_piece_identity_follows_an_unambiguous_move(kind):
     body = load(kind)
@@ -554,6 +573,7 @@ def test_board_piece_identity_follows_an_unambiguous_move(kind):
     assert next(p for p in other_viewer['scene']['pieces'] if p['type'] == piece_type)['id'] != first['id']
 
 
+@pytest.mark.game_specific
 @pytest.mark.parametrize('kind', ['gobblet', 'six_mens_morris', 'ataxx'])
 def test_ambiguous_board_changes_do_not_invent_piece_paths(kind):
     body = load(kind)
@@ -583,6 +603,7 @@ def test_ambiguous_board_changes_do_not_invent_piece_paths(kind):
     assert before_ids.isdisjoint(after_ids)
 
 
+@pytest.mark.game_specific
 def test_mau_mau_cards_jack_suits_and_restricted_turns():
     body = load('mau_mau')
     rules = GameLogic(body.server_code, game_schemas=body.game_schemas())
@@ -647,6 +668,7 @@ def test_mau_mau_cards_jack_suits_and_restricted_turns():
     assert not ui.reduce({**m, 'acting_for_player_index':None})['scene']['targets']
 
 
+@pytest.mark.game_specific
 def test_morris_package_and_single_game_generator_are_consistent(tmp_path):
     prepare(load('six_mens_morris'))
     root = EXAMPLES.parents[1]

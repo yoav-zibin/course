@@ -13,6 +13,13 @@ test only to reproduce a specific CI failure. Run it through
 the whole process tree at half a CPU core, and requests idle disk I/O priority.
 For a Gradle failure, run one Gradle command with `--no-daemon --max-workers=1`.
 
+# Game coverage in routine CI
+
+Use Tic-tac-toe for game-specific tests in routine backend and browser CI. Do
+not add game-specific tests for other games. Keep shared platform regression
+coverage, including tests that use a game as a fixture to exercise a shared
+feature. Existing per-game suites outside Tic-tac-toe are opt-in diagnostics.
+
 # Updating game content
 
 Use `PATCH /games/{game_id}` as the only game-content update API. Include the

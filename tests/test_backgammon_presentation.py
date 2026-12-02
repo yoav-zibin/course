@@ -1,8 +1,12 @@
 """Presentation behavior independently exercised against portable reducer events."""
 import base64
 
+import pytest
+
 from game_platform.declarative_ui import DeclarativeLogic
 from game_platform.tools.build_declarative_backgammon import specification
+
+pytestmark = pytest.mark.game_specific
 
 
 def changed(**overrides):

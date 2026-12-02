@@ -18,6 +18,8 @@ from game_platform.models import GameRules
 from game_platform.tests.test_declarative_example_hints import inputs
 from game_platform.tools.publish_declarative_games import offered_events
 
+pytestmark = pytest.mark.game_specific
+
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / 'games/declarative'
 KINDS = ('battleship', 'checkers', 'chess', 'four_player_chess', 'quoridor',

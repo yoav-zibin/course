@@ -10,10 +10,11 @@ import pytest
 from game_platform.agent_import import GameImport
 from game_platform.game_contract import ContractLogic
 from game_platform.game_traces import replay_match
+from game_platform.tests.game_cases import game_cases
 from game_platform.tools import publish_declarative_games as release
 
 
-@pytest.mark.parametrize("kind", release.DEMO_KINDS)
+@pytest.mark.parametrize("kind", game_cases(release.DEMO_KINDS))
 def test_every_packaged_ui_trace_agrees_with_authoring_replay(kind):
     body = GameImport.model_validate(json.loads((release.PACKAGES / f"{kind}.json").read_text()))
     index = release.DEMO_KINDS.index(kind) % 5

@@ -102,7 +102,7 @@ const connect4Views=()=>{
   return {game,before,after};
 };
 
-test('Hex placement pulses at its final cell for the player who placed it',async({page,request})=>{
+test('Hex placement pulses at its final cell for the player who placed it',{tag:'@game-specific'},async({page,request})=>{
   const game=load('hex'),example=game.unit_tests.cases[0],pkg=game.declarative_ui;
   const before=example.view_of_mover,after=example.expected_view_of_mover,cell=example.move.cell;
   await mount(page,request,pkg,state({view:before,strings:pkg.strings,move_count:0}));
@@ -118,7 +118,7 @@ test('Hex placement pulses at its final cell for the player who placed it',async
   await expect(page.getByRole('alert')).toHaveCount(0);await noMoves(page);
 });
 
-for(const kind of ['chess','checkers'])test(`${kind} preserves a piece identity while it moves`,async({page,request})=>{
+for(const kind of ['chess','checkers'])test(`${kind} preserves a piece identity while it moves`,{tag:'@game-specific'},async({page,request})=>{
   const game=load(kind),example=game.unit_tests.cases[0],pkg=game.declarative_ui;
   const before=example.view_of_mover,after=example.expected_view_of_mover,move=example.move;
   const from=kind==='chess'?move.fr*8+move.fc:move.from.r*8+move.from.c;
@@ -138,7 +138,7 @@ for(const kind of ['chess','checkers'])test(`${kind} preserves a piece identity 
   await expect(page.getByRole('alert')).toHaveCount(0);await noMoves(page);
 });
 
-test('Connect Four authored paths drop vertically even when a reserve disc previously sat in another column',async({page,request},info)=>{
+test('Connect Four authored paths drop vertically even when a reserve disc previously sat in another column',{tag:'@game-specific'},async({page,request},info)=>{
   const {game}=JSON.parse(readFileSync(path.resolve(__dirname,'../../../tests/fixtures/declarative/connect4-native-package.json'),'utf8'));
   const pkg=structuredClone(game.declarative_ui);
   pkg.ui_code+='\n'+readFileSync(path.resolve(__dirname,'../../../games/declarative/connect4-move-animations.js'),'utf8');
@@ -162,7 +162,7 @@ test('Connect Four authored paths drop vertically even when a reserve disc previ
   await page.screenshot({path:info.outputPath('connect4-authored-fall-final.png'),fullPage:true});
 });
 
-for(const mode of ['own','reduced','initial'] as const)test(`Connect Four ${mode} snapshots settle immediately with authored paths`,async({page,request})=>{
+for(const mode of ['own','reduced','initial'] as const)test(`Connect Four ${mode} snapshots settle immediately with authored paths`,{tag:'@game-specific'},async({page,request})=>{
   const {game,before,after}=connect4Views(),pkg=game.declarative_ui;
   pkg.motion={move_ms:1500,animate_own:true};
   if(mode==='own'){after.board[41]=0;after.last_move.seat=0;after.turn=1;}
@@ -233,7 +233,7 @@ const backgammonFlow=()=>JSON.parse(readFileSync(path.resolve(__dirname,'../../.
 const backgammonPieces=['mover','first hit','second hit'];
 const backgammonSelectors={mover:{label:'Player 1: Point 6'},'first hit':{label:'Player 2: Bar',index:0},'second hit':{label:'Player 2: Bar',index:1}};
 
-test('Backgammon accepted combined moves paint checker stops and hits sequentially',async({page,request},info)=>{
+test('Backgammon accepted combined moves paint checker stops and hits sequentially',{tag:'@game-specific'},async({page,request},info)=>{
   const game=load('backgammon'),flow=backgammonFlow();
   await mount(page,request,game.declarative_ui,flow.before);
   await watch(page,backgammonPieces,backgammonSelectors);
@@ -264,7 +264,7 @@ test('Backgammon accepted combined moves paint checker stops and hits sequential
   await page.screenshot({path:info.outputPath('backgammon-authored-combined-hits-final.png'),fullPage:true});
 });
 
-test('Backgammon own combined moves settle all checkers immediately despite animate_own',async({page,request})=>{
+test('Backgammon own combined moves settle all checkers immediately despite animate_own',{tag:'@game-specific'},async({page,request})=>{
   const game=load('backgammon'),flow=backgammonFlow();
   expect(game.declarative_ui.motion.animate_own).toBe(true);
   await mount(page,request,game.declarative_ui,{...flow.before,my_player_index:0,acting_for_player_index:null});

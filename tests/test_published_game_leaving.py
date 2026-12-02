@@ -9,6 +9,7 @@ import pytest
 
 from game_platform.agent_import import GameImport
 from game_platform.models import Game, GameRules
+from game_platform.tests.game_cases import game_marks
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,7 +21,7 @@ def published_game_catalog():
             continue
         entry = json.loads(path.read_text())
         if isinstance(entry, dict) and "name" in entry and "allowed_player_counts" in entry:
-            entries.append(entry)
+            entries.append(pytest.param(entry, id=entry["name"], marks=game_marks(path.stem)))
     return entries
 
 
@@ -28,7 +29,7 @@ CATALOG = published_game_catalog()
 NOW = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
 
 
-@pytest.mark.parametrize("entry", CATALOG, ids=[g["name"] for g in CATALOG])
+@pytest.mark.parametrize("entry", CATALOG)
 @pytest.mark.parametrize("mode", ["direct", "preview", "solo"])
 def test_every_published_game_leaves_through_the_shared_api(api, entry, mode, monkeypatch):
     # Exercise leaving an ongoing deal, not a random opening victory. Thirty-one

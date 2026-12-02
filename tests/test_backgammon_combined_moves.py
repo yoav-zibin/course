@@ -8,6 +8,8 @@ from game_platform.game_logic import GameLogic, InvalidMoveError
 from game_platform.tests.test_declarative_backgammon import context, setup_board
 from game_platform.tools.build_declarative_backgammon import source_schemas
 
+pytestmark = pytest.mark.game_specific
+
 ROOT = Path(__file__).resolve().parents[1]
 
 

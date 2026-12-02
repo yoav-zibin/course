@@ -15,6 +15,8 @@ from game_platform.tests.helpers import Api
 from game_platform.tests.test_declarative_examples import message
 from game_platform.tools.build_declarative_backgammon import SOURCE_SHA256, source_schemas
 
+pytestmark = pytest.mark.game_specific
+
 ROOT = Path(__file__).resolve().parents[1]
 
 

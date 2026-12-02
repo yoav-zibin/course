@@ -8,6 +8,8 @@ import pytest
 from game_platform.game_logic import GameLogic, InvalidMoveError
 from game_platform.tests.test_declarative_backgammon import context
 
+pytestmark = pytest.mark.game_specific
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
