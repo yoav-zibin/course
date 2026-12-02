@@ -679,3 +679,15 @@ and a full board without a line is a draw. The repair shows legal
 intersections and winning stones, and uses recent Portal board snapshots to
 mark the latest placement during play.
 [Wu and Huang’s original rules](https://citeseerx.ist.psu.edu/document?doi=e9b19cada3d7391a19727abffb6d04a6c77c4376&repid=rep1&type=pdf)
+
+For Big Two v5 (`85b02c4a-0bfa-4190-92c2-4a93865d43b7`), export the pinned
+`server.js`, `ui.js`, and `ui_instructions.txt` as text. Serialize boards,
+viewport, piece types, strings and the seven authored translations as sorted,
+two-space-indented UTF-8 JSON. Apply `big-two-v5.patch` to build v6. The repair
+shuffles each hand using the match seed, highlights cards that can complete
+a legal play, and shows turn, pass and winner feedback. BuildPlay uses one
+13-card hand for each of four seats, the 3♦ opener, suit order ♦–♣–♥–♠,
+low twos in straights, a new lead after three passes, and an immediate win
+for the first empty hand.
+[Pagat's Big Two rules](https://www.pagat.com/climbing/bigtwo.html)
+[playte's Big Two rulebook](https://gamers-hq.de/media/pdf/c2/03/7c/Big2_rule_v2-EN.pdf)
