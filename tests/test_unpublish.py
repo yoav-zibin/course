@@ -69,7 +69,7 @@ def test_unpublish_then_resubmit_republishes_and_delete(api: Api):
     updated['description'] = 'Reach three by adding one, republished.'
     updated['translations'] = translations_for(updated)
     second = api.ok('PATCH', f"/games/{first['id']}", as_user=owner, json=updated)
-    assert second['id'] == first['id'] and second['version'] == 2
+    assert second['id'] == first['id'] and second['version'] == first['version']
     assert second['published'] is True
     assert api.ok('GET', f"/games/{first['id']}") == second
     api.ok('POST', f"/games/{first['id']}/unpublish", as_user=owner)

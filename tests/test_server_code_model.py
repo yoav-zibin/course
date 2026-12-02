@@ -91,7 +91,7 @@ def test_complete_package_replaces_server_code_and_metadata_patch_preserves_it(a
         "PATCH", f"/games/{game['id']}", as_user=owner,
         json={"description": "A new description", "game_addition_request_id_and_secret": TEST_GAME_SECRET},
     )
-    assert redescribed["version"] == 3
+    assert redescribed["version"] == changed.version
     assert redescribed["server_code"] == SERVER_CODE_V2
     assert api.request(
         "PATCH", f"/games/{game['id']}", as_user=owner,

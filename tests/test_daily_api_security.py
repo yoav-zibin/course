@@ -177,7 +177,8 @@ def test_new_game_secret_cannot_overwrite_another_games_translations(query_backe
     bundle = api.ok("GET", "/i18n/bundle/es")["games"]
     assert bundle[victim]["strings"]["add"] == "Protected action"
     assert bundle[imported["id"]]["strings"]["add"] == authored["es"]["client_strings"]["add"]
-    assert api.ok("GET", f"/games/{imported['id']}/versions/2/strings", params={"lang": "es"})["strings"]["add"] == authored["es"]["client_strings"]["add"]
+    assert updated.json()["version"] == imported["version"]
+    assert api.ok("GET", f"/games/{imported['id']}/versions/{imported['version']}/strings", params={"lang": "es"})["strings"]["add"] == authored["es"]["client_strings"]["add"]
 
 
 @pytest.mark.parametrize("headers", [

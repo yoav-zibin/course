@@ -28,7 +28,7 @@
   "error.game_deleted": "تم حذف اللعبة",
   "error.game_unpublished": "اللعبة غير منشورة؛ استخدم PATCH /games/{game_id} لنشرها",
   "error.game_already_exists": "اللعبة موجودة بالفعل؛ استخدم PATCH /games/{game_id}",
-  "error.game_changed_during_validation": "تغيّرت اللعبة أثناء التحقق؛ أعد محاولة PATCH على أحدث إصدار منها",
+  "error.game_changed_during_validation": "تغيرت اللعبة أثناء التحقق؛ أعد محاولة PATCH باستخدام أحدث محتوى لها",
   "error.game_no_longer_published": "هذه اللعبة لم تعد منشورة",
   "error.game_needs_server_code": "تحتاج اللعبة إلى server_code",
   "error.game_needs_server_code_kept": "تحتاج اللعبة إلى server_code؛ لا يمكن إزالته",

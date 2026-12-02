@@ -28,7 +28,7 @@
   "error.game_deleted": "o jogo foi excluído",
   "error.game_unpublished": "o jogo não está publicado; use PATCH /games/{game_id} para publicá-lo",
   "error.game_already_exists": "o jogo já existe; use PATCH /games/{game_id}",
-  "error.game_changed_during_validation": "o jogo mudou durante a validação; tente o PATCH novamente na versão mais recente",
+  "error.game_changed_during_validation": "o jogo mudou durante a validação; repita o PATCH com o conteúdo mais recente",
   "error.game_no_longer_published": "este jogo não está mais publicado",
   "error.game_needs_server_code": "um jogo precisa de server_code",
   "error.game_needs_server_code_kept": "um jogo precisa de server_code; ele não pode ser removido",

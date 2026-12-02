@@ -67,7 +67,8 @@ def test_batch_only_exposes_unpublished_versions_pinned_to_the_callers_matches(a
     game_id = api.new_game(owner=creator)
     first_match = api.new_match(owner=first_player, game_id=game_id)
     api.ok("PATCH", f"/games/{game_id}", as_user=creator, json={
-        "name": "Poker 2", "game_addition_request_id_and_secret": TEST_GAME_SECRET,
+        "name": "Poker 2", "all_state_public": True,
+        "game_addition_request_id_and_secret": TEST_GAME_SECRET,
     })
     second_match = api.new_match(owner=second_player, game_id=game_id)
     assert api.ok("GET", f"/matches/{first_match}", as_user=first_player)["game_version"] == 1

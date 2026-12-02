@@ -90,7 +90,7 @@ def test_unknown_game_is_not_found(api: Api) -> None:
     )
 
 
-def test_update_creates_a_new_version_changing_only_the_given_fields(
+def test_metadata_update_keeps_the_version_changing_only_the_given_fields(
     api: Api,
 ) -> None:
     alice = api.new_user("alice")
@@ -106,17 +106,16 @@ def test_update_creates_a_new_version_changing_only_the_given_fields(
         key: (before[key], after[key]) for key in before if before[key] != after[key]
     }
     assert changed == {
-        "version": (1, 2),
         "name": ("Poker", "Poker 2"),
         "description": ("Texas hold'em", "Updated rules description"),
         "updated_at": ("2026-01-01T00:02:00Z", "2026-01-01T00:03:00Z"),
     }
-    # The game resolves to its latest version, and every version stays available.
+    # Metadata updates the current version without creating a gameplay version.
     game_id = before["id"]
     assert api.ok("GET", f"/games/{game_id}") == after
-    assert api.ok("GET", f"/games/{game_id}/versions/1") == before
-    assert api.ok("GET", f"/games/{game_id}/versions/2") == after
-    assert error(api.request("GET", f"/games/{game_id}/versions/3")) == (
+    assert after["version"] == before["version"] == 1
+    assert api.ok("GET", f"/games/{game_id}/versions/1") == after
+    assert error(api.request("GET", f"/games/{game_id}/versions/2")) == (
         404,
         "game version not found",
     )

@@ -28,7 +28,7 @@
   "error.game_deleted": "the game has been deleted",
   "error.game_unpublished": "game is unpublished; use PATCH /games/{game_id} to publish it",
   "error.game_already_exists": "game already exists; use PATCH /games/{game_id}",
-  "error.game_changed_during_validation": "game changed during validation; retry the PATCH against its latest version",
+  "error.game_changed_during_validation": "game changed during validation; retry the PATCH against its latest content",
   "error.game_no_longer_published": "this game is no longer published",
   "error.game_needs_server_code": "a game needs server_code",
   "error.game_needs_server_code_kept": "a game needs server_code; it cannot be removed",

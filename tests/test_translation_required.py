@@ -64,7 +64,7 @@ def test_declarative_code_changes_require_complete_package_but_metadata_can_chan
     assert api.ok('GET', f'/games/{game.id}')['version'] == 1
     assert api.ok('PATCH', f'/games/{game.id}', as_user=owner,
                   json={'description': 'New description',
-                        'game_addition_request_id_and_secret': TEST_GAME_SECRET})['version'] == 2
+                        'game_addition_request_id_and_secret': TEST_GAME_SECRET})['version'] == game.version
 
 
 def test_disabling_localization_check_keeps_declarative_package_requirement():

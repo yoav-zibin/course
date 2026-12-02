@@ -69,9 +69,9 @@ def test_metadata_changes_and_identical_behavior_remain_supported(api, declarati
     renamed = api.ok("PATCH", f"/games/{game.id}", as_user=owner,
                      json={"name": "Renamed", "description": "A new description",
                            "game_addition_request_id_and_secret": TEST_GAME_SECRET})
-    assert renamed["version"] == 2
+    assert renamed["version"] == game.version
     assert renamed["declarative_ui"] == spec
-    assert api.client.get(f"/games/{game.id}/versions/1").json()["name"] == game.name
+    assert api.client.get(f"/games/{game.id}/versions/{game.version}").json()["name"] == "Renamed"
 
 
 def test_complete_import_can_replace_presentation_as_one_pinned_package(api, declarative_game):
