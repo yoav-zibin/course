@@ -75,14 +75,14 @@ const gameUI = {
     const status = done ? Number.isInteger(winner)
       ? t('winner', { player: shorten(name(winner), 20) }) : t('ended')
       : Number.isInteger(turn) ? t('turn', { player: shorten(name(turn), 20) }) : t('waiting');
-    label('turn', status, 16, 29, 27, gold);
+    label('turn', status, 16, 17, 27, gold);
     const isOpening = rows.length > 0 && rows.every(row => row.low === null);
     const hint = done ? (counts[winner] === 0 ? t('empty_win') : '')
       : m.replay ? t('history')
       : active ? t(canPass ? 'blocked' : isOpening ? 'open_seven' : 'play_highlight')
       : t('goal');
-    if (hint) label('hint', hint, 16, 59, 21);
-    if (canPass) piece('pass', 'pass', t('pass'), 509, 45, t('pass_move'), true);
+    if (hint) label('hint', hint, 16, 51, 21);
+    if (canPass) piece('pass', 'pass', t('pass'), 509, 42, t('pass_move'), true);
 
     counts.forEach((count, seat) => {
       const marker = done ? winner === seat : turn === seat;
@@ -94,18 +94,18 @@ const gameUI = {
     if (last) {
       const player = shorten(name(last.seat), 16);
       label('last-move', Number.isInteger(last.card)
-        ? t('played', { player, card: cardText(last.card) }) : t('passed', { player }), 16, 147, 22, light);
+        ? t('played', { player, card: cardText(last.card) }) : t('passed', { player }), 16, 134, 22, light);
     } else if (isOpening) {
-      label('last-move', t('opens_with_seven'), 16, 147, 21, muted);
+      label('last-move', t('opens_with_seven'), 16, 134, 21, muted);
     }
 
     const xFor = rank => 58 + (rank - 1) * 42.5;
     RANKS.forEach((rank, index) =>
-      label('rank-' + index, rank, xFor(index + 1) - (rank.length === 2 ? 10 : 5), 177, 17, index === 6 ? gold : muted));
+      label('rank-' + index, rank, xFor(index + 1) - (rank.length === 2 ? 10 : 5), 163, 17, index === 6 ? gold : muted));
     rows.forEach((row, suit) => {
       const y = 200 + suit * 35;
       const color = suit === 1 || suit === 2 ? 'red' : 'black';
-      label('suit-' + suit, SUITS[suit], 15, y + 8, 26, color === 'red' ? '#ffacb3' : light);
+      label('suit-' + suit, SUITS[suit], 15, y - 13, 26, color === 'red' ? '#ffacb3' : light);
       for (let rank = 1; rank <= 13; rank++) {
         const card = suit * 13 + rank - 1;
         const played = row.low !== null && rank >= row.low && rank <= row.high;
@@ -122,7 +122,7 @@ const gameUI = {
     });
 
     const hasSeat = active || (Number.isInteger(m.my_player_index) && m.my_player_index >= 0) || hand.length > 0;
-    if (hasSeat) label('hand', t('hand', { count: hand.length }), 16, 340, 24);
+    if (hasSeat) label('hand', t('hand', { count: hand.length }), 16, 323, 24);
     hand.forEach((card, index) => {
       const suit = Math.floor(card / 13);
       const color = suit === 1 || suit === 2 ? 'red' : 'black';
