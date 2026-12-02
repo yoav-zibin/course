@@ -538,3 +538,15 @@ document the category and wedge goal.
 For Trivial Pursuit v5, extract the pinned UI JavaScript and sorted piece
 types. The follow-up publishes as v6 and fits Arabic scene labels to the
 renderer’s fixed text origin while keeping adjacent position markers apart.
+
+For The Quacks of Quedlinburg v2 (`a37d8e53-5d67-457e-9f6b-3681ff4b6e47`),
+extract `server.js`, `ui.js`, and `ui_instructions.txt` as text. Serialize the
+boards, piece types, strings, viewport, approved examples and schemas
+(`unit_tests.json`), and seven authored translations as sorted, indented UTF-8
+JSON. Apply `the-quacks-of-quedlinburg-v2.patch` to build v3. BuildPlay uses
+nine rounds of alternating draws, banks the potion sum as points and coins,
+allows one purchase per round, and forfeits both points and shopping when
+the white chips exceed seven. The repair keeps those rules and records the
+last action across turn and round changes, rejects malformed move fields,
+and reports wins and ties to the Portal.
+[Schmidt Spiele English rulebook](https://www.schmidtspiele.de/files/Retail/72dpi_PNG/88220_Quack_rules_english_2024.pdf)
