@@ -18,6 +18,10 @@ on:
       - 'playwright.chaos.config.ts'
       - 'e2e/start-server.py'
 
+concurrency:
+  group: workflow-game-chaos:${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 

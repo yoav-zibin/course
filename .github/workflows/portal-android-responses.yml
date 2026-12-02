@@ -10,6 +10,11 @@ on:
         description: Record Simpleperf stacks in a separate pass
         type: boolean
         default: false
+
+concurrency:
+  group: workflow-portal-android-responses
+  cancel-in-progress: false
+
 permissions:
   contents: read
   actions: read

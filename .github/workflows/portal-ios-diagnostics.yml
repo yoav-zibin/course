@@ -2,6 +2,10 @@ name: Portal iOS launch diagnostics
 
 on: workflow_dispatch
 
+concurrency:
+  group: workflow-portal-ios-diagnostics
+  cancel-in-progress: false
+
 permissions:
   contents: read
   actions: read

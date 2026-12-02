@@ -8,6 +8,10 @@ on:
       - 'tools/update_game_outcomes.py'
       - 'games/repairs/match-outcomes.json'
 
+concurrency:
+  group: workflow-game-outcomes:${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 

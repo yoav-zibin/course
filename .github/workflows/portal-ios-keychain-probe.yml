@@ -2,6 +2,10 @@ name: Portal iOS simulator Keychain probe
 
 on: workflow_dispatch
 
+concurrency:
+  group: workflow-portal-ios-keychain-probe
+  cancel-in-progress: false
+
 permissions:
   contents: read
 

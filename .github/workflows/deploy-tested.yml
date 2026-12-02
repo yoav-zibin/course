@@ -8,6 +8,10 @@ on:
         required: true
         type: string
 
+concurrency:
+  group: workflow-deploy-tested
+  cancel-in-progress: false
+
 permissions:
   actions: read
   contents: read

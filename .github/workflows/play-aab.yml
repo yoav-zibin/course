@@ -13,6 +13,10 @@ on:
       - 'tests/test_play_publication.py'
       - 'tests/test_play_bundle.py'
 
+concurrency:
+  group: workflow-play-aab:${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
@@ -158,7 +162,6 @@ jobs:
     concurrency:
       group: buildplay-play-internal
       cancel-in-progress: false
-      queue: max
     steps:
       - uses: actions/checkout@v4
         with:

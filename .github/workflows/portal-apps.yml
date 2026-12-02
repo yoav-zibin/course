@@ -12,6 +12,10 @@ on:
     branches: [main]
     paths: ['frontends/portal/**', '.github/workflows/portal-apps.yml', 'tests/fixtures/declarative/connect4-native-package.json', 'tests/performance/**']
 
+concurrency:
+  group: workflow-portal-apps:${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   shared-client:
     name: Shared portal checks
@@ -135,7 +139,6 @@ jobs:
     concurrency:
       group: portal-apps-android-download
       cancel-in-progress: false
-      queue: max
     steps:
       - uses: actions/checkout@v4
         with:

@@ -13,6 +13,10 @@ on:
       - 'games/repairs/kings-in-the-corner-v2.patch'
       - 'games/repairs/splendor-v2.patch'
 
+concurrency:
+  group: workflow-game-repairs:${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 

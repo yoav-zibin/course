@@ -34,6 +34,11 @@ on:
         type: choice
         options: [macos-26-intel, macos-26]
         default: macos-26-intel
+
+concurrency:
+  group: workflow-portal-interactions
+  cancel-in-progress: false
+
 permissions:
   contents: read
   actions: read

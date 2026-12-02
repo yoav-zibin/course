@@ -17,6 +17,10 @@ on:
           - all
           - remaining-games
 
+concurrency:
+  group: workflow-portal-parity
+  cancel-in-progress: false
+
 permissions:
   contents: read
   actions: read

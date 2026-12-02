@@ -1,5 +1,10 @@
 name: Verify published web analytics
 on: workflow_dispatch
+
+concurrency:
+  group: workflow-verify-web-analytics
+  cancel-in-progress: false
+
 permissions:
   contents: read
 jobs:
