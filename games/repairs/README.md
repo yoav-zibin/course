@@ -26,7 +26,7 @@ match winner.
 | Alhambra | 6 | `7f8dde79-ad30-4047-a9fa-9616b410c5df` |
 | Clue Master Detective | 3 | `440d928a-1ea4-4725-b791-3a3fb2f8c0b2` |
 | Uno | 6, 8 | `b167b753-0bde-4ce8-960b-063b658bcce4` |
-| Farkle | 6 | `7ef98cb4-dc49-462e-8141-42d725910de4` |
+| Farkle | 6, 7 | `7ef98cb4-dc49-462e-8141-42d725910de4` |
 | Mexican Train | 4 | `97ac7f0f-5566-4f80-96fb-6d14001e1a50` |
 | Pig (30 points) | 4 | `e88b208a-a60f-47f2-954e-84fb2e03985a` |
 | Codenames | 3, 7, 8 | `43c459a8-10f6-42ff-a147-32a16eb1d916` |
