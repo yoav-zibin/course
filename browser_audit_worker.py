@@ -69,7 +69,7 @@ def run_browser(candidate):
         "--property=BindReadOnlyPaths=/opt/game-platform/.venv",
         "--property=InaccessiblePaths=-/run/credentials -/run/user -/run/systemd/private "
         "-/run/dbus/system_bus_socket -/run/docker.sock",
-        "--property=RuntimeMaxSec=1200", "--property=MemoryMax=768M",
+        "--property=RuntimeMaxSec=1200", "--property=MemoryMax=1536M",
         "--property=TasksMax=112", "--property=Nice=15", "--property=IOSchedulingClass=idle",
         "--setenv=XDG_CACHE_HOME=/tmp/cache", "--setenv=XDG_CONFIG_HOME=/tmp/config",
         "--setenv=E2E_PYTHON=" + PYTHON,

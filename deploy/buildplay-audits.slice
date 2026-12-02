@@ -5,5 +5,5 @@ Description=BuildPlay isolated game browser audits
 CPUQuota=50%
 CPUWeight=10
 IOWeight=10
-MemoryMax=1536M
+MemoryMax=3G
 TasksMax=224
