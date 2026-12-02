@@ -57,6 +57,7 @@ HIDDEN_FIXTURES.update({
     "blackjack_table", "brazilian_truco",
     "punct", "rithmomachy",
     "laser_reflection", "orapa_mine",
+    "cinch", "lost_cities", "lost_cities_single_round",
     "elfer_raus", "speed", "spit",
     "cabo", "golf_face_up_columns", "schwimmen",
     "goita", "nain_jaune", "spellbinder", "the_little_orchard", "yahtzee",

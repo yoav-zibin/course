@@ -591,6 +591,35 @@ def _optics_event(ui, message, frame, move):
     return frame if frame.get("make_move") == move else None
 
 
+def _expedition_event(ui, message, frame, move):
+    """Follow the displayed expedition, dealer-fill, or burial selections."""
+    view = message["view"]
+    kind = move.get("type")
+    if kind == "turn" and "routeScores" in view:
+        index = view["hand"].index(move["card"])
+        pile = move["pile"]
+        points = [f"exp_hand_{index}", f"exp_{move['operation']}",
+                  "exp_draw_deck" if pile == -1 else f"exp_draw_{pile}"]
+    elif move.get("kind") == "play" and "exps" in view:
+        points = [f"exp_hand_{move['handIndex']}", "exp_play" if move["dest"] == "exp" else "exp_discard"]
+    elif "legalTops" in view and kind == "play":
+        points = [f"cinch_top_{move['top']}"]
+        if move["buried"]:
+            points.extend(f"cinch_bury_{card}" for card in move["buried"])
+            points.append("cinch_confirm")
+    elif "dealerPool" in view and kind == "take":
+        points = [*(f"cinch_pick_{card}" for card in move["cards"]), "cinch_confirm"]
+    else:
+        return None
+    for identifier in points:
+        event = {"type": "tap", "id": identifier}
+        if event not in offered_events(frame["scene"]):
+            return None
+        frame = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                          frame.get("local_state"))
+    return frame if frame.get("make_move") == move else None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -601,6 +630,10 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """
     if isinstance(move, dict):
         view = message["view"]
+        if any(key in view for key in ("routeScores", "exps", "dealerPool")):
+            result = _expedition_event(ui, message, frame, move)
+            if result is not None:
+                return result
         if "hypothesis" in view or "my_asks" in view:
             result = _optics_event(ui, message, frame, move)
             if result is not None:

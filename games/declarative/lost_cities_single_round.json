@@ -1,0 +1,3649 @@
+{
+  "name": "Lost Cities",
+  "description": "Lost Cities expedition card game: play ascending expeditions or discard, then draw. Highest score when deck runs out wins.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "This short Lost Cities edition has five colors and one expedition round. Play an ascending card into an expedition or discard it, then draw from the deck or a discard pile. You cannot draw the card you just discarded. Started expeditions cost 20 points. The deck running out or 128 turns ends the expedition. Equal scores draw.",
+  "ui_instructions": "This short Lost Cities edition has five colors and one expedition round. Play an ascending card into an expedition or discard it, then draw from the deck or a discard pile. You cannot draw the card you just discarded. Started expeditions cost 20 points. The deck running out or 128 turns ends the expedition. Equal scores draw.",
+  "unit_tests": {
+    "state_schema": {
+      "type": "object",
+      "properties": {
+        "exps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "red": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "c": {
+                      "enum": [
+                        "red",
+                        "blue",
+                        "green",
+                        "yellow",
+                        "white"
+                      ]
+                    },
+                    "v": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [
+                    "c",
+                    "v"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 9
+              },
+              "blue": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "c": {
+                      "enum": [
+                        "red",
+                        "blue",
+                        "green",
+                        "yellow",
+                        "white"
+                      ]
+                    },
+                    "v": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [
+                    "c",
+                    "v"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 9
+              },
+              "green": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "c": {
+                      "enum": [
+                        "red",
+                        "blue",
+                        "green",
+                        "yellow",
+                        "white"
+                      ]
+                    },
+                    "v": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [
+                    "c",
+                    "v"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 9
+              },
+              "yellow": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "c": {
+                      "enum": [
+                        "red",
+                        "blue",
+                        "green",
+                        "yellow",
+                        "white"
+                      ]
+                    },
+                    "v": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [
+                    "c",
+                    "v"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 9
+              },
+              "white": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "c": {
+                      "enum": [
+                        "red",
+                        "blue",
+                        "green",
+                        "yellow",
+                        "white"
+                      ]
+                    },
+                    "v": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [
+                    "c",
+                    "v"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 9
+              }
+            },
+            "required": [
+              "red",
+              "blue",
+              "green",
+              "yellow",
+              "white"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "discards": {
+          "type": "object",
+          "properties": {
+            "red": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "c": {
+                    "enum": [
+                      "red",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "white"
+                    ]
+                  },
+                  "v": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "c",
+                  "v"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 9
+            },
+            "blue": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "c": {
+                    "enum": [
+                      "red",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "white"
+                    ]
+                  },
+                  "v": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "c",
+                  "v"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 9
+            },
+            "green": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "c": {
+                    "enum": [
+                      "red",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "white"
+                    ]
+                  },
+                  "v": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "c",
+                  "v"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 9
+            },
+            "yellow": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "c": {
+                    "enum": [
+                      "red",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "white"
+                    ]
+                  },
+                  "v": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "c",
+                  "v"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 9
+            },
+            "white": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "c": {
+                    "enum": [
+                      "red",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "white"
+                    ]
+                  },
+                  "v": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "c",
+                  "v"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 9
+            }
+          },
+          "required": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "white"
+          ],
+          "additionalProperties": false
+        },
+        "phase": {
+          "enum": [
+            "play",
+            "draw",
+            "over"
+          ]
+        },
+        "current": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "last": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "p": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "p",
+                "text"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastDiscard": {
+          "anyOf": [
+            {
+              "enum": [
+                "red",
+                "blue",
+                "green",
+                "yellow",
+                "white"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scores": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -100,
+                "maximum": 200
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "winner": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deck": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "c": {
+                "enum": [
+                  "red",
+                  "blue",
+                  "green",
+                  "yellow",
+                  "white"
+                ]
+              },
+              "v": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 10
+              }
+            },
+            "required": [
+              "c",
+              "v"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 45
+        },
+        "hands": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "c": {
+                  "enum": [
+                    "red",
+                    "blue",
+                    "green",
+                    "yellow",
+                    "white"
+                  ]
+                },
+                "v": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 10
+                }
+              },
+              "required": [
+                "c",
+                "v"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 8
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "turnNum": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 128
+        }
+      },
+      "required": [
+        "exps",
+        "discards",
+        "phase",
+        "current",
+        "last",
+        "lastDiscard",
+        "scores",
+        "winner",
+        "deck",
+        "hands",
+        "turnNum"
+      ],
+      "additionalProperties": false
+    },
+    "view_schema": {
+      "type": "object",
+      "properties": {
+        "exps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "red": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "c": {
+                      "enum": [
+                        "red",
+                        "blue",
+                        "green",
+                        "yellow",
+                        "white"
+                      ]
+                    },
+                    "v": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [
+                    "c",
+                    "v"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 9
+              },
+              "blue": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "c": {
+                      "enum": [
+                        "red",
+                        "blue",
+                        "green",
+                        "yellow",
+                        "white"
+                      ]
+                    },
+                    "v": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [
+                    "c",
+                    "v"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 9
+              },
+              "green": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "c": {
+                      "enum": [
+                        "red",
+                        "blue",
+                        "green",
+                        "yellow",
+                        "white"
+                      ]
+                    },
+                    "v": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [
+                    "c",
+                    "v"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 9
+              },
+              "yellow": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "c": {
+                      "enum": [
+                        "red",
+                        "blue",
+                        "green",
+                        "yellow",
+                        "white"
+                      ]
+                    },
+                    "v": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [
+                    "c",
+                    "v"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 9
+              },
+              "white": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "c": {
+                      "enum": [
+                        "red",
+                        "blue",
+                        "green",
+                        "yellow",
+                        "white"
+                      ]
+                    },
+                    "v": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 10
+                    }
+                  },
+                  "required": [
+                    "c",
+                    "v"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 9
+              }
+            },
+            "required": [
+              "red",
+              "blue",
+              "green",
+              "yellow",
+              "white"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "discards": {
+          "type": "object",
+          "properties": {
+            "red": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "c": {
+                    "enum": [
+                      "red",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "white"
+                    ]
+                  },
+                  "v": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "c",
+                  "v"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 9
+            },
+            "blue": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "c": {
+                    "enum": [
+                      "red",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "white"
+                    ]
+                  },
+                  "v": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "c",
+                  "v"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 9
+            },
+            "green": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "c": {
+                    "enum": [
+                      "red",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "white"
+                    ]
+                  },
+                  "v": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "c",
+                  "v"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 9
+            },
+            "yellow": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "c": {
+                    "enum": [
+                      "red",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "white"
+                    ]
+                  },
+                  "v": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "c",
+                  "v"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 9
+            },
+            "white": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "c": {
+                    "enum": [
+                      "red",
+                      "blue",
+                      "green",
+                      "yellow",
+                      "white"
+                    ]
+                  },
+                  "v": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "c",
+                  "v"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 9
+            }
+          },
+          "required": [
+            "red",
+            "blue",
+            "green",
+            "yellow",
+            "white"
+          ],
+          "additionalProperties": false
+        },
+        "phase": {
+          "enum": [
+            "play",
+            "draw",
+            "over"
+          ]
+        },
+        "current": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "last": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "p": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "p",
+                "text"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastDiscard": {
+          "anyOf": [
+            {
+              "enum": [
+                "red",
+                "blue",
+                "green",
+                "yellow",
+                "white"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scores": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -100,
+                "maximum": 200
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "winner": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deckCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 45
+        },
+        "hand": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "c": {
+                "enum": [
+                  "red",
+                  "blue",
+                  "green",
+                  "yellow",
+                  "white"
+                ]
+              },
+              "v": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 10
+              }
+            },
+            "required": [
+              "c",
+              "v"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "handCounts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "myIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "exps",
+        "discards",
+        "phase",
+        "current",
+        "last",
+        "lastDiscard",
+        "scores",
+        "winner",
+        "deckCount",
+        "hand",
+        "handCounts",
+        "myIndex"
+      ],
+      "additionalProperties": false
+    },
+    "move_schema": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "play"
+              ]
+            },
+            "handIndex": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7
+            },
+            "dest": {
+              "enum": [
+                "exp",
+                "discard"
+              ]
+            },
+            "color": {
+              "enum": [
+                "red",
+                "blue",
+                "green",
+                "yellow",
+                "white"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "handIndex",
+            "dest",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "draw"
+              ]
+            },
+            "source": {
+              "enum": [
+                "deck",
+                "red",
+                "blue",
+                "green",
+                "yellow",
+                "white"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "source"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "cases": [
+      {
+        "name": "Start a color expedition",
+        "description": "Start a color expedition.",
+        "kind": "initial",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Explorer 1",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 10
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Explorer 2",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 10
+            }
+          ],
+          "pot": 20,
+          "move_count": 0,
+          "seed": 11
+        },
+        "state": {
+          "deck": [
+            {
+              "c": "green",
+              "v": 3
+            },
+            {
+              "c": "yellow",
+              "v": 5
+            },
+            {
+              "c": "yellow",
+              "v": 2
+            },
+            {
+              "c": "blue",
+              "v": 10
+            },
+            {
+              "c": "yellow",
+              "v": 4
+            },
+            {
+              "c": "white",
+              "v": 3
+            },
+            {
+              "c": "white",
+              "v": 8
+            },
+            {
+              "c": "red",
+              "v": 4
+            },
+            {
+              "c": "red",
+              "v": 8
+            },
+            {
+              "c": "red",
+              "v": 3
+            },
+            {
+              "c": "white",
+              "v": 7
+            },
+            {
+              "c": "blue",
+              "v": 4
+            },
+            {
+              "c": "green",
+              "v": 2
+            },
+            {
+              "c": "red",
+              "v": 2
+            },
+            {
+              "c": "white",
+              "v": 9
+            },
+            {
+              "c": "green",
+              "v": 9
+            },
+            {
+              "c": "yellow",
+              "v": 8
+            },
+            {
+              "c": "white",
+              "v": 2
+            },
+            {
+              "c": "blue",
+              "v": 8
+            },
+            {
+              "c": "white",
+              "v": 6
+            },
+            {
+              "c": "red",
+              "v": 10
+            },
+            {
+              "c": "blue",
+              "v": 5
+            },
+            {
+              "c": "yellow",
+              "v": 7
+            },
+            {
+              "c": "white",
+              "v": 4
+            },
+            {
+              "c": "blue",
+              "v": 7
+            },
+            {
+              "c": "blue",
+              "v": 2
+            },
+            {
+              "c": "blue",
+              "v": 3
+            },
+            {
+              "c": "red",
+              "v": 9
+            },
+            {
+              "c": "red",
+              "v": 7
+            }
+          ],
+          "hands": [
+            [
+              {
+                "c": "red",
+                "v": 5
+              },
+              {
+                "c": "green",
+                "v": 4
+              },
+              {
+                "c": "green",
+                "v": 5
+              },
+              {
+                "c": "green",
+                "v": 7
+              },
+              {
+                "c": "green",
+                "v": 8
+              },
+              {
+                "c": "green",
+                "v": 10
+              },
+              {
+                "c": "yellow",
+                "v": 9
+              },
+              {
+                "c": "white",
+                "v": 10
+              }
+            ],
+            [
+              {
+                "c": "red",
+                "v": 6
+              },
+              {
+                "c": "blue",
+                "v": 6
+              },
+              {
+                "c": "blue",
+                "v": 9
+              },
+              {
+                "c": "green",
+                "v": 6
+              },
+              {
+                "c": "yellow",
+                "v": 3
+              },
+              {
+                "c": "yellow",
+                "v": 6
+              },
+              {
+                "c": "yellow",
+                "v": 10
+              },
+              {
+                "c": "white",
+                "v": 5
+              }
+            ]
+          ],
+          "exps": [
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "phase": "play",
+          "current": 0,
+          "lastDiscard": null,
+          "last": null,
+          "turnNum": 0,
+          "scores": null,
+          "winner": null
+        },
+        "move": {
+          "kind": "play",
+          "handIndex": 0,
+          "dest": "exp",
+          "color": "red"
+        },
+        "player_id": "u1",
+        "other_player_id": "u2",
+        "view_of_mover": {
+          "hand": [
+            {
+              "c": "red",
+              "v": 5
+            },
+            {
+              "c": "green",
+              "v": 4
+            },
+            {
+              "c": "green",
+              "v": 5
+            },
+            {
+              "c": "green",
+              "v": 7
+            },
+            {
+              "c": "green",
+              "v": 8
+            },
+            {
+              "c": "green",
+              "v": 10
+            },
+            {
+              "c": "yellow",
+              "v": 9
+            },
+            {
+              "c": "white",
+              "v": 10
+            }
+          ],
+          "handCounts": [
+            8,
+            8
+          ],
+          "exps": [
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "deckCount": 29,
+          "phase": "play",
+          "current": 0,
+          "last": null,
+          "lastDiscard": null,
+          "scores": null,
+          "winner": null,
+          "myIndex": 0
+        },
+        "view_of_other": {
+          "hand": [
+            {
+              "c": "red",
+              "v": 6
+            },
+            {
+              "c": "blue",
+              "v": 6
+            },
+            {
+              "c": "blue",
+              "v": 9
+            },
+            {
+              "c": "green",
+              "v": 6
+            },
+            {
+              "c": "yellow",
+              "v": 3
+            },
+            {
+              "c": "yellow",
+              "v": 6
+            },
+            {
+              "c": "yellow",
+              "v": 10
+            },
+            {
+              "c": "white",
+              "v": 5
+            }
+          ],
+          "handCounts": [
+            8,
+            8
+          ],
+          "exps": [
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "deckCount": 29,
+          "phase": "play",
+          "current": 0,
+          "last": null,
+          "lastDiscard": null,
+          "scores": null,
+          "winner": null,
+          "myIndex": 1
+        },
+        "expected_view_of_mover": {
+          "hand": [
+            {
+              "c": "green",
+              "v": 4
+            },
+            {
+              "c": "green",
+              "v": 5
+            },
+            {
+              "c": "green",
+              "v": 7
+            },
+            {
+              "c": "green",
+              "v": 8
+            },
+            {
+              "c": "green",
+              "v": 10
+            },
+            {
+              "c": "yellow",
+              "v": 9
+            },
+            {
+              "c": "white",
+              "v": 10
+            }
+          ],
+          "handCounts": [
+            7,
+            8
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "deckCount": 29,
+          "phase": "draw",
+          "current": 0,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 played 5 red"
+          },
+          "lastDiscard": null,
+          "scores": null,
+          "winner": null,
+          "myIndex": 0
+        },
+        "expected_view_of_other": {
+          "hand": [
+            {
+              "c": "red",
+              "v": 6
+            },
+            {
+              "c": "blue",
+              "v": 6
+            },
+            {
+              "c": "blue",
+              "v": 9
+            },
+            {
+              "c": "green",
+              "v": 6
+            },
+            {
+              "c": "yellow",
+              "v": 3
+            },
+            {
+              "c": "yellow",
+              "v": 6
+            },
+            {
+              "c": "yellow",
+              "v": 10
+            },
+            {
+              "c": "white",
+              "v": 5
+            }
+          ],
+          "handCounts": [
+            7,
+            8
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "deckCount": 29,
+          "phase": "draw",
+          "current": 0,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 played 5 red"
+          },
+          "lastDiscard": null,
+          "scores": null,
+          "winner": null,
+          "myIndex": 1
+        },
+        "expected_state": {
+          "deck": [
+            {
+              "c": "green",
+              "v": 3
+            },
+            {
+              "c": "yellow",
+              "v": 5
+            },
+            {
+              "c": "yellow",
+              "v": 2
+            },
+            {
+              "c": "blue",
+              "v": 10
+            },
+            {
+              "c": "yellow",
+              "v": 4
+            },
+            {
+              "c": "white",
+              "v": 3
+            },
+            {
+              "c": "white",
+              "v": 8
+            },
+            {
+              "c": "red",
+              "v": 4
+            },
+            {
+              "c": "red",
+              "v": 8
+            },
+            {
+              "c": "red",
+              "v": 3
+            },
+            {
+              "c": "white",
+              "v": 7
+            },
+            {
+              "c": "blue",
+              "v": 4
+            },
+            {
+              "c": "green",
+              "v": 2
+            },
+            {
+              "c": "red",
+              "v": 2
+            },
+            {
+              "c": "white",
+              "v": 9
+            },
+            {
+              "c": "green",
+              "v": 9
+            },
+            {
+              "c": "yellow",
+              "v": 8
+            },
+            {
+              "c": "white",
+              "v": 2
+            },
+            {
+              "c": "blue",
+              "v": 8
+            },
+            {
+              "c": "white",
+              "v": 6
+            },
+            {
+              "c": "red",
+              "v": 10
+            },
+            {
+              "c": "blue",
+              "v": 5
+            },
+            {
+              "c": "yellow",
+              "v": 7
+            },
+            {
+              "c": "white",
+              "v": 4
+            },
+            {
+              "c": "blue",
+              "v": 7
+            },
+            {
+              "c": "blue",
+              "v": 2
+            },
+            {
+              "c": "blue",
+              "v": 3
+            },
+            {
+              "c": "red",
+              "v": 9
+            },
+            {
+              "c": "red",
+              "v": 7
+            }
+          ],
+          "hands": [
+            [
+              {
+                "c": "green",
+                "v": 4
+              },
+              {
+                "c": "green",
+                "v": 5
+              },
+              {
+                "c": "green",
+                "v": 7
+              },
+              {
+                "c": "green",
+                "v": 8
+              },
+              {
+                "c": "green",
+                "v": 10
+              },
+              {
+                "c": "yellow",
+                "v": 9
+              },
+              {
+                "c": "white",
+                "v": 10
+              }
+            ],
+            [
+              {
+                "c": "red",
+                "v": 6
+              },
+              {
+                "c": "blue",
+                "v": 6
+              },
+              {
+                "c": "blue",
+                "v": 9
+              },
+              {
+                "c": "green",
+                "v": 6
+              },
+              {
+                "c": "yellow",
+                "v": 3
+              },
+              {
+                "c": "yellow",
+                "v": 6
+              },
+              {
+                "c": "yellow",
+                "v": 10
+              },
+              {
+                "c": "white",
+                "v": 5
+              }
+            ]
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "phase": "draw",
+          "current": 0,
+          "lastDiscard": null,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 played 5 red"
+          },
+          "turnNum": 0,
+          "scores": null,
+          "winner": null
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "images": [
+          {
+            "caption": "Before · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">29</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+          },
+          {
+            "caption": "Before · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">29</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+          },
+          {
+            "caption": "After · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">29</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+          },
+          {
+            "caption": "After · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">29</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+          }
+        ]
+      },
+      {
+        "name": "Draw to end the turn",
+        "description": "Draw to end the turn.",
+        "kind": "intermediate",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Explorer 1",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 10
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Explorer 2",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 10
+            }
+          ],
+          "pot": 20,
+          "move_count": 1,
+          "seed": 11
+        },
+        "state": {
+          "deck": [
+            {
+              "c": "green",
+              "v": 3
+            },
+            {
+              "c": "yellow",
+              "v": 5
+            },
+            {
+              "c": "yellow",
+              "v": 2
+            },
+            {
+              "c": "blue",
+              "v": 10
+            },
+            {
+              "c": "yellow",
+              "v": 4
+            },
+            {
+              "c": "white",
+              "v": 3
+            },
+            {
+              "c": "white",
+              "v": 8
+            },
+            {
+              "c": "red",
+              "v": 4
+            },
+            {
+              "c": "red",
+              "v": 8
+            },
+            {
+              "c": "red",
+              "v": 3
+            },
+            {
+              "c": "white",
+              "v": 7
+            },
+            {
+              "c": "blue",
+              "v": 4
+            },
+            {
+              "c": "green",
+              "v": 2
+            },
+            {
+              "c": "red",
+              "v": 2
+            },
+            {
+              "c": "white",
+              "v": 9
+            },
+            {
+              "c": "green",
+              "v": 9
+            },
+            {
+              "c": "yellow",
+              "v": 8
+            },
+            {
+              "c": "white",
+              "v": 2
+            },
+            {
+              "c": "blue",
+              "v": 8
+            },
+            {
+              "c": "white",
+              "v": 6
+            },
+            {
+              "c": "red",
+              "v": 10
+            },
+            {
+              "c": "blue",
+              "v": 5
+            },
+            {
+              "c": "yellow",
+              "v": 7
+            },
+            {
+              "c": "white",
+              "v": 4
+            },
+            {
+              "c": "blue",
+              "v": 7
+            },
+            {
+              "c": "blue",
+              "v": 2
+            },
+            {
+              "c": "blue",
+              "v": 3
+            },
+            {
+              "c": "red",
+              "v": 9
+            },
+            {
+              "c": "red",
+              "v": 7
+            }
+          ],
+          "hands": [
+            [
+              {
+                "c": "green",
+                "v": 4
+              },
+              {
+                "c": "green",
+                "v": 5
+              },
+              {
+                "c": "green",
+                "v": 7
+              },
+              {
+                "c": "green",
+                "v": 8
+              },
+              {
+                "c": "green",
+                "v": 10
+              },
+              {
+                "c": "yellow",
+                "v": 9
+              },
+              {
+                "c": "white",
+                "v": 10
+              }
+            ],
+            [
+              {
+                "c": "red",
+                "v": 6
+              },
+              {
+                "c": "blue",
+                "v": 6
+              },
+              {
+                "c": "blue",
+                "v": 9
+              },
+              {
+                "c": "green",
+                "v": 6
+              },
+              {
+                "c": "yellow",
+                "v": 3
+              },
+              {
+                "c": "yellow",
+                "v": 6
+              },
+              {
+                "c": "yellow",
+                "v": 10
+              },
+              {
+                "c": "white",
+                "v": 5
+              }
+            ]
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "phase": "draw",
+          "current": 0,
+          "lastDiscard": null,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 played 5 red"
+          },
+          "turnNum": 0,
+          "scores": null,
+          "winner": null
+        },
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        },
+        "player_id": "u1",
+        "other_player_id": "u2",
+        "view_of_mover": {
+          "hand": [
+            {
+              "c": "green",
+              "v": 4
+            },
+            {
+              "c": "green",
+              "v": 5
+            },
+            {
+              "c": "green",
+              "v": 7
+            },
+            {
+              "c": "green",
+              "v": 8
+            },
+            {
+              "c": "green",
+              "v": 10
+            },
+            {
+              "c": "yellow",
+              "v": 9
+            },
+            {
+              "c": "white",
+              "v": 10
+            }
+          ],
+          "handCounts": [
+            7,
+            8
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "deckCount": 29,
+          "phase": "draw",
+          "current": 0,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 played 5 red"
+          },
+          "lastDiscard": null,
+          "scores": null,
+          "winner": null,
+          "myIndex": 0
+        },
+        "view_of_other": {
+          "hand": [
+            {
+              "c": "red",
+              "v": 6
+            },
+            {
+              "c": "blue",
+              "v": 6
+            },
+            {
+              "c": "blue",
+              "v": 9
+            },
+            {
+              "c": "green",
+              "v": 6
+            },
+            {
+              "c": "yellow",
+              "v": 3
+            },
+            {
+              "c": "yellow",
+              "v": 6
+            },
+            {
+              "c": "yellow",
+              "v": 10
+            },
+            {
+              "c": "white",
+              "v": 5
+            }
+          ],
+          "handCounts": [
+            7,
+            8
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "deckCount": 29,
+          "phase": "draw",
+          "current": 0,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 played 5 red"
+          },
+          "lastDiscard": null,
+          "scores": null,
+          "winner": null,
+          "myIndex": 1
+        },
+        "expected_view_of_mover": {
+          "hand": [
+            {
+              "c": "red",
+              "v": 7
+            },
+            {
+              "c": "green",
+              "v": 4
+            },
+            {
+              "c": "green",
+              "v": 5
+            },
+            {
+              "c": "green",
+              "v": 7
+            },
+            {
+              "c": "green",
+              "v": 8
+            },
+            {
+              "c": "green",
+              "v": 10
+            },
+            {
+              "c": "yellow",
+              "v": 9
+            },
+            {
+              "c": "white",
+              "v": 10
+            }
+          ],
+          "handCounts": [
+            8,
+            8
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "deckCount": 28,
+          "phase": "play",
+          "current": 1,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 drew from deck"
+          },
+          "lastDiscard": null,
+          "scores": null,
+          "winner": null,
+          "myIndex": 0
+        },
+        "expected_view_of_other": {
+          "hand": [
+            {
+              "c": "red",
+              "v": 6
+            },
+            {
+              "c": "blue",
+              "v": 6
+            },
+            {
+              "c": "blue",
+              "v": 9
+            },
+            {
+              "c": "green",
+              "v": 6
+            },
+            {
+              "c": "yellow",
+              "v": 3
+            },
+            {
+              "c": "yellow",
+              "v": 6
+            },
+            {
+              "c": "yellow",
+              "v": 10
+            },
+            {
+              "c": "white",
+              "v": 5
+            }
+          ],
+          "handCounts": [
+            8,
+            8
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "deckCount": 28,
+          "phase": "play",
+          "current": 1,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 drew from deck"
+          },
+          "lastDiscard": null,
+          "scores": null,
+          "winner": null,
+          "myIndex": 1
+        },
+        "expected_state": {
+          "deck": [
+            {
+              "c": "green",
+              "v": 3
+            },
+            {
+              "c": "yellow",
+              "v": 5
+            },
+            {
+              "c": "yellow",
+              "v": 2
+            },
+            {
+              "c": "blue",
+              "v": 10
+            },
+            {
+              "c": "yellow",
+              "v": 4
+            },
+            {
+              "c": "white",
+              "v": 3
+            },
+            {
+              "c": "white",
+              "v": 8
+            },
+            {
+              "c": "red",
+              "v": 4
+            },
+            {
+              "c": "red",
+              "v": 8
+            },
+            {
+              "c": "red",
+              "v": 3
+            },
+            {
+              "c": "white",
+              "v": 7
+            },
+            {
+              "c": "blue",
+              "v": 4
+            },
+            {
+              "c": "green",
+              "v": 2
+            },
+            {
+              "c": "red",
+              "v": 2
+            },
+            {
+              "c": "white",
+              "v": 9
+            },
+            {
+              "c": "green",
+              "v": 9
+            },
+            {
+              "c": "yellow",
+              "v": 8
+            },
+            {
+              "c": "white",
+              "v": 2
+            },
+            {
+              "c": "blue",
+              "v": 8
+            },
+            {
+              "c": "white",
+              "v": 6
+            },
+            {
+              "c": "red",
+              "v": 10
+            },
+            {
+              "c": "blue",
+              "v": 5
+            },
+            {
+              "c": "yellow",
+              "v": 7
+            },
+            {
+              "c": "white",
+              "v": 4
+            },
+            {
+              "c": "blue",
+              "v": 7
+            },
+            {
+              "c": "blue",
+              "v": 2
+            },
+            {
+              "c": "blue",
+              "v": 3
+            },
+            {
+              "c": "red",
+              "v": 9
+            }
+          ],
+          "hands": [
+            [
+              {
+                "c": "red",
+                "v": 7
+              },
+              {
+                "c": "green",
+                "v": 4
+              },
+              {
+                "c": "green",
+                "v": 5
+              },
+              {
+                "c": "green",
+                "v": 7
+              },
+              {
+                "c": "green",
+                "v": 8
+              },
+              {
+                "c": "green",
+                "v": 10
+              },
+              {
+                "c": "yellow",
+                "v": 9
+              },
+              {
+                "c": "white",
+                "v": 10
+              }
+            ],
+            [
+              {
+                "c": "red",
+                "v": 6
+              },
+              {
+                "c": "blue",
+                "v": 6
+              },
+              {
+                "c": "blue",
+                "v": 9
+              },
+              {
+                "c": "green",
+                "v": 6
+              },
+              {
+                "c": "yellow",
+                "v": 3
+              },
+              {
+                "c": "yellow",
+                "v": 6
+              },
+              {
+                "c": "yellow",
+                "v": 10
+              },
+              {
+                "c": "white",
+                "v": 5
+              }
+            ]
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "phase": "play",
+          "current": 1,
+          "lastDiscard": null,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 drew from deck"
+          },
+          "turnNum": 1,
+          "scores": null,
+          "winner": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "images": [
+          {
+            "caption": "Before · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">29</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+          },
+          {
+            "caption": "Before · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">29</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+          },
+          {
+            "caption": "After · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">28</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+          },
+          {
+            "caption": "After · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">28</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+          }
+        ]
+      },
+      {
+        "name": "The last deck card scores the expeditions",
+        "description": "The last deck card scores the expeditions.",
+        "kind": "terminal",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Explorer 1",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 10
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Explorer 2",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 10
+            }
+          ],
+          "pot": 20,
+          "move_count": 110,
+          "seed": 11
+        },
+        "state": {
+          "deck": [
+            {
+              "c": "red",
+              "v": 7
+            }
+          ],
+          "hands": [
+            [
+              {
+                "c": "green",
+                "v": 4
+              },
+              {
+                "c": "green",
+                "v": 5
+              },
+              {
+                "c": "green",
+                "v": 7
+              },
+              {
+                "c": "green",
+                "v": 8
+              },
+              {
+                "c": "green",
+                "v": 10
+              },
+              {
+                "c": "yellow",
+                "v": 9
+              },
+              {
+                "c": "white",
+                "v": 10
+              }
+            ],
+            [
+              {
+                "c": "red",
+                "v": 6
+              },
+              {
+                "c": "blue",
+                "v": 6
+              },
+              {
+                "c": "blue",
+                "v": 9
+              },
+              {
+                "c": "green",
+                "v": 6
+              },
+              {
+                "c": "yellow",
+                "v": 3
+              },
+              {
+                "c": "yellow",
+                "v": 6
+              },
+              {
+                "c": "yellow",
+                "v": 10
+              },
+              {
+                "c": "white",
+                "v": 5
+              }
+            ]
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "phase": "draw",
+          "current": 0,
+          "lastDiscard": null,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 played 5 red"
+          },
+          "turnNum": 0,
+          "scores": null,
+          "winner": null
+        },
+        "move": {
+          "kind": "draw",
+          "source": "deck"
+        },
+        "player_id": "u1",
+        "other_player_id": "u2",
+        "view_of_mover": {
+          "hand": [
+            {
+              "c": "green",
+              "v": 4
+            },
+            {
+              "c": "green",
+              "v": 5
+            },
+            {
+              "c": "green",
+              "v": 7
+            },
+            {
+              "c": "green",
+              "v": 8
+            },
+            {
+              "c": "green",
+              "v": 10
+            },
+            {
+              "c": "yellow",
+              "v": 9
+            },
+            {
+              "c": "white",
+              "v": 10
+            }
+          ],
+          "handCounts": [
+            7,
+            8
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "deckCount": 1,
+          "phase": "draw",
+          "current": 0,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 played 5 red"
+          },
+          "lastDiscard": null,
+          "scores": null,
+          "winner": null,
+          "myIndex": 0
+        },
+        "view_of_other": {
+          "hand": [
+            {
+              "c": "red",
+              "v": 6
+            },
+            {
+              "c": "blue",
+              "v": 6
+            },
+            {
+              "c": "blue",
+              "v": 9
+            },
+            {
+              "c": "green",
+              "v": 6
+            },
+            {
+              "c": "yellow",
+              "v": 3
+            },
+            {
+              "c": "yellow",
+              "v": 6
+            },
+            {
+              "c": "yellow",
+              "v": 10
+            },
+            {
+              "c": "white",
+              "v": 5
+            }
+          ],
+          "handCounts": [
+            7,
+            8
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "deckCount": 1,
+          "phase": "draw",
+          "current": 0,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 played 5 red"
+          },
+          "lastDiscard": null,
+          "scores": null,
+          "winner": null,
+          "myIndex": 1
+        },
+        "expected_view_of_mover": {
+          "hand": [
+            {
+              "c": "red",
+              "v": 7
+            },
+            {
+              "c": "green",
+              "v": 4
+            },
+            {
+              "c": "green",
+              "v": 5
+            },
+            {
+              "c": "green",
+              "v": 7
+            },
+            {
+              "c": "green",
+              "v": 8
+            },
+            {
+              "c": "green",
+              "v": 10
+            },
+            {
+              "c": "yellow",
+              "v": 9
+            },
+            {
+              "c": "white",
+              "v": 10
+            }
+          ],
+          "handCounts": [
+            8,
+            8
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "deckCount": 0,
+          "phase": "over",
+          "current": 0,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 drew from deck"
+          },
+          "lastDiscard": null,
+          "scores": [
+            -15,
+            0
+          ],
+          "winner": 1,
+          "myIndex": 0
+        },
+        "expected_view_of_other": {
+          "hand": [
+            {
+              "c": "red",
+              "v": 6
+            },
+            {
+              "c": "blue",
+              "v": 6
+            },
+            {
+              "c": "blue",
+              "v": 9
+            },
+            {
+              "c": "green",
+              "v": 6
+            },
+            {
+              "c": "yellow",
+              "v": 3
+            },
+            {
+              "c": "yellow",
+              "v": 6
+            },
+            {
+              "c": "yellow",
+              "v": 10
+            },
+            {
+              "c": "white",
+              "v": 5
+            }
+          ],
+          "handCounts": [
+            8,
+            8
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "deckCount": 0,
+          "phase": "over",
+          "current": 0,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 drew from deck"
+          },
+          "lastDiscard": null,
+          "scores": [
+            -15,
+            0
+          ],
+          "winner": 1,
+          "myIndex": 1
+        },
+        "expected_state": {
+          "deck": [],
+          "hands": [
+            [
+              {
+                "c": "red",
+                "v": 7
+              },
+              {
+                "c": "green",
+                "v": 4
+              },
+              {
+                "c": "green",
+                "v": 5
+              },
+              {
+                "c": "green",
+                "v": 7
+              },
+              {
+                "c": "green",
+                "v": 8
+              },
+              {
+                "c": "green",
+                "v": 10
+              },
+              {
+                "c": "yellow",
+                "v": 9
+              },
+              {
+                "c": "white",
+                "v": 10
+              }
+            ],
+            [
+              {
+                "c": "red",
+                "v": 6
+              },
+              {
+                "c": "blue",
+                "v": 6
+              },
+              {
+                "c": "blue",
+                "v": 9
+              },
+              {
+                "c": "green",
+                "v": 6
+              },
+              {
+                "c": "yellow",
+                "v": 3
+              },
+              {
+                "c": "yellow",
+                "v": 6
+              },
+              {
+                "c": "yellow",
+                "v": 10
+              },
+              {
+                "c": "white",
+                "v": 5
+              }
+            ]
+          ],
+          "exps": [
+            {
+              "red": [
+                {
+                  "c": "red",
+                  "v": 5
+                }
+              ],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            },
+            {
+              "red": [],
+              "blue": [],
+              "green": [],
+              "yellow": [],
+              "white": []
+            }
+          ],
+          "discards": {
+            "red": [],
+            "blue": [],
+            "green": [],
+            "yellow": [],
+            "white": []
+          },
+          "phase": "over",
+          "current": 0,
+          "lastDiscard": null,
+          "last": {
+            "p": 0,
+            "text": "Explorer 1 drew from deck"
+          },
+          "turnNum": 0,
+          "scores": [
+            -15,
+            0
+          ],
+          "winner": 1
+        },
+        "expected_turn": null,
+        "images": [
+          {
+            "caption": "Before · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">1</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+          },
+          {
+            "caption": "Before · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">1</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+          },
+          {
+            "caption": "After · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">0</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+          },
+          {
+            "caption": "After · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">0</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+          }
+        ],
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u2"
+          ]
+        },
+        "expected_payouts": {
+          "u2": 20
+        }
+      }
+    ]
+  },
+  "tutorial": {
+    "text": "This short Lost Cities edition has five colors and one expedition round. Play an ascending card into an expedition or discard it, then draw from the deck or a discard pile. You cannot draw the card you just discarded. Started expeditions cost 20 points. The deck running out or 128 turns ends the expedition. Equal scores draw.",
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>This short Lost Cities edition has five colors and one expedition round. Play an ascending card into an expedition or discard it, then draw from the deck or a discard pile. You cannot draw the card you just discarded. Started expeditions cost 20 points. The deck running out or 128 turns ends the expedition. Equal scores draw.</p>"
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><rect x=\"20\" y=\"40\" width=\"36\" height=\"65\" rx=\"5\" fill=\"#e9a395\"/><rect x=\"65\" y=\"40\" width=\"36\" height=\"65\" rx=\"5\" fill=\"#a9c6df\"/><rect x=\"110\" y=\"40\" width=\"36\" height=\"65\" rx=\"5\" fill=\"#a7cbb1\"/><rect x=\"155\" y=\"40\" width=\"36\" height=\"65\" rx=\"5\" fill=\"#ead082\"/><rect x=\"200\" y=\"40\" width=\"36\" height=\"65\" rx=\"5\" fill=\"#f3e6cc\"/><path d=\"M42 110 L128 28 216 108\" fill=\"none\" stroke=\"#eee2c0\" stroke-width=\"3\"/></svg>"
+    },
+    {
+      "caption": "After · mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">29</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+    },
+    {
+      "caption": "After · mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">28</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+    },
+    {
+      "caption": "After · mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#334d59\"/><text x=\"18\" y=\"28\" fill=\"#eed191\" font-size=\"13\">0</text><rect x=\"19\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"red\" fill-opacity=\".65\"/><text x=\"27\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"64\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"blue\" fill-opacity=\".65\"/><text x=\"72\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"109\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"green\" fill-opacity=\".65\"/><text x=\"117\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"154\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"yellow\" fill-opacity=\".65\"/><text x=\"162\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text><rect x=\"199\" y=\"52\" width=\"33\" height=\"60\" rx=\"5\" fill=\"white\" fill-opacity=\".65\"/><text x=\"207\" y=\"87\" fill=\"#172838\" font-size=\"15\">—</text></svg>"
+    }
+  ],
+  "server_code": "const game = {\n  COLORS: ['red','blue','green','yellow','white'],\n  newMatch(ctx) {\n    const n = ctx.players.length;\n    let deck = [];\n    this.COLORS.forEach(c => { for (let v = 2; v <= 10; v++) deck.push({c, v}); });\n    for (let i = deck.length - 1; i > 0; i--) {\n      const j = Math.floor(ctx.random() * (i + 1));\n      const t = deck[i]; deck[i] = deck[j]; deck[j] = t;\n    }\n    const hands = [], exps = [];\n    for (let p = 0; p < n; p++) {\n      const h = deck.splice(deck.length - 8, 8);\n      this._sort(h);\n      hands.push(h);\n      const e = {};\n      this.COLORS.forEach(c => e[c] = []);\n      exps.push(e);\n    }\n    const discards = {};\n    this.COLORS.forEach(c => discards[c] = []);\n    const state = { deck, hands, exps, discards, phase: 'play', current: 0, lastDiscard: null, last: null, turnNum: 0, scores: null, winner: null };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const idx = ctx.players.findIndex(p => p.id === playerId);\n    if (idx === -1) throw new InvalidMove('not seated');\n    if (state.phase === 'over') throw new InvalidMove('game over');\n    if (idx !== state.current) throw new InvalidMove('not your turn');\n    if (!move || typeof move !== 'object') throw new InvalidMove('bad move');\n    if (move.kind === 'play') {\n      if (state.phase !== 'play') throw new InvalidMove('must draw');\n      const hi = move.handIndex;\n      const hand = state.hands[idx];\n      if (!Number.isInteger(hi) || hi < 0 || hi >= hand.length) throw new InvalidMove('bad card');\n      const card = hand[hi];\n      if (move.color !== card.c) throw new InvalidMove('must match color');\n      state.lastDiscard = null;\n      if (move.dest === 'exp') {\n        const col = state.exps[idx][card.c];\n        if (col.length && !(card.v > col[col.length-1].v)) throw new InvalidMove('must be ascending');\n        hand.splice(hi, 1);\n        col.push(card);\n        state.last = { p: idx, text: ctx.players[idx].display_name + ' played ' + card.v + ' ' + card.c };\n      } else if (move.dest === 'discard') {\n        hand.splice(hi, 1);\n        state.discards[card.c].push(card);\n        state.lastDiscard = card.c;\n        state.last = { p: idx, text: ctx.players[idx].display_name + ' discarded ' + card.v + ' ' + card.c };\n      } else throw new InvalidMove('bad destination');\n      state.phase = 'draw';\n      return { state, turn: [playerId] };\n    }\n    if (move.kind === 'draw') {\n      if (state.phase !== 'draw') throw new InvalidMove('must play first');\n      const src = move.source;\n      if (src === 'deck') {\n        if (!state.deck.length) throw new InvalidMove('deck empty');\n        const c = state.deck.pop();\n        state.hands[idx].push(c);\n        this._sort(state.hands[idx]);\n        state.last = { p: idx, text: ctx.players[idx].display_name + ' drew from deck' };\n      } else if (this.COLORS.indexOf(src) !== -1) {\n        if (src === state.lastDiscard) throw new InvalidMove(\"choose another draw pile\");\n        const pile = state.discards[src];\n        if (!pile.length) throw new InvalidMove('pile empty');\n        const c = pile.pop();\n        state.hands[idx].push(c);\n        this._sort(state.hands[idx]);\n        state.last = { p: idx, text: ctx.players[idx].display_name + ' drew ' + c.v + ' ' + c.c + ' from discard' };\n      } else throw new InvalidMove('bad source');\n      if (state.deck.length === 0 || state.turnNum >= 127) {\n        const scores = this._scores(state);\n        const w = this._winner(scores);\n        state.scores = scores; state.winner = w; state.phase = 'over';\n        return { state, turn: null, payouts: this._payouts(ctx, scores, w) };\n      }\n      state.phase = 'play';\n      state.lastDiscard = null;\n      state.turnNum = (state.turnNum || 0) + 1;\n      const n = ctx.players.length;\n      state.current = (idx + 1) % n;\n      return { state, turn: [ctx.players[state.current].id] };\n    }\n    throw new InvalidMove('unknown move');\n  },\n  computerMove(state, playerId, ctx) {\n    const idx = ctx.players.findIndex(p => p.id === playerId);\n    if (state.phase === 'draw') {\n      let bestC = null, bestV = -1;\n      this.COLORS.forEach(c => {\n        const pile = state.discards[c];\n        if (pile && pile.length && c !== state.lastDiscard) {\n          const top = pile[pile.length-1];\n          const col = state.exps[idx][c];\n          const ok = !col.length || top.v > col[col.length-1].v;\n          if (ok && top.v >= 6 && top.v > bestV && state.turnNum % 3 !== 2) { bestV = top.v; bestC = c; }\n        }\n      });\n      if (bestC) return { kind: 'draw', source: bestC };\n      if (state.deck.length) return { kind: 'draw', source: 'deck' };\n      let bc = null, bv = -1;\n      this.COLORS.forEach(c => { const p = state.discards[c]; if (p && p.length && p[p.length-1].v > bv) { bv = p[p.length-1].v; bc = c; } });\n      return { kind: 'draw', source: bc };\n    }\n    const hand = state.hands[idx], exp = state.exps[idx];\n    let best = -1, bestV = -1;\n    for (let i = 0; i < hand.length; i++) {\n      const c = hand[i];\n      const col = exp[c.c];\n      if (col.length && c.v > col[col.length-1].v) { if (c.v > bestV) { bestV = c.v; best = i; } }\n    }\n    if (best >= 0) return { kind: 'play', handIndex: best, dest: 'exp', color: hand[best].c };\n    let start = -1, startV = -1;\n    for (let i = 0; i < hand.length; i++) {\n      const c = hand[i];\n      if (exp[c.c].length === 0 && c.v >= 7) { if (c.v > startV) { startV = c.v; start = i; } }\n    }\n    if (start >= 0) return { kind: 'play', handIndex: start, dest: 'exp', color: hand[start].c };\n    let di = 0;\n    for (let i = 1; i < hand.length; i++) if (hand[i].v < hand[di].v) di = i;\n    return { kind: 'play', handIndex: di, dest: 'discard', color: hand[di].c };\n  },\n  randomMove(state, playerId, ctx) {\n    const idx = ctx.players.findIndex(p => p.id === playerId);\n    if (state.phase === 'draw') {\n      const opts = [];\n      if (state.deck.length) opts.push('deck');\n      this.COLORS.forEach(c => { if (state.discards[c].length && c !== state.lastDiscard) opts.push(c); });\n      const s = opts[Math.floor(ctx.random() * opts.length)];\n      return { kind: 'draw', source: s };\n    }\n    const hand = state.hands[idx];\n    const hi = Math.floor(ctx.random() * hand.length);\n    const card = hand[hi];\n    const col = state.exps[idx][card.c];\n    const ok = !col.length || card.v > col[col.length-1].v;\n    if (ok && ctx.random() < 0.5) return { kind: 'play', handIndex: hi, dest: 'exp', color: card.c };\n    return { kind: 'play', handIndex: hi, dest: ok && ctx.random() < 0.5 ? 'exp' : 'discard', color: card.c };\n  },\n  viewFor(state, playerId, ctx) {\n    let myIdx = -1;\n    if (playerId !== null && playerId !== undefined) myIdx = ctx.players.findIndex(p => p.id === playerId);\n    if (myIdx < 0) myIdx = 0;\n    const handCounts = state.hands.map(h => h.length);\n    let hand = [];\n    const me = ctx.players.findIndex(p => p.id === playerId);\n    if (me >= 0 && state.hands[me]) hand = state.hands[me].map(c => ({ c: c.c, v: c.v }));\n    return {\n      hand, handCounts,\n      exps: JSON.parse(JSON.stringify(state.exps)),\n      discards: JSON.parse(JSON.stringify(state.discards)),\n      deckCount: state.deck.length,\n      phase: state.phase, current: state.current,\n      last: state.last, lastDiscard:state.lastDiscard, scores: state.scores, winner: state.winner,\n      myIndex: myIdx\n    };\n  },\n  _sort(h) {\n    const o = { red: 0, blue: 1, green: 2, yellow: 3, white: 4 };\n    h.sort((a, b) => (o[a.c] - o[b.c]) || (a.v - b.v));\n  },\n  _scores(state) {\n    return state.exps.map(exp => {\n      let t = 0;\n      this.COLORS.forEach(c => {\n        const a = exp[c];\n        if (a && a.length) { let s = 0; for (let k = 0; k < a.length; k++) s += a[k].v; t += s - 20; }\n      });\n      return t;\n    });\n  },\n  _winner(scores) {\n    return scores[0]===scores[1]?-1:scores[0]>scores[1]?0:1;\n  },\n  _payouts(ctx, scores, w) {\n    const pot = ctx.pot || 0;\n    const out = {};\n    const humans = ctx.players.filter(p => p.kind === 'human');\n    if (pot <= 0 || !humans.length) return out;\n    if(w===-1){\n      const share=Math.floor(pot/humans.length);\n      humans.forEach((player,i)=>out[player.id]=share+(i<pot%humans.length?1:0));\n      return out;\n    }\n    const wId = ctx.players[w] ? ctx.players[w].id : null;\n    const wIsHuman = humans.some(h => h.id === wId);\n    if (wIsHuman) { out[wId] = pot; return out; }\n    let bh = humans[0].id, bs = -Infinity;\n    humans.forEach(h => {\n      const i = ctx.players.findIndex(p => p.id === h.id);\n      if (scores[i] > bs) { bs = scores[i]; bh = h.id; }\n    });\n    out[bh] = pot;\n    return out;\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "es": {
+      "display_name": "Ciudades Perdidas",
+      "short_description": "Ciudades Perdidas",
+      "client_strings": {
+        "title": "Ciudades Perdidas",
+        "score": "Totales de expedición",
+        "play_phase": "Juega o descarta",
+        "draw_phase": "Roba otra carta",
+        "turn": "{name} · {phase}",
+        "waiting": "Esperando a {name}",
+        "play": "Jugar {card}",
+        "discard": "Descartar {card}",
+        "discards": "Pilas de descarte",
+        "hand": "Tu mano",
+        "draw_deck": "Robar del mazo",
+        "draw_discard": "Tomar {card}",
+        "deck_count": "Mazo · {n}",
+        "red": "Rojo",
+        "blue": "Azul",
+        "green": "Verde",
+        "yellow": "Amarillo",
+        "white": "Blanco",
+        "tie": "Puntuaciones iguales",
+        "wins": "Gana {name}"
+      }
+    },
+    "fr": {
+      "display_name": "Les Cités Perdues",
+      "short_description": "Les Cités Perdues",
+      "client_strings": {
+        "title": "Les Cités Perdues",
+        "score": "Totaux des expéditions",
+        "play_phase": "Jouez ou défaussez",
+        "draw_phase": "Piochez une carte",
+        "turn": "{name} · {phase}",
+        "waiting": "En attente de {name}",
+        "play": "Jouer {card}",
+        "discard": "Défausser {card}",
+        "discards": "Défausses",
+        "hand": "Votre main",
+        "draw_deck": "Piocher dans le paquet",
+        "draw_discard": "Prendre {card}",
+        "deck_count": "Pioche · {n}",
+        "red": "Rouge",
+        "blue": "Bleu",
+        "green": "Vert",
+        "yellow": "Jaune",
+        "white": "Blanc",
+        "tie": "Égalité",
+        "wins": "{name} gagne"
+      }
+    },
+    "de": {
+      "display_name": "Lost Cities",
+      "short_description": "Lost Cities",
+      "client_strings": {
+        "title": "Lost Cities",
+        "score": "Expeditionspunkte",
+        "play_phase": "Karte spielen oder abwerfen",
+        "draw_phase": "Karte ziehen",
+        "turn": "{name} · {phase}",
+        "waiting": "Warte auf {name}",
+        "play": "{card} spielen",
+        "discard": "{card} abwerfen",
+        "discards": "Ablagestapel",
+        "hand": "Deine Hand",
+        "draw_deck": "Vom Stapel ziehen",
+        "draw_discard": "{card} nehmen",
+        "deck_count": "Stapel · {n}",
+        "red": "Rot",
+        "blue": "Blau",
+        "green": "Grün",
+        "yellow": "Gelb",
+        "white": "Weiß",
+        "tie": "Gleichstand",
+        "wins": "{name} gewinnt"
+      }
+    },
+    "pt": {
+      "display_name": "Cidades Perdidas",
+      "short_description": "Cidades Perdidas",
+      "client_strings": {
+        "title": "Cidades Perdidas",
+        "score": "Totais das expedições",
+        "play_phase": "Jogue ou descarte",
+        "draw_phase": "Compre outra carta",
+        "turn": "{name} · {phase}",
+        "waiting": "Aguardando {name}",
+        "play": "Jogar {card}",
+        "discard": "Descartar {card}",
+        "discards": "Pilhas de descarte",
+        "hand": "Sua mão",
+        "draw_deck": "Comprar do baralho",
+        "draw_discard": "Pegar {card}",
+        "deck_count": "Baralho · {n}",
+        "red": "Vermelho",
+        "blue": "Azul",
+        "green": "Verde",
+        "yellow": "Amarelo",
+        "white": "Branco",
+        "tie": "Pontuação empatada",
+        "wins": "{name} vence"
+      }
+    },
+    "zh": {
+      "display_name": "失落的城市",
+      "short_description": "失落的城市",
+      "client_strings": {
+        "title": "失落的城市",
+        "score": "探险总分",
+        "play_phase": "出牌或弃牌",
+        "draw_phase": "摸一张牌",
+        "turn": "{name} · {phase}",
+        "waiting": "等待 {name}",
+        "play": "出牌 {card}",
+        "discard": "弃牌 {card}",
+        "discards": "弃牌堆",
+        "hand": "你的手牌",
+        "draw_deck": "从牌库摸牌",
+        "draw_discard": "拿取 {card}",
+        "deck_count": "牌库 · {n}",
+        "red": "红色",
+        "blue": "蓝色",
+        "green": "绿色",
+        "yellow": "黄色",
+        "white": "白色",
+        "tie": "同分",
+        "wins": "{name} 获胜"
+      }
+    },
+    "hi": {
+      "display_name": "लॉस्ट सिटीज़",
+      "short_description": "लॉस्ट सिटीज़",
+      "client_strings": {
+        "title": "लॉस्ट सिटीज़",
+        "score": "अभियान के अंक",
+        "play_phase": "खेलें या छोड़ें",
+        "draw_phase": "एक पत्ता लें",
+        "turn": "{name} · {phase}",
+        "waiting": "{name} की प्रतीक्षा",
+        "play": "{card} खेलें",
+        "discard": "{card} छोड़ें",
+        "discards": "त्याग के ढेर",
+        "hand": "आपके पत्ते",
+        "draw_deck": "गड्डी से लें",
+        "draw_discard": "{card} लें",
+        "deck_count": "गड्डी · {n}",
+        "red": "लाल",
+        "blue": "नीला",
+        "green": "हरा",
+        "yellow": "पीला",
+        "white": "सफ़ेद",
+        "tie": "समान अंक",
+        "wins": "{name} जीते"
+      }
+    },
+    "ar": {
+      "display_name": "المدن المفقودة",
+      "short_description": "المدن المفقودة",
+      "client_strings": {
+        "title": "المدن المفقودة",
+        "score": "إجمالي البعثات",
+        "play_phase": "العب أو استبعد ورقة",
+        "draw_phase": "اسحب ورقة بديلة",
+        "turn": "{name} · {phase}",
+        "waiting": "بانتظار {name}",
+        "play": "العب {card}",
+        "discard": "استبعد {card}",
+        "discards": "أكوام المستبعدات",
+        "hand": "يدك",
+        "draw_deck": "اسحب من الرزمة",
+        "draw_discard": "خذ {card}",
+        "deck_count": "الرزمة · {n}",
+        "red": "أحمر",
+        "blue": "أزرق",
+        "green": "أخضر",
+        "yellow": "أصفر",
+        "white": "أبيض",
+        "tie": "تعادل النقاط",
+        "wins": "فاز {name}"
+      }
+    }
+  },
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 680,
+      "height": 799
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 680,
+        "height": 799,
+        "color": "#394750",
+        "line_color": "#394750"
+      },
+      {
+        "id": "table",
+        "kind": "zone",
+        "x": 10,
+        "y": 138,
+        "width": 660,
+        "height": 399,
+        "color": "#566777",
+        "line_color": "#9b8d72"
+      }
+    ],
+    "piece_types": {
+      "yellow": {
+        "shape": "rect",
+        "width": 53,
+        "height": 62,
+        "color": "#f4d689",
+        "font_size": 25,
+        "text_color": "#2c3544"
+      },
+      "white": {
+        "shape": "rect",
+        "width": 53,
+        "height": 62,
+        "color": "#e4ded0",
+        "font_size": 25,
+        "text_color": "#2c3544"
+      },
+      "red": {
+        "shape": "rect",
+        "width": 53,
+        "height": 62,
+        "color": "#eea89b",
+        "font_size": 25,
+        "text_color": "#2c3544"
+      },
+      "green": {
+        "shape": "rect",
+        "width": 53,
+        "height": 62,
+        "color": "#a2cdb1",
+        "font_size": 25,
+        "text_color": "#2c3544"
+      },
+      "blue": {
+        "shape": "rect",
+        "width": 53,
+        "height": 62,
+        "color": "#a8cbe3",
+        "font_size": 25,
+        "text_color": "#2c3544"
+      },
+      "pane_yellow": {
+        "shape": "rect",
+        "width": 122,
+        "height": 77,
+        "color": "#f4d689",
+        "font_size": 16,
+        "text_color": "#2c3544"
+      },
+      "pane_white": {
+        "shape": "rect",
+        "width": 122,
+        "height": 77,
+        "color": "#e4ded0",
+        "font_size": 16,
+        "text_color": "#2c3544"
+      },
+      "pane_red": {
+        "shape": "rect",
+        "width": 122,
+        "height": 77,
+        "color": "#eea89b",
+        "font_size": 16,
+        "text_color": "#2c3544"
+      },
+      "pane_green": {
+        "shape": "rect",
+        "width": 122,
+        "height": 77,
+        "color": "#a2cdb1",
+        "font_size": 16,
+        "text_color": "#2c3544"
+      },
+      "pane_blue": {
+        "shape": "rect",
+        "width": 122,
+        "height": 77,
+        "color": "#a8cbe3",
+        "font_size": 16,
+        "text_color": "#2c3544"
+      },
+      "dark_card": {
+        "shape": "rect",
+        "width": 53,
+        "height": 62,
+        "color": "#f9eed8",
+        "font_size": 24,
+        "text_color": "#2c3544"
+      },
+      "red_card": {
+        "shape": "rect",
+        "width": 53,
+        "height": 62,
+        "color": "#f9eed8",
+        "font_size": 24,
+        "text_color": "#a64758"
+      },
+      "available": {
+        "shape": "rect",
+        "width": 59,
+        "height": 68,
+        "color": "#91d4b7",
+        "font_size": 18,
+        "text_color": "#2c3544"
+      },
+      "selected": {
+        "shape": "rect",
+        "width": 63,
+        "height": 72,
+        "color": "#f5d080",
+        "font_size": 18,
+        "text_color": "#2c3544"
+      },
+      "empty_card": {
+        "shape": "rect",
+        "width": 53,
+        "height": 62,
+        "color": "#789088",
+        "font_size": 22,
+        "text_color": "#f4e3c4"
+      }
+    },
+    "strings": {
+      "title": "Lost Cities",
+      "score": "Expedition totals",
+      "play_phase": "Play or discard a card",
+      "draw_phase": "Draw a replacement",
+      "turn": "{name} · {phase}",
+      "waiting": "Waiting for {name}",
+      "play": "Play {card}",
+      "discard": "Discard {card}",
+      "discards": "Discard piles",
+      "hand": "Your hand",
+      "draw_deck": "Draw from deck",
+      "draw_discard": "Take {card}",
+      "deck_count": "Deck · {n}",
+      "red": "Red",
+      "blue": "Blue",
+      "green": "Green",
+      "yellow": "Yellow",
+      "white": "White",
+      "tie": "Equally scored",
+      "wins": "{name} wins"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"lost_cities_single_round\"};\nconst WORDS = {\"title\": \"Lost Cities\", \"score\": \"Expedition totals\", \"play_phase\": \"Play or discard a card\", \"draw_phase\": \"Draw a replacement\", \"turn\": \"{name} · {phase}\", \"waiting\": \"Waiting for {name}\", \"play\": \"Play {card}\", \"discard\": \"Discard {card}\", \"discards\": \"Discard piles\", \"hand\": \"Your hand\", \"draw_deck\": \"Draw from deck\", \"draw_discard\": \"Take {card}\", \"deck_count\": \"Deck · {n}\", \"red\": \"Red\", \"blue\": \"Blue\", \"green\": \"Green\", \"yellow\": \"Yellow\", \"white\": \"White\", \"tie\": \"Equally scored\", \"wins\": \"{name} wins\"};\n\nconst ROUTES=['yellow','white','red','green','blue'];\nconst OLD_ROUTES=['red','blue','green','yellow','white'];\nconst SUITS=['♣','♦','♥','♠'];\nconst SUIT_NAMES=['clubs','diamonds','hearts','spades'];\nconst RANKS={11:'J',12:'Q',13:'K',14:'A'};\nconst cardRank=n=>RANKS[n]??n;\n\nfunction renderExpedition(ctx) {\n  const {v,state,t,label,piece,card,button,target,names,active,actor,tap,local}=ctx;\n  const full=BOARD.kind==='lost_cities';\n  const phase=v.phase;\n  const order=full?ROUTES:OLD_ROUTES;\n  const byID=value=>full?{suit:Math.floor(value/12),rank:value%12<3?0:value%12-1}:value;\n  const identity=(row,i)=>full?row[i]:row[order[i]];\n  const face=value=>{const n=byID(value).rank;return n===0?'×':String(n);};\n  const color=value=>order[byID(value).suit];\n  const hand=full?v.hand:v.hand.map(c=>({suit:order.indexOf(c.c),rank:c.v}));\n  const mine=actor??state.my_player_index??0;\n  const top=(route)=>route?.at(-1);\n  const board=full?v.routes:v.exps;\n  const discard=order.map((_,i)=>full?v.discardTops[i]<0?null:v.discardTops[i]:\n    v.discards[order[i]].length?byID({suit:i,rank:v.discards[order[i]].at(-1).v}):null);\n  const pick=/^exp_hand_(\\d+)$/.exec(tap);\n  if(pick&&active&&phase==='play'&&hand[+pick[1]]!=null){\n    local.picked=local.picked===+pick[1]?null:+pick[1];\n    local.operation=null;\n  }\n  if(tap==='exp_clear'){local.picked=null;local.operation=null;}\n  const selected=hand[local.picked];\n  const suit=selected==null?-1:byID(selected).suit;\n  const canPlay=selected!=null&&(full?v.playable.includes(selected):\n    byID(selected).rank>(top(identity(board[mine],suit))?.v??0));\n  if(phase==='play'&&selected!=null){\n    if(tap==='exp_play'&&canPlay)local.operation='play';\n    if(tap==='exp_discard')local.operation='discard';\n  }\n  const styled=(id,v,x,y,aria,move)=>card(id,face(v),x,y,color(v),aria,move);\n  const scores=full?v.scores:v.scores??v.exps.map(exp=>Object.values(exp).reduce((n,r)=>\n    n+(r.length?r.reduce((a,c)=>a+c.v,0)-20:0),0));\n  label('score',t('score')+' · '+scores.join(' / '),24,99,19);\n  if(full)label('round',t('round',{n:v.round,round:v.round}),490,101,18);\n  const info=(player,i)=>{\n    const set=identity(board[player],i);\n    const ranks=set.map(value=>full?face(value):value.v).join(' ');\n    const points=full?v.routeScores[player][i]:set.length?set.reduce((s,c)=>s+c.v,0)-20:0;\n    return {ranks,points};\n  };\n  const changed=m=>{\n    if(!full)return m===-1?{kind:'draw',source:'deck'}:{kind:'draw',source:order[m]};\n    if(phase==='draw')return {type:'draw',pile:m};\n    return {type:'turn',operation:local.operation,card:selected,pile:m};\n  };\n  const drawing=active&&(phase==='draw'||full&&local.operation);\n  const canDraw=(i)=>drawing&&(full?\n    phase==='draw'?v.drawPiles.includes(i):i===-1||discard[i]!=null&&(local.operation!=='discard'||i!==suit):\n    i===-1?v.deckCount>0:discard[i]!=null&&v.lastDiscard!==order[i]);\n  for(const [player,name] of names.entries()){\n    const y=player===0?144:421;\n    label('name_'+player,name,25,y,21,player===mine?'#f8d993':'#fff0d8');\n    for(let i=0;i<5;i++){\n      const x=72+i*134,{ranks,points}=info(player,i);\n      piece('column_'+player+'_'+i,'pane_'+order[i],x,y+68);\n      label('path_'+player+'_'+i,ranks||'—',x-49,y+46,14,'#273b42');\n      label('points_'+player+'_'+i,String(points),x-8,y+81,17,'#273b42');\n    }\n  }\n  label('discard_row',t('discards'),25,270,18);\n  for(let i=0;i<5;i++){\n    const x=72+i*134, name=t(order[i]).split('·')[0].trim();\n    label('color_'+i,name,x-43,307,15);\n    const move=canDraw(i)?changed(i):null;\n    const display=discard[i];\n    const caption=t('draw_discard',{color:name,card:display!=null?name+' '+face(display):name});\n    if(display!=null)styled('exp_draw_'+i,display,x,362,caption,move);\n    else piece('empty_'+i,'empty_card',x,362,'◇');\n    if(display!=null&&move)target('exp_draw_'+i,x,362,61,68,caption,move);\n  }\n  if(hand.length)label('hand',t('hand'),25,555,20);\n  hand.forEach((value,i)=>{\n    const x=58+i*80,y=623;\n    if(local.picked===i)piece('hand_selected_'+i,'selected',x,y);\n    styled('exp_hand_'+i,value,x,y);\n    if(active&&phase==='play')target('exp_hand_'+i,x,y,61,68,t(color(value))+' '+face(value));\n  });\n  const count=full?v.drawCount:v.deckCount;\n  if(count!=null)label('stock',t(full?'draw_count':'deck_count',{count,n:count}),25,686,17);\n  else if(full)label('stock',t('draw_hidden'),25,686,17);\n  if(full)v.ledger.forEach(([a,b],i)=>label('ledger_'+i,t('round_score',{round:i+1,a,b}),343,685+i*25,16));\n  if(canDraw(-1))button('exp_draw_deck',t('draw_deck'),changed(-1));\n  if(!active)return;\n  if(full&&(phase==='start'||phase==='count')){\n    v.actions.forEach((move,i)=>{\n      const caption=move.type==='starter'?t('starts',{name:names[move.seat]}):t(move.accept?'count_accept':'count_decline');\n      button('exp_prompt_'+i,caption,move);\n    });\n  }\n  if(full&&phase==='play'&&v.canCount)button('exp_count',t('count_request'),{type:'count_request'});\n  if(phase==='play'&&selected!=null){\n    const draft=(dest)=>full?null:{kind:'play',handIndex:local.picked,dest,color:order[suit]};\n    if(canPlay)button('exp_play',t('play',{card:face(selected)}),draft('exp'));\n    button('exp_discard',t('discard',{card:face(selected)}),draft('discard'));\n    button('exp_clear','×');\n  }\n  if(full&&local.operation){\n    const text=t(local.operation==='play'?'play':'discard',{card:face(selected)});\n    label('draft',text+'  →  '+t('draw_phase'),24,760,17,'#f2d98e');\n  }\n}\n\nfunction renderCinch(ctx) {\n  const {v,t,label,card,button,target,names,active,tap,local}=ctx;\n  const display=value=>cardRank(value%13+2)+SUITS[Math.floor(value/13)];\n  const isRed=value=>[1,2].includes(Math.floor(value/13));\n  const show=(id,val,x,y,selected=false,touch=false)=>{\n    card(id,display(val),x,y,isRed(val)?'red_card':'dark_card',null,null,selected);\n    if(touch)target(id,x,y,61,68,display(val));\n  };\n  const playing=v.phase==='play', filling=v.phase==='fill';\n  const hit=/^cinch_(top|pick|bury)_(\\d+)$/.exec(tap);\n  if(active&&hit){\n    const value=+hit[2];\n    if(hit[1]==='top'&&v.legalTops.includes(value)){\n      local.top=value;\n      local.cards=[];\n    }else if(hit[1]==='pick'&&v.dealerPool.includes(value)){\n      if(local.cards.includes(value))local.cards=local.cards.filter(c=>c!==value);\n      else if(local.cards.length<v.dealerCount)local.cards=[...local.cards,value];\n    }else if(hit[1]==='bury'&&v.burialCandidates.includes(value)&&value!==local.top){\n      if(local.cards.includes(value))local.cards=local.cards.filter(c=>c!==value);\n      else if(local.cards.length<v.burialCount)local.cards=[...local.cards,value];\n    }\n  }\n  if(tap==='cinch_clear'){local.top=null;local.cards=[];}\n  const suit=v.trump>=0?t(SUIT_NAMES[v.trump]):'';\n  const header=t('deal',{n:v.deal,deal:v.deal,number:v.deal});\n  label('round',header+'  ·  '+t('tricks',{count:v.tricks,n:v.tricks}),24,98,20);\n  label('bid',v.bid?t('contract',{leader:names[v.bidder],name:names[v.bidder],bid:v.bid,trump:suit}):t('no_contract'),24,129,18);\n  for(const [i,name] of names.entries()){\n    const x=24+165*i;\n    label('player_'+i,name,x,190,18,i===v.active?'#ffe099':'#fff0d8');\n    label('total_'+i,(i%2?'● ':'◆ ')+v.scores[i%2]+'  ·  '+v.handCounts[i],x,221,16);\n  }\n  const table=v.table.length?v.table:v.lastTrick;\n  if(table.length){\n    label('table',v.table.length?t('played'):t('last_trick'),24,274,20);\n    table.forEach((play,i)=>{\n      show('played_'+i,play.top,66+i*164,351);\n      if(play.buried.length)label('bury_count_'+i,play.buried.map(display).join(' '),25+i*164,389,14);\n    });\n  }\n  if(filling&&active)label('fill',t('select_fill',{count:v.dealerCount,n:v.dealerCount}),24,446,19);\n  if(playing&&active&&v.burialCount)label('fill',\n    t(local.top==null?'select_top':'select_buried',{count:v.burialCount}),24,446,19);\n  const pool=filling&&active?v.dealerPool:v.hand;\n  if(pool.length)label('hand',t('your_hand'),24,481,21);\n  pool.forEach((value,i)=>{\n    const x=49+i%9*72,y=553+Math.floor(i/9)*82;\n    if(filling&&active)show('cinch_pick_'+value,value,x,y,local.cards.includes(value));\n    else {\n      const canBury=active&&playing&&local.top!=null&&value!==local.top&&v.burialCandidates.includes(value);\n      const canTop=active&&playing&&v.legalTops.includes(value)&&local.top==null;\n      show('cinch_card_'+value,value,x,y,local.top===value||local.cards.includes(value));\n      if(canTop)target('cinch_top_'+value,x,y,61,68,display(value),v.burialCount?null:{type:'play',top:value,buried:[]});\n      if(canBury)target('cinch_bury_'+value,x,y,61,68,display(value));\n    }\n    if(filling&&active)target('cinch_pick_'+value,x,y,61,68,display(value));\n  });\n  if(!active)return;\n  if(filling&&local.cards.length===v.dealerCount)button('cinch_confirm',t('confirm'),{type:'take',cards:local.cards});\n  if(playing&&local.top!=null&&local.cards.length===v.burialCount){\n    button('cinch_confirm',t('confirm'),{type:'play',top:local.top,buried:local.cards});\n  }\n  if(local.cards.length||local.top!=null)button('cinch_clear','×');\n  if(!playing&&!filling)for(const move of v.actions){\n    if(move.type==='pass')button('pass',t('pass'),move);\n    if(move.type==='bid')button('bid_'+move.value,t('bid',{n:move.value,bid:move.value,value:move.value}),move);\n    if(move.type==='trump')button('trump_'+move.suit,t('choose_trump',{suit:t(SUIT_NAMES[move.suit])}),move);\n  }\n}\n\nconst gameUI={\n  reduce(message,previous){\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view,actor=state.acting_for_player_index,turn=state.turn_of_player_indices?.[0];\n    const active=state.status==='ongoing'&&!state.replay&&actor!=null&&actor===turn;\n    const tap=event?.type==='tap'?event.id:'';\n    const strings={...WORDS,...state.strings};\n    const t=(key,args={})=>(strings[key]??key).replace(/\\{(\\w+)\\}/g,(_,name)=>args[name]??'');\n    const names=state.players.map(p=>Array.from(p.name).slice(0,14).join(''));\n    const key=state.move_count+':'+actor;\n    const local=previous?.key===key?{...previous}:{key,picked:null,operation:null,top:null,cards:[]};\n    const scene={pieces:[],labels:[],controls:[],targets:[]},choices=new Map();\n    const label=(id,text,x,y,font_size=18,color='#fff0d8')=>scene.labels.push({id,text,x,y,font_size,color});\n    const piece=(id,type,x,y,text)=>scene.pieces.push({id,type,text,board:'main',position:{x,y},actions:[]});\n    const card=(id,text,x,y,type,aria,move,selected=false)=>{\n      if(selected||move)piece('glow_'+id,selected?'selected':'available',x,y);\n      piece('card_'+id,type,x,y,text);\n    };\n    const target=(id,x,y,width,height,aria_label,move)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#00000000',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      if(move)choices.set(id,move);\n    };\n    const button=(id,label,move)=>{\n      scene.controls.push({id,label,kind:'button'});\n      if(move)choices.set(id,move);\n    };\n    const cinch=BOARD.kind==='cinch';\n    const name=names[turn];\n    const phase=t(v.phase+'_phase');\n    const wins=cinch?t('wins',{team:names.filter((_,i)=>i%2===v.winner).join(' · ')}):\n      v.winner>=0?t('wins',{name:names[v.winner]}):t('tie');\n    const status=state.status==='over'?wins:active?t(cinch?'active':'turn',{name,phase}):t('waiting',{name});\n    label('title',t('title'),24,13,35);\n    label('status',status,24,62,20,'#f1d498');\n    (cinch?renderCinch:renderExpedition)({v,state,t,actor,active,tap,local,names,scene,label,piece,card,target,button});\n    const move=active?choices.get(tap):null;\n    return {scene,local_state:local,...(move?{make_move:move}:{})};\n  },\n};\n"
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-lost_cities_single_round"
+}
