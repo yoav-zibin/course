@@ -131,7 +131,7 @@ match winner.
 | Aggravation | 6 | `51ac3ade-c79d-4e17-a57e-1d087c50453f` |
 | Chickenfoot | 5 | `bd04e481-919c-4a25-8f17-81921e5d5fbf` |
 | Chickenfoot | 6 | `bd04e481-919c-4a25-8f17-81921e5d5fbf` |
-| Machi Koro | 7 | `6c4e11ef-4ada-4fd4-b611-41b4441b6242` |
+| Machi Koro | 7, 8 | `6c4e11ef-4ada-4fd4-b611-41b4441b6242` |
 | Dominion: Intrigue | 3, 4 | `da81c5be-d96a-45f4-9d0c-565ea248db9b` |
 | Kismet | 6 | `75023fd2-244e-4386-bab7-ed69a743e660` |
 | Memory pairs | 4 | `5cb0e5e5-6583-404f-b5e4-a0c70d396873` |
@@ -326,6 +326,14 @@ For Court Piece v5, extract the server and UI JavaScript and UI instructions
 as plain text. Serialize the named presentation fields, existing unit-test
 examples, and seven authored translations as sorted JSON. For v6, extract
 only the UI JavaScript.
+For Machi Koro v8, start with the published v8 authoring package. Extract
+the server and UI JavaScript, rules and UI instructions as plain text.
+Serialize the named presentation fields, unit tests and seven authored
+translations as sorted JSON. The repair publishes as v9. The
+[original rulebook](https://www.buffalolib.org/sites/default/files/gaming-unplugged/inst/Machi%20Koro%20Instructions.pdf)
+specifies separate starting cards, reverse-order restaurant payments, and
+one copy of each major establishment per city. This version uses a fixed
+market with Stadium as its sole major establishment and a 120-turn cap.
 For Texas 42 v5, extract the server and UI JavaScript, description, rules, and
 UI instructions as plain text. Serialize the named presentation fields, unit
 tests, and seven authored translations as sorted JSON.
