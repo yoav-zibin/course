@@ -35,6 +35,8 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   const title=page.getByRole('heading',{name:game.name,exact:true});
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
   await expect(group).toHaveCount(1);await expect(group.getByRole('button')).toHaveCount(8);
+  await expect(group.getByTestId('history-status')).toHaveCSS('overflow-wrap','anywhere');
+  expect(await group.evaluate(node=>node.getBoundingClientRect().right)).toBeLessThanOrEqual(await page.evaluate(()=>document.documentElement.clientWidth));
   await expect(page.getByText('Your turn',{exact:true})).toHaveCount(0);
   await expect(page.getByText('Game in progress',{exact:true})).toHaveCount(0);
   await expect(menu).toHaveAccessibleName('Match menu');await expect(menu).toHaveAttribute('aria-expanded','false');
@@ -48,6 +50,7 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   await rememberBoard(page);const matchUrl=page.url();
   await menu.focus();await page.keyboard.press('Enter');
   await expect(menu).toHaveAttribute('aria-expanded','true');await expect(matchMenu(page)).toBeVisible();
+  await expect(matchMenu(page).getByTestId('portal-dialog-scroll')).toHaveCSS('scrollbar-gutter','stable');
   await expect(title).toBeVisible();await expect(matchMenu(page).getByTestId('portal-header')).toBeVisible();
   await assertBoardUnchanged(page);
   await expect(matchMenu(page).getByTestId('match-details').getByText(owner.display_name,{exact:true})).toBeVisible();

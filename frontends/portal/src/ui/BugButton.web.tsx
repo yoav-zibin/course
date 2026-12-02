@@ -16,7 +16,7 @@ export function BugButton({onMenuPress,menuExpanded=false,history,matchStatus,fo
   const [host,setHost]=useState<HTMLDivElement|null>(null);
   const [modalOpen,setModalOpen]=useState(false);
   const insets=useSafeAreaInsets(),saved=useBugPosition();
-  const viewport=()=>({width:window.visualViewport?.width??window.innerWidth,height:window.visualViewport?.height??window.innerHeight,
+  const viewport=()=>({width:Math.min(window.visualViewport?.width??window.innerWidth,document.documentElement.clientWidth||window.innerWidth),height:window.visualViewport?.height??window.innerHeight,
     x:window.visualViewport?.offsetLeft??0,y:window.visualViewport?.offsetTop??0});
   const [screen,setScreen]=useState(viewport);
   const grouped=Boolean(onToggleFocus),docked=grouped&&!focused;
@@ -124,6 +124,6 @@ export function BugButton({onMenuPress,menuExpanded=false,history,matchStatus,fo
     {docked&&onMenuPress&&<button type="button" data-testid="match-menu-button" aria-label={copyText('Match menu')} title={copyText('Match menu')} aria-expanded={menuExpanded} {...pointerHandlers(onMenuPress)} style={buttonStyle}><MenuGlyph/></button>}
     {buttons.map(control=><button key={control.id} type="button" data-testid={control.id} aria-label={control.label} title={control.label} disabled={control.disabled}
       {...pointerHandlers(()=>{recordDiagnosticEvent('press',{label:control.label});control.onPress();},control.disabled)} style={{...buttonStyle,opacity:control.disabled?.35:1,cursor:control.disabled?'default':'grab'}}><HistoryGlyph kind={control.kind}/></button>)}
-    {docked&&matchStatus&&<span data-testid="history-status" aria-live="polite" title={matchStatus} dir="auto" style={{flex:1,alignSelf:'center',minWidth:0,marginInline:6,fontSize:13,lineHeight:'16px',textAlign:'right',color:'#d7e0ed',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',overflow:'hidden'}}>{matchStatus}</span>}
+    {docked&&matchStatus&&<span data-testid="history-status" aria-live="polite" title={matchStatus} dir="auto" style={{flex:1,alignSelf:'center',minWidth:0,marginInline:6,fontSize:13,lineHeight:'16px',textAlign:'right',color:'#d7e0ed',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',overflow:'hidden',overflowWrap:'anywhere'}}>{matchStatus}</span>}
   </div>,host):null;
 }
