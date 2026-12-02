@@ -800,6 +800,7 @@ export class PortalStore {
         if (!isValidDownloadedGame(previous,id,version ?? previous?.version)) throw error;
         game = await this.cached(path);guard();
       }
+      if (version === undefined && game?.deleted === true) throw new ApiError(404, 'Game not found');
       if (!game?.declarative_ui) throw new Error('This game uses an earlier renderer. Its saved data is preserved in the archive.');
       if (!isValidDownloadedGame(game,id,version ?? game.version)) throw new Error('The downloaded game package is incomplete or has the wrong version.');
     }

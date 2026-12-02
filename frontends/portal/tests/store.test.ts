@@ -857,6 +857,28 @@ test('an unavailable game link returns to the catalog after detaching an old mat
     assert.equal(snapshot.selectedMatch, null); assert.equal(snapshot.game, null); assert.equal(snapshot.selectedGameId, null); assert.equal(snapshot.history, null); assert.equal((await new AccountRepository('https://local.test').read('visitor')).selectedId, null);
   } finally { restore(); }
 });
+test('a deleted game cannot open from the catalog, but its pinned match still opens', async () => {
+  browserStorage(true);
+  const fixture = JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json', import.meta.url), 'utf8'));
+  const game = {...fixture, id: 'deleted-game', version: 1, deleted: true};
+  const match = {id: 'historical-match', game_id: game.id, game_version: game.version,
+    players: [], status: 'over', state: {}, turn_of_player_indices: null, move_count: 1};
+  const restore = mockedFetch(url => {
+    if (url.pathname === '/matches/historical-match') return match;
+    if (['/games/deleted-game', '/games/deleted-game/versions/1'].includes(url.pathname)) return game;
+  });
+  try {
+    const store = new PortalStore(testRuntime());
+    await store.bootstrap('https://local.test');
+    await store.actions.selectGame(game.id);
+    assert.equal(store.getSnapshot().game, null);
+    assert.match(store.getSnapshot().error ?? '', /This game is unavailable/);
+    await assert.rejects(store.actions.startPractice(game.id), /Game not found/);
+    await store.actions.selectMatch(match.id);
+    assert.equal(store.getSnapshot().selectedMatch!.id, match.id);
+    assert.equal(store.getSnapshot().game!.version, 1);
+  } finally {restore();}
+});
 test('a missing version of a remembered match cannot block cold-start readiness', async () => {
   browserStorage();
   const base = 'https://local.test', repository = new AccountRepository(base);
