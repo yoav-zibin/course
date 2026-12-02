@@ -1,0 +1,3863 @@
+{
+  "name": "Blackjack Table",
+  "description": "1-3 player Blackjack vs dealer: bets, split/double, 3:2 blackjack, fresh deck each round, 10 rounds.",
+  "language": "en",
+  "allowed_player_counts": [
+    1,
+    2,
+    3
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": false,
+  "alternative_names": [],
+  "rules": "Choose one or six decks and wager virtual chips on each round. Use hit, stand, double or split when eligible. The dealer draws below 17. Play up to ten rounds. In solo, finish above 1,000 chips to win. At a multiplayer table the highest balance wins.",
+  "ui_instructions": "Choose one or six decks and wager virtual chips on each round. Use hit, stand, double or split when eligible. The dealer draws below 17. Play up to ten rounds. In solo, finish above 1,000 chips to win. At a multiplayer table the highest balance wins.",
+  "unit_tests": {
+    "state_schema": {
+      "type": "object",
+      "required": [
+        "phase",
+        "customNames",
+        "six",
+        "chips",
+        "round",
+        "dealer",
+        "hands",
+        "curP",
+        "curH",
+        "results",
+        "pendingBets",
+        "needBet",
+        "winners",
+        "freshMsg",
+        "deck"
+      ],
+      "properties": {
+        "phase": {
+          "enum": [
+            "setup",
+            "betting",
+            "play",
+            "roundOver",
+            "gameOver"
+          ]
+        },
+        "customNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 12
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "six": {
+          "type": "boolean"
+        },
+        "chips": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "dealer": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "r",
+              "s"
+            ],
+            "properties": {
+              "r": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 13
+              },
+              "s": {
+                "enum": [
+                  "C",
+                  "D",
+                  "H",
+                  "S"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 25
+        },
+        "hands": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "cards",
+                "bet",
+                "stood",
+                "done"
+              ],
+              "properties": {
+                "cards": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "r",
+                      "s"
+                    ],
+                    "properties": {
+                      "r": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 13
+                      },
+                      "s": {
+                        "enum": [
+                          "C",
+                          "D",
+                          "H",
+                          "S"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "minItems": 2,
+                  "maxItems": 24
+                },
+                "bet": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "stood": {
+                  "type": "boolean"
+                },
+                "done": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 4
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "curP": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "curH": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "pendingBets": {
+          "type": "object",
+          "maxProperties": 3,
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "needBet": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "winners": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "minItems": 0,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "freshMsg": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "deck": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "r",
+              "s"
+            ],
+            "properties": {
+              "r": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 13
+              },
+              "s": {
+                "enum": [
+                  "C",
+                  "D",
+                  "H",
+                  "S"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 312
+        }
+      },
+      "additionalProperties": false
+    },
+    "view_schema": {
+      "type": "object",
+      "required": [
+        "phase",
+        "customNames",
+        "six",
+        "chips",
+        "round",
+        "dealer",
+        "hands",
+        "curP",
+        "curH",
+        "results",
+        "pendingBets",
+        "needBet",
+        "winners",
+        "freshMsg",
+        "holeHidden",
+        "deckCount"
+      ],
+      "properties": {
+        "phase": {
+          "enum": [
+            "setup",
+            "betting",
+            "play",
+            "roundOver",
+            "gameOver"
+          ]
+        },
+        "customNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 12
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "six": {
+          "type": "boolean"
+        },
+        "chips": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "dealer": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "r",
+              "s"
+            ],
+            "properties": {
+              "r": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 13
+              },
+              "s": {
+                "enum": [
+                  "C",
+                  "D",
+                  "H",
+                  "S"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 25
+        },
+        "hands": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "cards",
+                "bet",
+                "stood",
+                "done"
+              ],
+              "properties": {
+                "cards": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "r",
+                      "s"
+                    ],
+                    "properties": {
+                      "r": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 13
+                      },
+                      "s": {
+                        "enum": [
+                          "C",
+                          "D",
+                          "H",
+                          "S"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "minItems": 2,
+                  "maxItems": 24
+                },
+                "bet": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "stood": {
+                  "type": "boolean"
+                },
+                "done": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 4
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "curP": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "curH": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "pendingBets": {
+          "type": "object",
+          "maxProperties": 3,
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "needBet": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "winners": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "minItems": 0,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "freshMsg": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "holeHidden": {
+          "type": "boolean"
+        },
+        "deckCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 312
+        }
+      },
+      "additionalProperties": false
+    },
+    "move_schema": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "start"
+            },
+            "names": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 12
+              },
+              "minItems": 0,
+              "maxItems": 3
+            },
+            "six": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "amount"
+          ],
+          "properties": {
+            "kind": {
+              "const": "bet"
+            },
+            "amount": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 160000000
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "hit",
+                "stand",
+                "split",
+                "double",
+                "next"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "cases": [
+      {
+        "name": "Open a one-deck table",
+        "description": "Open a one-deck table.",
+        "kind": "initial",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Player 1",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 10
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Player 2",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 10
+            }
+          ],
+          "pot": 20,
+          "move_count": 0,
+          "seed": 23
+        },
+        "state": {
+          "phase": "setup",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1000,
+            1000
+          ],
+          "round": 1,
+          "dealer": [],
+          "hands": [
+            [],
+            []
+          ],
+          "deck": [],
+          "curP": 0,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {},
+          "needBet": [
+            true,
+            true
+          ],
+          "winners": null,
+          "freshMsg": ""
+        },
+        "move": {
+          "kind": "start",
+          "six": false,
+          "names": []
+        },
+        "player_id": "u1",
+        "other_player_id": "u2",
+        "expected_state": {
+          "phase": "betting",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1000,
+            1000
+          ],
+          "round": 1,
+          "dealer": [],
+          "hands": [
+            [],
+            []
+          ],
+          "deck": [
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 10,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "C"
+            },
+            {
+              "r": 9,
+              "s": "H"
+            },
+            {
+              "r": 13,
+              "s": "C"
+            },
+            {
+              "r": 3,
+              "s": "C"
+            },
+            {
+              "r": 2,
+              "s": "H"
+            },
+            {
+              "r": 7,
+              "s": "S"
+            },
+            {
+              "r": 8,
+              "s": "H"
+            },
+            {
+              "r": 8,
+              "s": "S"
+            },
+            {
+              "r": 3,
+              "s": "H"
+            },
+            {
+              "r": 3,
+              "s": "S"
+            },
+            {
+              "r": 1,
+              "s": "S"
+            },
+            {
+              "r": 6,
+              "s": "D"
+            },
+            {
+              "r": 1,
+              "s": "D"
+            },
+            {
+              "r": 10,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "D"
+            },
+            {
+              "r": 4,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "C"
+            },
+            {
+              "r": 2,
+              "s": "S"
+            },
+            {
+              "r": 5,
+              "s": "S"
+            },
+            {
+              "r": 13,
+              "s": "S"
+            },
+            {
+              "r": 7,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "H"
+            },
+            {
+              "r": 13,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "C"
+            },
+            {
+              "r": 12,
+              "s": "H"
+            },
+            {
+              "r": 9,
+              "s": "D"
+            },
+            {
+              "r": 9,
+              "s": "S"
+            },
+            {
+              "r": 2,
+              "s": "C"
+            },
+            {
+              "r": 1,
+              "s": "H"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "S"
+            },
+            {
+              "r": 13,
+              "s": "H"
+            },
+            {
+              "r": 12,
+              "s": "S"
+            },
+            {
+              "r": 9,
+              "s": "C"
+            },
+            {
+              "r": 4,
+              "s": "H"
+            },
+            {
+              "r": 1,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "H"
+            },
+            {
+              "r": 4,
+              "s": "S"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            },
+            {
+              "r": 3,
+              "s": "D"
+            },
+            {
+              "r": 2,
+              "s": "D"
+            },
+            {
+              "r": 6,
+              "s": "H"
+            },
+            {
+              "r": 4,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "C"
+            }
+          ],
+          "curP": 0,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {},
+          "needBet": [
+            true,
+            true
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!"
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "view_of_mover": {
+          "phase": "setup",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1000,
+            1000
+          ],
+          "round": 1,
+          "dealer": [],
+          "holeHidden": false,
+          "hands": [
+            [],
+            []
+          ],
+          "curP": 0,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {},
+          "needBet": [
+            true,
+            true
+          ],
+          "winners": null,
+          "freshMsg": "",
+          "deckCount": 0
+        },
+        "view_of_other": {
+          "phase": "setup",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1000,
+            1000
+          ],
+          "round": 1,
+          "dealer": [],
+          "holeHidden": false,
+          "hands": [
+            [],
+            []
+          ],
+          "curP": 0,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {},
+          "needBet": [
+            true,
+            true
+          ],
+          "winners": null,
+          "freshMsg": "",
+          "deckCount": 0
+        },
+        "expected_view_of_mover": {
+          "phase": "betting",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1000,
+            1000
+          ],
+          "round": 1,
+          "dealer": [],
+          "holeHidden": false,
+          "hands": [
+            [],
+            []
+          ],
+          "curP": 0,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {},
+          "needBet": [
+            true,
+            true
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!",
+          "deckCount": 52
+        },
+        "expected_view_of_other": {
+          "phase": "betting",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1000,
+            1000
+          ],
+          "round": 1,
+          "dealer": [],
+          "holeHidden": false,
+          "hands": [
+            [],
+            []
+          ],
+          "curP": 0,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {},
+          "needBet": [
+            true,
+            true
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!",
+          "deckCount": 52
+        },
+        "images": [
+          {
+            "caption": "Before · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">1000 / 1000</text></svg>"
+          },
+          {
+            "caption": "Before · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">1000 / 1000</text></svg>"
+          },
+          {
+            "caption": "After · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">1000 / 1000</text></svg>"
+          },
+          {
+            "caption": "After · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">1000 / 1000</text></svg>"
+          }
+        ]
+      },
+      {
+        "name": "The final wager deals both players and hides the dealer hole card",
+        "description": "The final wager deals both players and hides the dealer hole card.",
+        "kind": "intermediate",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Player 1",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 10
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Player 2",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 10
+            }
+          ],
+          "pot": 20,
+          "move_count": 2,
+          "seed": 23
+        },
+        "state": {
+          "phase": "betting",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            975,
+            1000
+          ],
+          "round": 1,
+          "dealer": [],
+          "hands": [
+            [],
+            []
+          ],
+          "deck": [
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 10,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "C"
+            },
+            {
+              "r": 9,
+              "s": "H"
+            },
+            {
+              "r": 13,
+              "s": "C"
+            },
+            {
+              "r": 3,
+              "s": "C"
+            },
+            {
+              "r": 2,
+              "s": "H"
+            },
+            {
+              "r": 7,
+              "s": "S"
+            },
+            {
+              "r": 8,
+              "s": "H"
+            },
+            {
+              "r": 8,
+              "s": "S"
+            },
+            {
+              "r": 3,
+              "s": "H"
+            },
+            {
+              "r": 3,
+              "s": "S"
+            },
+            {
+              "r": 1,
+              "s": "S"
+            },
+            {
+              "r": 6,
+              "s": "D"
+            },
+            {
+              "r": 1,
+              "s": "D"
+            },
+            {
+              "r": 10,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "D"
+            },
+            {
+              "r": 4,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "C"
+            },
+            {
+              "r": 2,
+              "s": "S"
+            },
+            {
+              "r": 5,
+              "s": "S"
+            },
+            {
+              "r": 13,
+              "s": "S"
+            },
+            {
+              "r": 7,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "H"
+            },
+            {
+              "r": 13,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "C"
+            },
+            {
+              "r": 12,
+              "s": "H"
+            },
+            {
+              "r": 9,
+              "s": "D"
+            },
+            {
+              "r": 9,
+              "s": "S"
+            },
+            {
+              "r": 2,
+              "s": "C"
+            },
+            {
+              "r": 1,
+              "s": "H"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "S"
+            },
+            {
+              "r": 13,
+              "s": "H"
+            },
+            {
+              "r": 12,
+              "s": "S"
+            },
+            {
+              "r": 9,
+              "s": "C"
+            },
+            {
+              "r": 4,
+              "s": "H"
+            },
+            {
+              "r": 1,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "H"
+            },
+            {
+              "r": 4,
+              "s": "S"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            },
+            {
+              "r": 3,
+              "s": "D"
+            },
+            {
+              "r": 2,
+              "s": "D"
+            },
+            {
+              "r": 6,
+              "s": "H"
+            },
+            {
+              "r": 4,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "C"
+            }
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {
+            "0": 25
+          },
+          "needBet": [
+            false,
+            true
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!"
+        },
+        "move": {
+          "kind": "bet",
+          "amount": 50
+        },
+        "player_id": "u2",
+        "other_player_id": "u1",
+        "expected_state": {
+          "phase": "play",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            975,
+            950
+          ],
+          "round": 1,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            }
+          ],
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": false,
+                "done": false
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": false,
+                "done": false
+              }
+            ]
+          ],
+          "deck": [
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 10,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "C"
+            },
+            {
+              "r": 9,
+              "s": "H"
+            },
+            {
+              "r": 13,
+              "s": "C"
+            },
+            {
+              "r": 3,
+              "s": "C"
+            },
+            {
+              "r": 2,
+              "s": "H"
+            },
+            {
+              "r": 7,
+              "s": "S"
+            },
+            {
+              "r": 8,
+              "s": "H"
+            },
+            {
+              "r": 8,
+              "s": "S"
+            },
+            {
+              "r": 3,
+              "s": "H"
+            },
+            {
+              "r": 3,
+              "s": "S"
+            },
+            {
+              "r": 1,
+              "s": "S"
+            },
+            {
+              "r": 6,
+              "s": "D"
+            },
+            {
+              "r": 1,
+              "s": "D"
+            },
+            {
+              "r": 10,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "D"
+            },
+            {
+              "r": 4,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "C"
+            },
+            {
+              "r": 2,
+              "s": "S"
+            },
+            {
+              "r": 5,
+              "s": "S"
+            },
+            {
+              "r": 13,
+              "s": "S"
+            },
+            {
+              "r": 7,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "H"
+            },
+            {
+              "r": 13,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "C"
+            },
+            {
+              "r": 12,
+              "s": "H"
+            },
+            {
+              "r": 9,
+              "s": "D"
+            },
+            {
+              "r": 9,
+              "s": "S"
+            },
+            {
+              "r": 2,
+              "s": "C"
+            },
+            {
+              "r": 1,
+              "s": "H"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "S"
+            },
+            {
+              "r": 13,
+              "s": "H"
+            },
+            {
+              "r": 12,
+              "s": "S"
+            },
+            {
+              "r": 9,
+              "s": "C"
+            },
+            {
+              "r": 4,
+              "s": "H"
+            },
+            {
+              "r": 1,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "H"
+            },
+            {
+              "r": 4,
+              "s": "S"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ],
+          "curP": 0,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!"
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "view_of_mover": {
+          "phase": "betting",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            975,
+            1000
+          ],
+          "round": 1,
+          "dealer": [],
+          "holeHidden": false,
+          "hands": [
+            [],
+            []
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {
+            "0": 25
+          },
+          "needBet": [
+            false,
+            true
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!",
+          "deckCount": 52
+        },
+        "view_of_other": {
+          "phase": "betting",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            975,
+            1000
+          ],
+          "round": 1,
+          "dealer": [],
+          "holeHidden": false,
+          "hands": [
+            [],
+            []
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {
+            "0": 25
+          },
+          "needBet": [
+            false,
+            true
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!",
+          "deckCount": 52
+        },
+        "expected_view_of_mover": {
+          "phase": "play",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            975,
+            950
+          ],
+          "round": 1,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            }
+          ],
+          "holeHidden": true,
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": false,
+                "done": false
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": false,
+                "done": false
+              }
+            ]
+          ],
+          "curP": 0,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!",
+          "deckCount": 46
+        },
+        "expected_view_of_other": {
+          "phase": "play",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            975,
+            950
+          ],
+          "round": 1,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            }
+          ],
+          "holeHidden": true,
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": false,
+                "done": false
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": false,
+                "done": false
+              }
+            ]
+          ],
+          "curP": 0,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!",
+          "deckCount": 46
+        },
+        "images": [
+          {
+            "caption": "Before · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">975 / 1000</text></svg>"
+          },
+          {
+            "caption": "Before · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">975 / 1000</text></svg>"
+          },
+          {
+            "caption": "After · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">975 / 950</text><rect x=\"22\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"26\" y=\"81\" font-size=\"12\" fill=\"#29394a\">3D</text></svg>"
+          },
+          {
+            "caption": "After · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">975 / 950</text><rect x=\"22\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"26\" y=\"81\" font-size=\"12\" fill=\"#29394a\">3D</text></svg>"
+          }
+        ]
+      },
+      {
+        "name": "Stand to resolve a hand",
+        "description": "Stand to resolve a hand.",
+        "kind": "intermediate",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Player 1",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 10
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Player 2",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 10
+            }
+          ],
+          "pot": 20,
+          "move_count": 3,
+          "seed": 23
+        },
+        "state": {
+          "phase": "play",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            975,
+            950
+          ],
+          "round": 1,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            }
+          ],
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": true,
+                "done": true
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": false,
+                "done": false
+              }
+            ]
+          ],
+          "deck": [
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 10,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "C"
+            },
+            {
+              "r": 9,
+              "s": "H"
+            },
+            {
+              "r": 13,
+              "s": "C"
+            },
+            {
+              "r": 3,
+              "s": "C"
+            },
+            {
+              "r": 2,
+              "s": "H"
+            },
+            {
+              "r": 7,
+              "s": "S"
+            },
+            {
+              "r": 8,
+              "s": "H"
+            },
+            {
+              "r": 8,
+              "s": "S"
+            },
+            {
+              "r": 3,
+              "s": "H"
+            },
+            {
+              "r": 3,
+              "s": "S"
+            },
+            {
+              "r": 1,
+              "s": "S"
+            },
+            {
+              "r": 6,
+              "s": "D"
+            },
+            {
+              "r": 1,
+              "s": "D"
+            },
+            {
+              "r": 10,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "D"
+            },
+            {
+              "r": 4,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "C"
+            },
+            {
+              "r": 2,
+              "s": "S"
+            },
+            {
+              "r": 5,
+              "s": "S"
+            },
+            {
+              "r": 13,
+              "s": "S"
+            },
+            {
+              "r": 7,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "H"
+            },
+            {
+              "r": 13,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "C"
+            },
+            {
+              "r": 12,
+              "s": "H"
+            },
+            {
+              "r": 9,
+              "s": "D"
+            },
+            {
+              "r": 9,
+              "s": "S"
+            },
+            {
+              "r": 2,
+              "s": "C"
+            },
+            {
+              "r": 1,
+              "s": "H"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "S"
+            },
+            {
+              "r": 13,
+              "s": "H"
+            },
+            {
+              "r": 12,
+              "s": "S"
+            },
+            {
+              "r": 9,
+              "s": "C"
+            },
+            {
+              "r": 4,
+              "s": "H"
+            },
+            {
+              "r": 1,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "H"
+            },
+            {
+              "r": 4,
+              "s": "S"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!"
+        },
+        "move": {
+          "kind": "stand"
+        },
+        "player_id": "u2",
+        "other_player_id": "u1",
+        "expected_state": {
+          "phase": "roundOver",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1025,
+            1050
+          ],
+          "round": 1,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ],
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": true,
+                "done": true
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": true,
+                "done": true
+              }
+            ]
+          ],
+          "deck": [
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 10,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "C"
+            },
+            {
+              "r": 9,
+              "s": "H"
+            },
+            {
+              "r": 13,
+              "s": "C"
+            },
+            {
+              "r": 3,
+              "s": "C"
+            },
+            {
+              "r": 2,
+              "s": "H"
+            },
+            {
+              "r": 7,
+              "s": "S"
+            },
+            {
+              "r": 8,
+              "s": "H"
+            },
+            {
+              "r": 8,
+              "s": "S"
+            },
+            {
+              "r": 3,
+              "s": "H"
+            },
+            {
+              "r": 3,
+              "s": "S"
+            },
+            {
+              "r": 1,
+              "s": "S"
+            },
+            {
+              "r": 6,
+              "s": "D"
+            },
+            {
+              "r": 1,
+              "s": "D"
+            },
+            {
+              "r": 10,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "D"
+            },
+            {
+              "r": 4,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "C"
+            },
+            {
+              "r": 2,
+              "s": "S"
+            },
+            {
+              "r": 5,
+              "s": "S"
+            },
+            {
+              "r": 13,
+              "s": "S"
+            },
+            {
+              "r": 7,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "H"
+            },
+            {
+              "r": 13,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "C"
+            },
+            {
+              "r": 12,
+              "s": "H"
+            },
+            {
+              "r": 9,
+              "s": "D"
+            },
+            {
+              "r": 9,
+              "s": "S"
+            },
+            {
+              "r": 2,
+              "s": "C"
+            },
+            {
+              "r": 1,
+              "s": "H"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "S"
+            },
+            {
+              "r": 13,
+              "s": "H"
+            },
+            {
+              "r": 12,
+              "s": "S"
+            },
+            {
+              "r": 9,
+              "s": "C"
+            },
+            {
+              "r": 4,
+              "s": "H"
+            },
+            {
+              "r": 1,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "H"
+            },
+            {
+              "r": 4,
+              "s": "S"
+            }
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "Dealer bust Win +25",
+            "Dealer bust Win +50"
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!"
+        },
+        "expected_turn": [
+          "u1",
+          "u2"
+        ],
+        "view_of_mover": {
+          "phase": "play",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            975,
+            950
+          ],
+          "round": 1,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            }
+          ],
+          "holeHidden": true,
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": true,
+                "done": true
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": false,
+                "done": false
+              }
+            ]
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!",
+          "deckCount": 46
+        },
+        "view_of_other": {
+          "phase": "play",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            975,
+            950
+          ],
+          "round": 1,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            }
+          ],
+          "holeHidden": true,
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": true,
+                "done": true
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": false,
+                "done": false
+              }
+            ]
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "",
+            ""
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!",
+          "deckCount": 46
+        },
+        "expected_view_of_mover": {
+          "phase": "roundOver",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1025,
+            1050
+          ],
+          "round": 1,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ],
+          "holeHidden": false,
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": true,
+                "done": true
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": true,
+                "done": true
+              }
+            ]
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "Dealer bust Win +25",
+            "Dealer bust Win +50"
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!",
+          "deckCount": 45
+        },
+        "expected_view_of_other": {
+          "phase": "roundOver",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1025,
+            1050
+          ],
+          "round": 1,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ],
+          "holeHidden": false,
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": true,
+                "done": true
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": true,
+                "done": true
+              }
+            ]
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "Dealer bust Win +25",
+            "Dealer bust Win +50"
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!",
+          "deckCount": 45
+        },
+        "images": [
+          {
+            "caption": "Before · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">975 / 950</text><rect x=\"22\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"26\" y=\"81\" font-size=\"12\" fill=\"#29394a\">3D</text></svg>"
+          },
+          {
+            "caption": "Before · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">975 / 950</text><rect x=\"22\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"26\" y=\"81\" font-size=\"12\" fill=\"#29394a\">3D</text></svg>"
+          },
+          {
+            "caption": "After · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">1025 / 1050</text><rect x=\"22\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"26\" y=\"81\" font-size=\"12\" fill=\"#29394a\">3D</text><rect x=\"57\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"61\" y=\"81\" font-size=\"12\" fill=\"#29394a\">11C</text><rect x=\"92\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"96\" y=\"81\" font-size=\"12\" fill=\"#29394a\">11D</text></svg>"
+          },
+          {
+            "caption": "After · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">1025 / 1050</text><rect x=\"22\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"26\" y=\"81\" font-size=\"12\" fill=\"#29394a\">3D</text><rect x=\"57\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"61\" y=\"81\" font-size=\"12\" fill=\"#29394a\">11C</text><rect x=\"92\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"96\" y=\"81\" font-size=\"12\" fill=\"#29394a\">11D</text></svg>"
+          }
+        ]
+      },
+      {
+        "name": "The tenth round selects the highest balance",
+        "description": "The tenth round selects the highest balance.",
+        "kind": "terminal",
+        "ctx": {
+          "players": [
+            {
+              "id": "u1",
+              "kind": "human",
+              "display_name": "Player 1",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 10
+            },
+            {
+              "id": "u2",
+              "kind": "human",
+              "display_name": "Player 2",
+              "picture_url": "",
+              "active": true,
+              "max_loss": 10
+            }
+          ],
+          "pot": 20,
+          "move_count": 52,
+          "seed": 23
+        },
+        "state": {
+          "phase": "roundOver",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1125,
+            948
+          ],
+          "round": 10,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ],
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": true,
+                "done": true
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": true,
+                "done": true
+              }
+            ]
+          ],
+          "deck": [
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 10,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "C"
+            },
+            {
+              "r": 9,
+              "s": "H"
+            },
+            {
+              "r": 13,
+              "s": "C"
+            },
+            {
+              "r": 3,
+              "s": "C"
+            },
+            {
+              "r": 2,
+              "s": "H"
+            },
+            {
+              "r": 7,
+              "s": "S"
+            },
+            {
+              "r": 8,
+              "s": "H"
+            },
+            {
+              "r": 8,
+              "s": "S"
+            },
+            {
+              "r": 3,
+              "s": "H"
+            },
+            {
+              "r": 3,
+              "s": "S"
+            },
+            {
+              "r": 1,
+              "s": "S"
+            },
+            {
+              "r": 6,
+              "s": "D"
+            },
+            {
+              "r": 1,
+              "s": "D"
+            },
+            {
+              "r": 10,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "D"
+            },
+            {
+              "r": 4,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "C"
+            },
+            {
+              "r": 2,
+              "s": "S"
+            },
+            {
+              "r": 5,
+              "s": "S"
+            },
+            {
+              "r": 13,
+              "s": "S"
+            },
+            {
+              "r": 7,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "H"
+            },
+            {
+              "r": 13,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "C"
+            },
+            {
+              "r": 12,
+              "s": "H"
+            },
+            {
+              "r": 9,
+              "s": "D"
+            },
+            {
+              "r": 9,
+              "s": "S"
+            },
+            {
+              "r": 2,
+              "s": "C"
+            },
+            {
+              "r": 1,
+              "s": "H"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "S"
+            },
+            {
+              "r": 13,
+              "s": "H"
+            },
+            {
+              "r": 12,
+              "s": "S"
+            },
+            {
+              "r": 9,
+              "s": "C"
+            },
+            {
+              "r": 4,
+              "s": "H"
+            },
+            {
+              "r": 1,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "H"
+            },
+            {
+              "r": 4,
+              "s": "S"
+            }
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "Dealer bust Win +25",
+            "Dealer bust Win +50"
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!"
+        },
+        "move": {
+          "kind": "next"
+        },
+        "player_id": "u1",
+        "other_player_id": "u2",
+        "expected_state": {
+          "phase": "gameOver",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1125,
+            948
+          ],
+          "round": 10,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ],
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": true,
+                "done": true
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": true,
+                "done": true
+              }
+            ]
+          ],
+          "deck": [
+            {
+              "r": 8,
+              "s": "C"
+            },
+            {
+              "r": 10,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "S"
+            },
+            {
+              "r": 10,
+              "s": "C"
+            },
+            {
+              "r": 9,
+              "s": "H"
+            },
+            {
+              "r": 13,
+              "s": "C"
+            },
+            {
+              "r": 3,
+              "s": "C"
+            },
+            {
+              "r": 2,
+              "s": "H"
+            },
+            {
+              "r": 7,
+              "s": "S"
+            },
+            {
+              "r": 8,
+              "s": "H"
+            },
+            {
+              "r": 8,
+              "s": "S"
+            },
+            {
+              "r": 3,
+              "s": "H"
+            },
+            {
+              "r": 3,
+              "s": "S"
+            },
+            {
+              "r": 1,
+              "s": "S"
+            },
+            {
+              "r": 6,
+              "s": "D"
+            },
+            {
+              "r": 1,
+              "s": "D"
+            },
+            {
+              "r": 10,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "D"
+            },
+            {
+              "r": 4,
+              "s": "D"
+            },
+            {
+              "r": 8,
+              "s": "D"
+            },
+            {
+              "r": 12,
+              "s": "C"
+            },
+            {
+              "r": 2,
+              "s": "S"
+            },
+            {
+              "r": 5,
+              "s": "S"
+            },
+            {
+              "r": 13,
+              "s": "S"
+            },
+            {
+              "r": 7,
+              "s": "H"
+            },
+            {
+              "r": 6,
+              "s": "C"
+            },
+            {
+              "r": 5,
+              "s": "H"
+            },
+            {
+              "r": 13,
+              "s": "D"
+            },
+            {
+              "r": 7,
+              "s": "C"
+            },
+            {
+              "r": 12,
+              "s": "H"
+            },
+            {
+              "r": 9,
+              "s": "D"
+            },
+            {
+              "r": 9,
+              "s": "S"
+            },
+            {
+              "r": 2,
+              "s": "C"
+            },
+            {
+              "r": 1,
+              "s": "H"
+            },
+            {
+              "r": 5,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "S"
+            },
+            {
+              "r": 13,
+              "s": "H"
+            },
+            {
+              "r": 12,
+              "s": "S"
+            },
+            {
+              "r": 9,
+              "s": "C"
+            },
+            {
+              "r": 4,
+              "s": "H"
+            },
+            {
+              "r": 1,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "H"
+            },
+            {
+              "r": 4,
+              "s": "S"
+            }
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "Dealer bust Win +25",
+            "Dealer bust Win +50"
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": [
+            0
+          ],
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!"
+        },
+        "expected_turn": null,
+        "view_of_mover": {
+          "phase": "roundOver",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1125,
+            948
+          ],
+          "round": 10,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ],
+          "holeHidden": false,
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": true,
+                "done": true
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": true,
+                "done": true
+              }
+            ]
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "Dealer bust Win +25",
+            "Dealer bust Win +50"
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!",
+          "deckCount": 45
+        },
+        "view_of_other": {
+          "phase": "roundOver",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1125,
+            948
+          ],
+          "round": 10,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ],
+          "holeHidden": false,
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": true,
+                "done": true
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": true,
+                "done": true
+              }
+            ]
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "Dealer bust Win +25",
+            "Dealer bust Win +50"
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": null,
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!",
+          "deckCount": 45
+        },
+        "expected_view_of_mover": {
+          "phase": "gameOver",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1125,
+            948
+          ],
+          "round": 10,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ],
+          "holeHidden": false,
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": true,
+                "done": true
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": true,
+                "done": true
+              }
+            ]
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "Dealer bust Win +25",
+            "Dealer bust Win +50"
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": [
+            0
+          ],
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!",
+          "deckCount": 45
+        },
+        "expected_view_of_other": {
+          "phase": "gameOver",
+          "customNames": [
+            "",
+            ""
+          ],
+          "six": false,
+          "chips": [
+            1125,
+            948
+          ],
+          "round": 10,
+          "dealer": [
+            {
+              "r": 3,
+              "s": "D"
+            },
+            {
+              "r": 11,
+              "s": "C"
+            },
+            {
+              "r": 11,
+              "s": "D"
+            }
+          ],
+          "holeHidden": false,
+          "hands": [
+            [
+              {
+                "cards": [
+                  {
+                    "r": 5,
+                    "s": "C"
+                  },
+                  {
+                    "r": 4,
+                    "s": "C"
+                  }
+                ],
+                "bet": 25,
+                "stood": true,
+                "done": true
+              }
+            ],
+            [
+              {
+                "cards": [
+                  {
+                    "r": 6,
+                    "s": "H"
+                  },
+                  {
+                    "r": 2,
+                    "s": "D"
+                  }
+                ],
+                "bet": 50,
+                "stood": true,
+                "done": true
+              }
+            ]
+          ],
+          "curP": 1,
+          "curH": 0,
+          "results": [
+            "Dealer bust Win +25",
+            "Dealer bust Win +50"
+          ],
+          "pendingBets": {
+            "0": 25,
+            "1": 50
+          },
+          "needBet": [
+            false,
+            false
+          ],
+          "winners": [
+            0
+          ],
+          "freshMsg": "Fresh 52-card deck shuffled for Round 1!",
+          "deckCount": 45
+        },
+        "images": [
+          {
+            "caption": "Before · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">1125 / 948</text><rect x=\"22\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"26\" y=\"81\" font-size=\"12\" fill=\"#29394a\">3D</text><rect x=\"57\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"61\" y=\"81\" font-size=\"12\" fill=\"#29394a\">11C</text><rect x=\"92\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"96\" y=\"81\" font-size=\"12\" fill=\"#29394a\">11D</text></svg>"
+          },
+          {
+            "caption": "Before · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">1125 / 948</text><rect x=\"22\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"26\" y=\"81\" font-size=\"12\" fill=\"#29394a\">3D</text><rect x=\"57\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"61\" y=\"81\" font-size=\"12\" fill=\"#29394a\">11C</text><rect x=\"92\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"96\" y=\"81\" font-size=\"12\" fill=\"#29394a\">11D</text></svg>"
+          },
+          {
+            "caption": "After · mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">1125 / 948</text><rect x=\"22\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"26\" y=\"81\" font-size=\"12\" fill=\"#29394a\">3D</text><rect x=\"57\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"61\" y=\"81\" font-size=\"12\" fill=\"#29394a\">11C</text><rect x=\"92\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"96\" y=\"81\" font-size=\"12\" fill=\"#29394a\">11D</text></svg>"
+          },
+          {
+            "caption": "After · other player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">1125 / 948</text><rect x=\"22\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"26\" y=\"81\" font-size=\"12\" fill=\"#29394a\">3D</text><rect x=\"57\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"61\" y=\"81\" font-size=\"12\" fill=\"#29394a\">11C</text><rect x=\"92\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"96\" y=\"81\" font-size=\"12\" fill=\"#29394a\">11D</text></svg>"
+          }
+        ],
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        },
+        "expected_payouts": {
+          "u1": 10,
+          "u2": 10
+        }
+      }
+    ]
+  },
+  "tutorial": {
+    "text": "Choose one or six decks and wager virtual chips on each round. Use hit, stand, double or split when eligible. The dealer draws below 17. Play up to ten rounds. In solo, finish above 1,000 chips to win. At a multiplayer table the highest balance wins.",
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Choose one or six decks and wager virtual chips on each round. Use hit, stand, double or split when eligible. The dealer draws below 17. Play up to ten rounds. In solo, finish above 1,000 chips to win. At a multiplayer table the highest balance wins.</p>"
+  },
+  "images": [
+    {
+      "caption": "Cover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><rect x=\"58\" y=\"34\" width=\"64\" height=\"83\" rx=\"9\" fill=\"#e3c6a6\" transform=\"rotate(-12 90 76)\"/><rect x=\"130\" y=\"34\" width=\"64\" height=\"83\" rx=\"9\" fill=\"#f5ead4\" transform=\"rotate(12 162 76)\"/><path d=\"M162 54l14 22-14 23-14-23z\" fill=\"#ad545d\"/><circle cx=\"90\" cy=\"76\" r=\"11\" fill=\"#303c49\"/></svg>"
+    },
+    {
+      "caption": "After · mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">1000 / 1000</text></svg>"
+    },
+    {
+      "caption": "After · mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">975 / 950</text><rect x=\"22\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"26\" y=\"81\" font-size=\"12\" fill=\"#29394a\">3D</text></svg>"
+    },
+    {
+      "caption": "After · mover",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#273940\"/><rect x=\"8\" y=\"8\" width=\"240\" height=\"128\" rx=\"20\" fill=\"#385b50\" stroke=\"#d9b07c\"/><text x=\"21\" y=\"27\" fill=\"#f7d79f\" font-size=\"12\">1125 / 948</text><rect x=\"22\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"26\" y=\"81\" font-size=\"12\" fill=\"#29394a\">3D</text><rect x=\"57\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"61\" y=\"81\" font-size=\"12\" fill=\"#29394a\">11C</text><rect x=\"92\" y=\"50\" width=\"30\" height=\"52\" rx=\"5\" fill=\"#eee3cd\"/><text x=\"96\" y=\"81\" font-size=\"12\" fill=\"#29394a\">11D</text></svg>"
+    }
+  ],
+  "server_code": "const game={newMatch(ctx){let n=ctx.players.length;let st={phase:'setup',customNames:[],six:false,chips:[],round:1,dealer:[],hands:[],deck:[],curP:0,curH:0,results:[],pendingBets:{},needBet:[],winners:null,freshMsg:''};for(let i=0;i<n;i++){st.customNames.push('');st.chips.push(1000);st.hands.push([]);st.results.push('');st.needBet.push(true);}return{state:st,turn:ctx.players.map(p=>p.id)};},viewFor(state,playerId,ctx){let hide=(state.phase==='betting'||state.phase==='play');let dw=state.dealer||[];let dout=hide?(dw.length?[dw[0]]:[]):dw.slice();return{phase:state.phase,customNames:state.customNames.slice(),six:state.six,chips:state.chips.slice(),round:state.round,dealer:dout,holeHidden:hide&&dw.length>1,hands:state.hands.map(hs=>hs.map(h=>({cards:h.cards.map(c=>({r:c.r,s:c.s})),bet:h.bet,stood:!!h.stood,done:!!h.done}))),curP:state.curP,curH:state.curH,results:state.results.slice(),pendingBets:Object.assign({},state.pendingBets),needBet:state.needBet.slice(),winners:state.winners,freshMsg:state.freshMsg||'',deckCount:(state.deck||[]).length};},computerMove(state,playerId,ctx){return randMove(state,playerId,ctx);},randomMove(state,playerId,ctx){return randMove(state,playerId,ctx);},applyMove(state,playerId,move,ctx){let n=ctx.players.length;let st=cloneState(state);while(st.chips.length<n){st.chips.push(1000);st.customNames.push('');st.hands.push([]);st.results.push('');st.needBet.push(true);}let idx=0;let found=false;for(let i=0;i<n;i++)if(ctx.players[i].id===playerId){idx=i;found=true;break;}if(!found)throw new InvalidMove('unknown player');move=move||{};if(st.phase==='setup'){if(move.kind!=='start')throw new InvalidMove('expect start');if(move.names&&move.names.length)for(let i=0;i<n&&i<move.names.length;i++)if(move.names[i])st.customNames[i]=Array.from(move.names[i]).slice(0,12).join(\"\");st.six=!!move.six;st.chips=[];for(let i=0;i<n;i++)st.chips.push(1000);st.round=1;st.winners=null;startBetting(st,ctx);return{state:st,turn:[ctx.players[st.curP].id]};}if(st.phase==='betting'){if(move.kind!=='bet')throw new InvalidMove('expect bet');if(st.curP!==idx)throw new InvalidMove('not your bet');if(!st.needBet[idx])throw new InvalidMove('already bet');let amt=Math.floor(Number(move.amount));if(!isFinite(amt)||amt<1)throw new InvalidMove('bad amount');if(amt>st.chips[idx])amt=st.chips[idx];if(st.chips[idx]>=10&&amt<10)throw new InvalidMove('min 10');if(amt<1)amt=1;st.chips[idx]-=amt;st.pendingBets[idx]=(st.pendingBets[idx]||0)+amt;st.needBet[idx]=false;let nxt=-1;for(let i=0;i<n;i++)if(st.needBet[i]){nxt=i;break;}if(nxt===-1){dealAll(st,ctx);if(st.phase==='roundOver')return{state:st,turn:ctx.players.map(p=>p.id)};return{state:st,turn:[ctx.players[st.curP].id]};}st.curP=nxt;return{state:st,turn:[ctx.players[nxt].id]};}if(st.phase==='play'){if(st.curP!==idx)throw new InvalidMove('not your turn');let hs=st.hands[idx]||[];let h=hs[st.curH];if(!h||h.done)throw new InvalidMove('no hand');if(move.kind==='hit'){h.cards.push(draw(st,ctx));if(handVal(h.cards)>21)h.done=true;else return{state:st,turn:[playerId]};}else if(move.kind==='stand'){h.stood=true;h.done=true;}else if(move.kind==='double'){if(!(h.cards.length===2&&st.chips[idx]>=h.bet))throw new InvalidMove('no double');st.chips[idx]-=h.bet;h.bet*=2;h.cards.push(draw(st,ctx));h.done=true;}else if(move.kind==='split'){if(!(h.cards.length===2&&h.cards[0].r===h.cards[1].r&&st.chips[idx]>=h.bet&&hs.length<4))throw new InvalidMove('no split');st.chips[idx]-=h.bet;let h1={cards:[h.cards[0],draw(st,ctx)],bet:h.bet,stood:false,done:false};let h2={cards:[h.cards[1],draw(st,ctx)],bet:h.bet,stood:false,done:false};hs.splice(st.curH,1,h1,h2);st.hands[idx]=hs;return{state:st,turn:[playerId]};}else throw new InvalidMove('bad action');if(!nextAfter(st)){settle(st);return{state:st,turn:ctx.players.map(p=>p.id)};}return{state:st,turn:[ctx.players[st.curP].id]};}if(st.phase==='roundOver'){if(move.kind!=='next')throw new InvalidMove('expect next');if(st.round>=10||(n===1?st.chips[0]<=0:st.chips.filter(c=>c>0).length<=1)){st.phase='gameOver';const best=Math.max(...st.chips);st.winners=st.chips.flatMap((chips,i)=>chips===best?[i]:[]);let humans=[];for(let i=0;i<n;i++)if(ctx.players[i].kind==='human')humans.push(i);let pot=ctx.pot||0;let payouts={};if(!humans.length)return{state:st,turn:null,payouts:{}};let total=0;for(let k=0;k<humans.length;k++)total+=st.chips[humans[k]];if(total<=0){let eq=Math.floor(pot/humans.length);let rem=pot-eq*humans.length;for(let k=0;k<humans.length;k++)payouts[ctx.players[humans[k]].id]=eq+(k===0?rem:0);}else{let acc=0;for(let k=0;k<humans.length;k++){let v=k===humans.length-1?pot-acc:Math.floor(pot*st.chips[humans[k]]/total);acc+=v;payouts[ctx.players[humans[k]].id]=v;}}return{state:st,turn:null,payouts:payouts};}st.round++;startBetting(st,ctx);return{state:st,turn:[ctx.players[st.curP].id]};}throw new InvalidMove('game over');}};function cardVal(c){if(c.r===1)return 11;if(c.r>=10)return 10;return c.r;}function handVal(cards){let t=0,a=0;for(let i=0;i<cards.length;i++){t+=cardVal(cards[i]);if(cards[i].r===1)a++;}while(t>21&&a>0){t-=10;a--;}return t;}function isBJ(c){return c.length===2&&handVal(c)===21;}function cloneState(s){return{phase:s.phase,customNames:s.customNames.slice(),six:!!s.six,chips:s.chips.slice(),round:s.round|0,dealer:s.dealer.map(c=>({r:c.r,s:c.s})),hands:s.hands.map(hs=>hs.map(h=>({cards:h.cards.map(c=>({r:c.r,s:c.s})),bet:h.bet,stood:!!h.stood,done:!!h.done}))),deck:s.deck.map(c=>({r:c.r,s:c.s})),curP:s.curP|0,curH:s.curH|0,results:s.results.slice(),pendingBets:Object.assign({},s.pendingBets),needBet:s.needBet.slice(),winners:s.winners==null?null:s.winners,freshMsg:s.freshMsg||''};}function mkDeck(six,rand){let d=[],k2=six?6:1;for(let k=0;k<k2;k++)for(let s=0;s<4;s++){let su=s===0?'C':s===1?'D':s===2?'H':'S';for(let r=1;r<=13;r++)d.push({r:r,s:su});}for(let i=d.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));let t=d[i];d[i]=d[j];d[j]=t;}return d;}function draw(st,ctx){if(!st.deck||!st.deck.length)st.deck=mkDeck(st.six,ctx.random);return st.deck.pop();}function startBetting(st,ctx){st.deck=mkDeck(st.six,ctx.random);st.dealer=[];st.hands=[];st.results=[];for(let i=0;i<st.chips.length;i++){st.hands.push([]);st.results.push('');}st.pendingBets={};st.needBet=st.chips.map(c=>c>0);st.phase='betting';st.curP=0;st.curH=0;for(let i=0;i<st.needBet.length;i++)if(st.needBet[i]){st.curP=i;break;}st.freshMsg='Fresh '+(st.six?'6-deck shoe':'52-card deck')+' shuffled for Round '+st.round+'!';}function dealAll(st,ctx){for(let i=0;i<st.chips.length;i++){let b=st.pendingBets[i]||0;if(!b)continue;st.hands[i]=[{cards:[draw(st,ctx),draw(st,ctx)],bet:b,stood:false,done:false}];}st.dealer=[draw(st,ctx),draw(st,ctx)];st.phase='play';for(let i=0;i<st.hands.length;i++){let hs=st.hands[i];for(let k=0;k<hs.length;k++)if(isBJ(hs[k].cards))hs[k].done=true;}if(!advance(st))settle(st);}function advance(st){for(let p=0;p<st.hands.length;p++){let hs=st.hands[p];for(let h=0;h<hs.length;h++)if(!hs[h].done){st.curP=p;st.curH=h;return true;}}return false;}function nextAfter(st){for(let p=st.curP;p<st.hands.length;p++){let hs=st.hands[p];let s=p===st.curP?st.curH+1:0;for(let h=s;h<hs.length;h++)if(!hs[h].done){st.curP=p;st.curH=h;return true;}}return false;}function settle(st){let dv=handVal(st.dealer);let guard=0;while(dv<17&&guard++<30){if(!st.deck.length)break;st.dealer.push(st.deck.pop());dv=handVal(st.dealer);}let dBJ=isBJ(st.dealer);for(let p=0;p<st.hands.length;p++){let hs=st.hands[p];if(!hs||!hs.length){st.results[p]=st.chips[p]<=0?'(out)':'';continue;}let msgs=[];for(let k=0;k<hs.length;k++){let h=hs[k];let pv=handVal(h.cards);let bj=isBJ(h.cards)&&hs.length===1;if(pv>21)msgs.push('Bust(-'+h.bet+')');else if(bj&&!dBJ){st.chips[p]+=Math.floor(h.bet*2.5);msgs.push('BLACKJACK! +'+Math.floor(h.bet*1.5));}else if(dBJ&&!bj)msgs.push('Dealer BJ (-'+h.bet+')');else if(bj&&dBJ){st.chips[p]+=h.bet;msgs.push('Push BJ');}else if(dv>21){st.chips[p]+=h.bet*2;msgs.push('Dealer bust Win +'+h.bet);}else if(pv>dv){st.chips[p]+=h.bet*2;msgs.push('Win '+pv+'v'+dv+' +'+h.bet);}else if(pv===dv){st.chips[p]+=h.bet;msgs.push('Push '+pv);}else msgs.push('Lose '+pv+'v'+dv+' (-'+h.bet+')');}st.results[p]=msgs.join(' | ');}st.phase='roundOver';}function randMove(state,playerId,ctx){let n=ctx.players.length;let idx=-1;for(let i=0;i<n;i++)if(ctx.players[i].id===playerId){idx=i;break;}if(idx<0)idx=state.curP|0;if(!state.phase||state.phase==='setup')return{kind:'start',names:[],six:ctx.random()<0.5};if(state.phase==='betting'){if(state.curP!==idx)return{kind:'bet',amount:10};let mx=state.chips[idx];if(!(mx>0))return{kind:'bet',amount:1};if(mx<10)return{kind:'bet',amount:mx};let opts=[];if(10<=mx)opts.push(10);if(25<=mx)opts.push(25);if(50<=mx)opts.push(50);if(100<=mx)opts.push(100);return{kind:'bet',amount:opts[Math.floor(ctx.random()*opts.length)]};}if(state.phase==='play'){if(state.curP!==idx)return{kind:'stand'};let hs=state.hands[idx]||[];let h=hs[state.curH];if(!h||h.done)return{kind:'stand'};let t=handVal(h.cards);let canD=h.cards.length===2&&state.chips[idx]>=h.bet;let canS=h.cards.length===2&&h.cards[0].r===h.cards[1].r&&state.chips[idx]>=h.bet&&hs.length<4;if(canS&&(h.cards[0].r===1||h.cards[0].r===8))return{kind:'split'};if(canD){let d0=(state.dealer&&state.dealer[0])?cardVal(state.dealer[0]):10;if(t===11||(t===10&&d0<10))return{kind:'double'};}if(t<12)return{kind:'hit'};if(t>=17)return{kind:'stand'};return ctx.random()<0.4?{kind:'hit'}:{kind:'stand'};}if(state.phase==='roundOver')return{kind:'next'};return{kind:'stand'};}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    if(roster.length===1){\n      if(state.chips[0]===1000)return {kind:'draw'};\n      return state.chips[0]<1000?{kind:'loss'}:win([0]);\n    }\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "translations": {
+    "es": {
+      "display_name": "Mesa de blackjack",
+      "short_description": "Mesa de blackjack",
+      "client_strings": {
+        "title": "Mesa de blackjack",
+        "stock": "Mazo · {n}",
+        "round": "Ronda {n}",
+        "your_turn": "Tu turno",
+        "waiting": "Esperando a {name}",
+        "draw": "Empate",
+        "wins": "Gana {name}",
+        "dealer": "Crupier",
+        "wallet": "{name} · {n} fichas",
+        "wager": "Apostar {n}",
+        "amount": "Importe de la apuesta",
+        "one_deck": "Usar una baraja",
+        "six_decks": "Usar seis barajas",
+        "total": "Total · {n}",
+        "hit": "Pedir carta",
+        "stand": "Plantarse",
+        "double": "Doblar",
+        "split": "Dividir",
+        "next": "Continuar",
+        "profit": "Ganaste {n} fichas",
+        "deficit": "Perdiste {n} fichas"
+      }
+    },
+    "fr": {
+      "display_name": "Table de blackjack",
+      "short_description": "Table de blackjack",
+      "client_strings": {
+        "title": "Table de blackjack",
+        "stock": "Pioche · {n}",
+        "round": "Manche {n}",
+        "your_turn": "À vous",
+        "waiting": "En attente de {name}",
+        "draw": "Match nul",
+        "wins": "{name} gagne",
+        "dealer": "Croupier",
+        "wallet": "{name} · {n} jetons",
+        "wager": "Miser {n}",
+        "amount": "Mise",
+        "one_deck": "Commencer avec un jeu",
+        "six_decks": "Commencer avec six jeux",
+        "total": "Total · {n}",
+        "hit": "Tirer",
+        "stand": "Rester",
+        "double": "Doubler",
+        "split": "Séparer",
+        "next": "Continuer",
+        "profit": "Gain de {n} jetons",
+        "deficit": "Perte de {n} jetons"
+      }
+    },
+    "de": {
+      "display_name": "Blackjack-Tisch",
+      "short_description": "Blackjack-Tisch",
+      "client_strings": {
+        "title": "Blackjack-Tisch",
+        "stock": "Stapel · {n}",
+        "round": "Runde {n}",
+        "your_turn": "Du bist dran",
+        "waiting": "Warte auf {name}",
+        "draw": "Unentschieden",
+        "wins": "{name} gewinnt",
+        "dealer": "Geber",
+        "wallet": "{name} · {n} Chips",
+        "wager": "{n} setzen",
+        "amount": "Einsatz",
+        "one_deck": "Mit einem Deck starten",
+        "six_decks": "Mit sechs Decks starten",
+        "total": "Summe · {n}",
+        "hit": "Ziehen",
+        "stand": "Halten",
+        "double": "Verdoppeln",
+        "split": "Teilen",
+        "next": "Weiter",
+        "profit": "{n} Chips gewonnen",
+        "deficit": "{n} Chips verloren"
+      }
+    },
+    "pt": {
+      "display_name": "Mesa de blackjack",
+      "short_description": "Mesa de blackjack",
+      "client_strings": {
+        "title": "Mesa de blackjack",
+        "stock": "Baralho · {n}",
+        "round": "Rodada {n}",
+        "your_turn": "Sua vez",
+        "waiting": "Aguardando {name}",
+        "draw": "Empate",
+        "wins": "{name} vence",
+        "dealer": "Carteador",
+        "wallet": "{name} · {n} fichas",
+        "wager": "Apostar {n}",
+        "amount": "Valor da aposta",
+        "one_deck": "Começar com um baralho",
+        "six_decks": "Começar com seis baralhos",
+        "total": "Total · {n}",
+        "hit": "Pedir carta",
+        "stand": "Parar",
+        "double": "Dobrar",
+        "split": "Separar",
+        "next": "Continuar",
+        "profit": "Ganhou {n} fichas",
+        "deficit": "Perdeu {n} fichas"
+      }
+    },
+    "zh": {
+      "display_name": "二十一点牌桌",
+      "short_description": "二十一点牌桌",
+      "client_strings": {
+        "title": "二十一点牌桌",
+        "stock": "牌库 · {n}",
+        "round": "第 {n} 轮",
+        "your_turn": "轮到你",
+        "waiting": "等待 {name}",
+        "draw": "平局",
+        "wins": "{name} 获胜",
+        "dealer": "庄家",
+        "wallet": "{name} · {n} 筹码",
+        "wager": "下注 {n}",
+        "amount": "下注金额",
+        "one_deck": "使用一副牌",
+        "six_decks": "使用六副牌",
+        "total": "合计 · {n}",
+        "hit": "要牌",
+        "stand": "停牌",
+        "double": "加倍",
+        "split": "分牌",
+        "next": "继续",
+        "profit": "赢得 {n} 筹码",
+        "deficit": "输掉 {n} 筹码"
+      }
+    },
+    "hi": {
+      "display_name": "ब्लैकजैक टेबल",
+      "short_description": "ब्लैकजैक टेबल",
+      "client_strings": {
+        "title": "ब्लैकजैक टेबल",
+        "stock": "गड्डी · {n}",
+        "round": "राउंड {n}",
+        "your_turn": "आपकी बारी",
+        "waiting": "{name} की प्रतीक्षा",
+        "draw": "ड्रॉ",
+        "wins": "{name} जीते",
+        "dealer": "डीलर",
+        "wallet": "{name} · {n} चिप",
+        "wager": "{n} की बाज़ी",
+        "amount": "बाज़ी की रकम",
+        "one_deck": "एक गड्डी से शुरू करें",
+        "six_decks": "छह गड्डियों से शुरू करें",
+        "total": "योग · {n}",
+        "hit": "पत्ता लें",
+        "stand": "रुकें",
+        "double": "दोगुना करें",
+        "split": "बाँटें",
+        "next": "आगे बढ़ें",
+        "profit": "{n} चिप जीते",
+        "deficit": "{n} चिप हारे"
+      }
+    },
+    "ar": {
+      "display_name": "طاولة بلاك جاك",
+      "short_description": "طاولة بلاك جاك",
+      "client_strings": {
+        "title": "طاولة بلاك جاك",
+        "stock": "الرزمة · {n}",
+        "round": "الجولة {n}",
+        "your_turn": "دورك",
+        "waiting": "بانتظار {name}",
+        "draw": "تعادل",
+        "wins": "فاز {name}",
+        "dealer": "الموزّع",
+        "wallet": "{name} · {n} رقاقة",
+        "wager": "راهن بـ {n}",
+        "amount": "مبلغ الرهان",
+        "one_deck": "ابدأ برزمة واحدة",
+        "six_decks": "ابدأ بست رزم",
+        "total": "المجموع · {n}",
+        "hit": "اسحب",
+        "stand": "قف",
+        "double": "ضاعف",
+        "split": "قسّم",
+        "next": "تابع",
+        "profit": "ربحت {n} رقاقة",
+        "deficit": "خسرت {n} رقاقة"
+      }
+    }
+  },
+  "game_addition_request_id_and_secret": "unpublished-example-blackjack_table",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 680,
+      "height": 784
+    },
+    "boards": [
+      {
+        "id": "main",
+        "kind": "free",
+        "x": 0,
+        "y": 0,
+        "width": 680,
+        "height": 784,
+        "color": "#2a3940",
+        "line_color": "#2a3940"
+      },
+      {
+        "id": "felt",
+        "kind": "zone",
+        "x": 13,
+        "y": 142,
+        "width": 654,
+        "height": 627,
+        "color": "#375a51",
+        "line_color": "#a68f72"
+      }
+    ],
+    "piece_types": {
+      "back": {
+        "shape": "rect",
+        "width": 51,
+        "height": 69,
+        "color": "#687393",
+        "font_size": 27,
+        "text_color": "#f3ddaa"
+      },
+      "dark": {
+        "shape": "rect",
+        "width": 51,
+        "height": 69,
+        "color": "#f7eddb",
+        "font_size": 24,
+        "text_color": "#2c3544"
+      },
+      "red": {
+        "shape": "rect",
+        "width": 51,
+        "height": 69,
+        "color": "#f7eddb",
+        "font_size": 24,
+        "text_color": "#a64358"
+      },
+      "available": {
+        "shape": "rect",
+        "width": 60,
+        "height": 76,
+        "color": "#efc77f",
+        "font_size": 22,
+        "text_color": "#2c3544"
+      }
+    },
+    "strings": {
+      "title": "Blackjack Table",
+      "stock": "Deck · {n}",
+      "round": "Round {n}",
+      "your_turn": "Your turn",
+      "waiting": "Waiting for {name}",
+      "draw": "Draw",
+      "wins": "{name} wins",
+      "dealer": "Dealer",
+      "wallet": "{name} · {n} chips",
+      "wager": "Bet {n}",
+      "amount": "Bet amount",
+      "one_deck": "Start with one deck",
+      "six_decks": "Start with six decks",
+      "total": "Total · {n}",
+      "hit": "Hit",
+      "stand": "Stand",
+      "double": "Double",
+      "split": "Split",
+      "next": "Continue",
+      "profit": "Won {n} chips",
+      "deficit": "Lost {n} chips"
+    },
+    "ui_code": "const BOARD = {\"kind\": \"blackjack_table\"};\nconst WORDS = {\"title\": \"Blackjack Table\", \"stock\": \"Deck · {n}\", \"round\": \"Round {n}\", \"your_turn\": \"Your turn\", \"waiting\": \"Waiting for {name}\", \"draw\": \"Draw\", \"wins\": \"{name} wins\", \"dealer\": \"Dealer\", \"wallet\": \"{name} · {n} chips\", \"wager\": \"Bet {n}\", \"amount\": \"Bet amount\", \"one_deck\": \"Start with one deck\", \"six_decks\": \"Start with six decks\", \"total\": \"Total · {n}\", \"hit\": \"Hit\", \"stand\": \"Stand\", \"double\": \"Double\", \"split\": \"Split\", \"next\": \"Continue\", \"profit\": \"Won {n} chips\", \"deficit\": \"Lost {n} chips\"};\n\nconst SUIT = {C:'♣',D:'♦',H:'♥',S:'♠'};\nconst FACE = {1:'A',11:'J',12:'Q',13:'K'};\nconst face = card => card==null?'◇':typeof card==='string'?card.slice(0,-1)+SUIT[card.at(-1)]:\n  (FACE[card.r]??card.r)+SUIT[card.s];\nconst strength = cards => {\n  let total=cards.reduce((s,c)=>s+(c.r===1?11:Math.min(c.r,10)),0);\n  for(const c of cards)if(c.r===1&&total>21)total-=10;\n  return total;\n};\n\nfunction blackjack(ctx) {\n  const {v,t,state,active,actor,names,label,button,card,local,event,scene}=ctx;\n  const round=v.round;\n  const stake=v.chips[actor]??0;\n  const shown=v.customNames.map((name,i)=>name||names[i]);\n  const splitHands=v.hands[actor??state.my_player_index]??[];\n  const current=v.hands[v.curP]?.[v.curH];\n  label('round',t('round',{n:round}),24,106,21);\n  label('stock',t('stock',{n:v.deckCount}),372,106,18);\n  label('dealer',t('dealer'),24,157,24);\n  if(v.dealer.length&&!v.holeHidden)label('dealer_value',t('total',{n:strength(v.dealer)}),400,163,18);\n  const dealers=v.holeHidden?[...v.dealer,null]:v.dealer;\n  const spread=(id,values,x,y,span)=>{\n    const delta=Math.min(62,span/Math.max(1,values.length-1));\n    values.forEach((value,i)=>card(id+'_'+i,value,x+i*delta,y));\n  };\n  spread('dealer',dealers,54,243,535);\n  v.chips.forEach((chips,i)=>{\n    const y=326+i*149;\n    label('slot_'+i,t('wallet',{name:shown[i],n:chips}),24,y,20,i===v.curP?'#ffd39f':'#fff0d9');\n    const hands=v.hands[i];\n    if(!hands.length&&v.pendingBets[i])label('wager_'+i,t('wager',{n:v.pendingBets[i]}),351,y+2,17);\n    hands.forEach((hand,j)=>{\n      const focus=v.phase==='play'&&v.curP===i&&v.curH===j;\n      const x=24+j*155;\n      if(focus) label('hand_turn_'+i+'_'+j,'▶',x,y+30,16,'#ffd59b');\n      label('hand_total_'+i+'_'+j,t('total',{n:strength(hand.cards)})+' · '+hand.bet,x+18,y+28,15);\n      spread('hand_'+i+'_'+j,hand.cards,x+30,y+96,105);\n    });\n    if(v.results[i])label('result_'+i,v.results[i],24,y+123,15,'#cfe4cf');\n  });\n  if(!active)return;\n  if(v.phase==='setup'){\n    if(event?.type==='change'&&/^seat_name_[0-2]$/.test(event.id)&&typeof event.value==='string'){\n      const seat=+event.id.at(-1);\n      local.names=[...local.names];\n      while(local.names.length<=seat)local.names.push('');\n      local.names[seat]=Array.from(event.value).slice(0,12).join('');\n    }\n    names.forEach((name,i)=>scene.controls.push({id:'seat_name_'+i,kind:'text',\n      label:name,value:local.names[i]??''}));\n    button('one_deck',t('one_deck'),{kind:'start',names:local.names,six:false});\n    button('six_decks',t('six_decks'),{kind:'start',names:local.names,six:true});\n  }else if(v.phase==='betting'){\n    const min=Math.min(10,stake);\n    if(event?.type==='change'&&event.id==='amount'&&Number.isFinite(event.value)){\n      local.amount=Math.max(min,Math.min(stake,Math.floor(event.value)));\n    }\n    const value=local.amount??min;\n    scene.controls.push({id:'amount',kind:'number',label:t('amount'),value,min,max:stake,step:1});\n    button('bet',t('wager',{n:value}),{kind:'bet',amount:value});\n    for(const amount of [10,25,50,100]){\n      if(amount>=min&&amount<=stake&&amount!==value)button('bet_'+amount,t('wager',{n:amount}),{kind:'bet',amount});\n    }\n  }else if(v.phase==='play'&&current){\n    button('hit',t('hit'),{kind:'hit'});\n    button('stand',t('stand'),{kind:'stand'});\n    if(current.cards.length===2&&stake>=current.bet){\n      button('double',t('double'),{kind:'double'});\n      if(splitHands.length<4&&current.cards[0].r===current.cards[1].r)button('split',t('split'),{kind:'split'});\n    }\n  }else if(v.phase==='roundOver')button('next',t('next'),{kind:'next'});\n}\n\nfunction truco(ctx) {\n  const {v,t,active,actor,names,label,button,card}=ctx;\n  const ranks=['4','5','6','7','Q','J','K','A','2','3'];\n  const trump=ranks[(ranks.indexOf(v.turned.slice(0,-1))+1)%10];\n  label('round',t('round',{n:v.hand_no})+'    '+t('worth',{n:v.value}),24,105,20);\n  label('scores',t('score',{a:v.scores[0],b:v.scores[1]}),374,105,20);\n  for(const [i,count] of v.hand_counts.entries()){\n    const x=24+i*164;\n    label('seat_'+i,names[i],x,161,20,i===v.turn_seat?'#f5cf91':'#fff0d9');\n    label('count_'+i,t('cards',{n:count}),x,189,16);\n  }\n  label('turned',t('trump',{rank:trump}),24,241,19);\n  card('turned',v.turned,54,320);\n  const played=v.trick.length?v.trick:v.last_trick?.plays??[];\n  label('trick',t(v.trick.length?'trick':'last_trick'),169,241,20);\n  played.forEach((play,i)=>{\n    card('trick_'+i,play.card,211+i*109,320);\n    label('played_'+i,names[play.seat],181+i*109,374,16);\n  });\n  const events=v.tricks.map(trick=>trick.side===-1?'—':(trick.side===0?'◆':'●')).join('  ');\n  if(events)label('tricks',events,27,413,19);\n  if(v.last_hand){\n    label('hand_summary',v.last_hand.side==null?t('tied_hand'):t('last_hand',{side:v.last_hand.side+1,n:v.last_hand.points}),24,448,16);\n  }\n  if(v.raise)label('challenge',t('challenge',{name:names[v.raise.caller],n:v.raise.to}),24,482,19,'#ffd49b');\n  if(v.hand.length){\n    label('hand',t('hand'),24,532,21);\n    v.hand.forEach((value,i)=>card('play_'+value,value,60+i*81,609,active&&!v.raise?{type:'play',card:value}:null));\n  }\n  if(!active)return;\n  if(v.raise?.answerer===actor){\n    button('accept',t('accept',{n:v.raise.to}),{type:'accept'});\n    button('run',t('run'),{type:'run'});\n    if(v.raise.to<12)button('raise',t('raise'),{type:'raise'});\n  }else if(v.can_raise)button('raise',t('raise'),{type:'raise'});\n}\n\nconst gameUI = {\n  reduce(message,previous) {\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view,actor=state.acting_for_player_index;\n    const turns=state.turn_of_player_indices??[],turn=turns[0];\n    const active=state.status==='ongoing'&&!state.replay&&actor!=null&&turns.includes(actor);\n    const names=state.players.map(p=>Array.from(p.name).slice(0,13).join(''));\n    const strings={...WORDS,...state.strings};\n    const t=(key,args={})=>(strings[key]??key).replace(/\\{(\\w+)\\}/g,(_,n)=>args[n]??'');\n    const key=state.move_count+':'+actor;\n    const local=previous?.key===key?{...previous}:{key,names:[],amount:null};\n    const tap=event?.type==='tap'?event.id:'';\n    const scene={pieces:[],labels:[],controls:[],targets:[]},moves=new Map();\n    const label=(id,text,x,y,font_size=18,color='#fff0d9')=>scene.labels.push({id,text,x,y,font_size,color});\n    const piece=(id,type,x,y,text)=>scene.pieces.push({id,type,board:'main',position:{x,y},text,actions:[]});\n    const card=(id,value,x,y,move)=>{\n      const shown=face(value);\n      if(move)piece('edge_'+id,'available',x,y);\n      piece('card_'+id,!value?'back':/[♥♦]/.test(shown)?'red':'dark',x,y,shown);\n      if(move){\n        scene.targets.push({id,board:'main',position:{x,y},color:'#00000000',aria_label:shown,hit_area:{x:-30,y:-38,width:60,height:76}});\n        moves.set(id,move);\n      }\n    };\n    const button=(id,label,move)=>{scene.controls.push({id,kind:'button',label});moves.set(id,move);};\n    const isTruco=BOARD.kind==='brazilian_truco';\n    const over=state.status==='over';\n    const leader=names.map((name,i)=>({name,score:v.chips?.[i]})).filter(p=>p.score===Math.max(...(v.chips??[])));\n    const scores=v.chips??[];\n    const terminal=isTruco?t(v.winner==null?'draw':'team_win',{side:v.winner+1}):scores.length===1?\n      t(scores[0]===1000?'draw':scores[0]>1000?'profit':'deficit',{n:Math.abs(scores[0]-1000)}):\n      leader.length===1?t('wins',{name:leader[0].name}):t('draw');\n    const status=over?terminal:active?t('your_turn'):\n      t('waiting',{name:names[turn]});\n    label('title',t('title'),24,14,35);\n    label('status',status,24,64,21,'#f6ce94');\n    (isTruco?truco:blackjack)({v,t,state,active,actor,names,label,button,card,local,event,scene});\n    const move=active?moves.get(tap):null;\n    return {scene,local_state:local,...(move?{make_move:move}:{})};\n  },\n};\n"
+  }
+}
