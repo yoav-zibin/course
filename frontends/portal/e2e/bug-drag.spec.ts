@@ -55,6 +55,47 @@ test('moved bug control clamps after viewport changes and retains keyboard activ
   await expect(page.getByRole('textbox',{name:'Bug or feature request',exact:true})).toBeVisible();
 });
 
+test('the web preview uses the page offset at the time capture begins',async({page})=>{
+  await page.goto('/portal');
+  const control=page.getByRole('button',{name:label,exact:true});
+  await expect(control).toBeVisible();
+  const snapOffset=await page.evaluate(()=>{
+    const height=window.innerHeight;
+    document.documentElement.style.overflow='auto';
+    document.body.style.overflow='visible';
+    document.body.style.minHeight=`${2*height}px`;
+    const bands=document.createElement('div');
+    bands.style.cssText=`position:absolute;inset:0 0 auto;height:${2*height}px;z-index:2147483645;pointer-events:none;background:linear-gradient(red 50%, blue 50%)`;
+    document.body.append(bands);
+    const scroller=document.createElement('div');
+    scroller.style.cssText='position:absolute;width:4px;height:4px;overflow:auto;pointer-events:none';
+    const content=document.createElement('div');
+    content.style.height='100px';
+    scroller.append(content);document.body.append(scroller);scroller.scrollTop=10;
+    const observer=new MutationObserver(()=>{
+      observer.disconnect();
+      window.scrollTo(0,0);
+    });
+    observer.observe(scroller,{attributes:true,attributeFilter:['data-bug-scroll-id']});
+    window.scrollTo(0,height);
+    return window.scrollY;
+  });
+  expect(snapOffset).toBeGreaterThan(0);
+  await control.click();
+  const preview=page.getByRole('img',{name:'Screenshot captured before opening this report',exact:true});
+  await expect(preview).toBeVisible();
+  expect(await page.evaluate(()=>window.scrollY)).toBe(0);
+  const [red,,blue]=await preview.evaluate(async node=>{
+    const image=node as HTMLImageElement;await image.decode();
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=1;
+    const context=canvas.getContext('2d')!;
+    context.drawImage(image,Math.floor(image.naturalWidth/2),Math.floor(image.naturalHeight/2),1,1,0,0,1,1);
+    return Array.from(context.getImageData(0,0,1,1).data);
+  });
+  expect(blue).toBeGreaterThan(180);
+  expect(red).toBeLessThan(70);
+});
+
 test('dragged bug control remains above native browser modals and fullscreen content',async({page,isMobile})=>{
   await page.goto('/portal');const control=page.getByRole('button',{name:label,exact:true});await expect(control).toBeVisible();
   await page.evaluate(()=>{const dialog=document.createElement('dialog');dialog.id='drag-blocker';dialog.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;background:black';document.body.appendChild(dialog);dialog.showModal();});

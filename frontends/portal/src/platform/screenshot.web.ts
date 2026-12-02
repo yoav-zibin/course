@@ -3,8 +3,11 @@ import {toSvg} from 'html-to-image';
  * html-to-image clones styles and inputs, but omits scrollTop/scrollLeft. */
 export async function captureBugScreenshot():Promise<string> {
   const width=window.innerWidth,height=window.innerHeight,scale=Math.min(1,1280/width,1600/height);
+  const pageLeft=window.scrollX,pageTop=window.scrollY;
   const scrolls:Array<{node:Element;id:string;top:number;left:number}>=[];
   for(const node of [document.body,...Array.from(document.body.querySelectorAll('*'))]) {
+    // The document offset already includes a body used as the scroll root.
+    if(node===document.scrollingElement)continue;
     if(node.scrollTop||node.scrollLeft){const id=String(scrolls.length);scrolls.push({node,id,top:node.scrollTop,left:node.scrollLeft});node.setAttribute('data-bug-scroll-id',id);}
   }
   let svg:string;
@@ -24,7 +27,14 @@ export async function captureBugScreenshot():Promise<string> {
     }
     container.removeAttribute('data-bug-scroll-id');
   }
-  if(window.scrollY||window.scrollX){const body=documentCopy.querySelector('body');if(body)for(const child of Array.from(body.children)){const element=child as HTMLElement;element.style.transform=`translate(${-window.scrollX}px, ${-window.scrollY}px) ${element.style.transform==='none'?'':element.style.transform}`;}}
+  if(pageTop||pageLeft){
+    const body=documentCopy.querySelector('body');
+    for(const child of Array.from(body?.children??[])){
+      const element=child as HTMLElement;
+      if(element.style.position==='fixed')continue;
+      element.style.transform=`translate(${-pageLeft}px, ${-pageTop}px) ${element.style.transform==='none'?'':element.style.transform}`;
+    }
+  }
   const image=new window.Image();image.src=`data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(documentCopy))}`;
   await image.decode();
   const canvas=document.createElement('canvas');canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
