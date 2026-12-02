@@ -899,3 +899,22 @@ removal and which stones it took. The final board names the winner and
 retains the last removal. BuildPlay uses two players and fixed piles of
 3, 5 and 7, with the last stone winning.
 [Bouton's original rules](https://webdocs.cs.ualberta.ca/~hayward/cgt/asn/bouton1901.pdf#page=2)
+
+For Senet v8 (`5292ce7b-b39c-4a1c-a652-473a1e5a5881`), export the
+pinned authoring package. Extract `server.js`, `ui.js`, and
+`ui_instructions.txt` as plain text. Serialize the boards, motion,
+piece types, strings, viewport, approved examples and schemas
+(`unit_tests.json`), and seven authored translations as sorted,
+two-space UTF-8 JSON. Apply `senet-v8.patch` to build v9.
+
+Both seats use the same 30-house board. Select a highlighted pawn
+to see its destination, and tap or drag to play. The board marks the
+special houses, shows both bear-off counts, and replays moves, water
+returns and captures. The rules protect pieces in houses 28 and 29,
+enforce enemy blockades on retreats and exact exits, and finish an
+unfinished race on move 150. Free matches and forfeits report the winner.
+BuildPlay retains five alternating pawns per side, automatic casts,
+capture to the first empty house below the hit, and the house 30 exit
+exception when houses 1–10 are empty.
+[Milwaukee Public Museum rules](https://www.mpm.edu/sites/default/files/images/content/education/programs/curiosity/may/senet_v3.pdf)
+· [Moddable Games rules](https://rules.moddable.games/senet/)
