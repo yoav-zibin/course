@@ -391,6 +391,45 @@ test('an exact RAM-only package is committed atomically with a durable pending a
   }finally{restore();}
 });
 
+test('an unsaved online move stays blocked until the match advances on the server', async () => {
+  const saved = browserStorage(true);
+  const fixture = JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json', import.meta.url), 'utf8'));
+  const game = {...fixture, id: 'uncertain-game', version: 1};
+  const match = {id: 'uncertain-match', game_id: game.id, game_version: game.version,
+    players: [{id: 'visitor', user_id: 'visitor', kind: 'human', player_index: 0}],
+    status: 'ongoing', state: {initial: true}, turn_of_player_indices: [0], move_count: 0};
+  let serverMatch = match, posts = 0;
+  const restore = mockedFetch((url, init) => {
+    if (url.pathname === '/matches/uncertain-match/moves' && init.method === 'POST') {
+      posts++;
+      throw new TypeError('Response was lost');
+    }
+    if (url.pathname === '/matches/uncertain-match') return serverMatch;
+    if (url.pathname === '/games/uncertain-game/versions/1') return game;
+  });
+  try {
+    const store = new PortalStore(testRuntime());
+    await store.bootstrap('https://local.test');
+    await store.actions.selectMatch(match.id);
+    const accountKey = new AccountRepository('https://local.test').key('visitor');
+    const set = (saved as any).setItem;
+    (saved as any).setItem = (key: string, value: string) => {
+      if (key === accountKey) throw new DOMException('Quota exceeded', 'QuotaExceededError');
+      set(key, value);
+    };
+    await assert.rejects(store.actions.submitMove({cell: 0}), /Response was lost/);
+    await store.actions.refreshMatch();
+    assert.match(store.getSnapshot().conflicts[match.id].message, /outcome.*unknown/);
+    await assert.rejects(store.actions.submitMove({cell: 1}), /outcome.*unknown/);
+    assert.equal(posts, 1);
+
+    serverMatch = {...match, move_count: 1};
+    await store.actions.refreshMatch();
+    assert.equal(store.getSnapshot().conflicts[match.id], undefined);
+    assert.equal(store.getSnapshot().selectedMatch!.move_count, 1);
+  } finally {restore();}
+});
+
 test('a cold match requests both resources concurrently and only saves the matching immutable package',async()=>{
   for (const matching of [true,false]) {
     browserStorage();

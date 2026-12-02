@@ -136,6 +136,7 @@ export class PortalStore {
   private turnCheckpoint?:Promise<void>;
   private get turnSaveError(){return copyText('Move is in memory. Device storage could not save it yet. Keep the app open while it retries.');}
   private volatileResponses = new Map<string,Map<string,any>>();
+  private unknownOnlineMoves = new Map<string,{moveCount:number;message:string}>();
   getSnapshot = () => this.state;
   subscribe = (fn: () => void) => { this.listeners.add(fn); return () => { this.listeners.delete(fn); }; };
   private patch(update: Partial<PortalState>) { if (Object.hasOwn(update, 'selectedMatch')) update.selected = update.selectedMatch; if (Object.hasOwn(update, 'game')) update.selectedGame = update.game; this.state = { ...this.state, ...update }; setDiagnosticScope(JSON.stringify([this.state.baseUrl, this.identity()])); this.listeners.forEach(fn => fn()); }
@@ -180,7 +181,7 @@ export class PortalStore {
     if (!match) return null;
     const local = this.data.local[match.id];
     return {...match, ...(local || {}), ...(local ? {match_kind: singlePlayerKind(local)!, cloud_pending: needsCloudSave(local), saving_on_device:this.repository.deviceTurns(this.identity())?.isSaving(local.id)??false, awaitingHandoff: this.awaitingLocalHandoff(local)} : {cloud_pending:!!this.data.creations?.[match.id]}),
-      pending: this.data.queues[match.id]?.length || 0, conflict: this.data.conflicts[match.id] || null};
+      pending: this.data.queues[match.id]?.length || 0, conflict: this.data.conflicts[match.id] || this.unknownOnlineMoves.get(match.id) || null};
   }
   private publishData(data: AccountData) {
     data=this.repository.deviceTurns(this.identity())?.display(data)??data;
@@ -199,7 +200,7 @@ export class PortalStore {
     }
     this.patch({matchGames:this.downloadedGameNames(),profiles:{...profiles,...this.state.profiles},
       ...(this.state.storageError===this.turnSaveError&&!this.repository.deviceTurns(this.identity())?.hasPending?{storageError:null}:{}),
-      ...(ownProfile && !this.state.profile && !this.state.deletionUpdating ? {profile: ownProfile, account: {...this.state.account!, canonical_user_id: ownProfile.id}} : {}), ...(retired ? {history:null,replayIndex:null} : {}), localMatches: Object.values(data.local).map(match => this.decorate(match) as LocalMatch), conflicts: data.conflicts, archived: [...data.archivedMatches, ...data.archives], pending: Object.values(data.queues).reduce((n, q) => n + q.length, 0) + Object.values(data.local).filter(needsCloudSave).length + Object.keys(data.creations || {}).length, selectedMatch: this.decorate(next), myMatches: this.state.myMatches.filter(match=>!hidden.has(match.id)).map(m => this.decorate(data.responses[`/matches/${m.id}`] || m)!) });
+      ...(ownProfile && !this.state.profile && !this.state.deletionUpdating ? {profile: ownProfile, account: {...this.state.account!, canonical_user_id: ownProfile.id}} : {}), ...(retired ? {history:null,replayIndex:null} : {}), localMatches: Object.values(data.local).map(match => this.decorate(match) as LocalMatch), conflicts: {...Object.fromEntries(this.unknownOnlineMoves),...data.conflicts}, archived: [...data.archivedMatches, ...data.archives], pending: Object.values(data.queues).reduce((n, q) => n + q.length, 0) + Object.values(data.local).filter(needsCloudSave).length + Object.keys(data.creations || {}).length, selectedMatch: this.decorate(next), myMatches: this.state.myMatches.filter(match=>!hidden.has(match.id)).map(m => this.decorate(data.responses[`/matches/${m.id}`] || m)!) });
   }
   private mergeVolatile(data: AccountData) {
     const pending=this.volatileResponses.get(this.identity());if(!pending)return;
@@ -249,8 +250,15 @@ export class PortalStore {
   }
   private async read(path: string, allowCached = true,linkOpen?:boolean, save = true): Promise<any> {
     const guard = this.capture(), ownProfile = !!this.state.account && path === `/users/${encodeURIComponent(this.state.account.id)}`, revision = this.profileRevision;
+    const matchPath = /^\/matches\/([^/]+)$/.exec(path);
+    const matchId = matchPath && decodeURIComponent(matchPath[1]);
+    const unknown = matchId ? this.unknownOnlineMoves.get(matchId) : undefined;
     if (this.localOnly) { if (allowCached && Object.hasOwn(this.data.responses, path)) return this.cached(path); throw new TypeError('This device launch is offline.'); }
-    try { if (!isOnline() || Date.now() < this.retryAfter) throw new TypeError('Offline'); const result = await this.api.request('GET', path, undefined, this.state.account,undefined,linkOpen); guard(); if (ownProfile && revision !== this.profileRevision && this.state.profile) return this.state.profile; this.retryAfter = 0; this.patch({ network: isOnline() }); if (!save) return result; const matchId = /^\/matches\/([^/]+)$/.exec(path)?.[1]; if (matchId && this.data.conflicts[matchId]?.message.startsWith('The outcome of this unsaved action')) delete this.data.conflicts[matchId]; let saved = await this.cache(path, this.preserveOwnDeletion(path,result,revision)); guard(); const latest=this.preserveOwnDeletion(path,saved,revision); if(!equal(saved,latest)){saved=await this.cache(path,latest);guard();} return ownProfile && revision !== this.profileRevision && this.state.profile ? this.state.profile : saved; }
+    try { if (!isOnline() || Date.now() < this.retryAfter) throw new TypeError('Offline'); const result = await this.api.request('GET', path, undefined, this.state.account,undefined,linkOpen); guard(); if (ownProfile && revision !== this.profileRevision && this.state.profile) return this.state.profile; this.retryAfter = 0; this.patch({ network: isOnline() }); if (!save) return result;
+      // An unchanged board may have been read before the move reached the server.
+      if (matchId && unknown && this.unknownOnlineMoves.get(matchId) === unknown && result?.id === matchId &&
+        (result.move_count > unknown.moveCount || result.status === 'over')) this.unknownOnlineMoves.delete(matchId);
+      let saved = await this.cache(path, this.preserveOwnDeletion(path,result,revision)); guard(); const latest=this.preserveOwnDeletion(path,saved,revision); if(!equal(saved,latest)){saved=await this.cache(path,latest);guard();} return ownProfile && revision !== this.profileRevision && this.state.profile ? this.state.profile : saved; }
     catch (error) { guard(); if (error instanceof ApiError && error.status < 500) throw error; if (Date.now() >= this.retryAfter) this.retryAfter = Date.now() + 10000; this.patch({ network: false }); if (allowCached && Object.hasOwn(this.data.responses, path)) return this.cached(path); throw error; }
   }
   private async list(kind: ListKind, more = false): Promise<void> {
@@ -948,6 +956,7 @@ export class PortalStore {
     await this.writeSelection(id,current).catch(()=>{});current();
     const target=loginAttribution??await newAccountAttribution(this.state.accounts);current();
     const { ready, baseUrl, accounts, authConfig, locale, storageError } = this.state;
+    this.unknownOnlineMoves.clear();
     this.data = emptyAccountData(); this.patch({ ...initial(), ready, baseUrl, accounts, authConfig, account, locale, storageError, network: !this.localOnly && isOnline() }); const guard = this.capture(); await this.reloadData(); guard();
     this.patch({ games: savedList(this.data.responses['/games']), myMatches: savedList(this.data.responses['/matches']), ...cachedCarousels(this.data.responses, true) }); await this.refresh(); guard();
     await this.completeLinkLogin(target);guard();
@@ -986,6 +995,7 @@ export class PortalStore {
     await saveAccounts(accounts,this.state.baseUrl).catch(warning);guard();
     // Follow any older selection write; it must not resurrect another login.
     await this.writeSelection('visitor',guard).catch(warning);guard();const { ready, baseUrl, authConfig, locale,storageError } = this.state;
+    this.unknownOnlineMoves.clear();
     this.data = emptyAccountData(); this.patch({ ...initial(), ready, baseUrl, accounts,authConfig, locale,storageError, network: !this.localOnly && isOnline() }); await this.reloadData();guard();this.patch(cachedCarousels(this.data.responses, false));await this.refresh();guard();
   }
   private async attribution(): Promise<any> {if(this.bootstrapPromise&&!this.state.ready)await this.bootstrapPromise;return newAccountAttribution(this.state.accounts);}
@@ -1116,6 +1126,8 @@ export class PortalStore {
     const match = this.state.selectedMatch; if (!match) return;
     if (match.localMode || this.data.local[match.id]) return this.practiceMove(move);
     const account = this.state.account; if (!account) throw new Error('Log in first');
+    const unknown = this.unknownOnlineMoves.get(match.id);
+    if (unknown) throw new Error(unknown.message);
     if (this.state.replayIndex !== null) throw new Error('Return to the live match before moving');
     const seat = match.players.find(p => p.user_id === account.id && p.active !== false);
     if (!seat || match.status !== 'ongoing' || !match.turn_of_player_indices?.includes(seat.player_index)) throw new Error('It is not your turn');
@@ -1126,16 +1138,40 @@ export class PortalStore {
       guard();
       if (!isOnline() || this.data.queues[match.id]?.length || this.data.conflicts[match.id] || !/quota|storage|disk|denied|unavailable/i.test(`${(error as Error).name} ${(error as Error).message}`) || /pending action|another window/.test((error as Error).message)) throw error;
       // Storage-denied browsers may still play online. This is one fresh POST;
-      // uncertainty freezes play until a subsequent authoritative GET.
+      // uncertainty freezes play until the server board is reconciled.
       reportCacheFailure('online-action',error);
-      try { const updated = await this.api.request<Match>('POST', `/matches/${encodeURIComponent(match.id)}/moves`, entry.body, account, entry.requestId); guard(); await this.cache(`/matches/${match.id}`, updated); this.patch({ selectedMatch: this.decorate(updated) }); await this.refreshProfile().catch(() => {}); guard(); await this.offerNotificationPrompt(match, updated); return; }
-      catch (requestError) { guard(); this.data.conflicts[match.id] = { message: 'The outcome of this unsaved action is unknown. Refresh the match before trying again.' }; this.patch({ selectedMatch: this.decorate(match) }); throw requestError; }
+      let updated: Match;
+      try {
+        updated = await this.api.request<Match>('POST', `/matches/${encodeURIComponent(match.id)}/moves`, entry.body, account, entry.requestId);
+      } catch (requestError) {
+        guard();
+        this.unknownOnlineMoves.set(match.id,{moveCount:match.move_count,
+          message: 'The outcome of this unsaved action is unknown. Use the server version to continue.'});
+        this.publishData(this.data);
+        throw requestError;
+      }
+      guard(); await this.cache(`/matches/${match.id}`, updated);
+      this.patch({ selectedMatch: this.decorate(updated) }); await this.refreshProfile().catch(() => {});
+      guard(); await this.offerNotificationPrompt(match, updated); return;
     }
     guard(); await this.reloadData();
     // A fresh online post needs no preliminary GET. Any retry reconciles history.
     try { await this.sync(entry.requestId, match.id); } catch (error) { if (error instanceof ApiError && error.status !== 409) throw error; this.patch({ error: 'Action saved on this device. It will sync after reconnecting.' }); }
   }
-  async resolveConflict(id: string) { const remote = await this.request('GET', `/matches/${encodeURIComponent(id)}`); await this.repository.mutate(this.identity(), data => { data.archives.push({ id, ...(data.local[id] ? {match:data.local[id]} : {}), moves: data.queues[id] || [], conflict: data.conflicts[id], savedAt: new Date().toISOString() }); delete data.queues[id]; delete data.conflicts[id]; if (data.local[id] && remote.single_player_state) delete data.local[id]; data.responses[`/matches/${id}`] = remote; hydrateSinglePlayer(data,remote); }); await this.reloadData(); }
+  async resolveConflict(id: string) {
+    const guard = this.capture(), unknown = this.unknownOnlineMoves.get(id);
+    if (unknown && !this.data.conflicts[id]) {
+      // The player can explicitly accept a freshly fetched server copy even
+      // when the durable store is still unavailable.
+      await this.read(`/matches/${encodeURIComponent(id)}`, false); guard();
+      if (this.unknownOnlineMoves.get(id) === unknown) this.unknownOnlineMoves.delete(id);
+      this.publishData(this.data);
+      return;
+    }
+    const remote = await this.request('GET', `/matches/${encodeURIComponent(id)}`); guard();
+    await this.repository.mutate(this.identity(), data => { data.archives.push({ id, ...(data.local[id] ? {match:data.local[id]} : {}), moves: data.queues[id] || [], conflict: data.conflicts[id], savedAt: new Date().toISOString() }); delete data.queues[id]; delete data.conflicts[id]; if (data.local[id] && remote.single_player_state) delete data.local[id]; data.responses[`/matches/${id}`] = remote; hydrateSinglePlayer(data,remote); });
+    guard(); await this.reloadData();
+  }
   private async callGame(game: Game, name: string, args: any[], match: LocalMatch): Promise<any> { if (!game.server_code) throw new Error('Download the game rules before playing locally'); return this.rulesExecutor({ server_code: game.server_code, game_schemas: game.game_schemas }, name, args, { players: match.players.map(p => ({ id: p.id, kind: p.kind, active: p.active !== false, display_name: p.name || `Player ${p.player_index + 1}`, picture_url: '', max_loss: 0 })), pot: 0, move_count: match.move_count }, (match.practiceSeed + match.move_count) >>> 0, Date.parse(match.created_at)); }
   private async practiceResult(game: Game, match: LocalMatch, result: any, record = true, actor: number | null = null) {
     const ids = match.players.map(p => p.id);
