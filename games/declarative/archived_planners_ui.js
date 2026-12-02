@@ -290,7 +290,8 @@ const gameUI={
     };
     const render={wallenstein,lewis_and_clark:lewis,fresco};
     const winning=(v.winners??(v.winner>=0?[v.winner]:[])).map(i=>names[i]??t('leonardo')).join(' · ');
-    const status=state.status==='over'?t(BOARD.kind==='lewis_and_clark'?'win':'winner',{name:winning,names:winning,player:winning}):
+    const endKey=BOARD.kind==='lewis_and_clark'?(v.winner<0?'race_draw':'win'):'winner';
+    const status=state.status==='over'?t(endKey,{name:winning,names:winning,player:winning}):
       t(active?'your_turn':'waiting',{name:names[turn],player:names[turn]});
     label('title',t('title'),24,14,35);
     label('status',status,24,64,20,'#f0d297');
