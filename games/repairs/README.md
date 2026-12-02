@@ -128,7 +128,7 @@ match winner.
 | Aurora Stations | 5 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Aurora Stations | 6 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Chaturaji | 6, 8 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
-| Junqi | 5 | `f39c5a1c-99cd-4e45-abf0-2c396dd18972` |
+| Junqi | 5, 7 | `f39c5a1c-99cd-4e45-abf0-2c396dd18972` |
 | Senet | 6 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
 | Crownfields | 3, 4, 5 | `3aa17272-bb44-48a2-8396-f59b3fe66304` |
 | Crazy Eights | 4 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
@@ -582,3 +582,16 @@ unlimited bank and a draw on equal final cash. The
 [Ravensburger/alea rulebook](https://www.ravensburger.org/spielanleitungen/ecm/Spielanleitungen/26938_Vegas_EN.pdf)
 documents choosing all dice of one face and dropping all tied counts before
 awarding bills.
+
+For Junqi v7, export `server.js`, `ui.js` and `ui_instructions.txt` as text.
+Serialize the boards, piece types, strings, viewport, approved examples and
+schemas (`unit_tests.json`), and seven authored translations as sorted,
+indented UTF-8 JSON. Apply `junqi-v7.patch` to build v8. BuildPlay uses
+two-player hidden deployment, persistent battle reveals, orthogonal roads
+and a 400-ply strength finish. The repair draws the existing road and rail
+network, identifies legal actions, reports battles and endings, keeps covered
+ranks from computer move scoring, and ends the match when a bomb takes a flag.
+[Yellow Mountain Imports](https://www.ymimports.com/pages/how-to-play-luzhanqi)
+documents the setup, movement and camp conventions.
+[Fog of Chinese Chess](https://fogofchinesechess.com/rule?game=luzhanqi&lang=en)
+documents the hidden-mode mine and flag interactions, including bomb captures.
