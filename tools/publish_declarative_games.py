@@ -514,6 +514,38 @@ def _tactical_cards_event(ui, message, frame, move, available):
     return frame if frame.get("make_move") == move else None
 
 
+def _blokus_event(ui, message, frame, move):
+    """Reach a Blokus placement through the offered color, shape, and transforms."""
+    def tap(current, identifier):
+        event = {"type": "tap", "id": identifier}
+        if event not in offered_events(current["scene"]):
+            return None
+        return ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                         current.get("local_state"))
+
+    selected = tap(frame, f"pick_{move['color']}_{move['piece']}")
+    if selected is None:
+        return None
+    width = len(message["view"]["board"][0])
+    destination = f"to_{move['row'] * width + move['col']}"
+    pending = [selected]
+    seen = set()
+    while pending:
+        current = pending.pop(0)
+        orientation = current["local_state"].get("ori")
+        if orientation in seen:
+            continue
+        seen.add(orientation)
+        if orientation == move["ori"]:
+            answer = tap(current, destination)
+            return answer if answer and answer.get("make_move") == move else None
+        for transform in ("rotate", "flip"):
+            candidate = tap(current, transform)
+            if candidate is not None:
+                pending.append(candidate)
+    return None
+
+
 def _punct_event(ui, message, frame, move):
     """Select the piece, try each displayed orientation, and tap the marked dot's destination."""
     kind = "p" if "place" in move else "m"
@@ -825,6 +857,9 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
                            frame.get("local_state"))
         if answer.get("make_move") == move:
             return answer
+    if isinstance(move, dict) and {"color", "piece", "ori", "row", "col"} <= move.keys():
+        if "colorOwners" in message["view"]:
+            return _blokus_event(ui, message, frame, move)
     if isinstance(move, dict):
         view = message["view"]
         if any(key in view for key in ("suggestedPlan", "powwow", "leoPos")):
