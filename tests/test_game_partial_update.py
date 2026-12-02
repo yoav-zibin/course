@@ -64,7 +64,7 @@ def test_alternative_name_patch_rejects_invalid_arrays(api, imported_game, field
 
 
 @pytest.mark.parametrize("field", [
-    "name", "description", "rules", "ui_instructions", "tutorial", "images", "translations",
+    "name", "description", "rules", "ui_instructions", "tutorial", "images", "cover", "translations",
     "alternative_names", "hidden_alternative_names",
 ])
 def test_metadata_changes_skip_test_page_and_logic_checks(api, imported_game, monkeypatch, field):
@@ -75,12 +75,14 @@ def test_metadata_changes_skip_test_page_and_logic_checks(api, imported_game, mo
     elif field in {"alternative_names", "hidden_alternative_names"}:
         value = ["First to Three"]
     else:
-        value = copy.deepcopy(raw[field])
+        value = copy.deepcopy(raw["images" if field == "cover" else field])
         if field == "tutorial":
             value["text"] = "A clearer tutorial description."
-        elif field == "images":
+        elif field in {"images", "cover"}:
             cover_before = api.client.get(f"/games/{game.id}").json()["cover_url"]
             value[0]["svg"] = value[0]["svg"].replace("<svg ", '<svg aria-label="Updated cover" ', 1)
+            if field == "cover":
+                value = value[0]
         else:
             value["es"]["display_name"] = "Nombre actualizado"
     result = patch_game(api, game, **{field: value})
@@ -94,10 +96,11 @@ def test_metadata_changes_skip_test_page_and_logic_checks(api, imported_game, mo
     assert stored.import_package["unit_tests"] == game.import_package["unit_tests"]
     current = api.client.get(f"/games/{game.id}/versions/{game.version}").json()
     assert current == result.json()
-    if field == "images":
+    if field in {"images", "cover"}:
+        images = [value, *raw["images"][1:]] if field == "cover" else value
         assert current["cover_url"] != cover_before
-        assert api.client.get(current["cover_url"]).text == value[0]["svg"]
-        assert stored.import_package["images"] == value
+        assert api.client.get(current["cover_url"]).text == images[0]["svg"]
+        assert stored.import_package["images"] == images
     elif field == "hidden_alternative_names":
         assert result.json()[field] == value
         assert result.json()["alternative_names"] == []
@@ -208,6 +211,7 @@ def test_explicit_null_is_rejected_without_new_version(api, imported_game, field
 
 @pytest.mark.parametrize("field,value", [
     ("images", [{"caption": "Cover", "svg": '<svg><script>run()</script></svg>'}] * 4),
+    ("cover", {"caption": "Cover", "svg": '<svg><script>run()</script></svg>'}),
     ("unit_tests", {"state_schema": {"$ref": "https://example.com/schema"}}),
     ("tutorial", {"text": "Broken", "html": "<h1>Missing device meta tag</h1>"}),
 ])
@@ -351,7 +355,7 @@ def test_openapi_exposes_optional_update_fields_and_resolvable_references(api):
     assert {
         "name", "description", "allowed_player_counts", "allows_leave_mid_match",
         "allows_join_mid_match", "client_code", "declarative_ui", "server_code",
-        "language", "rules", "ui_instructions", "tutorial", "images", "unit_tests", "translations",
+        "language", "rules", "ui_instructions", "tutorial", "images", "cover", "unit_tests", "translations",
     } <= set(schema["properties"])
 
     def check_references(value):

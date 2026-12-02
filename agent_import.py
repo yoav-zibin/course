@@ -162,6 +162,8 @@ for _name, _field in GameImport.model_fields.items():
     _update_fields[_name] = (_field.annotation | None, _info)
 _update_fields['game_addition_request_id_and_secret'] = (
     str, Field(min_length=1, max_length=200, repr=False))
+_update_fields['cover'] = (dict | None, Field(
+    default=None, description='Replace just the first image. Omit images when using cover.'))
 GameUpdate = create_model('GameUpdate', __base__=_PartialGame, **_update_fields)
 
 LOGIC_FIELDS = frozenset({'server_code', 'unit_tests', 'allowed_player_counts',
@@ -204,6 +206,12 @@ def merge_update(game, patch):
         game_addition_request_id_and_secret=patch.game_addition_request_id_and_secret,
     )
     supplied = patch.model_dump(exclude_unset=True)
+    if 'cover' in supplied:
+        if 'images' in supplied:
+            raise InvalidRequestError('Supply either cover or images')
+        if not values['images']:
+            raise InvalidRequestError('Supply images to add a cover and supporting images')
+        supplied['images'] = [supplied.pop('cover'), *values['images'][1:]]
     changed = {name for name, value in supplied.items()
                if name not in {'game_id', 'game_addition_request_id_and_secret'}
                and value != (values[name] if name != 'translations' else {

@@ -121,7 +121,8 @@ Every content field accepted by the complete import is optional in PATCH:
 and `translations`. Omitted fields retain their current values. Supplied
 objects and lists replace that field, so send a complete replacement object
 for `declarative_ui`, `unit_tests`, `tutorial`, or `translations`. Explicit
-`null` and unknown fields are rejected. Runtime state/move/view schemas are
+`null` and unknown fields are rejected. To replace just the carousel cover, send
+`cover` as one `{caption, svg}` object and omit `images`. Runtime state/move/view schemas are
 derived from `unit_tests`; change those schemas through that field.
 The PATCH request schema is in `/openapi.json` and `/docs`.
 
