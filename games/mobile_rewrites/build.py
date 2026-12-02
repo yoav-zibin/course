@@ -1,0 +1,171 @@
+"""Build versionable declarative packages from the original mobile game sources."""
+
+import argparse
+import html
+import json
+from pathlib import Path
+
+from game_platform.game_logic import GameLogic
+
+HERE = Path(__file__).resolve().parent
+GAMES = HERE.parent / "declarative"
+LOCALES = ("en", "es", "fr", "de", "pt", "zh", "hi", "ar")
+LABELS = (
+    ("Choose an action", "Elige una acción", "Choisissez une action", "Wähle eine Aktion", "Escolha uma ação", "选择行动", "एक चाल चुनें", "اختر إجراءً"),
+    ("Write, then choose", "Escribe y elige", "Écrivez puis choisissez", "Schreibe und wähle", "Escreva e escolha", "写完再选择", "लिखें, फिर चुनें", "اكتب ثم اختر"),
+    ("Make a guess", "Haz una suposición", "Faites un choix", "Gib einen Tipp ab", "Dê o seu palpite", "做出猜测", "अपना अनुमान लगाएँ", "اختر تخمينك"),
+    ("Remember the trail", "Recuerda el camino", "Mémorisez le parcours", "Merke dir den Weg", "Memorize o percurso", "记住路径", "रास्ता याद रखें", "تذكّر المسار"),
+    ("Your text", "Tu texto", "Votre texte", "Dein Text", "O seu texto", "输入文字", "अपना पाठ", "نصك"),
+    ("Choose an available action.", "Elige una acción disponible.", "Choisissez une action disponible.", "Wähle eine verfügbare Aktion.", "Escolha uma ação disponível.", "请选择可用行动。", "उपलब्ध चाल चुनें।", "اختر إجراءً متاحًا."),
+)
+COLOR_PAIRS = (
+    ("#263a4a", "#d9a256"), ("#183943", "#8ce1c7"), ("#443327", "#f7cb8a"),
+    ("#442938", "#f29a9e"), ("#273045", "#e1ac7d"), ("#253350", "#b3bdff"),
+    ("#422b4c", "#efa8db"), ("#212f4a", "#8bd6ec"), ("#3e302c", "#fac78e"),
+    ("#354125", "#bbdd85"), ("#263e33", "#9ddba9"), ("#422b33", "#f2aaba"),
+)
+def integer(lo, hi):
+    return {"type": "integer", "minimum": lo, "maximum": hi}
+
+
+def string(length):
+    return {"type": "string", "maxLength": length}
+
+
+def array(items, limit):
+    return {"type": "array", "items": items, "maxItems": limit}
+
+
+def obj(**properties):
+    return {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
+
+
+def schemas():
+    seat = integer(0, 3)
+    common = dict(seat=seat, step=integer(0, 36), scores=array(integer(0, 400), 4),
+                  history=array(string(160), 6), over={"type": "boolean"}, winners=array(seat, 4))
+    last = obj(seat=seat, label=string(80), entry=string(72))
+    state = obj(**common, data={"type": "object", "maxProperties": 12},
+                last={"anyOf": [last, {"type": "null"}]})
+    view = obj(**common, board=array(string(160), 12),
+               hint={"enum": ["choose", "guess", "write", "remember"]},
+               options=array(obj(index=integer(0, 15), label=string(80), text={"type": "boolean"}), 14))
+    view["properties"]["wide"] = {"type": "boolean"}
+    move = obj(index=integer(0, 15))
+    move["properties"]["entry"] = {"type": "string", "minLength": 1, "maxLength": 72}
+    return {"state": state, "view": view, "move": move}
+
+
+def artwork(view, title, colors, motif):
+    bg, accent = colors
+    parts = [f'<rect width="480" height="270" fill="{bg}"/>']
+    if view is None:
+        for i in range(6):
+            x, y = 75 + 66 * i, 131 + (i % 2 * 2 - 1) * (19 + motif * 2)
+            parts.append(f'<rect x="{x-22}" y="{y-22}" width="44" height="44" rx="10" fill="{accent}" opacity="{0.4+i/10}" transform="rotate({motif*6+i*18} {x} {y})"/>')
+        parts.append(f'<circle cx="241" cy="135" r="{84+motif*2}" fill="none" opacity="0.35" stroke="{accent}" stroke-width="4"/>')
+    else:
+        for i, value in enumerate(view["board"][:12]):
+            x, y = 33 + (i % 3) * 144, 38 + (i // 3) * 52
+            parts.append(f'<rect x="{x}" y="{y}" width="126" height="41" rx="5" fill="{accent}"/><text x="{x+63}" y="{y+27}" text-anchor="middle" fill="{bg}" font-size="13">{html.escape(value[:13])}</text>')
+        for i, score in enumerate(view["scores"]):
+            parts.append(f'<text x="{35+104*i}" y="254" fill="{accent}" font-size="18">{i+1} · {score}</text>')
+    return {"caption": title, "svg": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">' + "".join(parts) + "</svg>"}
+
+
+def examples(code, game_schemas, counts, colors, motif):
+    logic = GameLogic(code, game_schemas=game_schemas)
+    seed = 31
+    roster = [{"id": f"p{i}", "display_name": name, "kind": "human", "picture_url": "", "max_loss": 2}
+              for i, name in enumerate(("Ada", "Sam", "Jules", "Ola")[:min(counts)])]
+    ctx = {"players": roster, "pot": len(roster) * 2, "move_count": 0, "seed": seed}
+    result = logic.call("newMatch", ctx=ctx, seed=seed)
+    cases = []
+    while result["turn"] is not None:
+        before = result["state"]
+        mover = result["turn"][0]
+        ctx["move_count"] = before["step"]
+        move = logic.call("computerMove", before, mover, ctx=ctx, seed=seed)
+        result = logic.call("applyMove", before, mover, move, ctx=ctx, seed=seed)
+        after = result["state"]
+        if ctx["move_count"] == 0:
+            kind, title = "initial", "Apply the first available action"
+        elif result["turn"] is None:
+            kind, title = "terminal", "Resolve the final action"
+        elif ctx["move_count"] in (1, 3):
+            kind, title = "intermediate", f"Advance the game at action {ctx['move_count']+1}"
+        else:
+            continue
+        def view(state, player):
+            return logic.call("viewFor", state, player, ctx=ctx, seed=seed)
+        before_views = (view(before, mover), view(before, None))
+        after_views = (view(after, mover), view(after, None))
+        case = dict(kind=kind, name=title, description=title, ctx=ctx.copy(), state=before,
+                    player_id=mover, other_player_id=None, move=move, expected_state=after,
+                    expected_turn=result["turn"], view_of_mover=before_views[0], view_of_other=before_views[1],
+                    expected_view_of_mover=after_views[0], expected_view_of_other=after_views[1],
+                    images=[artwork(v, caption, colors, motif) for v, caption in zip(before_views+after_views,
+                            ("Mover before", "Spectator before", "Mover after", "Spectator after"))])
+        if kind == "terminal":
+            case.update(expected_payouts=result["payouts"], expected_outcome=result["outcome"])
+        cases.append(case)
+    return cases
+
+
+def build(record, motif):
+    key, name, original, old_file, rules_by_locale = record
+    original_package = json.loads((GAMES / f"{old_file}.json").read_text())
+    player_counts = original_package["allowed_player_counts"]
+    words = {lang: dict(zip(("choose", "write", "guess", "remember", "entry", "server_choose_an_available_action"),
+                            (row[i] for row in LABELS)))
+             for i, lang in enumerate(LOCALES)}
+    colors = COLOR_PAIRS[motif]
+    designs = (HERE / "designs.js").read_text()
+    start = designs.index(f"const {key} =")
+    next_design = designs.find("\nconst ", start)
+    design = designs[start:] if next_design == -1 else designs[start:next_design]
+    code = (HERE / "rules.js").read_text() + "\n" + design.strip() + f"\nconst SPEC = {key};\n"
+    game_schemas = schemas()
+    cases = examples(code, game_schemas, player_counts, colors, motif)
+    case_images = [case["images"][2] for case in cases[:3]]
+    bg, accent = colors
+    card = {"shape": "rect", "width": 140, "height": 45, "color": accent, "text_color": bg, "font_size": 16}
+    def instructions(lang):
+        return words[lang]["write" if "textChoice" in design else "choose"]
+    rules = rules_by_locale[0]
+    translations = {}
+    for lang, translated in zip(LOCALES[1:], rules_by_locale[1:]):
+        translations[lang] = dict(display_name=name, short_description=translated, game_logic_rules=translated,
+                                  game_ui_rules=instructions(lang), tutorial_strings={rules: translated},
+                                  client_strings=words[lang])
+    return dict(
+        name=name, description=rules, rules=rules, ui_instructions=instructions("en"),
+        language="en", allowed_player_counts=player_counts, all_state_public=False,
+        allows_join_mid_match=False, allows_leave_mid_match=False,
+        alternative_names=[], hidden_alternative_names=[original],
+        tutorial={"text": rules, "html": '<html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><p>' + html.escape(rules) + '</p></body></html>'},
+        images=[artwork(None, name, colors, motif), *case_images],
+        declarative_ui={
+            "format": "buildplay-ui", "version": 1, "viewport": {"width": 480, "height": 540},
+            "boards": [{"id": "table", "kind": "free", "x": 0, "y": 0, "width": 480, "height": 540,
+                        "color": bg, "line_color": bg}],
+            "piece_types": {"tile": card, "wide": {**card, "width": 439, "height": 26}},
+            "strings": words["en"],
+            "ui_code": "const WORDS = " + json.dumps(words["en"], ensure_ascii=False) + ";\n" + (HERE / "scene.js").read_text(),
+        },
+        server_code=code, translations=translations,
+        unit_tests={**{f"{key}_schema": value for key, value in game_schemas.items()}, "cases": cases},
+        game_addition_request_id_and_secret=f"example-package-{key}",
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games", nargs="*")
+    args = parser.parse_args()
+    for i, record in enumerate(json.loads((HERE / "catalog.json").read_text())):
+        key = record[0]
+        if not args.games or key in args.games:
+            path = GAMES / f"{key}.json"
+            path.write_text(json.dumps(build(record, i), ensure_ascii=False, indent=2) + "\n")
+            print(path.name, flush=True)
