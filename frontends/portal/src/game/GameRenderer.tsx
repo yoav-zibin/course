@@ -99,6 +99,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
   const alive = useRef(true), revision = useRef(0), renderedRevision = useRef(-1), sent = useRef(false);
   const local = useRef<Json>(null), latest = useRef<StateMessage | null>(null), lastPaint = useRef<StateMessage | null>(null);
   const sceneRef = useRef<Scene>({}), queue = useRef(Promise.resolve());
+  const battleshipShot = useRef<{moveCount:number;pieces:Map<string,'mark_hit'|'mark_miss'>}|null>(null);
   const lastResponse = useRef<PresentationResult | null>(null);
   const lastTimelineKey = useRef<string | undefined>(undefined);
   const animationKeys = useRef(new Map<string,string>());
@@ -194,6 +195,36 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     const {result,resolved} = prepared;
     const raw = result.scene;
     const next = boardPresentation ? boardPresentation.presentScene(resolved,latest.current!) : resolved;
+    const message=latest.current!;
+    const moveCount=message.move_count;
+    const previousMoveCount=lastPaint.current?.move_count;
+    const newMove=stateChange&&!message.replay&&typeof moveCount==='number'&&Number.isInteger(moveCount)&&
+      typeof previousMoveCount==='number'&&Number.isInteger(previousMoveCount)&&moveCount>previousMoveCount;
+    const isBattleship=!!spec.piece_types.mark_hit&&!!spec.piece_types.mark_miss&&
+      spec.boards.some(board=>board.id==='own')&&spec.boards.some(board=>board.id==='target');
+    let newShot=false;
+    if(isBattleship&&newMove){
+      const before=new Map<string,Piece>();
+      for(const piece of sceneRef.current.pieces||[])before.set(piece.id,piece);
+      const marks=new Map<string,'mark_hit'|'mark_miss'>();
+      for(const piece of next.pieces||[]){
+        if(!/^(own|target)_\d+_\d+$/.test(piece.id)||
+          (piece.type!=='mark_hit'&&piece.type!=='mark_miss'))continue;
+        if(before.get(piece.id)?.type!==piece.type)marks.set(piece.id,piece.type);
+      }
+      if(marks.size){battleshipShot.current={moveCount:moveCount!,pieces:marks};newShot=true;}
+      else battleshipShot.current=null;
+    }else if(isBattleship&&typeof moveCount==='number'&&battleshipShot.current?.moveCount===moveCount){
+      // Keep the same animation key on repeated state deliveries. This avoids
+      // restarting the effect while the previous frame is still being painted.
+    }else if(stateChange)battleshipShot.current=null;
+    const shot=battleshipShot.current;
+    if(isBattleship&&typeof moveCount==='number'&&shot?.moveCount===moveCount&&next.pieces){
+      next.pieces=next.pieces.map(piece=>{
+        const mark=shot.pieces.get(piece.id);
+        return mark&&piece.type===mark?{...piece,animation:{kind:'pulse',key:`battleship-shot-${moveCount}-${piece.id}`,duration_ms:620}}:piece;
+      });
+    }
     // A host may provide an equivalent control outside the board. Omit its
     // board counterpart from both rendering and hit testing.
     if (omitPieceId && next.pieces) next.pieces = next.pieces.filter(piece => piece.id !== omitPieceId);
@@ -201,7 +232,6 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     const requested = result.animations ?? [];
     if (result.make_move !== undefined && (stateChange || !canMove(latest.current,sent.current))) throw new Error(copyText("Only a current player interaction may submit a move"));
     const previous=lastResponse.current;
-    const message=latest.current!;
     const historyStep=stateChange && !!message.replay && !!lastPaint.current?.replay &&
       Math.abs((message.move_count??NaN)-(lastPaint.current.move_count??NaN))===1;
     const reverse=historyStep && message.move_count!<lastPaint.current!.move_count!;
@@ -237,6 +267,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       timelineGhosts=plan.ghosts;
       timelineDuration=plan.duration;
     }
+    animate=animate||newShot;
     if (result.timeline) lastTimelineKey.current=result.timeline.key;
     animate=animate && !current.current.reducedMotion;
     local.current = result.local_state === undefined ? null : copy(result.local_state);
@@ -259,9 +290,10 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       const started=Date.now();
       setDisplay(old=>({scene:next,previous:before,animate,serial:old.serial+1,replay,ghosts:animate && timeline ? timelineGhosts : replay?historyChanges(before,next).removed:[],moves,tracks,inferGroups,started}));
       if(animate){
-        const movement=explicit?0:animations===null?spec.motion?.move_ms??1440:Math.max(0,...[...moves!.values()].map(track=>track.duration));
-        const duration=timelineDuration ?? (explicit?Math.max(0,...[...tracks!.values()].map(track=>track.duration+track.delay)):
-          Math.max(movement,...(next.pieces||[]).filter(p=>animations===null||p.animation?.kind!=='move').map(p=>(p.animation?.duration_ms??(p.animation?.kind==='roll'?spec.motion?.roll_ms??650:0))+(p.animation?.delay_ms||0)))+(spec.motion?.roll_settle_ms??0)+(spec.motion?.turn_pause_ms??0));
+        const movement=explicit?0:animations===null?(newShot?620:spec.motion?.move_ms??1440):Math.max(0,...[...moves!.values()].map(track=>track.duration));
+        const regularDuration=explicit?Math.max(0,...[...tracks!.values()].map(track=>track.duration+track.delay)):
+          Math.max(movement,...(next.pieces||[]).filter(p=>animations===null||p.animation?.kind!=='move').map(p=>(p.animation?.duration_ms??(p.animation?.kind==='roll'?spec.motion?.roll_ms??650:0))+(p.animation?.delay_ms||0)))+(spec.motion?.roll_settle_ms??0)+(spec.motion?.turn_pause_ms??0);
+        const duration=timelineDuration??Math.max(newShot?620:0,regularDuration);
         motionUntil.current=Date.now()+duration;setMotionBusy(true);callbacks.current.onAnimationStateChange?.(true);
         if(motionTimer.current)clearTimeout(motionTimer.current);
         motionTimer.current=setTimeout(()=>{if(alive.current){setMotionBusy(false);setDisplay(old=>({...old,animate:false,ghosts:[],tracks:undefined,moves:undefined}));callbacks.current.onAnimationStateChange?.(false);}},duration);
@@ -833,6 +865,12 @@ const PieceGraphic=memo(function PieceGraphic({piece,previous,spec,animate,seria
   const rotation=authored?.rotation??(inferMovement?(previous?.rotation||0)+((piece.rotation||0)-(previous?.rotation||0))*eased:piece.rotation||0);
   const scale=authored?.scale??(inferMovement?(previous?.scale??1)+((piece.scale??1)-(previous?.scale??1))*eased:piece.scale??1);
   const pulseScale=popAnimation&&needsAnimation?(p<.48?.46+.72*p/.48:1.18-.18*(p-.48)/.52):1;
+  const shotKind=piece.type==='mark_hit'?'hit':piece.type==='mark_miss'?'miss':undefined;
+  const entryKind=!sceneTrack&&animate&&newEffect&&piece.animation?.kind==='pulse'?shotKind:undefined;
+  const impactScale=entryKind==='hit'?3.4-2.4*eased:1;
+  const missScale=entryKind==='miss'?(eased<.78?.01+1.15*eased/.78:1.16-.16*(eased-.78)/.22):1;
+  const eventOpacity=entryKind==='miss'?Math.min(1,eased*1.8):entryKind==='hit'?.9+.1*eased:1;
+  const visualScale=pulseScale*impactScale*missScale;
   const actions=pieceActions(piece),outline=selected?'#b8ff67':enabled&&actions.length?'#79d5ff':'transparent';
   const roll=!sceneTrack&&animate&&newEffect&&piece.animation?.kind==='roll'?(1-p)*360:0;
   const notice=!sceneTrack&&piece.animation?.kind==='notice'?(animate&&newEffect&&p>.02&&p<.96?1:0):1;
@@ -847,7 +885,7 @@ const PieceGraphic=memo(function PieceGraphic({piece,previous,spec,animate,seria
   if(type.shape==='group'&&!actions.length)return null;
   const shared = piece.face==='back' || ['card','card_pile','dice','counter'].includes(type.shape);
   const customFace = piece.face==='back' ? type.back_asset : piece.asset??type.asset;
-  return <G transform={`translate(${x} ${y}) rotate(${rotation+roll}) scale(${piece.mirror_x||piece.mirror_y ? `${scale*pulseScale*(piece.mirror_x?-1:1)} ${scale*pulseScale*(piece.mirror_y?-1:1)}` : scale*pulseScale})`} opacity={concealed?0:(authored?.opacity??piece.opacity??1)*notice*fade} {...accessibility} {...touchStyle}>
+  return <G transform={`translate(${x} ${y}) rotate(${rotation+roll}) scale(${piece.mirror_x||piece.mirror_y ? `${scale*visualScale*(piece.mirror_x?-1:1)} ${scale*visualScale*(piece.mirror_y?-1:1)}` : scale*visualScale})`} opacity={concealed?0:(authored?.opacity??piece.opacity??1)*notice*fade*eventOpacity} {...accessibility} {...touchStyle}>
     {shared ? <TabletopGraphic piece={piece} type={type} width={size.width} height={size.height}
       artwork={customFace && <Asset spec={spec} id={customFace} x={-size.width/2} y={-size.height/2} width={size.width} height={size.height}/>}/> :
      type.shape==='group' ? null : type.shape==='circle'?<Ellipse rx={size.width/2} ry={size.height/2} fill={type.color||'#d2ff5a'} stroke={type.border_color||'#0d202c'} strokeWidth={2}/>:type.shape==='hex'?<Polygon points={Array.from({length:6},(_,i)=>`${Math.cos((i*60+30)*Math.PI/180)*size.width/2},${Math.sin((i*60+30)*Math.PI/180)*size.height/2}`).join(' ')} fill={type.color||'#d2ff5a'} stroke={type.border_color||'#0d202c'} strokeWidth={2}/>:type.shape==='rect'?<Rect x={-size.width/2} y={-size.height/2} width={size.width} height={size.height} rx={4} fill={type.color||'#e4eced'} stroke={type.border_color||'#1d3544'} strokeWidth={2}/>:null}
