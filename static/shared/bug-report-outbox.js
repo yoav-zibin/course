@@ -15,11 +15,13 @@
       return raw ? JSON.parse(raw) : null;
     }
 
-    function deliver(key, scope, send, immediate = false) {
+    function deliver(key, senderFor, immediate = false, isCurrent = () => true) {
       if (inFlight.has(key)) return inFlight.get(key);
       const pending = (async () => {
         const entry = await read(key);
-        if (entry?.scope !== scope || !isOnline()) return null;
+        if (!entry || !isCurrent() || !isOnline()) return null;
+        const send = senderFor(entry.scope);
+        if (!send) return null;
         if (entry.retryAt > Date.now() && !(immediate && entry.networkFailure)) return null;
         let receipt;
         try {
@@ -55,30 +57,31 @@
       const key = prefix + (body.automatic ? "auto." : "manual.") + id;
       const saved = await exclusive(async () => {
         const keys = (await storage.keys()).filter(item => item.startsWith(prefix));
-        const count = keys.filter(item => item.startsWith(prefix + (body.automatic ? "auto." : "manual."))).length;
-        if (count >= (body.automatic ? 10 : 5)) throw new Error("The saved bug report queue is full.");
+        if (keys.length >= 5) return "queue";
         try {
           await storage.setItem(key, JSON.stringify({id, scope, body}));
-          return true;
+          return "saved";
         } catch (error) {
           if (!storageIsFull(error)) throw error;
-          return false;
+          return "storage";
         }
       });
-      if (!saved) {
+      if (saved !== "saved") {
         // The caller retains the draft on error. A queued result would clear it
         // and claim that an entry which could not be written will send later.
-        if (!isOnline()) throw new Error("Device storage is full. Reconnect and try sending the report again.");
+        if (!isOnline()) throw new Error(saved === "queue"
+          ? "The saved bug report queue is full. Reconnect and try sending the report again."
+          : "Device storage is full. Reconnect and try sending the report again.");
         return send(body, id);
       }
-      return deliver(key, scope, send);
+      return deliver(key, entryScope => entryScope === scope ? send : undefined);
     }
 
-    async function flush(scope, send, immediate = false, isCurrent = () => true) {
+    async function flush(senderFor, immediate = false, isCurrent = () => true) {
       if (!isOnline() || !isCurrent()) return;
       for (const key of await storage.keys()) {
         if (!isCurrent() || !isOnline()) return;
-        if (key.startsWith(prefix)) await deliver(key, scope, send, immediate).catch(() => {});
+        if (key.startsWith(prefix)) await deliver(key, senderFor, immediate, isCurrent).catch(() => {});
       }
     }
 

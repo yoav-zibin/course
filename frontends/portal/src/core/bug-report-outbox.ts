@@ -15,22 +15,26 @@ type Receipt = {id?: string; status: string};
 type SendReport = (body: BugReportBody, id: string) => Promise<Receipt>;
 type Outbox = {
   submit(scope: string, body: BugReportBody, send: SendReport): Promise<Receipt | null>;
-  flush(scope: string, send: SendReport, immediate?: boolean, isCurrent?: () => boolean): Promise<void>;
+  flush(senderFor: (scope: string) => SendReport | undefined, immediate?: boolean, isCurrent?: () => boolean): Promise<void>;
 };
 const {createOutbox} = require('../../../../static/shared/bug-report-outbox.js');
 const outbox: Outbox = createOutbox(storage, (run: () => Promise<unknown>) => storage.exclusive('bug-reports', run), requestId, isOnline);
 
 export function portalBugReports(base: string, account: Account | null, locale: string) {
-  const scope = JSON.stringify([base, account?.id ?? null]);
+  const scopeFor = (owner: Account | null) => JSON.stringify([base, owner?.id ?? null]);
   const api = new PortalApi(base, () => locale, (url, options) => fetch(url, {...options, credentials: 'omit'}));
-  const send: SendReport = (body, id) => api.request('POST', '/bug-reports', body, account, id);
+  const sendFor = (owner: Account | null): SendReport =>
+    (body, id) => api.request('POST', '/bug-reports', body, owner, id);
   return {
     async submit(body: BugReportBody) {
       if (!base || readLocalUiTest()) throw new Error('Bug reporting is unavailable in this session.');
-      return outbox.submit(scope, body, send);
+      return outbox.submit(scopeFor(account), body, sendFor(account));
     },
-    flush(immediate: boolean, isCurrent: () => boolean) {
-      return outbox.flush(scope, send, immediate, isCurrent);
+    flush(accounts: readonly Account[], immediate: boolean, isCurrent: () => boolean) {
+      const senders = new Map(accounts.map(owner => [scopeFor(owner), sendFor(owner)]));
+      senders.set(scopeFor(null), sendFor(null));
+      if (account) senders.set(scopeFor(account), sendFor(account));
+      return outbox.flush(scope => senders.get(scope), immediate, isCurrent);
     },
   };
 }

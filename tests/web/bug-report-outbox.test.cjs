@@ -8,6 +8,7 @@ const quotaError = () => new DOMException('Storage is full', 'QuotaExceededError
 function fixture({online = true, writeError = null} = {}) {
   const entries = new Map();
   let locked = false;
+  let nextId = 0;
   const storage = {
     async keys() { return [...entries.keys()]; },
     async getItem(key) { return entries.get(key); },
@@ -23,8 +24,8 @@ function fixture({online = true, writeError = null} = {}) {
     locked = true;
     try { return await run(); }
     finally { locked = false; }
-  }, () => 'report-key', () => online);
-  return {outbox, entries, isLocked: () => locked};
+  }, () => ++nextId === 1 ? 'report-key' : `report-key-${nextId}`, () => online);
+  return {outbox, entries, isLocked: () => locked, goOnline: () => { online = true; }};
 }
 
 test('full storage sends an online bug report directly with its submission key', async () => {
@@ -58,4 +59,44 @@ test('an offline report is still queued if the durable write succeeds', async ()
   assert.equal(result, null);
   assert.deepEqual(JSON.parse(entries.get('buildplay.bug-report.v1.manual.report-key')),
     {id: 'report-key', scope: 'account', body});
+});
+
+test('one queue holds at most five reports across accounts and report types', async () => {
+  const {outbox, entries, goOnline} = fixture({online: false});
+  const noSend = () => assert.fail('Offline network request');
+  for (let n = 0; n < 5; n++) {
+    await outbox.submit(n % 2 ? 'account' : 'visitor', {...body, automatic: n === 0}, noSend);
+  }
+  await assert.rejects(outbox.submit('another account', body, noSend), /queue is full/);
+  goOnline();
+  const receipt = {id: 'delivered', status: 'open'};
+  assert.equal(await outbox.submit('another account', body, async () => receipt), receipt);
+  assert.equal(entries.size, 5);
+});
+
+test('reconnecting after sign-in drains reports using their original scope', async () => {
+  const {outbox, entries, goOnline} = fixture({online: false});
+  const noSend = () => assert.fail('Offline network request');
+  await outbox.submit('visitor', body, noSend);
+  await outbox.submit('previous account', body, noSend);
+  await outbox.submit('unavailable account', body, noSend);
+  await outbox.submit('current account', body, noSend);
+  goOnline();
+  const sends = [];
+  await outbox.flush(scope => {
+    if (scope === 'unavailable account') return undefined;
+    return async (sent, key) => {
+      sends.push([scope, key]);
+      assert.deepEqual(sent, body);
+      if (scope === 'current account') throw new Error('Connection lost');
+      return {id: key, status: 'open'};
+    };
+  }, true);
+  assert.deepEqual(sends, [
+    ['visitor', 'report-key'],
+    ['previous account', 'report-key-2'],
+    ['current account', 'report-key-4'],
+  ]);
+  assert.deepEqual([...entries.values()].map(raw => JSON.parse(raw).scope),
+    ['unavailable account', 'current account']);
 });

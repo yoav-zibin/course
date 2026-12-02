@@ -356,12 +356,12 @@ export default function App() {
     if(localOnly||!p.ready||!p.network||!p.baseUrl)return;
     let active=true;
     const reports=portalBugReports(p.baseUrl,p.account,p.locale);
-    const flush=(immediate=false)=>{void reports.flush(immediate,()=>active).catch(()=>{});};
+    const flush=(immediate=false)=>{void reports.flush(p.accounts,immediate,()=>active).catch(()=>{});};
     flush(true);
     const resume=AppState.addEventListener('change',state=>{if(state==='active')flush(true);});
     const timer=setInterval(()=>{if(AppState.currentState==='active')flush();},30_000);
     return()=>{active=false;resume.remove();clearInterval(timer);};
-  },[localOnly,p.ready,p.network,p.baseUrl,p.account?.id,p.account?.password,p.locale]);
+  },[localOnly,p.ready,p.network,p.baseUrl,p.account?.id,p.account?.password,p.accounts,p.locale]);
   const history=useMatchHistory(p);
   const [menuMatch,setMenuMatch]=useState<string|null>(null);
   const [focusedMatch,setFocusedMatch]=useState<string|null>(null);

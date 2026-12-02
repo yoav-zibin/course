@@ -26,11 +26,16 @@
 
   const accountSnapshot = BuildPlayStorage.watchItem("game-platform.accounts.v1");
   const currentSnapshot = BuildPlayStorage.watchItem("game-platform.current-account.v1");
+  function rememberedAccounts() {
+    try {
+      const stored = window.Auth?.accounts?.() || JSON.parse(accountSnapshot() || "[]");
+      return Array.isArray(stored) ? stored : [];
+    } catch {return [];}
+  }
   function identity() {
     try {for (const input of document.querySelectorAll('input[type="password"]')) if (input.value) secrets.add(input.value);} catch { /* Storage restrictions must not stop input redaction. */ }
     try {
-      const stored = window.Auth?.accounts?.() || JSON.parse(accountSnapshot() || "[]");
-      const remembered = Array.isArray(stored) ? stored : [];
+      const remembered = rememberedAccounts();
       for (const account of remembered) if (account?.password) secrets.add(account.password);
       if (adminPage) return null;
       return window.Auth?.current?.() || remembered.find(account => account.id === currentSnapshot()) || null;
@@ -154,8 +159,13 @@
   }
   function flushReports(immediate = false) {
     if (!topLevel || claimed || !outbox || !nativeFetch) return;
-    const {reportScope, send} = delivery(syncScope()), activeScope = scope;
-    void outbox.flush(reportScope, send, immediate, () => !claimed && scope === activeScope).catch(() => {});
+    const user = syncScope(), activeScope = scope;
+    const owners = adminPage ? [user] : [null, ...rememberedAccounts().filter(account => account?.id && account?.password), user];
+    const senders = new Map(owners.map(owner => {
+      const {reportScope, send} = delivery(owner);
+      return [reportScope, send];
+    }));
+    void outbox.flush(reportScope => senders.get(reportScope), immediate, () => !claimed && scope === activeScope).catch(() => {});
   }
   function ownEndpoint(url) {return ["/bug-reports", "/client-errors"].includes(path(url));}
   function telemetry(kind, message, source) {
