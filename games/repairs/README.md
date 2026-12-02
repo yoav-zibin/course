@@ -58,7 +58,7 @@ match winner.
 | Poker | 6 | `52558ab7-e15e-4295-832a-31088ccd2ad1` |
 | Kismet | 4 | `75023fd2-244e-4386-bab7-ed69a743e660` |
 | Call Bridge | 5 | `9bfbf1d3-1138-44e6-a937-7bf7dc281bbf` |
-| Hong Kong Mahjong | 7 | `db333716-cdc9-442f-aa4d-6e2f3899ffbd` |
+| Hong Kong Mahjong | 7, 8 | `db333716-cdc9-442f-aa4d-6e2f3899ffbd` |
 | Riichi Mahjong | 5 | `e370e114-3822-4aa3-b760-f84b89f651f5` |
 | Azul | 1 | `881012c7-c713-4dba-a617-0f7d9b82a48f` |
 | Boggle | 2 | `7ef83fe8-54d9-4e5b-aedc-3a22ea3a7bae` |
