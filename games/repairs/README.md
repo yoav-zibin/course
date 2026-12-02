@@ -1018,3 +1018,20 @@ combat and turn-start results. The server reports wins in free and staked
 matches, including forfeits. A queued Lucky Charm must be used before
 playing another, and bonus-only attack cards are playable before the
 attack window closes. [Publisher rules reference](https://dice-throne.rulepop.com/)
+
+For Shatranj v6 (`69f949b3-80f8-4022-824a-19957dc2cbad`), extract the
+pinned authoring package's server and UI JavaScript and UI instructions as
+plain text. Serialize its boards, motion, piece types, strings, viewport,
+public-state flag, approved examples and schemas, and seven authored
+translations as sorted, two-space UTF-8 JSON. End each file with a newline.
+Apply `shatranj-v6.patch` with `patch -p1` to build v7.
+
+The board marks legal pieces, captures and the last move, names the player
+to move, and explains the result. Pass-and-play uses a shared orientation
+and skips the private handoff. The rules reject extra move fields and report
+the winner or draw independently of the token pot, including after a
+forfeit. BuildPlay uses the two-player e-file setup, automatic ferz
+promotion, stalemate wins, one reply to a bared king when a legal move is
+available, and a 240-half-move draw limit.
+[H. J. R. Murray's A History of Chess](https://upload.wikimedia.org/wikipedia/commons/d/db/A_History_of_Chess_HJR_Murray.pdf#page=90)
+· [PyChess rules](https://www.pychess.org/variants/shatranj)
