@@ -37,6 +37,7 @@ match winner.
 | Farkle | 6, 7 | `7ef98cb4-dc49-462e-8141-42d725910de4` |
 | Mexican Train | 4 | `97ac7f0f-5566-4f80-96fb-6d14001e1a50` |
 | Pig (30 points) | 4 | `e88b208a-a60f-47f2-954e-84fb2e03985a` |
+| Pig (100 points) | 4 | `4cf1f12c-70ff-4a41-9df0-d4758a59b84b` |
 | Codenames | 3, 7, 8 | `43c459a8-10f6-42ff-a147-32a16eb1d916` |
 | American Mahjong | 4 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | American Mahjong (printed house card) | 6 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
@@ -561,3 +562,13 @@ the white chips exceed seven. The repair keeps those rules and records the
 last action across turn and round changes, rejects malformed move fields,
 and reports wins and ties to the Portal.
 [Schmidt Spiele English rulebook](https://www.schmidtspiele.de/files/Retail/72dpi_PNG/88220_Quack_rules_english_2024.pdf)
+
+For Pig (100 points) v4, export the pinned `server.js`, `ui.js`, and
+`ui_instructions.txt` as text. Serialize the boards, piece types, strings,
+viewport, approved examples and schemas (`unit_tests.json`), and seven
+authored translations as sorted, two-space UTF-8 JSON. Apply
+`pig-100-v4.patch`. The game uses one die with two to four players in join
+order. A 1 loses the turn total, and the first player to bank at least 100
+wins. Holding at zero passes, and a departure awards the match to the
+highest-scoring remaining player, with join order breaking ties.
+[Neller and Presser’s rules](https://cupola.gettysburg.edu/csfac/7/)
