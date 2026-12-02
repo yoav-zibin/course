@@ -28,7 +28,7 @@ from starlette.datastructures import MutableHeaders
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
-from pydantic import BaseModel, ConfigDict, Field, JsonValue
+from pydantic import BaseModel, ConfigDict, Field, JsonValue, TypeAdapter
 
 from game_platform.invariants import InvariantRequest, InvariantReport, check_invariants
 from game_platform import i18n, observability
@@ -1003,6 +1003,9 @@ def get_legacy_game(
     )
 
 
+_GAME_SUMMARY_LIST = TypeAdapter(list[GameSummaryOut])
+
+
 @router.get("/games")
 def list_games(
     platform: Platform,
@@ -1012,8 +1015,16 @@ def list_games(
     must match, ignoring case). The list never includes code: with every game's
     client and server code included, it was over a megabyte, and nobody reads
     code from a list. Load one game in full from /games/{id}/versions/{version}."""
-    games = platform.list_games(query=q, include_code=False)
-    return [GameSummaryOut.of(game) for game in games]
+    def summaries():
+        games = platform.list_games(query=q, include_code=False)
+        return [GameSummaryOut.of(game) for game in games]
+
+    cache = getattr(platform._store, "public_game_payload", None)
+    if cache is None or len(q) > 128:
+        return summaries()
+    query = tuple(q.casefold().split())
+    body = cache(("catalog-list", query), lambda: _GAME_SUMMARY_LIST.dump_json(summaries()))
+    return Response(body, media_type="application/json")
 
 
 @router.get("/games/popular", include_in_schema=False)

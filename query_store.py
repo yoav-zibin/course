@@ -429,6 +429,8 @@ class QueryStore:
             self._cache.drop_where(lambda k: k[0] == "query" and k[1] == kind)
         if visibility_removed:
             self._public_game_payloads.clear()
+        elif game_header:
+            self._public_game_payloads.drop_where(lambda k: k[0] == "catalog-list")
 
     def _kind_for_path(self, path):
         prefix = self.namespace + "_"
@@ -487,11 +489,11 @@ class QueryStore:
         translations = list(translations)
         self.translation_memory.put(translations)
         locales = {translation.locale for translation in translations}
-        self._public_game_payloads.drop_where(lambda k: k[1] in locales)
+        self._public_game_payloads.drop_where(lambda k: k[0].startswith("i18n-") and k[1] in locales)
 
     def delete_translation(self, locale, source_hash):
         self.translation_memory.delete(locale, source_hash)
-        self._public_game_payloads.drop_where(lambda k: k[1] == locale)
+        self._public_game_payloads.drop_where(lambda k: k[0].startswith("i18n-") and k[1] == locale)
 
     def record_game_match_start(self, game_id, player_count):
         """Adds one started match's player count to its durable popularity score.

@@ -47,6 +47,23 @@ def test_public_bundle_cache_reuses_etag_and_drops_unpublished_game():
         store.close()
 
 
+def test_catalog_list_reuses_rendered_payload_and_reflects_committed_writes():
+    store = query_store()
+    api = Api(store=store)
+    try:
+        owner = api.new_user("catalog owner")
+        first_id = api.new_game(owner=owner)
+        first = api.request("GET", "/games", params={"q": "POKER"})
+        assert [row["id"] for row in first.json()] == [first_id]
+        with patch.object(api.platform, "list_games", side_effect=AssertionError("rerendered catalog")):
+            assert api.request("GET", "/games", params={"q": "poker "}).content == first.content
+        second_id = api.new_game(owner=owner)
+        api.ok("POST", f"/games/{first_id}/unpublish", as_user=owner)
+        assert [row["id"] for row in api.ok("GET", "/games")] == [second_id]
+    finally:
+        store.close()
+
+
 def test_popularity_metadata_read_hides_unpublished_games_from_all_accounts():
     store = query_store()
     api = Api(store=store)
