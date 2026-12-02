@@ -199,6 +199,22 @@ two-space indentation and a trailing newline. For Checkers, write the first
 image’s SVG to `cover.svg`. For Tic-Tac-Toe, serialize
 `declarative_ui.piece_types` to `piece_types.json` and the
 `all_state_public` field to `metadata.json`.
+
+For Tic-Tac-Toe v7 (`3a3c1981-77a3-4fc4-83c5-a37ff604c240`), extract
+`server.js`, `ui.js`, and `ui_instructions.txt` from the pinned authoring
+package. Serialize the boards, piece types, strings, viewport, approved examples
+and schemas (`unit_tests.json`), and seven authored translations as sorted,
+two-space UTF-8 JSON. End each file with a newline and apply
+`tic-tac-toe-v7.patch` with `patch -p1`.
+
+The compact board shows whose turn it is, highlights legal squares, marks the
+latest placement, and outlines every completed winning line. The board names
+the winning mark or shows a draw to players and spectators. BuildPlay keeps
+the classic two-player 3×3 game with X first, including a win on the ninth
+placement when the last square completes a line.
+[Exploratorium rules](https://annex.exploratorium.edu/brain_explorer/tictactoe.html)
+· [UC Berkeley GamesCrafters rules](https://gamescrafters.berkeley.edu/games/software.php?game=tictactoe)
+
 For Samurai v6, export the authoring package and write `server_code`,
 `declarative_ui.ui_code`, and `ui_instructions` to `server.js`, `ui.js`, and
 `ui_instructions.txt`. Export the presentation's `boards`, `piece_types`,
