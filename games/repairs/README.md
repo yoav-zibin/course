@@ -67,7 +67,7 @@ match winner.
 | Craps | 6 | `cb76dfc6-a1a9-4a2a-9d0c-b978d9bad2d8` |
 | Chu Shogi | 4 | `90645e1d-9893-4502-a489-f3a448e22eaf` |
 | Chaturanga | 6, 7 | `578a73cd-2ba0-4da5-bc14-6fb233fe6a70` |
-| Makruk | 6 | `06970fa5-bfbe-47d8-8adb-0735ea322f64` |
+| Makruk | 6, 8 | `06970fa5-bfbe-47d8-8adb-0735ea322f64` |
 | Poker | 5 | `52558ab7-e15e-4295-832a-31088ccd2ad1` |
 | Poker | 6 | `52558ab7-e15e-4295-832a-31088ccd2ad1` |
 | Kismet | 4 | `75023fd2-244e-4386-bab7-ed69a743e660` |
@@ -655,6 +655,18 @@ the turned trump in the opening trick, highlights legal cards, and reports
 each completed trick and the final partnership totals.
 [Bicycle Cards](https://bicyclecards.com/how-to-play/whist) and
 [Pagat](https://www.pagat.com/whist/whist.html) document the deal and trick play.
+
+For Makruk v8, export the pinned server and UI JavaScript, rules and UI
+instructions as plain text. Serialize boards, motion, piece types, strings,
+viewport, approved examples and schemas, and seven authored translations as
+sorted, two-space-indented UTF-8 JSON. Apply `makruk-v8.patch` to build v9.
+BuildPlay keeps the automatic endgame counts, sixth-rank promotion, and
+240-ply draw limit. The repair fits the board to narrow screens, marks move
+destinations and the checked king, records the last move and result, and
+draws immediately when only the kings remain.
+[Thai Makruk Association competition laws](https://thaisports.org/wp-content/uploads/2026/10/%E0%B8%81%E0%B8%95%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%81%E0%B9%84%E0%B8%97%E0%B8%A2_2569-final_A1.pdf)
+and [PyChess's Makruk rules](https://www.pychess.org/variants/makruk)
+document piece movement, promotion, and endgame counting.
 
 For Connect6 v7, export the pinned authoring package. Extract `server.js`,
 `ui.js`, `description.txt`, `rules.txt`, and `ui_instructions.txt` as
