@@ -31,21 +31,21 @@
       "9edbc3e1-03d3-4a05-9861-ad64372bd133": "Quoridor",
       "cf74f047-f5e8-43ab-9cf8-308b373bf4b7": "Santorini",
       "3b2be137-e8dc-4226-aa2b-205e7a83ed9e": "Arimaa",
-      "2421b144-2f50-4c51-acd5-61b58ef87e90": "Battle Sheep",
+      "38dc3235-b7f8-4434-827d-0ea92042a601": "Hey, That's My Fish!",
       "5251f8a9-0461-40aa-b263-f389cbd9af63": "Game of the Amazons",
       "0bd0b8dc-9aeb-4081-9e3c-5da7ae9554e4": "Ataxx",
-      "8343f669-f3bd-4c02-a3e9-cbd86d8da2ec": "YINSH",
+      "2421b144-2f50-4c51-acd5-61b58ef87e90": "Battle Sheep",
       "d7967539-2c46-45fe-a12a-0687bc055681": "Onitama",
       "6052458c-a65d-4c1b-973e-e78185875373": "The Duke",
       "bd55df1e-694c-42f1-a7af-50e1c60bbf53": "TZAAR",
+      "8343f669-f3bd-4c02-a3e9-cbd86d8da2ec": "YINSH",
       "7b0eae77-7151-4913-a264-afe8c087fde5": "DVONN",
-      "6a386272-b7df-4dfe-b28a-12952b3a08e5": "GIPF",
       "e823fd3f-35e9-42f4-b758-4c6c88db4ecd": "Ludus Latrunculorum",
       "f6206e6c-a71b-4334-a979-6ae91a328906": "Seega",
       "dfe6fffd-d226-4e73-ab59-7e76d3700631": "Mu Torere",
       "c5b9bbc7-9aa1-4df3-a80f-c07dc6013ad9": "Rumis",
       "8607e012-c12b-4f34-9cb7-ba0178883429": "Focus",
-      "740ddeda-e7b1-4303-807b-154d6a4fd682": "Lines of Action",
+      "6a386272-b7df-4dfe-b28a-12952b3a08e5": "GIPF",
       "e0cf0888-8936-47fb-b8cd-36c4682ad60b": "Kamisado",
       "47cc7da1-583f-439f-acb6-38d78e0bb070": "Khet",
       "2dcdd653-4c4e-4ad0-8046-6a9fecc81a24": "Zertz",
@@ -69,7 +69,10 @@
       "68c8aa40-15e0-4e16-9d28-f8a77a2856ad": "Latrunculi",
       "5f66e296-231e-47de-929d-2309d2053931": "Ploy",
       "26a5518f-f1b9-48fb-ac0c-4c68015ce51e": "Pong Hau K'i",
-      "34012599-c02b-4331-8f1c-b31e08c65e5b": "Toads and Frogs"
+      "34012599-c02b-4331-8f1c-b31e08c65e5b": "Toads and Frogs",
+      "d63b512a-e81f-4f6d-b6ec-3bbbab2ace18": "Epaminondas",
+      "740ddeda-e7b1-4303-807b-154d6a4fd682": "Lines of Action",
+      "1e92320b-712d-4736-ae41-e72c1dabfd77": "Rithmomachy"
     }
   },
   {
@@ -114,7 +117,14 @@
       "fe3b5df9-2d01-452f-b30a-7d07ed708994": "Black Peter",
       "63c89732-624a-40e8-a716-de4e091c21cf": "Chopsticks",
       "a8bafa72-ef23-4630-b773-1db6a5d8ff07": "Hunt the Thimble",
-      "ce513239-33eb-4e95-a164-2d12e622e4be": "Mall Madness"
+      "ce513239-33eb-4e95-a164-2d12e622e4be": "Mall Madness",
+      "8a1e2afa-5445-4aea-a99d-ece1e5d35cde": "Authors",
+      "872da4b4-8d18-45e6-92d9-002cadd67f26": "Beetle",
+      "8f88d427-679c-4b31-8f6c-507a9064b644": "Enchanted Forest",
+      "1b4a85f5-442d-47fa-ae78-454dc8e1a07d": "Happy Families",
+      "52ac432d-0aaa-46e1-8bf5-0bab93a6f845": "Here Comes an Old Soldier from Botany Bay",
+      "1cfa39a7-10a9-4b78-a423-873c77f580b1": "Pretty Pretty Princess",
+      "8c85ffa4-d4ea-4370-a2ea-163ee42dcd1e": "The Magic Labyrinth"
     }
   },
   {
@@ -123,17 +133,19 @@
     "games": {
       "eef4cdd2-ab5a-4e00-a3c9-9e801e7239c9": "Catan",
       "56db43a3-4ec6-4707-aa76-cdc53c46cf5f": "Splendor",
-      "12cf77d0-60a9-4e88-8ce3-e59b2dcba445": "Ticket to Ride: Europe",
+      "5177643d-116d-44a2-bca7-bf8cdf88d994": "Incan Gold",
       "2b0eb3d7-d297-4aee-86e2-306fd5b29b2b": "Catan: Seafarers",
       "a37d8e53-5d67-457e-9f6b-3681ff4b6e47": "The Quacks of Quedlinburg",
-      "6c4e11ef-4ada-4fd4-b611-41b4441b6242": "Machi Koro",
-      "0bb7a246-aa7e-46ee-bf73-c71e111e87b7": "Russian Railroads",
-      "242b1d71-6a0f-4a76-842f-8a559b5283fd": "Dinosaur Island",
+      "6f816cdf-28fb-4731-ad46-3cb3619d6076": "Kingsburg",
+      "fb4cef89-6e99-4217-ab01-75e4c04eebbc": "Imhotep",
       "84575973-a2e7-480b-8087-d6e6cb6b4979": "Through the Desert",
+      "6c4e11ef-4ada-4fd4-b611-41b4441b6242": "Machi Koro",
+      "242b1d71-6a0f-4a76-842f-8a559b5283fd": "Dinosaur Island",
+      "8b93b110-651c-4aea-bf7d-0c69f9480ec2": "Through the Ages",
       "43ea2734-dec0-4999-816c-27166948f01c": "Fresco",
       "440d928a-1ea4-4725-b791-3a3fb2f8c0b2": "Clue Master Detective",
       "0ac0619c-f0b6-40b9-aacb-a961d5291467": "Firefly: The Game",
-      "fb4cef89-6e99-4217-ab01-75e4c04eebbc": "Imhotep",
+      "7ae651a2-56d3-4c09-93ba-f29c28d4e9ad": "Niagara",
       "13d92634-a43b-4cc6-ac31-a3518bb2da05": "Keltis",
       "a7a50baf-7676-4713-a039-8114154c4e12": "Oath: Chronicles of Empire and Exile",
       "bd03a42c-e3ad-4c5a-87cd-2c0a49d8ff5b": "Pirate's Cove",
@@ -145,10 +157,10 @@
     "id": "cards",
     "title": "Card Games",
     "games": {
-      "ba21b9ca-1a64-4805-978c-4c39aa9467a5": "Love Letter",
+      "b9753c8d-8d9c-46c4-bd77-c13f460969a5": "Koi-Koi",
       "da81c5be-d96a-45f4-9d0c-565ea248db9b": "Dominion: Intrigue",
       "66859bb0-89fa-408f-aed3-3aab01eacb6a": "Dominion: Prosperity",
-      "48e5246c-863a-4022-af32-118b45546aa6": "Scopa",
+      "ba21b9ca-1a64-4805-978c-4c39aa9467a5": "Love Letter",
       "637d9845-bc7f-4180-beda-507ec3a68bff": "Cucù",
       "c35ca213-32eb-46c3-99bd-057d6dc2a3a3": "Casino",
       "3e15d841-9f30-4d40-ae8d-e632681c3d69": "Spoons",
@@ -157,10 +169,9 @@
       "670808aa-199f-4c78-9790-61ca5d33a02f": "Michigan",
       "1eff5a3c-7679-4167-839c-282cfb695e4d": "Slapjack",
       "dc5b8251-0b49-466f-b503-babaea9cfa78": "Kings in the Corner",
-      "e7d619e6-42fa-4822-b237-fb379a74301e": "Hanamikoji",
+      "48e5246c-863a-4022-af32-118b45546aa6": "Scopa",
       "62779de1-98dc-4497-95dd-ffa0cbbe1364": "Dead Man's Draw",
       "bcac053c-a452-49e7-8736-899302470e31": "Chase the Ace",
-      "c229e9ce-e6f1-4f55-9b8a-9cd0ecabe910": "Mille Bornes",
       "6ac11aac-8f3e-4d6b-9c30-79e7ca8af95b": "Basra",
       "515b2eec-7f69-459f-a6b4-6f667dfa54b5": "Bastra",
       "4e4ac052-9de3-49ac-b43f-9c67b249d720": "Cuarenta",
@@ -171,7 +182,12 @@
       "27f80595-2328-468f-be13-51b5738a5e09": "Spoons (3–8 Players)",
       "6b0fdaac-438f-4c85-ad3f-6ab4b6dd1ed8": "Michigan (Ascending Sequences)",
       "1b234916-bafd-4a3d-9622-211cc199a403": "1000 Blank White Cards",
-      "b0d6e69b-00c5-4df6-ab87-9c83d241d87d": "Goita"
+      "b0d6e69b-00c5-4df6-ab87-9c83d241d87d": "Goita",
+      "63edab07-c8a1-4059-949b-b92d38ce8296": "Egyptian Rat Screw",
+      "c9ba57fe-37cb-40a1-b2a4-075e76b452c4": "Escoba",
+      "e7d619e6-42fa-4822-b237-fb379a74301e": "Hanamikoji",
+      "a79e990f-68a5-4074-a310-acf449b43418": "Hanamikoji (Duel)",
+      "f7f283e4-c640-4ad5-8f6e-fd12a26b5eee": "Go-Stop"
     }
   },
   {
@@ -180,12 +196,12 @@
     "games": {
       "fa3650a5-ef8e-4688-9306-ffa270baecd5": "Yahtzee",
       "429b0515-1cbe-4cd0-9519-e6a0242bec43": "Can't Stop",
-      "9811c396-3166-4945-9754-a6bc7749354d": "Roll for the Galaxy",
-      "6823fc51-6d53-4cd9-aa72-61c370b42d26": "Yacht",
       "7ef98cb4-dc49-462e-8141-42d725910de4": "Farkle",
-      "81b7807f-41b1-4755-8306-da4b0c754c9f": "Poker Dice",
-      "ae0341d0-c1c5-4c2f-a6f4-a14f7fde0297": "Dice Throne",
+      "6823fc51-6d53-4cd9-aa72-61c370b42d26": "Yacht",
+      "9811c396-3166-4945-9754-a6bc7749354d": "Roll for the Galaxy",
       "6f5251ee-c77b-4273-9c96-3768895698ee": "Shut the Box",
+      "ae0341d0-c1c5-4c2f-a6f4-a14f7fde0297": "Dice Throne",
+      "81b7807f-41b1-4755-8306-da4b0c754c9f": "Poker Dice",
       "466f4538-0022-4296-b006-b4a1002b559a": "Quarriors!",
       "42bd63dd-baad-43b8-a354-c6d9b5d2e0be": "Balut",
       "e88b208a-a60f-47f2-954e-84fb2e03985a": "Pig (30 points)",
@@ -241,18 +257,15 @@
     "games": {
       "43c459a8-10f6-42ff-a147-32a16eb1d916": "Codenames",
       "19caa9ef-9bcf-46c4-8d3f-02fd160f13a1": "Bingo",
-      "ae0fe2d3-95c1-4a52-be83-5b6100cb091f": "Trivial Pursuit",
       "ce92cc27-6aa1-4ea3-8432-ce3d9cc89ff9": "Scattergories",
       "7f848a02-a886-4ef1-924d-b36d15595ce6": "The Resistance",
       "d17d70f4-afa1-413e-aeef-6c79b02da294": "Mafia",
       "8bdbfc0a-5e65-4431-893a-66d01ded7df4": "Spyfall",
       "9d194cfb-928d-4d05-9327-a8db5fc1bc82": "Would You Rather",
-      "617f44ac-3bcf-464d-b2bd-cb74a2c82e30": "Wheel of Fortune",
       "1a265560-3e73-4efb-ad9b-c6e2e6ed48f7": "What Do You Meme?",
       "6c3f56da-2fb8-4f5c-925b-8f71131d5454": "Joking Hazard",
       "021eb545-0ebb-4067-9545-2fc7b4b66e78": "Funemployed",
       "17d43903-4bcb-4401-bb21-c603499105e3": "Throw Throw Burrito",
-      "bfb9889e-d45a-41d1-933a-cf805f8bf074": "Name That Tune",
       "be7c7f75-f18e-420a-9c5e-303b1f8b7247": "Loaded Questions",
       "1b648430-0177-49c6-be50-80e57e7ae9b0": "How to Host a Murder",
       "db0f59d3-0e77-495d-beef-9f4aac5f96ee": "Scruples",
@@ -263,7 +276,10 @@
       "822793d5-1d94-4721-b170-ba31da15fc00": "Tombola",
       "9ee0ae38-cd34-408c-973a-7981867edefb": "Codenames (Four Players)",
       "5936b701-67b3-4b5a-be1a-a7fa4e44592e": "Diamant",
-      "46839398-11eb-4117-a20e-5e5e47913945": "Geography Trivia"
+      "3d04f4dc-2c38-4463-b872-6cb42e982832": "For the Queen",
+      "b949a0af-bdc3-4f6c-91de-e4383a9abc80": "Gift Trap",
+      "aa26b638-6c5c-40a2-b2e7-dac73d6b66e8": "Relative Insanity",
+      "58cef656-7b02-4952-b400-3d922f73bb10": "Rock Paper Scissors"
     }
   },
   {
@@ -277,6 +293,8 @@
       "0492ee12-68e4-4aaa-a74e-ab8561fc9e47": "Three-check Chess",
       "7c3c7b54-6461-4e85-a625-6928b5aedbc3": "Horde Chess",
       "449079b8-48c7-4e1a-b843-d94427561957": "King of the Hill",
+      "0ecc9d61-0df7-4092-9368-109e36752d73": "Racing Kings",
+      "a2e9e477-2404-4ec1-afe0-f24940d87f61": "3 Minute Chess",
       "544109aa-ca2e-4ee3-b057-8d6165708992": "Janggi",
       "90645e1d-9893-4502-a489-f3a448e22eaf": "Chu Shogi",
       "06970fa5-bfbe-47d8-8adb-0735ea322f64": "Makruk",
@@ -318,7 +336,12 @@
       "f7fba4e2-5a2b-444d-af93-85de49f40400": "Annan shogi",
       "feb7e6e8-6c87-4a3e-9494-38f4b1065f73": "Dai Shogi",
       "943fbf1f-38cd-4f3d-8a1a-97554bedd1bb": "Hasami Shogi",
-      "faa16bf4-45ef-4fc4-bea2-25330f92a3f1": "Sho shogi"
+      "faa16bf4-45ef-4fc4-bea2-25330f92a3f1": "Sho shogi",
+      "fcc286f2-55a0-411f-86bc-91f4363673a3": "Duell",
+      "7b88a8af-a4a7-4fe4-9a81-5bbd5fa91cef": "Judkins shogi",
+      "2419ae10-9734-413a-b974-3da2f66acb2f": "Los Alamos Chess",
+      "4b1f2463-5c99-4f0c-8753-0c6ae841638c": "Microshogi",
+      "e1801163-402e-4c20-ae9a-91201f028dd9": "Minishogi"
     }
   },
   {
@@ -342,7 +365,8 @@
       "a4a18476-a2ee-412c-aabc-4696705a7c77": "Bashni",
       "6f0f1855-d32b-4fc1-b232-5453ba081a3c": "Dameo",
       "e3847aad-05a4-491a-8153-3798ded7b276": "Felli",
-      "5b3924e8-8681-4ee1-9415-7510922416ea": "Kharbaga"
+      "5b3924e8-8681-4ee1-9415-7510922416ea": "Kharbaga",
+      "f7955bff-d213-4a08-a3a7-ae2b558adda7": "Yote"
     }
   },
   {
@@ -368,11 +392,17 @@
       "647191df-3e67-4531-8906-007a96b95687": "Balloon Cup",
       "2803870f-bc76-426e-8327-c14b34d4331d": "Carrot Dash",
       "e3a3c452-0fe6-469a-810a-c3adcd313927": "Fireball Island",
-      "ebd5eecd-6291-40b1-89f3-d30a104019f0": "Auf Achse",
       "0cb6f4aa-a23a-40d8-9953-1b86451380de": "Chowka Bhara",
       "84ceb253-0227-47ad-8256-747eccb3e782": "Pay Day",
       "1f47440e-992e-44e4-8d0f-19298a13a3cc": "Ashtapada",
-      "5acddbf1-02ea-45c0-98c2-988cd6fecbd6": "Tabula"
+      "5acddbf1-02ea-45c0-98c2-988cd6fecbd6": "Tabula",
+      "702c90e4-4f73-4537-9e5b-7177c1b2a6fc": "Duodecim Scripta",
+      "0bdcd009-1a3f-4c3d-a962-eb1e57b5f8e3": "Fall of Magic",
+      "25c93f3a-a172-4738-b10f-a0a3bd778c29": "Laurel Chariots",
+      "c52bfcb9-7586-420f-b45e-bef766e1357e": "Lewis & Clark",
+      "55c54db2-3baa-4da4-8879-3d065169571c": "Mensch ärgere Dich nicht",
+      "a76fe60e-03b3-4482-a73a-08e5e8e80305": "Parqués",
+      "2638335a-1a83-435b-89c1-0fd064ab75fb": "Smugglers' Tide"
     }
   },
   {
@@ -380,9 +410,9 @@
     "title": "Connection & Alignment Games",
     "games": {
       "28d4c330-0bea-4144-9bd0-1d6c30e519b9": "Quarto",
-      "981859e6-a0e8-48e2-9814-bcbe0ca3806f": "Nine Men's Morris",
       "da303ede-4a34-4176-a2a6-6bd4ba444a96": "Gomoku",
       "b3646c65-3485-40e3-bd4d-925f6ed9b56a": "Gomoku (15×15)",
+      "981859e6-a0e8-48e2-9814-bcbe0ca3806f": "Nine Men's Morris",
       "ab31bf7f-484a-43bc-826d-386b496e921f": "Connect6",
       "0689bc72-ffd9-4be7-a15e-5455bb8ed728": "Pentago",
       "446bf79e-06e9-485d-b2a3-00bd93868dfb": "Ultimate tic-tac-toe",
@@ -415,7 +445,9 @@
       "2f234960-ec14-48e3-9f97-6e166ef279fc": "Shax",
       "d8a85dba-d277-4e3d-85c5-d447a31ea542": "Picaria",
       "2491d284-e36f-4617-9d03-7a7a21b67f93": "Dala",
-      "47221f15-f8ec-42c3-97da-8980626cac97": "Treblecross"
+      "47221f15-f8ec-42c3-97da-8980626cac97": "Treblecross",
+      "c9f88673-b2c0-45f5-98c0-8e742e4ba681": "PÜNCT",
+      "0654cacd-1e4e-43ad-93a0-e94ee5d26248": "Y"
     }
   },
   {
@@ -435,7 +467,8 @@
       "6de59849-e102-4c56-ba46-cdd55ffe08c8": "Adugo",
       "00e49502-f229-494d-85a6-14f4680a3f8e": "Ard Ri",
       "a5e2c628-5ab1-4847-ad62-d421b29b8e31": "Fidchell",
-      "26484aac-18d9-42f3-9006-43a7edcd8295": "Tawlbwrdd"
+      "26484aac-18d9-42f3-9006-43a7edcd8295": "Tawlbwrdd",
+      "572d75d8-769a-4f97-8d95-2bb2b6796af0": "Gwyddbwyll"
     }
   },
   {
@@ -444,25 +477,26 @@
     "games": {
       "881012c7-c713-4dba-a617-0f7d9b82a48f": "Azul",
       "7490fc55-5f88-4c05-ac55-f976b024555b": "Carcassonne: The River",
-      "41e87142-1640-4de7-9bc2-2b8ca33d038c": "Kingdomino",
+      "1839523e-9b91-42c6-b83e-e817c56e339b": "Walled Meadows",
       "8f653dbc-f7db-4780-9336-326666101847": "Blokus",
-      "fb678d3f-1d01-4af5-851f-9f3a40fb9446": "Patchwork",
+      "41e87142-1640-4de7-9bc2-2b8ca33d038c": "Kingdomino",
       "df50c40b-1267-4e2b-9ca8-a12638a9a364": "Stitch & Time",
+      "fb678d3f-1d01-4af5-851f-9f3a40fb9446": "Patchwork",
       "7f8dde79-ad30-4047-a9fa-9616b410c5df": "Alhambra",
-      "cfe8dfd4-bf49-4317-9a91-9b95d0435d6b": "Hive",
       "1a9ff178-2195-48ef-9b43-b14197d37abd": "Tsuro",
       "eb74d08e-b6a0-4986-8301-5dbad509378d": "Lantern Trails",
       "fd0d9e26-e912-4777-a13d-d03a30f7ab24": "Ingenious",
       "6c7f8716-06ca-42d2-9691-061e81fa14bd": "Karuba",
       "d823dfb0-7629-40f4-8ac2-25e2251a0b89": "Tantrix",
-      "b85fa4c1-70e6-410c-9e09-c99f8557a065": "Ubongo",
+      "cfe8dfd4-bf49-4317-9a91-9b95d0435d6b": "Hive",
       "3d1ada9c-dadc-4f27-a024-e696c71b7e9e": "Queendomino",
+      "b85fa4c1-70e6-410c-9e09-c99f8557a065": "Ubongo",
       "661b2b16-acb2-4923-aaf8-abd3f58c558e": "Metro",
-      "ce19c3f8-dcc2-492a-9bb8-931560765995": "Dragon Castle",
       "07b65490-a236-4dd0-9d5b-4b4cf9e29ef6": "Dream Home",
       "713d0884-c647-4285-bc02-2cf6e5af2fb7": "Qin",
-      "bbad2d78-c567-4b0a-9b35-41d481619d07": "Medina",
-      "bae5dd85-d038-40d8-a189-b9565ee500e2": "Take It Easy"
+      "ce19c3f8-dcc2-492a-9bb8-931560765995": "Dragon Castle",
+      "bae5dd85-d038-40d8-a189-b9565ee500e2": "Take It Easy",
+      "bbad2d78-c567-4b0a-9b35-41d481619d07": "Medina"
     }
   },
   {
@@ -494,13 +528,14 @@
       "c5ef8730-9876-4874-8a4d-0cf4065d5a9c": "Hearts",
       "131bf90e-3707-408c-8a01-bbbba28a4701": "Coinche",
       "bd529179-8b31-4710-ae50-75e66a48d8b0": "Spades",
+      "14f4ea16-1c8e-4526-89cb-fdb7ae3d2e93": "Oh Hell!",
       "0e6247ef-586f-49d9-b73d-fc0e9c5df936": "Brazilian Truco",
       "cd21eabe-2948-4a55-ba5e-306b1fb70235": "The Crew: The Quest for Planet Nine",
       "b3e41b89-4c88-4a50-829e-17a84b658284": "Pinochle",
       "5dcd0df8-3003-43d0-9e55-1ff09a27ea2f": "Jass",
       "495cfc33-148a-4ffd-98e7-14b0a494bc52": "Whist",
       "d850314f-3702-4616-8ce0-ff8beecc0365": "Tarneeb",
-      "0e61b6e3-f79e-4d9e-a6cf-6d6e6a9995d3": "Schafkopf",
+      "8cb79485-9d6e-4dcd-8ca9-4a89499b1149": "Pedro",
       "a3628672-4987-4257-af67-d3d238ab3e65": "Doppelkopf",
       "8661849e-934e-4325-ba7f-64f4e8a008e8": "Sueca",
       "e12f976e-d1db-44af-aa90-7e4323bda3b4": "Tute",
@@ -508,9 +543,9 @@
       "d6ed7753-a0a0-4e7e-8953-5bf26c556096": "Five Hundred",
       "4c198ba6-8c6e-4950-b670-59fe235e33b9": "Catch the Ten",
       "2fe3cc92-540f-4096-92c4-ced7877f4d35": "Court Piece",
-      "1659e2f4-64da-4001-b57d-83f38ae1f909": "Sergeant Major",
+      "0e61b6e3-f79e-4d9e-a6cf-6d6e6a9995d3": "Schafkopf",
       "9bfbf1d3-1138-44e6-a937-7bf7dc281bbf": "Call Bridge",
-      "8cb79485-9d6e-4dcd-8ca9-4a89499b1149": "Pedro",
+      "1659e2f4-64da-4001-b57d-83f38ae1f909": "Sergeant Major",
       "b630a73a-a5b3-4ede-91a5-e1a13475eeb2": "Tarocchi",
       "97697359-6eff-4506-b724-b196eea693eb": "Bester Bube",
       "f17b6b3f-a930-425b-b3e1-98a9401b176f": "Bierkopf",
@@ -546,7 +581,14 @@
       "991a0540-4850-4a21-a0af-f2b822cc7663": "Bid Euchre",
       "53fcf84d-b6e5-4af2-b17e-417e378f0944": "Bisca",
       "c0607c4d-a19a-4412-af32-2735b11d06ee": "Black Maria",
-      "eee27630-a296-42a5-9a75-6b82ce46d697": "Mariage"
+      "eee27630-a296-42a5-9a75-6b82ce46d697": "Mariage",
+      "55fed9ee-54dc-4572-b87d-9fc388a6dcbb": "Cinch",
+      "aca8e496-7df6-4503-b4a4-f7d66894d325": "Julepe",
+      "195f759c-1dae-4a31-99ca-6474d1a25269": "Karnöffel",
+      "bb3bc4fd-494a-475a-b766-97cb1af475af": "Kille — Värmland Five-Card Game",
+      "d6e02ab5-84c4-48e7-a5ea-ade8014b3b16": "Knüffeln",
+      "fb8da1b3-ef0e-47ab-8683-9816144b3a86": "Königrufen",
+      "31ced960-780e-413e-b189-0ed0068593a4": "Swedish Whist"
     }
   },
   {
@@ -566,7 +608,11 @@
       "9f9a696c-9a16-4c8d-8400-b0e717876bff": "Skitgubbe",
       "4711a186-48ce-45bd-b975-bf6f8cb8e69d": "Trappola",
       "29d5395d-aabc-41be-acb6-eddfc6bf0fd6": "Binokel",
-      "45aa4ac2-08ec-4600-a92e-572126f798dc": "Trekort"
+      "45aa4ac2-08ec-4600-a92e-572126f798dc": "Trekort",
+      "b972db13-6c02-4cf3-831d-30edfcad4332": "1001",
+      "2a3a12a0-d0ec-42a3-90c8-3cec09464cdd": "Fünfzehnern",
+      "67c765e0-32f5-4b5c-a000-7a4cffc7ac79": "Mouche",
+      "b58e8007-dd7c-4b51-893d-46b84fa1f4ef": "Put"
     }
   },
   {
@@ -576,9 +622,9 @@
       "b167b753-0bde-4ce8-960b-063b658bcce4": "Uno",
       "096152e8-296d-49cc-b662-23a006f7c2ce": "Beat the Landlord",
       "b920cb91-0d2f-4952-a7d9-48e17ccd5e6c": "Tichu",
+      "c7d87fcd-5f4c-40b1-b261-672c294da4f2": "Nain Jaune",
       "a6388ef7-b498-48f7-bbef-bbdf6112f2ed": "Tiến lên",
       "85b02c4a-0bfa-4190-92c2-4a93865d43b7": "Big Two",
-      "af765df8-d2c2-4074-959d-dbd1a6f0c621": "Crazy Eights",
       "50ebb440-5eda-4cd8-85f2-c171e28f8e88": "Guandan",
       "dbd12ef7-d087-46e8-948a-c3ca657cb0de": "Daifugo",
       "d3aa4c07-970c-436f-9b46-f388ec3444c7": "Comet",
@@ -595,16 +641,26 @@
       "bd0119f6-4e95-47d1-b750-407661bb6b9a": "President (Duel)",
       "a7f46897-8402-48b3-9496-4dcb805a356b": "Paskahousu",
       "a1a96d4e-f0e2-45e5-bf3a-9d80ec24e5a6": "Vändtia",
-      "c91d806b-d261-4fa5-9eda-400ff6b20089": "Cheat (Duel)"
+      "c91d806b-d261-4fa5-9eda-400ff6b20089": "Cheat (Duel)",
+      "5f5c054b-3c99-44f9-849a-1846cb302717": "Elfer Raus",
+      "af765df8-d2c2-4074-959d-dbd1a6f0c621": "Crazy Eights",
+      "47b774f2-f033-4823-82d2-0983850be004": "President (Round Series)",
+      "ba65fa18-7c2d-4795-b3ef-2fb7e1f3386e": "Spit"
     }
   },
   {
     "id": "rummy-matching",
     "title": "Rummy & Card Matching",
     "games": {
-      "76a773b9-b39c-4bfc-b9f5-63bdfe49465a": "Gin Rummy",
+      "a403180c-f37c-44ca-a504-e0fcc494aec1": "Sea Salt & Paper",
+      "ddf7a396-433e-4fec-92c0-e09e19b017e2": "Indian Rummy",
       "d340f1d1-31b3-4bde-b5f5-2d10c4a0591d": "Rummy 500",
+      "b45ff4c0-de2e-46d4-ac7a-53ae45e35de7": "Lost Cities",
+      "ffd96f36-90fb-4ef4-87db-1d8f75e6a409": "Lost Cities (Single Round)",
       "afe65585-b7ec-4943-bce8-607fe6505a4a": "Continental Rummy",
+      "29b0a27f-bb27-458e-8a2a-e25fd04a907b": "Buraco",
+      "a2923d76-ba60-465c-ad3d-f0ba6fe3258f": "Tong-its",
+      "76a773b9-b39c-4bfc-b9f5-63bdfe49465a": "Gin Rummy",
       "f01a6e81-e626-47f7-984f-42902dbebe46": "Tonk",
       "80ff4b00-d69e-405e-82c1-4bba47032a36": "Phom",
       "916e927b-0e8a-4831-b248-6a2a91208370": "Six-Card Golf",
@@ -616,7 +672,10 @@
       "3e418837-8a99-4cf3-a127-24c1c9ac53ad": "Cabo",
       "a7cd9ff0-f8d3-44d6-9f2b-1eea772486f2": "Set",
       "d8f4cdc3-d640-4c7d-bb81-8526d65b3a5b": "Coloretto",
-      "b16a2e36-123f-4a70-a00e-c7731142e338": "Schwimmen"
+      "b16a2e36-123f-4a70-a00e-c7731142e338": "Schwimmen",
+      "37e94b59-e53e-43dd-9aa5-1b85a7d88fee": "Chinchón",
+      "5de7dcd7-97a0-41fa-a376-b4b84686d714": "Samba",
+      "1724a9f7-cee8-4c00-b1fe-d4326163cd47": "Yaniv"
     }
   },
   {
@@ -651,16 +710,37 @@
       "442a937b-879e-4b40-b91d-c2f122b21dbe": "Brag",
       "4cef2a08-10b2-49d2-aa05-9805382e5aa9": "Guts",
       "c7eff4c2-c47c-4fc7-93d8-7514cc17ecf3": "Red Dog",
-      "af5cdc68-ca1e-4349-97c0-97d5cf79ab35": "Trente et Quarante"
+      "af5cdc68-ca1e-4349-97c0-97d5cf79ab35": "Trente et Quarante",
+      "48ab0f18-765a-46df-8741-8fc991a7ec81": "Hazard",
+      "ede0cb0c-4e03-41f8-adec-cbcc2531eead": "Pai Gow",
+      "5ea5eed5-8748-431c-acd2-4c7343462312": "Poch"
+    }
+  },
+  {
+    "id": "trivia",
+    "title": "Trivia & Game Shows",
+    "games": {
+      "ae0fe2d3-95c1-4a52-be83-5b6100cb091f": "Trivial Pursuit",
+      "617f44ac-3bcf-464d-b2bd-cb74a2c82e30": "Wheel of Fortune",
+      "2b153861-650a-4c26-af5c-36d5efcfe27d": "Lingo",
+      "bfb9889e-d45a-41d1-933a-cf805f8bf074": "Name That Tune",
+      "4e834f75-b1ec-4838-b1c8-95617489d246": "General Knowledge Trivia",
+      "46839398-11eb-4117-a20e-5e5e47913945": "Geography Trivia",
+      "141261c6-4821-451a-93f3-6b1b8177587f": "History Trivia",
+      "86ab5011-3a8b-4240-9c46-074bf9eb4e44": "Movie Trivia",
+      "4c5810f5-62ce-45c6-b197-d67f62b47875": "Science Trivia"
     }
   },
   {
     "id": "word-puzzles",
     "title": "Word Puzzles",
     "games": {
+      "76a30abd-00f7-4deb-8881-06b6fc6e5e29": "Wordle",
       "bc6adadc-c9c6-4dda-a22a-233aa0528f56": "Hangman",
       "7ef83fe8-54d9-4e5b-aedc-3a22ea3a7bae": "Boggle",
+      "1327b91b-4d8d-4b16-9648-4b399fb60da8": "Ghost",
       "8a4d1761-2f39-43d9-ae9d-43ef77c0d73a": "Dordle",
+      "0d8c5c97-68e7-4fe3-b7fc-ba308820435a": "Shiritori",
       "f821bd74-d907-46b6-9b07-054fc76950cc": "Word Ladder",
       "803d10a8-be41-4d08-a70b-ea14c355fae3": "Anagrams",
       "779526ec-6017-4665-9161-8162710e9e47": "Word Chain",
@@ -676,7 +756,12 @@
     "games": {
       "71f8e799-e946-4c85-9c0f-ab113778da95": "Mastermind",
       "6621df9a-21f8-4861-975d-d28d88cdf1a4": "Cluedo",
+      "3cfb1d0a-f0d5-4458-ab62-7b9ed50bdf83": "MicroMacro: Crime City",
+      "3be0e069-956d-4320-94fe-c78549a354da": "Ricochet Robots",
       "83e1f741-be5a-4951-943d-818a019bbb5d": "Bulls and Cows",
+      "c10ee62f-095a-479b-896b-9e6cd3e1b333": "Fury of Dracula",
+      "a140bd3a-e699-4454-bc52-f58570a6c525": "221B Baker Street",
+      "669f4a79-14e8-492f-ae13-30ee4885ce53": "Mystery of the Abbey",
       "6189242e-529e-43b5-b273-73323639e9a5": "Black Box",
       "c98a34bf-f725-469d-afc3-7f53ea7b7a79": "Super Mastermind",
       "a389a6e9-c04e-4ec3-a41a-4a7876108bb7": "Zendo",
@@ -686,7 +771,15 @@
       "c52c2cde-d637-4156-a02d-30fc2af6b0e5": "Bulls and Cows Duel",
       "8d7471fa-fd7b-412c-9f81-c03dc6ab8112": "Bulls and Cows (Bulgarian)",
       "1640b2b8-6a0f-40e9-b0b3-1030ca1fd082": "Bulls and Cows (Notebook)",
-      "88bf60d7-643b-4514-96d3-f74091db63d4": "Bulls and Cows Letters"
+      "88bf60d7-643b-4514-96d3-f74091db63d4": "Bulls and Cows Letters",
+      "a21b22bb-fc9d-462e-9201-6128c06e763c": "Bagels",
+      "e15a319f-8765-4ba1-a02f-432697c1380a": "Grand Bulls and Cows",
+      "98088c5e-94f1-4509-b591-e49ab5811b2b": "Laser Reflection",
+      "7e8a3ad8-ed95-40ca-987f-e14d21bc720b": "Mastermind Duel",
+      "f919521f-7714-486e-b16b-7db87b26e2be": "Mini Bulls and Cows",
+      "1f582ac0-a6cc-4fc0-a80b-fd52fa22122e": "Orapa Mine",
+      "7ca82f0e-cea7-4b59-ac7b-7d96caedce11": "Scissors",
+      "98a43e00-4810-4d50-8429-39644dcbb4d1": "Tower of Hanoi"
     }
   },
   {
@@ -712,7 +805,9 @@
       "feefeb75-ed42-4c50-a253-57875a54d5b2": "Hackenbush (Green)",
       "612303be-4a72-4359-bce0-cab5f649f5e2": "Kayles (13 pins)",
       "5667a0bf-ceaf-4d31-9bba-e39437b207dd": "Racetrack",
-      "fe48ade8-a476-44f4-9c2b-6895107f4331": "Wythoff's Game"
+      "fe48ade8-a476-44f4-9c2b-6895107f4331": "Wythoff's Game",
+      "4b3bb73e-89f6-4a2a-a7a5-bc468903e859": "Join Five",
+      "6f6f0bdf-d637-402d-b167-0f90a93e0bb4": "Paper Soccer (First to Three)"
     }
   },
   {
@@ -731,7 +826,24 @@
       "21b93348-39ed-49d5-9ed1-f0bf6f22178c": "Barrel of Monkeys",
       "2c525949-62a0-4e6c-a410-ca7147ad81aa": "Pin the Tail on the Donkey",
       "b8f396d8-4442-4303-af93-c37cd29138d7": "Bottom of the 9th",
-      "99aff439-ef2c-4079-b24b-35586b7a2fc2": "Soccer City"
+      "99aff439-ef2c-4079-b24b-35586b7a2fc2": "Soccer City",
+      "20acec06-babe-4df5-b222-b6da4b346336": "Gator Golf",
+      "88014989-232f-4234-b9da-4b6e0c84f664": "Loopin' Louie",
+      "0d3d122f-4fca-4db7-bf43-4f2acbb74735": "Tiddlywinks"
+    }
+  },
+  {
+    "id": "transport",
+    "title": "Railways & Transport Games",
+    "games": {
+      "12cf77d0-60a9-4e88-8ce3-e59b2dcba445": "Ticket to Ride: Europe",
+      "b571b00f-7352-4764-9310-f0e3bb6ca81b": "Brass: Lancashire",
+      "8f17c01a-5462-4f18-842f-0e7cf1911310": "Age of Steam",
+      "6b586dd4-724c-418f-a5e4-051fda8c010a": "1830",
+      "0bb7a246-aa7e-46ee-bf73-c71e111e87b7": "Russian Railroads",
+      "c229e9ce-e6f1-4f55-9b8a-9cd0ecabe910": "Mille Bornes",
+      "ebd5eecd-6291-40b1-89f3-d30a104019f0": "Auf Achse",
+      "83d08532-86cb-4010-ba7b-17e2173ced2d": "Frontier Rails"
     }
   },
   {
@@ -741,8 +853,11 @@
       "fc905885-1fd7-4af2-bc1e-fcee79b0c9b7": "Monopoly Deal",
       "1a94829a-e417-4c3f-b344-c6581412dcb7": "Monopoly City",
       "71a55e91-f9cf-48bd-a53a-ba6a64d6c759": "Jaipur",
+      "ce8cf242-f89f-43dc-89e6-b8de8add3861": "For Sale",
       "670ba042-5a03-4459-b594-09fccd4c9804": "Acquire",
       "bdfc9d98-a3a4-4869-b118-37fd0858c769": "Ra",
+      "a0f64b9f-4a1f-4043-a488-075da32fcb0c": "The Princes of Florence",
+      "52736e1a-aa45-4f46-8851-72e04e48cac9": "Imperial",
       "b602a86d-9d90-45e8-bcbd-510b6eb642c7": "Modern Art (Painting Auction)",
       "c6544daa-49e9-4dab-91a1-7bf726630cdb": "No Thanks!",
       "151f1834-75c9-4784-9b21-a637a81b3146": "Pit",
@@ -763,8 +878,10 @@
     "id": "military",
     "title": "Wargames & Area Control",
     "games": {
+      "484e286d-a6d9-4e1e-8fa4-c178559feb8c": "Commands & Colors: Ancients",
       "6e9dceb3-a2d2-4774-a482-a79d5916255b": "Heroscape",
       "c5916642-edaa-4cbd-8c5d-bb6282dc6803": "Doom: The Board Game",
+      "de7cd21e-907b-4bec-8124-8c31ff32ae42": "Shogun",
       "b43e2ad2-b58e-4435-b497-41cafdfd4d4f": "Tikal",
       "f39c5a1c-99cd-4e45-abf0-2c396dd18972": "Junqi",
       "0589bcf3-9bac-4597-a946-74780ec8737e": "A Few Acres of Snow",
@@ -787,14 +904,22 @@
       "494ac5c9-39e4-46cf-ae23-89297f8f806d": "Vinci",
       "2cb5ca66-1a05-4d5a-9aeb-9c6b3ead96ea": "Wallenstein",
       "00fcd566-2b44-484b-bf92-afbac3520939": "Waterloo",
-      "0e02654c-d0ab-4900-b9a6-bfd939f14557": "Manhattan"
+      "0e02654c-d0ab-4900-b9a6-bfd939f14557": "Manhattan",
+      "668f5666-1edb-4796-a6f2-981ae43001dd": "Domaine",
+      "33a6e4ee-1981-41e1-82b2-067f3b3184d2": "Falling Sky",
+      "e65cae98-a274-4523-95d2-137c99854ece": "Fire in the Lake",
+      "eafd0454-21a9-4854-b7bc-e09217713e23": "Gettysburg",
+      "6eab6c4f-1227-47ca-a608-76fa75932cd3": "Washington's War"
     }
   },
   {
     "id": "cooperative-story",
     "title": "Cooperative & Story Games",
     "games": {
+      "84a60009-19fc-4305-999a-085be8b44152": "Pandemic Legacy",
       "c06a9726-1f3d-49ba-a734-fb97dc3c12d8": "Spirit Island: Branch & Claw",
+      "b293f444-e995-4965-b3c2-edb517ccc388": "Burgle Bros.",
+      "5fc48568-385a-4987-a39d-0ee1a707f647": "HeroQuest",
       "e38da431-07be-4e7a-9611-362d4df34475": "XCOM: The Board Game",
       "19b40101-6402-4513-b65f-3679ba652f07": "Dark Souls: The Board Game",
       "b3d83492-de21-4487-8ce3-27e8d5bd66a2": "Elder Sign",
@@ -807,19 +932,20 @@
       "96ef7b10-924f-4b78-a512-1f450bfdfa04": "Once Upon a Time",
       "b5cdf95b-8195-4c77-be51-a18dc11b229e": "The Extraordinary Adventures of Baron Munchausen",
       "c854ea2d-1a36-4eac-8a90-42ed3ea17711": "The Quiet Year",
-      "8c060385-1b74-4865-a152-4e2b5ae49f09": "Spellbinder"
+      "8c060385-1b74-4865-a152-4e2b5ae49f09": "Spellbinder",
+      "d5ea11bf-5b48-4fb2-a61d-e106d182e874": "Back to the Future: Back in Time"
     }
   },
   {
     "id": "miscellaneous",
     "title": "Miscellaneous",
     "games": {
-      "988a1baa-af37-484e-95e1-5e6c07c7a171": "Count to three",
       "4f336a01-458e-4116-83df-2368d43a5f8e": "Debug game",
       "82364db2-5c74-4fb3-8297-a454fce1d74f": "Dragonimo",
       "e0e93e81-5c66-4bb3-bf7a-20a17cb1eaa1": "Nine Stars (Demo)",
       "941f5d37-5fa4-4bc3-a3d8-cc31b20cc415": "Solo Countdown (deployment check)",
-      "32fc0c6d-f86a-4937-ac49-579dba0a0646": "Tap to 10 (TEST GAME)"
+      "32fc0c6d-f86a-4937-ac49-579dba0a0646": "Tap to 10 (TEST GAME)",
+      "ef49f110-b884-46e5-ba99-6947b10bd290": "Star Count"
     }
   }
 ]

@@ -10,7 +10,7 @@ from game_platform.models import Game
 
 NEW_GAMES_CATEGORY = "new"
 NEW_GAMES_WINDOW = timedelta(days=7)
-NEW_GAMES_LIMIT = 10
+NEW_GAMES_LIMIT = 5
 
 
 @dataclass(frozen=True)

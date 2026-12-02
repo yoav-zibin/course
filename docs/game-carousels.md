@@ -4,7 +4,7 @@
 Portal carousels. The order of the rows and of the entries within each row
 matters. Use IDs as the keys and current catalog names as the labels for
 reviewers. A game appears in one public category at a time. New Games shows
-up to ten games created in the past seven days, newest first. All other
+up to five games created in the past seven days, newest first. All other
 games appear in their assigned categories. Unassigned games appear
 alphabetically at the end of Miscellaneous, the last row. The Portal hides
 New Games when the window is empty.
@@ -16,7 +16,7 @@ of the same game or gaming family and documented reach as rough signals. Keep
 close calls stable. The initial ordering used online reach and editorial
 estimates for smaller titles.
 
-The December 2, 2026 review assigned all 650 published games to a home row.
+The December 2, 2026 review assigned all 764 published games to a home row.
 Ordering within categories uses Board Game Arena's recent-play counts for
 matching titles and clearly identified editions of the same game, and Lichess
 weekly player counts for its chess variants. BuildPlay match starts and
@@ -44,8 +44,10 @@ pushing an update. The BuildPlay VM runs the weekly review every Monday at
 the review prompt and uncategorized titles to a single GitHub issue. The
 scheduled command is `python3 catalog-carousel-review.py --publish`.
 
-The Portal loads each public category from `/v2/games/carousels/{category}`. Its
-VM keeps playable game summaries and ordered carousel IDs in memory. Writes
+The Portal loads the list of categories first and fetches each row from
+`/v2/games/carousels/{category}` as it approaches the viewport. It fetches
+more games in batches of ten as the player scrolls horizontally. Its VM
+keeps playable game summaries and ordered carousel IDs in memory. Writes
 that change live game records invalidate the local snapshot. The VM warms the
 catalog at startup and refreshes it in the background after 15 minutes on the
 next request. Recently played uses the same summaries and pages the signed-in

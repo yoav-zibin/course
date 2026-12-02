@@ -312,7 +312,7 @@ def test_new_games_pages_by_creation_date_and_returns_games_to_regular_categorie
         template = store.get_game(api.new_game(owner=owner))
         now = template.created_at + dt.timedelta(days=7)
         featured = next(row for row in game_categories() if row.id == 'board').game_ids[0]
-        next_newest = [f'recent-{i}' for i in range(9)]
+        next_newest = [f'recent-{i}' for i in range(4)]
         for game_id, age in (
             (featured, dt.timedelta(hours=1)),
             *((game_id, dt.timedelta(hours=i)) for i, game_id in enumerate(next_newest, 2)),

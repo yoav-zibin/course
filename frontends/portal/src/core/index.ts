@@ -37,7 +37,7 @@ const legacyCarouselPaths = {
   recentGames: '/users/me/recent-games',
 };
 const categoryManifestPath = '/v2/games/carousels';
-export const CAROUSEL_PAGE_SIZE = 20;
+export const CAROUSEL_PAGE_SIZE = 10;
 export const categoryKey = (id: string): CategoryCarousel => `category-${id}`;
 const isCategory = (kind: GameCarousel): kind is CategoryCarousel => kind.startsWith('category-');
 const carouselPath = (kind: GameCarousel) => isCategory(kind)
@@ -102,8 +102,11 @@ export class PortalStore {
   private paginated = false;
   private paginatedCarousels = false;
   private categoryCarousels = false;
+  private carouselCapabilitiesKnown = false;
   private categoryRefresh: {generation: number; after: number} | undefined;
   private carouselRequests = new Map<string, {more: boolean; load: Promise<void>}>();
+  private visibleCarousels = new Set<GameCarousel>();
+  private carouselRefresh = new Map<GameCarousel, {generation: number; after: number}>();
   private expandedCarouselGeneration: Partial<Record<GameCarousel, number>> = {};
   private refreshPromise: Promise<void> | null = null;
   private pendingPackages = new Map<string,Promise<Game>>();
@@ -274,7 +277,7 @@ export class PortalStore {
     await this.cache(listPaths[kind], kind === 'myMatches' ? this.matchSummaries(items) : items);
   }
   private async loadCatalogCarousels(): Promise<void> {
-    if (!this.categoryCarousels) return this.loadCarousel('popularGames');
+    if (!this.categoryCarousels) return;
     const generation = this.generation;
     if (this.categoryRefresh?.generation === generation && this.categoryRefresh.after > Date.now()) return;
     const guard = this.capture();
@@ -284,9 +287,19 @@ export class PortalStore {
     const categoryGames = Object.fromEntries(Object.entries(this.state.categoryGames)
       .filter(([key]) => activeRows.has(key as CategoryCarousel)));
     this.patch({gameCategories: rows, categoryGames});
-    await Promise.all(rows.map(row => this.loadCarousel(categoryKey(row.id))));
-    guard();
     this.categoryRefresh = {generation, after: Date.now() + 60_000};
+  }
+
+  private async refreshCarousel(kind: GameCarousel): Promise<void> {
+    if (!this.carouselCapabilitiesKnown || this.localOnly || !this.state.network) return;
+    if (kind === 'popularGames' && this.categoryCarousels) return;
+    if (kind === 'recentGames' && !this.state.account) return;
+    if (isCategory(kind) && !this.state.gameCategories.some(row => categoryKey(row.id) === kind)) return;
+    const generation = this.generation;
+    const refresh = this.carouselRefresh.get(kind);
+    if (refresh?.generation === generation && refresh.after > Date.now()) return;
+    await this.loadCarousel(kind);
+    if (generation === this.generation) this.carouselRefresh.set(kind, {generation, after: Date.now() + 60_000});
   }
 
   private loadCarousel(kind: GameCarousel, more = false): Promise<void> {
@@ -533,7 +546,7 @@ export class PortalStore {
         this.paginatedCarousels=result.game_carousels===true;
         this.categoryCarousels=result.catalog_carousels===true;
         if (!this.categoryCarousels) this.patch({gameCategories: [], categoryGames: {}});
-      }).catch(()=>{});
+      }).catch(()=>{}).finally(()=>{this.carouselCapabilitiesKnown=true;});
       let showLocalData!:()=>void;
       const localReady=new Promise<void>(resolve=>{showLocalData=resolve;});
       const translations=configureI18n(base,account?.locale,localOnly,showLocalData).catch(()=>{}).finally(showLocalData);
@@ -566,8 +579,10 @@ export class PortalStore {
       guard();
       const updateAuth=()=>this.read('/auth/config').then(authConfig=>{guard();this.patch({authConfig});});
       if (this.state.selectedMatch) { this.startOfflineDownloads();await Promise.all([this.state.selectedMatch.id===freshlyOpenedId?undefined:this.refreshMatch(),startup?updateAuth().catch(()=>{}):undefined]); return; }
-      const jobs: Promise<any>[] = [this.list('games'), updateAuth(), this.loadCatalogCarousels()];
-      if (this.state.account) jobs.push(this.refreshNotifications(), this.list('myMatches'), this.list('savedGames'), this.loadCarousel('recentGames'), this.refreshProfile());
+      const jobs: Promise<any>[] = [updateAuth(), this.loadCatalogCarousels(),
+        ...Array.from(this.visibleCarousels, kind => this.refreshCarousel(kind))];
+      if (!this.categoryCarousels || this.state.query) jobs.push(this.list('games'));
+      if (this.state.account) jobs.push(this.refreshNotifications(), this.list('myMatches'), this.list('savedGames'), this.refreshProfile());
       const results = await Promise.allSettled(jobs); guard();
       await this.claimDailyLogin().catch(() => {}); guard();
       const first = results.find(r => r.status === 'rejected') as PromiseRejectedResult | undefined;
@@ -1408,6 +1423,11 @@ export class PortalStore {
     recordInviteShare:(id:string,channel:InviteShareChannel)=>this.request('POST',`/matches/${encodeURIComponent(id)}/share`,{channel}).catch(()=>{}),
     searchGames: (query: string) => this.perform(async () => { this.patch({ query, games: [], cursors: { ...this.state.cursors, games: null } }); await this.list('games'); }),
     suggestGames: (query: string) => this.suggestGames(query),
+    observeGamesCarousel: (kind: GameCarousel) => {
+      this.visibleCarousels.add(kind);
+      void this.refreshCarousel(kind).catch(()=>{});
+      return () => { this.visibleCarousels.delete(kind); };
+    },
     loadMoreGames: (kind: GameCarousel) => this.loadCarousel(kind, true),
     loadMore: (kind: ListKind) => this.perform(() => this.list(kind, true)),
     selectGame: (id: string) => this.perform(() => this.selectGame(id)), selectMatch: (id: string) => this.perform(() => this.selectMatch(id)), clearMatch: () => this.clearMatch(), clearGame: () => this.clearGame(), importLogin: (response: any) => this.perform(() => this.saveLogin(response)),

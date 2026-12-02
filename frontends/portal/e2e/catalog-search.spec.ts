@@ -126,31 +126,39 @@ test('both game carousels load additional pages at the horizontal edge',async({p
   }
 });
 
-test('category and recent rows prefetch their next 20 cards at the middle of each page',async({page,request})=>{
+test('the catalog loads rows on vertical approach and prefetches 10 cards horizontally',async({page,request})=>{
   await page.setViewportSize({width:390,height:844});
   const user=await createUser(request,uniqueName('Category player'));await loginAs(page,user);
   await catalog(page);
   await page.route('**/storage/capabilities',route=>route.fulfill({json:{pagination:true,game_carousels:true,catalog_carousels:true}}));
   await page.route('**/v2/games/carousels',route=>route.fulfill({json:[
-    {id:'board',title:'Board & Strategy Games'},{id:'miscellaneous',title:'Miscellaneous'},
+    {id:'board',title:'Classical Board Games'},
+    ...Array.from({length:5},(_,i)=>({id:`group-${i}`,title:`Group ${i}`})),
+    {id:'miscellaneous',title:'Miscellaneous'},
   ]}));
-  await page.route('**/v2/games/carousels/miscellaneous?*',route=>route.fulfill({json:{items:[games[0]],next_cursor:null}}));
+  const lowerRows:string[]=[];
+  await page.route(/\/v2\/games\/carousels\/(group-\d|miscellaneous)\?/,route=>{
+    lowerRows.push(new URL(route.request().url()).pathname.split('/').at(-1)!);
+    return route.fulfill({json:{items:[games[0]],next_cursor:null}});
+  });
   const paths=[['category-board','/v2/games/carousels/board'],['recentGames','/v2/users/me/recent-games']] as const;
-  const cards=Array.from({length:45},(_,index)=>({...games[0],id:'prefetch-'+index,name:'Card '+(index+1)}));
+  const cards=Array.from({length:25},(_,index)=>({...games[0],id:'prefetch-'+index,name:'Card '+(index+1)}));
   const requests=new Map<string,number[]>();
   for(const [kind,pathname] of paths){
     const starts:number[]=[];
     requests.set(kind,starts);
     await page.route(url=>url.pathname===pathname,route=>{
       const params=new URL(route.request().url()).searchParams;
-      expect(params.get('limit')).toBe('20');
-      const start=Number(params.get('cursor')||'0'),end=Math.min(start+20,cards.length);
+      expect(params.get('limit')).toBe('10');
+      const start=Number(params.get('cursor')||'0'),end=Math.min(start+10,cards.length);
       starts.push(start);
       return route.fulfill({json:{items:cards.slice(start,end),next_cursor:end<cards.length?String(end):null}});
     });
   }
   await page.goto('/portal#games');
-  await expect(page.getByRole('heading',{name:'Miscellaneous',exact:true})).toBeVisible();
+  const lastHeading=page.getByRole('heading',{name:'Miscellaneous',exact:true});
+  await expect(lastHeading).toBeVisible();
+  expect(lowerRows).not.toContain('miscellaneous');
   await expect(page.getByRole('heading',{name:/popular games/i})).toHaveCount(0);
   for(const [kind] of paths){
     const row=page.getByTestId(kind);
@@ -163,20 +171,24 @@ test('category and recent rows prefetch their next 20 cards at the middle of eac
     const scroll=async(index:number)=>row.evaluate((element,left)=>{element.scrollLeft=left;},index*step);
     // An independent account refresh may reread the first page.
     const nextPages=()=>requests.get(kind)?.filter(start=>start!==0);
-    await scroll(7);
-    await expect(row.getByRole('link',{name:'Play Card 8',exact:true})).toBeInViewport();
+    await scroll(2);
+    await expect(row.getByRole('link',{name:'Play Card 3',exact:true})).toBeInViewport();
     expect(nextPages()).toEqual([]);
-    await scroll(9);
-    await expect.poll(nextPages).toEqual([20]);
-    await expect.poll(()=>row.evaluate(element=>element.scrollWidth)).toBeGreaterThan(step*39);
-    await scroll(27);
-    await expect(row.getByRole('link',{name:'Play Card 28',exact:true})).toBeInViewport();
-    expect(nextPages()).toEqual([20]);
-    await scroll(29);
-    await expect.poll(nextPages).toEqual([20,40]);
+    await scroll(4);
+    await expect.poll(nextPages).toEqual([10]);
+    await expect.poll(()=>row.evaluate(element=>element.scrollWidth)).toBeGreaterThan(step*19);
+    await scroll(12);
+    await expect(row.getByRole('link',{name:'Play Card 13',exact:true})).toBeInViewport();
+    expect(nextPages()).toEqual([10]);
+    await scroll(14);
+    await expect.poll(nextPages).toEqual([10,20]);
     await expect(async()=>{
-      await scroll(44);
-      await expect(row.getByRole('link',{name:'Play Card 45',exact:true})).toBeInViewport({timeout:1000});
+      await scroll(24);
+      await expect(row.getByRole('link',{name:'Play Card 25',exact:true})).toBeInViewport({timeout:1000});
     }).toPass({timeout:10000});
   }
+  expect(lowerRows).not.toContain('miscellaneous');
+  await lastHeading.scrollIntoViewIfNeeded();
+  await expect(page.getByTestId('category-miscellaneous').getByRole('link')).toBeInViewport();
+  expect(lowerRows.filter(row=>row==='miscellaneous')).toHaveLength(1);
 });
