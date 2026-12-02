@@ -29,6 +29,7 @@ match winner.
 | Codenames | 3 | `43c459a8-10f6-42ff-a147-32a16eb1d916` |
 | American Mahjong | 4 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | American Mahjong (printed house card) | 6 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
+| American Mahjong (play and rack) | 6 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | Monopoly City | 4 | `1a94829a-e417-4c3f-b344-c6581412dcb7` |
 | Quoridor | 2 | `9edbc3e1-03d3-4a05-9861-ad64372bd133` |
 | Yut Nori | 4 | `d6b9ecb6-957f-4d1f-8d50-f999faf91047` |
