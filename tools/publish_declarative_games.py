@@ -851,6 +851,23 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     best-first search over distinct local states. Events whose IDs mention the
     move's values are tried first; the reducer must still emit the exact move.
     """
+    if isinstance(move, dict) and move.get("type") == "answer" and isinstance(move.get("answers"), list):
+        # Scattergories submits the complete sheet after editing the individual text fields.
+        fields = {control["id"] for control in frame["scene"].get("controls", ())
+                  if control.get("kind") == "text" and not control.get("disabled")}
+        answers = move["answers"]
+        if fields == {f"ans{index}" for index in range(len(answers))}:
+            staged = frame
+            for index, value in enumerate(answers):
+                staged = ui.reduce({"type": "ui_event", "state_changed": message,
+                                    "event": {"type": "change", "id": f"ans{index}", "value": value}},
+                                   staged.get("local_state"))
+            submit = {"type": "tap", "id": "submit"}
+            if submit in offered_events(staged["scene"]):
+                result = ui.reduce({"type": "ui_event", "state_changed": message, "event": submit},
+                                   staged.get("local_state"))
+                if result.get("make_move") == move:
+                    return result
     recommendation = {"type": "tap", "id": "table_recommend"}
     if recommendation in offered_events(frame["scene"]):
         answer = ui.reduce({"type": "ui_event", "event": recommendation, "state_changed": message},

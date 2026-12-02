@@ -206,13 +206,13 @@ Scattergories is a two- to six-player turn-based adaptation of the word
 game: a match is three rounds, each with one letter and six categories
 drawn without repeats from a bank of 30. Players answer in seat order,
 submitting all six answers as one move; answers stay hidden until the round
-is scored, then become public. A normalized answer scores one point when
-its first word — after stripping one leading article (the, an or a), a rule
-applied only to the letter test — starts with the round letter and no other
-player gave the same normalized answer. The highest total after three
-rounds wins and splits the pot among tied top scorers. Answers are hidden
-information, so the package declares `all_state_public: false`. Select it
-for publication with `--kinds scattergories`.
+is scored, then become public. The scorer ignores one leading English
+article for the letter check. Blank answers and articles by themselves
+score zero. Each answer can count only in its first category on a sheet.
+Matching eligible answers within the same category cancel. The answer sheet
+shows each player's reasons for scoring in the last completed round. The
+highest total after three rounds wins, with a draw and a split pot on a tie.
+The package declares `all_state_public: false`.
 
 Quarto is a two-player game on a 4-by-4 board with sixteen unique pieces:
 every combination of tall/short, light/dark, round/square and solid/hollow

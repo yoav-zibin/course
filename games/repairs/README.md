@@ -153,6 +153,7 @@ match winner.
 | Bingo | 5, 6 | `19caa9ef-9bcf-46c4-8d3f-02fd160f13a1` |
 | Greed | 4 | `666416d0-a5e9-4eea-8bd7-7ed3fe0a58ed` |
 | Pedro | 5, 6 | `8cb79485-9d6e-4dcd-8ca9-4a89499b1149` |
+| Scattergories | 4 | `ce92cc27-6aa1-4ea3-8432-ce3d9cc89ff9` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -295,6 +296,10 @@ translations as sorted JSON from the version produced by the v6 patch.
 For Greed, extract the server and UI JavaScript, description, rules, and UI
 instructions as plain text. Serialize the named presentation fields, tutorial,
 and seven authored translations as sorted JSON.
+For Scattergories v5, extract the server and UI JavaScript, rules, and UI
+instructions as plain text. Serialize the named presentation fields, tutorial,
+and seven authored translations as sorted JSON. The full source is
+[Scattergories](../declarative/scattergories.json).
 For Chaturaji v8, extract the server and UI JavaScript, rules, and UI
 instructions as plain text. Serialize the named presentation fields, public-state
 flag, existing unit-test examples, and seven authored translations as sorted JSON.
