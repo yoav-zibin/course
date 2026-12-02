@@ -48,7 +48,7 @@ match winner.
 | Mu Torere | 7, 8 | `dfe6fffd-d226-4e73-ab59-7e76d3700631` |
 | Quarriors! | 4, 5 | `466f4538-0022-4296-b006-b4a1002b559a` |
 | Quoridor | 2 | `9edbc3e1-03d3-4a05-9861-ad64372bd133` |
-| Yut Nori | 4 | `d6b9ecb6-957f-4d1f-8d50-f999faf91047` |
+| Yut Nori | 4, 8 | `d6b9ecb6-957f-4d1f-8d50-f999faf91047` |
 | Shatranj | 4 | `69f949b3-80f8-4022-824a-19957dc2cbad` |
 | Tantrix | 2, 5 | `d823dfb0-7629-40f4-8ac2-25e2251a0b89` |
 | Junqi | 3 | `f39c5a1c-99cd-4e45-abf0-2c396dd18972` |
@@ -787,3 +787,20 @@ the selected destination, captures, passes, and the reason play ended.
 [Masters Traditional Games](https://www.mastersofgames.com/rules/pachisi-rules.htm)
 and [Islington Education Library Service](https://www.objectlessons.org/wp-content/uploads/2026/10/How_to_play_Pachisi.pdf#page=2)
 document the cowrie counts, castles, and capture rules.
+
+
+For Yut Nori v8, export the pinned authoring package. Extract
+`server.js`, `ui.js`, `rules.txt` and `ui_instructions.txt` as plain text.
+Serialize assets, boards, piece types, viewport, strings, approved examples
+and schemas, the seven authored translations, and `all_state_public` as
+sorted, two-space UTF-8 JSON. Apply `yut-nori-v8.patch` to build v9.
+The shared 29-station board shows both shortcuts, legal destinations,
+automatic throws, stacked and captured mals, and each seat's finish count.
+Public state lets local players share the board across turns. The repair
+accepts long bonus-throw chains, reports forfeit winners, and ends the match
+on the documented 170th move if the race is still open.
+BuildPlay uses four mals per seat in 2–4 player singles. It allows a route
+choice at the shortcut corners and at Centre, and a mal must move past
+Start to finish.
+[National Folk Museum of Korea](https://folkency.nfm.go.kr/en/topic/detail/1595)
+· [Funsoft's Yut Nori rules](https://funsoft.co.kr/global/yut/)
