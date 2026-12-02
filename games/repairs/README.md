@@ -32,6 +32,7 @@ match winner.
 | American Mahjong (play and rack) | 6 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | American Mahjong (discard history and winning line) | 7 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | Monopoly City | 4 | `1a94829a-e417-4c3f-b344-c6581412dcb7` |
+| Alquerque | 7, 8 | `ed313b19-3bb0-45b9-906a-e119e5456fe7` |
 | Mu Torere | 7, 8 | `dfe6fffd-d226-4e73-ab59-7e76d3700631` |
 | Quarriors! | 4, 5 | `466f4538-0022-4296-b006-b4a1002b559a` |
 | Quoridor | 2 | `9edbc3e1-03d3-4a05-9861-ad64372bd133` |
@@ -170,6 +171,9 @@ the synthesized English translation from `translations.json`. Extract
 Write `rules.txt` and `ui_instructions.txt` as plain text.
 For Hong Kong Mahjong, sort JSON keys and extract the authored translations without English.
 Extract the rules and UI instructions as plain text.
+For Alquerque v7, extract `all_state_public` as JSON. For v8, extract the named
+declarative UI fields, `ui.js`, `server.js`, and the plain-text `rules.txt`. Sort
+JSON keys and omit synthesized English from the authoring translations.
 For Mu Torere v7, extract `server.js` and `unit_tests.json`. For v8, extract
 each named declarative UI field as JSON, its `ui_code` as `ui.js`, and the
 three changed text fields as plain text. Serialize authoring translations
