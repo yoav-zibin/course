@@ -73,6 +73,7 @@ match winner.
 | Kismet | 4 | `75023fd2-244e-4386-bab7-ed69a743e660` |
 | Whist | 7 | `495cfc33-148a-4ffd-98e7-14b0a494bc52` |
 | Hearts | 5 | `c5ef8730-9876-4874-8a4d-0cf4065d5a9c` |
+| Connect6 | 7 | `ab31bf7f-484a-43bc-826d-386b496e921f` |
 | Call Bridge | 5, 7 | `9bfbf1d3-1138-44e6-a937-7bf7dc281bbf` |
 | Hong Kong Mahjong | 7, 8, 9 | `db333716-cdc9-442f-aa4d-6e2f3899ffbd` |
 | Riichi Mahjong | 5, 7, 8 | `e370e114-3822-4aa3-b760-f84b89f651f5` |
@@ -642,3 +643,14 @@ the turned trump in the opening trick, highlights legal cards, and reports
 each completed trick and the final partnership totals.
 [Bicycle Cards](https://bicyclecards.com/how-to-play/whist) and
 [Pagat](https://www.pagat.com/whist/whist.html) document the deal and trick play.
+
+For Connect6 v7, export the pinned authoring package. Extract `server.js`,
+`ui.js`, `description.txt`, `rules.txt`, and `ui_instructions.txt` as
+plain text. Serialize assets, boards, piece types, strings, viewport, tutorial,
+approved examples and schemas (`unit_tests.json`), and the seven authored
+translations as sorted, two-space UTF-8 JSON. Apply `connect6-v7.patch`.
+BuildPlay uses a 19×19 board with a one-stone Black opening and two stones per
+turn thereafter. The first placement that makes a line of six or more wins,
+and a full board without a line is a draw. The repair shows legal
+intersections, tracks each placement, and marks the winning line.
+[Wu and Huang’s original rules](https://citeseerx.ist.psu.edu/document?doi=e9b19cada3d7391a19727abffb6d04a6c77c4376&repid=rep1&type=pdf)
