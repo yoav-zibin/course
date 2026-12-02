@@ -830,3 +830,17 @@ the outcome on home, move-limit and forfeit finishes. The safeguard applies
 on the 150th accepted move.
 [Uckers.com rules](https://uckers.com/pages/the-rules-of-uckers) ·
 [Royal Naval Association](https://www.royal-naval-association.co.uk/get-on-board-these-world-championships)
+
+For Zombie Dice v8 (`1da3b140-022d-43d5-961f-3e44fd8dcd41`), export
+the pinned authoring package. Extract `server.js`, `ui.js`, `rules.txt`,
+and `ui_instructions.txt` as plain text. Serialize assets, boards, piece
+types, strings, viewport, approved examples and schemas (`unit_tests.json`),
+the seven authored translations, and `all_state_public` as sorted, two-space
+UTF-8 JSON. Apply `zombie-dice-v8.patch` to build v9. The compact table
+marks footprint dice, shows the active seat and bankable score, and keeps
+the last roll and its bank or bust result visible through the handoff.
+Public information stays on the table in pass-and-play. The rules report
+the winner in free matches and clarify how the round ends at 13.
+BuildPlay keeps 2–4 seats, a fixed first seat, refills when a draw falls
+short, and lets tied leaders play full tiebreak rounds.
+[Steve Jackson Games rules](https://www.sjgames.com/dice/zombiedice/img/ZDRules_English.pdf)
