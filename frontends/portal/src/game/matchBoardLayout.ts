@@ -27,6 +27,7 @@ export const chessMatchPresentation=(landscape:boolean)=>landscape?chessLandscap
 export const checkersMatchPresentation:NonNullable<GameRendererProps['boardPresentation']>={
   presentScene:scene=>({...scene,labels:[]}),
   showSelectionFooter:false,
+  animateOwnPaths:true,
 };
 
 export const connectFourMatchPresentation:NonNullable<GameRendererProps['boardPresentation']>={

@@ -253,7 +253,9 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     let timelineDuration:number|undefined;
     let animate = explicit
       ? !!tracks?.size && (stateChange?animateSceneUpdate(lastPaint.current,message,publicView):!!lastPaint.current&&canMove(message,sent.current))
-      : stateChange && (animations===null?animateUpdate(lastPaint.current,message):animateLastMove(lastPaint.current,message,animateOwnPaths,publicView));
+      : stateChange && (animations===null
+        ? animateUpdate(lastPaint.current,message) || (!!animateOwnPaths && animateLastMove(lastPaint.current,message,true,publicView))
+        : animateLastMove(lastPaint.current,message,animateOwnPaths,publicView));
     if (timeline) {
       const plan=compileTimeline(spec,reverse?raw:previous?.scene??{},reverse?previous!.scene:raw,timeline,reverse);
       const fresh=authored.timeline ? lastTimelineKey.current!==authored.timeline.key :
