@@ -29,7 +29,7 @@ from game_platform.tools.declarative_demo import DEMO_KINDS
 PACKAGES = Path(__file__).resolve().parents[1] / "games" / "declarative"
 
 
-def ui_message(logic, result, ctx, seat, seed):
+def ui_message(logic, result, ctx, seat, seed, strings=None):
     player_id = ctx["players"][seat]["id"]
     view = logic.call("viewFor", result["state"], player_id, ctx=ctx, seed=seed)
     return {
@@ -44,7 +44,7 @@ def ui_message(logic, result, ctx, seat, seed):
         "players": [{"player_index": i, "player_id": p["id"],
                      "kind": p["kind"], "name": p["display_name"]}
                     for i, p in enumerate(ctx["players"])],
-        "locale": "en", "direction": "ltr", "strings": {},
+        "locale": "en", "direction": "ltr", "strings": strings or {},
     }
 
 
@@ -819,6 +819,12 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     best-first search over distinct local states. Events whose IDs mention the
     move's values are tried first; the reducer must still emit the exact move.
     """
+    recommendation = {"type": "tap", "id": "table_recommend"}
+    if recommendation in offered_events(frame["scene"]):
+        answer = ui.reduce({"type": "ui_event", "event": recommendation, "state_changed": message},
+                           frame.get("local_state"))
+        if answer.get("make_move") == move:
+            return answer
     if isinstance(move, dict):
         view = message["view"]
         if any(key in view for key in ("suggestedPlan", "powwow", "leoPos")):
@@ -1022,7 +1028,7 @@ def play_trace(body, *, seed, mode, human_seat=None, num_players=None, find_even
                     "states": states, "moves": moves}, observations
         ctx["move_count"] = index
         seat = next(i for i, p in enumerate(players) if p["id"] == result["turn"][0])
-        message = ui_message(logic, result, ctx, seat, seed + index)
+        message = ui_message(logic, result, ctx, seat, seed + index, body.declarative_ui["strings"])
         frame = ui.reduce(message, local[seat])
         move = logic.call("computerMove", result["state"], players[seat]["id"], ctx=ctx, seed=seed + index)
         emitted = find_event(ui, message, frame, move)
