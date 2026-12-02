@@ -149,11 +149,18 @@ for(const {game,players} of cases)test(`${game.name} [${game.id}@${game.version}
     await expect(stage.getByLabel('Loading game board')).toBeHidden({timeout:12_000});
     initialBoard=true;
     const touch=isMobile?await page.context().newCDPSession(page):null;
+    const passDevice=page.getByRole('button',{name:'Pass the device',exact:true});
     const ready=page.getByRole('button',{name:'I’m ready',exact:true});
     const finished=page.getByTestId('finished-match-actions');
     const alerts=page.getByRole('alert');
     for(let i=0;i<72;i++){
       if(await finished.isVisible())break;
+      if(await passDevice.isVisible()){
+        actions.push({kind:'handoff',label:'Pass the device'});
+        await passDevice.click();
+        await expect(ready).toBeVisible({timeout:6000});
+        continue;
+      }
       if(await ready.isVisible()){
         actions.push({kind:'handoff',label:'I’m ready'});
         await ready.click();
@@ -166,7 +173,7 @@ for(const {game,players} of cases)test(`${game.name} [${game.id}@${game.version}
       // Read its existence and geometry together, then wait for the next UI.
       const board=await boardPoints(page);
       if(!board){
-        await expect.poll(async()=>await ready.isVisible()||await finished.isVisible()||await stage.isVisible(),
+        await expect.poll(async()=>await passDevice.isVisible()||await ready.isVisible()||await finished.isVisible()||await stage.isVisible(),
           {timeout:6000,message:'Expected the board, a seat handoff, or a finished match'}).toBe(true);
         continue;
       }
