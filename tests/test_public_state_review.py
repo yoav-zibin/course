@@ -53,6 +53,7 @@ HIDDEN_FIXTURES.update({
     "cucu", "fox_in_the_forest", "kille_varmland", "michigan", "poch",
     "yaniv", "tonk", "chinchon", "phom",
     "balloon_cup", "dead_mans_draw", "hanamikoji", "sea_salt_and_paper",
+    "pai_gow", "tapp_tarock",
     "elfer_raus", "speed", "spit",
     "cabo", "golf_face_up_columns", "schwimmen",
     "goita", "nain_jaune", "spellbinder", "the_little_orchard", "yahtzee",

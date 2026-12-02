@@ -523,6 +523,18 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     move's values are tried first; the reducer must still emit the exact move.
     """
     if isinstance(move, dict):
+        action = move.get("action")
+        if (isinstance(action, str) and action.startswith("discard:") and
+                any(item["id"].startswith("contract_hand_") for item in frame["scene"].get("targets", ()))):
+            trial = frame
+            for ident in [*(f"contract_hand_{ch}" for ch in action.split(":", 1)[1]), "contract_discard"]:
+                event = {"type": "tap", "id": ident}
+                if event not in offered_events(trial["scene"]):
+                    break
+                trial = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                                  trial.get("local_state"))
+            if trial.get("make_move") == move:
+                return trial
         tactical = {item["id"] for group in ("targets", "controls") for item in frame["scene"].get(group, ())
                     if item["id"].startswith(("tactical_hand_", "tactical_mode_"))}
         if tactical:
