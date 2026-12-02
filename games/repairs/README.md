@@ -95,7 +95,7 @@ match winner.
 | Domineering | 4 | `a5275b2a-5fab-4d10-ad98-722537e06f94` |
 | Shut the Box | 6 | `6f5251ee-c77b-4273-9c96-3768895698ee` |
 | Ship, Captain, and Crew | 5 | `4e0269b3-aab1-431d-b0da-cfd04c94a0f6` |
-| Connect Four | 7 | `e299b14e-480d-44f3-8132-74282a46cebc` |
+| Connect Four | 7, 9 | `e299b14e-480d-44f3-8132-74282a46cebc` |
 | Perudo | 5 | `bab54337-6139-4f65-9c98-19574479e187` |
 | Can't Stop | 7 | `429b0515-1cbe-4cd0-9519-e6a0242bec43` |
 | Go 9×9 | 1 | `2eae798e-0107-4bfb-b215-5e4568dd1162` |
@@ -151,6 +151,8 @@ instructions as plain text. The complete current source is [Sergeant Major](../d
 For the Ingenious patches, sort JSON keys and omit synthesized English from
 the authored translations. Extract UI instructions, rules and description as
 plain text. The v7 metadata patch applies after the v6 presentation repair.
+For Connect Four v9, sort JSON object keys and omit the synthesized English
+entry from `translations.json`. Extract the named UI fields from `declarative_ui`.
 For the Aurora Stations v5 patch, sort object keys in the extracted board JSON.
 For Sebastopol, sort the JSON keys, omit the synthesized English translation,
 and write the description and UI instructions to `description.txt` and
