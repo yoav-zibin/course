@@ -693,6 +693,11 @@ for the first empty hand.
 [Pagat's Big Two rules](https://www.pagat.com/climbing/bigtwo.html)
 [playte's Big Two rulebook](https://gamers-hq.de/media/pdf/c2/03/7c/Big2_rule_v2-EN.pdf)
 
+For Big Two v6, export the same files and apply `big-two-v6.patch` to build v7.
+The follow-up makes seat panels and table cards explicitly read-only,
+separates neighboring card outlines, and reduces the work of finding legal
+combinations on each interaction. The combination order stays the same.
+
 For Spades v3, export the pinned authoring package. Extract `server.js`,
 `ui.js`, `rules.txt`, and `ui_instructions.txt` as plain text. Serialize the
 boards, piece types, strings, viewport, approved examples and schemas
