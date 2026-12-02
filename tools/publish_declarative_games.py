@@ -778,6 +778,39 @@ def _campaign_event(ui, message, frame, move):
     return frame if frame.get("make_move") == move else None
 
 
+def _planner_event(ui, message, frame, move):
+    """Follow a planner's recommendation, or open its displayed action page."""
+    view = message["view"]
+    controls = {item["id"] for item in frame["scene"].get("controls", ())}
+    points = []
+    if "campaign_recommend" in controls:
+        points = ["campaign_recommend"]
+    elif "suggestedPlan" in view and "action" in move:
+        index = move["action"]
+        points = ["campaign_next"] * (index // 16) + [f"campaign_pick_{index}"]
+    elif "powwow" in view and "code" in move:
+        options = [entry.split("|") for entry in view["options"]]
+        group = str(move["code"])
+        args = ",".join(str(arg) for arg in move["args"])
+        index = next((i for i, option in enumerate(options) if option[:2] == [group, args]), None)
+        if index is None:
+            return None
+        offset = index
+        if len(options) > 16:
+            points.append(f"campaign_group_{group}")
+            offset = sum(part[0] == group for part in options[:index])
+        points.extend(["campaign_next"] * (offset // 16) + [f"campaign_pick_{index}"])
+    else:
+        return None
+    for identifier in points:
+        event = {"type": "tap", "id": identifier}
+        if event not in offered_events(frame["scene"]):
+            return None
+        frame = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                          frame.get("local_state"))
+    return frame if frame.get("make_move") == move else None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -788,6 +821,10 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """
     if isinstance(move, dict):
         view = message["view"]
+        if any(key in view for key in ("suggestedPlan", "powwow", "leoPos")):
+            result = _planner_event(ui, message, frame, move)
+            if result is not None:
+                return result
         if any(item["id"].startswith(("campaign_pick_", "campaign_group_"))
                for item in frame["scene"].get("controls", ())):
             result = _campaign_event(ui, message, frame, move)
