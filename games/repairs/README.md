@@ -32,6 +32,7 @@ match winner.
 | American Mahjong (play and rack) | 6 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | American Mahjong (discard history and winning line) | 7 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | Monopoly City | 4 | `1a94829a-e417-4c3f-b344-c6581412dcb7` |
+| Quarriors! | 4 | `466f4538-0022-4296-b006-b4a1002b559a` |
 | Quoridor | 2 | `9edbc3e1-03d3-4a05-9861-ad64372bd133` |
 | Yut Nori | 4 | `d6b9ecb6-957f-4d1f-8d50-f999faf91047` |
 | Shatranj | 4 | `69f949b3-80f8-4022-824a-19957dc2cbad` |
@@ -163,6 +164,8 @@ For the Alhambra v11, v12 and v13 metadata patches, sort JSON keys and omit
 the synthesized English translation from `translations.json`. Extract
 `assets`, `boards`, `piece_types` and `strings` from `declarative_ui`.
 Write `rules.txt` and `ui_instructions.txt` as plain text.
+For Quarriors!, sort JSON object keys and extract the corresponding authoring
+fields. Use the seven authored languages for `translations.json`.
 For Sittuyin v8, extract `server_code` to `server.js`. For v9, extract
 `boards`, `viewport`, `piece_types`, and `strings` from `declarative_ui`
 alongside `ui.js`. Sort object keys in its JSON files and omit the synthesized
