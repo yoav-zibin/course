@@ -11,6 +11,7 @@ match winner.
 
 | Game | Base version | Game ID |
 | --- | --- | --- |
+| Beat the Landlord | 5 | `096152e8-296d-49cc-b662-23a006f7c2ce` |
 | Chaupar | 8 | `ce9a2d4d-3bfd-46e0-94ce-f9d4ae10e500` |
 | Balut | 6 | `42bd63dd-baad-43b8-a354-c6d9b5d2e0be` |
 | Bunco | 7 | `ea7b11a5-0b81-488e-9fff-6b897e608bf9` |
@@ -947,3 +948,14 @@ BuildPlay uses the original center-row matching rules for a two-player,
 single-hand game. The repair uses seeded shuffles, highlights legal cards
 and targets, protects staged bonus cards, and shows the previous action,
 forced draws, and winner. [Mattel's original DOS rules](https://service.mattel.com/instruction_sheets/FRM36-Eng.pdf)
+
+For Beat the Landlord v5 (`096152e8-296d-49cc-b662-23a006f7c2ce`), export the
+pinned version and split it into `server.js`, `ui.js` (the package's
+`ui_code`), `rules.txt`, `ui_instructions.txt`, and the JSON files named in
+`beat-the-landlord-v5.patch`. Use sorted keys, two-space indentation and a
+final newline. Apply the patch with `patch -p1` and put each file back in its
+original field. The repair hides the reserve during bidding, makes play
+confirmation explicit, and shows actionable controls, passes, and the team
+result on a two-row card table. Single-card plane wings must be outside the
+core ranks. The existing one-round auction, all-pass fallback and match-pot
+scoring follow BuildPlay's three-player variant.
