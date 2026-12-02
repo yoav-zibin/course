@@ -1,6 +1,6 @@
 const SUIT = {C:'♣',D:'♦',H:'♥',S:'♠'};
 const FACE = {1:'A',11:'J',12:'Q',13:'K'};
-const face = card => card==null?'◇':typeof card==='string'?card.slice(0,-1)+SUIT[card.at(-1)]:
+const face = card => card==null?'◇':typeof card==='string'?card.slice(0,-1)+SUIT[card[card.length - 1]]:
   (FACE[card.r]??card.r)+SUIT[card.s];
 const strength = cards => {
   let total=cards.reduce((s,c)=>s+(c.r===1?11:Math.min(c.r,10)),0);
@@ -42,7 +42,7 @@ function blackjack(ctx) {
   if(!active)return;
   if(v.phase==='setup'){
     if(event?.type==='change'&&/^seat_name_[0-2]$/.test(event.id)&&typeof event.value==='string'){
-      const seat=+event.id.at(-1);
+      const seat=+event.id[event.id.length - 1];
       local.names=[...local.names];
       while(local.names.length<=seat)local.names.push('');
       local.names[seat]=Array.from(event.value).slice(0,12).join('');

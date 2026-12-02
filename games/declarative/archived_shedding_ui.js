@@ -7,7 +7,7 @@ function cardKey(card) {
 
 function face(card) {
   if (card === 'JK') return '★';
-  if (typeof card === 'string') return card.slice(0, -1) + SUIT[card.at(-1)];
+  if (typeof card === 'string') return card.slice(0, -1) + SUIT[card[card.length - 1]];
   if (card.s === 'SJ') return '★';
   if (card.s === 'BJ') return '✦';
   const rank = typeof card === 'number' ? card % 13 + 2 : card.rank ?? card.r;
@@ -24,7 +24,7 @@ const gameUI = {
     const t = (key, args = {}) => (strings[key] ?? key).replace(/\{(\w+)\}/g, (_, name) => args[name] ?? '');
     const names = state.players.map(p => Array.from(p.name).slice(0, 13).join(''));
     const seat = state.acting_for_player_index;
-    const top = v.plays?.at(-1)?.cards ?? v.pile ?? [v.top ?? v.pile_top ?? v.discard_top].filter(c => c != null);
+    const top = v.plays?.[v.plays.length - 1]?.cards ?? v.pile ?? [v.top ?? v.pile_top ?? v.discard_top].filter(c => c != null);
     const hand = v.hand ?? [];
     const turn = state.turn_of_player_indices?.[0] ?? v.seat ?? v.to_move ?? v.turnSeat;
     const counts = v.counts ?? v.hand_counts;

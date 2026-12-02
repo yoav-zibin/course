@@ -167,7 +167,7 @@ function catalog(v,kind,t,names){
       (field[i]?.[1]??'')+' · '+square(+field[i]?.[2]);
     return v.choices.map((value,index)=>{
       const [group,x,y,z,line]=value.split('|'),path=line?line.split(',').map(Number):[];
-      const loc=path.length?path.at(-1):+x>=100?+(leaders[x-100]?.[1]??-1):+(field[x]?.[2]??-1);
+      const loc=path.length?path[path.length - 1]:+x>=100?+(leaders[x-100]?.[1]??-1):+(field[x]?.[2]??-1);
       const fact=group==='card'&&+z===1?'card_one':group==='move'&&!path.length?'hold':group;
       const label=t(fact,{piece:who(+x),target:who(+y),path:path.map(square).join(' → '),
         ignore:y,loss:z,section:t(['left','center','right'][+y]??'all'),card:v.hand[x]?bannerCard(v.hand[x],t):''});

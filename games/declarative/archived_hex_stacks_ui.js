@@ -147,7 +147,7 @@ const gameUI = {
         if (i !== from) target('from_'+i,pos(i),t('select_stack',{n:i+1}),null);
       }
       for (const option of options) if (option.from === from) {
-        const targetName = types ? t(Math.floor(board[option.to].at(-1)/3) === seat ? 'stack_move' : 'capture_move',
+        const targetName = types ? t(Math.floor(board[option.to][board[option.to].length - 1]/3) === seat ? 'stack_move' : 'capture_move',
           {from:from+1,to:option.to+1}) : t('move_label',{from:from+1,to:option.to+1});
         target('to_'+option.to,pos(option.to),targetName,option);
       }

@@ -8,7 +8,7 @@ function face(card) {
     const rank=card%13+1;
     return (rank===1?'A':RANK[rank]??rank) + '♣♦♥♠'[Math.floor(card/13)];
   }
-  if(typeof card==='string') return card.slice(0,-1)+(BOARD.kind==='chinchon'?SPANISH:SUIT)[card.at(-1)];
+  if(typeof card==='string') return card.slice(0,-1)+(BOARD.kind==='chinchon'?SPANISH:SUIT)[card[card.length - 1]];
   return (card.rank===1?'A':RANK[card.rank]??card.rank)+SUIT['SHDC'[card.suit]];
 }
 

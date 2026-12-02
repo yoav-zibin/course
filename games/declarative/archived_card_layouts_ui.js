@@ -2,7 +2,7 @@ const SUIT = {S:'♠', H:'♥', D:'♦', C:'♣'};
 const RANK = {11:'J',12:'Q',13:'K',14:'A'};
 
 function face(card) {
-  if (typeof card === 'string') return card.slice(0,-1) + SUIT[card.at(-1)];
+  if (typeof card === 'string') return card.slice(0,-1) + SUIT[card[card.length - 1]];
   return (RANK[card.rank] ?? card.rank) + SUIT['SHDC'[card.suit]];
 }
 

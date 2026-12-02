@@ -7,7 +7,7 @@ const KOREAN = {B:'bright',A:'animal',R:'ribbon',P:'junk'};
 function renderFishing({v,t,label,card,button,target,active,actor,tap,local,names}) {
   const table=v.table;
   const hand=v.hand;
-  const face=value=>value.slice(0,-1)+FRENCH[value.at(-1)];
+  const face=value=>value.slice(0,-1)+FRENCH[value[value.length - 1]];
   const maxPage=Math.max(0,Math.ceil(table.length/14)-1);
   if(tap==='fish_previous')local.page=Math.max(0,local.page-1);
   if(tap==='fish_next')local.page=Math.min(maxPage,local.page+1);

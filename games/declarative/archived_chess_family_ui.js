@@ -123,7 +123,7 @@ const gameUI = {
         label('clock_name_'+i,text(colorKeys[i]),x,16,15,'#bfd7cf');
         label('clock_time_'+i,clock,x,40,27,i===turn?'#ffdc90':'#eeeada');
         if (i===turn && state.status==='ongoing' && !state.replay && view.stamp > 0) {
-          scene.labels.at(-1).clock_deadline_ms = view.stamp+ms;
+          scene.labels[scene.labels.length - 1].clock_deadline_ms = view.stamp+ms;
         }
       }
       if (active) {

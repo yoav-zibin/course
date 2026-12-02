@@ -4,7 +4,7 @@ const HEAD={1:'A',11:'J',12:'Q',13:'K'};
 function cardFace(card){
   if(card==null)return '◇';
   if(typeof card==='object')return card.s===4?'★':(HEAD[card.r]??card.r)+'♣♦♥♠'[card.s];
-  return SYMBOLS[card.at(-1)]?(card.slice(0,-1)==='T'?'10':card.slice(0,-1))+SYMBOLS[card.at(-1)]:'★';
+  return SYMBOLS[card[card.length - 1]]?(card.slice(0,-1)==='T'?'10':card.slice(0,-1))+SYMBOLS[card[card.length - 1]]:'★';
 }
 
 function renderMelds(ctx) {
@@ -13,7 +13,7 @@ function renderMelds(ctx) {
   const hand=buraco?v.hand.match(/../g)??[]:v.hand;
   const visible=state.my_player_index??actor??0;
   const key=value=>typeof value==='object'?JSON.stringify(value):String(value);
-  const top=indian?v.pile_top:tong?v.discard_top:(v.discard.match(/../g)??[]).at(-1);
+  const top=indian?v.pile_top:tong?v.discard_top:v.discard.slice(-2)||null;
   const picks=/^meld_project_card_(\d+)$/.exec(tap);
   if(tap==='arrange_hand'&&active)local.declaring=true;
   if(tap==='project_cancel'){local.picked=[];local.groups=[];local.finish=null;local.declaring=false;}

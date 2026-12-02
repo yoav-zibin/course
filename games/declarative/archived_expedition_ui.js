@@ -16,10 +16,10 @@ function renderExpedition(ctx) {
   const color=value=>order[byID(value).suit];
   const hand=full?v.hand:v.hand.map(c=>({suit:order.indexOf(c.c),rank:c.v}));
   const mine=actor??state.my_player_index??0;
-  const top=(route)=>route?.at(-1);
+  const top=(route)=>route?.[route.length - 1];
   const board=full?v.routes:v.exps;
   const discard=order.map((_,i)=>full?v.discardTops[i]<0?null:v.discardTops[i]:
-    v.discards[order[i]].length?byID({suit:i,rank:v.discards[order[i]].at(-1).v}):null);
+    v.discards[order[i]].length?byID({suit:i,rank:v.discards[order[i]][v.discards[order[i]].length - 1].v}):null);
   const pick=/^exp_hand_(\d+)$/.exec(tap);
   if(pick&&active&&phase==='play'&&hand[+pick[1]]!=null){
     local.picked=local.picked===+pick[1]?null:+pick[1];

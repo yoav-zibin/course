@@ -35,7 +35,7 @@ function cluedo(ctx){
   }
   const evidence=v.shown_to_you.slice(-3);
   evidence.forEach((rec,i)=>label('shown_'+i,t('shown_line',{by:names[rec.by],card:namesFor[rec.card]}),24,665+i*27,17));
-  const suggestion=v.suggestions.at(-1);
+  const suggestion=v.suggestions[v.suggestions.length - 1];
   if(suggestion){
     const {seat,suspect,weapon,room,shown_by}=suggestion;
     label('suggestion',t('suggestion_line',{name:names[seat],suspect:namesFor[suspect],weapon:namesFor[weapon],
@@ -61,7 +61,7 @@ function abbey(ctx){
   label('round',t('round_label',{round:v.round,total:20}),24,104,19);
   names.forEach((name,i)=>label('member_'+i,(i+1)+' · '+name+'  /  '+v.strikes[i],24+i*163,139,16));
   const trait=(attr,value)=>attr===0?t('order_'+value):t(attr===1?value?'beard_yes':'beard_no':value?'build_thin':'build_fat');
-  const clue=v.clues.at(-1);
+  const clue=v.clues[v.clues.length - 1];
   if(clue)label('latest',t('clue_reveal',{monk:t('monk_'+clue.monk),
     attr:t('attr_'+['order','beard','build'][clue.attr]),value:trait(clue.attr,clue.value)}),24,507,17);
   if(v.murderer>=0)label('culprit',t('murderer_revealed',{monk:t('monk_'+v.murderer)}),24,540,18);
