@@ -50,7 +50,11 @@ if __name__ == "__main__":
             {"id":"snapshot","kind":"zone","x":17,"y":97,"width":616,"height":362,
              "color":"#1a2a39","line_color":"#526d86"},
         ],
-        "piece_types": {}, "strings": english,
+        "piece_types": {
+            "turn": {"shape":"circle","width":15,"height":15,"color":"#e5c27a"},
+            "read_only": {"shape":"circle","width":15,"height":15,"color":"#7896a9"},
+        },
+        "strings": english,
         "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + reducer,
     }
     path.write_text(json.dumps(package,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

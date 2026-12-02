@@ -14,7 +14,10 @@ const gameUI = {
     const t = (key,args={}) => strings[key].replace(/\{(\w+)\}/g,(_,name)=>args[name] ?? '');
     if (active && event?.type === 'change' && event.id === 'command') draft = String(event.value).slice(0,3900);
     if (event?.type === 'tap' && event.id==='reset') draft = '';
-    const scene = {labels:[],controls:[]};
+    const scene = {
+      labels:[],controls:[],
+      pieces:[{id:'activity_marker',type:active?'turn':'read_only',board:'main',position:{x:31,y:76}}],
+    };
     const label = (id,text,x,y,font_size,color='#e4eef8') => scene.labels.push({id,text,x,y,font_size,color});
     const button = (id,label,disabled=false) => scene.controls.push({id,kind:'button',label,disabled});
     const lines = JSON.stringify(state,null,2).split('\n').flatMap(line => line.match(/.{1,68}/gu) ?? ['']);
@@ -22,7 +25,7 @@ const gameUI = {
     if (event?.type === 'tap' && event.id==='previous') page=Math.max(0,page-1);
     if (event?.type === 'tap' && event.id==='next') page=Math.min(pages-1,page+1);
     label('title',t('title'),25,16,31);
-    label('snapshot',t('snapshot'),25,66,18,'#accadc');
+    label('snapshot',t('snapshot'),47,66,18,'#accadc');
     if (pages>1) label('sheet',t('sheet',{n:page+1,total:pages}),465,71,15,'#accadc');
     lines.slice(page*16,page*16+16).forEach((line,i)=>label('line_'+i,line,30,116+i*22,15,'#e6d8be'));
     if (page>0) button('previous',t('previous'));
