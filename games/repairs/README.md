@@ -140,6 +140,7 @@ match winner.
 | Old Maid | 3, 4 | `22c1e198-40dc-414f-b51c-054809ccad52` |
 | Elder Sign | 6, 7, 9 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
 | Joking Hazard | 5 | `6c3f56da-2fb8-4f5c-925b-8f71131d5454` |
+| Mia | 7 | `3903561a-7257-4d5a-8786-a547dcb420ee` |
 | Guess Who | 11 | `3edeeff4-d411-4ed6-b6f3-4f38ae235492` |
 | Crazy Eights | 5, 6, 7 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
 | Dominion: Prosperity | 7, 8 | `66859bb0-89fa-408f-aed3-3aab01eacb6a` |
@@ -418,6 +419,17 @@ three- or four-player original text-panel edition with five-card hands, a
 prewritten two-panel setup, a rotating judge and a five-point goal. Compare
 [Explosm's round rules](https://rules.dized.com/game/-fNFrVjSTYayA5YRw9ua3g/2LqaKZIdTiGitP4xd1b9mA/playing-a-round)
 and [FAQ](https://rules.dized.com/game/-fNFrVjSTYayA5YRw9ua3g/faq).
+
+For Mia v7, export the pinned server and UI JavaScript, rules and UI
+instructions as plain text. Serialize the assets, boards, piece types,
+strings, viewport, existing unit-test examples, and seven authored
+translations as sorted JSON. This repair publishes as v8. BuildPlay uses
+six lives, strictly increasing claims after a fresh roll, and a restart by
+the player who lost a life if they remain in play. An announced Mia can be
+doubted or conceded. [Nordic Dice Games](https://nordicdicegames.com/games/mia)
+documents the challenge and concede rules, and
+[SOL-EXPERT's eMäxchen manual](https://www.sol-expert-group.de/media/content/Produktanleitungen/76400_eM%C3%A4xchen_DINlang_EN%281%29.pdf#page=11)
+documents the roll ranking.
 
 Normalize each source file to
 one final newline before applying the corresponding diff with
