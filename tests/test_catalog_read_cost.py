@@ -312,8 +312,10 @@ def test_new_games_pages_by_creation_date_and_returns_games_to_regular_categorie
         template = store.get_game(api.new_game(owner=owner))
         now = template.created_at + dt.timedelta(days=7)
         featured = next(row for row in game_categories() if row.id == 'board').game_ids[0]
+        next_newest = [f'recent-{i}' for i in range(9)]
         for game_id, age in (
             (featured, dt.timedelta(hours=1)),
+            *((game_id, dt.timedelta(hours=i)) for i, game_id in enumerate(next_newest, 2)),
             ('expiring', dt.timedelta(days=7, seconds=-1)),
             ('edited-today', dt.timedelta(days=7)),
             ('future', dt.timedelta(seconds=-1)),
@@ -334,18 +336,19 @@ def test_new_games_pages_by_creation_date_and_returns_games_to_regular_categorie
             first = api.ok('GET', path, params={'limit': 1})
             assert [game['id'] for game in first['items']] == [featured]
             second = api.ok('GET', path, params={'cursor': first['next_cursor']})
-            assert [game['id'] for game in second['items']] == ['expiring']
+            assert [game['id'] for game in second['items']] == next_newest
             assert second['next_cursor'] is None
             assert api.ok('GET', f'{root}/board')['items'] == []
-            miscellaneous = api.ok('GET', f'{root}/miscellaneous')['items']
-            assert 'expiring' not in {game['id'] for game in miscellaneous}
+            miscellaneous = {game['id'] for game in api.ok('GET', f'{root}/miscellaneous')['items']}
+            assert 'expiring' in miscellaneous
+            assert miscellaneous.isdisjoint(next_newest)
 
             now += dt.timedelta(days=7, seconds=2)
             assert api.ok('GET', path) == {'items': [], 'next_cursor': None}
             board = api.ok('GET', f'{root}/board')['items']
             assert [game['id'] for game in board] == [featured]
-            miscellaneous = api.ok('GET', f'{root}/miscellaneous')['items']
-            assert 'expiring' in {game['id'] for game in miscellaneous}
+            miscellaneous = {game['id'] for game in api.ok('GET', f'{root}/miscellaneous')['items']}
+            assert set(next_newest) <= miscellaneous
             assert sum(call.args[0] == 'games' for call in query.call_args_list) == 1
     finally:
         api.client.close()

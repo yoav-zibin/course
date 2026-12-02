@@ -3,9 +3,9 @@
 [game_carousels.json](../game_carousels.json) is the display order for the public
 Portal carousels. The order of the rows and of the entries within each row
 matters. Use IDs as the keys and current catalog names as the labels for
-reviewers. A game appears in one public category at a time. For its first
-seven days after creation, it appears in New Games, sorted newest first. It
-then moves to its assigned category. If no category is assigned, it appears
+reviewers. A game appears in one public category at a time. New Games shows
+up to ten games created in the past seven days, newest first. All other
+games appear in their assigned categories. Unassigned games appear
 alphabetically at the end of Miscellaneous, the last row. The Portal hides
 New Games when the window is empty.
 
@@ -14,11 +14,24 @@ Prefer comparable plays, active players, or tournaments on the same platform
 and in the same time window. For titles with limited data, use public releases
 of the same game or gaming family and documented reach as rough signals. Keep
 close calls stable. The initial ordering used online reach and editorial
-estimates for smaller titles. The sources below informed the initial order.
+estimates for smaller titles.
 
-- [Chess.com 2025 year in review](https://www.chess.com/article/view/year-in-review-2025)
+The December 2, 2026 review assigned all 642 published games to a home row.
+Ordering within categories uses Board Game Arena's recent-play counts for
+matching titles and clearly identified editions of the same game, and Lichess
+weekly player counts for its chess variants. BuildPlay match starts and
+documented online reach help place titles with sparse external numbers. The
+order for games without comparable activity data is an editorial estimate.
+
+- [Board Game Arena game catalog](https://en.boardgamearena.com/gamelist)
 - [Board Game Arena 2025 plays and tournaments](https://en.boardgamearena.com/news?id=1025)
+- [Lichess weekly ratings and activity](https://lichess.org/stat/rating/distribution/chess960)
+- [Chess.com game database](https://www.chess.com/news/view/announcing-chesscom-games-database)
 - [CardGames.io catalog](https://cardgames.io/)
+- [Dominion on Steam](https://store.steampowered.com/app/1131620/Dominion/)
+- [UNO app reach](https://play.google.com/store/apps/details?id=com.matteljv.uno)
+- [Ludo and Snakes and Ladders app reach](https://play.google.com/store/apps/details?id=com.ludo.king)
+- [Carrom Pool app reach](https://play.google.com/store/apps/details?id=com.miniclip.carrom)
 - [Dominos Online Jogatina game modes and install range](https://play.google.com/store/apps/details/?id=air.com.jogatina.domino.android)
 - [Codenames Online audience](https://www.codenamesgame.com/play-online)
 

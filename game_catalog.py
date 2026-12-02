@@ -3,13 +3,14 @@
 import json
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
-from functools import lru_cache
+from functools import cached_property, lru_cache
 from pathlib import Path
 
 from game_platform.models import Game
 
 NEW_GAMES_CATEGORY = "new"
 NEW_GAMES_WINDOW = timedelta(days=7)
+NEW_GAMES_LIMIT = 10
 
 
 @dataclass(frozen=True)
@@ -43,20 +44,29 @@ class GameCatalog:
              for key, ids in self.rows.items()},
         )
 
-    def category_ids(self, category: str, *, now: datetime) -> tuple[str, ...]:
-        cutoff = now - NEW_GAMES_WINDOW
-
-        def is_new(game_id: str) -> bool:
-            return cutoff < self.games[game_id].created_at <= now
-
-        if category != NEW_GAMES_CATEGORY:
-            return tuple(game_id for game_id in self.rows[category] if not is_new(game_id))
-        newest = sorted(
-            (game_id for game_id in self.games if is_new(game_id)),
+    @cached_property
+    def _ids_by_creation(self) -> tuple[str, ...]:
+        return tuple(sorted(
+            self.games,
             key=lambda game_id: (self.games[game_id].created_at, game_id),
             reverse=True,
-        )
-        return tuple(newest)
+        ))
+
+    def category_ids(self, category: str, *, now: datetime) -> tuple[str, ...]:
+        cutoff = now - NEW_GAMES_WINDOW
+        newest = []
+        for game_id in self._ids_by_creation:
+            created_at = self.games[game_id].created_at
+            if created_at <= cutoff:
+                break
+            if created_at <= now:
+                newest.append(game_id)
+                if len(newest) == NEW_GAMES_LIMIT:
+                    break
+        if category == NEW_GAMES_CATEGORY:
+            return tuple(newest)
+        new_ids = set(newest)
+        return tuple(game_id for game_id in self.rows[category] if game_id not in new_ids)
 
     @classmethod
     def build(cls, games):
