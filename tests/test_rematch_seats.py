@@ -1,5 +1,7 @@
 """A paid rematch requires explicit consent from each original player."""
 
+from dataclasses import replace
+
 import pytest
 
 from game_platform.tests.helpers import Api
@@ -20,6 +22,23 @@ def paid_match(api: Api):
 
 def balance(api, user_id):
     return api.ok("GET", f"/users/{user_id}", as_user=user_id)["token_balance"]
+
+
+def test_free_rematch_completes_a_legacy_lobby_in_place(api: Api):
+    alice, bob = api.new_user("alice"), api.new_user("bob")
+    game_id = api.new_game(owner=alice, allowed_player_counts=(2,))
+    match_id = api.new_match(owner=alice, game_id=game_id, joiners=[bob])
+    assert api.move(match_id, as_user=bob, next_turn=None).status_code == 201
+    lobby = api.ok("POST", "/matches", as_user=alice, json={"game_id": game_id})
+    store = api.platform._store
+    store.put_match(replace(store.get_match(match_id), rematch_match_id=lobby["id"]))
+    store.put_match(replace(store.get_match(lobby["id"]), reserved_for_user_ids=frozenset((alice, bob))))
+
+    started = api.ok("POST", f"/matches/{match_id}/rematch", as_user=alice)
+    assert started["id"] == lobby["id"]
+    assert started["status"] == "ongoing"
+    assert started["invite_code"] is None
+    assert {p["user_id"] for p in started["players"]} == {alice, bob}
 
 
 def test_paid_rematch_preserves_stake_but_waits_for_original_players(api: Api, paid_match):

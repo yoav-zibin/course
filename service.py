@@ -3133,13 +3133,13 @@ class GamePlatform:
                     "a rematch can only be requested after the match ends"
                 )
 
-            if match.rematch_match_id:
-                rematch = self._store.get_match(match.rematch_match_id)
-                if rematch is not None and rematch.status != "over":
-                    if rematch.seat_of(caller_id) is not None:
-                        return rematch
-                    # An original player rejoins their reserved seat directly.
-                    return self._join(rematch, caller_id=caller_id)
+            existing = (self._store.get_match(match.rematch_match_id)
+                        if match.rematch_match_id else None)
+            if existing is not None and (existing.status == "ongoing"
+                                         or existing.awaiting_rematch_confirmation):
+                if existing.seat_of(caller_id) is not None:
+                    return existing
+                return self._join(existing, caller_id=caller_id)
 
             game = self._get_game(match.game_id)
             game_version = self._store.get_game_version(
@@ -3157,30 +3157,37 @@ class GamePlatform:
                 raise ConflictError("the original players are no longer available for a rematch")
             if stake:
                 self._check_can_stake(caller_id, stake)
-            now = self._clock()
-            rematch = Match(
-                id=self._new_id(),
-                game_id=match.game_id,
-                owner_user_id=caller_id,
-                match_kind="multiplayer",
-                game_version=match.game_version,
-                status="waiting_for_players",
-                seats=_waiting_seats(
-                    human_user_ids=[caller_id] if stake else players,
-                    num_computer_opponents=0,
-                ),
-                state=None,
-                turn_of_player_indices=None,
-                end_reason=None,
-                moves=(),
-                hidden_for_user_ids=frozenset(),
-                created_at=now,
-                updated_at=now,
-                turn_seconds=match.turn_seconds,
-                bet_per_player=stake,
-                token_pot=stake,
-                reserved_for_user_ids=frozenset(players) if stake else frozenset(),
+            # A free lobby from before automatic rematches can start in place
+            # when nobody outside the original roster has joined it.
+            seats = _waiting_seats(
+                human_user_ids=[caller_id] if stake else players,
+                num_computer_opponents=0,
             )
+            if (existing is not None and existing.status == "waiting_for_players" and not stake
+                    and set(existing.human_user_ids).issubset(players)):
+                rematch = replace(existing, seats=seats)
+            else:
+                now = self._clock()
+                rematch = Match(
+                    id=self._new_id(),
+                    game_id=match.game_id,
+                    owner_user_id=caller_id,
+                    match_kind="multiplayer",
+                    game_version=match.game_version,
+                    status="waiting_for_players",
+                    seats=seats,
+                    state=None,
+                    turn_of_player_indices=None,
+                    end_reason=None,
+                    moves=(),
+                    hidden_for_user_ids=frozenset(),
+                    created_at=now,
+                    updated_at=now,
+                    turn_seconds=match.turn_seconds,
+                    bet_per_player=stake,
+                    token_pot=stake,
+                    reserved_for_user_ids=frozenset(players) if stake else frozenset(),
+                )
             if stake:
                 self._deduct_stake(caller_id, stake, match_id=rematch.id)
                 self._store.put_match(rematch)
