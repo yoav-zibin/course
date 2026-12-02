@@ -110,6 +110,8 @@ def browser_report(candidate, *, vm=False):
                 failed = bool(replay["issues"])
                 if (not replay["initialBoard"] and
                         any(issue["kind"] == "startup" for issue in replay["issues"]) and
+                        all(issue["kind"] in {"startup", "startup-request", "alert"}
+                            for issue in replay["issues"]) and
                         any(issue["kind"] == "alert" and issue["detail"].startswith("Offline")
                             for issue in replay["issues"])):
                     offline_startups += 1
@@ -127,8 +129,8 @@ def browser_report(candidate, *, vm=False):
         expected = {(project, count) for project in ("chromium", "mobile") for count in game["allowed_player_counts"]}
         if len(runs) != len(expected) or {(r["project"], r["players"]) for r in runs} != expected:
             raise IncompleteBrowserRun("the report is missing a roster or device")
-        if offline_startups == len(runs):
-            raise IncompleteBrowserRun("every Playwright run went offline before starting the board")
+        if offline_startups and offline_startups == sum(run["failed"] for run in runs):
+            raise IncompleteBrowserRun("a Playwright run went offline before starting the board")
         return {"inputs_hash": candidate["inputs_hash"], "seed": SEED, "runs": runs, "replays": replays}
 
 
