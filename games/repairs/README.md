@@ -111,7 +111,7 @@ match winner.
 | Aurora Stations | 4 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Take-away Nim | 4 | `ff4a4668-8ec4-4274-b2d3-508cc64b282c` |
 | Domineering | 4 | `a5275b2a-5fab-4d10-ad98-722537e06f94` |
-| Shut the Box | 6, 8 | `6f5251ee-c77b-4273-9c96-3768895698ee` |
+| Shut the Box | 6, 8, 9 | `6f5251ee-c77b-4273-9c96-3768895698ee` |
 | Ship, Captain, and Crew | 5 | `4e0269b3-aab1-431d-b0da-cfd04c94a0f6` |
 | Connect Four | 7, 9 | `e299b14e-480d-44f3-8132-74282a46cebc` |
 | Perudo | 5 | `bab54337-6139-4f65-9c98-19574479e187` |
@@ -368,6 +368,8 @@ turn, allows one die after 7, 8 and 9 are shut, and treats equal low scores as
 a draw, including zeros. [Masters Traditional Games](https://www.mastersofgames.com/rules/shut-box-rules.htm)
 and [Flexcut](https://www.flexcut.com/assets/Shut-the-box-rules.pdf) describe the
 roll, tile selection and scoring rules.
+For Shut the Box v9, extract only the UI JavaScript. The v10 repair makes
+display pieces explicitly passive in the board host.
 
 Normalize each source file to
 one final newline before applying the corresponding diff with
