@@ -161,6 +161,7 @@ match winner.
 | King of New York | 4 | `62abade0-90f9-4e59-9673-9c3db6f60a3f` |
 | Clue Master Detective | 6 | `440d928a-1ea4-4725-b791-3a3fb2f8c0b2` |
 | Spirit Island: Branch & Claw | 2 | `c06a9726-1f3d-49ba-a734-fb97dc3c12d8` |
+| Sungka | 7 | `49b3a3f1-ebd1-43d2-ae79-f8cbcc54a3c9` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -373,6 +374,14 @@ and [Flexcut](https://www.flexcut.com/assets/Shut-the-box-rules.pdf) describe th
 roll, tile selection and scoring rules.
 For Shut the Box v9, extract only the UI JavaScript. The v10 repair makes
 display pieces explicitly passive in the board host.
+
+For Sungka v7, export the pinned server and UI JavaScript and plain-text UI
+instructions. Serialize the named presentation fields, public-state flag,
+existing unit-test examples and seven authored translations as sorted JSON.
+The repair publishes as v8. The [Cheshire East Filipino Community edition](https://cheshireeastfilipinocommunity.org.uk/games/games/sungka.html)
+documents single-round play, and [de Voogt's Philippine Sungka study](https://asianethnology.org/article/149599-philippine-sungka-and-cultural-contact-in-southeast-asia/attachment/313510.pdf#page=4)
+documents relay sowing and capture across the board. BuildPlay keeps the
+sequential opening, the opposite-house capture condition and the 300-move limit.
 
 Normalize each source file to
 one final newline before applying the corresponding diff with
