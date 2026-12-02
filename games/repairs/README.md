@@ -103,6 +103,7 @@ match winner.
 | Aggravation | 6 | `51ac3ade-c79d-4e17-a57e-1d087c50453f` |
 | Chickenfoot | 5 | `bd04e481-919c-4a25-8f17-81921e5d5fbf` |
 | Machi Koro | 7 | `6c4e11ef-4ada-4fd4-b611-41b4441b6242` |
+| Dominion: Intrigue | 3 | `da81c5be-d96a-45f4-9d0c-565ea248db9b` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
