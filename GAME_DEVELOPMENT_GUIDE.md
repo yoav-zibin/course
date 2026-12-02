@@ -37,15 +37,16 @@ game, follow the partial-update instructions below.
 4. Review scenes in `/static/declarative-test.html`; validate them with
    `POST /games/declarative/validate`. Include phone/tablet, spectators, covered
    pieces, available actions and complete matches in the review.
-   For the converted Battleship game, the Portal route is **Portal → Battleship
-   (Declarative) → Create match**. On your setup turn, select each ship and its
-   horizontal or vertical direction, then tap a highlighted starting square.
-   Placement previews show the full ship and block overlaps or touching ships;
-   the fifth valid placement submits the fleet and advances setup. Use **Undo
-   last ship** to correct the most recent placement or **Random fleet** to ask
-   the server to place it. Your own board should show every placed ship; a sunk
-   opponent ship should appear as a complete hull on the target board. If a
-   placement is rejected, undo it or choose a different highlighted square.
+   In the published **Battleship** game, start a match from the Portal game
+   page. During setup, tap an arrow once to lay the selected ship in that
+   direction. **Next ship** changes the ship and **Rotate ship** changes its
+   direction. Check that unavailable starting squares prevent overlaps and
+   touching ships, including diagonal contact. Review all five placements,
+   then select **Confirm fleet**. **Undo last ship** also works after placing
+   the fifth ship. **Deploy random fleet** replaces the entire draft and
+   submits it immediately. In battle, tap an untried square on the large
+   target grid. The small grid shows incoming shots on your fleet. Check the
+   shot coordinate, hit or miss, sunk hulls and final winner in both seats.
 5. Include rules, UI instructions, tutorial, supporting SVG illustrations, all
    translations and an `alternative_names` array. Research established names,
    regional spellings and names in other languages for the same game. Portal
