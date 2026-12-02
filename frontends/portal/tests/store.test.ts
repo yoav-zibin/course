@@ -525,7 +525,10 @@ test('pass-and-play replay attributes each saved private view to its historical 
     try{
       const store=new PortalStore(testRuntime());await store.bootstrap('https://local.test');await store.actions.startPractice(fixture.id,{humans:count,computers:0});
       const id=store.getSnapshot().selectedMatch!.id;
-      for(let seat=0;seat<count;seat++){if(seat)await store.actions.revealLocal();await store.actions.submitMove({go:true});}
+      for(let seat=0;seat<count;seat++){
+        await store.actions.revealLocal();
+        await store.actions.submitMove({go:true});
+      }
       const restarted=new PortalStore(testRuntime());await restarted.bootstrap('https://local.test');assert.equal(restarted.getSnapshot().selectedMatch!.id,id);
       for(let frame=0;frame<=count;frame++){
         await restarted.actions.replay(frame);const m=restarted.actions.presentationMessage(),expected=frame<count?frame:0;
@@ -553,6 +556,9 @@ for (const publicState of [false, undefined, 'true']) test(`private or unknown s
   try {
     const store = new PortalStore(testRuntime()); await store.bootstrap('https://local.test');
     await store.actions.startPractice(fixture.id, { humans: 2, computers: 0 });
+    assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff, true);
+    assert.equal(store.actions.presentationMessage().acting_for_player_index, null);
+    await store.actions.revealLocal();
     await store.actions.submitMove({ cell: 0 }); assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff, true);
     assert.equal(store.actions.presentationMessage().acting_for_player_index, null);
     await assert.rejects(store.actions.submitMove({ cell: 1 }), /next player is ready/);
@@ -582,6 +588,7 @@ test('the outgoing seat can read its own turn feedback before showing the pass s
   try {
     await store.bootstrap('https://local.test');
     await store.actions.startPractice(fixture.id, {humans:2, computers:0});
+    await store.actions.revealLocal();
     await store.actions.submitMove({cell:0});
     assert.deepEqual(store.actions.localTurnFeedback(), feedback);
     assert.equal(store.actions.presentationMessage().acting_for_player_index, null);

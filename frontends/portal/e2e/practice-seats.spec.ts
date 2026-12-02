@@ -138,6 +138,13 @@ test('pass-and-play replay keeps each private hand attributed to its frame viewe
   await pass.getByRole('button',{name:'Players: 4',exact:true}).click();
   await pass.getByRole('button',{name:'Pass and play',exact:true}).click();await expect(page).toHaveURL(/#match=local-/);
   const id=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
+  const ready=page.getByRole('button',{name:'I’m ready',exact:true});
+  await expect(ready).toBeVisible();
+  await expect(page.getByTestId('game-stage')).toHaveCount(0);
+  await page.reload();
+  await expect(ready).toBeVisible();
+  await expect(page.getByTestId('game-stage')).toHaveCount(0);
+  await ready.click();
   await ensureMatchMenuOpen(page);
   await expect(page.getByText('Saved in the cloud',{exact:true})).toBeVisible();
   await ensureMatchMenuClosed(page);
@@ -169,6 +176,9 @@ test('pass-and-play replay keeps each private hand attributed to its frame viewe
   await ensureMatchMenuClosed(page);
   await page.getByTestId('finished-match-actions').getByRole('button',{name:'Play again',exact:true}).click();
   await expect(page).not.toHaveURL(new RegExp(`#match=${id}$`));
+  await expect(ready).toBeVisible();
+  await expect(page.getByTestId('game-stage')).toHaveCount(0);
+  await ready.click();
   await expect(page.getByRole('button',{name:'Advance',exact:true})).toBeVisible();
   const nextId=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
   expect(await savedMatch(page,nextId)).toMatchObject({match_kind:'pass_and_play',move_count:0});
