@@ -66,7 +66,7 @@ match winner.
 | Alquerque | 7, 8 | `ed313b19-3bb0-45b9-906a-e119e5456fe7` |
 | Mu Torere | 7, 8 | `dfe6fffd-d226-4e73-ab59-7e76d3700631` |
 | Quarriors! | 4, 5 | `466f4538-0022-4296-b006-b4a1002b559a` |
-| Quoridor | 2 | `9edbc3e1-03d3-4a05-9861-ad64372bd133` |
+| Quoridor | 2, 6 | `9edbc3e1-03d3-4a05-9861-ad64372bd133` |
 | Yut Nori | 4, 8 | `d6b9ecb6-957f-4d1f-8d50-f999faf91047` |
 | Shatranj | 4 | `69f949b3-80f8-4022-824a-19957dc2cbad` |
 | Tantrix | 2, 5 | `d823dfb0-7629-40f4-8ac2-25e2251a0b89` |
@@ -1097,3 +1097,18 @@ Shatar allows optional initial d- and e-file pawn double steps, promotes pawns
 to bers, and draws after mori mate, stalemate or 160 plies.
 [AncientChess rules](https://ancientchess.com/page/play-shatar.htm) ·
 [Historical Chess Variants](https://www.chessvariants.org/historic.dir/HistoricalChessVariants.pdf#page=9)
+
+For Quoridor v6 (`9edbc3e1-03d3-4a05-9861-ad64372bd133`), export the
+pinned authoring package. Extract `server.js` and `ui.js` from the code fields
+and `rules.txt` and `ui_instructions.txt` from the corresponding text fields.
+Serialize the UI assets, boards, motion, piece types, strings and viewport,
+the existing approved examples and schemas (`unit_tests.json`), and the
+seven authored translations as sorted two-space UTF-8 JSON. End each file
+with a newline and apply `quoridor-v6.patch` with `patch -p1` to build v7.
+
+The shorter board names the active player, separates pawn and wall targets,
+and highlights the latest action. A goal-row win reports the winning seat at
+any stake. This is the two-player 9×9 game, with 10 walls per player, edge
+sidesteps when the straight jump is blocked, and Player 1 opening consistently.
+[Gigamic's rules](https://export.gigamic.com/wp-content/uploads/2021/01/INS-RULES-QUORIDOR_10-2016.pdf#page=2)
+· [Board Game Arena's edge-jump reference](https://boardgamearena.com/gamepanel?game=quoridor)
