@@ -874,3 +874,16 @@ and report forfeit winners. The BuildPlay variant has 2–4 players with
 four pawns each, automatic rolls, optional laps, and the progress safeguard.
 [Winning Moves Royal Edition rules](https://winning-moves.com/images/Parcheesi_Rules_2023.pdf)
 · [Hasbro rules](https://www.hasbro.com/common/documents/d994fb416bf710149832da38f6b0f2b2/1AA889AD5056900B10304E7F82B7EEAE.pdf)
+
+For Backgammon v13 (`5f5293c3-2a3a-4eec-b631-9debf59be0ca`), export the
+pinned authoring package. Extract `server.js` and `ui.js` as plain text and
+serialize `piece_types.json`, `strings.json`, `translations.json` (seven
+authored locales), and `unit_tests.json` as sorted, two-space UTF-8 JSON.
+Apply `backgammon-v13.patch` to build v14.
+
+The board names the active seat, offers a labeled roll button throughout
+play, explains bar entry and blocked rolls, and highlights the winner. Help
+closes when the viewer loses the turn. The rules report a winner in free
+matches. Play remains a single game without a doubling cube, using one
+opening die per seat and allowing undo within an unfinished turn.
+[U.S. Backgammon Federation rules](https://usbgf.org/backgammon-basics-how-to-play/)
