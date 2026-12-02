@@ -1068,3 +1068,7 @@ preserves protection of both allied kings, far-edge queen promotion,
 elimination when a seat has no legal move, and the 24-turn material result.
 [FIDE movement rules](https://handbook.fide.com/chapter/e012023) ·
 [Chess.com four-player teams rules](https://support.chess.com/en/articles/8614233-4-player-chess-4pc)
+
+For v7, apply `four-player-chess-v6.patch` to `ui.js` from pinned v6.
+It explicitly marks decorative squares as having no actions, so the renderer
+only exposes legal pieces and destinations as interactive.
