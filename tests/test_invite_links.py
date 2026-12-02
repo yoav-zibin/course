@@ -15,6 +15,13 @@ def test_short_invite_opens_shared_application_without_a_redirect(api: Api):
         assert api.request("GET", f"/invite/{invalid}").status_code == 404
 
 
+def test_stable_match_link_opens_the_portal_without_a_redirect(api: Api):
+    response = api.request("GET", "/invite/match-a_saved-match")
+    assert response.status_code == 200
+    assert 'id="root"' in response.text
+    assert response.history == []
+
+
 def test_invite_management_and_qr_pages_are_removed(api: Api):
     assert api.request("GET", "/invites").status_code == 404
     assert api.request("GET", "/invites/wxyz/qr.svg").status_code == 404

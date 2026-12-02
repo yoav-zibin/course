@@ -25,9 +25,10 @@ import {portalBugReports} from './core/bug-report-outbox';
 import {ErrorBoundary} from './ui/ErrorBoundary';
 import {readLocalUiTest} from './platform/legacy';
 import {notificationTarget} from './core/notifications';
-import {playerLink} from './core/links';
+import {playerLink,sharedMatchPath} from './core/links';
 import {callbackCode} from './platform/browser-login-protocol';
-import type {InAppNotification} from './core/types';
+import type {InAppNotification,Match} from './core/types';
+import {isSinglePlayerMatch} from './ui/match-kind';
 import {useNotificationDelivery} from './ui/useNotificationDelivery';
 import {NotificationInbox, NotificationItem, NotificationPrompt} from './ui/Notifications';
 import {PortalHeader} from './ui/PortalHeader';
@@ -102,11 +103,19 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   const run = useCallback(async (task: () => Promise<unknown>) => {try { await task(); } catch (error) {const message=visibleErrorMessage(error);if(message!==null)setNotice(message);}}, []);
   const routeBase = Platform.OS === 'web' ? window.location.origin : process.env.EXPO_PUBLIC_API_URL || 'https://buildplay.fun';
   const writeRoute = (fragment: string) => { if (Platform.OS === 'web') {const url = new URL(window.location.href); if(url.pathname==='/portal'&&!url.search&&url.hash.slice(1)===fragment)return; url.pathname = '/portal'; url.search = ''; url.hash = fragment; window.history.pushState(null, '', url);}};
+  const replaceMatchRoute = (match: Match) => {
+    if(Platform.OS!=='web'||match.cloud_pending||isSinglePlayerMatch(match))return;
+    const path=sharedMatchPath(match.id);
+    if(window.location.pathname!==path||window.location.search||window.location.hash)window.history.replaceState(null,'',path);
+  };
   const clearInvite = () => {navigation.current++; acceptingInvite.current=''; setPendingInvite(''); setInvitePreview(null);};
   const navigate = (next: Screen) => {onCloseMatchMenu();history.stopPlayback();clearInvite();if(next==='games')p.actions.clearGame();else p.actions.clearMatch(); setScreen(next); writeRoute(next);};
   const openGame = async (id: string) => {clearInvite();setScreen('games');writeRoute(`game=${encodeURIComponent(id)}`);await p.actions.selectGame(id);};
   const showSelectedMatch = (id:string) => {clearInvite();setScreen('matches');writeRoute(`match=${encodeURIComponent(id)}`);};
-  const openMatch = async (id: string) => {showSelectedMatch(id);await p.actions.selectMatch(id);};
+  const openMatch = async (id: string) => {
+    if(Platform.OS!=='web'||window.location.pathname!==sharedMatchPath(id))showSelectedMatch(id);
+    await p.actions.selectMatch(id);
+  };
   const openInvite = async (token: string) => {
     const epoch=++navigation.current;acceptingInvite.current='';setPendingInvite('');setInvitePreview(null);setScreen('matches');
     const preview=await p.actions.openInvite(token);
@@ -120,9 +129,10 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     if(!attributed)await p.actions.rememberAttribution(raw);
     if(!target)return;
     if(target.kind==='invite')await openInvite(target.id);
+    else if(target.kind==='match'&&target.shared){clearInvite();setScreen('matches');await p.actions.selectMatch(target.id);}
     else if(target.kind==='match')await openMatch(target.id);
     else if(target.kind==='game')await openGame(target.id);
-    else if(target.kind==='rematch'){const next=await p.actions.request('POST',`/matches/${encodeURIComponent(target.id)}/rematch`);await openMatch(next.id);}
+    else if(target.kind==='rematch')await openMatch(target.id);
     else if(target.kind==='screen') {clearInvite();p.actions.clearGame();setScreen(target.id);}
   };
 
@@ -130,7 +140,6 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     const scope = notificationScope.current, guard = () => {if (scope !== notificationScope.current) throw new AccountScopeChangedError();};
     const target = notificationTarget(raw, p.baseUrl); if (!target) throw new Error(copyText('This notification link is unavailable.'));
     if (target.kind === 'invite') {await openInvite(target.id); guard();}
-    else if (target.kind === 'rematch') {const next = await p.actions.request('POST', `/matches/${encodeURIComponent(target.id)}/rematch`); guard(); await openMatch(next.id);}
     else await openMatch(target.id);
   };
   const notificationDelivery = useNotificationDelivery(p, openNotificationUrl, setNotice, localOnly);
@@ -212,9 +221,27 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     void run(async()=>{
       const match=await p.actions.acceptInvite(pendingInvite);
       if(epoch!==navigation.current||!match)return;
-      setPendingInvite('');setInvitePreview(null);setScreen('matches');writeRoute(`match=${encodeURIComponent(match.id)}`);
+      setPendingInvite('');setInvitePreview(null);setScreen('matches');replaceMatchRoute(match);
     });
   },[p.ready,p.baseUrl,p.account?.id,pendingInvite,invitePreview]);
+  useEffect(()=>{
+    const match=p.selectedMatch;
+    if(Platform.OS!=='web'||!p.ready||!match)return;
+    const link=playerLink(window.location.href,routeBase);
+    if(link?.kind==='match'&&link.id===match.id&&!link.shared
+      || !link&&['/','/portal','/static/portal.html'].includes(window.location.pathname)&&!window.location.search)
+      replaceMatchRoute(match);
+  },[p.ready,p.selectedMatch?.id,p.selectedMatch?.match_kind,p.selectedMatch?.cloud_pending]);
+  const observedMatch = useRef<{scope:string;id:string;rematch?:string|null}|null>(null);
+  useEffect(()=>{
+    const match=p.selectedMatch,previous=observedMatch.current;
+    const scope=notificationScope.current;
+    observedMatch.current=match?{scope,id:match.id,rematch:match.rematch_match_id}:null;
+    if(!match||match.status!=='over'||match.bet_per_player||isSinglePlayerMatch(match)
+      ||!match.rematch_match_id||previous?.scope!==scope||previous.id!==match.id||previous.rematch
+      ||p.replayIndex!==null||!p.account||!match.players.some(player=>player.user_id===p.account?.id))return;
+    void run(()=>openMatch(match.rematch_match_id));
+  },[p.selectedMatch,p.replayIndex,p.account?.id,p.baseUrl]);
   useEffect(()=>{
     if(!p.ready)return;
     let stopped=false,timer:ReturnType<typeof setTimeout>;
@@ -292,9 +319,9 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
       complete={() => p.actions.request('POST', `/auth/app-sessions/${encodeURIComponent(appSession)}/complete`)}
     />}
     {showDetails&&extras}
-    {pendingInvite&&!p.account&&invitePreview?.usable&&<Card><Title small>{copyText('You’re invited to play')}</Title><Copy muted>{copyText('Log in or continue as a guest to join this match.')}</Copy><Row><Button onPress={()=>setAccount(true)}>{copyText('Log in to join')}</Button><Button secondary onPress={()=>{p.actions.watchInvite();clearInvite();writeRoute(`match=${encodeURIComponent(invitePreview.match.id)}`);}}>{copyText('Watch match')}</Button></Row></Card>}
+    {pendingInvite&&!p.account&&invitePreview?.usable&&<Card><Title small>{copyText('You’re invited to play')}</Title><Copy muted>{copyText('Log in or continue as a guest to join this match.')}</Copy><Row><Button onPress={()=>setAccount(true)}>{copyText('Log in to join')}</Button><Button secondary onPress={()=>{p.actions.watchInvite();clearInvite();replaceMatchRoute(invitePreview.match);}}>{copyText('Watch match')}</Button></Row></Card>}
     {!p.ready || (openingLink && !p.selectedMatch && !p.error && screen==='matches') ? <View style={s.loading}><ActivityIndicator size="large" color={colors.accent}/><Copy muted>{copyText("Loading BuildPlay…")}</Copy></View>
-      : MatchStage ? <MatchStage menuOpen={matchMenuOpen} onCloseMenu={onCloseMatchMenu} menuHeader={header} menuExtras={extras} history={history} onMenuDismissed={menuDismissed}/>
+      : MatchStage ? <MatchStage invitePrompt={Boolean(pendingInvite&&invitePreview?.usable)} menuOpen={matchMenuOpen} onCloseMenu={onCloseMatchMenu} menuHeader={header} menuExtras={extras} history={history} onMenuDismissed={menuDismissed}/>
       : screen==='games' ? p.selectedGameId ? <GameDetail /> : <Catalog />
       : screen==='matches' ? <Matches />
       : <LocalMatches />}
@@ -332,7 +359,7 @@ export default function App() {
   const [menuMatch,setMenuMatch]=useState<string|null>(null);
   const [focusedMatch,setFocusedMatch]=useState<string|null>(null);
   const match=p.selectedMatch;
-  const boardVisible=Boolean(p.ready&&match&&match.status!=='waiting_for_players');
+  const boardVisible=Boolean(p.ready&&match&&match.status!=='waiting_for_players'&&match.end_reason!=='rematch_declined');
   const matchKey=JSON.stringify([p.baseUrl,p.account?.id,match?.id]);
   const matchMenuOpen=boardVisible&&menuMatch===matchKey;
   const matchFocused=boardVisible&&focusedMatch===matchKey;

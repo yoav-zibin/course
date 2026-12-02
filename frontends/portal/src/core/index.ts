@@ -1120,8 +1120,10 @@ export class PortalStore {
     const viewed = !this.state.selectedMatch && this.state.selectedGameId === gameId ? this.state.game : null;
     // Game details already loaded and validated this exact version. Use it
     // when starting there instead of downloading the latest package twice.
-    const game = viewed?.id === gameId && isValidDownloadedGame(this.exactPackage(gameId, viewed.version), gameId, viewed.version)
-      ? viewed : await this.pinnedGame(gameId);
+    const game = options.gameVersion !== undefined
+      ? await this.pinnedGame(gameId,options.gameVersion,options.sourceMatchId)
+      : viewed?.id === gameId && isValidDownloadedGame(this.exactPackage(gameId, viewed.version), gameId, viewed.version)
+        ? viewed : await this.pinnedGame(gameId);
     guard();
     const humans = options.humans ?? 1, computers = options.computers ?? 1, humanSeat = options.humanSeat ?? 0, total = humans + computers;
     if (!Number.isInteger(humans) || humans < 1 || !Number.isInteger(computers) || computers < 0 || !Number.isInteger(humanSeat) || humanSeat < 0 || humanSeat + humans > total) throw new Error(copyText('Choose valid local player counts and a human seat.'));
@@ -1405,7 +1407,7 @@ export class PortalStore {
     requestAccountDeletion: () => this.perform(() => this.changeAccountDeletion(true), false), cancelAccountDeletion: () => this.perform(() => this.changeAccountDeletion(false), false),
     switchAccount: (id: string,intentGuard?:()=>void) => this.perform(() => this.switchAccount(id,intentGuard)), logout: (id?: string) => this.perform(() => this.logout(id)), updateProfile: (patch: any) => this.perform(() => this.updateProfile(patch)),
     createMatch: (options: any) => this.perform(() => this.createMatch(options)),
-    matchAction: (action: 'join' | 'start' | 'leave' | 'rematch' | 'maybeLeave' | 'playerLeft', body?: any) => this.perform(() => this.matchAction(action, body)), removePlayer: (id: string) => this.perform(() => this.removePlayer(id)),
+    matchAction: (action: 'join' | 'start' | 'leave' | 'rematch' | 'decline-rematch' | 'maybeLeave' | 'playerLeft', body?: any) => this.perform(() => this.matchAction(action, body)), removePlayer: (id: string) => this.perform(() => this.removePlayer(id)),
     leaveMatch: (id?: string) => this.perform(() => this.leaveMatch(id)), archiveMatch: (id: string) => this.perform(() => this.archiveMatch(id)), submitMove: (move: any) => this.perform(() => this.submitMove(move), false), resolveConflict: (id: string) => this.perform(() => this.resolveConflict(id)),
     startPractice: (id: string, options?: PracticeOptions) => this.perform(() => this.startPractice(id, options)), practiceMove: (move:any,options?:{waitForSave?:boolean}) => this.perform(() => this.practiceMove(move,options),false), localTurnFeedback: () => this.currentLocalTurnFeedback(), dismissLocalTurnFeedback: () => this.dismissLocalTurnFeedback(),
     revealLocal: () => this.perform(() => this.revealLocal()), deleteLocal: (id: string) => this.perform(() => this.deleteSinglePlayer(id)), removeSavedMatch: (id: string, expected: Match) => this.perform(() => this.removeSavedMatch(id,expected)),

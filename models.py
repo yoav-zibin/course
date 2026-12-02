@@ -18,7 +18,7 @@ MatchStatus = Literal["waiting_for_players", "ongoing", "over"]
 MatchKind = Literal["computer", "pass_and_play", "multiplayer"]
 SeatKind = Literal["human", "computer"]
 # "timed_out": a speed match ended because a player ran out of time to move.
-EndReason = Literal["finished", "player_left", "timed_out", "solo_computers_only"]
+EndReason = Literal["finished", "player_left", "timed_out", "solo_computers_only", "rematch_declined"]
 
 
 LinkedAccountKind = Literal["google", "phone", "email"]
@@ -499,6 +499,11 @@ class Match:
         if self.status != "waiting_for_players":
             return 0
         return len(self.reserved_for_user_ids - set(self.human_user_ids))
+
+    @property
+    def awaiting_rematch_confirmation(self) -> bool:
+        return bool(self.status == "waiting_for_players"
+                    and self.bet_per_player and self.reserved_for_user_ids)
 
     @property
     def turn_deadline(self) -> dt.datetime | None:

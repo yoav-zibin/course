@@ -148,7 +148,7 @@ test('empty fitted board space does not scroll or pan and retains real piece tap
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeAttached();await expect(page.getByRole('button',{name:'I’m ready'})).toHaveCount(0);
 });
 
-test('online matches have human-only controls and stay selected after reload',async({page,request})=>{
+test('the address bar shares a multiplayer lobby and keeps the same link after play starts',async({page,request,browser,baseURL})=>{
   const user=await account(request,'Reload player'),created=await game(request,uniqueName('Reload game'));
   await restore(page,user);await page.goto(`/portal#game=${created.id}`);
   await expect(page.getByText('Computer opponents',{exact:true})).toHaveCount(0);
@@ -161,11 +161,11 @@ test('online matches have human-only controls and stay selected after reload',as
   expect(body).toEqual({game_id:created.id,bet_per_player:0,turn_seconds:null,match_kind:'multiplayer',num_computer_opponents:0,client_match_id:expect.any(String)});
   expect(body.client_match_id).toBeTruthy();expect(submitted.headers()['idempotency-key']).toBe(body.client_match_id);
   await expect(page.getByRole('button',{name:'Share link',exact:true})).toBeVisible();
-  await expect(page).toHaveURL(/#match=/);
+  await expect(page).toHaveURL(new RegExp(`/invite/match-${body.client_match_id}$`));
   await expect(page.getByText(/^(?:Public match|Invite only)$/)).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Add a computer',exact:true})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Remove a computer',exact:true})).toHaveCount(0);
-  const current=new URL(page.url()),selected=new URLSearchParams(current.hash.slice(1)).get('match');
+  const selected=new URL(page.url()).pathname.slice('/invite/match-'.length);
   expect(selected).toBe(body.client_match_id);
   const state=await (await request.get(`/matches/${selected}`)).json();
   expect(state.id).toBe(body.client_match_id);expect(state.match_kind).toBe('multiplayer');
@@ -175,12 +175,26 @@ test('online matches have human-only controls and stay selected after reload',as
   await page.reload();
   await resumed;
   await expect(page.getByRole('button',{name:'Share link',exact:true})).toBeVisible();
-  expect(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')).toBe(body.client_match_id);
+  const inviteUrl=page.url();
+  await expect(page).toHaveURL(new RegExp(`/invite/match-${selected}$`));
   expect(await page.evaluate(id=>Object.keys(localStorage).filter(key=>key.startsWith('buildplay.shared.v1.')).some(key=>{const data=JSON.parse(localStorage.getItem(key)!);return data.selectedId===id&&data.responses?.[`/matches/${id}`]?.id===id;}),body.client_match_id)).toBe(true);
   const opened:string[]=[];page.on('request',request=>opened.push(new URL(request.url()).pathname));
   await page.goto('/portal#matches');
   await expect(page.getByText('Open matches you can join',{exact:true})).toHaveCount(0);
   expect(opened).not.toContain('/matches/open');expect(opened).not.toContain('/v2/matches/open');
+  const guest=await account(request,'Copied link guest');
+  const guestContext=await browser.newContext({baseURL});
+  try {
+    const joined=await guestContext.newPage();
+    await restore(joined,guest);
+    await joined.goto(inviteUrl);
+    await joined.getByRole('button',{name:'Join match',exact:true}).click();
+    await expect(joined.getByTestId('game-stage')).toBeVisible();
+    await expect(joined).toHaveURL(inviteUrl);
+    await joined.reload();
+    await expect(joined.getByTestId('game-stage')).toBeVisible();
+    await expect(joined).toHaveURL(inviteUrl);
+  } finally { await guestContext.close(); }
 });
 
 test('visitors can watch existing matches after the game leaves the catalog',async({page,request})=>{
@@ -481,7 +495,7 @@ test('short invitation starts the match after guest sign-in and lets the guest m
   await page.getByRole('button',{name:'Log in to join',exact:true}).click();
   await page.getByRole('textbox',{name:/Your name|Display name/}).fill('Invited guest');await page.getByRole('button',{name:'Continue as guest',exact:true}).click();
   await expect(page.getByRole('button',{name:'Close dialog'})).toHaveCount(0);
-  await expect(page).toHaveURL(new RegExp(`#match=${match.id}$`));
+  await expect(page).toHaveURL(new RegExp(`/invite/match-${match.id}$`));
   await expect(page.getByRole('button',{name:'Join match',exact:true})).toHaveCount(0);
   await expect(page.getByLabel('Match invite QR code')).toHaveCount(0);
   await page.getByRole('button',{name:'Cell 1',exact:true}).click();
@@ -499,7 +513,7 @@ test('a signed-in player opening a started match watches without taking a seat',
   expect((await request.post(`/matches/${match.id}/join`,{headers:{'X-User-Id':opponent.id,'X-User-Password':opponent.password}})).ok()).toBeTruthy();
   expect((await request.get(`/invites/${match.invite_code}`)).status()).toBe(404);
   await restore(page,viewer);await page.goto(`/portal#match=${match.id}`);
-  await expect(page).toHaveURL(new RegExp(`#match=${match.id}$`));await expect(page.getByTestId('game-stage')).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`/invite/match-${match.id}$`));await expect(page.getByTestId('game-stage')).toBeVisible();
   await expect(page.getByRole('button',{name:'Join match',exact:true})).toHaveCount(0);
   const detail=await(await request.get(`/matches/${match.id}`,{headers})).json();expect(detail.players).toHaveLength(2);expect(detail.players.some((player:any)=>player.user_id===viewer.id)).toBe(false);
 });

@@ -481,10 +481,15 @@ def _match_out(
     snapshot = (platform.single_player_snapshot(match)
                 if caller_id == match.owner_user_id and match.effective_match_kind != "multiplayer"
                 else None)
-    return MatchOut.of(
+    result = MatchOut.of(
         replace(match, state=platform.view_state(match, caller_id), single_player_state=snapshot),
         now=platform.now(),
     )
+    result.can_respond_to_rematch = (
+        match.awaiting_rematch_confirmation and caller_id != match.owner_user_id
+        and caller_id in match.reserved_for_user_ids
+    )
+    return result
 
 
 def _match_summary_out(platform: GamePlatform, match: Match) -> MatchSummaryOut:
@@ -1237,6 +1242,11 @@ def request_rematch(
     return _match_out(platform, match, caller_id=caller_id)
 
 
+@router.post("/matches/{match_id}/decline-rematch", status_code=HTTPStatus.NO_CONTENT)
+def decline_rematch(platform: Platform, caller_id: CallerId, match_id: str) -> None:
+    platform.decline_rematch(caller_id=caller_id, match_id=match_id)
+
+
 @router.post("/matches/{match_id}/start")
 def start_match(
     platform: Platform,
@@ -1709,7 +1719,7 @@ def current_portal_entry() -> FileResponse:
 @debug_router.get("/invite/{code}")
 def match_invite_link(code: str) -> FileResponse:
     """Keep the invite path intact for browser routing and native app links."""
-    if re.fullmatch(r"[a-z]{4}", code) is None:
+    if re.fullmatch(r"(?:[a-z]{4}|match-[A-Za-z0-9_-]{1,128})", code) is None:
         raise HTTPException(404, "invite not found")
     return FileResponse(_STATIC_DIR / "app/index.html", headers={"Cache-Control": "no-store"})
 

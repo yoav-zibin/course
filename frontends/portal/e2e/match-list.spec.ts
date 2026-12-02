@@ -132,7 +132,7 @@ test('every multiplayer category scrolls horizontally and keeps its match state 
     }
     const target=cards.last(),targetId=(await target.getAttribute('data-testid'))!.replace('match-card-','');
     await target.getByRole('button',{name:'Open match',exact:true}).click();
-    await expect(page).toHaveURL(new RegExp(`#match=${targetId}$`));
+    await expect(page).toHaveURL(new RegExp(`/invite/match-${targetId}$`));
     await expect(page.getByRole('button',{name:/^←\s+Matches$/})).toHaveCount(0);
     if(group.status!=='waiting_for_players')await ensureMatchMenuOpen(page);
     await page.getByTestId('header-matches').click();await expect(carousel).toBeVisible();

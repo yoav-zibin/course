@@ -100,13 +100,13 @@ test('a turn update appears in-app with push disabled and opens its match',async
   const entry=(await inbox(request,bob)).items.find((item:any)=>item.event==='turn');expect(entry).toBeTruthy();
   await page.getByRole('button',{name:'Notifications',exact:true}).click();
   const notification=page.getByTestId(`notification-${entry.id}`);await expect(notification).toBeVisible();await notification.click();
-  await expect(page).toHaveURL(new RegExp(`#match=${match.id}$`));
+  await expect(page).toHaveURL(new RegExp(`/invite/match-${match.id}$`));
   await expect(page.getByRole('heading',{name:'Notifications',exact:true})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
   expect((await inbox(request,bob)).items.some((item:any)=>item.id===entry.id)).toBe(false);
 });
 
-test('a rematch request lets the reserved opponent join a rematch from the inbox',async({page,request})=>{
+test('a free rematch starts with both players and the opponent can open it from the inbox',async({page,request})=>{
   const alice=await createUser(request,uniqueName('Rematch host')),bob=await createUser(request,uniqueName('Rematch recipient'));
   const match=await createMatch(request,bob,await createGame(request,uniqueName('Rematch game')));await acceptInvite(request,bob,alice,match.id);
   for(const [index,cell]of [0,3,1,4,2].entries()){
@@ -118,12 +118,14 @@ test('a rematch request lets the reserved opponent join a rematch from the inbox
     new URL(response.url()).pathname===`/matches/${match.id}/rematch`);
   await requester.getByTestId('finished-match-actions').getByRole('button',{name:'Play again',exact:true}).click();
   const rematch=await created;expect(rematch.ok()).toBeTruthy();const next=await rematch.json();
-  await expect(requester).toHaveURL(new RegExp(`#match=${next.id}$`));
+  expect(next.status).toBe('ongoing');
+  expect(next.players.map((player:any)=>player.user_id)).toEqual([alice.id,bob.id]);
+  await expect(requester).toHaveURL(new RegExp(`/invite/match-${next.id}$`));
   await requester.close();
-  const entry=(await inbox(request,bob)).items.find((item:any)=>item.event==='rematch_request');expect(entry).toBeTruthy();
+  const entry=(await inbox(request,bob)).items.find((item:any)=>item.event==='rematch_started');expect(entry).toBeTruthy();
   await loginAs(page,bob);await page.goto('/portal');await page.getByRole('button',{name:'Notifications',exact:true}).click();
   await page.getByTestId(`notification-${entry.id}`).click();
-  await expect(page).toHaveURL(new RegExp(`#match=${next.id}$`));
+  await expect(page).toHaveURL(new RegExp(`/invite/match-${next.id}$`));
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Notifications',exact:true})).toHaveCount(0);
   expect((await inbox(request,bob)).items.some((item:any)=>item.id===entry.id)).toBe(false);
@@ -163,7 +165,7 @@ test('the inbox updates automatically, keeps one named opponent update per match
   });
   await notification.click();await expect(notification).toContainText('Please try opening this notification again.');
   expect((await inbox(request,bob)).items.map((item:any)=>item.id)).toEqual([latest.id]);
-  await notification.click();await expect(page).toHaveURL(new RegExp(`#match=${match.id}$`));
+  await notification.click();await expect(page).toHaveURL(new RegExp(`/invite/match-${match.id}$`));
   await expect(page.getByRole('heading',{name:'Notifications',exact:true})).toHaveCount(0);
   expect((await inbox(request,bob)).items).toEqual([]);
   await ensureMatchMenuOpen(page);

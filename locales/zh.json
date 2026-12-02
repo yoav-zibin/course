@@ -131,6 +131,7 @@
   "notify.player_left": "{name}离开了{game}",
   "notify.invite_request": "{name} 邀请你玩 {game}",
   "notify.rematch_request": "{name} 请求在 {game} 中再来一局",
+  "notify.rematch_started": "{name} 在 {game} 中开始了重赛",
   "notify.test": "来自 BuildPlay 的测试通知",
   "ui.app_name": "BuildPlay",
   "ui.nav.portal": "游戏大厅",

@@ -131,6 +131,7 @@
   "notify.player_left": "غادر {name} لعبة {game}",
   "notify.invite_request": "دعاك {name} للعب {game}",
   "notify.rematch_request": "طلب {name} إعادة المباراة في {game}",
+  "notify.rematch_started": "بدأ {name} مباراة إعادة في {game}",
   "notify.test": "إشعار تجريبي من BuildPlay",
   "ui.app_name": "BuildPlay",
   "ui.nav.portal": "البوابة",

@@ -131,6 +131,7 @@
   "notify.player_left": "{name} saiu de {game}",
   "notify.invite_request": "{name} convidou você para jogar {game}",
   "notify.rematch_request": "{name} pediu uma revanche em {game}",
+  "notify.rematch_started": "{name} iniciou uma revanche em {game}",
   "notify.test": "Notificação de teste do BuildPlay",
   "ui.app_name": "BuildPlay",
   "ui.nav.portal": "Portal",

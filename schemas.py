@@ -741,6 +741,8 @@ class MatchOut(BaseModel):
     pending_leave_payout: int | None = None
     pending_leave_ends_match: bool | None = None
     rematch_match_id: str | None
+    awaiting_rematch_confirmation: bool = False
+    can_respond_to_rematch: bool = False
     created_at: dt.datetime
     updated_at: dt.datetime
     # Speed matches: seconds per move (None for a regular match); when the human
@@ -776,6 +778,7 @@ class MatchOut(BaseModel):
             single_player_state=match.single_player_state,
             status=match.status,
             invite_code=match.invite_code,
+            awaiting_rematch_confirmation=match.awaiting_rematch_confirmation,
             end_reason=match.end_reason,
             outcome=match.outcome,
             players=[

@@ -3,7 +3,7 @@ import React,{useEffect,useRef,useState,type ReactNode} from 'react';
 import {Image,Platform,Text,View,useWindowDimensions} from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import {shareInvite} from '../platform/share';
-import {matchInviteUrl} from '../core/links';
+import {sharedMatchPath} from '../core/links';
 import {performInviteShare,type InviteShareChannel} from '../core/invite-sharing';
 import {GameRenderer} from '../game/GameRenderer';
 import {preparePresentationRuntime} from '../game/preparePresentationResponse';
@@ -35,8 +35,8 @@ function TurnClock({deadline,serverTime}:{deadline?:string|null;serverTime?:stri
   return deadline&&clock?<Text>{copyText(" · {v0} remaining",{v0:clock})}</Text>:null;
 }
 
-export function MatchStage({menuOpen=false,onCloseMenu,menuHeader,menuExtras,history,onMenuDismissed}:{menuOpen?:boolean;onCloseMenu:()=>void;menuHeader?:ReactNode;menuExtras?:ReactNode;history:MatchHistoryController;onMenuDismissed?:()=>void}) {
-  const {p,run,navigate,notify,openMatch,showSelectedMatch}=useApp(),t=(key:string,fallback:string)=>text(p,key,fallback);
+export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHeader,menuExtras,history,onMenuDismissed}:{invitePrompt?:boolean;menuOpen?:boolean;onCloseMenu:()=>void;menuHeader?:ReactNode;menuExtras?:ReactNode;history:MatchHistoryController;onMenuDismissed?:()=>void}) {
+  const {p,run,navigate,notify,openAccount,openMatch,showSelectedMatch}=useApp(),t=(key:string,fallback:string)=>text(p,key,fallback);
   const match=p.selectedMatch!, game=p.game;
   const gameTitle=game?.name||matchGameName(match,p,copyText('Tic-tac-toe'))||copyText('Match');
   const backgammon=game?.id===BACKGAMMON_GAME_ID;
@@ -50,7 +50,10 @@ export function MatchStage({menuOpen=false,onCloseMenu,menuHeader,menuExtras,his
   const sharingScope=JSON.stringify([p.baseUrl,p.account?.id,match.id]),currentSharingScope=useRef(sharingScope);currentSharingScope.current=sharingScope;
   const [confirm,setConfirm]=useState(''),[rendererError,setRendererError]=useState('');
   const [help,setHelp]=useState(false);
+  const [rematching,setRematching]=useState(false);
+  const rematchInFlight=useRef(false);
   const [frameHeight,setFrameHeight]=useState<number>();
+  const declined=match.end_reason==='rematch_declined';
   const fittedBoard=match.status!=='waiting_for_players'&&!match.awaitingHandoff;
   useEffect(()=>{
     if(Platform.OS!=='ios'||game||!fittedBoard)return;
@@ -63,7 +66,8 @@ export function MatchStage({menuOpen=false,onCloseMenu,menuHeader,menuExtras,his
   const canPlayAgain=over&&(singlePlayer?(owner||local):participant);
   const activePlayers=match.players.filter(player=>player.active!==false).length;
   const privateReady=activePlayers===1?t('ui.match.ready_one','Ready to start with 1 player.'):text(p,'ui.match.ready_many','Ready to start with {count} players.',{count:activePlayers});
-  const availableSeat=!singlePlayer&&waiting&&Boolean(game&&match.players.filter(player=>player.active!==false).length<Math.max(...game.allowed_player_counts));
+  const awaitingRematch=Boolean(match.awaiting_rematch_confirmation);
+  const availableSeat=!singlePlayer&&waiting&&(awaitingRematch?Boolean(match.can_respond_to_rematch):Boolean(game&&activePlayers<Math.max(...game.allowed_player_counts)));
   const canLeave=over?Boolean(p.account&&match.players.some(player=>player.kind==='human'&&player.user_id===p.account?.id)):participant&&(waiting||Boolean(game?.allows_leave_mid_match));
   const turns=match.turn_of_player_indices||[],yourTurn=participant&&Boolean(seat&&turns.includes(seat.player_index));
   const conflict=p.conflicts[match.id],pending=match.pending||0;
@@ -77,22 +81,33 @@ export function MatchStage({menuOpen=false,onCloseMenu,menuHeader,menuExtras,his
     :undefined;
   useEffect(()=>{setHelp(false);setConfirm('');setRendererError('');},[match.id,p.account?.id,p.baseUrl]);
   useEffect(()=>{if(!menuOpen){setHelp(false);setConfirm('');}},[menuOpen]);
-  const inviteUrl=!singlePlayer&&waiting&&match.invite_code?matchInviteUrl(match.invite_code,p.baseUrl):null;
+  const inviteUrl=!singlePlayer&&waiting&&!match.cloud_pending&&!awaitingRematch?new URL(sharedMatchPath(match.id),p.baseUrl).href:null;
   const recordShare=(channel:InviteShareChannel)=>p.account&&currentSharingScope.current===sharingScope?p.actions.recordInviteShare(match.id,channel):Promise.resolve();
   const shareMatch=()=>run(async()=>{if(inviteUrl&&await performInviteShare('share_link',()=>shareInvite(inviteUrl),recordShare)==='copied')notify(copyText('Invite link copied.'));});
   const copyCode=()=>run(async()=>{await performInviteShare('copy_code',async()=>{await Clipboard.setStringAsync(match.invite_code!);return 'copied';},recordShare);notify(copyText('Invite code copied.'));});
   const submit=async(move:any)=>{if(local)await p.actions.practiceMove(move,{waitForSave:false});else await p.actions.submitMove(move);};
   const playAgain=()=>run(async()=>{
-    if(!singlePlayer){
-      const next=await p.actions.matchAction('rematch');await openMatch(next.id);return;
+    if(rematchInFlight.current)return;
+    rematchInFlight.current=true;
+    setRematching(true);
+    try {
+      if(!singlePlayer){
+        const next=await p.actions.request('POST',`/matches/${encodeURIComponent(match.id)}/rematch`);
+        await openMatch(next.id);return;
+      }
+      const computers=match.players.filter(player=>player.kind==='computer').length;
+      const next=await p.actions.startPractice(match.game_id,{humans:match.players.length-computers,computers,
+        gameVersion:match.game_version,sourceMatchId:local?undefined:match.id,
+        humanSeat:computers?Math.floor(Math.random()*(computers+1)):0,
+        ...(computers?{}:{names:match.players.map(player=>player.name||copyText('Player'))})});
+      showSelectedMatch(next.id);
+    } finally {
+      rematchInFlight.current=false;
+      setRematching(false);
     }
-    const computers=match.players.filter(player=>player.kind==='computer').length;
-    const next=await p.actions.startPractice(match.game_id,{humans:match.players.length-computers,computers,
-      humanSeat:computers?Math.floor(Math.random()*(computers+1)):0,
-      ...(computers?{}:{names:match.players.map(player=>player.name||copyText('Player'))})});
-    showSelectedMatch(next.id);
   });
-  const playAgainButton=canPlayAgain?<Button compact disabled={p.loading||(!singlePlayer&&(Boolean(match.cloud_pending)||!p.network))} onPress={playAgain}>{copyText('Play again')}</Button>:null;
+  const playAgainButton=canPlayAgain?<Button compact disabled={rematching||p.loading||(!singlePlayer&&(Boolean(match.cloud_pending)||!p.network))} onPress={playAgain}>
+    {!singlePlayer&&match.bet_per_player?copyText('Rematch · {v0} tokens',{v0:match.bet_per_player}):copyText('Play again')}</Button>:null;
   const details=<View testID="match-details" style={{gap:22}}>
     <View style={{gap:8}}><Row><Title>{gameTitle}</Title><View style={{flex:1}}/>{over?<MatchOutcome match={match}/>:<Copy style={{color:yourTurn?colors.accent:colors.blue,fontWeight:'700'}}>{waiting?singlePlayer?privateReady:copyText("Waiting for players"):yourTurn?copyText("Your turn"):copyText("Game in progress")}</Copy>}</Row><Copy small muted>{match.move_count} {copyText("moves ·")} {match.players.length} {copyText("players")}{' · '}{matchKind(match)==='computer'?copyText('Against computers'):matchKind(match)==='pass_and_play'?copyText('Pass and play'):copyText('Multiplayer')}<TurnClock deadline={match.turn_deadline} serverTime={match.server_time}/></Copy></View>
     {!singlePlayer&&match.cloud_pending&&<Notice>{copyText('Match saved locally. Connect to save it in the cloud and get an invite link.')}</Notice>}
@@ -101,25 +116,30 @@ export function MatchStage({menuOpen=false,onCloseMenu,menuHeader,menuExtras,his
     <Row>{match.players.map(player=>{const profile=player.user_id?p.profiles[player.user_id]:null;const label=player.name||profile?.display_name||(player.user_id===p.account?.id?p.account?.display_name:null)||(player.kind==='computer'?copyText("Computer {v0}",{v0:player.player_index+1}):copyText("Player {v0}",{v0:player.player_index+1}));return <Card key={player.player_index} style={{padding:12,flexGrow:1,flexBasis:150,borderColor:turns.includes(player.player_index)?colors.accent:colors.border}}>
       <Row>{profile?.picture_url&&<Image source={{uri:new URL(profile.picture_url,p.baseUrl).href}} style={{width:32,height:32,borderRadius:16}}/>}<Copy style={{fontWeight:'600'}}>{player.kind==='computer'?'◈ ':''}{label}</Copy>{player.active===false&&<Copy small muted>{copyText("Left")}</Copy>}</Row>
       {turns.includes(player.player_index)&&!waiting&&!over&&<Copy small style={{color:colors.accent,fontWeight:'700'}}>{copyText('Current turn')}</Copy>}
-      {!singlePlayer&&player.user_id&&player.user_id!==p.account?.id&&<Row>{owner&&waiting&&<Button danger compact onPress={()=>run(()=>p.actions.removePlayer(player.user_id!))}>{copyText("Remove")}</Button>}</Row>}
+      {!singlePlayer&&player.user_id&&player.user_id!==p.account?.id&&<Row>{owner&&waiting&&!awaitingRematch&&<Button danger compact onPress={()=>run(()=>p.actions.removePlayer(player.user_id!))}>{copyText("Remove")}</Button>}</Row>}
     </Card>;})}</Row>
     {conflict&&<Notice error>{conflict.message}</Notice>}
     {conflict&&<Button danger onPress={()=>setConfirm('resolve')}>{copyText("Use server version…")}</Button>}
     {singlePlayer&&<RemoveSavedMatch match={match} onRemoved={()=>navigate('matches')}/>}
     {!singlePlayer&&pending>0&&<Notice>{copyText("Your move is saved and waiting for server confirmation. The board stays paused so another action cannot conflict with it.")}</Notice>}
     {!singlePlayer&&<Card style={{padding:16}}><Row><Copy style={{fontWeight:'700'}}>{match.bet_per_player?copyText("{v0} tokens per person",{v0:match.bet_per_player}):copyText("Free match")}</Copy><View style={{flex:1}}/><Copy muted>{match.token_pot||0} {copyText("tokens in the pot")}</Copy></Row>{over&&match.token_payouts&&seat&&<Copy style={{color:colors.accent}}>{copyText("Your payout:")} {match.token_payouts[String(seat.player_index)]||0} {copyText("tokens")}</Copy>}
-      <Row>{availableSeat&&!seat&&p.account&&<Button disabled={Boolean(match.cloud_pending)||!p.network} onPress={()=>run(()=>p.actions.matchAction('join'))}>{t('ui.match.join','Join match')}</Button>}
-        {waiting&&owner&&<Button disabled={Boolean(match.cloud_pending)||!p.network||match.players.filter(player=>player.active!==false).length<2||!game?.allowed_player_counts.includes(match.players.filter(player=>player.active!==false).length)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}
+      <Row>{availableSeat&&!seat&&(p.account||!invitePrompt)&&<Button disabled={p.loading||Boolean(match.cloud_pending)||!p.network} onPress={()=>p.account?run(()=>p.actions.matchAction('join')):openAccount()}>
+        {awaitingRematch?copyText('Accept rematch'):p.account?t('ui.match.join','Join match'):copyText('Log in to join')}</Button>}
+        {awaitingRematch&&match.can_respond_to_rematch&&<Button secondary disabled={p.loading||!p.network} onPress={()=>run(async()=>{await p.actions.matchAction('decline-rematch');navigate('matches');})}>{copyText('Decline rematch')}</Button>}
+        {waiting&&owner&&!awaitingRematch&&<Button disabled={Boolean(match.cloud_pending)||!p.network||activePlayers<2||!game?.allowed_player_counts.includes(activePlayers)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}
         {(participant||canLeave)&&<Button danger disabled={!canLeave||Boolean(match.cloud_pending)||!p.network} onPress={()=>setConfirm('leave')}>{t('ui.match.leave','Leave match')}</Button>}
         {playAgainButton}
       </Row>
     </Card>}
-    {inviteUrl&&<Card><Title small>{copyText('Invite friends')}</Title><Copy selectable style={{fontSize:28,fontWeight:'700',letterSpacing:4,direction:'ltr'}}>{match.invite_code}</Copy><Copy selectable style={{direction:'ltr'}}>{inviteUrl}</Copy><Row><Button secondary onPress={copyCode}>{copyText('Copy code')}</Button><Button onPress={shareMatch}>{copyText('Share link')}</Button></Row><Copy small muted>{copyText('Friends who open this link join an available seat or watch the match.')}</Copy></Card>}
+    {inviteUrl&&<Card><Title small>{copyText('Invite friends')}</Title>{match.invite_code&&<Copy selectable style={{fontSize:28,fontWeight:'700',letterSpacing:4,direction:'ltr'}}>{match.invite_code}</Copy>}<Copy selectable style={{direction:'ltr'}}>{inviteUrl}</Copy><Row>{match.invite_code&&<Button secondary onPress={copyCode}>{copyText('Copy code')}</Button>}<Button onPress={shareMatch}>{copyText('Share link')}</Button></Row><Copy small muted>{copyText('Friends who open this link join an available seat or watch the match.')}</Copy></Card>}
     {hasInstructions&&<Row><View style={{flex:1}}/><Button compact secondary onPress={()=>setHelp(true)}>{t('ui.game.rules','How to play')}</Button></Row>}
     </View>;
+  if(declined)return <Card><Title>{gameTitle}</Title><Notice>{copyText('Rematch declined. Any stakes were returned.')}</Notice>
+    <Button secondary onPress={()=>navigate('matches')}>{copyText('Matches')}</Button></Card>;
   return <View style={fittedBoard?{flex:1,minHeight:0,minWidth:0}:{gap:22,minWidth:0}}>
     {waiting&&details}
     {singlePlayer&&waiting?<Card><Copy muted>{copyText('Private to your account')}</Copy>{owner&&<Button disabled={p.loading||Boolean(match.cloud_pending)||!p.network||!game?.allowed_player_counts.includes(activePlayers)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}</Card>
+      :awaitingRematch?<Card><Title small>{copyText('Waiting for rematch confirmation')}</Title><Copy muted>{copyText('The match starts once every original player accepts the stake.')}</Copy></Card>
       :!singlePlayer&&waiting?<Card><Title small>{owner?copyText("Your lobby is ready"):copyText("Waiting for the host")}</Title><Copy muted>{owner?copyText("Share the match with a friend. Start when the required number of players has joined."):copyText("Join an open seat, then the host can start the game.")}</Copy>{owner&&!game?.allowed_player_counts.includes(match.players.length)&&<Copy small muted>{copyText("This game needs")} {game?.allowed_player_counts.join(', ')} {copyText("players.")}</Copy>}</Card>
       :match.awaitingHandoff&&feedbackText?<Card style={{alignItems:'center',padding:40}}>
         <Title small>{feedbackText}</Title>

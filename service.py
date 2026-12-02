@@ -3015,6 +3015,8 @@ class GamePlatform:
             raise ConflictError("you are already a player in this match")
         if caller_id in match.removed_user_ids:
             raise ForbiddenError("you were removed from this match")
+        if match.awaiting_rematch_confirmation and caller_id not in match.reserved_for_user_ids:
+            raise ForbiddenError("only the original players can join this rematch")
         if (
             caller_id not in match.reserved_for_user_ids
             and match.held_seats()
@@ -3041,7 +3043,9 @@ class GamePlatform:
         else:
             if len(match.seats) >= game.rules.max_players:
                 raise ConflictError("the match is full")
-            auto_start = len(match.seats) + 1 == game.rules.max_players
+            target_count = (len(match.reserved_for_user_ids)
+                            if match.awaiting_rematch_confirmation else game.rules.max_players)
+            auto_start = len(match.seats) + 1 == target_count
             human_user_ids = match.human_user_ids
             seats = _waiting_seats(
                 human_user_ids=([caller_id, *human_user_ids] if auto_start
@@ -3142,9 +3146,17 @@ class GamePlatform:
                 match.game_id, match.game_version
             )
             if (game.deleted or not game.published or game_version is None
-                    or not game_version.is_declarative):
+                    or not game_version.is_declarative or not game_version.server_code):
                 raise ConflictError("this game is no longer available for rematches")
 
+            # The pot can be zero after payouts or refunds. The original stake
+            # tells us whether replaying this match commits anyone's tokens.
+            stake = match.bet_per_player
+            players = [uid for uid in match.human_user_ids if self._store.get_user(uid) is not None]
+            if len(players) not in game_version.rules.allowed_player_counts or len(players) < 2:
+                raise ConflictError("the original players are no longer available for a rematch")
+            if stake:
+                self._check_can_stake(caller_id, stake)
             now = self._clock()
             rematch = Match(
                 id=self._new_id(),
@@ -3154,7 +3166,7 @@ class GamePlatform:
                 game_version=match.game_version,
                 status="waiting_for_players",
                 seats=_waiting_seats(
-                    human_user_ids=[caller_id],
+                    human_user_ids=[caller_id] if stake else players,
                     num_computer_opponents=0,
                 ),
                 state=None,
@@ -3165,21 +3177,34 @@ class GamePlatform:
                 created_at=now,
                 updated_at=now,
                 turn_seconds=match.turn_seconds,
-                # Hold a seat for every original player, so a stranger can't take
-                # the last one before the opponent comes back.
-                reserved_for_user_ids=frozenset(match.human_user_ids),
+                bet_per_player=stake,
+                token_pot=stake,
+                reserved_for_user_ids=frozenset(players) if stake else frozenset(),
             )
-            rematch = self._assign_match_invite(rematch, game_version)
-            self._store.put_match(rematch)
+            if stake:
+                self._deduct_stake(caller_id, stake, match_id=rematch.id)
+                self._store.put_match(rematch)
+            else:
+                rematch = self._begin_match(rematch, game_version)
+                self.record_match_start(user_id=caller_id, match_id=rematch.id, occurred_at=rematch.updated_at)
             self._save(replace(match, rematch_match_id=rematch.id))
             requester = self._require_user(caller_id)
             self._notify_match_event(
-                "notify.rematch_request", match=rematch,
-                recipient_ids=[uid for uid in match.active_human_user_ids if uid != caller_id],
+                "notify.rematch_request" if stake else "notify.rematch_started", match=rematch,
+                recipient_ids=[uid for uid in players if uid != caller_id],
                 actor_name=requester.display_name, tag_suffix="rematch",
-                url=f"/static/portal.html#rematch={match.id}",
             )
             return rematch
+
+    def decline_rematch(self, *, caller_id: str, match_id: str) -> None:
+        with self._lock:
+            match = self._get_match(match_id)
+            if caller_id not in match.reserved_for_user_ids or caller_id == match.owner_user_id:
+                raise ForbiddenError("only an invited opponent can decline this rematch")
+            if not match.awaiting_rematch_confirmation:
+                raise ConflictError("the rematch has already started")
+            self._refund_held_pot(match)
+            self._save(replace(match, status="over", end_reason="rematch_declined", token_pot=0))
 
     def _check_can_stake(self, user_id: str, amount: int) -> None:
         """Raises unless [user_id] already has [amount] tokens to stake."""
@@ -4092,6 +4117,8 @@ class GamePlatform:
             match = self._get_owned_match(caller_id=caller_id, match_id=match_id)
             if match.status != "waiting_for_players":
                 raise ConflictError("the match has already started")
+            if match.awaiting_rematch_confirmation:
+                raise ConflictError("all original players must accept this rematch")
             if match.num_computer_opponents and len(match.human_user_ids) != 1:
                 raise ConflictError("computer opponents are only supported in single-player matches")
             num_players = len(match.seats)
@@ -4573,6 +4600,8 @@ class GamePlatform:
                 raise ForbiddenError("you are not a player in this match")
             if match.status != "waiting_for_players":
                 raise ConflictError("the match has already started")
+            if match.awaiting_rematch_confirmation:
+                raise ConflictError("paid rematches are for the original players")
             if recipient_user_id is not None:
                 raise InvalidRequestError("targeted invites are no longer supported; share the match URL")
             if match.invite_code is None:
@@ -5776,7 +5805,8 @@ class GamePlatform:
             common = {"match_id": match.id, "owner_user_id": match.owner_user_id,
                       "participant_user_ids": list(match.human_user_ids),
                       "invite_allocation_id": self._allocation_for_token(match.invite_code)}
-            if previous is not None and previous.status == "waiting_for_players" and match.status != "waiting_for_players":
+            if ((previous is None or previous.status == "waiting_for_players")
+                    and match.status != "waiting_for_players" and match.end_reason != "rematch_declined"):
                 conversion_funnel.record_event(self._store, "match_started", at=self._clock(),
                     identity="started:" + match.id, **common)
             if previous is not None and not previous.moves and match.moves:

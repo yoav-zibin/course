@@ -1,4 +1,6 @@
-export type PlayerLink = {kind: 'match' | 'game' | 'invite' | 'rematch' | 'app-login'; id: string} | {kind: 'screen'; id: 'games' | 'matches' | 'local'};
+export type PlayerLink = {kind: 'match'; id: string; shared?: boolean}
+  | {kind: 'game' | 'invite' | 'rematch' | 'app-login'; id: string}
+  | {kind: 'screen'; id: 'games' | 'matches' | 'local'};
 
 const productionOrigins = ['https://buildplay.fun', 'https://www.buildplay.fun'];
 
@@ -17,6 +19,8 @@ export function playerLink(raw: string, baseUrl: string): PlayerLink | null {
   const url = trustedPlayerUrl(raw, baseUrl);
   if (!url) return null;
   const path = url.protocol === 'buildplay:' && url.hostname === 'invite' ? `/invite${url.pathname}` : url.pathname;
+  const sharedMatch = /^\/invite\/match-([A-Za-z0-9_-]{1,128})\/?$/.exec(path);
+  if (sharedMatch) return {kind: 'match', id: sharedMatch[1], shared: true};
   const canonicalInvite = /^\/invite\/([a-z]{4})\/?$/.exec(path);
   if (canonicalInvite) return {kind: 'invite', id: canonicalInvite[1]};
   const legacyInvite = /^\/i\/([A-Za-z0-9_-]+)$/.exec(path);
@@ -36,6 +40,10 @@ export function playerLink(raw: string, baseUrl: string): PlayerLink | null {
   // Retired Portal destinations return to the catalog. An empty fragment
   // leaves cold-start restoration of a saved match undisturbed.
   return screen ? {kind: 'screen', id: 'games'} : null;
+}
+
+export function sharedMatchPath(id: string): string {
+  return `/invite/match-${encodeURIComponent(id)}`;
 }
 
 export function matchInviteUrl(code: string, baseUrl: string): string | null {

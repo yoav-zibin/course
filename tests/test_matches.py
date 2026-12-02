@@ -41,6 +41,8 @@ def test_create_a_human_match(api: Api) -> None:
         "token_pot": 0,
         "token_payouts": None,
         "rematch_match_id": None,
+        "awaiting_rematch_confirmation": False,
+        "can_respond_to_rematch": False,
         "created_at": "2026-01-01T00:03:00Z",
         "updated_at": "2026-01-01T00:03:00Z",
         "turn_seconds": None,
@@ -50,7 +52,7 @@ def test_create_a_human_match(api: Api) -> None:
     }
 
 
-def test_rematch_reuses_game_version_and_accepting_players_join_open_lobby(
+def test_free_rematch_starts_with_original_roster_and_pinned_game_version(
     api: Api,
 ) -> None:
     alice, bob, carol, dave = (
@@ -76,18 +78,13 @@ def test_rematch_reuses_game_version_and_accepting_players_join_open_lobby(
     rematch_id = rematch["id"]
     assert rematch["game_id"] == game_id
     assert rematch["game_version"] == 1
-    assert rematch["status"] == "waiting_for_players"
-    assert [player["user_id"] for player in rematch["players"]] == [alice]
+    assert rematch["status"] == "ongoing"
+    assert [player["user_id"] for player in rematch["players"]] == [alice, bob, carol]
     assert api.ok("GET", f"/matches/{match_id}")["rematch_match_id"] == rematch_id
     assert api.ok("GET", f"/matches/{rematch_id}")["id"] == rematch_id
 
-    # Original players accept into the same lobby. Players who don't accept leave
-    # seats open for other users to join.
-    bob_rematch = api.ok("POST", f"/matches/{match_id}/rematch", as_user=bob)
-    assert bob_rematch["id"] == rematch_id
-    assert [player["user_id"] for player in bob_rematch["players"]] == [alice, bob]
-    assert carol not in [player["user_id"] for player in bob_rematch["players"]]
-    api.ok("POST", f"/matches/{rematch_id}/join", as_user=dave)
+    assert api.ok("POST", f"/matches/{match_id}/rematch", as_user=bob)["id"] == rematch_id
+    assert api.request("POST", f"/matches/{rematch_id}/join", as_user=dave).status_code == 409
 
     # Repeated requests by an already accepted player are idempotent.
     assert (

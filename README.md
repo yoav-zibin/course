@@ -254,12 +254,12 @@ another of your accounts.
 
 #### Invite links (referrals)
 
-Only multiplayer matches can be shared. Match invitations are URLs such as
-`https://buildplay.fun/invite/wxyz`; direct links use `/portal#match=<id>`.
-Each waiting multiplayer match automatically receives one unique four-letter
-lowercase code. The lobby offers Copy code and Share link; opening the invitation
-joins a logged-in player if a seat is available, otherwise it opens a spectator
-view. Visitors can log in or continue as a guest before joining. Codes are released
+Only multiplayer matches can be shared. The browser address and Share link action
+use `https://buildplay.fun/invite/match-<id>`. A visitor can join an open lobby
+or watch the match after it starts. Ordinary multiplayer lobbies also receive
+a four-letter lowercase code for short links such as
+`https://buildplay.fun/invite/wxyz`. Opening a short link joins a signed-in player
+when a seat is available. Visitors can log in or continue as a guest. Codes are released
 on start, end, deletion, or daily cleanup after seven days. There is no
 invite-management page or personal referral URL/code.
 
@@ -546,7 +546,7 @@ and supplies the pinned rendering package. The
 [data migration](docs/match-data-cleanup.md) backfills kinds and removes invalid
 legacy rosters.
 
-- **Invites** use `<public_base_url>/invite/abcd`. `MatchOut.invite_code` is the
+- **Short invite codes** use `<public_base_url>/invite/abcd`. `MatchOut.invite_code` is the
   automatically assigned reservation, or null after release. Full lobbies remain
   viewable through their active invite. Four-letter codes are unique among active
   reservations, with transactional allocation across API instances. A released or

@@ -131,6 +131,7 @@
   "notify.player_left": "{name} ने {game} छोड़ दिया",
   "notify.invite_request": "{name} ने आपको {game} खेलने के लिए आमंत्रित किया",
   "notify.rematch_request": "{name} ने {game} में फिर से खेलने का अनुरोध किया",
+  "notify.rematch_started": "{name} ने {game} में दोबारा मैच शुरू किया",
   "notify.test": "BuildPlay की परीक्षण सूचना",
   "ui.app_name": "BuildPlay",
   "ui.nav.portal": "पोर्टल",

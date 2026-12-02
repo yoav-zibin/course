@@ -81,6 +81,17 @@ and the remaining players keep their relative order. The game's `newMatch`
 still determines the opening turn. Owners can start with a smaller roster
 when the game allows that player count.
 
+The website uses `/invite/match-<id>` for multiplayer lobbies and matches once
+the server acknowledges creation. The address can be copied directly. A visitor
+can join an open lobby or watch the match after it starts. The short lobby code
+remains available until it is released.
+
+Play again starts a fresh match with the same rules version. A free multiplayer
+rematch starts with the original players and keeps the turn clock setting. A
+paid rematch keeps the original stake and starts only after every original
+player accepts it. Opening the rematch notification or URL only shows the
+request. Declining before the match starts returns any stakes already paid.
+
 `POST /matches/single-player-sync` accepts an authenticated body
 `{match: snapshot, expected_revision: number}`. New snapshots use revision zero;
 subsequent writes use the last acknowledged `cloud_revision`. The snapshot's
