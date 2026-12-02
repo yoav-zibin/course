@@ -129,7 +129,7 @@ match winner.
 | Dominion: Intrigue | 3 | `da81c5be-d96a-45f4-9d0c-565ea248db9b` |
 | Kismet | 6 | `75023fd2-244e-4386-bab7-ed69a743e660` |
 | Memory pairs | 4 | `5cb0e5e5-6583-404f-b5e4-a0c70d396873` |
-| Rummy 500 | 6, 7 | `d340f1d1-31b3-4bde-b5f5-2d10c4a0591d` |
+| Rummy 500 | 6, 7, 8 | `d340f1d1-31b3-4bde-b5f5-2d10c4a0591d` |
 | Old Maid | 3 | `22c1e198-40dc-414f-b51c-054809ccad52` |
 | Elder Sign | 6 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
 | Guess Who | 11 | `3edeeff4-d411-4ed6-b6f3-4f38ae235492` |
