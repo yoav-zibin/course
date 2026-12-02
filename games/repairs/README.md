@@ -88,6 +88,7 @@ match winner.
 | Karuba | 3 | `6c7f8716-06ca-42d2-9691-061e81fa14bd` |
 | Twelve Men's Morris | 5 | `f8845bc0-a552-491f-b2ef-abbd7582246a` |
 | Go Fish (Declarative) | 2 | `6d9d0269-1e83-4d38-9529-6735e6eb1919` |
+| Go Fish | 6 | `9449f538-4042-4a0a-a961-c1acb29f4ab5` |
 | Block Dominoes | 4 | `2ffcbf31-e894-4cf7-a59e-8d49924c53fb` |
 | Brazilian Draughts | 3 | `2d9e678c-9315-4263-b1c6-02db2658b758` |
 | Sittuyin | 6 | `05029c9d-c266-426e-b96c-b6dac311d90c` |
@@ -214,6 +215,9 @@ authored translations as sorted, two-space-indented UTF-8 JSON.
 For Crazy Eights v6, extract server and UI JavaScript, rules and UI instructions
 as plain text. Serialize the named presentation fields, unit tests, tutorial
 and seven authored translations as sorted JSON.
+For Go Fish v6, extract server and UI JavaScript, rules and UI instructions
+as plain text. Serialize the named presentation fields, unit tests and seven
+authored translations as sorted JSON.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
