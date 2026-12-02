@@ -267,6 +267,7 @@
   "ui.notify.enabled": "通知已开启",
   "ui.notify.denied": "通知被浏览器阻止",
   "error.invalid_token_stake": "invalid token stake",
+  "error.unsupported_target_player_count": "游戏必须支持所选的玩家人数",
   "error.computer_paid_match": "computer opponents cannot enter paid matches",
   "error.duplicate_wager_accounts": "duplicate accounts cannot wager against themselves",
   "error.player_not_found": "player not found",

@@ -267,6 +267,7 @@
   "ui.notify.enabled": "Notifications on",
   "ui.notify.denied": "Notifications blocked by the browser",
   "error.invalid_token_stake": "invalid token stake",
+  "error.unsupported_target_player_count": "the target player count must be supported by the game",
   "error.computer_paid_match": "computer opponents cannot enter paid matches",
   "error.duplicate_wager_accounts": "duplicate accounts cannot wager against themselves",
   "error.player_not_found": "player not found",

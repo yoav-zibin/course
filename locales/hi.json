@@ -267,6 +267,7 @@
   "ui.notify.enabled": "सूचनाएँ चालू हैं",
   "ui.notify.denied": "ब्राउज़र ने सूचनाएँ अवरुद्ध की हैं",
   "error.invalid_token_stake": "invalid token stake",
+  "error.unsupported_target_player_count": "खेल में चुनी गई खिलाड़ियों की संख्या समर्थित होनी चाहिए",
   "error.computer_paid_match": "computer opponents cannot enter paid matches",
   "error.duplicate_wager_accounts": "duplicate accounts cannot wager against themselves",
   "error.player_not_found": "player not found",
