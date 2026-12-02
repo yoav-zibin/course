@@ -102,6 +102,7 @@ match winner.
 | Dots and Boxes | 6 | `ee37f000-e93c-4454-ae5b-32bc0d215ab0` |
 | Aggravation | 6 | `51ac3ade-c79d-4e17-a57e-1d087c50453f` |
 | Chickenfoot | 5 | `bd04e481-919c-4a25-8f17-81921e5d5fbf` |
+| Machi Koro | 7 | `6c4e11ef-4ada-4fd4-b611-41b4441b6242` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
