@@ -3,6 +3,17 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Guess Who v13, apply `guess-who-v12.patch` to the authoring package pinned
+at v12 (`3edeeff4-d411-4ed6-b6f3-4f38ae235492`). Extract the server and UI code,
+rules and UI instructions as text. Serialize the boards, piece types, strings,
+viewport, approved examples and schemas, and seven authored translations as
+sorted, two-space UTF-8 JSON. Decode the face assets to
+`portraits/face_<index>.svg` and add line breaks between adjacent SVG tags.
+After applying the patch, remove those line breaks and re-encode the SVGs into
+their original asset entries. The repair keeps each seat’s latest clue on
+its board, clarifies legal guesses and reveals the target at the end. The
+rules report the winner or draw separately from token settlement.
+
 For Kings in the Corner v4, export the pinned authoring package. Extract
 `server.js`, `ui.js`, `rules.txt` and `ui_instructions.txt` as text. Serialize
 the boards, piece types, viewport, strings, approved examples and schemas
