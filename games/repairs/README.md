@@ -1209,3 +1209,21 @@ pot. BuildPlay retains a single deal for two players with French suits and
 traditional four-suit primiera scoring.
 [Modiano rules](https://www.modiano.it/en/game/scopa/) ·
 [IELLO rulebook](https://iellogames.com/wp-content/uploads/2025/03/Scopa_Rulebook_EN_V06.pdf)
+
+For Lantern Quay v4 (`5ee31421-4059-4a2c-83f8-54deeb5cd5cb`), export the
+pinned v3 authoring package. Extract `server.js`, `ui.js` (the package's
+`ui_code`) and `ui_instructions.txt` as text. Serialize boards, piece types,
+strings, viewport, the approved examples and schemas (`unit_tests.json`),
+and the seven authored translations as sorted two-space UTF-8 JSON. Decode the
+`bg` and `ring` assets to SVG files and add line breaks between adjacent tags.
+End each file with a newline, apply `lantern-quay-v3.patch` with `patch -p1`,
+and encode the resulting SVG files as data URIs for their original asset entries.
+
+The board shows legal claims as marked berths and numbered buttons, identifies
+the active captain and berth, and shows cash, berth values, action feedback and
+the final result. The rules retain the amount of a failed dispatch payment so
+the result can show the unpaid bill. Lantern Quay is BuildPlay's 24-space
+harbor variant, with one die, mandatory purchases, paired-berth fees, dispatches,
+customs passes, and a cash-first result at the first unpaid bill.
+[Published Lantern Quay v3](https://buildplay.fun/games/5ee31421-4059-4a2c-83f8-54deeb5cd5cb/versions/3) ·
+[Hasbro's Monopoly rules](https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/8A23D51B5056900B10D5D32DB7705A7D.pdf#page=3)
