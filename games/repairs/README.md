@@ -3,6 +3,16 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Kings in the Corner v4, export the pinned authoring package. Extract
+`server.js`, `ui.js`, `rules.txt` and `ui_instructions.txt` as text. Serialize
+the boards, piece types, viewport, strings, approved examples and schemas
+(`unit_tests.json`), and seven authored translations as sorted, two-space UTF-8
+JSON. Apply `kings-in-the-corner-v4.patch` to build v5. The repair adds seeded
+deals, side-king transfers, and draws after consecutive empty-stock passes.
+The board marks legal cards and piles, shows whose turn it is, and keeps the
+previous action visible. BuildPlay uses the two-player draw-at-end variant
+described by [Pagat](https://www.pagat.com/layout/kingscorners.html).
+
 The [match outcome catalog](match-outcomes.json) records the pinned source and
 terminal result rule for each candidate. `tools/update_game_outcomes.py`
 generates the server-code edit, verifies its version, and submits it through
@@ -86,7 +96,7 @@ match winner.
 | Catan | 12 | `eef4cdd2-ab5a-4e00-a3c9-9e801e7239c9` |
 | Catan | 13 | `eef4cdd2-ab5a-4e00-a3c9-9e801e7239c9` |
 | Blackjack | 3 | `a51c6c5b-30f4-46b4-b061-0621ff598588` |
-| Kings in the Corner | 2 | `dc5b8251-0b49-466f-b503-babaea9cfa78` |
+| Kings in the Corner | 2, 4 | `dc5b8251-0b49-466f-b503-babaea9cfa78` |
 | Splendor | 2 | `56db43a3-4ec6-4707-aa76-cdc53c46cf5f` |
 | Aurora Stations | 3 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Zendo | 3, 5 | `a389a6e9-c04e-4ec3-a41a-4a7876108bb7` |
