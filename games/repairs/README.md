@@ -130,6 +130,7 @@ match winner.
 | Snakes and Ladders | 5, 6 | `d01a55a5-c2d9-4f97-b727-efebdbe518f9` |
 | Yacht | 6 | `6823fc51-6d53-4cd9-aa72-61c370b42d26` |
 | Cee-lo | 6, 9 | `d5abb712-1eff-464a-9d1c-2dc4e9d1c15a` |
+| Drop Dead | 6 | `e637920c-25cf-496a-8385-ea5412d937bd` |
 | Aurora Stations | 5 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Aurora Stations | 6 | `ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f` |
 | Chaturaji | 6, 8 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
@@ -760,3 +761,14 @@ and five equal dice also qualify for Poker under BuildPlay's rules.
 [Bentejuego's rulebook](https://bentejuego.com/wp-content/uploads/2019/01/Instrucciones-generala-bentejuego.pdf)
 and [Portal Juegos' Generala manual](https://portaljuegos.wdfiles.com/local--files/generala/Generala-Manual.pdf)
 document the shared rules and different scoring conventions.
+
+For Drop Dead v6, export the pinned server and UI JavaScript as plain text.
+Serialize boards, piece types, strings, viewport, approved examples and schemas
+(`unit_tests.json`), seven authored translations, and `all_state_public` as
+sorted, two-space UTF-8 JSON. Apply `drop-dead-v6.patch` to build v7. The table
+retains the last roll across turns, marks dice removed by a 2 or 5, and shows
+turns, scores and the next roll in a compact layout. Public dice and scores
+allow continuous pass-and-play. BuildPlay keeps its 2–4 seat, three-turn
+variant with draws for tied leaders. The core rules follow
+[Tactic’s dice rules](https://www.tactic.net/site/rules/UK/02480.pdf#page=7)
+and [Nice Dice](https://static1.squarespace.com/static/5f3fc1396908093397ea5bbb/t/5f649b5eab0bc632f08b1aee/1600428894278/nice-dice-english-4-drop-dead.pdf).
