@@ -751,6 +751,23 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """
     if isinstance(move, dict):
         view = message["view"]
+        atlas = (
+            (str(move["good"]), f"ship_{move['link']}") if move.get("action") == "deliver" and "goodCity" in view
+            else (str(move["town"]), f"build_{move['town']}_{move['slot']}_{move['industry']}")
+            if "slotOwner" in view and move.get("action") == "build"
+            else (str(move["from"]), f"to_{move['to']}") if "controllers" in view and move.get("action") == "move"
+            else None
+        )
+        if atlas:
+            staged = frame
+            for ident in (f"market_select_{atlas[0]}", atlas[1]):
+                event = {"type": "tap", "id": ident}
+                if event not in offered_events(staged["scene"]):
+                    break
+                staged = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                                   staged.get("local_state"))
+            if staged.get("make_move") == move:
+                return staged
         if "arrange_hand" in {item["id"] for item in frame["scene"].get("controls", ())} or any(
                 item["id"].startswith("meld_project_card_") for item in frame["scene"].get("targets", ())):
             result = _meld_project_event(ui, message, frame, move)

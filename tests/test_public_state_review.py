@@ -62,6 +62,8 @@ HIDDEN_FIXTURES.update({
     "baker_street", "cluedo", "fury_of_dracula", "micromacro", "mystery_of_the_abbey",
     "heroquest", "laurel_chariots", "niagara", "smugglers_tide",
     "buraco", "indian_rummy", "tong_its",
+    "age_of_steam", "brass_lancashire", "frontier_rails", "imperial", "pandemic_legacy",
+    "princes_of_florence", "railway_1830", "through_the_ages",
     "elfer_raus", "speed", "spit",
     "cabo", "golf_face_up_columns", "schwimmen",
     "goita", "nain_jaune", "spellbinder", "the_little_orchard", "yahtzee",
