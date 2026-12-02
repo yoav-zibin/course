@@ -59,7 +59,7 @@ match winner.
 | All Fives | 4, 7, 8 | `c7d6cbeb-e209-4260-a1b5-fcb0cf14ed0e` |
 | Guandan | 3, 5 | `50ebb440-5eda-4cd8-85f2-c171e28f8e88` |
 | Chaturaji | 4 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
-| Dara | 4 | `a3d6d097-216d-4c8e-aa8c-16cc3d8c2d10` |
+| Dara | 4, 7 | `a3d6d097-216d-4c8e-aa8c-16cc3d8c2d10` |
 | Parcheesi | 4, 8 | `cfc7c8bd-ce8f-4399-a6ab-f51237f438d0` |
 | Ouk Chatrang | 4 | `c867fdb8-3f5c-449d-a438-708e82a99613` |
 | Jungle | 6, 8 | `b2fd2252-182a-4946-b61f-e687acb2b825` |
@@ -959,3 +959,20 @@ confirmation explicit, and shows actionable controls, passes, and the team
 result on a two-row card table. Single-card plane wings must be outside the
 core ranks. The existing one-round auction, all-pass fallback and match-pot
 scoring follow BuildPlay's three-player variant.
+
+For Dara v7 (`a3d6d097-216d-4c8e-aa8c-16cc3d8c2d10`), export the
+pinned authoring package. Extract `server.js`, `ui.js`, and
+`ui_instructions.txt` as plain text. Serialize the boards, motion, piece
+types, strings, viewport, public-state flag, existing approved examples
+and schemas (`unit_tests.json`), and the seven authored translations as
+sorted two-space UTF-8 JSON. Apply `dara-v7.patch` to build v8.
+
+Both seats see the same board in pass-and-play. Legal placements commit
+on tap, and marked stones can slide by tap or drag. A slide that earns a
+capture waits for the choice of opposing stone. The board shows whose
+turn it is, available reserves, the last move and capture, and the
+reason the match ended. Forfeits report a winner regardless of the token
+pot. The rules retain the Niger-style placement ban on threes, protected
+enemy lines, and the 40-turn limit without a capture.
+[Digital Ludeme Project's Dra](https://ludii.games/details.php?keyword=Dra) ·
+[Lemery Games' Dara rulebook](https://c.tabletopia.com/games/ludos-africa/rules/dara-rulebook/en)
