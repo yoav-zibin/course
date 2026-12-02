@@ -39,18 +39,15 @@
         },
         "description": "Two empty scorecards set off around the board.",
         "expected_state": {
-          "draw": false,
-          "over": false,
-          "plies": 1,
+          "random_dice": true,
           "pos": [
-            1,
+            4,
             0
           ],
-          "seat": 1,
           "st": [
             [
-              0,
               3,
+              0,
               0
             ],
             [
@@ -59,29 +56,24 @@
               0
             ]
           ],
-          "winner": null
+          "seat": 1,
+          "winner": null,
+          "over": false,
+          "draw": false,
+          "plies": 1
         },
         "expected_turn": [
           "u2"
         ],
         "expected_view_of_mover": {
-          "draw": false,
-          "options": [],
-          "over": false,
-          "plies_left": 299,
           "pos": [
-            1,
+            4,
             0
           ],
-          "scores": [
-            6,
-            0
-          ],
-          "seat": 1,
           "st": [
             [
-              0,
               3,
+              0,
               0
             ],
             [
@@ -90,43 +82,52 @@
               0
             ]
           ],
+          "scores": [
+            18,
+            0
+          ],
+          "seat": 1,
+          "your_seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "over": false,
+          "draw": false,
+          "plies_left": 299,
+          "options": []
         },
         "expected_view_of_other": {
+          "pos": [
+            4,
+            0
+          ],
+          "st": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "scores": [
+            18,
+            0
+          ],
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 299,
           "options": [
             {
               "go": true
             }
-          ],
-          "over": false,
-          "plies_left": 299,
-          "pos": [
-            1,
-            0
-          ],
-          "scores": [
-            6,
-            0
-          ],
-          "seat": 1,
-          "st": [
-            [
-              0,
-              3,
-              0
-            ],
-            [
-              0,
-              0,
-              0
-            ]
-          ],
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          ]
         },
         "images": [
           {
@@ -154,14 +155,11 @@
         "other_player_id": "u2",
         "player_id": "u1",
         "state": {
-          "draw": false,
-          "over": false,
-          "plies": 0,
+          "random_dice": true,
           "pos": [
             0,
             0
           ],
-          "seat": 0,
           "st": [
             [
               0,
@@ -174,56 +172,51 @@
               0
             ]
           ],
-          "winner": null
+          "seat": 0,
+          "winner": null,
+          "over": false,
+          "draw": false,
+          "plies": 0
         },
         "view_of_mover": {
+          "pos": [
+            0,
+            0
+          ],
+          "st": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 300,
           "options": [
             {
               "go": true
             }
-          ],
-          "over": false,
-          "plies_left": 300,
-          "pos": [
-            0,
-            0
-          ],
-          "scores": [
-            0,
-            0
-          ],
-          "seat": 0,
-          "st": [
-            [
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              0
-            ]
-          ],
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          ]
         },
         "view_of_other": {
-          "draw": false,
-          "options": [],
-          "over": false,
-          "plies_left": 300,
           "pos": [
             0,
             0
           ],
-          "scores": [
-            0,
-            0
-          ],
-          "seat": 0,
           "st": [
             [
               0,
@@ -236,9 +229,18 @@
               0
             ]
           ],
+          "scores": [
+            0,
+            0
+          ],
+          "seat": 0,
+          "your_seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "over": false,
+          "draw": false,
+          "plies_left": 300,
+          "options": []
         }
       },
       {

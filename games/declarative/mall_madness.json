@@ -39,11 +39,15 @@
         },
         "description": "Four full lists and a bright morning at the mall.",
         "expected_state": {
+          "random_dice": true,
+          "pos": [
+            4,
+            0
+          ],
           "cash": [
             30,
             30
           ],
-          "draw": false,
           "left": [
             [
               0,
@@ -56,24 +60,24 @@
               13
             ]
           ],
-          "over": false,
-          "plies": 1,
-          "pos": [
-            6,
-            0
-          ],
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "over": false,
+          "draw": false,
+          "plies": 1
         },
         "expected_turn": [
           "u2"
         ],
         "expected_view_of_mover": {
+          "pos": [
+            4,
+            0
+          ],
           "cash": [
             30,
             30
           ],
-          "draw": false,
           "left": [
             0,
             5,
@@ -83,24 +87,24 @@
             3,
             3
           ],
-          "options": [],
-          "over": false,
-          "plies_left": 299,
-          "pos": [
-            6,
-            0
-          ],
           "seat": 1,
+          "your_seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "over": false,
+          "draw": false,
+          "plies_left": 299,
+          "options": []
         },
         "expected_view_of_other": {
+          "pos": [
+            4,
+            0
+          ],
           "cash": [
             30,
             30
           ],
-          "draw": false,
           "left": [
             3,
             8,
@@ -110,21 +114,18 @@
             3,
             3
           ],
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 299,
           "options": [
             {
               "go": true
             }
-          ],
-          "over": false,
-          "plies_left": 299,
-          "pos": [
-            6,
-            0
-          ],
-          "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          ]
         },
         "images": [
           {
@@ -152,11 +153,15 @@
         "other_player_id": "u2",
         "player_id": "u1",
         "state": {
+          "random_dice": true,
+          "pos": [
+            0,
+            0
+          ],
           "cash": [
             30,
             30
           ],
-          "draw": false,
           "left": [
             [
               0,
@@ -169,21 +174,21 @@
               13
             ]
           ],
+          "seat": 0,
+          "winner": null,
           "over": false,
-          "plies": 0,
+          "draw": false,
+          "plies": 0
+        },
+        "view_of_mover": {
           "pos": [
             0,
             0
           ],
-          "seat": 0,
-          "winner": null
-        },
-        "view_of_mover": {
           "cash": [
             30,
             30
           ],
-          "draw": false,
           "left": [
             0,
             5,
@@ -193,28 +198,28 @@
             3,
             3
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 300,
           "options": [
             {
               "go": true
             }
-          ],
-          "over": false,
-          "plies_left": 300,
+          ]
+        },
+        "view_of_other": {
           "pos": [
             0,
             0
           ],
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
-        },
-        "view_of_other": {
           "cash": [
             30,
             30
           ],
-          "draw": false,
           "left": [
             3,
             8,
@@ -224,17 +229,14 @@
             3,
             3
           ],
-          "options": [],
-          "over": false,
-          "plies_left": 300,
-          "pos": [
-            0,
-            0
-          ],
           "seat": 0,
+          "your_seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "over": false,
+          "draw": false,
+          "plies_left": 300,
+          "options": []
         }
       },
       {
