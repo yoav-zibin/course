@@ -32,7 +32,7 @@ match winner.
 | American Mahjong (play and rack) | 6 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | American Mahjong (discard history and winning line) | 7 | `8c2b39bd-b75c-4178-93fd-52a5f09af0f2` |
 | Monopoly City | 4 | `1a94829a-e417-4c3f-b344-c6581412dcb7` |
-| Quarriors! | 4 | `466f4538-0022-4296-b006-b4a1002b559a` |
+| Quarriors! | 4, 5 | `466f4538-0022-4296-b006-b4a1002b559a` |
 | Quoridor | 2 | `9edbc3e1-03d3-4a05-9861-ad64372bd133` |
 | Yut Nori | 4 | `d6b9ecb6-957f-4d1f-8d50-f999faf91047` |
 | Shatranj | 4 | `69f949b3-80f8-4022-824a-19957dc2cbad` |
