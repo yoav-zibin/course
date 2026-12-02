@@ -68,12 +68,14 @@ def test_direct_deletion_preserves_allocations_events_and_recruitment_nodes(anal
     allocations = [row for row in analytics.list_analytics("invite_history") if row["match_id"] == match_id]
     assert len(allocations) == 1 and "released_at" not in allocations[0]
     analytics.delete_invite(allocations[0]["token"])
+    released = dict(analytics.get_analytics("invite_history", allocations[0]["id"]))
+    assert released["released_at"] and released["release_reason"] == "released"
     analytics.delete_match(match_id)
     analytics.delete_user(owner)
     analytics.delete_match(match_id)
     analytics.delete_user(owner)
     assert analytics.get_match(match_id) is None and analytics.get_user(owner) is None
-    assert analytics.get_analytics("invite_history", allocations[0]["id"]) == allocations[0]
+    assert analytics.get_analytics("invite_history", allocations[0]["id"]) == released
     node = analytics.get_analytics("recruitment_nodes", owner)
     assert node["user_id"] == owner and node["deleted_at"]
     events = analytics.list_analytics("funnel_events")

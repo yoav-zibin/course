@@ -278,14 +278,14 @@ def start_session(api, submission_id, session_id="sess-1", mode="pass_and_play",
     return response.json()
 
 
-def append_move(api, session_id, n, secret=SECRET, state_after=None, turn_after="auto"):
+def append_move(api, session_id, n, secret=SECRET, state_after=None, turn_after="auto", *, submission_id=None):
     if turn_after == "auto":
         turn_after = ["human-1"] if n < 3 else None
     response = api.client.post(
         f"/game-test/sessions/{session_id}/moves",
         json={
             "secret": secret,
-            "submission_id": api_submission(api, secret),
+            "submission_id": submission_id if submission_id is not None else api_submission(api, secret),
             "player_index": 0,
             "move": {"add": 1},
             "view": {"n": n - 1},
@@ -495,7 +495,7 @@ def test_short_master_can_complete_the_recorded_test_flow(api, master):
     })
     assert abandoned.status_code == 200, abandoned.text
     start_session(api, submission_id, session_id="capped", mode="against_computers", secret=master)
-    capped_move = append_move(api, "capped", 1, secret=master)
+    capped_move = append_move(api, "capped", 1, secret=master, submission_id=submission_id)
     assert capped_move.status_code == 201, capped_move.text
     closed = api.client.post("/game-test/sessions/capped/close", json={
         "secret": master, "submission_id": submission_id,

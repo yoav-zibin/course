@@ -322,7 +322,7 @@ def test_declarative_game_requires_full_query_store_trace_flow_and_retests_chang
     changed = loaded.model_dump()
     changed.pop("client_code")
     changed["declarative_ui"]["piece_types"]["token"]["color"] = "#abcdef"
-    with pytest.raises(InvalidRequestError, match="does not match"):
+    with pytest.raises(InvalidRequestError, match="no test run"):
         traces.assert_complete(Platform(), GameImport.model_validate(changed))
 
 

@@ -197,10 +197,11 @@ class Api:
         password: str | None = None,
         json: Any = None,
         params: Mapping[str, str] | None = None,
+        headers: Mapping[str, str] | None = None,
     ) -> httpx.Response:
         """[as_user] is sent with its password from [new_user], unless [password] is
         given."""
-        headers = {}
+        headers = dict(headers or {})
         if as_user is not None:
             headers["X-User-Id"] = as_user
             password = password or self.passwords_by_user_id.get(as_user)

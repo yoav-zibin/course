@@ -159,6 +159,9 @@ def test_recycled_code_does_not_mark_old_account_as_a_new_signup(linked_api):
     match, token = lobby(api, owner)
     user = signup(api, invite_token=token)
     api.ok("POST", f"/invites/{token}/accept", as_user=user)
+    # Accepting the invite keeps its code allocated to the first match.
+    # Release it before exercising a later allocation of the same code.
+    api.platform._store.delete_invite(token)
     api.platform._new_invite_token = lambda: token
     next_match, next_token = lobby(api, owner)
     assert next_token == token
