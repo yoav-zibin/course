@@ -699,6 +699,11 @@ export class PortalStore {
     await this.flushDeviceTurns();
     const selected = this.state.selectedMatch; if (!selected) return;
     const guard = this.capture(); const token = this.selection;
+    const usesSharedSave = !!selected.localMode && !this.repository.deviceTurns(this.identity());
+    if (usesSharedSave) {
+      // A browser tab can see a newer device turn even while a cloud request is pending.
+      await this.reloadData(); guard(); if (token !== this.selection) return;
+    }
     this.startOfflineDownloads();
     await this.claimDailyLogin().catch(() => {}); guard(); if (token !== this.selection) return;
     if(this.data.creations?.[selected.id]) {
@@ -1268,11 +1273,14 @@ export class PortalStore {
     const started=performance.now(),packagePath=`/games/${selected.game_id}/versions/${selected.game_version}`;
     const {game_id:gameId,game_version:version}=selected;
     const retained=this.exactPackage(gameId,version),displayed=this.state.game;
+    const boardChanged=(data:AccountData)=>{
+      const original=data.local[selected.id];
+      return !original||original.game_id!==gameId||original.game_version!==version||
+        original.move_count!==selected.move_count||original.status!=='ongoing'||
+        this.awaitingLocalHandoff(original,data);
+    };
     const apply=async(data:AccountData)=>{
       const original=data.local[selected.id];
-      if(!original||original.game_id!==gameId||original.game_version!==version||
-        original.move_count!==selected.move_count||original.status!=='ongoing'||
-        this.awaitingLocalHandoff(original,data))throw new Error('Local match changed. Refresh before moving.');
       const stored=data.responses[packagePath];
       const packageToSave=isValidDownloadedGame(stored,gameId,version) ? stored
         : isValidDownloadedGame(retained,gameId,version) ? retained : undefined;
@@ -1285,7 +1293,9 @@ export class PortalStore {
     };
     const journal=repository.deviceTurns(owner);
     if(journal){
-      const {next,original,human,computer,turnTrace,feedback}=await apply(journal.display(this.data));
+      const data=journal.display(this.data);
+      if(boardChanged(data))throw new Error('Local match changed. Refresh before moving.');
+      const {next,original,human,computer,turnTrace,feedback}=await apply(data);
       const current=journal.display(this.data).local[next.id];
       if(selection!==this.selection||this.state.replayIndex!==null||!current||current.status!=='ongoing'||this.awaitingLocalHandoff(current)||
         current.move_count!==original.move_count||
@@ -1305,6 +1315,14 @@ export class PortalStore {
     }
     await repository.lock(owner,async()=>{
       const acquired=performance.now(),data=await repository.read(owner),read=performance.now();
+      guard();
+      if(selection!==this.selection||this.state.replayIndex!==null)return;
+      if(boardChanged(data)){
+        this.publishData(data);
+        if(!data.local[selected.id]&&this.state.selectedMatch?.id===selected.id)this.clearMatch();
+        recordDiagnosticEvent('local_move_board_updated');
+        return;
+      }
       const {next,packageToSave,human,computer,turnTrace,feedback}=await apply(data);
       if(packageToSave)data.responses[packagePath]=packageToSave;
       data.local[next.id]=next;await repository.write(owner,data);guard();

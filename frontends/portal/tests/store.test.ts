@@ -120,6 +120,27 @@ test('a local board recovers its saved match before a move and stops polling if 
   } finally {restore();}
 });
 
+test('a stale browser tab loads the shared board without applying its old move', async () => {
+  browserStorage();
+  const restore = mockedFetch();
+  try {
+    const first = new PortalStore(testRuntime());
+    const second = new PortalStore(testRuntime());
+    await first.bootstrap('https://local.test', true);
+    await first.actions.startPractice('bundled-tictactoe', {humans: 2, computers: 0});
+    await second.bootstrap('https://local.test', true);
+    await first.actions.submitMove({cell: 0});
+    assert.equal(second.getSnapshot().selectedMatch!.move_count, 0);
+
+    await second.actions.submitMove({cell: 1});
+    const updated = second.getSnapshot().selectedMatch!;
+    assert.equal(updated.move_count, 1);
+    assert.equal(updated.state.board[0], 0);
+    assert.equal(updated.state.board[1], -1);
+    assert.equal(second.getSnapshot().error, null);
+  } finally {restore();}
+});
+
 test('multiplayer creation is durable before POST and retries a lost acknowledgement using the same match id',async()=>{
   browserStorage(true);const repository=new AccountRepository('https://local.test');let remote:any,first=true;const ids:string[]=[];
   const restore=mockedFetch(async(url,init)=>{

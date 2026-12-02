@@ -3809,14 +3809,14 @@
     "hi": "आपके खाते में सहेजा गया निजी गेम।",
     "ar": "لعبة خاصة محفوظة في حسابك."
   },
-  "Take turns with friends on one device. Only your account owns and can see this match.": {
-    "es": "Túrnate con amigos en un dispositivo. Solo tu cuenta posee y puede ver esta partida.",
-    "fr": "Jouez à tour de rôle avec des amis sur un appareil. Seul votre compte possède et peut voir cette partie.",
-    "de": "Spielt abwechselnd mit Freunden auf einem Gerät. Nur dein Konto besitzt diese Partie und kann sie sehen.",
-    "pt": "Reveze com amigos em um dispositivo. Só sua conta é dona e pode ver esta partida.",
-    "zh": "与好友轮流使用同一设备。只有你的账号拥有并能查看这场对局。",
-    "hi": "एक डिवाइस पर दोस्तों के साथ बारी-बारी से खेलें। केवल आपका खाता इस मैच का मालिक है और इसे देख सकता है।",
-    "ar": "تناوب اللعب مع الأصدقاء على جهاز واحد. حسابك وحده يملك هذه المباراة ويمكنه رؤيتها."
+  "Take turns with friends on one device. Only your account sees this match.": {
+    "es": "Túrnate con amigos en un dispositivo. Solo tu cuenta puede ver esta partida.",
+    "fr": "Jouez à tour de rôle avec des amis sur un appareil. Seul votre compte peut voir cette partie.",
+    "de": "Spielt abwechselnd mit Freunden auf einem Gerät. Nur dein Konto kann diese Partie sehen.",
+    "pt": "Reveze com amigos em um dispositivo. Só sua conta pode ver esta partida.",
+    "zh": "与好友轮流使用同一设备。只有你的账号能查看这场对局。",
+    "hi": "एक डिवाइस पर दोस्तों के साथ बारी-बारी से खेलें। केवल आपका खाता यह मैच देख सकता है।",
+    "ar": "تناوب اللعب مع الأصدقاء على جهاز واحد. حسابك وحده يمكنه رؤية هذه المباراة."
   },
   "Every match is saved to your account. Single-player matches are private; multiplayer matches are shared with human players.": {
     "es": "Cada partida se guarda en tu cuenta. Las individuales son privadas; las multijugador se comparten con personas.",
