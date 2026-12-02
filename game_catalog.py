@@ -66,7 +66,8 @@ class GameCatalog:
         if category == NEW_GAMES_CATEGORY:
             return tuple(newest)
         new_ids = set(newest)
-        return tuple(game_id for game_id in self.rows[category] if game_id not in new_ids)
+        return tuple(game_id for game_id in self.rows[category]
+                     if game_id not in new_ids or self.games[game_id].category == category)
 
     @classmethod
     def build(cls, games):
@@ -81,11 +82,17 @@ class GameCatalog:
             for game in games
             if game.is_declarative and game.published and not game.deleted
         }
+        categories = game_categories()
+        assigned = {row.id: [] for row in categories if row.id != NEW_GAMES_CATEGORY}
         remaining = set(playable)
+        for game in sorted(playable.values(), key=lambda game: (game.created_at, game.id), reverse=True):
+            if game.category in assigned:
+                assigned[game.category].append(game.id)
+                remaining.remove(game.id)
         rows = {}
-        for row in game_categories():
+        for row in categories:
             ids = tuple(game_id for game_id in row.game_ids if game_id in remaining)
-            rows[row.id] = ids
+            rows[row.id] = (*assigned.get(row.id, ()), *ids)
             remaining.difference_update(ids)
         unassigned = sorted(
             (playable[game_id] for game_id in remaining),

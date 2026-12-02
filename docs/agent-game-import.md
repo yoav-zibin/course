@@ -83,6 +83,13 @@ The optional `hidden_alternative_names` field follows the same limits as `altern
 and defaults to `[]`. The catalog returns these aliases for search matching.
 The Portal displays the title for a hidden alias match.
 
+Set `category` to the ID of the most specific permanent Portal row, such as
+`race`, `word-puzzles` or `rummy-matching`. The permitted IDs are in
+[`GET /v2/games/carousels`](https://buildplay.fun/v2/games/carousels) and
+`GET /games/schema`. New Games (`new`) is automatic. An explicitly
+categorized game can appear in both New Games and its category. If omitted
+on creation, the catalog uses its curated placement or Miscellaneous.
+
 Optional: `language` (default `en`), `allows_join_mid_match` and
 `allows_leave_mid_match` (both default false). Do not enable unsupported handlers.
 `all_state_public` is a Boolean, default false. Set it to true only when every
@@ -115,7 +122,8 @@ not authorize a patch; use the game secret or master password.
 A master-password update preserves the game's original secret.
 
 Every content field accepted by the complete import is optional in PATCH:
-`name`, `description`, `allowed_player_counts`, `allows_leave_mid_match`,
+`name`, `description`, `alternative_names`, `hidden_alternative_names`, `category`,
+`allowed_player_counts`, `allows_leave_mid_match`,
 `allows_join_mid_match`, `all_state_public`, `declarative_ui`, `client_code`, `server_code`,
 `language`, `rules`, `ui_instructions`, `tutorial`, `images`, `unit_tests`,
 and `translations`. Omitted fields retain their current values. Supplied
@@ -124,7 +132,9 @@ for `declarative_ui`, `unit_tests`, `tutorial`, or `translations`. Explicit
 `null` and unknown fields are rejected. To replace just the carousel cover, send
 `cover` as one `{caption, svg}` object and omit `images`. Runtime state/move/view schemas are
 derived from `unit_tests`; change those schemas through that field.
-The PATCH request schema is in `/openapi.json` and `/docs`.
+A category-only update changes the catalog assignment without recording a
+new play test or incrementing the game version. The PATCH request schema is
+in `/openapi.json` and `/docs`.
 
 The server combines the supplied fields with the current version, compares
 actual values, and validates the fields and dependencies that changed:

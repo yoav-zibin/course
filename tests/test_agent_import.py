@@ -1,3 +1,4 @@
+import datetime as dt
 import subprocess
 
 import pytest
@@ -93,6 +94,38 @@ def test_authenticated_complete_import_is_published_and_translated(api):
     bundle = api.ok('GET', '/i18n/bundle/es')
     assert bundle['games'][g['id']]['name'] == '[es] ' + body['name']
     assert bundle['games'][g['id']]['status'] == 'translated'
+
+
+def test_category_assignment_and_metadata_only_move_between_carousels(api):
+    body = payload()
+    root = '/v2/games/carousels'
+    allowed = {row['id'] for row in api.ok('GET', root)} - {'new'}
+    category_schema = api.ok('GET', '/games/schema')['properties']['category']
+    assert set(category_schema['anyOf'][0]['enum']) == allowed
+
+    for invalid in ('new', 'unknown'):
+        assert api.client.post('/games/declarative', json={**body, 'category': invalid}).status_code == 422
+
+    api.platform._clock = lambda: dt.datetime(2026, 12, 2, tzinfo=dt.UTC)
+    game = api.ok('POST', '/games/declarative', json={**body, 'category': 'race'})
+    game_id = game['id']
+    assert game['category'] == 'race'
+
+    def category_ids(category):
+        return [item['id'] for item in api.ok('GET', f'{root}/{category}')['items']]
+
+    assert game_id in category_ids('race')
+    assert game_id in category_ids('new')
+    assert game_id not in category_ids('miscellaneous')
+
+    path = f'/games/{game_id}'
+    secret = {'game_addition_request_id_and_secret': body['game_addition_request_id_and_secret']}
+    assert api.client.patch(path, json={**secret, 'category': None}).status_code == 422
+    updated = api.ok('PATCH', path, json={**secret, 'category': 'word-puzzles'})
+    assert updated['version'] == game['version']
+    assert api.ok('GET', path)['category'] == 'word-puzzles'
+    assert game_id not in category_ids('race')
+    assert game_id in category_ids('word-puzzles')
 
 
 def test_anonymous_import_publishes_an_ownerless_game(api):

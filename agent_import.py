@@ -6,13 +6,14 @@ import secrets
 import subprocess
 import sys
 import unicodedata
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, ValidationError, create_model, model_validator
 from starlette.concurrency import run_in_threadpool
 
 from game_platform.game_artifacts import text, validate_artifact, validate_test_rosters
+from game_platform.game_catalog import NEW_GAMES_CATEGORY, game_categories
 from game_platform.i18n import LOCALE_CODES as LANGUAGES
 from game_platform.models import GameRules, package_secret_hash, with_package_secret_hash
 from game_platform.schemas import GameOut, Name, PlayerCounts
@@ -55,6 +56,9 @@ class GameTranslation(BaseModel):
     client_strings: dict[str, str]
 
 
+GameCategoryId = Literal[tuple(row.id for row in game_categories() if row.id != NEW_GAMES_CATEGORY)]
+
+
 class GameImport(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
     name: Name
@@ -63,6 +67,9 @@ class GameImport(BaseModel):
     hidden_alternative_names: AlternativeNames = Field(
         default_factory=list, max_length=16,
         description='Search aliases that are never displayed by the Portal.')
+    category: GameCategoryId | None = Field(
+        default=None, exclude_if=lambda value: value is None,
+        description="Portal category ID from GET /v2/games/carousels. New Games is automatic.")
     description: str = Field(min_length=1, max_length=2000)
     allowed_player_counts: PlayerCounts
     allows_leave_mid_match: bool = False
@@ -170,7 +177,7 @@ LOGIC_FIELDS = frozenset({'server_code', 'unit_tests', 'allowed_player_counts',
                           'allows_leave_mid_match', 'allows_join_mid_match'})
 PRESENTATION_FIELDS = frozenset({'declarative_ui', 'client_code'})
 BROWSER_AUDIT_FIELDS = LOGIC_FIELDS | PRESENTATION_FIELDS
-SEARCH_FIELDS = frozenset({'alternative_names', 'hidden_alternative_names'})
+CATALOG_FIELDS = frozenset({'alternative_names', 'hidden_alternative_names', 'category'})
 
 
 def merge_update(game, patch):
@@ -191,6 +198,7 @@ def merge_update(game, patch):
         name=game.name, description=game.description,
         alternative_names=list(game.alternative_names),
         hidden_alternative_names=list(game.hidden_alternative_names),
+        category=game.category,
         allowed_player_counts=list(game.rules.allowed_player_counts),
         allows_leave_mid_match=game.rules.allows_leave_mid_match,
         allows_join_mid_match=game.rules.allows_join_mid_match,
@@ -534,6 +542,7 @@ def make_router(platform_dependency):
             name=body.name, description=body.description, rules=body.game_rules(),
             alternative_names=tuple(body.alternative_names),
             hidden_alternative_names=tuple(body.hidden_alternative_names),
+            category=body.category,
             all_state_public=body.all_state_public,
             code=body.client_code, server_code=body.server_code,
             game_schemas=body.game_schemas(), import_package=package,
@@ -590,10 +599,10 @@ def make_router(platform_dependency):
                 return GameOut.of(target)
             if changed & PRESENTATION_FIELDS:
                 await run_in_threadpool(game_traces.assert_complete, platform, body)
-            # Search aliases are fully validated by GameUpdate and do not modify
+            # Catalog fields are validated by GameUpdate without changing
             # any previously verified artifacts.
             verified = None
-            if changed - SEARCH_FIELDS:
+            if changed - CATALOG_FIELDS:
                 verified = await run_in_threadpool(verify_submission, body, changed_fields=changed)
         except (InvalidRequestError, ValueError) as exc:
             raise HTTPException(422, str(exc)) from exc
@@ -628,6 +637,7 @@ def make_router(platform_dependency):
             name=body.name, description=body.description,
             alternative_names=tuple(body.alternative_names),
             hidden_alternative_names=tuple(body.hidden_alternative_names),
+            category=body.category,
             all_state_public=body.all_state_public,
             rules=body.game_rules(), code=body.client_code, server_code=body.server_code,
             game_schemas=schemas, import_package=package, existing_game_id=game_id,

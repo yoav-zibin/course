@@ -54,8 +54,11 @@ game, follow the partial-update instructions below.
    an empty array when you cannot confirm an alternative. Record the complete REST test flow described in the
    [import guide](docs/agent-game-import.md). The trace endpoints retain their
    `/game-test/*` names; the old HTML submission page is removed.
-6. Submit the complete tested package to `POST /games/declarative`. Keep its
-   submission secret private and save the returned game ID for future updates.
+6. Set `category` to the closest permanent Portal category ID from
+   `GET /v2/games/carousels` (`new` is managed automatically). Include it in
+   the package submitted to `POST /games/declarative`. Keep its submission
+   secret private, save the returned game ID and verify placement in the chosen
+   carousel after the catalog refreshes.
 
 Before submitting a new game or a gameplay edit, we recommend running the
 Playwright chaos audit against the complete candidate package. It exercises

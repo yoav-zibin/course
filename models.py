@@ -217,6 +217,7 @@ class Game:
     rules: GameRules
     alternative_names: tuple[str, ...] = ()
     hidden_alternative_names: tuple[str, ...] = ()
+    category: str | None = None
     # True only when every player's game state is public. Older games keep the
     # private-state handoff until their author explicitly classifies them.
     all_state_public: bool = False

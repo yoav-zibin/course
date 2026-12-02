@@ -89,10 +89,10 @@ def inputs_hash(body_dict) -> str:
     # master-password update applies to), never part of the game's
     # identity: it is excluded, so a payload hashes the same with and
     # without it — including payloads stored before the field existed.
-    # Search aliases are catalog metadata and have no effect on the evidence.
+    # Catalog metadata has no effect on gameplay evidence.
     if isinstance(body_dict, dict):
         body_dict = {k: v for k, v in body_dict.items()
-                     if k not in {"game_id", "alternative_names", "hidden_alternative_names"}}
+                     if k not in {"game_id", "alternative_names", "hidden_alternative_names", "category"}}
     return hashlib.sha256(canonical_json(body_dict).encode("utf-8")).hexdigest()
 
 
