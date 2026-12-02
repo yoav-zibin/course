@@ -148,7 +148,7 @@ match winner.
 | War | 4 | `12f59de6-21d0-4d89-a6ab-3c50345d5b68` |
 | Roll for the Galaxy | 5 | `9811c396-3166-4945-9754-a6bc7749354d` |
 | Dobble | 4 | `671462d7-06f3-4793-9cd0-0d41d00a24d8` |
-| Bingo | 5 | `19caa9ef-9bcf-46c4-8d3f-02fd160f13a1` |
+| Bingo | 5, 6 | `19caa9ef-9bcf-46c4-8d3f-02fd160f13a1` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -277,6 +277,7 @@ tests and seven authored translations as sorted JSON.
 For Bingo v5, extract the server and UI JavaScript, rules and UI instructions as
 plain text. Serialize assets, boards, piece types, strings, viewport and the
 seven authored translations as sorted JSON.
+For Bingo v6, extract only the UI JavaScript and sorted piece types.
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and
