@@ -132,7 +132,7 @@ match winner.
 | Chickenfoot | 5 | `bd04e481-919c-4a25-8f17-81921e5d5fbf` |
 | Chickenfoot | 6 | `bd04e481-919c-4a25-8f17-81921e5d5fbf` |
 | Machi Koro | 7 | `6c4e11ef-4ada-4fd4-b611-41b4441b6242` |
-| Dominion: Intrigue | 3 | `da81c5be-d96a-45f4-9d0c-565ea248db9b` |
+| Dominion: Intrigue | 3, 4 | `da81c5be-d96a-45f4-9d0c-565ea248db9b` |
 | Kismet | 6 | `75023fd2-244e-4386-bab7-ed69a743e660` |
 | Memory pairs | 4 | `5cb0e5e5-6583-404f-b5e4-a0c70d396873` |
 | Rummy 500 | 6, 7, 8 | `d340f1d1-31b3-4bde-b5f5-2d10c4a0591d` |
@@ -251,6 +251,9 @@ Extract the server and UI JavaScript, description, rules and UI instructions as 
 Serialize the named presentation fields, unit tests and seven authored translations as sorted JSON.
 For Dominion: Prosperity v8, extract the named presentation fields and seven authored
 translations as sorted JSON. Extract UI JavaScript and UI instructions as plain text.
+For Dominion: Intrigue v4, extract server and UI JavaScript, rules, and UI
+instructions as plain text. Serialize the named presentation fields, existing
+unit-test examples, and seven authored translations as sorted JSON.
 For Michigan v4, extract server and UI JavaScript, rules and UI instructions as plain text.
 Serialize the named presentation fields, unit tests and seven authored translations as sorted JSON.
 For v5, extract only the UI JavaScript. The current package is [Michigan](../declarative/card-table/michigan.json).
