@@ -9,14 +9,6 @@ on:
         description: Unsigned 32-bit seed
         type: string
         default: '271828'
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/game-chaos.yml'
-      - 'audit/fetch-game-catalog.py'
-      - 'audit/game-chaos.spec.ts'
-      - 'playwright.chaos.config.ts'
-      - 'e2e/start-server.py'
 
 concurrency:
   group: workflow-game-chaos:${{ github.ref }}
@@ -36,7 +28,9 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontends/portal/package-lock.json
-      - run: python3 audit/fetch-game-catalog.py game-catalog.json
+      - run: python3 audit/fetch-game-catalog.py game-catalog.json --game "$CHAOS_GAME"
+        env:
+          CHAOS_GAME: ${{ inputs.game }}
       - run: npm --prefix frontends/portal ci
       - run: npm run build:portal
       - run: tar -czf chaos-input.tar.gz game-catalog.json static/app
@@ -49,11 +43,12 @@ jobs:
   audit:
     needs: prepare
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 90
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
-        shard: ${{ fromJSON(inputs.game && '[1]' || '[1,2,3,4,5,6]') }}
+        shard: ${{ fromJSON(inputs.game && '[1]' || '[1,2,3,4,5,6,7,8,9,10,11,12]') }}
     defaults:
       run:
         working-directory: game_platform
@@ -85,11 +80,13 @@ jobs:
           CHAOS_GAME: ${{ inputs.game }}
           CHAOS_SEED: ${{ inputs.seed || '271828' }}
           CHAOS_SHARD: ${{ matrix.shard }}
+          CHAOS_ALL_ROSTERS: '1'
+          CHAOS_EXTENDED_CASES: '1'
         run: |
           if [[ -n "$CHAOS_GAME" ]]; then
             npx playwright test -c playwright.chaos.config.ts
           else
-            npx playwright test -c playwright.chaos.config.ts --shard="$CHAOS_SHARD/6"
+            npx playwright test -c playwright.chaos.config.ts --shard="$CHAOS_SHARD/12"
           fi
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}

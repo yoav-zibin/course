@@ -1,8 +1,8 @@
 """Snapshot public, version-pinned game packages for the disposable browser audit."""
 import json
-import sys
+import argparse
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 from urllib.request import urlopen
 
 ORIGIN = "https://buildplay.fun"
@@ -18,7 +18,11 @@ def ref(game):
 
 
 def main():
-    catalog = sorted(get("/games"), key=ref)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--game', default='')
+    args = parser.parse_args()
+    catalog = sorted([get('/games/' + quote(args.game, safe=''))] if args.game else get("/games"), key=ref)
     refs = [ref(game) for game in catalog]
     if not refs or len(set(refs)) != len(refs):
         raise ValueError("Expected a nonempty catalog with unique versions")
@@ -31,7 +35,7 @@ def main():
         for game in packages:
             game.pop("client_code", None)  # /games/versions duplicates code here.
             games.append(game)
-    Path(sys.argv[1]).write_text(json.dumps(games, separators=(",", ":")), encoding="utf-8")
+    args.output.write_text(json.dumps(games, separators=(",", ":")), encoding="utf-8")
     print(f"Snapshotted {len(games)} published games")
 
 

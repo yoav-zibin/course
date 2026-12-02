@@ -523,19 +523,22 @@ def test_short_non_master_credentials_cannot_record_or_read_traces(api, configur
         assert response.status_code == 422, response.text
 
 
-def test_publication_browser_audit_binds_worker_evidence_to_exact_candidate(api, monkeypatch):
+def test_optional_browser_audit_binds_worker_evidence_to_exact_candidate(api, monkeypatch):
     from game_platform import agent_import, game_browser_audit as browser
 
-    # The production verifier is exercised by the browser worker smoke in CI.
-    # Keep this test focused on queue access and the actual API gate.
+    # Queue access and evidence binding remain available to explicit audit callers.
     monkeypatch.setattr(agent_import, "verify_submission", lambda *args, **kwargs: {})
     api.client.app.state.browser_audit_enabled = True
     submission = submit(api)
     base = "/game-test/browser-audit"
     assert api.client.get(base + "/queue").status_code == 401
     assert api.client.post(base + "/status", json={"secret": "different-secret"}).json() == {"state": "missing"}
+    assert api.client.post(base + "/status", json={"secret": SECRET}).json() == {"state": "missing"}
+    store = api.client.app.state.platform._store
+    row = store.raw_get(store.ref(gt.TRACE_KIND, submission))
+    browser.enqueue(store, row, body=BODY, version=1, runtime_schemas=None)
     assert api.client.post(base + "/status", json={"secret": SECRET}).json()["state"] == "pending"
-    assert "queued" in api.client.post("/games/declarative", json=BODY).json()["detail"]
+    assert "step 2" in api.client.post("/games/declarative", json=BODY).json()["detail"]
 
     api.client.app.dependency_overrides[browser.worker_identity] = lambda: "42"
     assert api.client.get(base + "/queue").json() == {"submissions": [submission]}
@@ -554,14 +557,14 @@ def test_publication_browser_audit_binds_worker_evidence_to_exact_candidate(api,
 
     stale = api.client.post("/games/declarative", json={**BODY, "description": "Different candidate"})
     assert stale.status_code == 422
-    assert "exact candidate" in stale.json()["detail"]
-    # The browser check supplements the existing protocol traces.
+    assert "no test run" in stale.json()["detail"]
+    # Optional browser evidence does not replace the required protocol traces.
     unverified = api.client.post("/games/declarative", json=BODY)
     assert unverified.status_code == 422
     assert "step 2" in unverified.json()["detail"]
 
 
-def test_logic_edit_queues_merged_candidate_but_metadata_does_not(api):
+def test_logic_edits_need_no_browser_verdict_and_explicit_audits_still_merge_candidates(api):
     from game_platform.agent_import import GameImport, prepare
 
     platform = api.client.app.state.platform
@@ -580,14 +583,17 @@ def test_logic_edit_queues_merged_candidate_but_metadata_does_not(api):
     assert api.client.post(base + "/status", json={"secret": SECRET}).json() == {"state": "missing"}
 
     change = {**credential, "server_code": original.server_code + "\n// audited edit\n"}
-    assert api.client.patch(patch_path, json=change).status_code == 422
+    updated = api.client.patch(patch_path, json=change)
+    assert updated.status_code == 200, updated.text
+    assert api.client.post(base + "/status", json={"secret": SECRET}).json() == {"state": "missing"}
+    change = {**credential, "server_code": original.server_code + "\n// optional candidate\n"}
     response = api.client.post(base + "/edits/" + game.id, json=change)
     assert response.status_code == 202, response.text
     assert response.json()["browser_audit"]["state"] == "pending"
     from game_platform.game_browser_audit import worker_identity
     api.client.app.dependency_overrides[worker_identity] = lambda: "43"
     candidate = api.client.get(base + "/jobs/" + response.json()["submission_id"]).json()["game"]
-    assert (candidate["id"], candidate["version"]) == (game.id, game.version + 1)
+    assert (candidate["id"], candidate["version"]) == (game.id, updated.json()["version"] + 1)
     assert candidate["declarative_ui"] == original.declarative_ui
     assert candidate["server_code"] == change["server_code"]
     # A second edit with the same credential must not hide this audit.
@@ -605,5 +611,23 @@ def test_logic_edit_queues_merged_candidate_but_metadata_does_not(api):
     submission_id = response.json()["submission_id"]
     assert api.client.post(base + "/status", json={"secret": SECRET, "submission_id": submission_id}).json()["state"] == "passed"
     assert api.client.post(base + "/status", json={"secret": "wrong-secret", "submission_id": submission_id}).json() == {"state": "missing"}
-    assert api.client.patch(patch_path, json=second_change).status_code == 422
+    assert api.client.patch(patch_path, json=second_change).status_code == 200
     assert api.client.patch(patch_path, json=change).status_code == 200
+
+
+def test_creating_game_does_not_queue_or_require_browser_chaos(api):
+    from game_platform import game_browser_audit as browser
+
+    # Even an explicitly enabled optional audit API cannot gate publication.
+    api.client.app.state.browser_audit_enabled = True
+    submission_id, _ = run_full_flow(api, SECRET, BODY)
+    status = api.client.get('/game-test/status', params={
+        'secret': SECRET, 'submission_id': submission_id,
+    })
+    assert status.status_code == 200, status.text
+    assert status.json()['complete'] is True
+    assert 'browser_audit' not in status.json()['steps']
+    store = api.client.app.state.platform._store
+    assert store.raw_get(browser.audit_ref(store, submission_id)) is None
+    published = api.client.post('/games/declarative', json=BODY)
+    assert published.status_code == 201, published.text

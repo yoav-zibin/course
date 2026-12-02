@@ -134,12 +134,9 @@ def browser_report(candidate, *, vm=False):
         return {"inputs_hash": candidate["inputs_hash"], "seed": SEED, "runs": runs, "replays": replays}
 
 
-def smoke_candidate():
-    from game_platform.agent_import import GameImport
-
-    body = GameImport.model_validate_json((REPO / "examples/agent-game.json").read_text())
+def development_candidate(body):
     return {"inputs_hash": "0" * 64, "game": {
-        "id": "submission-smoke", "version": 1, "name": body.name, "description": body.description,
+        "id": "development-candidate", "version": 1, "name": body.name, "description": body.description,
         "renderer_type": "declarative", "code": body.client_code, "declarative_ui": body.declarative_ui,
         "server_code": body.server_code, "game_schemas": body.game_schemas(),
         "game_logic_rules": body.rules, "game_ui_rules": body.ui_instructions,
@@ -150,14 +147,35 @@ def smoke_candidate():
     }}
 
 
+def smoke_candidate():
+    from game_platform.agent_import import GameImport
+
+    return development_candidate(GameImport.model_validate_json((REPO / "examples/agent-game.json").read_text()))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["queue", "run", "smoke", "vm-candidate"])
+    parser.add_argument("mode", choices=["queue", "run", "smoke", "vm-candidate", "candidate"])
+    parser.add_argument("--game-package", type=Path)
+    parser.add_argument("--output", type=Path, default=Path('test-results/development-chaos.json'))
     parser.add_argument("--shards", type=int, choices=(1, 4), default=1)
     parser.add_argument("--shard", type=int, choices=range(4), default=0)
     args = parser.parse_args()
     if args.shard >= args.shards:
         parser.error("shard index must be less than the shard count")
+    if args.mode == 'candidate':
+        if args.game_package is None:
+            parser.error('candidate requires --game-package')
+        from game_platform.agent_import import GameImport
+
+        body = GameImport.model_validate_json(args.game_package.read_text())
+        report = browser_report(development_candidate(body))
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, ensure_ascii=False), encoding='utf-8')
+        print(f'Checked {len(report["runs"])} device/roster combinations; report: {args.output}')
+        if any(run['failed'] for run in report['runs']):
+            raise SystemExit(1)
+        return
     if args.mode == "vm-candidate":
         candidate = json.loads(sys.stdin.buffer.read(2_000_001))
         report = json.dumps(browser_report(candidate, vm=True), ensure_ascii=False)

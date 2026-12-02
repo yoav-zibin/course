@@ -56,6 +56,34 @@ game, follow the partial-update instructions below.
 6. Submit the complete tested package to `POST /games/declarative`. Keep its
    submission secret private and save the returned game ID for future updates.
 
+Before submitting a new game or a gameplay edit, we recommend running the
+Playwright chaos audit against the complete candidate package. It exercises
+random browser interactions on desktop and mobile for every supported player
+count and saves reproducible failure replays. This is a development recommendation;
+the create, edit and recorded-test APIs do not enqueue it or require its verdict.
+
+On a development machine or an isolated CI runner with the Python requirements
+installed, prepare the browser tooling and run:
+
+```sh
+npm ci
+npm --prefix frontends/portal ci
+npm run build:portal
+npx playwright install --with-deps chromium
+PYTHONPATH=.. python audit/submission-browser.py candidate --game-package /path/to/game.json
+```
+
+Use the complete merged package for an edit. The command creates a disposable
+local game, writes `test-results/development-chaos.json` with seeds and failure
+replays, and exits unsuccessfully if an issue is found. It does not publish the
+candidate or save its submission credential in the report. Inspect the replay,
+fix the issue, and rerun before submitting. Keep these browser runs off the
+shared production VM.
+
+The separately scheduled weekly Codex audit runs the published catalog on GitHub
+runners, investigates failures, and validates repairs. See
+[the weekly audit procedure](audit/weekly-chaos-codex.md).
+
 Update an existing game only through `PATCH /games/{game_id}`, including its
 submission secret or the configured master password in
 `game_addition_request_id_and_secret`. Send only the content fields that should

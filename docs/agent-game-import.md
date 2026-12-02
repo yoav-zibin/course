@@ -399,25 +399,20 @@ For a batch, assign one game per agent only when delegation is explicitly
 requested. Keep credentials out of agent prompts and payload artifacts. Track
 successes and failures individually; do not silently substitute duplicate games.
 
-## Browser audit before publication
+## Recommended browser chaos audit
 
-BuildPlay queues a browser audit when you record a new game at
-`POST /game-test/submissions`. For a presentation edit, record the full merged
-payload there and include the target `game_id`. For a rules, schema, or
-player-count edit, you can send the same partial PATCH payload to
-`POST /game-test/browser-audit/edits/{game_id}` to merge and queue it without
-recording presentation playthroughs.
+Before submitting a new game or a gameplay edit, run the optional Playwright
+chaos audit against its complete candidate package on a development machine or
+an isolated CI runner. Follow the setup and command in
+[the game development guidelines](../GAME_DEVELOPMENT_GUIDE.md).
 
-Poll `POST /game-test/browser-audit/status` with the credential and the returned
-`submission_id`. The candidate-specific `GET /game-test/status` also includes
-the browser result for that candidate’s recorded gameplay.
+The audit checks desktop and mobile interactions for all supported player counts
+and saves seeded failure replays. Review and repair any findings before submitting.
+Game creation, edits and `POST /game-test/submissions` do not queue chaos jobs,
+and `GET /game-test/status` reports the required recorded gameplay checks without
+waiting for a chaos verdict. The ordinary logic, schema, translation and recorded
+presentation checks described above still apply.
 
-Production queues audits for an isolated VM worker. Editing requests return
-HTTP 202 while the worker tests desktop and mobile emulation for every
-supported roster. Two candidate slots run independently with a shared resource
-cap. Drafts for the same existing game use at most one VM slot. The GitHub
-workflow can audit available jobs as a fallback.
-`PATCH /games/{game_id}` publishes only after the exact candidate passes the
-required checks. The authenticated result includes the seed and failure
-replays. Re-record the candidate after fixing an issue. Text and catalog
-metadata edits retain their usual validation.
+The weekly Codex audit separately tests all published games on GitHub runners
+and investigates and verifies repairs. It does not run browser tests on the
+production API VM.

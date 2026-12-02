@@ -524,13 +524,9 @@ def make_router(platform_dependency):
                                            body.game_addition_request_id_and_secret)
         if existing is not None:
             raise HTTPException(409, f'This secret already belongs to a game; use PATCH /games/{existing.id}')
-        from game_platform import game_browser_audit, game_traces
+        from game_platform import game_traces
         try:
-            submission_id = None
-            if request.app.state.browser_audit_enabled:
-                submission_id = await run_in_threadpool(
-                    game_browser_audit.assert_passed, platform, body, game_id=None, version=1)
-            await run_in_threadpool(game_traces.assert_complete, platform, body, submission_id=submission_id)
+            await run_in_threadpool(game_traces.assert_complete, platform, body)
         except InvalidRequestError as exc:
             raise HTTPException(422, str(exc)) from exc
         package = await run_in_threadpool(verify_submission, body)
@@ -586,18 +582,14 @@ def make_router(platform_dependency):
                       'application/json': {'schema': _request_schema(GameUpdate)}}}})
     async def update_game(request: Request, game_id: str, platform=Depends(platform_dependency),
                           slot=Depends(validation_slot)):
-        from game_platform import game_browser_audit, game_traces
+        from game_platform import game_traces
 
         body, changed, target = await edit_candidate(request, platform, game_id)
         try:
             if not changed:
                 return GameOut.of(target)
-            submission_id = None
-            if request.app.state.browser_audit_enabled and changed & BROWSER_AUDIT_FIELDS:
-                submission_id = await run_in_threadpool(
-                    game_browser_audit.assert_passed, platform, body, game_id=game_id, version=target.version + 1)
             if changed & PRESENTATION_FIELDS:
-                await run_in_threadpool(game_traces.assert_complete, platform, body, submission_id=submission_id)
+                await run_in_threadpool(game_traces.assert_complete, platform, body)
             # Search aliases are fully validated by GameUpdate and do not modify
             # any previously verified artifacts.
             verified = None

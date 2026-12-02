@@ -119,9 +119,6 @@ jobs:
       - run: node --test tests/web/*.test.cjs
         if: matrix.shard == 1
       - run: npx playwright install --with-deps --only-shell chromium
-      - name: Exercise the submission browser audit worker with a disposable candidate
-        if: matrix.shard == 1
-        run: PYTHONPATH=.. python audit/submission-browser.py smoke
       - name: Check web cold time to first draw
         if: matrix.shard == 1
         env:
@@ -193,8 +190,6 @@ jobs:
             "sudo bash /opt/game-platform/game_platform/deploy/install-account-deletion-timer.sh"
           ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
             "sudo bash /opt/game-platform/game_platform/deploy/install-invite-code-timer.sh"
-          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
-            "sudo bash /opt/game-platform/game_platform/deploy/install-browser-audit-worker.sh"
       - name: Verify deployed service health
         if: steps.revision.outputs.current == 'true'
         env:

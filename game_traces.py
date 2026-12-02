@@ -1122,24 +1122,14 @@ def make_router(platform_dependency):
         # artifacts and all the code checks) before anything is recorded.
         from game_platform.agent_import import game_edit_target, verify_submission
 
-        browser_version = None
-        runtime_schemas = None
-        if request.app.state.browser_audit_enabled:
-            browser_version = 1
-            if body.game_id:
-                target = game_edit_target(request, platform, body.game_id, payload.secret)
-                browser_version = target.version + 1
-                if (body.server_code == target.server_code and body.game_rules() == target.rules
-                        and body.unit_tests == (target.import_package or {}).get("unit_tests")):
-                    runtime_schemas = target.game_schemas
+        if body.game_id:
+            game_edit_target(request, platform, body.game_id, payload.secret)
         verify_submission(body)
         row = record_submission(
             store,
             secret=payload.secret,
             game_name=payload.game_name,
             body_dict=body.model_dump(),
-            browser_version=browser_version,
-            runtime_schemas=runtime_schemas,
         )
         return {
             "submission_id": row["id"],
@@ -1445,13 +1435,6 @@ def make_router(platform_dependency):
                     "complete": False}
         body = stored_body(store, row, secret)
         steps, gaps = evaluate(store, secret, body, submission_id=row["id"])
-        if request.app.state.browser_audit_enabled:
-            from game_platform.game_browser_audit import evidence
-            browser = evidence(store, row, game_id=body.game_id)
-            steps["browser_audit"] = browser
-            if browser["state"] != "passed":
-                gaps.append(f'The browser audit is {browser["state"]}')
-            steps["complete"] = not gaps
         return {
             "submission": {
                 "id": row["id"],
