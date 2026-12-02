@@ -13,6 +13,14 @@ The board marks legal cards and piles, shows whose turn it is, and keeps the
 previous action visible. BuildPlay uses the two-player draw-at-end variant
 described by [Pagat](https://www.pagat.com/layout/kingscorners.html).
 
+For Ouk Chatrang v8, apply `ouk-chatrang-v7.patch` to the authoring package
+pinned at v7. Extract the server and UI code and the UI instructions as text.
+Encode the boards, motion, piece types, strings, viewport, unit tests, seven
+authored translations and public-state flag as sorted, two-space UTF-8 JSON.
+The patch marks legal moves and check, keeps the previous move visible,
+and shows honour counts and the reason a match ended. The published opening
+jumps, promotion rank and automatic honour rules are retained.
+
 The [match outcome catalog](match-outcomes.json) records the pinned source and
 terminal result rule for each candidate. `tools/update_game_outcomes.py`
 generates the server-code edit, verifies its version, and submits it through
@@ -71,7 +79,7 @@ match winner.
 | Chaturaji | 4 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
 | Dara | 4, 7 | `a3d6d097-216d-4c8e-aa8c-16cc3d8c2d10` |
 | Parcheesi | 4, 8 | `cfc7c8bd-ce8f-4399-a6ab-f51237f438d0` |
-| Ouk Chatrang | 4 | `c867fdb8-3f5c-449d-a438-708e82a99613` |
+| Ouk Chatrang | 4, 7 | `c867fdb8-3f5c-449d-a438-708e82a99613` |
 | Jungle | 6, 8 | `b2fd2252-182a-4946-b61f-e687acb2b825` |
 | Janggi | 4 | `544109aa-ca2e-4ee3-b057-8d6165708992` |
 | Shatar | 4 | `a80478f8-b0be-4a4a-96aa-fbb5a3427c4c` |
