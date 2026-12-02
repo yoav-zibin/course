@@ -125,7 +125,7 @@ match winner.
 | Chaturaji | 6, 8 | `afd0bcc9-a810-4347-a7b3-6e6bb73e38e4` |
 | Junqi | 5 | `f39c5a1c-99cd-4e45-abf0-2c396dd18972` |
 | Senet | 6 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
-| Crownfields | 3 | `3aa17272-bb44-48a2-8396-f59b3fe66304` |
+| Crownfields | 3, 4 | `3aa17272-bb44-48a2-8396-f59b3fe66304` |
 | Crazy Eights | 4 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
 | Dots and Boxes | 6 | `ee37f000-e93c-4454-ae5b-32bc0d215ab0` |
 | Dots (Kropki) | 5, 6 | `9dc613de-a407-4699-9500-6bc1c1c88554` |
