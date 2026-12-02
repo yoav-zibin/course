@@ -128,6 +128,7 @@ match winner.
 | Crownfields | 3 | `3aa17272-bb44-48a2-8396-f59b3fe66304` |
 | Crazy Eights | 4 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
 | Dots and Boxes | 6 | `ee37f000-e93c-4454-ae5b-32bc0d215ab0` |
+| Dots (Kropki) | 5 | `9dc613de-a407-4699-9500-6bc1c1c88554` |
 | Aggravation | 6 | `51ac3ade-c79d-4e17-a57e-1d087c50453f` |
 | Chickenfoot | 5 | `bd04e481-919c-4a25-8f17-81921e5d5fbf` |
 | Chickenfoot | 6 | `bd04e481-919c-4a25-8f17-81921e5d5fbf` |
@@ -172,6 +173,13 @@ For the Dots and Boxes and Blackjack results patches, extract
 `declarative_ui.strings` to `strings.json` and the authored translations
 to `translations.json`. Sort object keys for these two files and omit the
 synthesized English translation.
+For Dots v5, extract the server and UI JavaScript, rules and UI instructions as
+plain text. Serialize boards, piece types, strings, viewport, the existing
+unit-test examples and seven authored translations as sorted JSON. The repair
+publishes as v6. [Zagram's rules](https://zagram.org/info/kropki-rules.en.html)
+and [variants](https://zagram.org/info/kropki-variants.en.html) describe point
+placement and encirclement scoring. BuildPlay uses an empty 7×7 grid for 2–4
+players, permanent blocking, and no early stop.
 For Uno v8, sort JSON object keys, omit the synthesized English translation,
 and extract the UI instructions as plain text.
 For the other patches, extract the matching fields for the files listed in the diff.
