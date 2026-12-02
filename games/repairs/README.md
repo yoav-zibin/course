@@ -157,6 +157,7 @@ match winner.
 | Court Piece | 5, 6 | `2fe3cc92-540f-4096-92c4-ced7877f4d35` |
 | Texas 42 | 5 | `7b3a7298-e909-4dde-af22-6a57551ab9b9` |
 | Love Letter | 6 | `ba21b9ca-1a64-4805-978c-4c39aa9467a5` |
+| Clue Master Detective | 6 | `440d928a-1ea4-4725-b791-3a3fb2f8c0b2` |
 
 To reproduce a repair, export the base package and write
 `declarative_ui.ui_code` to `ui.js`. For Senet, also write `server_code` to
@@ -173,6 +174,14 @@ For Uno v8, sort JSON object keys, omit the synthesized English translation,
 and extract the UI instructions as plain text.
 For the other patches, extract the matching fields for the files listed in the diff.
 Serialize JSON with two-space indentation and unescaped Unicode.
+For Clue Master Detective v6, use the published v5 authoring package as the base.
+Export the server and UI code, rules and UI instructions as plain text, and
+serialize the named presentation fields, tutorial, existing examples and schemas,
+and the seven authored translations as sorted JSON with two-space indentation.
+The [Winning Moves rulebook](https://winning-moves.com/images/ClueMD_Rules_2022A.pdf)
+establishes deduction from the cards in the Case File. The BuildPlay variant uses
+one action per turn, adjacent-room movement, and an automatic private reveal
+from the first matching player. Its round limit and elimination win are retained.
 For the Go, Snakes and Ladders, and Cee-lo patches, sort JSON object keys.
 For Snakes and Ladders v6, omit synthesized English from the translations and
 extract the rules and UI instructions as plain text.
