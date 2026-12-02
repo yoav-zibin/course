@@ -150,27 +150,28 @@ function ltPayouts(ctx, winners) {
 // Draw step at the end of a turn (official rules, including the Dragon tile
 // for games of three or more).
 function ltDraw(s, active, ctx) {
-  var n = s.hands.length, alive = ltAlive(s);
+  var n = s.hands.length;
   if (n === 2) {
     if (s.markers[active].out === null && s.pile.length && s.hands[active].length < 3) s.hands[active].push(s.pile.pop());
     return;
   }
   var needs = function (seat) { return s.markers[seat].out === null && s.hands[seat].length < 3; };
-  if (!alive.length) return;
-  if (!s.pile.length) {
-    if (s.dragon === null && needs(active)) s.dragon = active;
-    return;
-  }
   var start = s.dragon !== null ? s.dragon : active;
-  for (var guard = 0; guard < 64 && s.pile.length; guard++) {
+  // A player who takes the last tile has drawn successfully. Give the
+  // Dragon to the next player who actually needs to draw, even mid-round.
+  while (true) {
     var any = false;
-    for (var k = 0; k < n && s.pile.length; k++) {
+    for (var k = 0; k < n; k++) {
       var seat = (start + k) % n;
       if (!needs(seat)) continue;
+      if (!s.pile.length) {
+        s.dragon = seat;
+        return;
+      }
       s.hands[seat].push(s.pile.pop()); any = true;
       if (s.dragon === seat) s.dragon = null;
     }
-    if (!any) break;
+    if (!any) return;
   }
 }
 // The next player clockwise who is still on the board and holds a tile.

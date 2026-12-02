@@ -14,6 +14,7 @@ match winner.
 | Balut | 6 | `42bd63dd-baad-43b8-a354-c6d9b5d2e0be` |
 | Through the Desert | 6 | `84575973-a2e7-480b-8087-d6e6cb6b4979` |
 | Tsuro | 5, 6 | `1a9ff178-2195-48ef-9b43-b14197d37abd` |
+| Lantern Trails | 3 | `eb74d08e-b6a0-4986-8301-5dbad509378d` |
 | Senet | 4 | `5292ce7b-b39c-4a1c-a652-473a1e5a5881` |
 | Sittuyin | 4 | `05029c9d-c266-426e-b96c-b6dac311d90c` |
 | Uno | 5 | `b167b753-0bde-4ce8-960b-063b658bcce4` |
@@ -205,6 +206,9 @@ plain text. Export the named presentation fields, unit tests and seven authored
 translations as sorted, two-space-indented UTF-8 JSON.
 For Tsuro v6, extract the UI JavaScript, instructions, and named presentation
 fields and translations in the same format.
+For Lantern Trails v3, export the server and UI JavaScript, plain-text UI
+instructions, the named presentation fields, unit tests and seven authored
+translations in the same format. The full source is [Lantern Trails](../declarative/lanterntrails.json).
 For Tantrix v6, extract server and UI JavaScript, UI instructions as plain text,
 and the named presentation fields, unit tests, and seven authored translations
 as sorted JSON.

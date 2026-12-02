@@ -7,6 +7,7 @@
 // Shift+R), watch the glowing route preview on the board, then tap the
 // glowing square (or drag the tile there, or press "Place tile").
 var CELL = 90;
+var BOARD_TOP = 170;
 var PLAYER_KEYS = ['amber', 'jade', 'rose', 'sky', 'violet', 'lime', 'coral', 'pearl'];
 var PLAYER_HEX = ['#ffb347', '#3fd6a0', '#ff6f91', '#5cc8ff', '#b18cff', '#c6f432', '#ff8a5c', '#efe9dc'];
 var COLUMNS = 'ABCDEF';
@@ -31,6 +32,13 @@ function lanternXY(pos) {
   // area (that would widen the page on a phone).
   if (onPerimeter(sq, p)) { x += OUTWARD[p][0] * 6; y += OUTWARD[p][1] * 6; }
   return {x: x, y: y};
+}
+function channelMidpoint(square, entry, exit) {
+  var start = POINT_XY[entry], end = POINT_XY[exit];
+  var d = (entry >> 1) === (exit >> 1) ? 22 : 34;
+  // Midpoint of the same cubic curve drawn in the tile artwork.
+  return {x: square % 6 * CELL + (start[0] + end[0]) / 2 - 0.375 * d * (OUTWARD[entry][0] + OUTWARD[exit][0]),
+          y: Math.floor(square / 6) * CELL + (start[1] + end[1]) / 2 - 0.375 * d * (OUTWARD[entry][1] + OUTWARD[exit][1])};
 }
 // A channel's picture: one of eight shape classes, turned k quarter turns
 // (the builder draws only the classes; pieces rotate them into place).
@@ -78,6 +86,13 @@ function gatesOfSquare(sq) {
   for (var g = 0; g < 48; g++) if (Math.floor(ltGatePos(g) / 8) === sq) out.push(g);
   return out;
 }
+function gateFree(view, gate) {
+  return view.gates.indexOf(gate) === -1;
+}
+function firstPlacement(options, seat) {
+  return options.all.find(function (o) { return o.result.markers[seat].out === null; }) ||
+    options.all.find(function (o) { return o.legal; });
+}
 
 var gameUI = {
   reduce: function (message, local) {
@@ -97,11 +112,17 @@ var gameUI = {
     var key = view.phase + ':' + view.turn_no + ':' + view.cur + ':' + (view.hand || []).join(',');
     // Keep the chosen tile and its turn for this exact position, even across
     // a refresh message where the host briefly reports no acting seat.
-    local = local && local.key === key ? local : {key: key, square: null, sel: 0, turns: {}};
+    local = local && local.key === key ? local : {key: key, square: null, sel: null, turns: {}};
     var result = {}, hand = view.hand || [];
     var newLocal = function (patch) { local = Object.assign({}, local, patch); };
     var options = acting && view.phase === 'play' ? optionsFor(view, view.cur) : null;
-    var selTile = hand.length ? hand[Math.min(local.sel, hand.length - 1)] : null;
+    if (options && local.sel === null && hand.length) {
+      var first = firstPlacement(options, view.cur);
+      var turns = {};
+      turns[first.tile] = first.rotation * 90;
+      newLocal({sel: hand.indexOf(first.tile), turns: turns});
+    }
+    var selTile = local.sel === null ? null : hand[local.sel];
     var turnsOf = function (tile) { return local.turns[tile] || 0; };
     var quarter = function (deg) { return ((Math.round(deg / 90) % 4) + 4) % 4; };
     var chosen = function () {
@@ -120,18 +141,23 @@ var gameUI = {
     if (event && acting) {
       var match, id = event.type === 'drop' ? event.target_id : event.id;
       if (view.phase === 'start') {
-        if (event.type === 'tap' && (match = /^edge-(\d+)$/.exec(event.id))) newLocal({square: Number(match[1])});
-        else if (event.type === 'tap' && (match = /^gate-(\d+)$/.exec(event.id))) result.make_move = {gate: Number(match[1])};
+        if (event.type === 'tap' && (match = /^edge-(\d+)$/.exec(event.id))) {
+          var square = Number(match[1]);
+          if (gatesOfSquare(square).some(function (g) { return gateFree(view, g); })) newLocal({square: square});
+        } else if (event.type === 'tap' && local.square !== null && (match = /^gate-(\d+)$/.exec(event.id))) {
+          var gate = Number(match[1]);
+          if (gatesOfSquare(local.square).indexOf(gate) !== -1 && gateFree(view, gate)) result.make_move = {gate: gate};
+        }
       } else if (view.phase === 'play') {
-        var heldTile = event.type === 'drop' || event.type === 'rotate' ? /^hand-(\d+)$/.exec(event.id || event.piece_id || '') : null;
-        if (heldTile) newLocal({sel: Math.max(0, hand.indexOf(Number(heldTile[1])))});
-        selTile = hand.length ? hand[Math.min(local.sel, hand.length - 1)] : null;
-        if (event.type === 'tap' && (match = /^hand-(\d+)$/.exec(event.id))) newLocal({sel: Math.max(0, hand.indexOf(Number(match[1])))});
-        else if (event.type === 'rotate' && heldTile) turnTile(Number(heldTile[1]), event.delta > 0 ? 90 : -90);
-        else if ((event.type === 'tap' || event.type === 'drop') && (id === 'rot-cw' || id === 'rot-ccw') && selTile !== null) turnTile(selTile, id === 'rot-cw' ? 90 : -90);
-        else if ((event.type === 'tap' || event.type === 'drop') && (id === 'place' || id === 'place-button')) place();
+        match = /^hand-(\d+)$/.exec(event.id || event.piece_id || '');
+        var heldTile = match ? Number(match[1]) : null;
+        if (event.type === 'tap' && hand.indexOf(heldTile) !== -1) newLocal({sel: hand.indexOf(heldTile)});
+        else if (event.type === 'rotate' && hand.indexOf(heldTile) !== -1) turnTile(heldTile, event.delta > 0 ? 90 : -90);
+        else if (event.type === 'tap' && (id === 'rot-cw' || id === 'rot-ccw') && selTile !== null) turnTile(selTile, id === 'rot-cw' ? 90 : -90);
+        else if (event.type === 'tap' && (id === 'place' || id === 'place-button')) place();
+        else if (event.type === 'drop' && id === 'place' && heldTile === selTile) place();
       }
-      selTile = hand.length ? hand[Math.min(local.sel, hand.length - 1)] : null;
+      selTile = local.sel === null ? null : hand[local.sel];
     }
     var pieces = [], targets = [], labels = [], controls = [];
     // Frame, river slabs and gate marks are one big picture.
@@ -158,12 +184,9 @@ var gameUI = {
     var winners = view.winners || [];
     view.markers.forEach(function (mk, seat) {
       if (!mk) return;
-      var steps = 1;
-      if (view.last && view.last.kind === 'tile') view.last.moved.forEach(function (mv) { if (mv.seat === seat) steps = mv.steps.length; });
       var piece = {id: 'lantern-' + seat, type: 'lantern', board: 'board', position: lanternXY(mk.at), asset: 'lantern_' + PLAYER_KEYS[seat],
                    z: mk.out ? 3 : 4, actions: [], opacity: mk.out ? 0.5 : 1,
-                   aria_label: fill(mk.out ? S.lantern_out : S.lantern_at, {name: name(seat), square: squareName(Math.floor(mk.at / 8))}),
-                   animation: {kind: 'move', key: 'mv-' + view.turn_no + '-' + seat, duration_ms: Math.min(2600, 380 + 320 * steps)}};
+                   aria_label: fill(mk.out ? S.lantern_out : S.lantern_at, {name: name(seat), square: squareName(Math.floor(mk.at / 8))})};
       if (mk.out) piece.text = '✕';
       pieces.push(piece);
       if (winners.indexOf(seat) >= 0) {
@@ -176,25 +199,25 @@ var gameUI = {
     // Roster: one lantern per player with tiles in hand and the Dragon.
     for (var seat = 0; seat < n; seat++) {
       var x = 40 + seat * 70, mk = view.markers[seat], outNow = mk && mk.out;
-      pieces.push({id: 'roster-' + seat, type: 'badge', board: 'hud', position: {x: x, y: 92}, asset: 'lantern_' + PLAYER_KEYS[seat],
+      pieces.push({id: 'roster-' + seat, type: 'badge', board: 'hud', position: {x: x, y: 110}, asset: 'lantern_' + PLAYER_KEYS[seat],
                    z: 1, actions: [], opacity: outNow ? 0.35 : 1,
                    aria_label: fill(outNow ? S.roster_out : S.roster, {name: name(seat), count: view.hand_counts[seat]}) + (view.dragon === seat ? ' · ' + S.dragon : '')});
       labels.push({id: 'count-' + seat, text: outNow ? '✕' : String(view.hand_counts[seat]) + (view.dragon === seat ? '🐉' : ''),
-                   x: x + 38, y: 82, font_size: 17, color: PLAYER_HEX[seat]});
-      if (view.cur === seat && !over) pieces.push({id: 'roster-ring', type: 'ring', board: 'hud', position: {x: x, y: 92}, z: 2, actions: [], aria_label: fill(S.turn_of, {name: name(seat)})});
+                   x: x + 26, y: 100, font_size: 17, color: PLAYER_HEX[seat]});
+      if (view.cur === seat && !over) pieces.push({id: 'roster-ring', type: 'ring', board: 'hud', position: {x: x, y: 110}, z: 2, actions: [], aria_label: fill(S.turn_of, {name: name(seat)})});
     }
     var hint = '';
     if (acting && view.phase === 'start') {
       for (var sq = 0; sq < 36; sq++) {
         var row = Math.floor(sq / 6), col = sq % 6;
         if (row > 0 && row < 5 && col > 0 && col < 5) continue;
-        var free = gatesOfSquare(sq).filter(function (g) { var pos = ltGatePos(g); return !view.markers.some(function (mk2) { return mk2 && mk2.at === pos; }); });
-        if (!free.length) continue;
+        var free = gatesOfSquare(sq).some(function (g) { return gateFree(view, g); });
+        if (!free) continue;
         targets.push({id: 'edge-' + sq, board: 'board', position: {cell: String(sq)}, asset: local.square === sq ? 'pick_on' : 'pick',
                       aria_label: fill(S.start_square, {square: squareName(sq)})});
       }
       if (local.square !== null) {
-        var gates = gatesOfSquare(local.square).filter(function (g) { var pos = ltGatePos(g); return !view.markers.some(function (mk3) { return mk3 && mk3.at === pos; }); });
+        var gates = gatesOfSquare(local.square).filter(function (g) { return gateFree(view, g); });
         // Pickers sit on the empty middle of the board (big enough to tap on
         // a phone), each showing which side of the square its gate is on.
         var spacing = 124, x0 = 270 - (gates.length - 1) * spacing / 2;
@@ -207,39 +230,41 @@ var gameUI = {
           pieces.push({id: 'ghost-gate-' + g, type: 'lantern', board: 'board', position: lanternXY(ltGatePos(g)), asset: 'lantern_' + PLAYER_KEYS[view.cur],
                        opacity: 0.6, z: 4, actions: [], text: String(i + 1), aria_label: fill(S.gate_label, {square: squareName(local.square), side: S['side_' + p]})});
           // Above the picker, not on it (text on top would swallow the tap).
-          labels.push({id: 'gate-num-' + i, text: String(i + 1), x: 30 + at.x - 6, y: 150 + at.y - 80, font_size: 18, color: '#fff1c4'});
+          labels.push({id: 'gate-num-' + i, text: String(i + 1), x: 30 + at.x - 6, y: BOARD_TOP + at.y - 80, font_size: 22, color: '#fff1c4'});
         });
-        hint = S.hint_gate;
+        hint = fill(S.hint_gate, {square: squareName(local.square)});
       } else hint = S.hint_square;
     }
     // The tray: tiles in hand (only the viewer's own).
     var tileXs = [178, 300, 422];
-    {
-      hand.forEach(function (tile, i) {
-        var mine = acting && view.phase === 'play', selected = mine && tile === selTile;
-        var piece = {id: 'hand-' + tile, type: 'hand_tile', board: 'tray', position: {x: tileXs[i], y: 77}, asset: 'tile_' + tile,
-                     rotation: turnsOf(tile), z: 2, selected: selected, actions: mine ? ['tap', 'rotate', 'move'] : [],
-                     aria_label: fill(S.hand_tile, {n: i + 1})};
-        if (mine) piece.move_targets = ['place', 'rot-cw', 'rot-ccw'];
-        pieces.push(piece);
-      });
-    }
-    if (options && selTile !== null) {
-      var o = chosen(), sqr = options.square, me = view.cur;
+    var o = chosen();
+    hand.forEach(function (tile, i) {
+      var mine = acting && view.phase === 'play', selected = mine && tile === selTile;
+      var piece = {id: 'hand-' + tile, type: 'hand_tile', board: 'tray', position: {x: tileXs[i], y: 77}, asset: 'tile_' + tile,
+                   rotation: turnsOf(tile), z: 2, selected: selected, actions: mine ? ['tap', 'rotate'] : [],
+                   aria_label: fill(S.hand_tile, {n: i + 1})};
+      if (selected && o.legal) {
+        piece.actions.push('move');
+        piece.move_targets = ['place'];
+      }
+      pieces.push(piece);
+    });
+    if (o) {
+      var sqr = options.square, me = view.cur;
       var ghost = {id: 'ghost', type: 'tile', board: 'board', position: squareCenter(sqr), asset: 'tile_' + o.tile,
                    rotation: turnsOf(o.tile), z: 3, opacity: o.ok ? 0.92 : 0.6, actions: [], aria_label: fill(S.ghost, {square: squareName(sqr)})};
       pieces.push(ghost);
       // Route preview: the selected tile's effect on my lantern.
-      var mine2 = o.result.markers[me], route = trailOf(o.result.board, view.markers[me].at, mine2.out === 'edge' ? mine2.at : mine2.at);
+      var mine2 = o.result.markers[me], route = trailOf(o.result.board, view.markers[me].at, mine2.at);
       route.forEach(function (seg, i) {
         // A fresh id per shape, so a re-turned tile redraws its route instead
         // of spinning the old one.
         var shape2 = pairShape(seg[1], seg[2]);
         pieces.push({id: 'route-' + i + '-' + seg[0] + '-' + seg[1] + seg[2], type: 'trail', board: 'board', position: squareCenter(seg[0]),
-                     asset: 'route_ok_' + shape2.key, rotation: shape2.rotation, z: 3.5, opacity: o.ok ? 1 : 0.4, actions: []});
+                     asset: 'route_ok_' + shape2.key, rotation: shape2.rotation, z: 3.5, opacity: mine2.out ? 0.58 : 1, actions: []});
       });
-      // A route off the edge: faded route and a red cross on the tile.
-      if (!o.ok) pieces.push({id: 'ghost-x', type: 'tile', board: 'board', position: squareCenter(sqr), asset: 'place_frame', text: '✕', z: 3.6, actions: [], aria_label: S.hint_bad});
+      // Mark any preview that eliminates the acting lantern, even if legal.
+      if (mine2.out) pieces.push({id: 'ghost-x', type: 'danger', board: 'board', position: squareCenter(sqr), text: '✕', z: 3.6, actions: []});
       var knocked = [];
       o.result.markers.forEach(function (mk4, s4) { if (s4 !== me && mk4 && mk4.out && !view.markers[s4].out) knocked.push(colorName(s4)); });
       if (!o.ok) hint = options.forced ? S.hint_forced : S.hint_bad;
@@ -255,24 +280,43 @@ var gameUI = {
     if (over) {
       status = winners.length === 1 ? fill(S.wins, {name: name(winners[0])})
         : fill(S.tie, {names: winners.map(function (w) { return colorName(w); }).join(' & ')});
-      hint = S.hint_over;
+      if (winners.length > 1) hint = view.markers.every(function (marker) { return marker.out; }) ? S.tie_eliminated : S.tie_survivors;
     } else if (view.phase === 'start') status = acting ? fill(S.start_turn, {name: name(view.cur)}) : fill(S.waiting_gate, {name: name(view.cur)});
     else status = acting ? fill(S.play_turn, {name: name(view.cur)}) : fill(S.waiting, {name: name(view.cur)});
-    if (!acting && !over && view.phase === 'play' && hand.length) hint = S.hint_wait;
+    if (!acting && !over && view.me >= 0 && view.markers[view.me] && view.markers[view.me].out) hint = S.you_out;
     labels.push({id: 'status', text: status, x: 16, y: 8, font_size: 21, color: over && winners.length === 1 ? PLAYER_HEX[winners[0]] : '#f6efe0'});
-    if (hint) labels.push({id: 'hint', text: hint, x: 16, y: 38, font_size: 15, color: hint === S.hint_bad || hint === S.hint_forced || hint === S.hint_collide ? '#ff8a8a' : '#ffd98a'});
-    labels.push({id: 'pile', text: fill(S.pile, {count: view.pile}), x: 16, y: 850, font_size: 13, color: '#9fb7c9'});
-    // A destination must exist in this scene (the place square is offered
-    // only for a legal turn of the tile).
-    var offered = {};
-    targets.forEach(function (t) { offered[t.id] = true; });
-    pieces.forEach(function (p) {
-      if (p.move_targets) p.move_targets = p.move_targets.filter(function (id) { return offered[id]; });
-    });
+    if (hint) labels.push({id: 'hint', text: hint, x: 16, y: 36, font_size: 18, color: o && o.result.markers[view.cur].out ? '#ff9ea9' : '#ffd98a'});
+    if (view.last) {
+      var last = view.last;
+      var lastSquare = last.kind === 'gate' ? Math.floor(ltGatePos(last.gate) / 8) : last.square;
+      var summary = fill(last.kind === 'gate' ? S.last_gate : S.last_tile, {name: colorName(last.seat), square: squareName(lastSquare)});
+      if (last.kind === 'tile') {
+        var out = last.moved.filter(function (move) { return view.markers[move.seat].out; })
+          .map(function (move) { return colorName(move.seat); });
+        if (out.length) summary = fill(S.last_out, {names: out.join(', ')});
+      }
+      labels.push({id: 'last', text: summary, x: 16, y: 61, font_size: 16, color: '#b9d0e0'});
+    }
+    labels.push({id: 'pile', text: fill(S.pile, {count: view.pile}), x: 16, y: 869, font_size: 15, color: '#9fb7c9'});
     result.scene = {pieces: pieces, targets: targets, labels: labels, controls: controls, paths: []};
     // Keep the placed choice until the new position arrives (the key then
     // changes), so the board does not flash another tile while the move is sent.
     result.local_state = local;
     return result;
+  },
+  getLastMoveAnimations: function (view) {
+    if (!view.last || view.last.kind !== 'tile') return [];
+    return view.last.moved.filter(function (move) { return move.steps.length > 1; }).map(function (move) {
+      var points = [lanternXY(move.steps[0])];
+      for (var i = 1; i < move.steps.length; i++) {
+        var previous = move.steps[i - 1], square = Math.floor(previous / 8), tile = view.board[square];
+        var entry = previous % 8, exit = LT_TURNED[tile[0]][tile[1]][entry];
+        points.push(channelMidpoint(square, entry, exit), lanternXY(move.steps[i]));
+      }
+      var stride = Math.max(1, Math.ceil((points.length - 1) / 63));
+      var path = points.filter(function (_, i) { return i % stride === 0 || i === points.length - 1; });
+      return {piece_id: 'lantern-' + move.seat, duration_ms: Math.min(2400, 700 + 180 * (move.steps.length - 1)),
+              path: path.map(function (position) { return {board: 'board', position: position}; })};
+    });
   }
 };
