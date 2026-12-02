@@ -80,6 +80,7 @@ for(const {game,players} of cases)test(`${game.name} [${game.id}@${game.version}
   const actions:Action[]=[];
   const issues:Issue[]=[];
   const pending:Promise<void>[]=[];
+  const startupFailures=new Set<string>();
   let offeredMoveCount=0,savedMoveCount=0,practiceSeed:number|undefined,matchStatus:string|undefined;
   let initialBoard=false;
   function issue(kind:string,detail:string){
@@ -109,7 +110,11 @@ for(const {game,players} of cases)test(`${game.name} [${game.id}@${game.version}
     }
   });
   page.on('response',response=>{
-    const path=new URL(response.url()).pathname;
+    const url=new URL(response.url());
+    const path=url.pathname;
+    if(!initialBoard&&url.origin===origin&&response.status()>=500){
+      startupFailures.add(response.request().method()+' /'+path.split('/')[1]+' returned HTTP '+response.status());
+    }
     if(response.request().method()!=='POST'||path!=='/matches/single-player-sync')return;
     if(response.ok()){
       const {match}=response.request().postDataJSON();
@@ -195,6 +200,7 @@ for(const {game,players} of cases)test(`${game.name} [${game.id}@${game.version}
     if(!issues.length)await page.waitForTimeout(400);
   }catch(error){
     issue(initialBoard?'interaction':'startup',String(error));
+    if(!initialBoard)for(const failure of startupFailures)issue('startup-request',failure);
   }finally{
     for(const detail of await page.getByRole('alert').allTextContents().catch(()=>[])){
       if(detail.trim())issue('alert',detail.trim());

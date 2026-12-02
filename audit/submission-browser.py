@@ -85,6 +85,7 @@ def browser_report(candidate, *, vm=False):
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         runs = []
         replays = []
+        offline_startups = 0
         raw = json.loads(report.read_text())
         for suite in raw["suites"]:
             for result in test_runs(suite):
@@ -92,6 +93,11 @@ def browser_report(candidate, *, vm=False):
                 replay = json.loads(base64.b64decode(attachment["body"]) if "body" in attachment
                                     else Path(attachment["path"]).read_bytes())
                 failed = bool(replay["issues"])
+                if (not replay["initialBoard"] and
+                        any(issue["kind"] == "startup" for issue in replay["issues"]) and
+                        any(issue["kind"] == "alert" and issue["detail"].startswith("Offline")
+                            for issue in replay["issues"])):
+                    offline_startups += 1
                 if replay["seed"] != SEED or result["status"] != ("failed" if failed else "passed"):
                     status = result["status"]
                     if status == "timedOut":
@@ -106,6 +112,8 @@ def browser_report(candidate, *, vm=False):
         expected = {(project, count) for project in ("chromium", "mobile") for count in game["allowed_player_counts"]}
         if len(runs) != len(expected) or {(r["project"], r["players"]) for r in runs} != expected:
             raise IncompleteBrowserRun("the report is missing a roster or device")
+        if offline_startups == len(runs):
+            raise IncompleteBrowserRun("every Playwright run went offline before starting the board")
         return {"inputs_hash": candidate["inputs_hash"], "seed": SEED, "runs": runs, "replays": replays}
 
 
