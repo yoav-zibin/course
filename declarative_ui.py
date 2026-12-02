@@ -11,6 +11,7 @@ import asyncio
 import base64
 import binascii
 import json
+from functools import lru_cache
 from pathlib import Path
 
 import quickjs
@@ -32,6 +33,22 @@ EXAMPLE_IDS = (
     "hearts", "spades", "guess_who", "go_9", "go_13", "go_19",
 )
 EXAMPLE_DIRECTORY = Path(__file__).with_name("games") / "declarative"
+
+
+@lru_cache(maxsize=len(EXAMPLE_IDS))
+def _example_json(kind):
+    return (EXAMPLE_DIRECTORY / (kind + ".json")).read_bytes()
+
+
+@lru_cache(maxsize=1)
+def _example_index():
+    result = []
+    for kind in EXAMPLE_IDS:
+        body = json.loads(_example_json(kind))
+        result.append({"id": kind, "name": body["name"], "description": body["description"],
+                       "url": "/games/declarative/examples/" + kind})
+    return {"examples": result}
+
 _SPEC_VALIDATOR = Draft202012Validator(SCHEMA, registry=Registry())
 _RESPONSE_VALIDATOR = Draft202012Validator(
     {"$ref": "#/$defs/response", "$defs": SCHEMA["$defs"]}, registry=Registry()
@@ -547,6 +564,7 @@ async def _read_json(request):
 
 def make_router(caller_dependency):
     from fastapi import APIRouter, Depends, HTTPException, Request
+    from fastapi.responses import Response
     from starlette.concurrency import run_in_threadpool
     router = APIRouter()
 
@@ -556,18 +574,13 @@ def make_router(caller_dependency):
 
     @router.get("/games/declarative/examples")
     def examples(caller=Depends(caller_dependency)):
-        result = []
-        for kind in EXAMPLE_IDS:
-            body = json.loads((EXAMPLE_DIRECTORY / (kind + ".json")).read_text(encoding="utf-8"))
-            result.append({"id": kind, "name": body["name"], "description": body["description"],
-                           "url": "/games/declarative/examples/" + kind})
-        return {"examples": result}
+        return _example_index()
 
     @router.get("/games/declarative/examples/{kind}")
     def example(kind: str, caller=Depends(caller_dependency)):
         if kind not in EXAMPLE_IDS:
             raise HTTPException(404, "Unknown declarative example")
-        return json.loads((EXAMPLE_DIRECTORY / (kind + ".json")).read_text(encoding="utf-8"))
+        return Response(_example_json(kind), media_type="application/json")
 
     @router.post("/games/declarative/validate")
     async def validate(request: Request, caller=Depends(caller_dependency)):

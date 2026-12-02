@@ -2011,7 +2011,7 @@ class GamePlatform:
         self, game_id: str, *, caller_id: str | None = None
     ) -> list[Game]:
         """Retained HTML versions for migration, including a migrated game's history."""
-        with self._lock:
+        def read():
             current = self._get_game(game_id)
             if current.deleted or not current.published:
                 raise NotFoundError("game not found")
@@ -2023,6 +2023,7 @@ class GamePlatform:
             if not versions:
                 raise NotFoundError("legacy game not found")
             return versions
+        return self._plain_read(read)
 
     def get_game(
         self, game_id: str, *, caller_id: str | None = None, include_code: bool = True,
@@ -2039,10 +2040,7 @@ class GamePlatform:
                 raise NotFoundError("game not found")
             return game
 
-        if not include_code:
-            return self._plain_read(read)
-        with self._lock:
-            return read()
+        return self._plain_read(read)
 
     def get_game_version(
         self, game_id: str, version: int, *, caller_id: str | None = None,
@@ -2053,7 +2051,7 @@ class GamePlatform:
         use the ordinary read cache; the same visibility checks still apply."""
         reader = self._store.get_game_version
         if not include_code:
-            reader = getattr(self._store, "get_game_version_without_code", reader)
+            reader = getattr(self._store, "get_game_cover_metadata", reader)
 
         def read() -> Game:
             game = reader(game_id, version)
@@ -2068,10 +2066,7 @@ class GamePlatform:
                     raise NotFoundError("game version not found")
             return game
 
-        if not include_code:
-            return self._plain_read(read)
-        with self._lock:
-            return read()
+        return self._plain_read(read)
 
     def get_game_versions(
         self, refs: list[tuple[str, int]], *, caller_id: str | None = None
@@ -2256,6 +2251,10 @@ class GamePlatform:
         return TranslationBundle(locale=code, status=self._translation_status([entry.status for entry in entries.values()]), games=entries)
 
     def _bundle_published_games(self) -> list[Game]:
+        # QueryStore already refreshes the public catalog queries in the
+        # background and invalidates them on a local visibility change.
+        if getattr(self._store, "public_game_payload", None) is not None:
+            return self.list_games(include_code=False)
         now = time.monotonic()
         cached = self._bundle_games
         if cached is not None and now < cached[0]:

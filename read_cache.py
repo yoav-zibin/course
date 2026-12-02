@@ -84,16 +84,19 @@ class ReadCache:
         clock=time.monotonic,
         submit=None,
         copy_value=copy.deepcopy,
+        refresh_seconds_for_key=None,
     ):
         self._max_bytes = (
             default_max_bytes() if max_bytes is None else max_bytes
         )
         self._refresh_seconds = refresh_seconds
+        self._refresh_seconds_for_key = refresh_seconds_for_key
         self._clock = clock
         self._entries: OrderedDict = OrderedDict()
         self._total_bytes = 0
         self._lock = threading.Lock()
         self._inflight: set = set()
+        self._loading: dict = {}
         self._jobs: queue.Queue | None = None
         self._workers_started = False
         self._closed = False
@@ -116,13 +119,25 @@ class ReadCache:
                 value = entry.value
             else:
                 value = _MISSING
+                loading = self._loading.setdefault(key, set())
+                token = object()
+                loading.add(token)
         if job is not None:
             self._submit(job)
         if value is not _MISSING:
             return self._copy_value(value)
-        fresh = fetch()
-        self.put(key, fresh)
-        return fresh
+        try:
+            fresh = fetch()
+            size = estimate_size(fresh)
+            with self._lock:
+                if self._loading.get(key) is loading and key not in self._entries:
+                    self._put_locked(key, fresh, size)
+            return fresh
+        finally:
+            with self._lock:
+                loading.discard(token)
+                if not loading and self._loading.get(key) is loading:
+                    del self._loading[key]
 
     def get_or_fetch_many(self, keys, fetch_many):
         """{key: value} for every key in [keys]. [fetch_many] takes the keys
@@ -151,7 +166,7 @@ class ReadCache:
                     if key not in self._inflight:
                         self._inflight.add(key)
                         self._entries[key].refresh_after = (
-                            now + self._refresh_seconds
+                            now + self._interval(key)
                         )
                         due.append(key)
                         seen[key] = self._entries[key]
@@ -211,11 +226,12 @@ class ReadCache:
             _, evicted = self._entries.popitem(last=False)
             self._total_bytes -= evicted.size
         now = self._clock()
+        interval = self._interval(key)
         self._entries[key] = _Entry(
             self._copy_value(value),
             size,
-            now + self._refresh_seconds,
-            now + self._refresh_seconds,
+            now + interval,
+            now + interval,
         )
         self._total_bytes += size
 
@@ -224,14 +240,22 @@ class ReadCache:
         with self._lock:
             for key in [k for k in self._entries if predicate(k)]:
                 self._total_bytes -= self._entries.pop(key).size
+            for key in [k for k in self._loading if predicate(k)]:
+                del self._loading[key]
 
     def clear(self):
         """Evict everything; the next read of each key refetches."""
         with self._lock:
             self._entries.clear()
+            self._loading.clear()
             self._total_bytes = 0
 
     # -- internals ---------------------------------------------------------
+
+    def _interval(self, key):
+        if self._refresh_seconds_for_key is not None:
+            return self._refresh_seconds_for_key(key)
+        return self._refresh_seconds
 
     def _due_locked(self, key, entry, *, mark=True):
         """Whether [entry] should be refreshed now; marks it in flight.
@@ -246,7 +270,7 @@ class ReadCache:
             return False
         if mark:
             self._inflight.add(key)
-            entry.refresh_after = now + self._refresh_seconds
+            entry.refresh_after = now + self._interval(key)
         return True
 
     def _refresh(self, key, fetch, entry):

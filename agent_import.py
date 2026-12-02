@@ -634,9 +634,11 @@ def make_router(platform_dependency):
             preserve_secret=True, _expected_game=target)
         return GameOut.of(game)
 
+    public_schema = _request_schema(GameImport)
+
     @router.get('/games/schema')
     def schema():
-        return _request_schema(GameImport)
+        return public_schema
 
     return router
 

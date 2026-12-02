@@ -11,6 +11,7 @@ import secrets
 import threading
 import time
 from dataclasses import replace
+from functools import lru_cache
 from collections.abc import Awaitable, Callable, Sequence
 from http import HTTPStatus
 from pathlib import Path
@@ -1107,15 +1108,15 @@ def get_game_cover(
 ) -> Response:
     """The game's cover image (the first image of its import package), as SVG.
     Imported games always carry their cover in the package."""
-    from game_platform.game_artifacts import validate_cover
-
     game = platform.get_game_version(game_id, version, caller_id=caller_id, include_code=False)
     images = (game.import_package or {}).get("images") or []
     if not images:
         raise HTTPException(404, "No approved cover")
-    validate_cover(images[0])
-    svg = images[0]["svg"]
-    etag = '"' + hashlib.sha256(svg.encode()).hexdigest() + '"'
+    image = images[0]
+    if isinstance(image, dict) and isinstance(image.get("svg"), str) and isinstance(image.get("caption"), str):
+        svg, etag = _validated_cover(image["svg"], image["caption"])
+    else:
+        svg, etag = _encode_cover(image)
     headers = {
         "Content-Security-Policy": "default-src 'none'; sandbox", "X-Content-Type-Options": "nosniff",
         # Visibility may change, so public covers have a bounded lifetime rather
@@ -1127,6 +1128,20 @@ def get_game_cover(
     if _etag_matches(request.headers.get("if-none-match"), etag):
         return Response(status_code=HTTPStatus.NOT_MODIFIED, headers=headers)
     return Response(svg, media_type="image/svg+xml", headers=headers)
+
+
+@lru_cache(maxsize=256)
+def _validated_cover(svg: str, caption: str) -> tuple[bytes, str]:
+    """Validate and encode a cover once per exact image, after visibility checks."""
+    return _encode_cover({"svg": svg, "caption": caption})
+
+
+def _encode_cover(image) -> tuple[bytes, str]:
+    from game_platform.game_artifacts import validate_cover
+
+    validate_cover(image)
+    body = image["svg"].encode()
+    return body, '"' + hashlib.sha256(body).hexdigest() + '"'
 
 
 @router.delete("/games/{game_id}", status_code=HTTPStatus.NO_CONTENT)
@@ -1443,13 +1458,23 @@ def get_games_text(platform: Platform, locale: str) -> GamesTextOut:
     code = i18n.normalize_locale(locale)
     if code is None:
         raise NotFoundError(f"language not supported: {locale}")
-    status, games = platform.games_text(code)
-    return GamesTextOut(
-        locale=code,
-        direction=i18n.get_locale(code).direction,
-        status=status,  # type: ignore[arg-type]
-        games={game_id: GameTextOut(**text) for game_id, text in games.items()},
-    )
+    def render():
+        status, games = platform.games_text(code)
+        return GamesTextOut(
+            locale=code,
+            direction=i18n.get_locale(code).direction,
+            status=status,  # type: ignore[arg-type]
+            games={game_id: GameTextOut(**text) for game_id, text in games.items()},
+        )
+
+    return _public_game_payload(platform, ("i18n-games", code), render)
+
+
+def _public_game_payload(platform, key, render):
+    cache = getattr(platform._store, "public_game_payload", None)
+    if cache is not None and platform._bundle_games_ttl_seconds > 0:
+        return cache(key, render)
+    return render()
 
 
 def _etag_matches(header: str | None, etag: str) -> bool:
@@ -1477,6 +1502,16 @@ def get_bundle(request: Request, platform: Platform, locale: str) -> Response:
     code = i18n.normalize_locale(locale)
     if code is None:
         raise NotFoundError(f"language not supported: {locale}")
+    body, etag = _public_game_payload(
+        platform, ("i18n-bundle", code), lambda: _render_game_bundle(platform, code),
+    )
+    headers = {"ETag": etag, "Cache-Control": "no-cache"}
+    if _etag_matches(request.headers.get("if-none-match"), etag):
+        return Response(status_code=HTTPStatus.NOT_MODIFIED, headers=headers)
+    return Response(content=body, media_type="application/json", headers=headers)
+
+
+def _render_game_bundle(platform: GamePlatform, code: str) -> tuple[bytes, str]:
     catalog = CatalogOut(
         locale=code,
         direction=i18n.get_locale(code).direction,
@@ -1489,11 +1524,7 @@ def get_bundle(request: Request, platform: Platform, locale: str) -> Response:
         sort_keys=True,
         separators=(",", ":"),
     ).encode()
-    etag = '"' + hashlib.sha256(body).hexdigest()[:32] + '"'
-    headers = {"ETag": etag, "Cache-Control": "no-cache"}
-    if _etag_matches(request.headers.get("if-none-match"), etag):
-        return Response(status_code=HTTPStatus.NOT_MODIFIED, headers=headers)
-    return Response(content=body, media_type="application/json", headers=headers)
+    return body, '"' + hashlib.sha256(body).hexdigest()[:32] + '"'
 
 
 @i18n_router.get("/{locale}", response_model=CatalogOut)

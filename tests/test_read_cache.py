@@ -45,6 +45,38 @@ def test_miss_fetches_once_then_serves_from_cache():
     assert jobs == []
 
 
+def test_game_reads_keep_a_longer_refresh_window_than_other_reads():
+    from game_platform.query_store import _read_refresh_seconds
+
+    cache, clock, jobs = make_cache(refresh_seconds_for_key=_read_refresh_seconds)
+    version = ("doc", "prod_game_versions/version")
+    visibility = ("doc", "prod_games/current")
+    for key in (version, visibility):
+        cache.put(key, "old")
+    clock.now = 2
+    assert cache.get_or_fetch(version, lambda: "new") == "old"
+    assert not jobs
+    assert cache.get_or_fetch(visibility, lambda: "new") == "old"
+    assert len(jobs) == 1
+    drain(jobs)
+    clock.now = 181
+    assert cache.get_or_fetch(version, lambda: "new") == "old"
+    assert len(jobs) == 1
+    drain(jobs)
+    assert cache.get_or_fetch(version, lambda: "unexpected") == "new"
+
+
+def test_cold_fetch_cannot_restore_an_invalidated_payload():
+    cache, _, _ = make_cache()
+
+    def fetch():
+        cache.clear()
+        return "before deletion"
+
+    assert cache.get_or_fetch("bundle", fetch) == "before deletion"
+    assert cache.get_or_fetch("bundle", lambda: "after deletion") == "after deletion"
+
+
 def test_stale_hit_serves_old_value_and_refreshes_in_background():
     cache, clock, jobs = make_cache()
     source = [{"v": 1}]

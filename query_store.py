@@ -48,7 +48,7 @@ from game_platform.store import ANALYTICS_KINDS, analytics_query, analytics_row,
 from game_platform.observability import timed_external
 from game_platform.scaling_library import LibraryEntry
 from game_platform.paging import Page, decode_cursor, encode_cursor, page_size
-from game_platform.read_cache import ReadCache
+from game_platform.read_cache import REFRESH_SECONDS, ReadCache
 from game_platform.translation_bundle import TranslationMemory
 
 TYPES = {
@@ -109,6 +109,25 @@ logger = logging.getLogger(__name__)
 SCHEMA = 1
 LEGACY_LIMIT = 100
 GAME_CATALOG_REFRESH_SECONDS = 180
+
+
+def _read_refresh_seconds(cache_key):
+    kind = cache_key[0]
+    if kind == "doc":
+        parts = cache_key[1].split("/")
+        if parts[-2].endswith(("_game_versions", "_game_popularity")) or (
+            len(parts) >= 4 and parts[-2] == "body"
+            and parts[-4].endswith(("_games", "_game_versions"))
+        ):
+            return GAME_CATALOG_REFRESH_SECONDS
+        # Current game headers carry visibility. Keep their short refresh
+        # interval so changes from other writers are picked up promptly.
+    elif kind == "query" and cache_key[1] == "game_popularity":
+        return GAME_CATALOG_REFRESH_SECONDS
+    elif kind == "query" and cache_key[1] == "games":
+        if ("published", "==", True) in cache_key[2]:
+            return GAME_CATALOG_REFRESH_SECONDS
+    return REFRESH_SECONDS
 
 
 def _copy_game_metadata(value):
@@ -227,13 +246,17 @@ class QueryStore:
         # Non-transactional reads are served by this stale-while-revalidate
         # cache (see read_cache.py); transactional reads always go through
         # their Firestore transaction.
-        self._cache = ReadCache()
+        self._cache = ReadCache(refresh_seconds_for_key=_read_refresh_seconds)
+        self._public_game_payloads = ReadCache(
+            max_bytes=32 * 1024 * 1024, refresh_seconds=GAME_CATALOG_REFRESH_SECONDS,
+            copy_value=lambda value: value,
+        )
         # Cache decoding by complete source JSON, after the ordinary document
         # read has established freshness. Values are copied on every hit.
         # Including source JSON in the value accounts for its key's memory too.
         self._game_metadata_cache = ReadCache(
             max_bytes=256 * 1024 * 1024, refresh_seconds=float('inf'),
-            copy_value=_copy_game_metadata)
+            copy_value=lambda value: value)
         self._game_catalog_cache = ReadCache(
             max_bytes=128 * 1024 * 1024, refresh_seconds=GAME_CATALOG_REFRESH_SECONDS,
             copy_value=lambda value: value,
@@ -365,6 +388,7 @@ class QueryStore:
         end-to-end (the live demo's epoch invalidation)."""
         self._cache.clear()
         self._game_metadata_cache.clear()
+        self._public_game_payloads.clear()
         self._invalidate_game_catalog()
 
     def _invalidate_game_catalog(self):
@@ -391,15 +415,20 @@ class QueryStore:
         # Visibility removals patch only that game out of the warm catalog.
         # Keep every other game available, even while a refresh is in flight.
         game_header = kind == "games" and path.split("/")[-2] == self.namespace + "_games"
-        if game_header and (
+        visibility_removed = game_header and (
             data is None or data.get("tombstone") or data.get("deleted")
             or not data.get("published", False)
-        ):
+        )
+        if visibility_removed:
             self._remove_game_from_catalog(path.rsplit("/", 1)[-1])
+        if kind in ("games", "game_versions") and path.split("/")[-2] == "body":
+            return  # Body writes do not change list membership or cursors.
         if kind is None:
             self._cache.drop_where(lambda k: k[0] == "query")
         else:
             self._cache.drop_where(lambda k: k[0] == "query" and k[1] == kind)
+        if visibility_removed:
+            self._public_game_payloads.clear()
 
     def _kind_for_path(self, path):
         prefix = self.namespace + "_"
@@ -411,7 +440,12 @@ class QueryStore:
     def close(self):
         self._cache.close()
         self._game_metadata_cache.close()
+        self._public_game_payloads.close()
         self._game_catalog_cache.close()
+
+    def public_game_payload(self, key, fetch):
+        """Shared serialized game data whose result never depends on the caller."""
+        return self._public_game_payloads.get_or_fetch(key, fetch)
 
     def get_analytics(self, kind, identity):
         analytics_query(kind)
@@ -450,10 +484,14 @@ class QueryStore:
         return self.translation_memory.get(locale, source_hashes)
 
     def put_translations(self, translations):
-        self.translation_memory.put(list(translations))
+        translations = list(translations)
+        self.translation_memory.put(translations)
+        locales = {translation.locale for translation in translations}
+        self._public_game_payloads.drop_where(lambda k: k[1] in locales)
 
     def delete_translation(self, locale, source_hash):
         self.translation_memory.delete(locale, source_hash)
+        self._public_game_payloads.drop_where(lambda k: k[1] == locale)
 
     def record_game_match_start(self, game_id, player_count):
         """Adds one started match's player count to its durable popularity score.
@@ -890,9 +928,7 @@ class QueryStore:
         if data is None or data.get("tombstone"):
             return None
         if kind in ("games", "game_versions"):
-            raw = data['json']
-            _, record = self._game_metadata_cache.get_or_fetch(
-                (kind, raw), lambda: (raw, self._decode_game_metadata(kind, raw)))
+            record = _copy_game_metadata(self._cached_game_metadata(kind, data))[1]
         else:
             record = ADAPTERS[kind].validate_json(data["json"])
         if kind in ("games", "game_versions") and detail:
@@ -922,6 +958,11 @@ class QueryStore:
                                   last_move_player_index=data.get("last_move_player_index")),
             )
         return record
+
+    def _cached_game_metadata(self, kind, data):
+        raw = data["json"]
+        return self._game_metadata_cache.get_or_fetch(
+            (kind, raw), lambda: (raw, self._decode_game_metadata(kind, raw)))
 
     def _decode_game_metadata(self, kind, raw):
         record = ADAPTERS[kind].validate_json(raw)
@@ -1368,8 +1409,9 @@ class QueryStore:
                 self._query("token_ledger", [("schema_version", "==", 2)], limit=limit)]
 
     def has_game_membership(self, user_id, game_id, version):
+        uow = getattr(self._local, "uow", None)
         return bool(
-            self._query(
+            self._run_query(
                 "matches",
                 [
                     ("participants", "array_contains", user_id),
@@ -1377,6 +1419,8 @@ class QueryStore:
                     ("game_version", "==", version),
                 ],
                 limit=1,
+                after=None,
+                transaction=uow["tx"] if uow is not None else None,
             )
         )
 
@@ -1495,13 +1539,28 @@ class QueryStore:
 
     def _game_version(self, game_id, version, *, detail):
         game = self._get("game_versions", f"{game_id}@{version}", detail=detail)
+        return self._apply_current_game_visibility(game_id, game)
+
+    def _apply_current_game_visibility(self, game_id, game):
         # Only the current visibility flags are needed, even for a full version.
-        current = self._get("games", game_id, detail=False)
-        return (
-            replace(game, deleted=current.deleted, published=current.published)
-            if game and current
-            else game
-        )
+        header = self.raw_get(self.ref("games", game_id))
+        if not game or header is None or header.get("tombstone"):
+            return game
+        _, current = self._cached_game_metadata("games", header)
+        return replace(game, deleted=current.deleted, published=current.published)
+
+    def get_game_cover_metadata(self, game_id, version):
+        """Version visibility and just the first image, without copying the UI."""
+        data = self.raw_get(self.ref("game_versions", f"{game_id}@{version}"))
+        if data is None or data.get("tombstone"):
+            return None
+        _, game = self._cached_game_metadata("game_versions", data)
+        game = self._apply_current_game_visibility(game_id, game)
+        package = {"declarative_ui": {}} if game.is_declarative else {}
+        images = (game.import_package or {}).get("images")
+        if images:
+            package["images"] = [to_jsonable_python(images[0])]
+        return replace(game, import_package=package, game_schemas=None)
 
     def list_games(self, *, include_unpublished=False):
         filters = [("deleted", "==", False)]

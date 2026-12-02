@@ -164,3 +164,30 @@ def test_query_cover_reads_two_metadata_documents_and_reuses_the_read_cache():
             assert client.read_paths == []
     finally:
         store.close()
+
+
+def test_cached_cover_reuses_validated_svg_and_updates_at_the_same_url():
+    from game_platform.api import _validated_cover
+    from game_platform.game_artifacts import validate_cover
+
+    store = query_store()
+    api = Api(store=store)
+    try:
+        owner, game_id, url = create_cover(api)
+        _validated_cover.cache_clear()
+        with patch("game_platform.game_artifacts.validate_cover", wraps=validate_cover) as validate:
+            first = api.request("GET", url)
+            assert api.request("GET", url).content == first.content
+            assert validate.call_count == 1
+            game = store.get_game_version(game_id, 1)
+            new_svg = SVG.replace("blue", "red")
+            store.put_game_version(replace(game, import_package={**game.import_package,
+                "images": [{"caption": "Cover", "svg": new_svg}]}))
+            updated = api.request("GET", url)
+            assert updated.text == new_svg
+            assert updated.headers["etag"] != first.headers["etag"]
+            assert validate.call_count == 2
+        api.ok("POST", f"/games/{game_id}/unpublish", as_user=owner)
+        assert api.request("GET", url).status_code == 404
+    finally:
+        store.close()
