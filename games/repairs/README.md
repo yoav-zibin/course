@@ -146,6 +146,7 @@ match winner.
 | Machi Koro | 7, 8 | `6c4e11ef-4ada-4fd4-b611-41b4441b6242` |
 | Dominion: Intrigue | 3, 4 | `da81c5be-d96a-45f4-9d0c-565ea248db9b` |
 | Kismet | 6 | `75023fd2-244e-4386-bab7-ed69a743e660` |
+| Kismet | 8 | `75023fd2-244e-4386-bab7-ed69a743e660` |
 | Memory pairs | 4 | `5cb0e5e5-6583-404f-b5e4-a0c70d396873` |
 | Rummy 500 | 6, 7, 8 | `d340f1d1-31b3-4bde-b5f5-2d10c4a0591d` |
 | Old Maid | 3, 4 | `22c1e198-40dc-414f-b51c-054809ccad52` |
@@ -743,6 +744,19 @@ scoreless ties, rotating opener and first-to-three finish.
 [Netexl’s non-banking rules](https://www.netexl.com/howtoplay/cee-lo/) and
 [Nordic Dice Games’ variants](https://nordicdicegames.com/games/cee-lo)
 document the shared roll-off structure and common ranking and tie variants.
+
+For Kismet v8, export the pinned authoring package. Extract `server.js`,
+`ui.js` and `ui_instructions.txt` as text. Serialize assets, boards, piece
+types, strings, viewport, approved examples and schemas (`unit_tests.json`),
+the seven authored translations, and `all_state_public` as sorted, two-space
+UTF-8 JSON. Apply `kismet-v8.patch` to build v9. The shared scorecard shows
+the acting seat, all scores and bonuses, available points or scratches beside
+each category, and the latest scored entry. Tap dice to hold them and reroll
+only the free dice. Free matches report a winner or draw.
+[Endless Games' printed rules](https://games.hibish.com/kismet/kismet.pdf)
+document the colored dice, scoring sections and repeat-Kismet penalty.
+BuildPlay keeps first-seat starts, 2–4 seats, optional scratches, and the
+published scoring and repeat-Kismet conventions.
 
 For Generala v8, export the pinned authoring package. Extract `server.js`,
 `ui.js` and `ui_instructions.txt` as plain text. Serialize assets, boards,
