@@ -142,6 +142,39 @@ test('multiplayer creation is durable before POST and retries a lost acknowledge
   } finally {restore();}
 });
 
+test('a multiplayer lobby can persist its intent when the rules package only fits in memory',async()=>{
+  const saved=browserStorage(true);
+  const repository=new AccountRepository('https://local.test');
+  const bundled=JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json',import.meta.url),'utf8'));
+  const game={...bundled,id:'large-lobby-package',version:7,server_code:bundled.server_code+'\n/*'+'x'.repeat(120000)+'*/'};
+  const key=repository.key('visitor');
+  const set=(saved as any).setItem;
+  (saved as any).setItem=(item:string,value:string)=>{
+    if(item===key&&value.length>100000)throw new DOMException('Quota exceeded','QuotaExceededError');
+    set(item,value);
+  };
+  let posts=0;
+  const restore=mockedFetch(async(url,init)=>{
+    if(url.pathname===`/games/${game.id}`||url.pathname===`/games/${game.id}/versions/${game.version}`)return game;
+    if(url.pathname==='/matches'&&init.method==='POST'){
+      posts++;
+      const body=JSON.parse(init.body as string),data=await repository.read('visitor');
+      assert.equal(data.creations?.[body.client_match_id].requestId,body.client_match_id);
+      assert.equal(data.responses[`/games/${game.id}/versions/${game.version}`],undefined);
+      return {...data.responses[`/matches/${body.client_match_id}`],cloud_pending:false,invite_code:'abcd'};
+    }
+  });
+  try {
+    const store=new PortalStore(testRuntime());await store.bootstrap('https://local.test');
+    const lobby=await store.actions.createMatch({game_id:game.id});
+    await store.actions.refresh();
+    assert.equal(posts,1);
+    const persisted=await repository.read('visitor');
+    assert.deepEqual(persisted.creations,{});
+    assert.equal(persisted.responses[`/matches/${lobby.id}`].invite_code,'abcd');
+  }finally{restore();}
+});
+
 test('a failed initial local save prevents a multiplayer creation request',async()=>{
   const saved=browserStorage(true);let posts=0;const restore=mockedFetch((url,init)=>{if(url.pathname==='/matches'&&init.method==='POST')posts++;});
   try {

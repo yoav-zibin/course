@@ -1042,8 +1042,9 @@ export class PortalStore {
       status:'waiting_for_players',state:null,players:[{id:owner,user_id:owner,player_index:0,kind:'human',active:true,name:account.display_name}],
       turn_of_player_indices:null,move_count:0,created_at:new Date().toISOString(),cloud_pending:true,bet_per_player:options.bet_per_player || 0,token_pot:0};
     const body={...options,match_kind:'multiplayer',num_computer_opponents:0,client_match_id:id};
+    // Creating a lobby needs a durable intent, but its rules download is
+    // replaceable. Do not reinsert a package that only fit in the RAM cache.
     await this.repository.mutate(account.id,data=>{guard();data.creations ||= {};data.creations[id]={requestId:id,body};data.responses[`/matches/${id}`]=match;
-      data.responses[`/games/${game.id}/versions/${game.version}`]=this.exactPackage(game.id,game.version)||game;
       const listed=savedList<Match>(data.responses['/matches']);data.responses['/matches']=[match,...listed.filter(item=>item.id!==id)];data.selectedId=id;});
     guard();await this.reloadData();guard();this.patch({myMatches:unique([match,...this.state.myMatches])});await this.selectMatch(id,undefined,match);
     if(!this.localOnly&&isOnline())void this.sync().catch(()=>{});
