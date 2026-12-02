@@ -117,7 +117,7 @@ match winner.
 | Ship, Captain, and Crew | 5 | `4e0269b3-aab1-431d-b0da-cfd04c94a0f6` |
 | Connect Four | 7, 9 | `e299b14e-480d-44f3-8132-74282a46cebc` |
 | Perudo | 5, 8 | `bab54337-6139-4f65-9c98-19574479e187` |
-| Can't Stop | 7 | `429b0515-1cbe-4cd0-9519-e6a0242bec43` |
+| Can't Stop | 7, 9 | `429b0515-1cbe-4cd0-9519-e6a0242bec43` |
 | Go 9×9 | 1 | `2eae798e-0107-4bfb-b215-5e4568dd1162` |
 | Go 13×13 | 1 | `ffa5bba8-5996-48ca-87af-27d26919ef04` |
 | Snakes and Ladders | 5, 6 | `d01a55a5-c2d9-4f97-b727-efebdbe518f9` |
