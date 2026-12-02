@@ -138,7 +138,7 @@ match winner.
 | Memory pairs | 4 | `5cb0e5e5-6583-404f-b5e4-a0c70d396873` |
 | Rummy 500 | 6, 7, 8 | `d340f1d1-31b3-4bde-b5f5-2d10c4a0591d` |
 | Old Maid | 3, 4 | `22c1e198-40dc-414f-b51c-054809ccad52` |
-| Elder Sign | 6, 7 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
+| Elder Sign | 6, 7, 9 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
 | Joking Hazard | 5 | `6c3f56da-2fb8-4f5c-925b-8f71131d5454` |
 | Guess Who | 11 | `3edeeff4-d411-4ed6-b6f3-4f38ae235492` |
 | Crazy Eights | 5, 6, 7 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
@@ -407,6 +407,9 @@ repair publishes as v8. The BuildPlay variant uses original rooms, two to four
 investigators and a shared goal of eight signs before ten doom or 30 attempts.
 Fantasy Flight Games documents assigning dice, rerolling and adventure failure
 in the [revised rulebook](https://www.fantasyflightgames.com/ffg_content/Elder%20Sign/support/SL05_ES_Revised_Rulebook.pdf).
+Use the same export for v9. The v10 repair brings the v8 board and rules
+improvements to the v9 package with its custom dice artwork and localized
+room rewards and penalties.
 
 For Joking Hazard v5, export the pinned server and UI JavaScript and plain-text
 UI instructions. Serialize the viewport, boards, piece types, strings, and
