@@ -52,6 +52,7 @@ HIDDEN_FIXTURES.update({
     "binokel", "bura", "julepe", "mouche", "ninety_nine_trick", "ruff_and_honours", "tarocchi",
     "cucu", "fox_in_the_forest", "kille_varmland", "michigan", "poch",
     "yaniv", "tonk", "chinchon", "phom",
+    "balloon_cup", "dead_mans_draw", "hanamikoji", "sea_salt_and_paper",
     "elfer_raus", "speed", "spit",
     "cabo", "golf_face_up_columns", "schwimmen",
     "goita", "nain_jaune", "spellbinder", "the_little_orchard", "yahtzee",

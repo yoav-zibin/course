@@ -468,6 +468,52 @@ def _marked_items_event(ui, message, frame, move):
     return frame if frame.get("make_move") == move else None
 
 
+def _tactical_cards_event(ui, message, frame, move, available):
+    """Tap the physical card copies in order, including those on other pages."""
+    view = message["view"]
+    action = move.get("action")
+    final = "tactical_submit"
+    points = []
+    if "tile" in move or "exchange" in move:
+        hand = view["my_hand"].split(",")
+        cards = move.get("exchange", [move.get("card")])
+        if "tile" in move:
+            final = f"place_{move['tile']}_{move['side']}"
+    elif action in {"secret", "tradeoff", "gift", "competition"} and f"tactical_mode_{action}" in available:
+        hand = view["my_hand"]
+        points = [f"tactical_mode_{action}"]
+        cards = (sum(move["pairs"], []) if action == "competition" else
+                 move["cards"] if "cards" in move else [move["card"]])
+    elif action == "pair" and "hand" in view:
+        hand, cards = view["hand"], move["cards"]
+    elif action == "keep" and "drawn" in view:
+        hand, cards = view["drawn"], [view["drawn"][move["index"]]]
+        final = f"take_{move['pile']}"
+    else:
+        return None
+
+    indices = []
+    current_page = frame["local_state"]["page"]
+    for card in cards:
+        index = next((i for i, held in enumerate(hand) if held == card and i not in indices), None)
+        if index is None:
+            return None
+        indices.append(index)
+        page = index // 16
+        direction = "tactical_next" if page > current_page else "tactical_previous"
+        points.extend([direction] * abs(page - current_page))
+        points.append(f"tactical_hand_{index}")
+        current_page = page
+    points.append(final)
+    for identifier in points:
+        event = {"type": "tap", "id": identifier}
+        if event not in offered_events(frame["scene"]):
+            return None
+        frame = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                          frame.get("local_state"))
+    return frame if frame.get("make_move") == move else None
+
+
 def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     """Find real offered UI actions producing the chosen authoritative move.
 
@@ -476,6 +522,13 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     best-first search over distinct local states. Events whose IDs mention the
     move's values are tried first; the reducer must still emit the exact move.
     """
+    if isinstance(move, dict):
+        tactical = {item["id"] for group in ("targets", "controls") for item in frame["scene"].get(group, ())
+                    if item["id"].startswith(("tactical_hand_", "tactical_mode_"))}
+        if tactical:
+            result = _tactical_cards_event(ui, message, frame, move, tactical)
+            if result is not None:
+                return result
     if isinstance(move, dict) and any(target["id"].startswith("bluff_card_")
                                      for target in frame["scene"].get("targets", ())):
         result = _bluff_selection_event(ui, message, frame, move)
