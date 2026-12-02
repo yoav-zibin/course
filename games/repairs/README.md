@@ -91,6 +91,7 @@ match winner.
 | Zombie Dice | 5 | `1da3b140-022d-43d5-961f-3e44fd8dcd41` |
 | Star Wars: Destiny | 5, 7 | `035dea3e-2234-4b3d-b689-87d253075573` |
 | Fives and Threes | 4 | `7f433ce2-5af1-4d8a-b7b1-f447b3e8a872` |
+| Sniff | 5 | `caf68880-25a8-45b7-b109-19426ebec7b0` |
 | Metro | 3 | `661b2b16-acb2-4923-aaf8-abd3f58c558e` |
 | Metro | 5, 6, 7 | `661b2b16-acb2-4923-aaf8-abd3f58c558e` |
 | Karuba | 3 | `6c7f8716-06ca-42d2-9691-061e81fa14bd` |
