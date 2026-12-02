@@ -133,7 +133,7 @@ test('a free rematch starts with both players and the opponent can open it from 
 });
 
 test('opening a paid rematch request leaves the stake untouched until the opponent accepts',async({page,request},info)=>{
-  const wallet=(name:string)=>({id:`paid-${info.project.name}-${info.retry}-${name}`,password:'paid-match-test-wallet'});
+  const wallet=(name:string)=>({id:`paid-rematch-${info.project.name}-${info.retry}-${name}`,password:'paid-match-test-wallet'});
   const alice=wallet('alice'),bob=wallet('bob'),gameId=await createGame(request,uniqueName('Paid rematch'));
   const original=await request.post('/matches',{headers:headers(bob),data:{game_id:gameId,bet_per_player:1}});
   expect(original.ok(),await original.text()).toBeTruthy();
