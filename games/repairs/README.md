@@ -130,7 +130,7 @@ match winner.
 | Kismet | 6 | `75023fd2-244e-4386-bab7-ed69a743e660` |
 | Memory pairs | 4 | `5cb0e5e5-6583-404f-b5e4-a0c70d396873` |
 | Rummy 500 | 6, 7, 8 | `d340f1d1-31b3-4bde-b5f5-2d10c4a0591d` |
-| Old Maid | 3 | `22c1e198-40dc-414f-b51c-054809ccad52` |
+| Old Maid | 3, 4 | `22c1e198-40dc-414f-b51c-054809ccad52` |
 | Elder Sign | 6 | `b3d83492-de21-4487-8ce3-27e8d5bd66a2` |
 | Guess Who | 11 | `3edeeff4-d411-4ed6-b6f3-4f38ae235492` |
 | Crazy Eights | 5, 6, 7 | `af765df8-d2c2-4074-959d-dbd1a6f0c621` |
@@ -240,6 +240,9 @@ For v5, extract only the UI JavaScript. The current package is [Michigan](../dec
 For War, extract server and UI JavaScript, rules and UI instructions as plain text.
 Serialize the named presentation fields, tutorial, unit tests and seven authored
 translations as sorted JSON. The current package is [War](../declarative/card-table/war.json).
+For Old Maid v4, extract server and UI JavaScript and plain-text UI instructions.
+Serialize the named presentation fields, unit tests and seven authored
+translations as sorted JSON. The current package is [Old Maid](../declarative/card-table/old-maid.json).
 Normalize each source file to
 one final newline before applying the corresponding diff with
 `git apply --unidiff-zero`. Put the amended fields back into the package and

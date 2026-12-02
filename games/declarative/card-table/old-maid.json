@@ -15,13 +15,13 @@
     7,
     8
   ],
-  "server_code": "\"use strict\";\nfunction omShuffle(d,ctx){for(let i=d.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[d[i],d[j]]=[d[j],d[i]];}return d;}\nfunction omPairs(hand){const ranks=new Map();for(const c of hand){const r=c%13;if(!ranks.has(r))ranks.set(r,[]);ranks.get(r).push(c);}const keep=[];for(const cards of ranks.values()){while(cards.length>1){cards.pop();cards.pop();}keep.push(...cards);}return keep;}\nfunction omNext(s,from){for(let k=1;k<=s.hands.length;k++){const i=(from+k)%s.hands.length;if(s.hands[i].length)return i;}return -1;}\nfunction omEnd(s,ctx){s.done=true;const nonempty=s.hands.map((h,i)=>h.length?i:-1).filter(i=>i>=0);s.winner=s.eliminated.length?s.eliminated[0]:null;s.loser=nonempty[0]??null;s.turn=0;const humans=ctx.players.filter(p=>p.kind==='human'&&p.active!==false),pot=ctx.pot||0,out={};if(humans.length){const w=s.winner===null?null:ctx.players[s.winner];if(w&&w.kind==='human'&&w.active!==false)out[w.id]=pot;else humans.forEach((p,i)=>out[p.id]=Math.floor(pot/humans.length)+(i<pot%humans.length?1:0));}return {state:s,turn:null,payouts:out};}\nconst game={newMatch(ctx){const n=ctx.players.length,deck=omShuffle(Array.from({length:52},(_,i)=>i).filter(c=>c!==11),ctx),hands=Array.from({length:n},()=>[]);deck.forEach((c,i)=>hands[i%n].push(c));for(let i=0;i<n;i++)hands[i]=omPairs(hands[i]);const eliminated=hands.map((h,i)=>h.length? -1:i).filter(i=>i>=0);let turn=0;while(turn<n&&!hands[turn].length)turn++;return {state:{hands,turn,done:false,winner:null,loser:null,eliminated},turn:[ctx.players[turn].id]};},\n applyMove(s,pid,move,ctx){if(s.done)throw new InvalidMove('game over');const seat=ctx.players.findIndex(p=>p.id===pid);if(seat!==s.turn)throw new InvalidMove('not your turn');if(!move||!Number.isInteger(move.target)||!Number.isInteger(move.cardIndex))throw new InvalidMove('pick an opponent card');const n=s.hands.length,target=move.target;if(target<0||target>=n||target!==omNext(s,seat)||!s.hands[target].length)throw new InvalidMove('invalid opponent');if(move.cardIndex<0||move.cardIndex>=s.hands[target].length)throw new InvalidMove('invalid card');s={hands:s.hands.map(h=>h.slice()),turn:s.turn,done:s.done,winner:s.winner,loser:s.loser,eliminated:s.eliminated.slice()};const card=s.hands[target].splice(move.cardIndex,1)[0];s.hands[seat].push(card);s.hands[seat]=omPairs(s.hands[seat]);if(!s.hands[target].length&&!s.eliminated.includes(target))s.eliminated.push(target);if(!s.hands[seat].length&&!s.eliminated.includes(seat))s.eliminated.push(seat);const remaining=s.hands.filter(h=>h.length).length;if(remaining<=1)return omEnd(s,ctx);s.turn=omNext(s,seat);return {state:s,turn:[ctx.players[s.turn].id]};},\n computerMove(s,pid,ctx){const seat=ctx.players.findIndex(p=>p.id===pid),target=omNext(s,seat),count=s.hands[target].length;return {target,cardIndex:Math.floor(ctx.random()*count)};},randomMove(s,pid,ctx){const seat=ctx.players.findIndex(p=>p.id===pid),target=omNext(s,seat);return {target,cardIndex:Math.floor(ctx.random()*s.hands[target].length)};},\n viewFor(s,pid,ctx){const seat=ctx.players.findIndex(p=>p.id===pid),self=seat>=0?s.hands[seat]:[];return {hand:self.slice(),counts:s.hands.map(h=>h.length),opponents:s.hands.map((h,i)=>i!==seat&&h.length?{seat:i,count:h.length,selectable:s.turn===seat&&!s.done}:null).filter(Boolean),turn:s.turn,done:s.done,winner:s.winner,loser:s.loser,legalTargets:s.turn===seat&&!s.done?[omNext(s,seat)]:[]};}\n};\n",
+  "server_code": "\"use strict\";\n\nfunction shuffle(cards, ctx) {\n    for (let i = cards.length - 1; i > 0; i--) {\n        const j = Math.floor(ctx.random() * (i + 1));\n        [cards[i], cards[j]] = [cards[j], cards[i]];\n    }\n    return cards;\n}\n\nfunction discardPairs(cards) {\n    const ranks = new Map();\n    for (const card of cards) {\n        const rank = card % 13;\n        if (!ranks.has(rank)) ranks.set(rank, []);\n        ranks.get(rank).push(card);\n    }\n    return [...ranks.values()].filter(group => group.length % 2).map(group => group[0]);\n}\n\nfunction nextOccupied(hands, from) {\n    for (let step = 1; step < hands.length; step++) {\n        const seat = (from + step) % hands.length;\n        if (hands[seat].length) return seat;\n    }\n    return -1;\n}\n\nfunction finish(state, ctx) {\n    state.done = true;\n    state.winner = state.eliminated[0];\n    state.loser = state.hands.findIndex(hand => hand.length);\n    state.turn = 0;\n\n    // Keep the catalog's first-out token settlement. Every safe seat wins the game.\n    const humans = ctx.players.filter(player => player.kind === 'human' && player.active !== false);\n    const firstOut = ctx.players[state.winner];\n    const pot = ctx.pot || 0;\n    const payouts = {};\n    if (humans.includes(firstOut)) payouts[firstOut.id] = pot;\n    else humans.forEach((player, i) => {\n        payouts[player.id] = Math.floor(pot / humans.length) + (i < pot % humans.length ? 1 : 0);\n    });\n    const winner_ids = ctx.players.filter((_, i) => i !== state.loser).map(player => player.id);\n    return {state, turn: null, payouts, outcome: {kind: 'win', winner_ids}};\n}\n\nfunction drawRandom(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(player => player.id === playerId);\n    const target = nextOccupied(state.hands, seat);\n    return {target, cardIndex: Math.floor(ctx.random() * state.hands[target].length)};\n}\n\nconst game = {\n    newMatch(ctx) {\n        const count = ctx.players.length;\n        const deck = shuffle(Array.from({length: 52}, (_, card) => card).filter(card => card !== 11), ctx);\n        const dealt = Array.from({length: count}, () => []);\n        deck.forEach((card, i) => dealt[i % count].push(card));\n        const hands = dealt.map(discardPairs);\n        const eliminated = hands.flatMap((hand, seat) => hand.length ? [] : [seat]);\n        const turn = hands.findIndex(hand => hand.length);\n        const state = {hands, turn, done: false, winner: null, loser: null, eliminated};\n        if (eliminated.length === count - 1) return finish(state, ctx);\n        return {state, turn: [ctx.players[turn].id]};\n    },\n\n    applyMove(previous, playerId, move, ctx) {\n        if (previous.done) throw new InvalidMove('game over');\n        const seat = ctx.players.findIndex(player => player.id === playerId);\n        if (seat !== previous.turn) throw new InvalidMove('not your turn');\n        if (!move || !Number.isInteger(move.target) || !Number.isInteger(move.cardIndex)) {\n            throw new InvalidMove('pick an opponent card');\n        }\n        const {target, cardIndex} = move;\n        if (target < 0 || target !== nextOccupied(previous.hands, seat)) throw new InvalidMove('invalid opponent');\n        if (cardIndex < 0 || cardIndex >= previous.hands[target].length) throw new InvalidMove('invalid card');\n\n        const hands = previous.hands.map(hand => hand.slice());\n        const eliminated = previous.eliminated.slice();\n        const [card] = hands[target].splice(cardIndex, 1);\n        const pairIndex = hands[seat].findIndex(held => held % 13 === card % 13);\n        const paired = pairIndex >= 0;\n        if (paired) hands[seat].splice(pairIndex, 1);\n        else {\n            hands[seat].push(card);\n            // A former holder should not be able to locate their card by its new position.\n            shuffle(hands[seat], ctx);\n        }\n        if (!hands[target].length) eliminated.push(target);\n        if (!hands[seat].length) eliminated.push(seat);\n        const turn = nextOccupied(hands, seat);\n        const state = {...previous, hands, eliminated, turn, lastDraw: {seat, target, card, paired}};\n        const result = eliminated.length === hands.length - 1\n            ? finish(state, ctx)\n            : {state, turn: [ctx.players[turn].id]};\n        const rank = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'][card % 13];\n        const suit = ['♣', '♦', '♠', '♥'][Math.floor(card / 13)];\n        return {...result, local_turn_feedback: {kind: 'card_drawn', card: rank + suit}};\n    },\n\n    computerMove: drawRandom,\n    randomMove: drawRandom,\n\n    viewFor(state, playerId, ctx) {\n        const seat = ctx.players.findIndex(player => player.id === playerId);\n        const target = state.done ? -1 : nextOccupied(state.hands, state.turn);\n        const canDraw = seat === state.turn && target >= 0;\n        const view = {\n            hand: seat >= 0 ? state.hands[seat].slice() : [],\n            counts: state.hands.map(hand => hand.length),\n            opponents: state.hands.flatMap((hand, i) => i !== seat && hand.length\n                ? [{seat: i, count: hand.length, selectable: canDraw && i === target}] : []),\n            turn: state.turn, done: state.done, winner: state.winner, loser: state.loser,\n            legalTargets: canDraw ? [target] : [],\n        };\n        if (state.lastDraw) {\n            const {seat: actor, target: source, card, paired} = state.lastDraw;\n            view.lastDraw = {seat: actor, target: source, paired};\n            if (seat === actor) view.lastDraw.card = card;\n        }\n        if (state.done) view.finalCard = state.hands[state.loser][0];\n        return view;\n    },\n};\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 600,
-      "height": 850,
+      "width": 480,
+      "height": 490,
       "camera_enabled": true
     },
     "motion": {
@@ -35,56 +35,115 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 600,
-        "height": 850,
+        "width": 480,
+        "height": 490,
         "color": "#164b3d",
         "line_color": "#a58a55"
       }
     ],
     "piece_types": {
-      "card": {
-        "shape": "card",
-        "width": 78,
-        "height": 104,
-        "color": "#fff6df",
-        "text_color": "#202c42",
-        "border_color": "#d3ad62"
-      },
       "red-card": {
         "shape": "card",
-        "width": 78,
-        "height": 104,
+        "width": 57,
+        "height": 68,
         "color": "#fff6df",
         "text_color": "#b72f4c",
         "border_color": "#d3ad62"
       },
       "black-card": {
         "shape": "card",
-        "width": 78,
-        "height": 104,
+        "width": 57,
+        "height": 68,
         "color": "#fff6df",
         "text_color": "#202c42",
         "border_color": "#d3ad62"
       },
       "back": {
-        "shape": "card",
-        "width": 78,
-        "height": 104
+        "shape": "image",
+        "width": 57,
+        "height": 68,
+        "back_asset": "back"
+      },
+      "heading": {
+        "shape": "text",
+        "width": 466,
+        "height": 28,
+        "font_size": 23,
+        "text_color": "#fff0d0",
+        "action_outline": "none"
+      },
+      "status": {
+        "shape": "text",
+        "width": 470,
+        "height": 34,
+        "font_size": 27,
+        "text_color": "#fff0d0",
+        "action_outline": "none"
+      },
+      "detail": {
+        "shape": "text",
+        "width": 468,
+        "height": 26,
+        "font_size": 18,
+        "text_color": "#ffdc84",
+        "action_outline": "none"
+      },
+      "seat-label": {
+        "shape": "text",
+        "width": 116,
+        "height": 25,
+        "font_size": 16,
+        "text_color": "#e6efe7",
+        "action_outline": "none"
+      },
+      "seat-active": {
+        "shape": "text",
+        "width": 116,
+        "height": 25,
+        "font_size": 16,
+        "text_color": "#ffdc84",
+        "action_outline": "none"
       }
     },
-    "assets": {},
+    "assets": {
+      "back": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAxMTAiPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMDgiIHJ4PSI5IiBmaWxsPSIjMjQzZDY4IiBzdHJva2U9IiNlNGM0NzciIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI2OCIgaGVpZ2h0PSI5OCIgcng9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjFkNiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTEyIDU1IDQwIDE0IDY4IDU1IDQwIDk2WiIgZmlsbD0iI2I5NDY1YSIgc3Ryb2tlPSIjZmZmMWQ2IiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjU1IiByPSI2IiBmaWxsPSIjZjJjZjdiIi8+PC9zdmc+",
+        "media_type": "image/svg+xml",
+        "width": 80,
+        "height": 110,
+        "alt": "Decorative card back"
+      }
+    },
     "strings": {
       "title": "Old Maid",
       "server_message_1": "game over",
       "server_message_2": "not your turn",
       "server_message_3": "pick an opponent card",
       "server_message_4": "invalid opponent",
-      "server_message_5": "invalid card"
+      "server_message_5": "invalid card",
+      "seat": "Seat {number}",
+      "seat_count": "{name} · {count}",
+      "opening": "Starting pairs cleared",
+      "your_turn": "Your turn",
+      "turn": "Waiting for {name}",
+      "replay": "Replay",
+      "draw_from": "Pick a card from {name}",
+      "draw_card": "Card {number} from {name}",
+      "your_hand": "Your hand · {count}",
+      "you_paired": "You drew {card} and cleared a pair",
+      "you_drew": "You kept {card}",
+      "paired": "{name} cleared a pair",
+      "drew": "{name} kept the card",
+      "you_lose": "You hold the Old Maid",
+      "loser": "{name} holds the Old Maid",
+      "you_safe": "Your hand is empty. You’re safe.",
+      "others_safe": "Everyone else is safe",
+      "finished": "Round complete"
     },
-    "ui_code": "const GAME=\"old-maid\";\nconst TITLE=\"Old Maid\";\nfunction cardName(c){if(typeof c==='string'){const m=/^(10|[2-9]|A|J|Q|K)([CDSH])$/i.exec(c);if(!m)return c;return m[1].toUpperCase()+({C:'♣',D:'♦',S:'♠',H:'♥'}[m[2].toUpperCase()]||'');}if(c&&typeof c==='object'){const suit={C:'♣',D:'♦',S:'♠',H:'♥'}[c.s]||'♣';return ['?','A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.r]+suit;}const r=c%13+1;return ['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1]+['♣','♦','♠','♥'][Math.floor(c/13)];}\nfunction cardType(c){let suit;if(typeof c==='string'){const m=/([CDSH])$/i.exec(c);suit=m?m[1].toUpperCase():'C';}else if(c&&typeof c==='object')suit=String(c.s||'C').toUpperCase();else suit=['C','D','S','H'][Math.floor(Number(c)/13)]||'C';return suit==='D'||suit==='H'?'red-card':'black-card';}\nfunction centeredX(text,font,center=300){return Math.max(16,center-String(text).length*font*.27);}\nfunction shortName(name){return String(name||'Player').length>16?String(name).slice(0,15)+'…':String(name||'Player');}\nvar gameUI={reduce(message,localState){\nconst m=message.type==='ui_event'?(message.state_changed||{}):message,v=m.view||m.state||{},e=message.type==='ui_event'?(message.event||{}):{};\nconst active=m.status==='ongoing'&&!m.replay&&Number.isInteger(m.acting_for_player_index),seat=Number.isInteger(m.acting_for_player_index)?m.acting_for_player_index:(m.my_player_index||0);\nconst pieces=[],labels=[],controls=[],suits=['♣','♦','♠','♥'],names=(m.players||[]).map(p=>shortName(p.name||p.display_name));\nlet make_move, next={};\nconst label=(id,text,y,size=20,x=300,color='#dfede5')=>labels.push({id,text:String(text),x:centeredX(text,size,x),y,font_size:size,color});\nconst button=(id,text)=>controls.push({id,kind:'button',label:text});\nconst card=(id,c,x,y,ok=false,extra={})=>pieces.push({id,type:cardType(c),board:'table',position:{x,y},text:cardName(c),face:'front',actions:ok?['tap']:[],aria_label:(ok?'Play ':'')+cardName(c),animation:{kind:'move',key:id+'-'+String(c&&typeof c==='object'?JSON.stringify(c):c).replace(/[^A-Za-z0-9_.:-]/g,'_'),duration_ms:380},...extra});\nconst hand=(cards,legal,y=490)=>{\n cards.forEach((c,index)=>card('hand-'+c,c,300,y,active&&legal.includes(c),\n   {hand:{index,count:cards.length,columns:6,spacing:88,row_spacing:112}}));\n return Math.ceil(cards.length/6);\n};\nlabel('title',TITLE,24,30,300,'#fff1d6');\nlabel('turn',m.status==='over'?(GAME==='old-maid'?(names[v.loser]==='You'?'You hold the Old Maid':`${names[v.loser]||'Player'} holds the Old Maid`):Number.isInteger(v.winner)?(names[v.winner]==='You'?'You win':`${names[v.winner]||'Player'} wins`):'Round complete'):active?'Your turn':`Waiting for ${names[v.turnIdx??v.turn??v.cur??(m.turn_of_player_indices||[])[0]]||'player'}`,70);\nif(GAME==='crazy-eights'){\n const cards=v.hand||[],legal=v.playable||[];let pending=localState&&localState.moveCount===m.move_count?localState.pendingEight:null;\n if(!legal.includes(pending))pending=null;\n if(active&&e.type==='tap'){\n  if(e.id&&e.id.startsWith('hand-')){const c=Number(e.id.slice(5));if(legal.includes(c)){if(c%13+1===8)pending=c;else{make_move={card:c};pending=null;}}}\n  if(e.id==='cancel-suit')pending=null;\n  if(/^suit-[0-3]$/.test(e.id||'')&&pending!=null){make_move={card:pending,chosenSuit:Number(e.id.slice(5))};pending=null;}\n  if((e.id==='draw'||e.id==='stock')&&!legal.length)make_move='draw';\n }\n names.forEach((name,i)=>label('score-'+i,`${name} · ${(v.counts||[])[i]||0}`,110+Math.floor(i/3)*26,17,300+(i%3-(Math.min(3,names.length-Math.floor(i/3)*3)-1)/2)*190));\n pieces.push({id:'stock',type:'stock',count:v.deckCount||0,board:'table',position:{x:205,y:270},face:'back',actions:active&&!legal.length&&v.deckCount>0?['tap']:[],aria_label:'Draw a card'});\n card('hand-'+v.top,v.top,395,270,false,{animation:{kind:'move',key:'discard-'+v.top,duration_ms:440}});\n label('stock-label',`Draw · ${v.deckCount||0}`,343,18,205);label('discard-label','Discard',343,18,395);\n label('suit',`Match ${suits[v.suit??v.currentSuit??Math.floor(v.top/13)]||''} or rank · 8 is wild`,385,19,300,'#ffe28a');\n label('hand-label',`Your hand · ${cards.length} cards`,415,20);\n hand(cards,legal,505);label('hint',m.status==='over'?'Round complete · the winning hand is empty.':pending!=null?'Choose a suit below to play your 8.':'Tap a highlighted card to play.',690,19,300,'#ffe28a');\n if(active&&!legal.length)button('draw','Draw a card');\n if(pending!=null){for(let s=0;s<4;s++)button('suit-'+s,suits[s]+' '+['Clubs','Diamonds','Spades','Hearts'][s]);button('cancel-suit','Cancel suit choice');}\n next={moveCount:m.move_count,pendingEight:pending};\n}else if(GAME==='hearts'){\n const cards=v.hand||[],legal=v.legal||[],trick=(v.trick||[]).length?v.trick:(v.lastTrick||[]),low=Math.min(...(v.taken||[0])),leaders=(v.taken||[]).map((score,i)=>score===low?i:-1).filter(i=>i>=0);\n if(m.status==='over'&&leaders.length>1){const turn=labels.find(l=>l.id==='turn');turn.text=`Tie · ${low} points`;turn.x=centeredX(turn.text,turn.font_size);}\n names.forEach((name,i)=>label('score-'+i,`${name} · ${(v.taken||[])[i]||0} pts`,112+Math.floor(i/2)*28,18,155+(i%2)*290,m.status==='over'&&leaders.includes(i)?'#ffe28a':'#dfede5'));\n label('trick-label',`Trick ${Math.min(13,(v.trickNum||0)+1)} of 13`,185,20,300,'#ffe28a');\n const places=[[190,265],[410,265],[190,380],[410,380]];\n trick.forEach(t=>{const [x,y]=places[t.player%4];card('hand-'+t.card,t.card,x,y,false,{scale:.8});label('played-'+t.player,names[t.player]||'Player',y+48,16,x);});\n label('hand-label','Your hand · follow the suit led',460,20);hand(cards,legal,560);\n if(active&&e.type==='tap'&&legal.includes(e.id?.slice(5))&&e.id.startsWith('hand-'))make_move={card:e.id.slice(5)};\n label('hint',m.status==='over'?(leaders.length>1?`Shared lowest score · ${low} points`:`Winner · ${names[v.winner]||'—'}`):'One round · ♥ = 1 · Q♠ = 13 · lowest score wins',860,18,300,'#ffe28a');\n}else if(GAME==='michigan'){\n const cards=v.hand||[],legal=v.legal||[],rows=v.rows||[],symbols=['♣','♦','♥','♠'];\n label('objective','Build each suit outward from 7',110,20,300,'#ffe28a');for(let r=1;r<=13;r++)label('rank-'+r,['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1],137,14,82+(r-1)*38,'#9abcae');\n rows.forEach((row,s)=>{label('suit-'+s,symbols[s],163+s*72,24,35);for(let r=1;r<=13;r++){const x=82+(r-1)*38,y=180+s*72;if(row.low!==null&&r>=row.low&&r<=row.high)card('hand-'+(s*13+r-1),s*13+r-1,x,y,false,{scale:.43,text:['A','2','3','4','5','6','7','8','9','10','J','Q','K'][r-1]+symbols[s],type:s===1||s===2?'red-card':'black-card'});}});\n label('hand-label',`Your hand · ${cards.length} cards`,430,20);hand(cards,legal,520);for(const piece of pieces.filter(p=>p.id.startsWith('hand-'))){const c=Number(piece.id.slice(5)),s=Math.floor(c/13);piece.text=['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c%13]+symbols[s];piece.type=s===1||s===2?'red-card':'black-card';piece.aria_label=(piece.actions.length?'Play ':'')+piece.text;}\n label('hint',m.status==='over'?'Round complete · the sequences remain on the table.':'Tap a highlighted card to extend a sequence.',1065,18,300,'#ffe28a');\n if(active&&!legal.length)button('pass','Pass · no playable cards');\n if(active&&e.type==='tap'){const c=Number((e.id||'').slice(5));if(e.id?.startsWith('hand-')&&legal.includes(c))make_move={card:c};if(e.id==='pass'&&!legal.length)make_move={pass:true};}\n}else if(GAME==='casino-war'){\n label('round',`Hand ${v.round||1} of 10`,110,21);label('score',`You ${v.playerWins||0} · Dealer ${v.dealerWins||0} · Ties ${v.ties||0}`,150,20,300,'#ffe28a');\n label('you','You',220,22,170);label('dealer','Dealer',220,22,430);\n for(const [who,c,x] of [['player',v.playerCard,170],['dealer',v.dealerCard,430]]){\n if(c)card(who+'-card',c,x,330,false,{type:c.suit===1||c.suit===3?'red-card':'black-card',text:['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank-1]+suits[c.suit],aria_label:who+' '+['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank-1]+suits[c.suit],animation:{kind:'move',key:`${v.round}-${c.rank}-${c.suit}`,duration_ms:560}});\n else pieces.push({id:who+'-card',type:'back',board:'table',position:{x,y:330},face:'back',actions:[]});\n }\n const high=c=>c.rank===1?14:c.rank;\n const result=v.phase==='result'?(high(v.playerCard)>high(v.dealerCard)?'You win the hand':high(v.playerCard)<high(v.dealerCard)?'Dealer wins the hand':'Tie · no winner this hand'):v.phase==='over'?(v.winner==null?'Match tied':v.winner===0?'You win!':'Dealer wins!'):v.phase==='dealer'?'Your card is revealed. Flip the dealer.':'Higher card wins the hand.';\n label('result',result,455,23,300,'#ffe28a');\n if(active){if(v.phase==='deal')button('deal','Deal your card');if(v.phase==='dealer')button('dealer-flip','Reveal dealer');if(v.phase==='result')button('next','Next hand');\n if(e.type==='tap'){if(e.id==='deal'&&v.phase==='deal')make_move={kind:'deal'};if(e.id==='dealer-flip'&&v.phase==='dealer')make_move={kind:'flip'};if(e.id==='next'&&v.phase==='result')make_move={kind:'next'};}}\n}else if(GAME==='old-maid'){\n const cards=v.hand||[],opponents=v.opponents||[],cols=opponents.length===1?1:2,rows=Math.ceil(opponents.length/cols);\n opponents.forEach((opp,k)=>{const ok=active&&(v.legalTargets||[]).includes(opp.seat),cx=300,cy=310,gap=Math.min(50,460/Math.max(1,opp.count-1));\n label('opp-name-'+opp.seat,`${names[opp.seat]||'Player'} · ${opp.count}`,110+Math.floor(k/2)*28,18,cols===1?300:155+(k%2)*290,ok?'#ffe28a':'#dfede5');\n if(ok||(!active&&k===0))for(let j=0;j<opp.count;j++)pieces.push({id:`opp-${opp.seat}-${j}`,type:'back',board:'table',position:{x:cx+(j-(opp.count-1)/2)*gap,y:cy},scale:.8,face:'back',actions:ok?['tap']:[],aria_label:`Draw card ${j+1} from ${names[opp.seat]||'opponent'}`});\n if(ok&&e.type==='tap'&&e.id?.startsWith(`opp-${opp.seat}-`)){const i=Number(e.id.split('-')[2]);if(Number.isInteger(i)&&i>=0&&i<opp.count)make_move={target:opp.seat,cardIndex:i};}\n });\n const y=450;label('hand-label',`Your hand · ${cards.length} cards`,y-30,20);hand(cards,[],y+50);\n label('hint',m.status==='over'?'Round complete · pairs have been cleared.':'Draw one hidden card · matching pairs clear automatically.',y+Math.max(1,Math.ceil(cards.length/6))*112+38,18,300,'#ffe28a');\n}else if(GAME==='blackjack'){\n const hs=(v.hands||[])[seat]||[],hi=v.curP===seat&&Number.isInteger(v.curH)?Math.max(0,Math.min(v.curH,hs.length-1)):0,h=hs[hi]||hs[0]||{},cards=h.cards||[],dealer=v.dealer||[];\n const value=cs=>{let t=0,a=0;cs.forEach(c=>{t+=c.r===1?11:Math.min(c.r,10);if(c.r===1)a++;});while(t>21&&a-->0)t-=10;return t;};\n const leaders=(v.chips||[]).map((chips,i)=>chips===Math.max(...(v.chips||[0]))?i:-1).filter(i=>i>=0);\n const phase={setup:'Ready to play',betting:'Place your bet',play:active?'Hit or stand':'Waiting for the other hand',roundOver:'Round complete',gameOver:leaders.length>1?'Game over · tied chip totals':v.winners===seat?'Game over · You win':`Game over · ${names[v.winners]||'Winner'} wins`}[v.phase]||'';\n labels.splice(1,1);label('phase',phase,70,22);label('bank',`Round ${v.round||1} · Chips ${(v.chips||[])[seat]||0} · Bet ${h.bet||(v.pendingBets||{})[seat]||0}`,115,19,300,'#ffe28a');\n label('dealer-label',v.holeHidden?'Dealer · one card hidden':`Dealer · ${dealer.length?value(dealer):'—'}`,170,21);\n const dc=dealer.length+(v.holeHidden?1:0),step=Math.min(90,480/Math.max(1,dc-1));\n dealer.forEach((c,i)=>card('dealer-'+i,c,300+(i-(dc-1)/2)*step,265,false,{animation:{kind:'move',key:`${v.round}-${i}-${c.r}-${c.s}`,duration_ms:560}}));\n if(v.holeHidden)pieces.push({id:'dealer-1',type:'back',board:'table',position:{x:300+(dc-1)/2*step,y:265},face:'back',actions:[]});\n label('hand-label',`${names[seat]||'You'} · Hand ${hi+1} of ${Math.max(1,hs.length)}`,370,21);label('hand-value',cards.length?`Value ${value(cards)}${value(cards)>21?' · Bust':''}`:'Get as close to 21 as you can.',406,20,300,'#ffe28a');\n const ps=Math.min(90,480/Math.max(1,cards.length-1));cards.forEach((c,i)=>card(`player-${seat}-${hi}-${i}`,c,300+(i-(cards.length-1)/2)*ps,510));\n ((v.results||[])[seat]||'Dealer draws to 17').split(' | ').forEach((text,i)=>label('result-'+i,hs.length>1?`Hand ${i+1} · ${value((hs[i]||{}).cards||[])} · ${text}`:text,610+i*26,18,300,'#ffe28a'));\n if(v.phase==='play'&&hs.length>1)hs.forEach((other,i)=>label('split-hand-'+i,`Hand ${i+1} · ${value(other.cards||[])} · Bet ${other.bet} · ${i===hi?'Playing':other.done?'Done':'Waiting'}`,640+i*24,16));\n const available=[];if(active){if(v.phase==='setup')available.push(['start','Start game']);if(v.phase==='betting'){const chips=(v.chips||[])[seat]||0;if(chips>0)available.push(['bet',`Bet ${Math.min(10,chips)}`]);for(const amount of [25,50,100])if(chips>=amount)available.push(['bet-'+amount,`Bet ${amount}`]);}if(v.phase==='roundOver')available.push(['next','Next round']);if(v.phase==='play'){\n available.push(['hit','Hit'],['stand','Stand']);const afford=(v.chips||[])[seat]>=h.bet;\n if(cards.length===2&&afford)available.push(['double','Double']);if(cards.length===2&&afford&&cards[0].r===cards[1].r&&hs.length<4)available.push(['split','Split']);\n }}available.forEach(([id,text])=>button(id,text));if(e.type==='tap'&&available.some(([id])=>id===e.id))make_move=e.id==='bet'?{kind:'bet',amount:Math.min(10,(v.chips||[])[seat]||10)}:e.id.startsWith('bet-')?{kind:'bet',amount:Number(e.id.slice(4))}:{kind:e.id};\n}\nconst out={scene:{pieces,labels,controls,targets:[]},local_state:next};if(make_move!==undefined)out.make_move=make_move;return out;\n}};\n"
+    "ui_code": "const OLD_MAID_STRINGS = {\"title\": \"Old Maid\", \"server_message_1\": \"game over\", \"server_message_2\": \"not your turn\", \"server_message_3\": \"pick an opponent card\", \"server_message_4\": \"invalid opponent\", \"server_message_5\": \"invalid card\", \"seat\": \"Seat {number}\", \"seat_count\": \"{name} · {count}\", \"opening\": \"Starting pairs cleared\", \"your_turn\": \"Your turn\", \"turn\": \"Waiting for {name}\", \"replay\": \"Replay\", \"draw_from\": \"Pick a card from {name}\", \"draw_card\": \"Card {number} from {name}\", \"your_hand\": \"Your hand · {count}\", \"you_paired\": \"You drew {card} and cleared a pair\", \"you_drew\": \"You kept {card}\", \"paired\": \"{name} cleared a pair\", \"drew\": \"{name} kept the card\", \"you_lose\": \"You hold the Old Maid\", \"loser\": \"{name} holds the Old Maid\", \"you_safe\": \"Your hand is empty. You’re safe.\", \"others_safe\": \"Everyone else is safe\", \"finished\": \"Round complete\"};\n\nfunction cardFace(card) {\n    const rank = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'][card % 13];\n    const suit = Math.floor(card / 13);\n    return {text: rank + ['♣', '♦', '♠', '♥'][suit], type: suit % 2 ? 'red-card' : 'black-card'};\n}\n\nvar gameUI = {\n    reduce(message) {\n        const isEvent = message.type === 'ui_event';\n        const m = isEvent ? message.state_changed : message;\n        const v = m.view || m.state || {};\n        const strings = m.strings || {};\n        const t = (key, args = {}) => (strings[key] || OLD_MAID_STRINGS[key])\n            .replace(/\\{(\\w+)\\}/g, (_, field) => args[field]);\n        const pieces = [];\n        const scene = {pieces, labels: [], controls: [], targets: []};\n        const player = m.acting_for_player_index ?? m.my_player_index;\n        const over = v.done || m.status === 'over';\n        const counts = v.counts || [];\n        const name = (seat, limit = 18) => {\n            const p = (m.players || []).find(entry => entry.player_index === seat);\n            const chars = Array.from(p?.name || p?.display_name || t('seat', {number: seat + 1}));\n            const width = char => /[\\u2e80-\\u9fff\\uac00-\\ud7ff\\uff01-\\uff60]|\\p{Extended_Pictographic}/u.test(char) ? 2 : 1;\n            if (chars.reduce((total, char) => total + width(char), 0) <= limit) return chars.join('');\n            let shown = '';\n            let remaining = limit - 1;\n            for (const char of chars) {\n                remaining -= width(char);\n                if (remaining < 0) break;\n                shown += char;\n            }\n            return shown + '…';\n        };\n        const piece = (id, type, x, y, extra) => pieces.push({\n            id, type, board: 'table', position: {x, y}, ...extra,\n        });\n        const label = (id, type, text, y, x = 240) => piece(id, type, x, y, {text});\n        const grid = (count, top, add) => {\n            for (let i = 0; i < count; i++) {\n                const row = Math.floor(i / 7);\n                const columns = Math.min(7, count - row * 7);\n                add(i, 240 + (i % 7 - (columns - 1) / 2) * 64, top + row * 74);\n            }\n        };\n        const face = (id, card, x, y) => {\n            const {type, text} = cardFace(card);\n            piece(id, type, x, y, {text, aria_label: text});\n        };\n\n        counts.forEach((count, seat) => {\n            const type = !over && seat === v.turn ? 'seat-active' : 'seat-label';\n            label('seat-' + seat, type, t('seat_count', {name: name(seat, 8), count}),\n                22 + Math.floor(seat / 4) * 27, 60 + (seat % 4) * 120);\n        });\n\n        const legal = !over && !m.replay && m.status === 'ongoing'\n            && m.acting_for_player_index === v.turn && Number.isInteger(v.turn);\n        const target = legal ? (v.legalTargets || [])[0] : undefined;\n        const draw = v.lastDraw;\n        if (draw) {\n            const privateCard = Number.isInteger(draw.card) ? cardFace(draw.card).text : null;\n            const key = privateCard ? (draw.paired ? 'you_paired' : 'you_drew')\n                : (draw.paired ? 'paired' : 'drew');\n            label('feedback', 'detail', t(key, {name: name(draw.seat), card: privateCard}), 114);\n        } else if (!over) {\n            label('feedback', 'detail', t('opening'), 114);\n        }\n\n        if (over) {\n            const hasLoser = Number.isInteger(v.loser);\n            const result = hasLoser\n                ? player === v.loser ? t('you_lose') : t('loser', {name: name(v.loser)})\n                : t('finished');\n            label('status', 'status', result, 82);\n            if (Number.isInteger(v.finalCard)) face('old-maid', v.finalCard, 240, 204);\n            if (hasLoser) {\n                label('safe', 'detail', Number.isInteger(player) && player !== v.loser\n                    ? t('you_safe') : t('others_safe'), 269);\n            }\n            return {scene};\n        }\n\n        const hasTurn = Number.isInteger(v.turn);\n        label('status', 'status', m.replay ? t('replay')\n            : target !== undefined ? t('your_turn')\n            : hasTurn ? t('turn', {name: name(v.turn)}) : t('opening'), 82);\n\n        if (target !== undefined) {\n            label('draw-source', 'heading', t('draw_from', {name: name(target)}), 145);\n        } else if (hasTurn && !m.replay && Number.isInteger(player) && counts[player] === 0) {\n            label('draw-source', 'heading', t('you_safe'), 145);\n        }\n        let make_move;\n        if (target !== undefined) {\n            grid(counts[target], 194, (slot, x, y) => {\n                const id = 'draw-' + target + '-' + slot;\n                piece(id, 'back', x, y, {\n                    face: 'back', actions: ['tap'],\n                    aria_label: t('draw_card', {name: name(target), number: slot + 1}),\n                });\n                if (isEvent && message.event.type === 'tap' && message.event.id === id) {\n                    make_move = {target, cardIndex: slot};\n                }\n            });\n        }\n\n        if (Number.isInteger(player)) {\n            const cards = (v.hand || []).slice().sort((a, b) => a % 13 - b % 13);\n            const top = target === undefined ? 225 : counts[target] > 7 ? 375 : 300;\n            label('hand-title', 'heading', t('your_hand', {count: cards.length}), top - 48);\n            grid(cards.length, top, (i, x, y) => face('hand-' + cards[i], cards[i], x, y));\n        }\n        return make_move === undefined ? {scene} : {scene, make_move};\n    },\n};\n"
   },
   "rules": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
-  "ui_instructions": "Tap a face-down card beside an opponent’s name to draw it. Matching ranks are removed automatically; your hand stays face up only for you.",
+  "ui_instructions": "On your turn, choose one of the highlighted face-down cards from the named player. Pairs clear automatically. Only you can see the faces in your hand. An empty hand means you are safe. The last player holding a queen loses.",
   "tutorial": {
     "text": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
     "html": "<!doctype html><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><main><h1>Old Maid</h1><p>Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.</p></main>"
@@ -267,7 +326,13 @@
           "done": false,
           "winner": null,
           "loser": null,
-          "eliminated": []
+          "eliminated": [],
+          "lastDraw": {
+            "seat": 0,
+            "target": 1,
+            "card": 42,
+            "paired": true
+          }
         },
         "expected_turn": [
           "p1"
@@ -297,7 +362,13 @@
           "done": false,
           "winner": null,
           "loser": null,
-          "legalTargets": []
+          "legalTargets": [],
+          "lastDraw": {
+            "seat": 0,
+            "target": 1,
+            "card": 42,
+            "paired": true
+          }
         },
         "expected_view_of_other": {
           "hand": [],
@@ -321,7 +392,12 @@
           "done": false,
           "winner": null,
           "loser": null,
-          "legalTargets": []
+          "legalTargets": [],
+          "lastDraw": {
+            "seat": 0,
+            "target": 1,
+            "paired": true
+          }
         },
         "images": [
           {
@@ -475,7 +551,13 @@
           "done": false,
           "winner": null,
           "loser": null,
-          "eliminated": []
+          "eliminated": [],
+          "lastDraw": {
+            "seat": 1,
+            "target": 0,
+            "card": 46,
+            "paired": true
+          }
         },
         "expected_turn": [
           "p0"
@@ -503,7 +585,13 @@
           "done": false,
           "winner": null,
           "loser": null,
-          "legalTargets": []
+          "legalTargets": [],
+          "lastDraw": {
+            "seat": 1,
+            "target": 0,
+            "card": 46,
+            "paired": true
+          }
         },
         "expected_view_of_other": {
           "hand": [],
@@ -527,7 +615,12 @@
           "done": false,
           "winner": null,
           "loser": null,
-          "legalTargets": []
+          "legalTargets": [],
+          "lastDraw": {
+            "seat": 1,
+            "target": 0,
+            "paired": true
+          }
         },
         "images": [
           {
@@ -658,7 +751,13 @@
           "loser": 1,
           "eliminated": [
             0
-          ]
+          ],
+          "lastDraw": {
+            "seat": 1,
+            "target": 0,
+            "card": 32,
+            "paired": true
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -674,7 +773,14 @@
           "done": true,
           "winner": 0,
           "loser": 1,
-          "legalTargets": []
+          "legalTargets": [],
+          "lastDraw": {
+            "seat": 1,
+            "target": 0,
+            "card": 32,
+            "paired": true
+          },
+          "finalCard": 50
         },
         "expected_view_of_other": {
           "hand": [],
@@ -693,7 +799,13 @@
           "done": true,
           "winner": 0,
           "loser": 1,
-          "legalTargets": []
+          "legalTargets": [],
+          "lastDraw": {
+            "seat": 1,
+            "target": 0,
+            "paired": true
+          },
+          "finalCard": 50
         },
         "images": [
           {
@@ -715,6 +827,12 @@
         ],
         "expected_payouts": {
           "p0": 0
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "p0"
+          ]
         }
       }
     ]
@@ -724,7 +842,7 @@
       "display_name": "La mona",
       "short_description": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
       "game_logic_rules": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
-      "game_ui_rules": "Tap a face-down card beside an opponent’s name to draw it. Matching ranks are removed automatically; your hand stays face up only for you.",
+      "game_ui_rules": "En tu turno, elige una de las cartas boca abajo resaltadas del jugador indicado. Las parejas se retiran automáticamente. Solo tú ves las caras de tus cartas. Si te quedas sin cartas, estás a salvo. Pierde quien se queda con la última reina.",
       "tutorial_strings": {
         "Old Maid": "La mona",
         "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses."
@@ -735,14 +853,32 @@
         "server_message_2": "not your turn",
         "server_message_3": "pick an opponent card",
         "server_message_4": "invalid opponent",
-        "server_message_5": "invalid card"
+        "server_message_5": "invalid card",
+        "seat": "Asiento {number}",
+        "seat_count": "{name} · {count}",
+        "opening": "Parejas iniciales retiradas",
+        "your_turn": "Tu turno",
+        "turn": "En espera de {name}",
+        "replay": "Repetición",
+        "draw_from": "Elige una carta de {name}",
+        "draw_card": "Carta {number} de {name}",
+        "your_hand": "Tu mano · {count}",
+        "you_paired": "Sacaste {card} y descartaste una pareja",
+        "you_drew": "Te quedaste con {card}",
+        "paired": "{name} descartó una pareja",
+        "drew": "{name} conservó la carta",
+        "you_lose": "Tienes la reina sin pareja",
+        "loser": "{name} tiene la reina sin pareja",
+        "you_safe": "Te quedaste sin cartas. Estás a salvo.",
+        "others_safe": "Los demás están a salvo",
+        "finished": "Ronda terminada"
       }
     },
     "fr": {
       "display_name": "Vieille fille",
       "short_description": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
       "game_logic_rules": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
-      "game_ui_rules": "Tap a face-down card beside an opponent’s name to draw it. Matching ranks are removed automatically; your hand stays face up only for you.",
+      "game_ui_rules": "À votre tour, choisissez une carte face cachée mise en évidence chez la personne indiquée. Les paires sont retirées automatiquement. Vous seul voyez les faces de vos cartes. Une main vide vous met à l’abri. La personne qui garde la dernière dame perd.",
       "tutorial_strings": {
         "Old Maid": "Vieille fille",
         "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses."
@@ -753,14 +889,32 @@
         "server_message_2": "not your turn",
         "server_message_3": "pick an opponent card",
         "server_message_4": "invalid opponent",
-        "server_message_5": "invalid card"
+        "server_message_5": "invalid card",
+        "seat": "Place {number}",
+        "seat_count": "{name} · {count}",
+        "opening": "Paires de départ retirées",
+        "your_turn": "À vous",
+        "turn": "En attente de {name}",
+        "replay": "Relecture",
+        "draw_from": "Piochez chez {name}",
+        "draw_card": "Carte {number} de {name}",
+        "your_hand": "Votre main · {count}",
+        "you_paired": "Vous avez tiré {card} et écarté une paire",
+        "you_drew": "Vous avez gardé {card}",
+        "paired": "{name} a écarté une paire",
+        "drew": "{name} a gardé la carte",
+        "you_lose": "Vous avez la dame sans paire",
+        "loser": "{name} a la dame sans paire",
+        "you_safe": "Votre main est vide. Vous êtes sauvé.",
+        "others_safe": "Tous les autres sont sauvés",
+        "finished": "Manche terminée"
       }
     },
     "de": {
       "display_name": "Schwarzer Peter",
       "short_description": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
       "game_logic_rules": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
-      "game_ui_rules": "Tap a face-down card beside an opponent’s name to draw it. Matching ranks are removed automatically; your hand stays face up only for you.",
+      "game_ui_rules": "Wähle in deinem Zug eine der markierten verdeckten Karten der genannten Person. Paare werden automatisch abgelegt. Nur du siehst die Vorderseiten deiner Handkarten. Mit leerer Hand bist du sicher. Wer die letzte Dame behält, verliert.",
       "tutorial_strings": {
         "Old Maid": "Schwarzer Peter",
         "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses."
@@ -771,14 +925,32 @@
         "server_message_2": "not your turn",
         "server_message_3": "pick an opponent card",
         "server_message_4": "invalid opponent",
-        "server_message_5": "invalid card"
+        "server_message_5": "invalid card",
+        "seat": "Platz {number}",
+        "seat_count": "{name} · {count}",
+        "opening": "Startpaare abgelegt",
+        "your_turn": "Du bist dran",
+        "turn": "{name} ist dran",
+        "replay": "Wiedergabe",
+        "draw_from": "Zieh bei {name}",
+        "draw_card": "Karte {number} von {name}",
+        "your_hand": "Deine Karten · {count}",
+        "you_paired": "Du hast {card} gezogen und ein Paar abgelegt",
+        "you_drew": "Du hast {card} behalten",
+        "paired": "{name} hat ein Paar abgelegt",
+        "drew": "{name} hat die Karte behalten",
+        "you_lose": "Du hast den Schwarzen Peter",
+        "loser": "{name} hat den Schwarzen Peter",
+        "you_safe": "Deine Hand ist leer. Du bist sicher.",
+        "others_safe": "Alle anderen sind sicher",
+        "finished": "Runde beendet"
       }
     },
     "pt": {
       "display_name": "Mico",
       "short_description": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
       "game_logic_rules": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
-      "game_ui_rules": "Tap a face-down card beside an opponent’s name to draw it. Matching ranks are removed automatically; your hand stays face up only for you.",
+      "game_ui_rules": "Na sua vez, escolha uma das cartas destacadas e viradas para baixo da pessoa indicada. Os pares são descartados automaticamente. Só você vê as faces das cartas na sua mão. Se ficar sem cartas, está a salvo. Quem ficar com a última dama perde.",
       "tutorial_strings": {
         "Old Maid": "Mico",
         "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses."
@@ -789,14 +961,32 @@
         "server_message_2": "not your turn",
         "server_message_3": "pick an opponent card",
         "server_message_4": "invalid opponent",
-        "server_message_5": "invalid card"
+        "server_message_5": "invalid card",
+        "seat": "Lugar {number}",
+        "seat_count": "{name} · {count}",
+        "opening": "Pares iniciais descartados",
+        "your_turn": "A sua vez",
+        "turn": "À espera de {name}",
+        "replay": "Repetição",
+        "draw_from": "Escolha uma carta de {name}",
+        "draw_card": "Carta {number} de {name}",
+        "your_hand": "A sua mão · {count}",
+        "you_paired": "Você tirou {card} e descartou um par",
+        "you_drew": "Você ficou com {card}",
+        "paired": "{name} descartou um par",
+        "drew": "{name} ficou com a carta",
+        "you_lose": "Você ficou com a dama sem par",
+        "loser": "{name} ficou com a dama sem par",
+        "you_safe": "A sua mão está vazia. Está a salvo.",
+        "others_safe": "Todos os outros estão a salvo",
+        "finished": "Rodada concluída"
       }
     },
     "zh": {
       "display_name": "抽乌龟",
       "short_description": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
       "game_logic_rules": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
-      "game_ui_rules": "Tap a face-down card beside an opponent’s name to draw it. Matching ranks are removed automatically; your hand stays face up only for you.",
+      "game_ui_rules": "轮到你时，从指定玩家的高亮背面牌中选一张。对子会自动移除。只有你能看到自己手牌的正面。手牌清空后你就安全了。最后持有皇后的玩家输掉本局。",
       "tutorial_strings": {
         "Old Maid": "抽乌龟",
         "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses."
@@ -807,14 +997,32 @@
         "server_message_2": "not your turn",
         "server_message_3": "pick an opponent card",
         "server_message_4": "invalid opponent",
-        "server_message_5": "invalid card"
+        "server_message_5": "invalid card",
+        "seat": "座位 {number}",
+        "seat_count": "{name} · {count}",
+        "opening": "起手对子已移除",
+        "your_turn": "轮到你",
+        "turn": "等待 {name}",
+        "replay": "回放",
+        "draw_from": "从 {name} 手中选一张牌",
+        "draw_card": "{name} 的第 {number} 张牌",
+        "your_hand": "你的手牌 · {count}",
+        "you_paired": "你抽到 {card} 并移除了一对",
+        "you_drew": "你保留了 {card}",
+        "paired": "{name} 移除了一对",
+        "drew": "{name} 保留了抽到的牌",
+        "you_lose": "你留下了未配对的皇后",
+        "loser": "{name} 留下了未配对的皇后",
+        "you_safe": "你的手牌已清空，安全了。",
+        "others_safe": "其他玩家都安全了",
+        "finished": "本轮结束"
       }
     },
     "hi": {
       "display_name": "ओल्ड मेड",
       "short_description": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
       "game_logic_rules": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
-      "game_ui_rules": "Tap a face-down card beside an opponent’s name to draw it. Matching ranks are removed automatically; your hand stays face up only for you.",
+      "game_ui_rules": "अपनी बारी में बताए गए खिलाड़ी के हाइलाइट किए गए उलटे पत्तों में से एक चुनें। जोड़ियाँ अपने आप हट जाती हैं। अपने पत्तों के चेहरे सिर्फ़ आप देख सकते हैं। हाथ खाली होने पर आप सुरक्षित हैं। जिसके पास आखिरी रानी बचती है, वह हारता है।",
       "tutorial_strings": {
         "Old Maid": "ओल्ड मेड",
         "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses."
@@ -825,14 +1033,32 @@
         "server_message_2": "not your turn",
         "server_message_3": "pick an opponent card",
         "server_message_4": "invalid opponent",
-        "server_message_5": "invalid card"
+        "server_message_5": "invalid card",
+        "seat": "सीट {number}",
+        "seat_count": "{name} · {count}",
+        "opening": "शुरुआती जोड़ियाँ हट गईं",
+        "your_turn": "आपकी बारी",
+        "turn": "{name} की बारी",
+        "replay": "दोबारा देखें",
+        "draw_from": "{name} से एक पत्ता चुनें",
+        "draw_card": "{name} का पत्ता {number}",
+        "your_hand": "आपके पत्ते · {count}",
+        "you_paired": "आपने {card} खींचकर जोड़ी हटाई",
+        "you_drew": "आपने {card} रखा",
+        "paired": "{name} ने एक जोड़ी हटाई",
+        "drew": "{name} ने पत्ता रखा",
+        "you_lose": "बेजोड़ रानी आपके पास है",
+        "loser": "बेजोड़ रानी {name} के पास है",
+        "you_safe": "आपके पत्ते खत्म हुए। आप सुरक्षित हैं।",
+        "others_safe": "बाकी सभी सुरक्षित हैं",
+        "finished": "राउंड पूरा हुआ"
       }
     },
     "ar": {
       "display_name": "العجوز",
       "short_description": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
       "game_logic_rules": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.",
-      "game_ui_rules": "Tap a face-down card beside an opponent’s name to draw it. Matching ranks are removed automatically; your hand stays face up only for you.",
+      "game_ui_rules": "في دورك، اختر إحدى البطاقات المقلوبة المميزة لدى اللاعب المحدد. تُزال الأزواج تلقائيًا. لا يرى وجوه بطاقاتك سواك. عندما تنفد بطاقاتك تكون بأمان. يخسر من تبقى معه الملكة الأخيرة.",
       "tutorial_strings": {
         "Old Maid": "العجوز",
         "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses.": "Take one hidden card from the next player, then discard any matching rank pair. Shed all your cards; the player left holding the unmatched queen loses."
@@ -843,7 +1069,25 @@
         "server_message_2": "not your turn",
         "server_message_3": "pick an opponent card",
         "server_message_4": "invalid opponent",
-        "server_message_5": "invalid card"
+        "server_message_5": "invalid card",
+        "seat": "المقعد {number}",
+        "seat_count": "{name} · {count}",
+        "opening": "أُزيلت أزواج البداية",
+        "your_turn": "دورك",
+        "turn": "بانتظار {name}",
+        "replay": "إعادة العرض",
+        "draw_from": "اختر بطاقة من {name}",
+        "draw_card": "البطاقة {number} من {name}",
+        "your_hand": "بطاقاتك · {count}",
+        "you_paired": "سحبت {card} وأزلت زوجًا",
+        "you_drew": "احتفظت بـ {card}",
+        "paired": "أزال {name} زوجًا",
+        "drew": "احتفظ {name} بالبطاقة",
+        "you_lose": "بقيت معك الملكة بلا زوج",
+        "loser": "بقيت الملكة بلا زوج مع {name}",
+        "you_safe": "نفدت بطاقاتك. أنت بأمان.",
+        "others_safe": "جميع اللاعبين الآخرين بأمان",
+        "finished": "انتهت الجولة"
       }
     }
   }
