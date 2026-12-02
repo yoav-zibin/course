@@ -66,7 +66,11 @@ const gameUI = {
     if(!shot||shot.hole!==view.hole||shot.frames.length<2)return null;
     const id='ball_'+shot.seat;
     if(!scene.pieces?.some(p=>p.id===id))return null;
-    return [{piece_id:id,path:shot.frames.map(([x,y])=>({board:'course',position:{x,y}})),
-      duration_ms:Math.min(1600,200+shot.frames.length*17)}];
+    const count=Math.min(shot.frames.length,64);
+    const path=Array.from({length:count},(_,i)=>{
+      const [x,y]=shot.frames[Math.round(i*(shot.frames.length-1)/(count-1))];
+      return {board:'course',position:{x,y}};
+    });
+    return [{piece_id:id,path,duration_ms:Math.min(1600,200+shot.frames.length*17)}];
   },
 };

@@ -69,13 +69,16 @@ const gameUI = {
         label('centre',t('centre_label',{suns:view.centre.join(' · ') || t('centre_none')}),25,227,17,'#e9d29c');
         label('lot',t('lot_label'),25,268,17);
         view.lot.forEach((id,i)=>tile('art_'+i,type(id),106+i*100,341,icon(id)));
-        for (const [i,sunId] of (view.suns ?? []).entries()) tile('sun_'+i,'sun',73+i%9*62,465+Math.floor(i/9)*58,String(sunId));
+        const choices=active?view.choices:[];
+        for (const [i,sunId] of (view.suns ?? []).entries()) {
+          const x=73+i%9*62,y=465+Math.floor(i/9)*58;
+          tile('sun_'+i,'sun',x,y,String(sunId));
+          const bid=choices.find(move=>move.action==='bid'&&move.sun===sunId);
+          if(bid)target('bid_'+i+'_'+sunId,x,y,sun(sunId),bid,46);
+        }
         if (view.suns?.length) label('hand',t('your_suns'),25,401,17,'#cae1dc');
-        if (active) for (const move of view.choices) {
-          if (move.action==='bid') {
-            const i=view.suns.indexOf(move.sun);
-            target('bid_'+move.sun,73+i%9*62,465+Math.floor(i/9)*58,sun(move.sun),move,46);
-          } else control(move.action,t(move.action+'_button'),move);
+        for (const move of choices) {
+          if(move.action!=='bid')control(move.action,t(move.action+'_button'),move);
         }
       } else {
         label('round',t('round_label',{n:view.round,round:view.round}),25,194,18,'#e9d29c');
