@@ -75,11 +75,13 @@ the preserved-data export.
 `client_match_id` lets a durable local creation outbox retry without creating a
 second lobby. Save that intent before the network call. An offline-created lobby
 has no usable invitation until the server acknowledges it and returns its code.
-The join that fills the lobby to the pinned game's maximum player count starts
-the match and returns its initial position. The final joiner takes seat zero,
-and the remaining players keep their relative order. The game's `newMatch`
-still determines the opening turn. Owners can start with a smaller roster
-when the game allows that player count.
+The host chooses a supported `target_player_count` of at least two. When it is
+omitted, the lobby uses the pinned game's maximum. The join that fills the
+target starts the match and returns its initial position. The final joiner takes
+seat zero, and the remaining players keep their relative order. The game's
+`newMatch` still determines the opening turn. The host can start early once
+the current roster is a size the game supports. If the game permits joins
+after start, they can fill seats up to the chosen limit.
 
 The website uses `/invite/abcd` for multiplayer lobbies and matches once the
 server acknowledges creation. The four-letter address can be copied directly.

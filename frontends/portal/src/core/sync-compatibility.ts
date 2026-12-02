@@ -17,5 +17,5 @@ export function isMissingSaveRoute(error:ApiError):boolean {
 export function isUnsupportedCreationFields(error:ApiError):boolean {
   return error.status===422 && Array.isArray(error.detail) && error.detail.length>0 && error.detail.every(issue=>
     issue?.type==='extra_forbidden' && Array.isArray(issue.loc) && issue.loc.length===2 && issue.loc[0]==='body'
-    && ['match_kind','client_match_id'].includes(issue.loc[1]));
+    && ['match_kind','client_match_id','target_player_count'].includes(issue.loc[1]));
 }

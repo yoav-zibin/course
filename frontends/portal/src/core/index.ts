@@ -1039,6 +1039,7 @@ export class PortalStore {
     if(!game.allowed_player_counts.some(count=>count>=2))throw new Error(copyText('Single-player games use pass and play.'));
     const id=requestId(),owner=this.turnIdentity();
     const match:Match={id,game_id:game.id,game_version:game.version,owner_user_id:owner,match_kind:'multiplayer',
+      target_player_count:options.target_player_count,
       status:'waiting_for_players',state:null,players:[{id:owner,user_id:owner,player_index:0,kind:'human',active:true,name:account.display_name}],
       turn_of_player_indices:null,move_count:0,created_at:new Date().toISOString(),cloud_pending:true,bet_per_player:options.bet_per_player || 0,token_pot:0};
     const body={...options,match_kind:'multiplayer',num_computer_opponents:0,client_match_id:id};

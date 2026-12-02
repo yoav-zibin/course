@@ -154,6 +154,7 @@ test('a multiplayer lobby can persist its intent when the rules package only fit
     set(item,value);
   };
   let posts=0;
+  let created:Record<string,unknown>|undefined;
   const restore=mockedFetch(async(url,init)=>{
     if(url.pathname===`/games/${game.id}`||url.pathname===`/games/${game.id}/versions/${game.version}`)return game;
     if(url.pathname==='/matches'&&init.method==='POST'){
@@ -161,8 +162,10 @@ test('a multiplayer lobby can persist its intent when the rules package only fit
       const body=JSON.parse(init.body as string),data=await repository.read('visitor');
       assert.equal(data.creations?.[body.client_match_id].requestId,body.client_match_id);
       assert.equal(data.responses[`/games/${game.id}/versions/${game.version}`],undefined);
-      return {...data.responses[`/matches/${body.client_match_id}`],cloud_pending:false,invite_code:'abcd'};
+      created={...data.responses[`/matches/${body.client_match_id}`],cloud_pending:false,invite_code:'abcd'};
+      return created;
     }
+    if(created&&url.pathname===`/matches/${created.id}`)return created;
   });
   try {
     const store=new PortalStore(testRuntime());await store.bootstrap('https://local.test');

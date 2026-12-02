@@ -639,6 +639,7 @@ class MatchCreate(_Request):
     game_id: str
     match_kind: Literal["multiplayer"] = "multiplayer"
     client_match_id: Annotated[str, Field(pattern=r"^[A-Za-z0-9_-]{1,128}$")] | None = None
+    target_player_count: Annotated[int, Field(strict=True, ge=2)] | None = None
 
     @model_validator(mode="before")
     @classmethod
@@ -715,6 +716,7 @@ class MatchOut(BaseModel):
     game_version: int
     owner_user_id: str
     match_kind: MatchKind = "multiplayer"
+    target_player_count: int | None = None
     cloud_revision: int = 0
     single_player_state: dict[str, JsonValue] | None = None
     status: MatchStatus
@@ -776,6 +778,7 @@ class MatchOut(BaseModel):
             game_version=match.game_version,
             owner_user_id=match.owner_user_id,
             match_kind=match.effective_match_kind,
+            target_player_count=match.target_player_count,
             cloud_revision=match.cloud_revision,
             single_player_state=match.single_player_state,
             status=match.status,
@@ -858,6 +861,7 @@ class MatchSummaryOut(BaseModel):
     game_version: int
     owner_user_id: str
     match_kind: MatchKind = "multiplayer"
+    target_player_count: int | None = None
     cloud_revision: int = 0
     status: MatchStatus
     invite_code: str | None = None

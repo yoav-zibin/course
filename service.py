@@ -2723,6 +2723,7 @@ class GamePlatform:
         bet_per_player: int = 0,
         turn_seconds: int | None = None,
         client_match_id: str | None = None,
+        target_player_count: int | None = None,
     ) -> Match:
         """[turn_seconds] makes a speed match (see SPEED_TURN_SECONDS); None is a
         regular match with no time limit."""
@@ -2734,7 +2735,8 @@ class GamePlatform:
                 previous = self._store.get_match(client_match_id)
                 if previous is not None:
                     if (previous.owner_user_id, previous.game_id, previous.bet_per_player,
-                            previous.turn_seconds) != (caller_id, game_id, bet_per_player, turn_seconds):
+                            previous.turn_seconds, previous.target_player_count) != (
+                                caller_id, game_id, bet_per_player, turn_seconds, target_player_count):
                         raise ConflictError("client_match_id is already used by a different match")
                     return previous
             if turn_seconds is not None and (
@@ -2750,12 +2752,18 @@ class GamePlatform:
                 raise InvalidRequestError("invalid token stake")
             if game.rules.max_players == 1 and (bet_per_player or turn_seconds is not None):
                 raise InvalidRequestError("single-player matches have no stakes or server clock")
+            if target_player_count is not None and (
+                type(target_player_count) is not int or target_player_count < 2
+                or target_player_count not in game.rules.allowed_player_counts
+            ):
+                raise InvalidRequestError("the target player count must be supported by the game")
             return self._new_match(
                 game,
                 caller_id=caller_id,
                 bet_per_player=bet_per_player,
                 turn_seconds=turn_seconds,
                 client_match_id=client_match_id,
+                target_player_count=target_player_count,
             )
 
     def _new_match(
@@ -2766,6 +2774,7 @@ class GamePlatform:
         bet_per_player: int = 0,
         turn_seconds: int | None = None,
         client_match_id: str | None = None,
+        target_player_count: int | None = None,
     ) -> Match:
         """Stores a new waiting match of [game] owned (and first seated) by [caller_id].
         The caller holds the lock and has checked the game."""
@@ -2781,6 +2790,7 @@ class GamePlatform:
             game_id=game.id,
             owner_user_id=caller_id,
             match_kind="pass_and_play" if game.rules.max_players == 1 else "multiplayer",
+            target_player_count=target_player_count,
             game_version=game.version,
             status="waiting_for_players",
             seats=_waiting_seats(
@@ -3027,7 +3037,7 @@ class GamePlatform:
         if (
             caller_id not in match.reserved_for_user_ids
             and match.held_seats()
-            and len(match.seats) + match.held_seats() >= self._rules_of(match).max_players
+            and len(match.seats) + match.held_seats() >= self._match_capacity(match)
         ):
             # A rematch holds a seat for each original player who hasn't come back.
             raise ConflictError("the remaining seats are held for the original players")
@@ -3048,10 +3058,11 @@ class GamePlatform:
             if match.turn_seconds and joined.player_index in (match.turn_of_player_indices or ()):
                 clock_restart = self._clock()
         else:
-            if len(match.seats) >= game.rules.max_players:
+            capacity = match.target_player_count or game.rules.max_players
+            if len(match.seats) >= capacity:
                 raise ConflictError("the match is full")
             target_count = (len(match.reserved_for_user_ids)
-                            if match.awaiting_rematch_confirmation else game.rules.max_players)
+                            if match.awaiting_rematch_confirmation else capacity)
             auto_start = len(match.seats) + 1 == target_count
             human_user_ids = match.human_user_ids
             seats = _waiting_seats(
@@ -4706,10 +4717,8 @@ class GamePlatform:
                 return match
             # A valid but full lobby remains viewable, including rematches
             # whose remaining seats are reserved for their original players.
-            if (match.status == "waiting_for_players"
-                    and (len(match.seats) >= self._rules_of(match).max_players
-                         or (caller_id not in match.reserved_for_user_ids
-                             and len(match.seats) + match.held_seats() >= self._rules_of(match).max_players))):
+            held = 0 if caller_id in match.reserved_for_user_ids else match.held_seats()
+            if match.status == "waiting_for_players" and len(match.seats) + held >= self._match_capacity(match):
                 return match
             self._check_invite_usable(invite, match, caller_id=caller_id)
             joined = self._join(match, caller_id=caller_id, visitor_id=visitor_id)
@@ -4792,7 +4801,7 @@ class GamePlatform:
         if match.invite_code == invite.token and match.status == "ongoing":
             raise ConflictError("the match has already started")
         held = 0 if caller_id in match.reserved_for_user_ids else match.held_seats()
-        if match.status == "waiting_for_players" and len(match.seats) + held >= self._rules_of(match).max_players:
+        if match.status == "waiting_for_players" and len(match.seats) + held >= self._match_capacity(match):
             raise ConflictError("the match is full")
 
     def _delete_match_and_invites(self, match_id: str) -> None:
@@ -5825,11 +5834,14 @@ class GamePlatform:
                     f"player index {player_index} is not a seat in this match"
                 )
 
+    def _match_capacity(self, match: Match) -> int:
+        return match.target_player_count or self._rules_of(match).max_players
+
     def _take_seat_mid_match(self, match: Match, *, user_id: str) -> tuple[Seat, ...]:
         rules = self._rules_of(match)
         if not rules.allows_join_mid_match:
             raise ConflictError("this game does not allow joining a match in progress")
-        if len(match.seats) < rules.max_players:
+        if len(match.seats) < (match.target_player_count or rules.max_players):
             new_seat = Seat(
                 player_index=len(match.seats), kind="human", user_id=user_id
             )

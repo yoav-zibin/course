@@ -131,9 +131,13 @@ async function leavingGame(request:APIRequestContext){
 test('a multiplayer lobby starts on the final join and exposes names, navigation and leaving in a closable menu',async({page,browser,request,baseURL})=>{
   const gameId=await leavingGame(request);
   const host=await createUser(request,uniqueName('Menu lobby host')),guest=await createUser(request,uniqueName('Menu lobby guest'));
-  const response=await request.post('/matches',{headers:{'X-User-Id':host.id,'X-User-Password':host.password},data:{game_id:gameId}});
+  await loginAs(page,host);await page.goto(`/portal#game=${gameId}`);
+  const created=page.waitForResponse(response=>new URL(response.url()).pathname==='/matches'&&response.request().method()==='POST');
+  await page.getByTestId('play-online').getByRole('button',{name:'Invite your friends to play'}).click();
+  const response=await created;
   expect(response.ok(),await response.text()).toBeTruthy();const match=await response.json();
-  await loginAs(page,host);await page.goto(`/portal#match=${match.id}`);
+  expect(match.target_player_count).toBe(2);
+  await expect(page.getByText('1 of 2 seats filled. The match starts automatically when all seats are filled.',{exact:true})).toBeVisible();
   await expect(page.getByTestId('portal-header')).toBeVisible();await expect(page.getByRole('button',{name:'Start match',exact:true})).toBeDisabled();
   await expect(page.getByTestId('match-menu-button')).toHaveCount(0);
   const guestContext=await browser.newContext({baseURL});

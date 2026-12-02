@@ -1204,6 +1204,7 @@ def create_match(
         bet_per_player=body.effective_bet_per_player,
         turn_seconds=body.turn_seconds,
         client_match_id=body.client_match_id,
+        target_player_count=body.target_player_count,
     )
     return _match_out(platform, match, caller_id=caller_id)
 

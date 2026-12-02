@@ -20,6 +20,7 @@ def test_create_a_human_match(api: Api) -> None:
         "game_version": 1,
         "owner_user_id": alice,
         "match_kind": "multiplayer",
+        "target_player_count": None,
         "cloud_revision": 0,
         "single_player_state": None,
         "status": "waiting_for_players",
@@ -137,6 +138,41 @@ def test_create_match_checks_the_game(api: Api) -> None:
     )
     assert error(unknown_game) == (404, "game not found")
     assert too_many_computers.status_code == 422
+
+
+def test_multiplayer_target_can_auto_start_below_game_maximum(api: Api) -> None:
+    host, guest, extra = (api.new_user(name) for name in ("host", "guest", "extra"))
+    game_id = api.new_game(owner=host, allowed_player_counts=[2, 4], allows_join_mid_match=True)
+    payload = {"game_id": game_id, "client_match_id": "two-player-lobby", "target_player_count": 2}
+    lobby = api.ok("POST", "/matches", as_user=host, json=payload)
+    match_id = lobby["id"]
+    assert lobby["target_player_count"] == 2
+    assert lobby["status"] == "waiting_for_players"
+    assert api.ok("POST", "/matches", as_user=host, json=payload)["id"] == match_id
+    assert api.request("POST", "/matches", as_user=host,
+                       json={**payload, "target_player_count": 4}).status_code == 409
+    assert api.request("POST", "/matches", as_user=host, json={
+        "game_id": game_id, "target_player_count": 3,
+    }).status_code == 400
+    started = api.ok("POST", f"/matches/{match_id}/join", as_user=guest)
+    assert started["status"] == "ongoing"
+    assert started["target_player_count"] == 2
+    assert len(started["players"]) == 2
+    assert error(api.request("POST", f"/matches/{match_id}/join",
+                             as_user=extra)) == (409, "the match is full")
+
+
+def test_host_can_start_before_the_multiplayer_target_is_full(api: Api) -> None:
+    host, guest = (api.new_user(name) for name in ("host", "guest"))
+    game_id = api.new_game(owner=host, allowed_player_counts=[2, 4])
+    lobby = api.ok("POST", "/matches", as_user=host,
+                   json={"game_id": game_id, "target_player_count": 4})
+    match_id = lobby["id"]
+    waiting = api.ok("POST", f"/matches/{match_id}/join", as_user=guest)
+    assert waiting["status"] == "waiting_for_players"
+    started = api.ok("POST", f"/matches/{match_id}/start", as_user=host)
+    assert started["status"] == "ongoing"
+    assert len(started["players"]) == 2
 
 
 def test_cannot_join_twice_or_join_a_full_match(api: Api) -> None:

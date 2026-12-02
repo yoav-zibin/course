@@ -497,6 +497,9 @@ class Match:
     # None is accepted only for pre-migration records. All newly written matches
     # declare their kind; computer records remain private even before migration.
     match_kind: MatchKind | None = None
+    # A host-selected seat limit for multiplayer. Legacy lobbies use the
+    # pinned game's maximum when no limit was saved.
+    target_player_count: int | None = None
     cloud_revision: int = 0
     # Owner-only, portable save for the two single-account modes. It contains
     # the local rules state and full replay, including turns made while offline.

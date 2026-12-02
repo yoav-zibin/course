@@ -116,8 +116,9 @@ export function GameDetail() {
   const game=p.selectedGame||summary||null;
   const creating=useRef(false);
   const [computerPlayers,setComputerPlayers]=useState(2),[passPlayers,setPassPlayers]=useState(2),[stake,setStake]=useState(0),[speed,setSpeed]=useState(0);
+  const [onlinePlayers,setOnlinePlayers]=useState<number|null>(null);
   const [rulesExpanded,setRulesExpanded]=useState(false);
-  useEffect(()=>setRulesExpanded(false),[game?.id]);
+  useEffect(()=>{setRulesExpanded(false);setOnlinePlayers(null);},[game?.id]);
   useEffect(()=>{if(game){const min=Math.min(...game.allowed_player_counts),counts=game.allowed_player_counts.filter(count=>count>1);setComputerPlayers(counts.length?Math.min(...counts):min);setPassPlayers(min);}},[game?.id,game?.version]);
   useEffect(()=>{
     if(Platform.OS==='web')return;
@@ -127,6 +128,7 @@ export function GameDetail() {
   if(!game)return <Empty>{copyText("Loading game…")}</Empty>;
   const solo=game.allowed_player_counts.length===1&&game.allowed_player_counts[0]===1;
   const computerCounts=game.allowed_player_counts.filter(count=>count>1);
+  const targetPlayers=onlinePlayers!==null&&computerCounts.includes(onlinePlayers)?onlinePlayers:Math.max(...computerCounts);
   const start=async(mode:'computer'|'online'|'pass')=>{
     if(!p.account){openAccount();return;}
     if(creating.current)return;
@@ -134,7 +136,7 @@ export function GameDetail() {
     try {
       const computer=mode==='computer',players=computer?computerPlayers:passPlayers;
       const match=mode==='online'
-        ? await p.actions.createMatch({game_id:game.id,match_kind:'multiplayer',bet_per_player:stake,turn_seconds:speed||null})
+        ? await p.actions.createMatch({game_id:game.id,match_kind:'multiplayer',target_player_count:targetPlayers,bet_per_player:stake,turn_seconds:speed||null})
         : await p.actions.startPractice(game.id,{humans:computer?1:players,computers:computer?players-1:0,humanSeat:computer?Math.floor(Math.random()*players):0});
       showSelectedMatch(match.id);
     } finally {creating.current=false;}
@@ -149,6 +151,7 @@ export function GameDetail() {
         {!p.network&&!game.server_code&&<Copy small muted>{copyText('Connect once to download this game before playing offline.')}</Copy>}
       </Card>}
       {!solo&&<Card testID="play-online" style={s.column}><Title small>{copyText('Multiplayer')}</Title><Copy muted>{copyText('Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.')}</Copy>
+        {computerCounts.length>1&&<Choices label={t('ui.match.players','Players')} value={targetPlayers} options={computerCounts.map(value=>({value,label:String(value)}))} onChange={setOnlinePlayers}/>}
         {!solo && <><Choices label={t('ui.stakes.entry_per_player','Tokens per person')} value={stake} options={[0,1,5,10,50,100].map(value=>({value,label:value?`${value} ✦`:t('ui.stakes.free','Free')}))} onChange={setStake}/><Choices label={t('ui.speed.clock','Time per move')} value={speed} options={[{value:0,label:t('ui.speed.none','No clock')},...[60,180,300,600].map(value=>({value,label:`${value/60} min`}))]} onChange={setSpeed}/></>}
         {stake>0&&<Copy small muted>{copyText("Paid matches use your existing wallet and human players. Tokens are collected when the match starts.")}</Copy>}
         <Button onPress={()=>run(()=>start('online'))}>{copyText('Invite your friends to play')}</Button>
