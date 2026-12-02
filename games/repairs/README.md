@@ -489,3 +489,14 @@ also inserts Boggle's current rules dictionary and translations.
 For Go Fish (Alternate Edition) v5, sort JSON object keys, omit synthesized
 English from the authored translations, and extract the rules and UI
 instructions as plain text.
+
+| Name That Tune | 4 | `bfb9889e-d45a-41d1-933a-cf805f8bf074` |
+
+For Name That Tune v4, extract the pinned server and UI JavaScript, rules and UI
+instructions as plain text. Serialize the presentation's assets, boards, motion,
+piece types, strings and viewport, plus the tutorial, approved examples and
+schemas, and seven authored translations as sorted JSON. The patch represents
+the removed assets and motion fields as `null`. It keeps BuildPlay's text
+clues, ordered written notes and four-choice bidding format, adapted from
+the Bid-a-Note round. [FOX format](https://www.foxflash.com/shows/name-that-tune/info/) ·
+[Hasbro rules](https://www.hasbro.com/common/instruct/NAMETHAT.PDF)
