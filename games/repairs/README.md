@@ -4000,3 +4000,29 @@ describe four pieces per player, wins by three in a row in either phase, and
 slides to adjacent empty points along the lines. BuildPlay also ends the match
 when the next player is blocked or the 40-slide limit is reached. The board
 shows each turn and phase, legal placements and slides, and the finish.
+
+### Mississippi Stud v3
+
+Use the [pinned v2 version][mississippi-stud-v2] and its authoring package.
+Export the server and reducer as `server.js` and `ui.js` with LF endings.
+Export the presentation without `ui_code` and `assets` as `presentation.json`,
+the seven authored translations as `translations.json`, the unit-test artifact
+as `examples.json`, and the `rules`, `ui_instructions` and `tutorial` fields as
+`text.json`. Use sorted, two-space UTF-8 JSON and final newlines. Apply
+[the v2 repair](mississippi-stud-v2.patch) with `patch -p1`, then reassemble
+the package with the original card assets. The maintained sources are the
+[package](../declarative/mississippi_stud.json),
+[rules](../declarative/mississippi_stud_rules.js), and
+[reducer](../declarative/mississippi_stud_ui.js).
+
+The table shows the betting street, total wager, recent action, privately
+resolved hand, chip changes, and final winner or tie. The rules stop revealing
+community cards when everyone has folded. Standard street wagers and hand
+rankings come from the [Massachusetts Gaming Commission rules][mississippi-mgc]
+and [Ocean Casino paytable][mississippi-ocean]. BuildPlay uses two to six
+seats, five hands, 200 starting chips, a five-chip ante, no side bets,
+and the same 100× profit for a royal flush and any other straight flush.
+
+[mississippi-stud-v2]: https://buildplay.fun/games/24f8a2b4-7bcc-497a-a54d-331b1564e234/versions/2
+[mississippi-mgc]: https://massgaming.com/wp-content/uploads/Rules-Mississippi-Stud-10-08-2020.pdf#page=7
+[mississippi-ocean]: https://www.theoceanac.com/casino/table-games/how-to-play-mississippi-stud
