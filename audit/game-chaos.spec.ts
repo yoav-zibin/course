@@ -136,17 +136,13 @@ for(const {game,players} of cases)test(`${game.name} [${game.id}@${game.version}
     const owner=await createUser(request,uniqueName('Chaos player'));
     await loginAs(page,owner);
     await page.goto(`/portal#game=${encodeURIComponent(game.id)}`);
+    if(game.allowed_player_counts.length>1&&process.env.CHAOS_ALL_ROSTERS){
+      const count=page.getByRole('button',{name:`Players: ${players}`,exact:true});
+      await count.click({timeout:15_000});
+      await expect(count).toHaveAttribute('aria-pressed','true');
+    }
     const pass=page.getByTestId('play-pass');
     await pass.getByRole('button',{name:/^(Pass and play|Start game)$/}).click({timeout:15_000});
-    if(game.allowed_player_counts.length>1){
-      const setup=page.getByRole('dialog',{name:'Pass and play',exact:true});
-      if(process.env.CHAOS_ALL_ROSTERS){
-        const count=setup.getByRole('button',{name:`Players: ${players}`,exact:true});
-        await count.click({timeout:15_000});
-        await expect(count).toHaveAttribute('aria-pressed','true');
-      }
-      await setup.getByRole('button',{name:'Pass and play',exact:true}).click({timeout:15_000});
-    }
     const stage=page.getByTestId('game-stage');
     const ready=page.getByRole('button',{name:'I’m ready',exact:true});
     // Private hands use the same handoff screen before the first turn.
