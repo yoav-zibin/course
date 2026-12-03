@@ -2876,6 +2876,26 @@ placement under the 14-part winged Beetle Drive rules. [Buglife rules][beetle-bu
 [beetle-buglife]: https://cdn.buglife.org.uk/2022/09/BeetleDrive.pdf
 [beetle-wildlife]: https://www.worcswildlifetrust.co.uk/sites/default/files/2020-04/Beetle%20drive.pdf
 
+### Cuarenta v3
+
+Export `server.js`, `ui.js`, `ui_instructions.txt` and `presentation.json`
+from [pinned v2][cuarenta-v2]. Omit `ui_code` from the presentation and omit
+the synthesized English entry from `translations.json`. Take `unit_tests.json`
+from the [v2 authoring source][cuarenta-source]. Write sorted two-space UTF-8
+JSON and end each file with a newline. Apply
+[`cuarenta-v2.patch`](cuarenta-v2.patch) with `patch -p1`. Maintain the
+dedicated renderer in [the Cuarenta package](../declarative/cuarenta.json).
+
+BuildPlay plays the two-player [Pagat rules][cuarenta-rules] with automatic
+sequence captures and ronda bonuses, and a maximum of two hands. The board
+shows whose turn it is, valid capture choices, which sequence cards go with
+the capture, the last play and points awarded, and the match result. The
+opening deal reports the winner to the Portal when it produces four of a kind.
+
+[cuarenta-v2]: https://buildplay.fun/games/4e4ac052-9de3-49ac-b43f-9c67b249d720/versions/2
+[cuarenta-source]: https://github.com/yoav-zibin/course/blob/3be5a76/games/declarative/cuarenta.json
+[cuarenta-rules]: https://www.pagat.com/fishing/cuarenta.html
+
 ### Card tables, seed motion, and pair feedback
 
 | Game | Base version | Published version | Patch |

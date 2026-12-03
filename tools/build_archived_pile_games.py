@@ -6,9 +6,7 @@ import re
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS
 
 PARTITION_GAMES = {"basra", "tablanet"}
-CHOICE_GAMES = {"cuarenta"} | PARTITION_GAMES
-GAMES = {"cuarenta": ("cuarenta", None),
-         "basra": ("basra", None), "tablanet": ("tablanet", None),
+GAMES = {"basra": ("basra", None), "tablanet": ("tablanet", None),
          "bastra": ("capture", None), "last_card": ("shed", 12), "macau": ("shed", 12),
          "one_card": ("shed", 5), "tablanette": ("capture", None), "whot": ("whot", None),
          "zwickern": ("capture", None)}
@@ -56,27 +54,25 @@ def rebuild(kind, package, source):
     for i, locale in enumerate(LOCALES):
         strings = english if locale == "en" else package["translations"][locale]["client_strings"]
         strings.update({key: entries[i] for key, entries in TEXT.items()})
-    height = 563 if mode == "capture" else 552 if kind in CHOICE_GAMES else 491
+    height = 563 if mode == "capture" else 552 if kind in PARTITION_GAMES else 491
     settings = {"kind": mode, "wild": wild}
     if kind in PARTITION_GAMES:
         settings.update(partition=True, mandatory=kind == "basra")
         source = capture_helpers(package["server_code"], kind) + "\n\n" + source
-    elif kind == "cuarenta":
-        settings.update(values=dict(zip("A234567", range(1, 8), strict=True)))
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
         "viewport": {"width": 620, "height": height},
         "boards": [
-            {"id": "table" if kind in CHOICE_GAMES else "main", "kind": "free", "x": 0, "y": 0, "width": 620, "height": height,
+            {"id": "table" if kind in PARTITION_GAMES else "main", "kind": "free", "x": 0, "y": 0, "width": 620, "height": height,
              "color": "#243b41", "line_color": "#243b41"},
             {"id": "felt", "kind": "zone", "x": 17, "y": 138, "width": 586,
-             "height": 204 if mode == "capture" or kind in CHOICE_GAMES else 128, "color": "#36565a", "line_color": "#867758"},
+             "height": 204 if mode == "capture" or kind in PARTITION_GAMES else 128, "color": "#36565a", "line_color": "#867758"},
         ],
         "piece_types": {
             **({
                 "hint": {"shape": "rect", "width": 71, "height": 76, "color": "#98c3aa"},
                 "selected": {"shape": "rect", "width": 73, "height": 78, "color": "#f1cd80"},
-            } if kind in CHOICE_GAMES else {}),
+            } if kind in PARTITION_GAMES else {}),
             "red": {"shape": "card", "width": 65, "height": 70, "font_size": 24,
                     "color": "#fff1d6", "text_color": "#963941"},
             "dark": {"shape": "card", "width": 65, "height": 70, "font_size": 24,
@@ -98,7 +94,7 @@ def main():
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        renderer = "archived_capture_ui.js" if kind in CHOICE_GAMES else "archived_pile_ui.js"
+        renderer = "archived_capture_ui.js" if kind in PARTITION_GAMES else "archived_pile_ui.js"
         rebuild(kind, package, (PACKAGES / renderer).read_text(encoding="utf-8"))
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
