@@ -43,9 +43,9 @@ const gameUI = {
       const suit = suitOf(value);
       const face = RANKS[value % 13] + SUITS[suit];
       const red = suit === 1 || suit === 2;
-      if (move) scene.pieces.push({id: 'halo_' + value, board: 'table', type: 'halo', position});
+      if (move) scene.pieces.push({id: 'halo_' + value, board: 'table', type: 'halo', position, actions: []});
       scene.pieces.push({id: 'card_' + value, board: 'table', type: red ? 'red_card' : 'black_card',
-        position, text: face});
+        position, text: face, actions: []});
       if (!move) return;
       const id = (move.card === undefined ? 'discard_' : 'play_') + value;
       scene.targets.push({id, board: 'table', position,
