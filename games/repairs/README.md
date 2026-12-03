@@ -2233,3 +2233,25 @@ booths. Purchase, restoration and work options show their costs and effects.
 The scoreboard marks the active painter or final winners and shows the cash
 conversion at the end. The original base-game implementation includes the
 alternating Leonardo controller in two-player games. [Queen Games rulebook](https://rules.queen-games.com/fresco_en.pdf)
+
+### Bastra v2
+
+Export the [pinned v1 authoring package][bastra-v1]. Write server rules, UI
+code and UI instructions to `server.js`, `ui.js` and
+`ui_instructions.txt`. Serialize the rest of the declarative UI, seven
+authored translations, and existing examples and schemas as
+`presentation.json`, `translations.json` and `unit_tests.json` in sorted
+two-space UTF-8 JSON. Use one trailing newline per file. Apply
+`bastra-v1.patch` with `patch -p1` to reconstruct the updated fields.
+
+The compact table previews the server's automatic captures before play and
+marks the cards affected. It names the active player, shows the last play
+and breaks down card points, Bastra bonuses and the majority bonus at the
+end. A platform-ended match has its own status. BuildPlay uses Egyptian
+capture and scoring rules for two players over one deal, with four-card
+hands, automatic match and sum captures, Jack and 7♦ sweeps, and a draw on
+equal scores. [Pagat’s rules][bastra-pagat] · [Clearwave’s rules][bastra-clearwave]
+
+[bastra-v1]: https://buildplay.fun/games/515b2eec-7f69-459f-a6b4-6f667dfa54b5/versions/1
+[bastra-pagat]: https://www.pagat.com/fishing/basra.html
+[bastra-clearwave]: https://gamenight.clearwaveapps.com/play/basra/
