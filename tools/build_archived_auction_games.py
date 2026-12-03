@@ -105,7 +105,7 @@ def rebuild_modern_art(package):
 
 def rebuild_high_society(package):
     english = package["declarative_ui"]["strings"]
-    localized = json.loads((PACKAGES / "high_society_strings.json").read_text(encoding="utf-8"))
+    localized = json.loads((PACKAGES / "high_society" / "strings.json").read_text(encoding="utf-8"))
     keep = ("activity_turn", "bid", "board_draw", "choose_note", "discard_card",
             "discard_luxury", "pass", "points", "server_illegal")
     for i, locale in enumerate(LOCALES):
