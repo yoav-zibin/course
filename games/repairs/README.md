@@ -5643,3 +5643,11 @@ no-legal-move draw, and 300-move cap. The board shows reserve shapes, legal
 anchors and their three-dot previews, the latest piece, and the winning
 chain. The public board and reserves enable pass-and-play. The no-legal-move
 draw uses the same move enumeration as the generators.
+
+### Ultimate tic-tac-toe v3
+
+Export the `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/446bf79e-06e9-485d-b2a3-00bd93868dfb/versions/2)
+as `ui.js` with LF endings and one final newline. Apply
+[ultimate-tic-tac-toe-v2.patch](ultimate-tic-tac-toe-v2.patch) with `patch -p1`.
+Regenerate using the v2 command above. The decorative tiles declare no
+actions so the renderer sends taps to the centered legal targets.
