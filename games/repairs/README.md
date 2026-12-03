@@ -4997,3 +4997,24 @@ last action and result. A mill on move 400 can no longer start a 401st move.
 [Novel Games](https://www.novelgames.com/en/elevenmensmorris/) documents
 the eleven-piece game with flying. [Masters Traditional Games](https://www.mastersofgames.com/rules/morris-rules.htm)
 documents the diagonal layout, optional flying and the usual win conditions.
+
+### Quartets v2
+
+Export [pinned v1](https://buildplay.fun/games/567dfdb9-ed60-4ec8-a04b-0987e4ada219/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`ui_instructions.txt`, and `translations.json` without synthesized English.
+Use the four existing examples in the v1 import package for `unit_tests.json`.
+Normalize JavaScript to LF and serialize JSON with sorted keys, two-space
+indentation, and unescaped Unicode. End each export with one newline.
+Apply [quartets-v1.patch](quartets-v1.patch) with `patch -p1`.
+The [maintained package](../declarative/quartets.json) embeds the
+[game reducer](../declarative/quartets_ui.js) after its source string table.
+
+The 2–6 player BuildPlay variant follows the 52-card [Bicycle Go Fish rules](https://bicyclecards.com/how-to-play/go-fish/).
+Players request every card of a rank they hold, draw from the stock on a miss,
+and automatically set aside each completed quartet. The
+[European Commission's Classic Quartet rules](https://regions-and-cities.ec.europa.eu/policy/communication/campaigns/card-game-rules_en)
+describe the related specific-card, fully dealt variant. The table groups
+the private hand by rank, identifies legal opponents by name, and shows the
+stock, last request, public hand counts, collected ranks, and final standings.
+The rules return an explicit win or draw independently of token payouts.
