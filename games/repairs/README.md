@@ -6326,3 +6326,20 @@ defines Fermi, Pico and Bagels for a three-digit secret with distinct digits.
 BuildPlay keeps its two- to four-player race for one code, with ten guesses
 per player and a draw if nobody cracks it. The keypad makes legal digits
 visible and the public history shows the latest clue first.
+
+### Santorini v4
+
+Export [pinned v3](https://buildplay.fun/games/cf74f047-f5e8-43ab-9cf8-308b373bf4b7/versions/3)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, and `ui_instructions.txt`. Use UTF-8, sorted two-space
+JSON, and one final LF per file. Apply [santorini-v3.patch](santorini-v3.patch)
+with `patch -p1`. The [resulting package](../declarative/santorini.json)
+includes the [authored reducer](../declarative/santorini_ui.js) prefixed with
+the English presentation strings.
+
+The [Roxley rules](https://files.roxley.com/Santorini-Rulebook-Web-2016.08.14.pdf#page=1)
+describe the base two-player game without God Powers. This version keeps
+BuildPlay's alternating worker placement and solo opponent. The board
+previews the move before building, including legal builds on the vacated
+square. It shows actionable workers and squares, visible tower levels, and
+whether a climb or a blocked opponent ended the match.
