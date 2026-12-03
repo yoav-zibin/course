@@ -3,6 +3,12 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For XCOM: The Board Game v3, export [pinned v2][xcom-v2]. Serialize
+`declarative_ui` without `ui_code` to `presentation.json` using sorted
+two-space UTF-8 JSON with one trailing newline. Apply
+`xcom-the-board-game-v2.patch` with `patch -p1`. This removes the old
+panel background, which extended beyond the compact board and overlapped it.
+
 For XCOM: The Board Game v2, export the [pinned v1 package][xcom-v1].
 Write the server and presentation code verbatim to `server.js` and `ui.js`.
 Serialize the remainder of `declarative_ui`, the seven authored translations,
@@ -20,6 +26,7 @@ one action per seat per round, and a goal of 10 progress within eight
 rounds. The [Fantasy Flight Games rules][xcom-rules] describe the tabletop game.
 
 [xcom-v1]: https://buildplay.fun/games/e38da431-07be-4e7a-9611-362d4df34475/versions/1
+[xcom-v2]: https://buildplay.fun/games/e38da431-07be-4e7a-9611-362d4df34475/versions/2
 [xcom-rules]: https://images-cdn.fantasyflightgames.com/filer_public/54/ec/54ec74ce-1584-4354-9677-7fe1b1085b08/xcom_rules_reference.pdf
 
 For Janggi v10, export [pinned v9][janggi-v9] and write its presentation
