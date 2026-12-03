@@ -108,8 +108,8 @@
 +      const previous = localState.edgeKey.split(',').map(Number);
 +      last = s.edges.findIndex((owner, i) => owner !== previous[i]);
 +    }
-
-
+-
++
 -    if (KIND === 'sim') {
 -      const ox = 20, oy = 100, R = 170, cx = 210, cy = 210;
 -      const pos = Array.from({length: 6}, (_, i) => [cx + R * Math.cos((-90 + 60 * i) * Math.PI / 180), cy + R * Math.sin((-90 + 60 * i) * Math.PI / 180)]);
