@@ -4,7 +4,7 @@ import json
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 
-GAMES={"mafia":"mafia","spyfall":"spyfall","the_resistance":"resistance","codenames_four_players":"codenames"}
+GAMES={"mafia":"mafia","spyfall":"spyfall","the_resistance":"resistance"}
 TEXT={
     "board_draw":STRINGS["board_draw"],
     "night_wait":("Night phase", "Fase nocturna", "Phase nocturne", "Nachtphase",

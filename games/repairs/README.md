@@ -3,6 +3,28 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Codenames (Four Players) v2
+
+Export `server.js`, `ui.js`, `rules.txt`, `ui_instructions.txt`, and
+`presentation.json` from [pinned v1][codenames-four-v1]. Omit `ui_code`
+from the presentation and the synthesized English entry from
+`translations.json`. Export `unit_tests.json` from the original authored
+package. Use sorted, two-space UTF-8 JSON and one trailing newline per file.
+Apply [codenames_four_players-v1.patch](codenames_four_players-v1.patch)
+with `patch -p1`. The maintained package is
+[Codenames (Four Players)](../declarative/codenames_four_players.json).
+
+BuildPlay assigns one spymaster and one operative per team. Red always
+starts with nine agents against Blue's eight on a 5×5 English word grid.
+The [Czech Games Edition rulebook][codenames-four-rules] describes the
+first-guess requirement, one extra guess, and instant loss on the assassin.
+BuildPlay uses numeric clues. The clue form now requires a number from
+1 to 9 and checks overlap with unrevealed words. The board shows the active
+seat and role, the guess limit, legal cards, and the latest reveal or pass.
+
+[codenames-four-v1]: https://buildplay.fun/games/9ee0ae38-cd34-408c-973a-7981867edefb/versions/1
+[codenames-four-rules]: https://cdn.meepletron.com/rulebooks/codenames/codenames-rulebook.pdf
+
 ### Shax v2
 
 Export the [pinned v1 package][shax-v1] as `server.js`, `ui.js`,
