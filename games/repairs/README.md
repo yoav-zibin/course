@@ -22,6 +22,28 @@ wave entry labels, and lets players read saved clue results.
 [orapa-v1]: https://buildplay.fun/games/1f582ac0-a6cc-4fc0-a80b-fd52fa22122e/versions/1
 [orapa-playte]: https://www.playte.com/91
 
+### Black Orchestra v2
+
+Export [pinned v1][black-orchestra-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `ui_instructions.txt` from
+`game_ui_rules`, and `translations.json` without synthesized English. Take
+`unit_tests.json` from the [v1 authored package][black-orchestra-source].
+Use sorted two-space UTF-8 JSON and one trailing newline in each file.
+Preserve line endings within the JavaScript source strings. Apply
+[black-orchestra-v1.patch](black-orchestra-v1.patch) using `patch -p1`.
+The [authored package](../declarative/black_orchestra.json) embeds its English
+string table as `WORDS` above the [reducer](../declarative/black_orchestra_ui.js).
+
+BuildPlay's two- and three-seat variant uses shared health, shields, and a
+progress goal. The [second-edition tabletop rulebook][black-orchestra-rules]
+describes the separate board, dossier, and event-card rules. The compact table
+shows the active seat, action effects, the latest action and round strike, and
+the team's result. Lethal strikes stop health at zero.
+
+[black-orchestra-v1]: https://buildplay.fun/games/0da941a6-9ffe-44e6-ab94-13a06d48dbfa/versions/1
+[black-orchestra-source]: https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/black_orchestra.json
+[black-orchestra-rules]: https://www.world-of-board-games.com.sg/docs/Black-Orchestra-2ed.pdf
+
 ### Agram v2
 
 Export [pinned v1][agram-v1] as `server.js`, `ui.js`,
