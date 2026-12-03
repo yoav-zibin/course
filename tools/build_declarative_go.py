@@ -5,11 +5,13 @@ import json
 from pathlib import Path
 
 from game_platform.game_logic import GameLogic
+from game_platform.tools.update_game_outcomes import report_outcome
 
 PACKAGES = Path(__file__).resolve().parents[1] / 'games' / 'declarative'
 SIZES = (9, 13, 19)
 LOCALES = ('en', 'es', 'fr', 'de', 'pt', 'zh', 'hi', 'ar')
 TEXT = json.loads((PACKAGES / 'locales' / 'go.json').read_text())
+GUIDED_SIZES = (9, 13)
 
 
 def object_schema(**properties):
@@ -103,7 +105,7 @@ def presentation(size, strings):
                    + (PACKAGES / 'go.ui.js').read_text(),
     }
 
-    if size == 9:
+    if size in GUIDED_SIZES:
         spec['viewport']['height'] = 873
         spec['boards'][-1]['height'] = 77
         spec['ui_code'] += '\n' + (PACKAGES / 'go_9.ui.js').read_text()
@@ -191,7 +193,7 @@ def examples(size, logic):
 
 def package(size):
     text = dict(TEXT)
-    if size == 9:
+    if size in GUIDED_SIZES:
         text.update(json.loads((PACKAGES / 'locales' / 'go_9.json').read_text()))
     translations = []
     for i in range(len(LOCALES)):
@@ -209,8 +211,10 @@ def package(size):
             rules: translation['game_logic_rules'], instructions: translation['game_ui_rules']
         }
     server_code = f'const GO_SIZE = {size};\n' + (PACKAGES / 'go.server.js').read_text()
-    if size == 9:
+    if size in GUIDED_SIZES:
         server_code += '\n' + (PACKAGES / 'go_9.computer.js').read_text()
+    if size == 13:
+        server_code = report_outcome(server_code, 'winner')
     contracts = schemas(size)
     cases = list(examples(size, GameLogic(server_code, game_schemas=contracts)))
     cover = [-1] * (size ** 2)
