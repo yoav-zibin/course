@@ -3,6 +3,28 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Grid Chess v2
+
+Export the [pinned v1 game][grid-chess-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `translations.json` without the
+synthesized English locale, `rules.txt`, and `ui_instructions.txt`. Copy
+`unit_tests.json` from the [original authored package][grid-chess-original].
+Use sorted two-space UTF-8 JSON and a final newline in each export. Apply
+[grid_chess-v1.patch](grid_chess-v1.patch) with `patch -p1`. The
+[maintained package](../declarative/grid_chess.json) embeds the
+[Grid Chess reducer](../declarative/grid_chess_ui.js) after its English strings.
+
+[Stead’s original rules][grid-chess-rules] require both moves and attacks
+to cross a boundary between 2×2 blocks. The repair applies that rule to
+check, king safety, and castling and prohibits capturing a royal king.
+BuildPlay keeps castling, en passant subject to the grid, and its 300
+half-move draw. The board shows the blocks, available moves, active color,
+last move, check, and the reason the match ended.
+
+[grid-chess-v1]: https://buildplay.fun/games/0e248039-4399-491f-b7c4-450082724950/versions/1
+[grid-chess-original]: https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/grid_chess.json
+[grid-chess-rules]: https://mayhematics.com/v/grid.htm
+
 ### Racing Kings v2
 
 Export the [pinned v1 game][racing-kings-v1] as `server.js`, `ui.js`,

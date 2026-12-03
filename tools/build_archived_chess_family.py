@@ -16,7 +16,7 @@ DRAUGHTS = {
 LETTER_CHESS = {
     "alice_chess": (8, 8), "atomic_chess": (8, 8), "capablanca_chess": (10, 8),
     "chess960": (8, 8), "courier_chess": (12, 8), "cylinder_chess": (8, 8),
-    "extinction_chess": (8, 8), "grand_chess": (10, 10), "grid_chess": (8, 8),
+    "extinction_chess": (8, 8), "grand_chess": (10, 10),
     "horde_chess": (8, 8), "king_of_the_hill": (8, 8), "losing_chess": (8, 8),
     "marseillais_chess": (8, 8), "monochromatic_chess": (8, 8),
     "progressive_chess": (8, 8),
