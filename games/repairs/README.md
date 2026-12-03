@@ -1642,7 +1642,12 @@ The board highlights the next empty slot, allows editing before submission,
 and shows both feedback counts, remaining attempts and the revealed code.
 The instructions distinguish solo loss from a multiplayer draw.
 
+For Mini Mastermind v3, apply `mini-mastermind-v2.patch` to `ui.js` from
+[pinned v2][mini-mastermind-v2]. Long display names are shortened to fit
+the turn banner and the name column without covering the pegs.
+
 [mini-mastermind-v1]: https://buildplay.fun/games/96432788-fdba-40d1-b9d9-51b7bda304fa/versions/1
+[mini-mastermind-v2]: https://buildplay.fun/games/96432788-fdba-40d1-b9d9-51b7bda304fa/versions/2
 [mastermind-rules]: https://www.hasbro.com/common/documents/430e4f3f6bfd10148a8ef35124427085/E0A7EB4950569047F5C0080A51F685F8.pdf#page=2
 
 For Conquian v7, apply `conquian-v6.patch` to the authoring package pinned
