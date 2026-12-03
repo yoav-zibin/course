@@ -4690,6 +4690,31 @@ the last opposing piece. [Digital Ludeme Project rules][kharbaga-rules]
 [kharbaga-original]: https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/kharbaga.json
 [kharbaga-rules]: https://ludii.games/details.php?keyword=Kharbaga
 
+### Klaberjass v2
+
+Export [pinned v1][klaberjass-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `translations.json` without English,
+`rules.txt`, and `ui_instructions.txt`. Use `unit_tests.json` from the
+[original authored package][klaberjass-original]. Write sorted, two-space
+UTF-8 JSON with a final newline. End each source and text file with a
+single newline and apply [klaberjass-v1.patch](klaberjass-v1.patch) with
+`patch -p1`. The [authored package](../declarative/klaberjass.json) contains
+the merged result.
+
+BuildPlay plays one nine-trick deal with a 32-card deck, both nine-card
+hands dealt up front, compulsory trump choice after three passes, and a
+defender win on tied points. [ASS Altenburger][klaberjass-altenburger]
+and [Pagat][klaberjass-pagat] describe longer variants with declarations.
+The table displays legal card actions, each bidding stage, current and previous
+trick cards in play order, and points from the most recent trick including the
+last-trick bonus. Computer players consider their hand when deciding
+whether to accept the turned suit.
+
+[klaberjass-v1]: https://buildplay.fun/games/bd5d1da1-8d83-40e2-8815-4ae9f7b8d7d9/versions/1
+[klaberjass-original]: https://github.com/yoav-zibin/course/blob/0c338e7ed0dd80a0de9f1717e11ce80b43794dea/games/declarative/klaberjass.json
+[klaberjass-altenburger]: https://www.spielkarten.com/wp-content/uploads/2019/07/22501345_365erSpielesammlung.pdf#page=50
+[klaberjass-pagat]: https://www.pagat.com/jass/bela.html
+
 ### Tute v2
 
 Export the [pinned v1 presentation][tute-v1] as `ui.js`, `presentation.json`
