@@ -3,6 +3,13 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Ataxx v9, extract `server_code` from the [pinned v8 package][ataxx-v8]
+as `server.js` with one trailing newline. Apply `ataxx-v8.patch` with
+`patch -p1`. Either player now wins when they convert the opponent's final
+piece. All other endings still use the same piece-count rule.
+
+[ataxx-v8]: https://buildplay.fun/games/0bd0b8dc-9aeb-4081-9e3c-5da7ae9554e4/versions/8
+
 For Ataxx v8, export the authoring package pinned at [v7][ataxx-v7].
 Write the server code, UI code and instructions to `server.js`, `ui.js`
 and `ui_instructions.txt`. Serialize the declarative UI without `ui_code` as
