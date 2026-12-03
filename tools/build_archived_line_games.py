@@ -10,8 +10,8 @@ LAYOUTS = {
     "tic_tac_toe_4x5": ("tictactoe", 5, 4, 99),
     "kayles_13": ("kayles", 7, 2, 72),
     "qubic": ("layers", 4, 4, 63),
-    "score_four": ("layers", 4, 4, 63),
 }
+# Score Four keeps its gravity-specific presentation in its game package.
 TEXT = {
     **STRINGS,
     "line_remove_one": ("Remove one pin", "Quitar un bolo", "Enlever une quille", "Einen Kegel entfernen", "Tirar um pino", "取走一个瓶", "एक पिन हटाएँ", "أزل قطعة واحدة"),
