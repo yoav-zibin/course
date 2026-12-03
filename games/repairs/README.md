@@ -55,6 +55,15 @@ legal placements, the latest placement, and the winning group. The
 [Kadon edition][y-rules] describes the objective and the optional pie
 rule. [Sangwin's rules][y-triangular] show the regular triangular board.
 
+### Y v3
+
+Export `declarative_ui.ui_code` from [pinned v2][y-v2] as `ui.js` and
+apply [y-v2.patch](y-v2.patch) with `patch -p1`. The hosted browser
+audit on v2 found that tapping the board saved no placements on desktop
+or phone. The game now declares the board artwork passive so the
+hexagonal targets receive placement taps.
+
+[y-v2]: https://buildplay.fun/games/0654cacd-1e4e-43ad-93a0-e94ee5d26248/versions/2
 [y-v1]: https://buildplay.fun/games/0654cacd-1e4e-43ad-93a0-e94ee5d26248/versions/1
 [y-original]: https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/y.json
 [y-rules]: https://www.gamepuzzles.com/gameofy.htm

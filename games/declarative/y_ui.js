@@ -21,7 +21,7 @@ const gameUI = {
     };
     const label = (id, value, y, font_size, ink = '#f2f6fa') =>
       scene.labels.push({id, text: value, x: 20, y, font_size, color: ink});
-    const piece = (id, type, position) => scene.pieces.push({id, type, board: 'play', position});
+    const piece = (id, type, position) => scene.pieces.push({id, type, board: 'play', position, actions: []});
 
     const won = Number.isInteger(view.winner) && view.winner >= 0;
     const finished = view.over || state.status === 'over';
