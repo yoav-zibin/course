@@ -3006,3 +3006,27 @@ retain the [American 62-point Double Pedro profile][cinch-pagat] with the
 [cinch-v1]: https://buildplay.fun/games/55fed9ee-54dc-4572-b87d-9fc388a6dcbb/versions/1
 [cinch-pagat]: https://www.pagat.com/allfours/pedro.html
 [cinch-guru]: https://guruofcards.com/en/games/cinch/
+
+### Macau v2
+
+Export the [pinned v1 game][macau-v1] rules and reducer as `server.js` and
+`ui.js` with their original line endings. Save `description.txt`,
+`rules.txt` and `ui_instructions.txt` with a trailing newline. Save the
+other declarative UI fields as `presentation.json` with its top-level keys
+sorted. Save the seven authored locales and tutorial as `translations.json`
+and `tutorial.json`, and the v1 approved examples and schemas from the
+authored package as `unit_tests.json`. Use two-space UTF-8 JSON with one
+trailing newline, retaining the authored key order except in the presentation
+file. Apply [macau-v1.patch](macau-v1.patch) with `patch -p1`. The maintained
+source is [the game package](../declarative/macau.json).
+
+The five-card BuildPlay variant uses suit and rank matching, wild aces, and
+cross-stacking 2s and 3s as documented in [LITE Games' Macau rules][macau-lite].
+BuildPlay deals one hand for 2–4 players, allows voluntary draws that end the
+turn, and compares hand counts at the 200-turn limit. A ten can open the
+discard pile as an ordinary card. The table identifies the current player,
+the last play or draw, and the current suit or draw penalty. Larger card
+targets and a dedicated ace suit choice support narrow screens.
+
+[macau-v1]: https://buildplay.fun/games/37cd9e7e-6b01-4d03-986c-5aa7844095f3/versions/1
+[macau-lite]: https://litegames.freshdesk.com/en/support/solutions/articles/60000701373-crazy-eights-rules-macau
