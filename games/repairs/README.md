@@ -4798,3 +4798,23 @@ and any bonus it earned, and the final winner. [Djeco rulebook][nain-jaune-djeco
 [nain-jaune-v1]: https://buildplay.fun/games/c7d87fcd-5f4c-40b1-b261-672c294da4f2/versions/1
 [nain-jaune-djeco]: https://www.magasindejouets.fr/img/cms/regles/djeco/DJ05237-RDJ-FR-EN-DE-ES-IT-PT-NL-SV-DA-RU.pdf#page=5
 [nain-jaune-papj]: https://www.papj.fr/contentpapj/uploads/2021/05/Regle-du-jeu-Le-nain-jaune.pdf
+
+### Pandemic Legacy v2
+
+Export the [pinned v1 package](https://buildplay.fun/games/84a60009-19fc-4305-999a-085be8b44152/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Take `unit_tests.json` from the
+[original package](https://github.com/yoav-zibin/course/blob/fc1a6a117c1451d9ae926c2762abe4545b3a3747/games/declarative/pandemic_legacy.json).
+Use sorted, two-space UTF-8 JSON and one trailing newline per export.
+Apply [pandemic-legacy-v1.patch](pandemic-legacy-v1.patch) with `patch -p1`.
+Rebuild the [authored package](../declarative/pandemic_legacy.json) presentation
+with `python3 tools/build_pandemic_legacy.py`.
+
+BuildPlay uses an eight-city standalone scenario for two to four players.
+Each turn has two actions and curing a disease costs three cards of one
+color at Atlanta. The [Z-Man Games Season 1 rules](https://www.zmangames.com/game/pandemic-legacy-season-1/)
+describe the tabletop campaign and its practice scenario. The repair shows
+legal routes, full hands grouped by city and disease, public action and
+infection feedback, and the cause of defeat. Computer teammates return to
+Atlanta when they have the cards for a cure.

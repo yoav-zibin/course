@@ -4,6 +4,7 @@ import re
 
 from build_archived_abstract_games import PACKAGES
 from build_archived_tactical_cards import tile
+from build_pandemic_legacy import rebuild as pandemic_board
 
 COLORS = ("#a8c5e8", "#e7a9a1", "#edce88", "#a4ccb2", "#c9acdd", "#e5b08d")
 GAMES = {
@@ -25,13 +26,15 @@ def array(code, name):
 
 
 def rebuild(package, kind, source):
+    if kind == "pandemic_legacy":
+        return pandemic_board(package)
     color, field, prefix, words = GAMES[kind]
     strings = package["declarative_ui"]["strings"]
     code = package["server_code"]
     data = {"kind": kind, "colors": COLORS}
     if prefix:
         data.update(nodes=[prefix + word for word in words.split()], coords=COORDS)
-        if kind in {"imperial", "pandemic_legacy"}:
+        if kind == "imperial":
             data["edges"] = sorted({tuple(sorted((i, j))) for i, row in enumerate(array(code, "ADJ")) for j in row})
         else:
             data["edges"] = array(code, "LINKS" if kind != "brass_lancashire" else "EDGES")
@@ -48,8 +51,6 @@ def rebuild(package, kind, source):
     if kind == "imperial":
         data["companies"] = ["power_" + word for word in ("austria", "france", "germany", "britain")]
         data["bonds"] = array(code, "BOND_VALUES")
-    if kind == "pandemic_legacy":
-        data["diseases"] = array(code, "DISEASE_OF")
     if kind == "through_the_ages":
         cards = "farm mine granary irrigation writing chief theatre library market engineering philosophy king cathedral university palace steam printing pyramid"
         data.update(cards=["card_" + card for card in cards.split()],
@@ -70,8 +71,7 @@ def rebuild(package, kind, source):
     }
     types.update({f"player_{i}": tile(26, 26, c, 15, "circle") for i, c in enumerate(COLORS)})
     types.update({f"rail_{i}": tile(42, 5, c, 15) for i, c in enumerate(COLORS)})
-    cargo = ("#eda99e", "#abcce9", "#e9d187", "#aaa4b6") if kind=="pandemic_legacy" else COLORS
-    types.update({f"cargo_{i}": tile(22, 22, c, 13) for i, c in enumerate(cargo)})
+    types.update({f"cargo_{i}": tile(22, 22, c, 13) for i, c in enumerate(COLORS)})
     viewport = {"width": 680, "height": 761}
     field_top, field_height = 185, 450
     if kind == "brass_lancashire":
