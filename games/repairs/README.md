@@ -6081,3 +6081,21 @@ documents the opposite-color adjacency restriction and the first player
 without a move losing. BuildPlay uses a 5×5 grid with edge adjacency and
 Blue first. The repair centers legal targets, makes artwork passive, and
 shows the active color, blocked squares, recent placements and the result.
+
+### Brisca v2
+
+Export [pinned v1](https://buildplay.fun/games/19bbb1b5-2005-42c6-b751-c20a279e5906/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `unit-tests.json`
+from the original authoring package. Keep JavaScript line endings and use
+sorted two-space UTF-8 JSON with a final newline. Apply
+[brisca-v1.patch](brisca-v1.patch) with `patch -p1` and keep the other
+authoring fields. The checked-in UI is rebuilt with
+`python3 tools/build_archived_trick_games.py brisca`.
+
+[Fournier's Brisca rules](https://www.nhfournier.es/como-jugar/brisca/)
+describe unrestricted card play, the trump and led-suit order, drawing
+with the winner first, and a 60–60 draw. BuildPlay plays one two-player
+hand with French suits, seat 0 opening, and no trump exchanges or claims.
+The repair uses the platform's match-seeded shuffle and shows legal cards,
+the active player, stock, trick points, and the final score.

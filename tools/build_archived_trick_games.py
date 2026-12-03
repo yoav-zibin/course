@@ -74,6 +74,13 @@ INSTRUCTIONS = (
 
 
 def rebuild(kind, package, source):
+    if kind == "brisca":
+        ui = package["declarative_ui"]
+        words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=True)
+        authored_ui = (PACKAGES / "brisca_ui.js").read_text(encoding="utf-8")
+        ui["ui_code"] = f"const WORDS = {words};\n\n" + authored_ui
+        return
+
     if kind in {"agram", "bid_euchre", "bierkopf", "black_maria", "brandeln", "forty_five", "fox_in_the_forest", "german_whist", "julepe", "kille_varmland", "mouche", "oh_hell", "poch", "polignac", "preference", "rook", "ruff_and_honours", "tarneeb", "tute"}:
         if kind == "black_maria":
             package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
