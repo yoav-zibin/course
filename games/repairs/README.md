@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Mehen v13, apply `mehen-v12.patch` to the authoring package pinned at
+v12 (`da9757af-4ab4-4e8e-88ae-eb06f1cec5b5`). Extract the server and UI code
+and UI instructions as `server.js`, `ui.js` and `ui_instructions.txt`.
+Serialize the UI's boards, piece types, strings and viewport, the approved
+examples and schemas (`unit_tests.json`), and the seven authored translations
+as sorted, two-space UTF-8 JSON. End each file with a newline and apply
+`patch -p1`.
+
+Both player rows show each piece's location and progress. Highlighted cards
+show the destination and play that move in one tap. The coil marks the last
+landing, with capture and bounce feedback. Finished pieces stay safe at the
+head and the safeguard settles on the 150th accepted move. The two-player
+three-piece race, bounce rule and automatic casting are the existing BuildPlay
+variant. The [publisher's simple reconstruction][mehen-simple] also races to
+the head; the [Egypt Exploration Society][mehen-ees] presents a reconstruction
+with a return journey and lions. Neither source establishes the ancient rules.
+
+[mehen-simple]: https://c.tabletopia.com/games/hyena/rules/mehen-eng/en
+[mehen-ees]: https://www.ees.ac.uk/resource/games-in-ancient-egypt.html
+
 For Gomoku v8, apply `gomoku-v7.patch` to the authoring package pinned
 at v7 (`da303ede-4a34-4176-a2a6-6bd4ba444a96`). Extract `server.js`,
 `ui.js` (the package's `ui_code`), `rules.txt`, and `ui_instructions.txt`
