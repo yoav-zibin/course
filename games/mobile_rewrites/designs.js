@@ -236,27 +236,53 @@ const barnyard_relay = {
 };
 
 const four_seasons_commons = {
-  limit:24,
-  setup:()=>({grid:range(9).map(()=>-1),water:3,season:0}),
-  options(s) {
-    return s.data.grid.flatMap((cell,i)=>cell===-1?[option(String(i+1)+" "+["🌿","🌊","⚙"][s.data.season],i)]:[])
-      .concat(s.data.water<8?[option("🌊 +2",9)]:[]);
+  limit: 24,
+  cap: 8,
+  setup: () => ({grid: range(9).map(() => -1), water: 3, season: 0}),
+  placementPoints(data, index) {
+    const row = Math.floor(index / 3);
+    const column = index % 3;
+    const neighbors = data.grid.filter((cell, i) =>
+      cell >= 0 && cell !== data.season &&
+      Math.abs(Math.floor(i / 3) - row) + Math.abs(i % 3 - column) === 1);
+    return 1 + neighbors.length + (data.season === 0 && data.water > 0 ? 2 : 0);
   },
-  board:s => ({board:s.data.grid.map((cell,i)=>String(i+1)+" "+(["🌿","🌊","⚙"][cell]||"·")).concat(["🌊 "+s.data.water]),hint:"choose"}),
-  move(s,i) {
-    const d=s.data;
-    if (i===9) { d.water+=2; s.scores[s.seat]++; }
-    else {
-      const row=Math.floor(i/3),col=i%3;
-      const nearby=range(9).filter(j=>Math.abs(Math.floor(j/3)-row)+Math.abs(j%3-col)===1);
-      const synergy=nearby.filter(j=>d.grid[j]>=0&&d.grid[j]!==d.season).length;
-      d.grid[i]=d.season;
-      if (d.season===0&&d.water>0) { d.water--; s.scores[s.seat]+=2; }
-      if (d.season===1) d.water=Math.min(8,d.water+1);
-      s.scores[s.seat]+=1+synergy;
+  options(state) {
+    const {grid, water, season} = state.data;
+    const options = grid.flatMap((cell, i) =>
+      cell === -1 ? [option(String(i + 1) + " " + ["🌿", "🌊", "⚙"][season], i)] : []);
+    if (water < this.cap) options.push(option("💧 +" + Math.min(2, this.cap - water), 9));
+    return options;
+  },
+  board(state) {
+    const {grid, water, season, lastAction} = state.data;
+    return {
+      board: grid.map((cell, i) => String(i + 1) + " " + (["🌿", "🌊", "⚙"][cell] || "·"))
+        .concat(["🌊 " + water]),
+      hint: "choose",
+      commons: {
+        grid, water, project: season, cap: this.cap,
+        points: grid.map((cell, index) => cell === -1 ? this.placementPoints(state.data, index) : 0),
+        last: lastAction || null,
+      },
+    };
+  },
+  move(state, index) {
+    const data = state.data;
+    const {season, water} = data;
+    const refill = index === 9;
+    const points = refill ? 1 : this.placementPoints(data, index);
+    if (refill) {
+      data.water = Math.min(this.cap, water + 2);
+    } else {
+      data.grid[index] = season;
+      if (season === 0 && water > 0) data.water--;
+      if (season === 1) data.water = Math.min(this.cap, water + 1);
     }
-    d.season=(d.season+1)%3;
-    if (d.grid.every(cell=>cell>=0)) return {finish:true,winners:rank(s.scores)};
+    state.scores[state.seat] += points;
+    data.lastAction = {seat: state.seat, index, project: season, points, waterChange: data.water - water};
+    data.season = (season + 1) % 3;
+    if (data.grid.every(cell => cell >= 0)) return {finish: true, winners: rank(state.scores)};
   },
 };
 

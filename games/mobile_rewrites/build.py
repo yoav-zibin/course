@@ -135,6 +135,16 @@ def build(record, motif):
             repeated={"type": "boolean"}, lastSeat={"type": ["integer", "null"], "minimum": 0, "maximum": 3},
         )
         view_schema["required"].append("relay")
+    if key == "four_seasons_commons":
+        view_schema = game_schemas["view"]
+        last_action = obj(seat=integer(0, 3), index=integer(0, 9), project=integer(0, 2),
+                          points=integer(1, 7), waterChange=integer(-1, 2))
+        view_schema["properties"]["commons"] = obj(
+            grid=array(integer(-1, 2), 9), water=integer(0, 8), project=integer(0, 2),
+            cap={"const": 8}, points=array(integer(0, 7), 9),
+            last={"anyOf": [last_action, {"type": "null"}]},
+        )
+        view_schema["required"].append("commons")
     cases = examples(code, game_schemas, player_counts, colors, motif)
     case_images = [case["images"][2] for case in cases[:3]]
     bg, accent = colors
@@ -202,6 +212,30 @@ def build(record, motif):
             strings=words["en"],
             ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False, indent=2) + ";\n\n"
                     + (HERE / "crossroads_journal_ui.js").read_text(),
+        )
+    if key == "four_seasons_commons":
+        localized = json.loads((HERE / "four_seasons_commons_strings.json").read_text())
+        words = {lang: {"server_choose_an_available_action": words[lang]["server_choose_an_available_action"],
+                        **localized[lang]} for lang in LOCALES}
+        for lang, entry in translations.items():
+            entry.update(game_ui_rules=words[lang]["instructions"], client_strings=words[lang])
+        package["ui_instructions"] = words["en"]["instructions"]
+        tile = {"shape": "rect", "width": 102, "height": 51, "font_size": 23}
+        package["declarative_ui"].update(
+            viewport={"width": 360, "height": 430},
+            boards=[{"id": "table", "kind": "free", "x": 0, "y": 0, "width": 360, "height": 430,
+                     "color": "#223b31", "line_color": "#223b31"}],
+            piece_types={
+                "legal": {**tile, "color": "#a7e1b4", "text_color": "#172c24"},
+                "built": {**tile, "color": "#405e51", "text_color": "#fff7df"},
+                "latest": {**tile, "color": "#60754b", "text_color": "#fff7df"},
+                "empty": {**tile, "color": "#2c4a3d", "text_color": "#b7cbb9"},
+                "refill": {**tile, "width": 326, "height": 48, "font_size": 18,
+                           "color": "#92d7e8", "text_color": "#173342"},
+            },
+            strings=words["en"],
+            ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False) + ";\n\n"
+                    + (HERE / "four_seasons_commons_ui.js").read_text(),
         )
     return package
 

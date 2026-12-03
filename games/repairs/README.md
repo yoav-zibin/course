@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Four Seasons Commons v3
+
+Export [pinned v2][four-seasons-commons-v2] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `ui_instructions.txt`, and
+`translations.json` without synthesized English. Take `unit_tests.json` from
+the [v2 source package][four-seasons-commons-v2-source]. Write sorted two-space
+UTF-8 JSON and one trailing newline per file. Apply
+[four-seasons-commons-v2.patch](four-seasons-commons-v2.patch) with `patch -p1`,
+or regenerate the authored package with
+`python3 games/mobile_rewrites/build.py four_seasons_commons`.
+
+BuildPlay’s original game uses a shared 3×3 board for two to four players.
+The active project cycles through garden, pond, and workshop. Legal plots now
+show their point values, and the board identifies the active player, last
+action, and final result. Adding water at seven now reaches the eight-unit cap.
+
+[four-seasons-commons-v2]: https://buildplay.fun/games/c854ea2d-1a36-4eac-8a90-42ed3ea17711/versions/2
+[four-seasons-commons-v2-source]: https://github.com/yoav-zibin/course/blob/5550c38e18f62f71c6cc4c3ba43674d3f99614d5/games/declarative/four_seasons_commons.json
+
 ### Clue Jr. v2, Texas 42 v9, and Game of the Amazons v2
 
 - Export [Clue Jr. v1][clue-jr-v1-notebook] as `ui.js` and `piece_types.json`.
