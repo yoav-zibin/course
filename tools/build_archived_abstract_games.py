@@ -117,6 +117,57 @@ def build(kind, package, source):
     }
 
 
+ACHI_STRINGS = {
+    "player": ("Player {n}", "Jugador {n}", "Joueur {n}", "Spieler {n}", "Jogador {n}", "玩家 {n}", "खिलाड़ी {n}", "اللاعب {n}"),
+    "goal": ("Make three in a row", "Forma una fila de tres", "Alignez trois pions", "Bilde eine Dreierreihe", "Faça três em linha", "连成三子", "एक कतार में तीन गोटियाँ लगाएँ", "كوّن صفًا من ثلاث قطع"),
+    "board_wait": ("{name} to play", "Turno de {name}", "Au tour de {name}", "{name} ist am Zug", "Vez de {name}", "轮到 {name}", "{name} की बारी", "دور {name}"),
+    "place_hint": ("Place on a highlighted point.", "Coloca en un punto resaltado.", "Posez sur un point marqué.", "Setze auf einen markierten Punkt.", "Coloque num ponto destacado.", "在高亮点上落子。", "चमकते बिंदु पर गोटी रखें।", "ضع قطعة على نقطة مميزة."),
+    "slide_hint": ("Select or drag a highlighted piece.", "Elige o arrastra una ficha marcada.", "Touchez ou glissez un pion marqué.", "Wähle oder ziehe einen markierten Stein.", "Toque ou arraste uma peça destacada.", "选择或拖动高亮棋子。", "चमकती गोटी चुनें या खींचें।", "حدد قطعة مميزة أو اسحبها."),
+    "land_hint": ("Tap the highlighted empty point.", "Toca el punto vacío marcado.", "Touchez le point vide marqué.", "Tippe auf den markierten freien Punkt.", "Toque no ponto vazio destacado.", "点击高亮空位。", "चमकते खाली बिंदु पर टैप करें।", "اضغط على النقطة الفارغة المميزة."),
+    "placing": ("Placing pieces", "Colocación de fichas", "Pose des pions", "Setzphase", "Colocação de peças", "落子阶段", "गोटियाँ रखने का चरण", "مرحلة وضع القطع"),
+    "sliding": ("Sliding along lines", "Deslizamiento por líneas", "Déplacement le long des lignes", "Zugphase entlang der Linien", "Deslize pelas linhas", "沿线移动阶段", "रेखाओं पर चलने का चरण", "مرحلة التحريك على الخطوط"),
+    "reserve": ("Pieces to place   ● {a}   ◆ {b}", "Fichas por colocar   ● {a}   ◆ {b}", "Pions à poser   ● {a}   ◆ {b}", "Vorrat   ● {a}   ◆ {b}", "Peças por colocar   ● {a}   ◆ {b}", "剩余待落子   ● {a}   ◆ {b}", "रखने के लिए शेष   ● {a}   ◆ {b}", "القطع المتبقية للوضع   ● {a}   ◆ {b}"),
+    "slides_left": ("Slides until draw: {n}", "Jugadas hasta el empate: {n}", "Coups avant le nul : {n}", "Züge bis zum Remis: {n}", "Jogadas até ao empate: {n}", "距和棋还剩 {n} 步", "बराबरी तक शेष चालें: {n}", "النقلات المتبقية حتى التعادل: {n}"),
+    "winning_line": ("Three in a row", "Tres en raya", "Trois pions alignés", "Drei in einer Reihe", "Três em linha", "三子连线", "एक कतार में तीन गोटियाँ", "ثلاث قطع في صف"),
+    "blocked": ("The other player had no legal slide.", "El rival no podía mover.", "L’adversaire ne pouvait plus jouer.", "Die Gegenseite konnte nicht ziehen.", "O adversário ficou sem jogadas.", "另一方无棋可走。", "दूसरे खिलाड़ी के पास कोई वैध चाल नहीं थी।", "لم تكن لدى الخصم نقلة قانونية."),
+    "draw_limit": ("40 slides without a winner", "40 jugadas sin ganador", "40 déplacements sans victoire", "40 Züge ohne Sieger", "40 jogadas sem vencedor", "移动 40 步未分胜负", "40 चालों में कोई विजेता नहीं", "40 نقلة بلا فائز"),
+    "history": ("Match history", "Historial de la partida", "Historique de la partie", "Partieverlauf", "Histórico da partida", "对局记录", "मैच का इतिहास", "سجل المباراة"),
+    "stone_at": ("{name}, point {n}", "{name}, punto {n}", "{name}, point {n}", "{name}, Punkt {n}", "{name}, ponto {n}", "{name}，点 {n}", "{name}, बिंदु {n}", "{name}، النقطة {n}"),
+    "land_at": ("Slide to point {n}", "Desliza al punto {n}", "Glisser au point {n}", "Zu Punkt {n} ziehen", "Deslizar para o ponto {n}", "移到点 {n}", "बिंदु {n} पर चलें", "حرّك إلى النقطة {n}"),
+}
+
+
+def build_achi(package):
+    strings = package["declarative_ui"]["strings"]
+    for index, locale in enumerate(LOCALES):
+        table = strings if locale == "en" else package["translations"][locale]["client_strings"]
+        table.update({key: values[index] for key, values in ACHI_STRINGS.items()})
+    width, height = 360, 433
+    background, panel = "#283735", "#344b43"
+    source = (PACKAGES / "achi_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "board", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": background, "line_color": background},
+            {"id": "panel", "kind": "zone", "x": 12, "y": 83, "width": 336, "height": 306,
+             "color": panel, "line_color": panel},
+        ],
+        "piece_types": {
+            "first": piece("circle", 70, "#f4cd83"),
+            "second": piece("circle", 70, "#8fddcc"),
+            "socket": piece("circle", 14, "#a2b5a6"),
+            "source": piece("circle", 83, "#e6f0e7"),
+            "selected": piece("rect", 83, "#fff1ad"),
+            "landing": piece("circle", 35, "#fff1ad"),
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 220, "turn_pause_ms": 0},
+    }
+
+
 GRAPH_GAMES = {
     "aadu_puli_attam": (12, 6, 43, "#392841", "#544057", "#ebc1a0", "#b4d7b2"),
     "bagh_chal": (5, 5, 82, "#342d44", "#4b3f58", "#f0cc99", "#cbd6e4"),
@@ -579,7 +630,9 @@ def main():
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text())
-        if kind == "tsoro_yematatu":
+        if kind == "achi":
+            build_achi(package)
+        elif kind == "tsoro_yematatu":
             build_tsoro(package)
         elif kind == "breakthrough":
             build_breakthrough(package)

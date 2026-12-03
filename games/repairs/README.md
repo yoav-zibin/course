@@ -3982,3 +3982,21 @@ break equal fish totals by collected floes.
 [last-floe-v2]: https://buildplay.fun/games/c9e1c2ad-5329-4460-b570-b8e9bd49ab37/versions/2
 [last-floe-ffg]: https://images-cdn.fantasyflightgames.com/ffg_content/hey-thats-my-fish-board-game/hey-thats-my-fish-rulebook.pdf
 [last-floe-nextmove]: https://cdn.svc.asmodee.net/production-nextmove/uploads/2024/05/EN-HTMF-Rulebook-lowres.pdf
+
+### Achi v2
+
+Export [pinned v1](https://buildplay.fun/games/e5f761c4-1ab9-4fd8-8dd7-4ca8dded6170/versions/1)
+as `ui.js`, `presentation.json` and `translations.json`. Exclude `ui_code`
+from the presentation and the synthesized English locale from translations.
+Format JSON with sorted keys, two-space indentation, UTF-8 text and a final
+newline. Apply [achi-v1.patch](achi-v1.patch) using `patch -p1`. Rebuild the
+[authored package](../declarative/achi.json) from the
+[reducer](../declarative/achi_ui.js) with
+`python3 tools/build_archived_abstract_games.py achi`.
+
+The [Children’s Museum Houston rules](https://www.cmhouston.org/games/achi)
+and [MIND Research Institute rules](https://cdn2.hubspot.net/hubfs/237516/MIND%20Research%20Institute/MathMINDs/Printables/printable-fmn-achi.pdf#page=1)
+describe four pieces per player, wins by three in a row in either phase, and
+slides to adjacent empty points along the lines. BuildPlay also ends the match
+when the next player is blocked or the 40-slide limit is reached. The board
+shows each turn and phase, legal placements and slides, and the finish.
