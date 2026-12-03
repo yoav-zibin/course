@@ -53,7 +53,8 @@ const gameUI = {
       const letter = state.grid[cell];
       const type = marked.has(cell) ? (letter ? 'matched' : 'marked')
         : latest.has(cell) ? 'recent' : letter ? 'placed' : 'blank';
-      pieces.push(piece('cell_' + cell, type, 'main', col(cell % 7), row(Math.floor(cell / 7)), letter));
+      pieces.push(piece('cell_' + cell, type, 'main', col(cell % 7), row(Math.floor(cell / 7)), letter,
+        {actions: []}));
     }
     laneNames.forEach((_, slot) => {
       const [x, y] = slotOrigins[slot];
@@ -62,7 +63,7 @@ const gameUI = {
         : state.filled[slot] ? 'filled_tag' : 'tag';
       const name = laneName(slot);
       pieces.push(piece('tag_' + slot, type, 'main', vertical ? col(x) : 43, vertical ? 20 : row(y),
-        name, {actions: available.has(slot) ? ['tap'] : [],
+        name, {selected: slot === selected, actions: available.has(slot) ? ['tap'] : [],
           aria_label: available.has(slot) ? t('lane', {lane: name, n: points(state, slot)}) : name}));
     });
     state.market.forEach((word, index) => pieces.push(piece('word_' + word,

@@ -22,6 +22,12 @@ crossing bonuses and an optional refresh when blocked. The
 [Hasbro Scrabble rules][junction-words-hasbro] document the related convention
 that new words must agree with letters already on the board.
 
+### Junction Words v3
+
+Apply [junction-words-v2.patch](junction-words-v2.patch) to the v2 reducer.
+The letter cells are passive, and the selected lane reports its selection
+to the host. The board and scoring rules carry over from v2.
+
 [junction-words-v1]: https://buildplay.fun/games/5fb5db54-129f-4020-963c-4340e5138a7e/versions/1
 [junction-words-package]: https://github.com/yoav-zibin/course/blob/592d3367bb7ea457fc1a79d6193687a6e6fb730b/games/declarative/junction_words.json
 [junction-words-hasbro]: https://www.hasbro.com/common/documents/dad2884b1c4311ddbd0b0800200c9a66/1A93F5AE19B9F369102938CC2275C388.pdf
