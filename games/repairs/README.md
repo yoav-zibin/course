@@ -6000,3 +6000,22 @@ BuildPlay plays the dealt hands directly, allows any opening lead, rotates
 the opening seat, and finishes the deal before applying the 100-point match
 limit. The repair seeds shuffles from the match, keeps completed tricks
 visible, and shows legal cards, the active player, penalties and the result.
+
+### Phom v2
+
+Export [pinned v1](https://buildplay.fun/games/80ff4b00-d69e-405e-82c1-4bba47032a36/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt`,
+`ui-instructions.txt`, and `unit-tests.json` from the approved examples and
+schemas. Use sorted two-space UTF-8 JSON and final newlines. Apply
+[phom-v1.patch](phom-v1.patch) with `patch -p1` and retain the other import
+fields. Regenerate the checked-in scripts with
+`python3 tools/build_archived_meld_actions.py phom`.
+
+BuildPlay keeps its two-player, one-deal variant with four rounds, ace-low
+runs, móm and the earlier final discard tiebreak. Layoffs and betting remain
+outside this variant. Eaten cards must stay in distinct phoms, consistent with
+[VinaGames](https://www.vinagames.com/phom.php).
+[Pipo Game](https://pipo.game/phom) documents the same meld types and
+ace-low runs, with optional rules beyond this variant. The updated table shows
+the turn, round, legal choices, latest discard or take, and showdown reason.
