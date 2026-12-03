@@ -2192,3 +2192,10 @@ a line on the same spin, the opponent of the spinner wins.
 [pendulum-foundry-v3]: https://buildplay.fun/games/882fad40-0f0d-4b95-a3bf-1efe06e50225/versions/3
 [pendulum-hasbro]: https://consumercare.hasbro.com/en-ca/product/connect-4-spin-game-features-spinning-connect-4-grid-game-for-2-players-strategy-game-for-families-and-kids-8-and-up/EE81E52E-AED6-481D-B6FC-A3D9A7B60981
 [pendulum-rules]: https://m.media-amazon.com/images/I/B1PEWOZdYRL.pdf
+
+For Pendulum Foundry v5, extract `ui.js` from the
+[pinned v4 package][pendulum-foundry-v4] with one trailing newline and apply
+`pendulum-foundry-v4.patch` with `patch -p1`. Long display names use a
+shorter label on the rack to keep the adjacent reserves readable.
+
+[pendulum-foundry-v4]: https://buildplay.fun/games/882fad40-0f0d-4b95-a3bf-1efe06e50225/versions/4
