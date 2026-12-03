@@ -3580,3 +3580,25 @@ and [Card Commons][german-whist-commons].
 [german-whist-source]: https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/german_whist.json
 [german-whist-pagat]: https://www.pagat.com/whist/german_whist.html
 [german-whist-commons]: https://play.jamesdamore.com/german-whist/rules/
+
+### Brass: Lancashire v2
+
+Export the [pinned v1 package][brass-lancashire-v1] rules and reducer as
+`server.js` and `ui.js`. Save the remaining presentation and seven authored
+translations as `presentation.json` and `translations.json`. Use the approved
+examples from the [original package][brass-lancashire-original] as
+`unit_tests.json`. Use sorted two-space UTF-8 JSON and one trailing newline per
+file, then apply [brass-lancashire-v1.patch](brass-lancashire-v1.patch) with
+`patch -p1`. The maintained package is
+[brass_lancashire.json](../declarative/brass_lancashire.json).
+
+The board shows the active player, round, affordable links, numbered town
+slots, industry costs, income, and the final standings. Each accepted action
+is recorded for turn feedback and history review. BuildPlay uses a simplified
+one-action, twelve-round variant for two to four players. Roxley's published
+edition uses cards, changing turn order, and separate Canal and Rail eras.
+[Roxley rulebook][brass-lancashire-roxley]
+
+[brass-lancashire-v1]: https://buildplay.fun/games/b571b00f-7352-4764-9310-f0e3bb6ca81b/versions/1
+[brass-lancashire-original]: https://github.com/yoav-zibin/course/blob/d896d1d/games/declarative/brass_lancashire.json
+[brass-lancashire-roxley]: https://roxley.com/products/brass-lancashire

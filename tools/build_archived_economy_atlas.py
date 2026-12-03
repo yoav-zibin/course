@@ -55,6 +55,12 @@ def rebuild(package, kind, source):
             data["edges"] = array(code, "LINKS" if kind != "brass_lancashire" else "EDGES")
     if kind == "brass_lancashire":
         data["industry"] = ["industry_" + word for word in ("coal", "iron", "cotton", "port")]
+        data["coords"] = [(78, 244), (246, 232), (458, 221), (581, 345),
+                          (515, 481), (248, 479), (72, 476), (402, 351)]
+        data["costs"] = [int(value) for value in re.findall(r"\{ cost: (\d+), vp:", code)]
+        data["linkCost"] = int(re.search(r"\bLINK_COST = (\d+);", code)[1])
+        data["incomeCap"] = int(re.search(r"\bINCOME_CAP = (\d+);", code)[1])
+        source = (PACKAGES / "brass_lancashire_ui.js").read_text(encoding="utf-8")
     if kind == "railway_1830":
         data["companies"] = ["company_" + word for word in ("bo", "nyc", "prr", "co")]
     if kind == "imperial":
@@ -86,14 +92,27 @@ def rebuild(package, kind, source):
     types.update({f"rail_{i}": tile(42, 5, c, 15) for i, c in enumerate(COLORS)})
     cargo = ("#eda99e", "#abcce9", "#e9d187", "#aaa4b6") if kind=="pandemic_legacy" else COLORS
     types.update({f"cargo_{i}": tile(22, 22, c, 13) for i, c in enumerate(cargo)})
+    viewport = {"width": 680, "height": 761}
+    field_top, field_height = 185, 450
+    if kind == "brass_lancashire":
+        viewport.update(height=585, camera_controls=True)
+        field_top, field_height = 182, 352
+        types = {
+            "town": tile(106, 59, "#c4b49b", 20),
+            "town_hot": tile(106, 59, "#a6d3b8", 20),
+            "town_selected": tile(106, 59, "#f3c465", 20),
+            "empty_slot": tile(35, 35, "#ece0c7", 18, "circle"),
+            "edge_hot": tile(47, 44, "#f3dd9c", 19, "circle"),
+            **{f"player_{i}": tile(40, 35, c, 16, "circle") for i, c in enumerate(COLORS[:4])},
+        }
     return {
         "format": "buildplay-ui", "version": 1,
-        "viewport": {"width": 680, "height": 761},
+        "viewport": viewport,
         "boards": [
-            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 680, "height": 761,
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 680, "height": viewport["height"],
              "color": color, "line_color": color},
-            {"id": "field", "kind": "zone", "x": 13, "y": 185, "width": 654,
-             "height": 450, "color": field, "line_color": "#a09079"},
+            {"id": "field", "kind": "zone", "x": 13, "y": field_top, "width": 654,
+             "height": field_height, "color": field, "line_color": "#a09079"},
         ],
         "piece_types": types, "strings": strings,
         "ui_code": f"const BOARD = {json.dumps(data)};\n"

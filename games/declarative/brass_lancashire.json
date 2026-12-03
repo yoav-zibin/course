@@ -101,7 +101,13 @@
             3,
             4,
             2
-          ]
+          ],
+          "lastMove": {
+            "action": "build",
+            "industry": 0,
+            "slot": 0,
+            "town": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -176,7 +182,13 @@
             3
           ],
           "winners": [],
-          "board_options": []
+          "board_options": [],
+          "lastMove": {
+            "action": "build",
+            "industry": 0,
+            "slot": 0,
+            "town": 0
+          }
         },
         "expected_view_of_other": {
           "slotOwner": [
@@ -655,7 +667,13 @@
             {
               "action": "pass"
             }
-          ]
+          ],
+          "lastMove": {
+            "action": "build",
+            "industry": 0,
+            "slot": 0,
+            "town": 0
+          }
         },
         "images": [
           {
@@ -1430,7 +1448,11 @@
             3,
             4,
             2
-          ]
+          ],
+          "lastMove": {
+            "action": "link",
+            "edge": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -1511,7 +1533,11 @@
             3
           ],
           "winners": [],
-          "board_options": []
+          "board_options": [],
+          "lastMove": {
+            "action": "link",
+            "edge": 0
+          }
         },
         "expected_view_of_other": {
           "slotOwner": [
@@ -2016,7 +2042,11 @@
             {
               "action": "pass"
             }
-          ]
+          ],
+          "lastMove": {
+            "action": "link",
+            "edge": 0
+          }
         },
         "images": [
           {
@@ -2796,7 +2826,13 @@
             2,
             3,
             2
-          ]
+          ],
+          "lastMove": {
+            "action": "build",
+            "industry": 2,
+            "slot": 1,
+            "town": 7
+          }
         },
         "expected_turn": [
           "u1"
@@ -2874,7 +2910,13 @@
             7
           ],
           "winners": [],
-          "board_options": []
+          "board_options": [],
+          "lastMove": {
+            "action": "build",
+            "industry": 2,
+            "slot": 1,
+            "town": 7
+          }
         },
         "expected_view_of_other": {
           "slotOwner": [
@@ -3276,7 +3318,13 @@
             {
               "action": "pass"
             }
-          ]
+          ],
+          "lastMove": {
+            "action": "build",
+            "industry": 2,
+            "slot": 1,
+            "town": 7
+          }
         },
         "images": [
           {
@@ -3961,7 +4009,10 @@
             2,
             4,
             2
-          ]
+          ],
+          "lastMove": {
+            "action": "income"
+          }
         },
         "expected_turn": [
           "u1"
@@ -4036,7 +4087,10 @@
             3
           ],
           "winners": [],
-          "board_options": []
+          "board_options": [],
+          "lastMove": {
+            "action": "income"
+          }
         },
         "expected_view_of_other": {
           "slotOwner": [
@@ -4491,7 +4545,10 @@
             {
               "action": "pass"
             }
-          ]
+          ],
+          "lastMove": {
+            "action": "income"
+          }
         },
         "images": [
           {
@@ -5370,7 +5427,10 @@
             2,
             4,
             2
-          ]
+          ],
+          "lastMove": {
+            "action": "pass"
+          }
         },
         "expected_turn": [
           "u4"
@@ -5451,7 +5511,10 @@
             2
           ],
           "winners": [],
-          "board_options": []
+          "board_options": [],
+          "lastMove": {
+            "action": "pass"
+          }
         },
         "expected_view_of_other": {
           "slotOwner": [
@@ -5908,7 +5971,10 @@
             {
               "action": "pass"
             }
-          ]
+          ],
+          "lastMove": {
+            "action": "pass"
+          }
         },
         "images": [
           {
@@ -6630,7 +6696,11 @@
             2,
             3,
             1
-          ]
+          ],
+          "lastMove": {
+            "action": "link",
+            "edge": 3
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -6705,7 +6775,11 @@
           "winners": [
             0
           ],
-          "board_options": []
+          "board_options": [],
+          "lastMove": {
+            "action": "link",
+            "edge": 3
+          }
         },
         "expected_view_of_other": {
           "slotOwner": [
@@ -6779,7 +6853,11 @@
           "winners": [
             0
           ],
-          "board_options": []
+          "board_options": [],
+          "lastMove": {
+            "action": "link",
+            "edge": 3
+          }
         },
         "images": [
           {
@@ -7412,7 +7490,11 @@
             3,
             4,
             2
-          ]
+          ],
+          "lastMove": {
+            "action": "link",
+            "edge": 2
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -7488,7 +7570,11 @@
             0,
             1
           ],
-          "board_options": []
+          "board_options": [],
+          "lastMove": {
+            "action": "link",
+            "edge": 2
+          }
         },
         "expected_view_of_other": {
           "slotOwner": [
@@ -7563,7 +7649,11 @@
             0,
             1
           ],
-          "board_options": []
+          "board_options": [],
+          "lastMove": {
+            "action": "link",
+            "edge": 2
+          }
         },
         "images": [
           {
@@ -8323,6 +8413,82 @@
           "maxItems": 4,
           "minItems": 4,
           "type": "array"
+        },
+        "lastMove": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "action": {
+                    "const": "build"
+                  }
+                },
+                "required": [
+                  "action"
+                ]
+              },
+              "then": {
+                "required": [
+                  "town",
+                  "slot",
+                  "industry"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "action": {
+                    "const": "link"
+                  }
+                },
+                "required": [
+                  "action"
+                ]
+              },
+              "then": {
+                "required": [
+                  "edge"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "action": {
+              "enum": [
+                "build",
+                "link",
+                "income",
+                "pass"
+              ],
+              "type": "string"
+            },
+            "edge": {
+              "maximum": 9,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "industry": {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "slot": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "town": {
+              "maximum": 7,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "type": "object"
         }
       },
       "required": [
@@ -8506,6 +8672,82 @@
             ],
             "type": "object"
           }
+        },
+        "lastMove": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "action": {
+                    "const": "build"
+                  }
+                },
+                "required": [
+                  "action"
+                ]
+              },
+              "then": {
+                "required": [
+                  "town",
+                  "slot",
+                  "industry"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "action": {
+                    "const": "link"
+                  }
+                },
+                "required": [
+                  "action"
+                ]
+              },
+              "then": {
+                "required": [
+                  "edge"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "action": {
+              "enum": [
+                "build",
+                "link",
+                "income",
+                "pass"
+              ],
+              "type": "string"
+            },
+            "edge": {
+              "maximum": 9,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "industry": {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "slot": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "town": {
+              "maximum": 7,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "type": "object"
         }
       },
       "required": [
@@ -8545,7 +8787,7 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"60\" y1=\"60\" x2=\"168\" y2=\"112\" stroke=\"#e5484d\" stroke-width=\"4\"/><line x1=\"168\" y1=\"112\" x2=\"248\" y2=\"88\" stroke=\"#3a86ff\" stroke-width=\"4\"/><line x1=\"168\" y1=\"112\" x2=\"140\" y2=\"208\" stroke=\"#2a9d5c\" stroke-width=\"4\"/><line x1=\"248\" y1=\"88\" x2=\"328\" y2=\"60\" stroke=\"#b9b2a0\" stroke-width=\"1.5\"/><line x1=\"248\" y1=\"88\" x2=\"232\" y2=\"200\" stroke=\"#b9b2a0\" stroke-width=\"1.5\"/><line x1=\"232\" y1=\"200\" x2=\"300\" y2=\"288\" stroke=\"#b9b2a0\" stroke-width=\"1.5\"/><line x1=\"232\" y1=\"200\" x2=\"140\" y2=\"208\" stroke=\"#b9b2a0\" stroke-width=\"1.5\"/><line x1=\"140\" y1=\"208\" x2=\"60\" y2=\"300\" stroke=\"#b9b2a0\" stroke-width=\"1.5\"/><line x1=\"140\" y1=\"208\" x2=\"300\" y2=\"288\" stroke=\"#b9b2a0\" stroke-width=\"1.5\"/><line x1=\"300\" y1=\"288\" x2=\"328\" y2=\"60\" stroke=\"#b9b2a0\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"60\" r=\"13\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"1.5\"/><rect x=\"47\" y=\"75\" width=\"11\" height=\"11\" fill=\"#2b2b2b\" stroke=\"#e5484d\" stroke-width=\"2\"/><circle cx=\"168\" cy=\"112\" r=\"13\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"1.5\"/><rect x=\"155\" y=\"127\" width=\"11\" height=\"11\" fill=\"#c2703d\" stroke=\"#3a86ff\" stroke-width=\"2\"/><circle cx=\"248\" cy=\"88\" r=\"13\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"1.5\"/><circle cx=\"328\" cy=\"60\" r=\"13\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"1.5\"/><circle cx=\"232\" cy=\"200\" r=\"13\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"208\" r=\"13\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"300\" r=\"13\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"1.5\"/><circle cx=\"300\" cy=\"288\" r=\"13\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"1.5\"/></svg>"
     }
   ],
-  "server_code": "\"use strict\";\n\n// Brass: Lancashire (simplified) for BuildPlay, 2-4 players.\n// 8 Lancashire towns joined by 10 links, 4 industry types with a fixed\n// supply. Each player takes 12 turns; one action per turn: build an\n// industry in a town, build a link between two towns, take income, or\n// pass. Points: industry VP + 1 per link + 1 per 10 coins left. Most\n// points wins; a tie splits the pot. All information is public.\n// State: { slotOwner: [16], slotKind: [16], links: [10],\n//          coins: [n], income: [n], supply: [4], moves: int }.\n// Towns have 2 industry slots each: town t uses slots 2t and 2t+1.\n// slotOwner/slotKind hold -1 when empty, else the owner seat / kind.\n// links hold -1 when unbuilt, else the owner seat.\n\nvar TOWNS = 8;\nvar EDGES = [\n  [0, 1], [1, 2], [1, 5], [2, 3], [2, 4],\n  [4, 7], [4, 5], [5, 6], [5, 7], [7, 3],\n];\nvar INDUSTRIES = [\n  { cost: 5, vp: 2, income: 2 }, // 0 coal mine\n  { cost: 5, vp: 3, income: 2 }, // 1 iron works\n  { cost: 8, vp: 4, income: 3 }, // 2 cotton mill\n  { cost: 6, vp: 3, income: 2 }, // 3 port\n];\nvar LINK_COST = 3;\nvar START_COINS = 30;\nvar START_INCOME = 3;\nvar TURNS_EACH = 12;\nvar INCOME_CAP = 20;\nvar SUPPLY = [3, 3, 4, 2];\n\nfunction pointsOf(state) {\n  var n = state.coins.length;\n  var points = [];\n  for (var i = 0; i < n; i++) points.push(0);\n  for (var s = 0; s < 16; s++) {\n    var owner = state.slotOwner[s];\n    if (owner >= 0) points[owner] += INDUSTRIES[state.slotKind[s]].vp;\n  }\n  for (var e = 0; e < 10; e++) {\n    if (state.links[e] >= 0) points[state.links[e]] += 1;\n  }\n  for (var p = 0; p < n; p++) points[p] += Math.floor(state.coins[p] / 10);\n  return points;\n}\n\nfunction winnersOf(state) {\n  var points = pointsOf(state);\n  var best = -1;\n  for (var i = 0; i < points.length; i++) {\n    if (points[i] > best) best = points[i];\n  }\n  var winners = [];\n  for (var j = 0; j < points.length; j++) {\n    if (points[j] === best) winners.push(j);\n  }\n  return winners;\n}\n\nfunction endPayouts(state, ctx) {\n  var humans = ctx.players.filter(function (player) { return player.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  var winners = winnersOf(state);\n  var humanWinners = [];\n  for (var i = 0; i < winners.length; i++) {\n    if (ctx.players[winners[i]] && ctx.players[winners[i]].kind === \"human\") {\n      humanWinners.push(ctx.players[winners[i]]);\n    }\n  }\n  var recipients = humanWinners.length > 0 ? humanWinners : humans;\n  var payouts = {};\n  for (var h = 0; h < humans.length; h++) payouts[humans[h].id] = 0;\n  var share = Math.floor(ctx.pot / recipients.length);\n  for (var r = 0; r < recipients.length; r++) {\n    payouts[recipients[r].id] =\n      share + (r < ctx.pot - share * recipients.length ? 1 : 0);\n  }\n  return payouts;\n}\n\nfunction isOver(state, n) {\n  return state.moves >= TURNS_EACH * n;\n}\n\n// Every legal move for the seat to move, in a fixed order.\nfunction legalMoves(state, seat) {\n  var moves = [];\n  var coins = state.coins[seat];\n  for (var t = 0; t < TOWNS; t++) {\n    for (var s = 0; s < 2; s++) {\n      if (state.slotOwner[t * 2 + s] !== -1) continue;\n      for (var k = 0; k < 4; k++) {\n        if (state.supply[k] > 0 && coins >= INDUSTRIES[k].cost) {\n          moves.push({ action: \"build\", town: t, slot: s, industry: k });\n        }\n      }\n    }\n  }\n  for (var e = 0; e < 10; e++) {\n    if (state.links[e] === -1 && coins >= LINK_COST) {\n      moves.push({ action: \"link\", edge: e });\n    }\n  }\n  moves.push({ action: \"income\" });\n  moves.push({ action: \"pass\" });\n  return moves;\n}\n\nconst game = {\n  newMatch: function (ctx) {\n    var n = ctx.players.length;\n    var coins = [];\n    var income = [];\n    for (var i = 0; i < n; i++) {\n      coins.push(START_COINS);\n      income.push(START_INCOME);\n    }\n    var slotOwner = [];\n    var slotKind = [];\n    for (var s = 0; s < 16; s++) {\n      slotOwner.push(-1);\n      slotKind.push(-1);\n    }\n    var links = [];\n    for (var e = 0; e < 10; e++) links.push(-1);\n    return {\n      state: {\n        slotOwner: slotOwner,\n        slotKind: slotKind,\n        links: links,\n        coins: coins,\n        income: income,\n        supply: SUPPLY.slice(),\n        moves: 0,\n      },\n      turn: [ctx.players[0].id],\n    };\n  },\n\n  applyMove: function (state, playerId, move, ctx) {\n    var n = ctx.players.length;\n    if (isOver(state, n)) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || typeof move.action !== \"string\") {\n      throw new InvalidMove(\"send a valid action\");\n    }\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    if (seat !== state.moves % n) throw new InvalidMove(\"that move is not allowed\");\n\n    var slotOwner = state.slotOwner.slice();\n    var slotKind = state.slotKind.slice();\n    var links = state.links.slice();\n    var coins = state.coins.slice();\n    var income = state.income.slice();\n    var supply = state.supply.slice();\n\n    if (move.action === \"build\") {\n      if (Object.keys(move).length !== 4 || !(\"town\" in move) || !(\"slot\" in move) || !(\"industry\" in move)) {\n        throw new InvalidMove(\"send a valid action\");\n      }\n      if (!Number.isInteger(move.town) || move.town < 0 || move.town > 7) {\n        throw new InvalidMove(\"send a town from 0 to 7\");\n      }\n      if (!Number.isInteger(move.slot) || move.slot < 0 || move.slot > 1) {\n        throw new InvalidMove(\"send a slot from 0 to 1\");\n      }\n      if (!Number.isInteger(move.industry) || move.industry < 0 || move.industry > 3) {\n        throw new InvalidMove(\"send an industry from 0 to 3\");\n      }\n      var idx = move.town * 2 + move.slot;\n      if (slotOwner[idx] !== -1) throw new InvalidMove(\"that town has no free slot\");\n      if (supply[move.industry] <= 0) throw new InvalidMove(\"that industry is sold out\");\n      if (coins[seat] < INDUSTRIES[move.industry].cost) {\n        throw new InvalidMove(\"you cannot afford that industry\");\n      }\n      slotOwner[idx] = seat;\n      slotKind[idx] = move.industry;\n      coins[seat] -= INDUSTRIES[move.industry].cost;\n      income[seat] += INDUSTRIES[move.industry].income;\n      supply[move.industry] -= 1;\n    } else if (move.action === \"link\") {\n      if (Object.keys(move).length !== 2 || !(\"edge\" in move)) {\n        throw new InvalidMove(\"send a valid action\");\n      }\n      if (!Number.isInteger(move.edge) || move.edge < 0 || move.edge > 9) {\n        throw new InvalidMove(\"send an edge from 0 to 9\");\n      }\n      if (links[move.edge] !== -1) throw new InvalidMove(\"that link is already built\");\n      if (coins[seat] < LINK_COST) throw new InvalidMove(\"you cannot afford that link\");\n      links[move.edge] = seat;\n      coins[seat] -= LINK_COST;\n    } else if (move.action === \"income\") {\n      if (Object.keys(move).length !== 1) throw new InvalidMove(\"send a valid action\");\n      coins[seat] += Math.min(income[seat], INCOME_CAP);\n    } else if (move.action === \"pass\") {\n      if (Object.keys(move).length !== 1) throw new InvalidMove(\"send a valid action\");\n    } else {\n      throw new InvalidMove(\"send a valid action\");\n    }\n\n    var next = {\n      slotOwner: slotOwner,\n      slotKind: slotKind,\n      links: links,\n      coins: coins,\n      income: income,\n      supply: supply,\n      moves: state.moves + 1,\n    };\n    var over = isOver(next, n);\n    var result = {\n      state: next,\n      turn: over ? null : [ctx.players[(seat + 1) % n].id],\n    };\n    if (over) result.payouts = endPayouts(next, ctx);\n    return result;\n  },\n\n  computerMove: function (state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    var coins = state.coins[seat];\n    // Best industry by VP, then by lower cost; break ties with the seed.\n    var best = null;\n    for (var t = 0; t < TOWNS; t++) {\n      for (var s = 0; s < 2; s++) {\n        if (state.slotOwner[t * 2 + s] !== -1) continue;\n        for (var k = 0; k < 4; k++) {\n          if (state.supply[k] <= 0 || coins < INDUSTRIES[k].cost) continue;\n          var score = INDUSTRIES[k].vp * 10 - INDUSTRIES[k].cost;\n          if (best === null || score > best.score) {\n            best = { score: score, town: t, slot: s, industry: k, tied: 1 };\n          } else if (score === best.score) {\n            best.tied += 1;\n          }\n        }\n      }\n    }\n    if (best !== null) {\n      var cands = [];\n      for (var t2 = 0; t2 < TOWNS; t2++) {\n        for (var s2 = 0; s2 < 2; s2++) {\n          if (state.slotOwner[t2 * 2 + s2] !== -1) continue;\n          for (var k2 = 0; k2 < 4; k2++) {\n            if (state.supply[k2] <= 0 || coins < INDUSTRIES[k2].cost) continue;\n            if (INDUSTRIES[k2].vp * 10 - INDUSTRIES[k2].cost === best.score) {\n              cands.push({ action: \"build\", town: t2, slot: s2, industry: k2 });\n            }\n          }\n        }\n      }\n      return cands[Math.floor(ctx.random() * cands.length)];\n    }\n    var openEdges = [];\n    for (var e = 0; e < 10; e++) {\n      if (state.links[e] === -1) openEdges.push(e);\n    }\n    if (openEdges.length > 0 && coins >= LINK_COST) {\n      return { action: \"link\", edge: openEdges[Math.floor(ctx.random() * openEdges.length)] };\n    }\n    return { action: \"income\" };\n  },\n\n  randomMove: function (state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    var legal = legalMoves(state, seat);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n\n  // No hidden information in Brass: Lancashire: every viewer sees the\n  // same view, including spectators.\n  viewFor: function (state, playerId, ctx) {\n    var n = state.coins.length;\n    return {\n      slotOwner: state.slotOwner.slice(),\n      slotKind: state.slotKind.slice(),\n      links: state.links.slice(),\n      coins: state.coins.slice(),\n      income: state.income.slice(),\n      supply: state.supply.slice(),\n      moves: state.moves,\n      movesTotal: TURNS_EACH * n,\n      points: pointsOf(state),\n      winners: isOver(state, n) ? winnersOf(state) : [],\n    };\n  },\n};\n\n{\n  function available(state,seat){return legalMoves(state,seat);}\n  const viewFor=game.viewFor;\n  game.viewFor=function(state,id,ctx){\n    const view=viewFor.call(this,state,id,ctx);\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {...view,board_options:seat>=0&&(!isOver(state,ctx.players.length) && seat===state.moves%ctx.players.length)?available(state,seat):[]};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(winnersOf(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Brass: Lancashire (simplified) for BuildPlay, 2-4 players.\n// 8 Lancashire towns joined by 10 links, 4 industry types with a fixed\n// supply. Each player takes 12 turns; one action per turn: build an\n// industry in a town, build a link between two towns, take income, or\n// pass. Points: industry VP + 1 per link + 1 per 10 coins left. Most\n// points wins; a tie splits the pot. All information is public.\n// State: { slotOwner: [16], slotKind: [16], links: [10],\n//          coins: [n], income: [n], supply: [4], moves: int }.\n// Towns have 2 industry slots each: town t uses slots 2t and 2t+1.\n// slotOwner/slotKind hold -1 when empty, else the owner seat / kind.\n// links hold -1 when unbuilt, else the owner seat.\n\nvar TOWNS = 8;\nvar EDGES = [\n  [0, 1], [1, 2], [1, 5], [2, 3], [2, 4],\n  [4, 7], [4, 5], [5, 6], [5, 7], [7, 3],\n];\nvar INDUSTRIES = [\n  { cost: 5, vp: 2, income: 2 }, // 0 coal mine\n  { cost: 5, vp: 3, income: 2 }, // 1 iron works\n  { cost: 8, vp: 4, income: 3 }, // 2 cotton mill\n  { cost: 6, vp: 3, income: 2 }, // 3 port\n];\nvar LINK_COST = 3;\nvar START_COINS = 30;\nvar START_INCOME = 3;\nvar TURNS_EACH = 12;\nvar INCOME_CAP = 20;\nvar SUPPLY = [3, 3, 4, 2];\n\nfunction pointsOf(state) {\n  var n = state.coins.length;\n  var points = [];\n  for (var i = 0; i < n; i++) points.push(0);\n  for (var s = 0; s < 16; s++) {\n    var owner = state.slotOwner[s];\n    if (owner >= 0) points[owner] += INDUSTRIES[state.slotKind[s]].vp;\n  }\n  for (var e = 0; e < 10; e++) {\n    if (state.links[e] >= 0) points[state.links[e]] += 1;\n  }\n  for (var p = 0; p < n; p++) points[p] += Math.floor(state.coins[p] / 10);\n  return points;\n}\n\nfunction winnersOf(state) {\n  var points = pointsOf(state);\n  var best = -1;\n  for (var i = 0; i < points.length; i++) {\n    if (points[i] > best) best = points[i];\n  }\n  var winners = [];\n  for (var j = 0; j < points.length; j++) {\n    if (points[j] === best) winners.push(j);\n  }\n  return winners;\n}\n\nfunction endPayouts(state, ctx) {\n  var humans = ctx.players.filter(function (player) { return player.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  var winners = winnersOf(state);\n  var humanWinners = [];\n  for (var i = 0; i < winners.length; i++) {\n    if (ctx.players[winners[i]] && ctx.players[winners[i]].kind === \"human\") {\n      humanWinners.push(ctx.players[winners[i]]);\n    }\n  }\n  var recipients = humanWinners.length > 0 ? humanWinners : humans;\n  var payouts = {};\n  for (var h = 0; h < humans.length; h++) payouts[humans[h].id] = 0;\n  var share = Math.floor(ctx.pot / recipients.length);\n  for (var r = 0; r < recipients.length; r++) {\n    payouts[recipients[r].id] =\n      share + (r < ctx.pot - share * recipients.length ? 1 : 0);\n  }\n  return payouts;\n}\n\nfunction isOver(state, n) {\n  return state.moves >= TURNS_EACH * n;\n}\n\n// Every legal move for the seat to move, in a fixed order.\nfunction legalMoves(state, seat) {\n  var moves = [];\n  var coins = state.coins[seat];\n  for (var t = 0; t < TOWNS; t++) {\n    for (var s = 0; s < 2; s++) {\n      if (state.slotOwner[t * 2 + s] !== -1) continue;\n      for (var k = 0; k < 4; k++) {\n        if (state.supply[k] > 0 && coins >= INDUSTRIES[k].cost) {\n          moves.push({ action: \"build\", town: t, slot: s, industry: k });\n        }\n      }\n    }\n  }\n  for (var e = 0; e < 10; e++) {\n    if (state.links[e] === -1 && coins >= LINK_COST) {\n      moves.push({ action: \"link\", edge: e });\n    }\n  }\n  moves.push({ action: \"income\" });\n  moves.push({ action: \"pass\" });\n  return moves;\n}\n\nconst game = {\n  newMatch: function (ctx) {\n    var n = ctx.players.length;\n    var coins = [];\n    var income = [];\n    for (var i = 0; i < n; i++) {\n      coins.push(START_COINS);\n      income.push(START_INCOME);\n    }\n    var slotOwner = [];\n    var slotKind = [];\n    for (var s = 0; s < 16; s++) {\n      slotOwner.push(-1);\n      slotKind.push(-1);\n    }\n    var links = [];\n    for (var e = 0; e < 10; e++) links.push(-1);\n    return {\n      state: {\n        slotOwner: slotOwner,\n        slotKind: slotKind,\n        links: links,\n        coins: coins,\n        income: income,\n        supply: SUPPLY.slice(),\n        moves: 0,\n      },\n      turn: [ctx.players[0].id],\n    };\n  },\n\n  applyMove: function (state, playerId, move, ctx) {\n    var n = ctx.players.length;\n    if (isOver(state, n)) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || typeof move.action !== \"string\") {\n      throw new InvalidMove(\"send a valid action\");\n    }\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    if (seat !== state.moves % n) throw new InvalidMove(\"that move is not allowed\");\n\n    var slotOwner = state.slotOwner.slice();\n    var slotKind = state.slotKind.slice();\n    var links = state.links.slice();\n    var coins = state.coins.slice();\n    var income = state.income.slice();\n    var supply = state.supply.slice();\n\n    if (move.action === \"build\") {\n      if (Object.keys(move).length !== 4 || !(\"town\" in move) || !(\"slot\" in move) || !(\"industry\" in move)) {\n        throw new InvalidMove(\"send a valid action\");\n      }\n      if (!Number.isInteger(move.town) || move.town < 0 || move.town > 7) {\n        throw new InvalidMove(\"send a town from 0 to 7\");\n      }\n      if (!Number.isInteger(move.slot) || move.slot < 0 || move.slot > 1) {\n        throw new InvalidMove(\"send a slot from 0 to 1\");\n      }\n      if (!Number.isInteger(move.industry) || move.industry < 0 || move.industry > 3) {\n        throw new InvalidMove(\"send an industry from 0 to 3\");\n      }\n      var idx = move.town * 2 + move.slot;\n      if (slotOwner[idx] !== -1) throw new InvalidMove(\"that town has no free slot\");\n      if (supply[move.industry] <= 0) throw new InvalidMove(\"that industry is sold out\");\n      if (coins[seat] < INDUSTRIES[move.industry].cost) {\n        throw new InvalidMove(\"you cannot afford that industry\");\n      }\n      slotOwner[idx] = seat;\n      slotKind[idx] = move.industry;\n      coins[seat] -= INDUSTRIES[move.industry].cost;\n      income[seat] += INDUSTRIES[move.industry].income;\n      supply[move.industry] -= 1;\n    } else if (move.action === \"link\") {\n      if (Object.keys(move).length !== 2 || !(\"edge\" in move)) {\n        throw new InvalidMove(\"send a valid action\");\n      }\n      if (!Number.isInteger(move.edge) || move.edge < 0 || move.edge > 9) {\n        throw new InvalidMove(\"send an edge from 0 to 9\");\n      }\n      if (links[move.edge] !== -1) throw new InvalidMove(\"that link is already built\");\n      if (coins[seat] < LINK_COST) throw new InvalidMove(\"you cannot afford that link\");\n      links[move.edge] = seat;\n      coins[seat] -= LINK_COST;\n    } else if (move.action === \"income\") {\n      if (Object.keys(move).length !== 1) throw new InvalidMove(\"send a valid action\");\n      coins[seat] += Math.min(income[seat], INCOME_CAP);\n    } else if (move.action === \"pass\") {\n      if (Object.keys(move).length !== 1) throw new InvalidMove(\"send a valid action\");\n    } else {\n      throw new InvalidMove(\"send a valid action\");\n    }\n\n    var next = {\n      slotOwner: slotOwner,\n      slotKind: slotKind,\n      links: links,\n      coins: coins,\n      income: income,\n      supply: supply,\n      moves: state.moves + 1,\n      lastMove: { ...move },\n    };\n    var over = isOver(next, n);\n    var result = {\n      state: next,\n      turn: over ? null : [ctx.players[(seat + 1) % n].id],\n    };\n    if (over) result.payouts = endPayouts(next, ctx);\n    return result;\n  },\n\n  computerMove: function (state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    var coins = state.coins[seat];\n    // Best industry by VP, then by lower cost; break ties with the seed.\n    var best = null;\n    for (var t = 0; t < TOWNS; t++) {\n      for (var s = 0; s < 2; s++) {\n        if (state.slotOwner[t * 2 + s] !== -1) continue;\n        for (var k = 0; k < 4; k++) {\n          if (state.supply[k] <= 0 || coins < INDUSTRIES[k].cost) continue;\n          var score = INDUSTRIES[k].vp * 10 - INDUSTRIES[k].cost;\n          if (best === null || score > best.score) {\n            best = { score: score, town: t, slot: s, industry: k, tied: 1 };\n          } else if (score === best.score) {\n            best.tied += 1;\n          }\n        }\n      }\n    }\n    if (best !== null) {\n      var cands = [];\n      for (var t2 = 0; t2 < TOWNS; t2++) {\n        for (var s2 = 0; s2 < 2; s2++) {\n          if (state.slotOwner[t2 * 2 + s2] !== -1) continue;\n          for (var k2 = 0; k2 < 4; k2++) {\n            if (state.supply[k2] <= 0 || coins < INDUSTRIES[k2].cost) continue;\n            if (INDUSTRIES[k2].vp * 10 - INDUSTRIES[k2].cost === best.score) {\n              cands.push({ action: \"build\", town: t2, slot: s2, industry: k2 });\n            }\n          }\n        }\n      }\n      return cands[Math.floor(ctx.random() * cands.length)];\n    }\n    var openEdges = [];\n    for (var e = 0; e < 10; e++) {\n      if (state.links[e] === -1) openEdges.push(e);\n    }\n    if (openEdges.length > 0 && coins >= LINK_COST) {\n      return { action: \"link\", edge: openEdges[Math.floor(ctx.random() * openEdges.length)] };\n    }\n    return { action: \"income\" };\n  },\n\n  randomMove: function (state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    var legal = legalMoves(state, seat);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n\n  // No hidden information in Brass: Lancashire: every viewer sees the\n  // same view, including spectators.\n  viewFor: function (state, playerId, ctx) {\n    var n = state.coins.length;\n    return {\n      slotOwner: state.slotOwner.slice(),\n      slotKind: state.slotKind.slice(),\n      links: state.links.slice(),\n      coins: state.coins.slice(),\n      income: state.income.slice(),\n      supply: state.supply.slice(),\n      moves: state.moves,\n      ...(state.lastMove ? { lastMove: { ...state.lastMove } } : {}),\n      movesTotal: TURNS_EACH * n,\n      points: pointsOf(state),\n      winners: isOver(state, n) ? winnersOf(state) : [],\n    };\n  },\n};\n\n{\n  function available(state,seat){return legalMoves(state,seat);}\n  const viewFor=game.viewFor;\n  game.viewFor=function(state,id,ctx){\n    const view=viewFor.call(this,state,id,ctx);\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {...view,board_options:seat>=0&&(!isOver(state,ctx.players.length) && seat===state.moves%ctx.players.length)?available(state,seat):[]};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(winnersOf(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "Brass: Lancashire",
@@ -8610,7 +8852,17 @@
         "waiting_for": "في انتظار {names}.",
         "waiting_platform": "في انتظار المنصة…",
         "wins": "{name} يفوز!",
-        "your_move": "دورك، {name}."
+        "your_move": "دورك، {name}.",
+        "round_of": "الجولة {round}/12",
+        "score_line": "£{coins} · دخل £{income} · {points} نقطة",
+        "choose_town": "اختر بلدة أو وصلة مقابل £3.",
+        "choose_link": "اختر وصلة مقابل £3 أو حصّل الدخل أو مرّر.",
+        "only_income_pass": "حصّل الدخل أو مرّر.",
+        "build_at_slot": "{industry} · الموقع {slot} · £{cost} (المتبقي {supply})",
+        "last_build": "بنى {name} {industry} في {town}.",
+        "last_link": "ربط {name} {edge}.",
+        "last_income": "حصّل {name} £{amount}.",
+        "last_pass": "مرّر {name} دوره."
       }
     },
     "de": {
@@ -8676,7 +8928,17 @@
         "waiting_for": "Warten auf {names}.",
         "waiting_platform": "Warten auf die Plattform…",
         "wins": "{name} gewinnt!",
-        "your_move": "Du bist am Zug, {name}."
+        "your_move": "Du bist am Zug, {name}.",
+        "round_of": "Runde {round}/12",
+        "score_line": "£{coins} · £{income} Einkommen · {points} Pkt.",
+        "choose_town": "Wähle eine Stadt oder eine Verbindung für £3.",
+        "choose_link": "Verbinde für £3, nimm Einkommen oder passe.",
+        "only_income_pass": "Nimm Einkommen oder passe.",
+        "build_at_slot": "{industry} · Platz {slot} · £{cost} (noch {supply})",
+        "last_build": "{name} baute {industry} in {town}.",
+        "last_link": "{name} verband {edge}.",
+        "last_income": "{name} nahm £{amount} ein.",
+        "last_pass": "{name} passte."
       }
     },
     "es": {
@@ -8742,7 +9004,17 @@
         "waiting_for": "Esperando a {names}.",
         "waiting_platform": "Esperando a la plataforma…",
         "wins": "¡{name} gana!",
-        "your_move": "Tu turno, {name}."
+        "your_move": "Tu turno, {name}.",
+        "round_of": "Ronda {round}/12",
+        "score_line": "£{coins} · £{income} de ingreso · {points} pts",
+        "choose_town": "Elige una ciudad o un enlace por £3.",
+        "choose_link": "Enlaza por £3, cobra ingresos o pasa.",
+        "only_income_pass": "Cobra ingresos o pasa.",
+        "build_at_slot": "{industry} · Espacio {slot} · £{cost} (quedan {supply})",
+        "last_build": "{name} construyó {industry} en {town}.",
+        "last_link": "{name} enlazó {edge}.",
+        "last_income": "{name} cobró £{amount}.",
+        "last_pass": "{name} pasó."
       }
     },
     "fr": {
@@ -8808,7 +9080,17 @@
         "waiting_for": "En attente de {names}.",
         "waiting_platform": "En attente de la plateforme…",
         "wins": "{name} gagne !",
-        "your_move": "À vous de jouer, {name}."
+        "your_move": "À vous de jouer, {name}.",
+        "round_of": "Manche {round}/12",
+        "score_line": "£{coins} · £{income} de revenu · {points} pts",
+        "choose_town": "Choisissez une ville ou une liaison à £3.",
+        "choose_link": "Reliez pour £3, prenez vos revenus ou passez.",
+        "only_income_pass": "Prenez vos revenus ou passez.",
+        "build_at_slot": "{industry} · Case {slot} · £{cost} (reste {supply})",
+        "last_build": "{name} a construit {industry} à {town}.",
+        "last_link": "{name} a relié {edge}.",
+        "last_income": "{name} a reçu £{amount}.",
+        "last_pass": "{name} a passé son tour."
       }
     },
     "hi": {
@@ -8874,7 +9156,17 @@
         "waiting_for": "{names} की प्रतीक्षा हो रही है।",
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा हो रही है…",
         "wins": "{name} जीत गया!",
-        "your_move": "आपकी बारी है, {name}।"
+        "your_move": "आपकी बारी है, {name}।",
+        "round_of": "राउंड {round}/12",
+        "score_line": "£{coins} · £{income} आय · {points} अंक",
+        "choose_town": "कोई नगर या £3 का मार्ग चुनें।",
+        "choose_link": "£3 का मार्ग चुनें, आय लें या बारी छोड़ें।",
+        "only_income_pass": "आय लें या बारी छोड़ें।",
+        "build_at_slot": "{industry} · स्थान {slot} · £{cost} ({supply} शेष)",
+        "last_build": "{name} ने {town} में {industry} बनाया।",
+        "last_link": "{name} ने {edge} जोड़ा।",
+        "last_income": "{name} ने £{amount} लिए।",
+        "last_pass": "{name} ने बारी छोड़ी।"
       }
     },
     "pt": {
@@ -8940,7 +9232,17 @@
         "waiting_for": "Aguardando {names}.",
         "waiting_platform": "Aguardando a plataforma…",
         "wins": "{name} vence!",
-        "your_move": "Sua vez, {name}."
+        "your_move": "Sua vez, {name}.",
+        "round_of": "Rodada {round}/12",
+        "score_line": "£{coins} · £{income} de renda · {points} pts",
+        "choose_town": "Escolha uma cidade ou uma ligação por £3.",
+        "choose_link": "Ligue por £3, receba renda ou passe.",
+        "only_income_pass": "Receba renda ou passe.",
+        "build_at_slot": "{industry} · Espaço {slot} · £{cost} (restam {supply})",
+        "last_build": "{name} construiu {industry} em {town}.",
+        "last_link": "{name} ligou {edge}.",
+        "last_income": "{name} recebeu £{amount}.",
+        "last_pass": "{name} passou."
       }
     },
     "zh": {
@@ -9006,7 +9308,17 @@
         "waiting_for": "等待{names}。",
         "waiting_platform": "正在等待平台…",
         "wins": "{name}获胜！",
-        "your_move": "轮到你了，{name}。"
+        "your_move": "轮到你了，{name}。",
+        "round_of": "第 {round}/12 轮",
+        "score_line": "£{coins} · 收入 £{income} · {points} 分",
+        "choose_town": "选择城镇或花 £3 修建线路。",
+        "choose_link": "修建 £3 的线路、领取收入或跳过。",
+        "only_income_pass": "领取收入或跳过。",
+        "build_at_slot": "{industry} · 空位 {slot} · £{cost}（剩余 {supply}）",
+        "last_build": "{name} 在{town}修建了{industry}。",
+        "last_link": "{name} 连接了{edge}。",
+        "last_income": "{name} 领取了 £{amount}。",
+        "last_pass": "{name} 跳过了回合。"
       }
     }
   },
@@ -9016,7 +9328,8 @@
     "version": 1,
     "viewport": {
       "width": 680,
-      "height": 761
+      "height": 585,
+      "camera_controls": true
     },
     "boards": [
       {
@@ -9025,7 +9338,7 @@
         "x": 0,
         "y": 0,
         "width": 680,
-        "height": 761,
+        "height": 585,
         "color": "#3f3d43",
         "line_color": "#3f3d43"
       },
@@ -9033,9 +9346,9 @@
         "id": "field",
         "kind": "zone",
         "x": 13,
-        "y": 185,
+        "y": 182,
         "width": 654,
-        "height": 450,
+        "height": 352,
         "color": "#67564b",
         "line_color": "#a09079"
       }
@@ -9043,242 +9356,74 @@
     "piece_types": {
       "town": {
         "shape": "rect",
-        "width": 74,
-        "height": 57,
-        "color": "#b1a18a",
-        "font_size": 18,
+        "width": 106,
+        "height": 59,
+        "color": "#c4b49b",
+        "font_size": 20,
         "text_color": "#2c3544"
       },
       "town_hot": {
         "shape": "rect",
-        "width": 76,
-        "height": 60,
+        "width": 106,
+        "height": 59,
         "color": "#a6d3b8",
         "font_size": 20,
         "text_color": "#2c3544"
       },
       "town_selected": {
         "shape": "rect",
-        "width": 76,
-        "height": 60,
-        "color": "#e8c67d",
+        "width": 106,
+        "height": 59,
+        "color": "#f3c465",
         "font_size": 20,
+        "text_color": "#2c3544"
+      },
+      "empty_slot": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#ece0c7",
+        "font_size": 18,
         "text_color": "#2c3544"
       },
       "edge_hot": {
         "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#dfcb94",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "grass_light": {
-        "shape": "hex",
-        "width": 36,
-        "height": 36,
-        "color": "#9ba97a",
-        "font_size": 17,
-        "text_color": "#2c3544"
-      },
-      "grass_dark": {
-        "shape": "hex",
-        "width": 36,
-        "height": 36,
-        "color": "#83946e",
-        "font_size": 17,
-        "text_color": "#2c3544"
-      },
-      "ridge": {
-        "shape": "hex",
-        "width": 36,
-        "height": 36,
-        "color": "#c3a48c",
-        "font_size": 17,
-        "text_color": "#2c3544"
-      },
-      "stream": {
-        "shape": "hex",
-        "width": 36,
-        "height": 36,
-        "color": "#8eafc3",
-        "font_size": 17,
-        "text_color": "#2c3544"
-      },
-      "rail_open": {
-        "shape": "rect",
-        "width": 42,
-        "height": 4,
-        "color": "#dbe8b2",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "auction": {
-        "shape": "rect",
-        "width": 322,
-        "height": 227,
-        "color": "#ddd0b0",
-        "font_size": 64,
-        "text_color": "#2c3544"
-      },
-      "civic": {
-        "shape": "rect",
-        "width": 116,
-        "height": 133,
-        "color": "#d7c9b6",
-        "font_size": 30,
-        "text_color": "#2c3544"
-      },
-      "civic_hot": {
-        "shape": "rect",
-        "width": 116,
-        "height": 133,
-        "color": "#a6c8af",
-        "font_size": 30,
+        "width": 47,
+        "height": 44,
+        "color": "#f3dd9c",
+        "font_size": 19,
         "text_color": "#2c3544"
       },
       "player_0": {
         "shape": "circle",
-        "width": 26,
-        "height": 26,
+        "width": 40,
+        "height": 35,
         "color": "#a8c5e8",
-        "font_size": 15,
+        "font_size": 16,
         "text_color": "#2c3544"
       },
       "player_1": {
         "shape": "circle",
-        "width": 26,
-        "height": 26,
+        "width": 40,
+        "height": 35,
         "color": "#e7a9a1",
-        "font_size": 15,
+        "font_size": 16,
         "text_color": "#2c3544"
       },
       "player_2": {
         "shape": "circle",
-        "width": 26,
-        "height": 26,
+        "width": 40,
+        "height": 35,
         "color": "#edce88",
-        "font_size": 15,
+        "font_size": 16,
         "text_color": "#2c3544"
       },
       "player_3": {
         "shape": "circle",
-        "width": 26,
-        "height": 26,
+        "width": 40,
+        "height": 35,
         "color": "#a4ccb2",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "player_4": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#c9acdd",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "player_5": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#e5b08d",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_0": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#a8c5e8",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_1": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#e7a9a1",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_2": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#edce88",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_3": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#a4ccb2",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_4": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#c9acdd",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_5": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#e5b08d",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "cargo_0": {
-        "shape": "rect",
-        "width": 22,
-        "height": 22,
-        "color": "#a8c5e8",
-        "font_size": 13,
-        "text_color": "#2c3544"
-      },
-      "cargo_1": {
-        "shape": "rect",
-        "width": 22,
-        "height": 22,
-        "color": "#e7a9a1",
-        "font_size": 13,
-        "text_color": "#2c3544"
-      },
-      "cargo_2": {
-        "shape": "rect",
-        "width": 22,
-        "height": 22,
-        "color": "#edce88",
-        "font_size": 13,
-        "text_color": "#2c3544"
-      },
-      "cargo_3": {
-        "shape": "rect",
-        "width": 22,
-        "height": 22,
-        "color": "#a4ccb2",
-        "font_size": 13,
-        "text_color": "#2c3544"
-      },
-      "cargo_4": {
-        "shape": "rect",
-        "width": 22,
-        "height": 22,
-        "color": "#c9acdd",
-        "font_size": 13,
-        "text_color": "#2c3544"
-      },
-      "cargo_5": {
-        "shape": "rect",
-        "width": 22,
-        "height": 22,
-        "color": "#e5b08d",
-        "font_size": 13,
+        "font_size": 16,
         "text_color": "#2c3544"
       }
     },
@@ -9333,8 +9478,18 @@
       "server_that_industry_is_sold_out": "that industry is sold out",
       "server_you_cannot_afford_that_industry": "you cannot afford that industry",
       "server_that_link_is_already_built": "that link is already built",
-      "server_you_cannot_afford_that_link": "you cannot afford that link"
+      "server_you_cannot_afford_that_link": "you cannot afford that link",
+      "round_of": "Round {round}/12",
+      "score_line": "£{coins} · £{income}/income · {points} pts",
+      "choose_town": "Choose a town or a £3 link.",
+      "choose_link": "Choose a £3 link, take income, or pass.",
+      "only_income_pass": "Take income or pass.",
+      "build_at_slot": "{industry} · Slot {slot} · £{cost} ({supply} left)",
+      "last_build": "{name} built a {industry} in {town}.",
+      "last_link": "{name} linked {edge}.",
+      "last_income": "{name} collected £{amount}.",
+      "last_pass": "{name} passed."
     },
-    "ui_code": "const BOARD = {\"kind\": \"brass_lancashire\", \"colors\": [\"#a8c5e8\", \"#e7a9a1\", \"#edce88\", \"#a4ccb2\", \"#c9acdd\", \"#e5b08d\"], \"nodes\": [\"town_0\", \"town_1\", \"town_2\", \"town_3\", \"town_4\", \"town_5\", \"town_6\", \"town_7\"], \"coords\": [[105, 283], [273, 277], [465, 230], [562, 377], [550, 554], [356, 510], [136, 516], [277, 392]], \"edges\": [[0, 1], [1, 2], [1, 5], [2, 3], [2, 4], [4, 7], [4, 5], [5, 6], [5, 7], [7, 3]], \"industry\": [\"industry_coal\", \"industry_iron\", \"industry_cotton\", \"industry_port\"]};\nconst WORDS = {\"title\": \"Brass: Lancashire\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"wins\": \"{name} wins!\", \"tie\": \"It's a tie.\", \"over\": \"The match is over.\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"{name} ({color})\", \"color_red\": \"Red\", \"color_blue\": \"Blue\", \"color_green\": \"Green\", \"color_yellow\": \"Yellow\", \"hint_select_town\": \"Select a town, then choose an industry to build there.\", \"building_in\": \"Building in {town}.\", \"industry_coal\": \"Coal Mine\", \"industry_iron\": \"Iron Works\", \"industry_cotton\": \"Cotton Mill\", \"industry_port\": \"Port\", \"build_button\": \"Build {industry} for £{cost} ({supply} left)\", \"link_button\": \"Link {edge} for £{cost}\", \"link_built\": \"{edge} (built by {name})\", \"income_button\": \"Take income (£{amount})\", \"pass_button\": \"Pass\", \"score\": \"{name}: {coins} coins, income {income}, {points} points\", \"edge_label\": \"{a} to {b}\", \"towns_heading\": \"Towns\", \"links_heading\": \"Links\", \"actions_heading\": \"Actions\", \"moves_info\": \"Move {moves} of {total}\", \"town_0\": \"Lancaster\", \"town_1\": \"Preston\", \"town_2\": \"Blackburn\", \"town_3\": \"Burnley\", \"town_4\": \"Bolton\", \"town_5\": \"Wigan\", \"town_6\": \"Liverpool\", \"town_7\": \"Manchester\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_valid_action\": \"send a valid action\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_send_a_town_from_0_to_7\": \"send a town from 0 to 7\", \"server_send_a_slot_from_0_to_1\": \"send a slot from 0 to 1\", \"server_send_an_industry_from_0_to_3\": \"send an industry from 0 to 3\", \"server_send_an_edge_from_0_to_9\": \"send an edge from 0 to 9\", \"server_that_town_has_no_free_slot\": \"that town has no free slot\", \"server_that_industry_is_sold_out\": \"that industry is sold out\", \"server_you_cannot_afford_that_industry\": \"you cannot afford that industry\", \"server_that_link_is_already_built\": \"that link is already built\", \"server_you_cannot_afford_that_link\": \"you cannot afford that link\"};\n\nconst MARK=['◆','●','▲','■','✦','✚'];\nconst MAT=['⛏','⚒','▧','⚓'];\nconst CURES=['red','blue','yellow','black'];\n\nfunction atlas(ctx) {\n  const {kind,v,t,names,actor,active,tap,local,label,piece,hit,button,scene}=ctx;\n  const coords=BOARD.coords,nodes=BOARD.nodes.map(key=>t(key));\n  const options=active?v.board_options:[];\n  const steam=kind==='age_of_steam',brass=kind==='brass_lancashire',railway=kind==='railway_1830';\n  const empire=kind==='imperial',health=kind==='pandemic_legacy';\n  const selecting=/^market_select_(\\d+)$/.exec(tap);\n  if(active&&selecting)local.slot=local.slot===+selecting[1]?null:+selecting[1];\n  if(tap==='market_reset')local.slot=null;\n  const links=v.links??[];\n  const title=steam||railway?t('phase_'+v.phase):brass?t('moves_info',{moves:v.moves,total:v.movesTotal}):\n    empire?t('phase_line',{round:v.round}):t('actions_left',{count:4-v.actions});\n  label('market_phase',title,23,102,20);\n  for(const [i,name] of names.entries()){\n    const n=steam?v.finalScore[i]:brass?v.points[i]:health?v.positions[i]+1:v.wealth[i];\n    const money=health?'':(v.cash??v.coins)[i];\n    label('account_'+i,MARK[i]+' '+name+' · '+n+(money===''?'':'  /  '+money),\n      23+i%2*327,137+Math.floor(i/2)*27,15);\n  }\n  const linksMoves=options.filter(m=>m.action==='link'||m.action==='lay'||steam&&m.action==='build');\n  const stock=options.filter(m=>m.action==='deliver');\n  const destinations=options.filter(m=>m.action==='move');\n  const starts=new Set(destinations.map(m=>m.from));\n  for(const [i,[a,b]] of BOARD.edges.entries()){\n    const [x1,y1]=coords[a],[x2,y2]=coords[b],x=(x1+x2)/2,y=(y1+y2)/2;\n    const controlled=links[i]>=0;\n    const move=linksMoves.find(m=>(m.edge??m.link)===i);\n    const transit=stock.find(m=>m.good===local.slot&&m.link===i);\n    const hot=Boolean(move||transit);\n    scene.paths.push({id:'route_'+i,points:[{x:x1,y:y1},{x:x2,y:y2}],\n      color:controlled?BOARD.colors[links[i]]:hot?'#d8e6b1':'#829c97',width:controlled?8:hot?5:3});\n    if(hot){\n      piece('rail_button_'+i,'edge_hot',x,y,transit?'⇢':'+');\n      hit(transit?'ship_'+i:'route_'+(move.action==='link'?'edge':move.action)+'_'+i,x,y,39,38,nodes[a]+' · '+nodes[b],transit??move);\n    }\n  }\n  for(const [i,[x,y]] of coords.entries()){\n    const m=health?destinations.find(m=>m.to===i):empire?destinations.find(m=>m.from===local.slot&&m.to===i):null;\n    const selectable=brass&&options.some(m=>m.action==='build'&&m.town===i)||empire&&starts.has(i);\n    piece('city_'+i,m||selectable?'town_hot':local.slot===i?'town_selected':'town',x,y);\n    label('name_'+i,Array.from(nodes[i]).slice(0,20).join(''),x-44,y+38,14);\n    if(m)hit('to_'+i,x,y,74,61,nodes[i],m);\n    else if(selectable)hit('market_select_'+i,x,y,74,61,nodes[i]);\n    if(steam){\n      const goods=v.goodCity.flatMap((at,g)=>at===i&&!v.goodDelivered[g]?[g]:[]);\n      goods.forEach((g,j)=>{\n        const px=x+(j-(goods.length-1)/2)*22;\n        piece('good_'+g,'cargo_'+v.goodColour[g],px,y,String(g+1));\n      });\n    }\n    if(brass)for(let j=0;j<2;j++){\n      const index=i*2+j;\n      if(v.slotOwner[index]>=0)piece('industry_'+index,'player_'+v.slotOwner[index],x-14+j*28,y,MAT[v.slotKind[index]]);\n    }\n    if(empire&&v.owner[i]>=0)piece('army_'+i,'player_'+v.owner[i],x,y,String(v.count[i]));\n    if(health){\n      const occupants=v.positions.flatMap((at,seat)=>at===i?[seat]:[]);\n      occupants.forEach((seat,j)=>piece('worker_'+seat,'player_'+seat,x+(j-(occupants.length-1)/2)*17,y+14,String(seat+1)));\n      piece('infection_'+i,'cargo_'+BOARD.diseases[i],x,y-11,String(v.cubes[i]));\n    }\n  }\n  if(steam){\n    for(const [g,dest] of v.goodDest.entries()){\n      if(v.goodDelivered[g])continue;\n      const description=(g+1)+' · '+nodes[v.goodCity[g]]+' ⇢ '+nodes[dest];\n      label('good_line_'+g,description,24+(g%2)*327,645+Math.floor(g/2)*23,15);\n      if(stock.some(m=>m.good===g))button('market_select_'+g,t('deliver_button',{good:g+1,link:description})+' · '+description);\n    }\n  }\n  if(railway)BOARD.companies.forEach((key,i)=>{\n    const short=t(key);\n    label('corporation_'+i,short+' · '+v.prices[i]+'  /  '+(v.treasury[i]<0?'—':v.treasury[i]),24+i*164,655,16);\n    label('shares_'+i,names.map((_,seat)=>String(v.shares[seat][i])).join(' · '),24+i*164,682,15);\n  });\n  if(empire)BOARD.companies.forEach((key,i)=>{\n    label('corporation_'+i,t(key)+' · '+v.treasury[i],24+(i%2)*327,644+Math.floor(i/2)*43,17);\n    if(v.controllers[i]>=0)label('chief_'+i,names[v.controllers[i]],24+(i%2)*327,665+Math.floor(i/2)*43,14);\n  });\n  if(brass)BOARD.industry.forEach((key,i)=>label('stock_'+i,MAT[i]+' '+t(key)+' · '+v.supply[i],24+i*164,654,15));\n  if(health){\n    label('outbreaks',t('outbreaks',{count:v.outbreaks}),24,645,18);\n    label('cards_left',t('draw_left',{count:v.drawLeft})+' · '+t('inf_left',{count:v.infLeft}),324,645,15);\n    CURES.forEach((name,i)=>label('cure_'+i,t('disease_'+name)+' '+(v.cured[i]?'✓':'–'),24+i*165,683,16));\n    label('hand',t('hand_label')+' · '+v.hand.slice(0,8).map(c=>nodes[c]).join(' / '),24,724,16);\n  }\n  if(!active)return;\n  if(local.slot!=null)button('market_reset','×');\n  for(const m of options){\n    if(linksMoves.includes(m)||m.action==='deliver'||m.action==='move')continue;\n    if(m.action==='build'&&brass){\n      if(m.town!==local.slot)continue;\n      const name=t(BOARD.industry[m.industry])+' · '+(m.slot+1);\n      button('build_'+m.town+'_'+m.slot+'_'+m.industry,name,m);\n    }else if(m.action==='buy'&&railway)button('buy_'+m.company,t('buy_button',{company:t(BOARD.companies[m.company])}),m);\n    else if(m.action==='buy'&&empire)button('buy_'+m.power+'_'+m.bond,\n      t('buy_button',{power:t(BOARD.companies[m.power]),value:BOARD.bonds[m.bond],cost:BOARD.bonds[m.bond]}),m);\n    else if(empire&&m.power!=null)button(m.action+'_'+m.power,\n      t(m.action+'_button',{power:t(BOARD.companies[m.power])}),m);\n    else if(health&&m.action==='cure')button('cure_'+m.disease,t('cure_label',{disease:t('disease_'+CURES[m.disease])}),m);\n    else if(m.action!=='bid')button(m.action,t(m.action+'_button'),m);\n  }\n}\n\nfunction frontier({v,t,names,active,label,piece,hit,button}){\n  const xy=i=>[43+(i%15)*42,228+Math.floor(i/15)*42];\n  const cities=BOARD.cities.flat();\n  const playable=new Set(active?v.legal:[]);\n  label('round',t('meta',{round:v.round,points:v.points_left,track:v.track_left,threshold:v.threshold}),24,104,19);\n  names.forEach((name,i)=>label('standing_'+i,MARK[i]+' '+name+' · '+v.scores[i],\n    24+i%3*216,146+Math.floor(i/3)*24,16));\n  BOARD.rows.forEach((row,r)=>[...row].forEach((terrain,c)=>{\n    if(terrain===' ')return;\n    const i=r*15+c,[x,y]=xy(i),mine=v.my_cities.some(id=>cities[id]===i);\n    const type=terrain==='^'?'ridge':terrain==='~'?'stream':r%2?'grass_light':'grass_dark';\n    piece('site_'+i,mine?'town_hot':type,x,y,mine?'◆':terrain==='^'?'∧':terrain==='~'?'≋':undefined);\n    if(active&&v.phase==='start')hit('start_'+i,x,y,36,36,String(r+1)+' / '+String(c+1),{start:i});\n  }));\n  const built=new Map(v.track);\n  BOARD.edges.forEach(([a,b,cost],i)=>{\n    if(!built.has(i)&&!playable.has(i))return;\n    const [x,y]=xy(a),[u,w]=xy(b),cx=(x+u)/2,cy=(y+w)/2;\n    piece('track_'+i,built.has(i)?'rail_'+built.get(i):'rail_open',cx,cy,undefined,Math.atan2(w-y,u-x)*180/Math.PI,\n      Math.hypot(u-x,w-y)/42);\n    if(playable.has(i)){\n      piece('track_point_'+i,'edge_hot',cx,cy,String(cost));\n      hit('edge_'+i,cx,cy,25,25,t('build',{cost,from:a,to:b}),{edge:i});\n    }\n  });\n  v.starts.forEach((n,i)=>{\n    if(n==null)return;\n    const [x,y]=xy(n);\n    piece('start_marker_'+i,'player_'+i,x+(i-2)*6,y-8,String(i+1));\n  });\n  if(v.my_cities.length)label('objectives',t('your_cities')+' · '+v.my_cities.map(n=>{\n    const region='YROBG'[Math.floor(n/7)];\n    return t('region_'+region)+' '+(n%7+1)+(v.connected.includes(n)?' ✓':'');\n  }).join(' / '),24,697,16);\n  if(active&&v.phase==='build'&&(v.built>0||!v.legal.length))button('end',t('end_turn'),{end:true});\n}\n\nfunction civics({kind,v,t,names,active,label,piece,hit,button}){\n  const florence=kind==='princes_of_florence';\n  if(florence){\n    label('round',t('round_label',{round:v.round,total:8,n:v.round}),24,101,20);\n    piece('auction','auction',338,303,'◆');\n    label('item',t('item_'+v.item),237,193,23,'#283940');\n    label('high_bid',v.bidder<0?t('no_bid'):t('current_bid',{bid:v.bid,amount:v.bid})+' · '+names[v.bidder],24,438,21);\n    for(const [i,name] of names.entries()){\n      const x=24+i%2*325,y=488+Math.floor(i/2)*72;\n      label('estate_'+i,MARK[i]+' '+name+' · '+v.florins[i]+'  /  '+v.points[i],x,y,17,v.passed[i]?'#b4aca6':'#fce3b7');\n      label('items_'+i,v.estates[i].slice(-4).map(key=>t('item_'+key)).join(' / ')||t('estate_empty'),x,y+28,14);\n    }\n    if(active)button('pass',t('pass_button'),{action:'pass',amount:0});\n    return;\n  }\n  label('age',t('age_line',{age:v.age,turn:v.turnsInAge,turns:v.turnsInAge}),24,102,22);\n  const income=v.food.map((f,i)=>[f,v.stone[i],v.scores[i]]);\n  for(const [i,[food,stone,score]] of income.entries()){\n    label('culture_'+i,MARK[i]+' '+names[i]+' ·  ◒ '+food+'   ◆ '+stone+'   ★ '+score,\n      24+i%2*327,144+Math.floor(i/2)*31,17);\n  }\n  const face=v.row;\n  const legal=active?v.board_options:[];\n  face.forEach((id,i)=>{\n    const x=83+i%5*129,y=307+Math.floor(i/5)*162;\n    const move=legal.find(m=>m.action==='take'&&m.card===id);\n    piece('civic_'+id,move?'civic_hot':'civic',x,y,MAT[id%4]);\n    label('civic_name_'+id,t(BOARD.cards[id]),x-52,y-49,15,'#273b43');\n    label('civic_cost_'+id,'◒ '+BOARD.food[id]+'   ◆ '+BOARD.stone[id],x-42,y+25,17,'#273b43');\n    label('civic_vp_'+id,'★ '+BOARD.points[id],x-25,y+47,17,'#273b43');\n    if(move)hit('take_'+id,x,y,118,126,t(BOARD.cards[id]),move);\n  });\n  label('tableau',t('row_label'),24,217,18);\n  names.forEach((name,i)=>{\n    const cards=v.taken[i].slice(-5).map(id=>t(BOARD.cards[id]));\n    if(cards.length)label('history_'+i,name+' · '+cards.join(' / '),24,650+i*22,14);\n  });\n  legal.filter(m=>m.action!=='take').forEach(m=>button(m.action,t(m.action+'_button'),m));\n}\n\nconst gameUI={\n  reduce(message,previous){\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view,actor=state.acting_for_player_index,turn=state.turn_of_player_indices?.[0];\n    const active=state.status==='ongoing'&&!state.replay&&actor!=null&&actor===turn;\n    const tap=event?.type==='tap'?event.id:'';\n    const names=state.players.map(p=>Array.from(p.name).slice(0,13).join(''));\n    const strings={...WORDS,...state.strings};\n    const t=(key,args={})=>(strings[key]??key).replace(/\\{(\\w+)\\}/g,(_,arg)=>args[arg]??'');\n    const key=state.move_count+':'+actor;\n    const local=previous?.key===key?{...previous}:{key,slot:null,amount:null};\n    const scene={pieces:[],targets:[],controls:[],labels:[],paths:[]},moves=new Map();\n    const label=(id,text,x,y,font_size=18,color='#f7ead4')=>scene.labels.push({id,text,x,y,font_size,color});\n    const piece=(id,type,x,y,text,rotation,scale)=>scene.pieces.push({id,type,text,position:{x,y},board:'main',actions:[],rotation,scale});\n    const hit=(id,x,y,width,height,aria_label,move)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#00000000',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      if(move)moves.set(id,move);\n    };\n    const button=(id,label,move)=>{\n      scene.controls.push({id,label,kind:'button'});\n      if(move)moves.set(id,move);\n    };\n    const kind=BOARD.kind;\n    const health=kind==='pandemic_legacy',florence=kind==='princes_of_florence',front=kind==='frontier_rails';\n    const winners=v.winners;\n    const status=state.status==='over'?health?t(v.won?'team_wins':'team_loses'):\n      winners.length===1?t(front?'player_wins':'wins',{name:names[winners[0]]}):\n      front?t('players_win',{names:winners.map(i=>names[i]).join(' · ')}):t('tie'):\n      active?t(front?v.phase==='start'?'start_hint':'build_hint':'your_move',{name:names[turn]}):\n      t(front?v.phase==='start'?'waiting_start':'waiting_build':'waiting_for',{name:names[turn],names:names[turn]});\n    label('title',t('title'),24,14,35);\n    label('status',status,24,64,19,'#f1d396');\n    const context={kind,v,state,t,names,actor,active,tap,local,label,piece,hit,button,scene};\n    if(front)frontier(context);\n    else if(florence||kind==='through_the_ages')civics(context);\n    else atlas(context);\n    if(active&&(florence||kind==='age_of_steam'&&v.phase==='bid')){\n      const wallet=(v.florins??v.cash)[actor],step=florence?10:1,min=florence?v.bid+10:0;\n      const max=Math.floor(Math.min(wallet,florence?1000:99)/step)*step;\n      if(max>=min){\n        if(event?.type==='change'&&event.id==='amount'&&Number.isFinite(event.value)){\n          local.amount=Math.max(min,Math.min(max,Math.floor(event.value/step)*step));\n        }\n        const amount=local.amount??min;\n        scene.controls.push({id:'amount',kind:'number',label:t('bid_amount'),value:amount,min,max,step});\n        button('bid',t('bid_button',{amount,bid:amount})+' · '+amount,{action:'bid',amount});\n      }\n    }\n    const move=active?moves.get(tap):null;\n    return {scene,local_state:local,...(move?{make_move:move}:{})};\n  },\n};\n"
+    "ui_code": "const BOARD = {\"kind\": \"brass_lancashire\", \"colors\": [\"#a8c5e8\", \"#e7a9a1\", \"#edce88\", \"#a4ccb2\", \"#c9acdd\", \"#e5b08d\"], \"nodes\": [\"town_0\", \"town_1\", \"town_2\", \"town_3\", \"town_4\", \"town_5\", \"town_6\", \"town_7\"], \"coords\": [[78, 244], [246, 232], [458, 221], [581, 345], [515, 481], [248, 479], [72, 476], [402, 351]], \"edges\": [[0, 1], [1, 2], [1, 5], [2, 3], [2, 4], [4, 7], [4, 5], [5, 6], [5, 7], [7, 3]], \"industry\": [\"industry_coal\", \"industry_iron\", \"industry_cotton\", \"industry_port\"], \"costs\": [5, 5, 8, 6], \"linkCost\": 3, \"incomeCap\": 20};\nconst WORDS = {\"title\": \"Brass: Lancashire\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"wins\": \"{name} wins!\", \"tie\": \"It's a tie.\", \"over\": \"The match is over.\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"{name} ({color})\", \"color_red\": \"Red\", \"color_blue\": \"Blue\", \"color_green\": \"Green\", \"color_yellow\": \"Yellow\", \"hint_select_town\": \"Select a town, then choose an industry to build there.\", \"building_in\": \"Building in {town}.\", \"industry_coal\": \"Coal Mine\", \"industry_iron\": \"Iron Works\", \"industry_cotton\": \"Cotton Mill\", \"industry_port\": \"Port\", \"build_button\": \"Build {industry} for £{cost} ({supply} left)\", \"link_button\": \"Link {edge} for £{cost}\", \"link_built\": \"{edge} (built by {name})\", \"income_button\": \"Take income (£{amount})\", \"pass_button\": \"Pass\", \"score\": \"{name}: {coins} coins, income {income}, {points} points\", \"edge_label\": \"{a} to {b}\", \"towns_heading\": \"Towns\", \"links_heading\": \"Links\", \"actions_heading\": \"Actions\", \"moves_info\": \"Move {moves} of {total}\", \"town_0\": \"Lancaster\", \"town_1\": \"Preston\", \"town_2\": \"Blackburn\", \"town_3\": \"Burnley\", \"town_4\": \"Bolton\", \"town_5\": \"Wigan\", \"town_6\": \"Liverpool\", \"town_7\": \"Manchester\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_valid_action\": \"send a valid action\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_send_a_town_from_0_to_7\": \"send a town from 0 to 7\", \"server_send_a_slot_from_0_to_1\": \"send a slot from 0 to 1\", \"server_send_an_industry_from_0_to_3\": \"send an industry from 0 to 3\", \"server_send_an_edge_from_0_to_9\": \"send an edge from 0 to 9\", \"server_that_town_has_no_free_slot\": \"that town has no free slot\", \"server_that_industry_is_sold_out\": \"that industry is sold out\", \"server_you_cannot_afford_that_industry\": \"you cannot afford that industry\", \"server_that_link_is_already_built\": \"that link is already built\", \"server_you_cannot_afford_that_link\": \"you cannot afford that link\", \"round_of\": \"Round {round}/12\", \"score_line\": \"£{coins} · £{income}/income · {points} pts\", \"choose_town\": \"Choose a town or a £3 link.\", \"choose_link\": \"Choose a £3 link, take income, or pass.\", \"only_income_pass\": \"Take income or pass.\", \"build_at_slot\": \"{industry} · Slot {slot} · £{cost} ({supply} left)\", \"last_build\": \"{name} built a {industry} in {town}.\", \"last_link\": \"{name} linked {edge}.\", \"last_income\": \"{name} collected £{amount}.\", \"last_pass\": \"{name} passed.\"};\n\nconst INDUSTRY_MARKS = ['⛏', '⚒', '▧', '⚓'];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    if (!v) return {scene};\n\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => args[arg] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0, 15).join(''));\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay &&\n      turn != null && state.acting_for_player_index === turn;\n    const tap = event?.type === 'tap' ? event.id : null;\n    const key = v.moves + ':' + turn;\n    const options = active ? v.board_options ?? [] : [];\n    const builds = options.filter(move => move.action === 'build');\n    const linkMoves = new Map(options.filter(move => move.action === 'link').map(move => [move.edge, move]));\n    const townTap = /^market_select_(\\d+)$/.exec(tap ?? '');\n    let selected = active && previous?.key === key ? previous.selected : null;\n    if (townTap) {\n      const town = Number(townTap[1]);\n      if (builds.some(move => move.town === town)) selected = selected === town ? null : town;\n    }\n    if (!builds.some(move => move.town === selected)) selected = null;\n\n    const towns = BOARD.nodes.map(key => t(key));\n    const industries = BOARD.industry.map(key => t(key));\n    const edgeName = edge => {\n      const [a, b] = BOARD.edges[edge];\n      return t('edge_label', {a: towns[a], b: towns[b]});\n    };\n    const moves = new Map();\n    const label = (id, text, x, y, font_size, color = '#f7ead4') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text});\n    const hit = (id, x, y, width, height, aria_label, move) => {\n      scene.targets.push({id, board: 'main', position: {x, y}, aria_label, color: '#00000000',\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n      if (move) moves.set(id, move);\n    };\n    const button = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      moves.set(id, move);\n    };\n\n    const over = state.status === 'over';\n    const winners = v.winners ?? [];\n    const drawn = winners.length > 1;\n    const status = state.replay ? t('replay', state.replay) :\n      over ? winners.length === 1 ? t('wins', {name: names[winners[0]]}) : t(drawn ? 'tie' : 'over') :\n      turn == null ? t('waiting_platform') :\n      active ? t('your_move', {name: names[turn]}) : t('waiting_for', {names: names[turn]});\n    label('status', status, 22, 14, 26, '#f1d396');\n    label('progress', t('round_of', {round: Math.min(12, Math.floor(v.moves / names.length) + 1)}), 495, 18, 21);\n    names.forEach((name, seat) => {\n      const x = 24 + (seat % 2) * 328;\n      const y = 52 + Math.floor(seat / 2) * 48;\n      const marked = over ? winners.includes(seat) : seat === turn;\n      piece('seat_' + seat, 'player_' + seat, x + 14, y + 12, String(seat + 1));\n      label('name_' + seat, (marked ? (over ? '★ ' : '▶ ') : '') + name, x + 35, y, 21, BOARD.colors[seat]);\n      label('score_' + seat, t('score_line', {coins: v.coins[seat], income: Math.min(v.income[seat], BOARD.incomeCap),\n        points: v.points[seat]}), x + 35, y + 24, 18);\n    });\n\n    const last = v.lastMove;\n    if (last) {\n      const args = {name: names[(v.moves - 1) % names.length]};\n      if (last.action === 'build') Object.assign(args, {industry: industries[last.industry], town: towns[last.town]});\n      if (last.action === 'link') args.edge = edgeName(last.edge);\n      if (last.action === 'income') args.amount = Math.min(v.income[(v.moves - 1) % names.length], BOARD.incomeCap);\n      label('last_move', t('last_' + last.action, args), 22, 153, 20);\n    }\n\n    for (const [edge, [a, b]] of BOARD.edges.entries()) {\n      const [x1, y1] = BOARD.coords[a];\n      const [x2, y2] = BOARD.coords[b];\n      // Keep Blackburn–Bolton's badge above the crossing with Manchester–Burnley.\n      const fraction = edge === 4 ? .23 : .5;\n      const x = x1 + (x2 - x1) * fraction;\n      const y = y1 + (y2 - y1) * fraction;\n      const owner = v.links[edge];\n      const move = linkMoves.get(edge);\n      const latest = last?.action === 'link' && last.edge === edge;\n      scene.paths.push({id: 'route_' + edge, points: [{x: x1, y: y1}, {x: x2, y: y2}],\n        color: owner >= 0 ? BOARD.colors[owner] : move ? '#d8e6b1' : '#b9afa1',\n        width: owner >= 0 ? latest ? 11 : 7 : move ? 4 : 2});\n      if (owner >= 0) piece('link_owner_' + edge, 'player_' + owner, x, y, String(owner + 1));\n      if (move) {\n        const text = t('link_button', {edge: edgeName(edge), cost: BOARD.linkCost});\n        piece('rail_button_' + edge, 'edge_hot', x, y, '£' + BOARD.linkCost);\n        hit('route_edge_' + edge, x, y, 46, 50, text, move);\n      }\n    }\n\n    for (const [town, [x, y]] of BOARD.coords.entries()) {\n      const canBuild = builds.some(move => move.town === town);\n      const latest = last?.action === 'build' && last.town === town;\n      const type = town === selected ? 'town_selected' : canBuild ? 'town_hot' : 'town';\n      piece('city_' + town, type, x, y);\n      for (let slot = 0; slot < 2; slot++) {\n        const index = town * 2 + slot;\n        const owner = v.slotOwner[index];\n        const markerX = x - 23 + slot * 46;\n        if (owner >= 0) {\n          piece('industry_' + index, 'player_' + owner, markerX, y,\n            INDUSTRY_MARKS[v.slotKind[index]] + (owner + 1));\n        } else {\n          piece('slot_' + index, 'empty_slot', markerX, y, String(slot + 1));\n        }\n      }\n      label('town_' + town, (latest ? '• ' : '') + towns[town], x - 50, y + 31, 20);\n      if (canBuild) hit('market_select_' + town, x, y, 102, 62, towns[town]);\n    }\n\n    if (active) {\n      const hint = selected != null ? t('building_in', {town: towns[selected]}) :\n        builds.length ? t('choose_town') : linkMoves.size ? t('choose_link') : t('only_income_pass');\n      label('hint', hint, 22, 547, 22, '#f1d396');\n      for (const move of builds.filter(move => move.town === selected)) {\n        const {town, slot, industry} = move;\n        const text = t('build_at_slot', {industry: industries[industry], slot: slot + 1,\n          cost: BOARD.costs[industry], supply: v.supply[industry]});\n        button('build_' + town + '_' + slot + '_' + industry, text, move);\n      }\n      for (const move of options) {\n        if (move.action === 'income') button('income', t('income_button',\n          {amount: Math.min(v.income[turn], BOARD.incomeCap)}), move);\n        if (move.action === 'pass') button('pass', t('pass_button'), move);\n      }\n    }\n\n    const move = moves.get(tap);\n    return {scene, local_state: {key, selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
   }
 }
