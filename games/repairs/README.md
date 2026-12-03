@@ -5980,3 +5980,23 @@ BuildPlay uses a fixed 32-hex board for two to four players, with
 16 sheep per player and edge placement. The repair restores the tiebreak,
 shows running pasture counts and ownership symbols, marks the last move,
 and replaces the long list of split quantities with Fewer and More controls.
+
+### Black Maria v2
+
+Export [pinned v1](https://buildplay.fun/games/c0607c4d-a19a-4412-af32-2735b11d06ee/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code` or absent
+optional fields, `translations.json` without synthesized English, and
+`rules.txt`. Use the v1 authoring package's tutorial and approved examples
+with schemas as `tutorial.json` and `unit-tests.json`. Write sorted two-space
+UTF-8 JSON with LF endings and one final newline per file. Apply
+[black-maria-v1.patch](black-maria-v1.patch) with `patch -p1` and reassemble
+with the other authoring fields. Regenerate the checked-in JavaScript from
+its authored sources with `python3 tools/build_archived_trick_games.py black_maria`.
+
+[Pagat's Black Maria rules](https://www.pagat.com/reverse/hearts.html#blackmaria)
+and [Brisbane Cards' house rules](https://brisbanecards.org/wp-content/uploads/2024/04/black-maria-bc-house-rules.pdf)
+document the 17-card three-player deal and the 43-point penalty schedule.
+BuildPlay plays the dealt hands directly, allows any opening lead, rotates
+the opening seat, and finishes the deal before applying the 100-point match
+limit. The repair seeds shuffles from the match, keeps completed tricks
+visible, and shows legal cards, the active player, penalties and the result.

@@ -74,7 +74,9 @@ INSTRUCTIONS = (
 
 
 def rebuild(kind, package, source):
-    if kind in {"agram", "bid_euchre", "brandeln", "forty_five", "fox_in_the_forest", "german_whist", "julepe", "kille_varmland", "mouche", "oh_hell", "poch", "polignac", "preference", "rook", "ruff_and_honours", "tarneeb", "tute"}:
+    if kind in {"agram", "bid_euchre", "black_maria", "brandeln", "forty_five", "fox_in_the_forest", "german_whist", "julepe", "kille_varmland", "mouche", "oh_hell", "poch", "polignac", "preference", "rook", "ruff_and_honours", "tarneeb", "tute"}:
+        if kind == "black_maria":
+            package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
         ui = package["declarative_ui"]
         authored_ui = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=kind != "mouche")
