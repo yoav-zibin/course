@@ -145,6 +145,12 @@ def build(record, motif):
             last={"anyOf": [last_action, {"type": "null"}]},
         )
         view_schema["required"].append("commons")
+    if key == "signal_lexicon":
+        view_schema = game_schemas["view"]
+        view_schema["properties"]["last_guess"] = {
+            "anyOf": [obj(chosen=string(4), answer=string(4)), {"type": "null"}],
+        }
+        view_schema["required"].append("last_guess")
     cases = examples(code, game_schemas, player_counts, colors, motif)
     case_images = [case["images"][2] for case in cases[:3]]
     bg, accent = colors
@@ -176,6 +182,25 @@ def build(record, motif):
         unit_tests={**{f"{key}_schema": value for key, value in game_schemas.items()}, "cases": cases},
         game_addition_request_id_and_secret=f"example-package-{key}",
     )
+    if key == "signal_lexicon":
+        localized = json.loads((HERE / "signal_lexicon_strings.json").read_text())
+        words = {lang: {"server_choose_an_available_action": words[lang]["server_choose_an_available_action"],
+                        **localized[lang]} for lang in LOCALES}
+        for lang, entry in translations.items():
+            entry["client_strings"] = words[lang]
+        package["declarative_ui"].update(
+            viewport={"width": 390, "height": 456},
+            boards=[{"id": "table", "kind": "free", "x": 0, "y": 0, "width": 390, "height": 456,
+                     "color": bg, "line_color": bg}],
+            piece_types={
+                "secret": {**card, "width": 94, "height": 82, "font_size": 45},
+                "guess": {**card, "width": 106, "height": 44, "font_size": 29},
+                "word": {**card, "width": 172, "height": 25, "font_size": 16},
+            },
+            strings=words["en"],
+            ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False, indent=2) + ";\n\n"
+                    + (HERE / "signal_lexicon_ui.js").read_text(),
+        )
     if key == "thread_and_tale":
         labels = json.loads((HERE / "thread_and_tale_strings.json").read_text())
         for lang in LOCALES:

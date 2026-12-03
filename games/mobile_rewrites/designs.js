@@ -23,14 +23,36 @@ const card_foundry = {
 
 const signal_lexicon = {
   limit:36,
+  clues:["☾", "♨", "≈", "♣", "✣", "✧"],
   setup:(n,R) => ({phase:0, icon:Math.floor(R()*6), clue:"", author:0, dictionary:[]}),
   options:s => s.data.phase===0 ? [textChoice(ICONS[s.data.icon])] : picks(ICONS),
-  example:s => ["☾","♨","≈","♣","✣","✧"][s.data.icon],
-  board:s => ({wide:true,board:s.data.phase?[s.data.clue,...s.data.dictionary]:s.data.dictionary, hint:s.data.phase?"guess":"write"}),
+  example:s => SPEC.clues[s.data.icon],
+  ai(s, options) {
+    if (!s.data.phase) return options[0];
+    const {clue, dictionary} = s.data;
+    const known = dictionary.find(line => line.slice(0, line.lastIndexOf(" = ")) === clue);
+    const remembered = known ? ICONS.indexOf(known.slice(known.lastIndexOf(" = ") + 3)) : -1;
+    if (remembered >= 0) return options[remembered];
+    const familiar = this.clues.indexOf(clue);
+    if (familiar >= 0) return options[familiar];
+    const symbol = ICONS.indexOf(clue);
+    if (symbol >= 0) return options[symbol];
+    // Base an unfamiliar guess on the public clue and round, without using the answer.
+    let guess = s.step;
+    for (const char of clue) guess = (31 * guess + char.codePointAt(0)) % options.length;
+    return options[guess];
+  },
+  board:s => ({
+    wide:true,
+    board:s.data.phase ? [s.data.clue, ...s.data.dictionary] : s.data.dictionary,
+    hint:s.data.phase ? "guess" : "write",
+    last_guess:s.data.last_guess || null,
+  }),
   move(s,i,text,R) {
     const d=s.data;
     if (!d.phase) { d.author=s.seat; d.clue=text; d.phase=1; return; }
     if (i===d.icon) { s.scores[s.seat]++; s.scores[d.author]++; }
+    d.last_guess = {chosen:ICONS[i], answer:ICONS[d.icon]};
     d.dictionary.unshift(d.clue+" = "+ICONS[d.icon]);
     d.dictionary=d.dictionary.slice(0,4);
     d.phase=0;
