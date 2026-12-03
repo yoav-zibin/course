@@ -75,7 +75,7 @@ const gameUI = {
     const label = (id, value, x, y, font_size = 20, color = '#eeeada') =>
       scene.labels.push({id, text: value, x, y, font_size, color});
     const piece = (id, type, board, position, extra = {}) =>
-      scene.pieces.push({id, type, board, position, ...extra});
+      scene.pieces.push({id, type, board, position, ...(threeCheck ? {actions: []} : {}), ...extra});
     const control = (id, label) => scene.controls.push({id, label, kind: 'button'});
     const position = point => {
       if (BOARD.centers) return BOARD.centers[point];
