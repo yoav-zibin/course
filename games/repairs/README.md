@@ -1768,3 +1768,22 @@ straight multi-jumps, and a loss for the first side without a jump.
 · [UC Berkeley GamesCrafters](https://gamescrafters.berkeley.edu/games.php?game=konane)
 · [Ludii 8×8 rules](https://ludii.games/variantDetails.php?keyword=Konane&variant=1630)
 · [Bishop Museum](https://news.bishopmuseum.org/releases/bishop-museum-hosts-first-statewide-konane-tournament-in-modern-history)
+
+For Pentago v5 (`0689bc72-ffd9-4be7-a15e-5455bb8ed728`), use the
+[authored package](../declarative/pentago.json) or export the pinned v4
+authoring package. Write the UI code, server code and instructions to
+`ui.js`, `server.js` and `ui_instructions.txt`. Serialize the rest of
+`declarative_ui` as `presentation.json`, the approved examples and schemas
+as `unit_tests.json`, and the seven authored translations as
+`translations.json`. Use sorted two-space UTF-8 JSON and one trailing
+newline per file. Apply `pentago-v4.patch` with `patch -p1` and restore the
+changed fields.
+
+The board groups both arrows beside the plate they rotate, offers a
+cancellable marble preview and marks the last twist and winning marbles.
+The game distinguishes a board draw from a match ended by the platform.
+The published variant requires a twist each turn. Five on placement takes
+precedence, and the rotating player wins if a twist gives both players five.
+[Published v4](https://buildplay.fun/games/0689bc72-ffd9-4be7-a15e-5455bb8ed728/versions/4)
+· [Mindtwister USA rules](https://fgbradleys.com/wp-content/uploads/rules/Pentago.pdf)
+· [Publisher rule sheet](https://www.spielezar.ch/modules/genzo_zar/views/pdf/spielregeln-pentago.pdf)
