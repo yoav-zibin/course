@@ -2985,3 +2985,24 @@ marks, and the latest-move outline are passive. Only legal placements
 expose tap and keyboard actions.
 
 [treblecross-v2]: https://buildplay.fun/games/47221f15-f8ec-42c3-97da-8980626cac97/versions/2
+
+### Cinch v2
+
+Export the [pinned v1 game][cinch-v1] reducer as `ui.js` with its original
+line endings. Save the other declarative UI fields as `presentation.json`
+with top-level keys sorted. Save the seven authored locales as
+`translations.json` in the original authoring order and the UI instructions
+as `ui_instructions.txt`. Use two-space UTF-8 JSON and a final newline for
+both JSON files and the instructions. Apply [cinch-v1.patch](cinch-v1.patch)
+with `patch -p1`. The maintained source is [the complete game package](../declarative/cinch.json).
+
+The table shows trump and the Left Pedro, legal cards, the last trick
+winner, and each partnership’s score and deal points. Dealer filler
+selection supports paging and keeps selections across pages. The result
+shows the winning partners and the last deal’s score changes. The rules
+retain the [American 62-point Double Pedro profile][cinch-pagat] with the
+[stock-shortage agreement][cinch-guru].
+
+[cinch-v1]: https://buildplay.fun/games/55fed9ee-54dc-4572-b87d-9fc388a6dcbb/versions/1
+[cinch-pagat]: https://www.pagat.com/allfours/pedro.html
+[cinch-guru]: https://guruofcards.com/en/games/cinch/
