@@ -1416,3 +1416,18 @@ For Tidepool Atlas v5, apply `tidepool-atlas-v4.patch` to the pinned v4
 authoring package using the same extracted files. The marked ring places
 the tile in one tap. Its arrow points toward the second habitat, and the
 number shows how many edges match.
+
+For Aurora Stations v9, export the pinned v8 authoring package for
+`ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f`. Write the UI code to `ui.js`
+and serialize the piece types, strings and seven authored translations as
+sorted two-space UTF-8 JSON. Apply `aurora-stations-v8.patch` with `patch -p1`
+and restore the four files to their package fields.
+
+The board gives the opening roll its own button, enlarges the build and storm
+targets, shows material changes alongside crew inventories and explains forced
+storm moves and free builds. Numbered exchange slots distinguish offers with
+the same material. The result shows the winning crew and seven completed
+stations. BuildPlay uses orbital maps for two to four crews, a storm, linked
+relays and stations, and the research leader's observatory bonus.
+[Published v8](https://buildplay.fun/games/ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f/versions/8)
+· [CATAN Junior publisher rules](https://www.catan.com/sites/default/files/2026-03/catan_junior_rules_2ndEd_2600316.pdf)
