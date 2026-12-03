@@ -6100,6 +6100,12 @@ hand with French suits, seat 0 opening, and no trump exchanges or claims.
 The repair uses the platform's match-seeded shuffle and shows legal cards,
 the active player, stock, trick points, and the final score.
 
+For v3, export `ui.js` from
+[pinned v2](https://buildplay.fun/games/19bbb1b5-2005-42c6-b751-c20a279e5906/versions/2)
+and apply [brisca-v2.patch](brisca-v2.patch) with `patch -p1`.
+The browser audit found that the card artwork intercepted the separate
+tap target. Legal cards now handle taps directly.
+
 ### Oath v2
 
 Export [pinned v1](https://buildplay.fun/games/a7a50baf-7676-4713-a039-8114154c4e12/versions/1)
