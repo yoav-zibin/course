@@ -2087,3 +2087,23 @@ repetition claims are outside this variant. [WCDF rules][checkers-wcdf]
 
 [checkers-v6]: https://buildplay.fun/games/04aad4ba-8cf6-4dd5-8d65-9dead4dab5ee/versions/6
 [checkers-wcdf]: https://wcdf.net/rules/rules_of_checkers_english.pdf
+
+For Royal Game of Ur v10 (`c147e88e-6922-4044-8d99-90d48709022b`), export the
+pinned v9 authoring package. Write the server and UI code, rules and UI
+instructions to `server.js`, `ui.js`, `rules.txt` and `ui_instructions.txt`.
+Serialize the rest of the declarative UI, the seven authored translations,
+and the existing examples and schemas as `presentation.json`,
+`translations.json` and `unit_tests.json`. Use sorted, two-space UTF-8 JSON
+and a single trailing newline in all files. Apply `royal-game-of-ur-v9.patch`
+with `patch -p1` and restore the changed fields.
+
+The numbered track follows the physical path. Separated reserve pieces,
+highlighted sources and marked drop destinations support tap and drag. The
+board names the active player, shows the current throw and latest skipped
+throw, and marks and animates the latest move and capture. It identifies
+bearing off, the move limit, and forfeits in the result. This Finkel-derived
+variant keeps seven pieces, automatic throws, exact bear-off, one piece from
+each side on the safe central rosette, and the 150-move safeguard.
+[Pinned v9](https://buildplay.fun/games/c147e88e-6922-4044-8d99-90d48709022b/versions/9)
+· [Irving Finkel at the British Museum](https://www.youtube.com/watch?v=2ti53r9WzYw)
+· [RoyalUr rules](https://royalur.net/rules)
