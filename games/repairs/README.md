@@ -3501,6 +3501,19 @@ The patch uses `ui.js` and, where needed, `server.js`, `boards.json`,
 `viewport.json`, `piece_types.json`, and `unit_tests.json`. Encode the
 JSON files as UTF-8 with two-space indentation and sorted keys.
 
+For Casino War (Deck Duel) v3, export the reducer from
+[pinned v2](https://buildplay.fun/games/06d707ec-2f9b-42a8-84f7-780a10009b79/versions/2)
+as `ui.js`, the rest of the declarative package as `presentation.json`,
+the translations without synthesized English as `translations.json`, and
+the game UI rules as `ui_instructions.txt`. Sort JSON keys, use two-space
+indentation and add a final newline to each file. Apply
+[casino-war-deck-duel-v2.patch](casino-war-deck-duel-v2.patch) with `patch -p1`.
+The shorter table marks the active deck, retains both ranks until the
+next battle, and counts any outstanding face-up card in the table total.
+Deck Duel uses the split deck and rank comparison described by
+[Bicycle's War rules](https://bicyclecards.com/how-to-play/war/). It banks won
+cards separately and sets aside up to three cards per player on a tie.
+
 The public Miscellaneous category retains Dragonimo and Star Count. Nine Stars
 (Demo), Solo Countdown (deployment check), and Tap to 10 (TEST GAME) were
 unpublished. Their stored versions and existing matches were retained. The
