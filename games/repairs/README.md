@@ -3366,3 +3366,27 @@ apply [mouche-v2.patch](mouche-v2.patch) with `patch -p1`. Card art and highligh
 are passive so taps reach the corresponding exchange and play targets.
 
 [mouche-v2]: https://buildplay.fun/games/67c765e0-32f5-4b5c-a000-7a4cffc7ac79/versions/2
+
+### Chopsticks v2
+
+From [pinned v1][chopsticks-v1], export `server_code` as `server.js`,
+`declarative_ui.ui_code` as `ui.js`, and the rest of `declarative_ui` as
+`presentation.json`. Export the seven authored translations as
+`translations.json` and the English interface instructions as
+`ui_instructions.txt`. Use the existing examples from the
+[original package][chopsticks-base] for `unit_tests.json`. Format JSON with
+sorted keys, two-space indentation, UTF-8 and a final newline. Use one trailing
+newline in each text file. Apply [chopsticks-v1.patch](chopsticks-v1.patch)
+with `patch -p1`. Regenerate the maintained presentation with
+`python3 tools/build_chopsticks.py`.
+
+The repair makes hand artwork passive, centers the legal tap areas, and adds
+turn, selection, split and attack feedback. The rules record the last accepted
+action for spectators and replay. The BuildPlay variant retains the cutoff
+at five, disables revivals and permits a split only between two live hands,
+without swapping the counts. [Early Family Math][chopsticks-rules] documents
+the cutoff and no-swap rules.
+
+[chopsticks-v1]: https://buildplay.fun/games/63c89732-624a-40e8-a716-de4e091c21cf/versions/1
+[chopsticks-base]: https://github.com/yoav-zibin/course/blob/64a3064e142b4cbd4ba6e9a82677de41583bf346/games/declarative/chopsticks.json
+[chopsticks-rules]: https://earlyfamilymath.org/activities/chopsticks-hand-game/
