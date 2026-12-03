@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Orapa Mine v2
+
+Export [pinned v1][orapa-v1] as `ui.js`, `presentation.json` without
+`ui_code`, `ui_instructions.txt` from `game_ui_rules`, and
+`translations.json` without synthesized English. Use sorted two-space UTF-8
+JSON and one trailing newline per file. Apply
+[orapa-mine-v1.patch](orapa-mine-v1.patch) with `patch -p1`.
+Rebuild the [authored package](../declarative/orapa_mine.json) with
+`python3 tools/build_archived_optics.py orapa_mine`.
+
+BuildPlay uses the five-gem, two-player deduction duel with seat one opening
+and seat two eligible for a final attempt to draw, as in
+[Playte's English rules][orapa-playte]. It retains the existing piece colors
+and a draw ends the match. The board marks valid placement anchors, preserves
+wave entry labels, and lets players read saved clue results.
+
+[orapa-v1]: https://buildplay.fun/games/1f582ac0-a6cc-4fc0-a80b-fd52fa22122e/versions/1
+[orapa-playte]: https://www.playte.com/91
+
 ### Agram v2
 
 Export [pinned v1][agram-v1] as `server.js`, `ui.js`,

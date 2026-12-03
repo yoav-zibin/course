@@ -78,105 +78,165 @@ function laser({v,t,label,piece,target,button,scene,active,tap,local}) {
   }
 }
 
+function orapaFits(draft, name, orientation, x, y) {
+  const shape = ORIENTS[name][orientation].map(([dx, dy]) => [x + dx, y + dy]);
+  if (shape.some(([col, row]) => col > 10 || row > 8)) return false;
+  const edges = edgesOf(shape);
+  for (const gem of draft) {
+    if (gem.piece === name) continue;
+    const other = polysOf([gem])[gem.piece];
+    if (shape.some(pt => pointStrictlyInConvex(pt, other)) ||
+        other.some(pt => pointStrictlyInConvex(pt, shape))) return false;
+    if (edgesOf(other).some(([a, b]) => edges.some(([c, d]) =>
+      segProperCross(a, b, c, d) || collinearOverlap(a, b, c, d) > 0))) return false;
+  }
+  return true;
+}
+
 function orapa({v,t,label,piece,target,button,scene,active,tap,local,event}) {
-  const place=v.phase==='place';
-  const asking=active&&v.phase==='play';
-  if(tap==='edit_guess')local.mode='guess';
-  if(tap==='wave_mode')local.mode='wave';
-  if(tap==='ask_mode')local.mode='ask';
-  if(tap==='note_mode')local.mode='note';
-  if(tap==='own_mine')local.mode='own';
-  if(v.phase==='final')local.mode='guess';
-  const edit=(v.phase==='place'&&!v.my_ready)||local.mode==='guess';
-  if(active&&tap.startsWith('gem_')){
-    const name=tap.slice(4), old=local.draft.find(p=>p.piece===name);
-    if(PIECES.includes(name)){
-      local.selected=name;
-      local.orientation=old?.o??0;
+  const place = v.phase === 'place';
+  const play = v.phase === 'play';
+  const modes = {wave_mode:'wave', ask_mode:'ask', note_mode:'note', edit_guess:'guess', own_mine:'own'};
+  const modeLabels = {wave:'fire_wave', ask:'ask_cell', note:'edit_notes', guess:'make_guess', own:'own_board'};
+  if (play && modes[tap]) local.mode = modes[tap];
+  if (v.phase === 'final') local.mode = 'guess';
+  const own = place ? v.my_ready : local.mode === 'own';
+  const editing = active && (place && !own || local.mode === 'guess');
+  if (editing && tap.startsWith('gem_')) {
+    const name = tap.slice(4);
+    if (PIECES.includes(name)) {
+      local.selected = name;
+      local.orientation = local.draft.find(gem => gem.piece === name)?.o ?? 0;
     }
   }
-  if(active&&local.selected&&tap==='rotation')local.orientation=(local.orientation+1)%ORIENTS[local.selected].length;
-  if(active&&tap==='remove_gem')local.draft=local.draft.filter(p=>p.piece!==local.selected);
-  if(active&&tap==='clear_draft')local.draft=[];
-  if(event?.type==='change'&&event.id==='mark'&&typeof event.value==='string')local.mark=Array.from(event.value).slice(0,16).join('');
-  const vertex=/^vertex_(\d+)_(\d+)$/.exec(tap);
-  const cells=local.selected&&ORIENTS[local.selected][local.orientation];
-  const fits=(x,y)=>cells.every(([dx,dy])=>x+dx<=10&&y+dy<=8);
-  if(active&&edit&&cells&&vertex&&fits(+vertex[1],+vertex[2])){
-    const position={piece:local.selected,x:+vertex[1],y:+vertex[2],o:local.orientation};
-    const index=local.draft.findIndex(gem=>gem.piece===position.piece);
-    local.draft=index===-1?[...local.draft,position]:local.draft.map((p,i)=>i===index?position:p);
-    local.selected=null;
+  if (editing && local.selected && tap === 'rotation') {
+    local.orientation = (local.orientation + 1) % ORIENTS[local.selected].length;
   }
-  const origin=[120,181],unit=44;
-  const px=x=>origin[0]+unit*x, py=y=>origin[1]+unit*y;
-  const coord=(x,y)=>String.fromCharCode(65+x)+(y+1);
-  const own=local.mode==='own'||place&&v.my_ready;
-  const boardTitle=place||own?'own_board':'target_board';
-  label('board_title',t(boardTitle),25,111,22);
-  for(let y=0;y<8;y++)for(let x=0;x<10;x++){
-    const center=[px(x+.5),py(y+.5)];
-    const key=x+'_'+y;
-    const answer=v.my_asks.find(a=>a.col===x&&a.row===y);
-    const note=v.my_notes[x+','+y];
-    piece('grid_'+key,(x+y)%2?'mine_even':'mine_odd',...center);
-    if(!own&&!place&&answer){
-      piece('answer_'+key,'mineral_'+(answer.color??'transparent'),...center);
+  if (editing && (tap === 'remove_gem' || tap === 'clear_draft')) {
+    local.draft = tap === 'clear_draft' ? [] : local.draft.filter(gem => gem.piece !== local.selected);
+    local.selected = null;
+  }
+  if (event?.type === 'change' && event.id === 'mark' && typeof event.value === 'string') {
+    let mark = '';
+    for (const character of event.value) {
+      if (mark.length + character.length > 16) break;
+      mark += character;
     }
-    if(!own&&!place&&note)label('written_'+key,note,center[0]-15,center[1]-11,13,'#263944');
-    if(asking&&local.mode==='ask'&&!answer)target('ask_'+key,...center,42,42,t('ask_cell')+' '+coord(x,y),{type:'ask',col:x,row:y});
-    if(asking&&local.mode==='note')target('note_'+key,...center,42,42,t('edit_notes')+' '+coord(x,y),{type:'note',col:x,row:y,mark:local.mark});
+    local.mark = mark;
   }
-  const layout=own?v.my_board??[]:edit?local.draft:[];
-  for(const {piece:name,x,y,o} of layout){
-    const shape=ORIENTS[name][o];
-    const w=Math.max(...shape.map(p=>p[0])),h=Math.max(...shape.map(p=>p[1]));
-    const id=name+'_'+o;
-    piece('gem_on_board_'+name,id,px(x+w/2),py(y+h/2),undefined,id);
+  const vertex = /^vertex_(\d+)_(\d+)$/.exec(tap);
+  const fits = (x, y) => orapaFits(local.draft, local.selected, local.orientation, x, y);
+  if (editing && local.selected && vertex && fits(+vertex[1], +vertex[2])) {
+    const position = {piece:local.selected, x:+vertex[1], y:+vertex[2], o:local.orientation};
+    const index = local.draft.findIndex(gem => gem.piece === position.piece);
+    local.draft = index === -1 ? [...local.draft, position] : local.draft.map((gem, i) => i === index ? position : gem);
+    local.selected = null;
   }
-  if(cells&&edit&&!own&&active){
-    for(let y=0;y<=8;y++)for(let x=0;x<=10;x++)if(fits(x,y)){
-      piece('corner_'+x+'_'+y,'corner',px(x),py(y));
-      target('vertex_'+x+'_'+y,px(x),py(y),27,27,coord(x,y)+', '+t('piece_'+local.selected));
+
+  const px = x => 70 + 44*x, py = y => 190 + 44*y;
+  const coord = (x, y) => String.fromCharCode(65+y) + (x+1);
+  const showClues = !place && v.my_seat >= 0 && !own;
+  const layout = own ? v.my_board ?? [] : place || local.mode === 'guess' ? local.draft : [];
+  const probeCells = active && play && local.mode === 'ask';
+  const writeNotes = active && play && local.mode === 'note';
+  const launch = active && play && local.mode === 'wave';
+  const clues = !own && !place && local.mode !== 'guess';
+  if (local.asksCount !== v.my_asks.length) local.cellClue = null;
+  if (local.shotsCount !== v.my_shots.length) local.waveClue = null;
+  local.asksCount = v.my_asks.length;
+  local.shotsCount = v.my_shots.length;
+  const selectedAsk = /^read_cell_(\d+)_(\d+)$/.exec(tap);
+  if (clues && selectedAsk) local.cellClue = selectedAsk[1]+','+selectedAsk[2];
+  if (clues && tap.startsWith('read_wave_')) local.waveClue = tap.slice(10);
+  const askRecord = v.my_asks.find(a => a.col+','+a.row === local.cellClue) ?? v.my_asks[v.my_asks.length-1];
+  const waveRecord = v.my_shots.find(shot => shot.entry === local.waveClue) ?? v.my_shots[v.my_shots.length-1];
+  const colorNameFor = color => t(color ? 'color_'+color : 'nothing');
+  const describeCell = answer => t('ask_line', {cell:coord(answer.col,answer.row), color:colorNameFor(answer.color)});
+  const describeWave = shot => t(shot.exit ? 'shot_line' : 'shot_no_exit',
+    {entry:shot.entry, exit:shot.exit, color:colorNameFor(shot.color)});
+
+  label('board_title', t(place || own ? 'own_board' : 'target_board'), 24, 98, 23);
+  if (play && !own) label('mode', t(modeLabels[local.mode]), 24, 132, 20);
+  for (let y=0; y<8; y++) for (let x=0; x<10; x++) {
+    const center = [px(x+.5), py(y+.5)];
+    const key = x+'_'+y;
+    const answer = v.my_asks.find(a => a.col === x && a.row === y);
+    const note = v.my_notes[x+','+y];
+    piece('grid_'+key, (x+y)%2 ? 'mine_even' : 'mine_odd', ...center);
+    if (clues && answer) {
+      piece('answer_'+key, 'mineral_'+(answer.color ?? 'transparent'), ...center, answer.color ? undefined : '×');
+    }
+    if (clues && note) {
+      const shortNote = Array.from(note);
+      label('written_'+key, shortNote.length > 3 ? shortNote.slice(0,2).join('')+'…' : note,
+        center[0]-18, center[1]+5, 13, '#fff8df');
+    }
+    if (probeCells && !answer) target('ask_'+key, ...center, 44, 44, t('ask_cell')+' '+coord(x,y), {type:'ask', col:x, row:y});
+    else if (writeNotes) target('note_'+key, ...center, 44, 44, t('edit_notes')+' '+coord(x,y), {type:'note', col:x, row:y, mark:local.mark});
+    else if (clues && answer) target('read_cell_'+key, ...center, 44, 44, describeCell(answer));
+  }
+
+  for (const {piece:name,x,y,o} of layout) {
+    const shape = ORIENTS[name][o];
+    const w = Math.max(...shape.map(pt => pt[0])), h = Math.max(...shape.map(pt => pt[1]));
+    const id = name+'_'+o;
+    piece('gem_on_board_'+name, id, px(x+w/2), py(y+h/2), undefined, id);
+  }
+  let anchors = 0;
+  if (editing && local.selected) {
+    for (let y=0; y<=8; y++) for (let x=0; x<=10; x++) if (fits(x,y)) {
+      anchors++;
+      piece('corner_'+x+'_'+y, 'corner', px(x), py(y));
+      target('vertex_'+x+'_'+y, px(x), py(y), 42, 42, String(x)+', '+String(y)+' · '+t('piece_'+local.selected));
     }
   }
-  for(const entry of ENTRIES){
-    const [x,y]=entryStart(entry), sx=px(x/2),sy=py(y/2);
-    const shot=v.my_shots.find(row=>row.entry===entry);
-    const glyph=shot?shot.exit??'·':entry;
-    if(shot&&!own&&local.mode!=='guess')piece('wave_color_'+entry,'mineral_'+shot.color,sx,sy);
-    label('edge_'+entry,String(glyph),sx-10,sy-10,14,shot&&!own&&local.mode!=='guess'?'#263944':'#f8ecd4');
-    if(asking&&!shot&&local.mode==='wave'){
-      target('wave_'+entry,sx,sy,41,37,t('fire_wave')+' '+entry,{type:'wave',entry});
+  for (const entry of ENTRIES) {
+    const [x,y] = entryStart(entry), sx = px(x/2), sy = py(y/2);
+    const shot = clues && v.my_shots.find(row => row.entry === entry);
+    const available = launch && !shot;
+    if (shot || available) {
+      piece('wave_color_'+entry, 'mineral_'+(shot ? shot.color : 'transparent'), sx, sy, entry);
+    } else {
+      label('edge_'+entry, entry, sx-(entry.length === 2 ? 10 : 5), sy-9, 18);
+    }
+    if (available) {
+      target('wave_'+entry, sx, sy, 44, 44, t('fire_wave')+' '+entry, {type:'wave',entry});
+    } else if (shot) {
+      target('read_wave_'+entry, sx, sy, 44, 44, describeWave(shot));
     }
   }
-  const records=v.my_shots.slice(-4);
-  if(!place)records.forEach((shot,i)=>label('wave_record_'+i,t(shot.exit?'shot_line':'shot_no_exit',
-    {entry:shot.entry,exit:shot.exit,color:t('color_'+shot.color)}),24+i%2*321,590+Math.floor(i/2)*28,16));
-  if(active&&v.phase==='play'){
-    button('wave_mode',t('fire_wave'));
-    button('ask_mode',t('ask_cell'));
-    button('note_mode',t('edit_notes'));
-    button('edit_guess',t('make_guess'));
-    button('own_mine',t('own_board'));
+
+  if (showClues && waveRecord) label('wave_result', describeWave(waveRecord), 24, 577, 20);
+  if (showClues && askRecord) label('cell_result', describeCell(askRecord), 24, 605, 20);
+  if (launch) label('action_hint', t('choose_entry'), 24, 640, 20);
+  if (probeCells) label('action_hint', t('choose_cell'), 24, 640, 20);
+  if (play && active) {
+    for (const [id,mode] of Object.entries(modes)) {
+      button(id, t(modeLabels[mode])+(local.mode === mode ? ' ✓' : ''));
+    }
   }
-  if(active&&local.mode==='note')scene.controls.push({id:'mark',kind:'text',label:t('note_mark_label'),value:local.mark});
-  if(!active||!edit||own)return;
-  for(const name of PIECES){
-    const placed=local.draft.some(p=>p.piece===name);
-    button('gem_'+name,t('piece_'+name)+(placed?' ✓':''));
+  if (writeNotes) scene.controls.push({id:'mark', kind:'text', label:t('note_mark_label'), value:local.mark});
+  if (!editing) return;
+
+  const ready = local.draft.length === PIECES.length && validatePlacement(local.draft);
+  label('progress', t('gem_progress', {count:local.draft.length}), 24, 638, 21);
+  if (local.selected) {
+    label('chosen', t('piece_'+local.selected), 24, 669, 20);
+    label('setup_hint', t(anchors ? 'choose_anchor' : 'no_anchors'), 24, 698, 18);
+    const id = local.selected+'_'+local.orientation;
+    piece('sample_gem', id, 505, 684, undefined, id, .49);
+    if (ORIENTS[local.selected].length > 1) button('rotation', t('rotate'));
+    if (local.draft.some(gem => gem.piece === local.selected)) button('remove_gem', t('remove_piece'));
+  } else {
+    const hint = ready ? (place ? 'lock_in' : 'guess_warning') : local.draft.length === PIECES.length ? 'blocked_layout' : 'choose_gem';
+    label('setup_hint', t(hint), 24, 674, 19);
   }
-  if(local.selected){
-    label('chosen',t('piece_'+local.selected),24,664,18);
-    const id=local.selected+'_'+local.orientation;
-    piece('sample_gem',id,510,749,undefined,id,.62);
-    if(ORIENTS[local.selected].length>1)button('rotation',t('rotate'));
-    if(local.draft.some(p=>p.piece===local.selected))button('remove_gem',t('remove_piece'));
+  for (const name of PIECES) {
+    const placed = local.draft.some(gem => gem.piece === name);
+    button('gem_'+name, t('piece_'+name)+(placed ? ' ✓' : ''));
   }
-  if(local.draft.length)button('clear_draft',t('clear_board'));
-  if(local.draft.length===PIECES.length&&validatePlacement(local.draft)){
-    button('lock_layout',t(place?'lock_in':'submit_guess'),{type:place?'place':'guess',pieces:local.draft});
-  }
+  if (local.draft.length) button('clear_draft', t('clear_board'));
+  if (ready) button('lock_layout', t(place ? 'lock_in' : 'submit_guess'), {type:place ? 'place' : 'guess', pieces:local.draft});
 }
 
 const gameUI = {
@@ -190,9 +250,10 @@ const gameUI = {
     const strings={...WORDS,...state.strings};
     const t=(key,args={})=>(strings[key]??key).replace(/\{(\w+)\}/g,(_,n)=>args[n]??'');
     const isLaser=BOARD.kind==='laser_reflection';
-    const key=(isLaser?state.move_count:v.phase)+':'+(actor??state.my_player_index);
+    const key=isLaser ? state.move_count+':'+(actor??state.my_player_index) :
+      (v.phase==='place' ? 'setup' : 'search')+':'+v.my_seat;
     const local=previous?.key===key?{...previous}:isLaser?
-      {key,type:null,rotation:0,cell:null,ray:null}:{key,mode:null,selected:null,orientation:0,draft:[],mark:''};
+      {key,type:null,rotation:0,cell:null,ray:null}:{key,mode:'wave',selected:null,orientation:0,draft:[],mark:''};
     const scene={pieces:[],labels:[],controls:[],targets:[],paths:[]};
     const commands=new Map();
     const label=(id,text,x,y,font_size=18,color='#f8ecd4')=>scene.labels.push({id,text,x,y,font_size,color});
@@ -214,9 +275,10 @@ const gameUI = {
         active?t('your_turn'):t('their_turn',{name:names[turn]});
     }else{
       status=v.over?v.draw?t('over_draw'):t('wins',{name:names[v.winner_seat]}):
-        v.phase==='place'?active?t('status_place_you'):t('status_place_waiting'):
+        v.my_seat<0?t('spectator'):
+        v.phase==='place'?active?t('status_place_you'):v.my_ready?t('status_place_waiting'):t('place_wait_start',{name:names[turn]}):
         v.phase==='final'?t(active?'turn_final_you':'turn_final_opponent'):
-        t(active?'turn_you':'turn_opponent');
+        active?t('your_move'):t('place_wait_start',{name:names[turn]});
     }
     label('title',t('title'),24,15,35);
     label('status',status,24,62,20,'#f3d592');

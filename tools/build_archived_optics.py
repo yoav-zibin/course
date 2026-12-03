@@ -1,4 +1,5 @@
 """Build private optics boards with clue rings and gem orientation assets."""
+import argparse
 import base64
 import itertools
 import json
@@ -57,7 +58,7 @@ def rebuild(package, kind, source):
             "mine_odd": tile(43, 43, "#567574", 17),
             "corner": tile(13, 13, "#b8f0bd", 17, "circle"),
         })
-        height, bg = 796, "#263d3d"
+        width, height, bg = 580, 726, "#263d3d"
     else:
         geometry = (code[code.index("const TYPE_IDX"):code.index("function traceArr")] +
                     code[code.index("function tracePathArr"):code.index("// A min-conflicts")])
@@ -74,11 +75,11 @@ def rebuild(package, kind, source):
             "matched": tile(49, 40, "#416e63", 20, "circle"),
         }
         assets = {}
-        height, bg = 721, "#2e3e4c"
+        width, height, bg = 680, 721, "#2e3e4c"
     return {
         "format": "buildplay-ui", "version": 1,
-        "viewport": {"width": 680, "height": height},
-        "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": 680, "height": height,
+        "viewport": {"width": width, "height": height},
+        "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
                     "color": bg, "line_color": bg}],
         "piece_types": types, "assets": assets, "strings": strings,
         "ui_code": f"const BOARD = {json.dumps({'kind': kind})};\n"
@@ -87,8 +88,13 @@ def rebuild(package, kind, source):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games", nargs="*")
+    games = parser.parse_args().games or GAMES
+    if any(game not in GAMES for game in games):
+        parser.error("choose from " + ", ".join(GAMES))
     source = (PACKAGES / "archived_optics_ui.js").read_text(encoding="utf-8")
-    for kind in GAMES:
+    for kind in games:
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
         package["declarative_ui"] = rebuild(package, kind, source)
