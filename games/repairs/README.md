@@ -23,6 +23,29 @@ patch with `patch -p1` in its own export directory.
 [texas-42-v8-spacing]: https://buildplay.fun/games/7b3a7298-e909-4dde-af22-6a57551ab9b9/versions/8
 [amazons-v1-input]: https://buildplay.fun/games/5251f8a9-0461-40aa-b263-f389cbd9af63/versions/1
 
+### Turkish Draughts v2
+
+Export [pinned v1][turkish-draughts-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `rules.txt`, `ui_instructions.txt`,
+and `translations.json` without synthesized English. Take `unit_tests.json`
+from the [v1 source package][turkish-draughts-v1-source]. Write sorted two-space
+UTF-8 JSON and end each file with a newline. Apply
+[turkish-draughts-v1.patch](turkish-draughts-v1.patch) with `patch -p1`.
+Rebuild the [authored package](../declarative/turkish_draughts.json) from its
+[reducer](../declarative/turkish_draughts_ui.js) with
+`python3 tools/build_archived_chess_family.py turkish_draughts`.
+
+The two-player Dama game uses the [FMJD movement and majority-capture rules][turkish-draughts-fmjd].
+Men can capture forward and sideways and keep jumping as men on the promotion
+rank. Kings cannot reverse direction between jumps. BuildPlay retains its
+200-turn draw limit and win by capture or blockade. The board marks legal
+origins and landings, previews multi-jump routes, and reports the last move
+and outcome.
+
+[turkish-draughts-v1]: https://buildplay.fun/games/21ac5ab5-2e84-47de-b58a-22e7cd630e56/versions/1
+[turkish-draughts-v1-source]: https://github.com/yoav-zibin/course/blob/86cc30d2afa1e3aa60bf0b6490d332e801d6f75e/games/declarative/turkish_draughts.json
+[turkish-draughts-fmjd]: https://www.fmjd.org/downloads/td/TD_eng.pdf
+
 ### Polignac v2
 
 Export [pinned v1][polignac-v1] as `server.js`, `ui.js`,
