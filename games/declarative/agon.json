@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Agon is played on a hexagonal board of 91 cells. Each player has a queen and eleven guards, starting in a wedge at opposite corners of the rim. On your turn, either step one of your pieces to an adjacent empty cell, or re-enter one of your captured pieces onto an empty cell of the outer ring. Captures are by custodian: after you step, any enemy piece caught in a straight line between the piece you moved and another of your pieces is captured and leaves the board, ready to be re-entered by its owner on a later turn; the queen can be captured and re-entered the same way. You win the moment your queen stands on the central throne cell with all six cells around it held by your guards. A player with no legal move loses. If 150 plies pass without a winner, the game is a draw.",
-  "ui_instructions": "To move, select your queen or a guard, then tap a highlighted hex. To bring back a captured piece, choose the queen or a guard and tap a highlighted hex on the outer ring.",
+  "ui_instructions": "Select an outlined piece, then a marked hex. To return a captured piece, choose Return a guard or Return the queen, then a marked hex on the outer ring. The diamond identifies a queen. Seat panels show the pieces off the board.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Walk your queen to the throne and ring her with six guards — flank enemies to capture them.</p>",
     "text": "Walk your queen to the throne and ring her with six guards — flank enemies to capture them."
@@ -196,7 +196,15 @@
           "over": false,
           "plies": 1,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last": {
+            "seat": 0,
+            "move": {
+              "from": 54,
+              "to": 53
+            },
+            "captured": []
+          }
         },
         "expected_turn": [
           "u2"
@@ -325,7 +333,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -336,6 +343,13 @@
               0
             ]
           ],
+          "seat": 1,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 149,
           "options": [
             {
               "from": 55,
@@ -422,12 +436,14 @@
               "to": 104
             }
           ],
-          "over": false,
-          "plies_left": 149,
-          "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "last": {
+            "seat": 0,
+            "move": {
+              "from": 54,
+              "to": 53
+            },
+            "captured": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -553,7 +569,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -564,6 +579,13 @@
               0
             ]
           ],
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 149,
           "options": [
             {
               "from": 55,
@@ -650,12 +672,14 @@
               "to": 104
             }
           ],
-          "over": false,
-          "plies_left": 149,
-          "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "last": {
+            "seat": 0,
+            "move": {
+              "from": 54,
+              "to": 53
+            },
+            "captured": []
+          }
         },
         "images": [
           {
@@ -947,7 +971,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -958,6 +981,13 @@
               0
             ]
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 150,
           "options": [
             {
               "from": 5,
@@ -1043,13 +1073,7 @@
               "from": 65,
               "to": 75
             }
-          ],
-          "over": false,
-          "plies_left": 150,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          ]
         },
         "view_of_other": {
           "board": [
@@ -1175,7 +1199,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -1186,6 +1209,13 @@
               0
             ]
           ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 150,
           "options": [
             {
               "from": 5,
@@ -1271,13 +1301,7 @@
               "from": 65,
               "to": 75
             }
-          ],
-          "over": false,
-          "plies_left": 150,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          ]
         }
       },
       {
@@ -1441,7 +1465,17 @@
           "over": false,
           "plies": 21,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last": {
+            "seat": 0,
+            "move": {
+              "from": 82,
+              "to": 83
+            },
+            "captured": [
+              84
+            ]
+          }
         },
         "expected_turn": [
           "u2"
@@ -1570,7 +1604,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -1581,6 +1614,13 @@
               0
             ]
           ],
+          "seat": 1,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 129,
           "options": [
             {
               "from": 110,
@@ -1703,12 +1743,16 @@
               "queen": false
             }
           ],
-          "over": false,
-          "plies_left": 129,
-          "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "last": {
+            "seat": 0,
+            "move": {
+              "from": 82,
+              "to": 83
+            },
+            "captured": [
+              84
+            ]
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -1834,7 +1878,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -1845,6 +1888,13 @@
               0
             ]
           ],
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 129,
           "options": [
             {
               "from": 110,
@@ -1967,12 +2017,16 @@
               "queen": false
             }
           ],
-          "over": false,
-          "plies_left": 129,
-          "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "last": {
+            "seat": 0,
+            "move": {
+              "from": 82,
+              "to": 83
+            },
+            "captured": [
+              84
+            ]
+          }
         },
         "images": [
           {
@@ -2264,7 +2318,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -2275,6 +2328,13 @@
               0
             ]
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 130,
           "options": [
             {
               "from": 10,
@@ -2324,13 +2384,7 @@
               "from": 85,
               "to": 95
             }
-          ],
-          "over": false,
-          "plies_left": 130,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          ]
         },
         "view_of_other": {
           "board": [
@@ -2456,7 +2510,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -2467,6 +2520,13 @@
               0
             ]
           ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 130,
           "options": [
             {
               "from": 10,
@@ -2516,13 +2576,7 @@
               "from": 85,
               "to": 95
             }
-          ],
-          "over": false,
-          "plies_left": 130,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          ]
         }
       },
       {
@@ -2686,7 +2740,15 @@
           "over": false,
           "plies": 31,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last": {
+            "seat": 0,
+            "move": {
+              "enter": 65,
+              "queen": false
+            },
+            "captured": []
+          }
         },
         "expected_turn": [
           "u2"
@@ -2815,7 +2877,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -2826,6 +2887,13 @@
               0
             ]
           ],
+          "seat": 1,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 119,
           "options": [
             {
               "from": 110,
@@ -2840,12 +2908,14 @@
               "to": 99
             }
           ],
-          "over": false,
-          "plies_left": 119,
-          "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "last": {
+            "seat": 0,
+            "move": {
+              "enter": 65,
+              "queen": false
+            },
+            "captured": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -2971,7 +3041,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -2982,6 +3051,13 @@
               0
             ]
           ],
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 119,
           "options": [
             {
               "from": 110,
@@ -2996,12 +3072,14 @@
               "to": 99
             }
           ],
-          "over": false,
-          "plies_left": 119,
-          "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "last": {
+            "seat": 0,
+            "move": {
+              "enter": 65,
+              "queen": false
+            },
+            "captured": []
+          }
         },
         "images": [
           {
@@ -3293,7 +3371,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               1,
@@ -3304,6 +3381,13 @@
               0
             ]
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 120,
           "options": [
             {
               "from": 10,
@@ -3429,13 +3513,7 @@
               "enter": 115,
               "queen": false
             }
-          ],
-          "over": false,
-          "plies_left": 120,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          ]
         },
         "view_of_other": {
           "board": [
@@ -3561,7 +3639,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               1,
@@ -3572,6 +3649,13 @@
               0
             ]
           ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 120,
           "options": [
             {
               "from": 10,
@@ -3697,13 +3781,7 @@
               "enter": 115,
               "queen": false
             }
-          ],
-          "over": false,
-          "plies_left": 120,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          ]
         }
       },
       {
@@ -3729,6 +3807,12 @@
           "seed": 1
         },
         "description": "The last guard steps into the ring: the queen holds the throne, ringed by six guards.",
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        },
         "expected_payouts": {
           "u1": 0,
           "u2": 0
@@ -3871,7 +3955,15 @@
           "over": true,
           "plies": 121,
           "seat": 1,
-          "winner": 0
+          "winner": 0,
+          "last": {
+            "seat": 0,
+            "move": {
+              "from": 81,
+              "to": 70
+            },
+            "captured": []
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -3998,7 +4090,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -4009,13 +4100,22 @@
               0
             ]
           ],
-          "options": [],
-          "over": true,
-          "plies_left": 29,
           "seat": 1,
+          "your_seat": 0,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 0
+          "over": true,
+          "draw": false,
+          "plies_left": 29,
+          "options": [],
+          "last": {
+            "seat": 0,
+            "move": {
+              "from": 81,
+              "to": 70
+            },
+            "captured": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -4141,7 +4241,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -4152,13 +4251,22 @@
               0
             ]
           ],
-          "options": [],
-          "over": true,
-          "plies_left": 29,
           "seat": 1,
+          "your_seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 1
+          "over": true,
+          "draw": false,
+          "plies_left": 29,
+          "options": [],
+          "last": {
+            "seat": 0,
+            "move": {
+              "from": 81,
+              "to": 70
+            },
+            "captured": []
+          }
         },
         "images": [
           {
@@ -4450,7 +4558,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -4461,6 +4568,13 @@
               0
             ]
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 30,
           "options": [
             {
               "from": 49,
@@ -4550,13 +4664,7 @@
               "from": 81,
               "to": 92
             }
-          ],
-          "over": false,
-          "plies_left": 30,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          ]
         },
         "view_of_other": {
           "board": [
@@ -4682,7 +4790,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -4693,6 +4800,13 @@
               0
             ]
           ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 30,
           "options": [
             {
               "from": 49,
@@ -4782,18 +4896,6 @@
               "from": 81,
               "to": 92
             }
-          ],
-          "over": false,
-          "plies_left": 30,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
-        },
-        "expected_outcome": {
-          "kind": "win",
-          "winner_ids": [
-            "u1"
           ]
         }
       },
@@ -4820,6 +4922,9 @@
           "seed": 1
         },
         "description": "A quiet step on the last ply ends the game drawn.",
+        "expected_outcome": {
+          "kind": "draw"
+        },
         "expected_payouts": {
           "u1": 0,
           "u2": 0
@@ -4962,7 +5067,15 @@
           "over": true,
           "plies": 150,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last": {
+            "seat": 0,
+            "move": {
+              "from": 93,
+              "to": 82
+            },
+            "captured": []
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -5089,7 +5202,6 @@
             0,
             0
           ],
-          "draw": true,
           "off": [
             [
               0,
@@ -5100,13 +5212,22 @@
               0
             ]
           ],
-          "options": [],
-          "over": true,
-          "plies_left": 0,
           "seat": 1,
+          "your_seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "over": true,
+          "draw": true,
+          "plies_left": 0,
+          "options": [],
+          "last": {
+            "seat": 0,
+            "move": {
+              "from": 93,
+              "to": 82
+            },
+            "captured": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -5232,7 +5353,6 @@
             0,
             0
           ],
-          "draw": true,
           "off": [
             [
               0,
@@ -5243,13 +5363,22 @@
               0
             ]
           ],
-          "options": [],
-          "over": true,
-          "plies_left": 0,
           "seat": 1,
+          "your_seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "over": true,
+          "draw": true,
+          "plies_left": 0,
+          "options": [],
+          "last": {
+            "seat": 0,
+            "move": {
+              "from": 93,
+              "to": 82
+            },
+            "captured": []
+          }
         },
         "images": [
           {
@@ -5541,7 +5670,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -5552,6 +5680,13 @@
               0
             ]
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 1,
           "options": [
             {
               "from": 10,
@@ -5589,13 +5724,7 @@
               "from": 93,
               "to": 104
             }
-          ],
-          "over": false,
-          "plies_left": 1,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          ]
         },
         "view_of_other": {
           "board": [
@@ -5721,7 +5850,6 @@
             0,
             0
           ],
-          "draw": false,
           "off": [
             [
               0,
@@ -5732,6 +5860,13 @@
               0
             ]
           ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
+          "draw": false,
+          "plies_left": 1,
           "options": [
             {
               "from": 10,
@@ -5769,16 +5904,7 @@
               "from": 93,
               "to": 104
             }
-          ],
-          "over": false,
-          "plies_left": 1,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
-        },
-        "expected_outcome": {
-          "kind": "draw"
+          ]
         }
       }
     ],
@@ -5857,6 +5983,56 @@
             "integer",
             "null"
           ]
+        },
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat",
+            "move",
+            "captured"
+          ],
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "move": {
+              "additionalProperties": false,
+              "properties": {
+                "enter": {
+                  "maximum": 120,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "from": {
+                  "maximum": 120,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "queen": {
+                  "type": "boolean"
+                },
+                "to": {
+                  "maximum": 120,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "captured": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 120
+              },
+              "maxItems": 6,
+              "uniqueItems": true
+            }
+          }
         }
       },
       "required": [
@@ -5926,7 +6102,7 @@
             },
             "type": "object"
           },
-          "maxItems": 80,
+          "maxItems": 120,
           "type": "array"
         },
         "over": {
@@ -5960,6 +6136,56 @@
           "maximum": 1,
           "minimum": -1,
           "type": "integer"
+        },
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat",
+            "move",
+            "captured"
+          ],
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "move": {
+              "additionalProperties": false,
+              "properties": {
+                "enter": {
+                  "maximum": 120,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "from": {
+                  "maximum": 120,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "queen": {
+                  "type": "boolean"
+                },
+                "to": {
+                  "maximum": 120,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "captured": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 120
+              },
+              "maxItems": 6,
+              "uniqueItems": true
+            }
+          }
         }
       },
       "required": [
@@ -5977,409 +6203,462 @@
       "type": "object"
     }
   },
-  "server_code": "\nconst BUDGET = 150;\nconst DIRS6 = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];\nconst CENTER = 60;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction idx(q, r) { return (r + 5) * 11 + (q + 5); }\nfunction qr(i) { return [(i % 11) - 5, Math.floor(i / 11) - 5]; }\nfunction valid(q, r) { return Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) <= 5; }\nfunction isRim(q, r) { return Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) === 5; }\nfunction owner(v) { return v === 1 || v === 2 ? 0 : v === 3 || v === 4 ? 1 : -1; }\nconst CENTER_NEIGHBORS = DIRS6.map(([q, r]) => idx(q, r));\nfunction setupBoard() {\n  const board = Array(121).fill(0);\n  const arc = [];\n  for (let r = -5; r <= 0; r++) arc.push([5, r]);\n  for (let q = 0; q <= 4; q++) arc.push([q, -5]);\n  board[idx(5, -5)] = 2;\n  for (const [q, r] of arc) if (q !== 5 || r !== -5) board[idx(q, r)] = 1;\n  board[idx(4, -4)] = 1;\n  board[idx(-5, 5)] = 4;\n  for (const [q, r] of arc) if (q !== 5 || r !== -5) board[idx(-q, -r)] = 3;\n  board[idx(-4, 4)] = 3;\n  return board;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const seat = state.seat;\n  const board = state.board;\n  const moves = [];\n  for (let f = 0; f < 121; f++) {\n    if (owner(board[f]) !== seat) continue;\n    const [q, r] = qr(f);\n    if (!valid(q, r)) continue;\n    for (const [dq, dr] of DIRS6) {\n      const qq = q + dq, rr = r + dr;\n      if (valid(qq, rr) && board[idx(qq, rr)] === 0) moves.push({ from: f, to: idx(qq, rr) });\n    }\n  }\n  const off = state.off[seat];\n  if (off[0] > 0 || off[1] > 0) {\n    for (let cell = 0; cell < 121; cell++) {\n      const [q, r] = qr(cell);\n      if (valid(q, r) && isRim(q, r) && board[cell] === 0) {\n        if (off[0] > 0) moves.push({ enter: cell, queen: false });\n        if (off[1] > 0) moves.push({ enter: cell, queen: true });\n      }\n    }\n  }\n  return moves;\n}\nfunction won(state, seat) {\n  const queen = seat === 0 ? 2 : 4;\n  const guard = seat === 0 ? 1 : 3;\n  if (state.board[CENTER] !== queen) return false;\n  return CENTER_NEIGHBORS.every((n) => state.board[n] === guard);\n}\nfunction sameMove(a, b) {\n  const ka = Object.keys(a).sort();\n  const kb = Object.keys(b).sort();\n  if (ka.length !== kb.length) return false;\n  return ka.every((k) => a[k] === b[k]);\n}\nconst game = {\n  newMatch(ctx) {\n    return {\n      state: { board: setupBoard(), off: [[0, 0], [0, 0]], seat: 0, winner: null, over: false, draw: false, plies: 0 },\n      turn: [ctx.players[0].id]\n    };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board,\n      off: state.off,\n      seat: state.seat,\n      your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const legal = legalMoves(state);\n    if (!legal.some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    if (\"enter\" in move) {\n      if (move.queen) {\n        st.board[move.enter] = seat === 0 ? 2 : 4;\n        st.off[seat][1] = 0;\n      } else {\n        st.board[move.enter] = seat === 0 ? 1 : 3;\n        st.off[seat][0] -= 1;\n      }\n    } else {\n      const piece = st.board[move.from];\n      st.board[move.from] = 0;\n      st.board[move.to] = piece;\n      const foe = 1 - seat;\n      const [tq, tr] = qr(move.to);\n      for (const [dq, dr] of DIRS6) {\n        const q1 = tq + dq, r1 = tr + dr;\n        const q2 = tq + 2 * dq, r2 = tr + 2 * dr;\n        if (!valid(q2, r2)) continue;\n        const a = st.board[idx(q1, r1)];\n        const b = st.board[idx(q2, r2)];\n        if (owner(a) === foe && owner(b) === seat) {\n          st.board[idx(q1, r1)] = 0;\n          if (a === 2 || a === 4) st.off[foe][1] = 1;\n          else st.off[foe][0] += 1;\n        }\n      }\n    }\n    const nxt = 1 - seat;\n    st.seat = nxt;\n    if (won(st, seat) || !legalMoves(st).length) {\n      st.over = true;\n      st.winner = seat;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[nxt].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    const enters = opts.filter((o) => \"enter\" in o);\n    if (enters.length && ctx.random() < 0.6) return enters[Math.floor(ctx.random() * enters.length)];\n    return opts[Math.floor(ctx.random() * opts.length)];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\nconst BUDGET = 150;\nconst DIRS6 = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];\nconst CENTER = 60;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction idx(q, r) { return (r + 5) * 11 + (q + 5); }\nfunction qr(i) { return [(i % 11) - 5, Math.floor(i / 11) - 5]; }\nfunction valid(q, r) { return Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) <= 5; }\nfunction isRim(q, r) { return Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) === 5; }\nfunction owner(v) { return v === 1 || v === 2 ? 0 : v === 3 || v === 4 ? 1 : -1; }\nconst CENTER_NEIGHBORS = DIRS6.map(([q, r]) => idx(q, r));\nfunction setupBoard() {\n  const board = Array(121).fill(0);\n  const arc = [];\n  for (let r = -5; r <= 0; r++) arc.push([5, r]);\n  for (let q = 0; q <= 4; q++) arc.push([q, -5]);\n  board[idx(5, -5)] = 2;\n  for (const [q, r] of arc) if (q !== 5 || r !== -5) board[idx(q, r)] = 1;\n  board[idx(4, -4)] = 1;\n  board[idx(-5, 5)] = 4;\n  for (const [q, r] of arc) if (q !== 5 || r !== -5) board[idx(-q, -r)] = 3;\n  board[idx(-4, 4)] = 3;\n  return board;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const seat = state.seat;\n  const board = state.board;\n  const moves = [];\n  for (let f = 0; f < 121; f++) {\n    if (owner(board[f]) !== seat) continue;\n    const [q, r] = qr(f);\n    if (!valid(q, r)) continue;\n    for (const [dq, dr] of DIRS6) {\n      const qq = q + dq, rr = r + dr;\n      if (valid(qq, rr) && board[idx(qq, rr)] === 0) moves.push({ from: f, to: idx(qq, rr) });\n    }\n  }\n  const off = state.off[seat];\n  if (off[0] > 0 || off[1] > 0) {\n    for (let cell = 0; cell < 121; cell++) {\n      const [q, r] = qr(cell);\n      if (valid(q, r) && isRim(q, r) && board[cell] === 0) {\n        if (off[0] > 0) moves.push({ enter: cell, queen: false });\n        if (off[1] > 0) moves.push({ enter: cell, queen: true });\n      }\n    }\n  }\n  return moves;\n}\nfunction won(state, seat) {\n  const queen = seat === 0 ? 2 : 4;\n  const guard = seat === 0 ? 1 : 3;\n  if (state.board[CENTER] !== queen) return false;\n  return CENTER_NEIGHBORS.every((n) => state.board[n] === guard);\n}\nfunction sameMove(a, b) {\n  const ka = Object.keys(a).sort();\n  const kb = Object.keys(b).sort();\n  if (ka.length !== kb.length) return false;\n  return ka.every((k) => a[k] === b[k]);\n}\nconst game = {\n  newMatch(ctx) {\n    return {\n      state: { board: setupBoard(), off: [[0, 0], [0, 0]], seat: 0, winner: null, over: false, draw: false, plies: 0 },\n      turn: [ctx.players[0].id]\n    };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board,\n      off: state.off,\n      seat: state.seat,\n      your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: legalMoves(state),\n      ...(state.last ? {last: state.last} : {})\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const legal = legalMoves(state);\n    if (!legal.some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    st.last = {seat, move, captured: []};\n    if (\"enter\" in move) {\n      if (move.queen) {\n        st.board[move.enter] = seat === 0 ? 2 : 4;\n        st.off[seat][1] = 0;\n      } else {\n        st.board[move.enter] = seat === 0 ? 1 : 3;\n        st.off[seat][0] -= 1;\n      }\n    } else {\n      const piece = st.board[move.from];\n      st.board[move.from] = 0;\n      st.board[move.to] = piece;\n      const foe = 1 - seat;\n      const [tq, tr] = qr(move.to);\n      for (const [dq, dr] of DIRS6) {\n        const q1 = tq + dq, r1 = tr + dr;\n        const q2 = tq + 2 * dq, r2 = tr + 2 * dr;\n        if (!valid(q2, r2)) continue;\n        const a = st.board[idx(q1, r1)];\n        const b = st.board[idx(q2, r2)];\n        if (owner(a) === foe && owner(b) === seat) {\n          st.last.captured.push(idx(q1, r1));\n          st.board[idx(q1, r1)] = 0;\n          if (a === 2 || a === 4) st.off[foe][1] = 1;\n          else st.off[foe][0] += 1;\n        }\n      }\n    }\n    const nxt = 1 - seat;\n    st.seat = nxt;\n    if (won(st, seat) || !legalMoves(st).length) {\n      st.over = true;\n      st.winner = seat;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[nxt].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    const enters = opts.filter((o) => \"enter\" in o);\n    if (enters.length && ctx.random() < 0.6) return enters[Math.floor(ctx.random() * enters.length)];\n    return opts[Math.floor(ctx.random() * opts.length)];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "آغون",
       "short_description": "آغون: حرس الملكة — أوصل ملكتك إلى العرش في قلب اللوحة السداسية وأحطها بالحراس.",
       "game_logic_rules": "تُلعب آغون على لوحة سداسية من 91 خلية. لكل لاعب ملكة وأحد عشر حارساً، يبدأون على شكل إسفين في زاويتين متقابلتين من الحافة. في دورك، إما أن تنقل إحدى قطعك إلى خلية مجاورة فارغة، أو تعيد إحدى قطعك الملتقطة إلى خلية فارغة في الحلقة الخارجية. والالتقاط بالحصار: فبعد خطوتك، تُزال أي قطعة عدو محصورة في خط مستقيم بين القطعة التي حرّكتها وقطعة أخرى لك، وتغادر اللوحة لتكون جاهزة لأن يعيدها صاحبها في دور لاحق؛ ويمكن التقاط الملكة وإعادتها بالطريقة نفسها. وتفوز في اللحظة التي تقف فيها ملكتك على خلية العرش المركزية والخلايا الست حولها بيد حراسك. واللاعب الذي لا حركة قانونية لديه يخسر. فإذا مرّت 150 نصف حركة دون فائز، كانت اللعبة تعادلاً.",
-      "game_ui_rules": "للتحرك، اختر الملكة أو أحد الحراس ثم اضغط على خانة سداسية مميزة. لإعادة قطعة مأخوذة، اختر الملكة أو حارسًا واضغط على خانة مميزة في الحلقة الخارجية.",
+      "game_ui_rules": "اختر قطعة محددة بإطار ثم خانة معلّمة. لإعادة قطعة مأسورة اختر إعادة حارس أو إعادة الملكة ثم خانة معلّمة على الحلقة الخارجية. تشير الماسة إلى الملكة. تعرض لوحتا اللاعبين القطع خارج اللوح.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "أوصل ملكتك إلى العرش وأحطها بستة حراس — وحاصر الأعداء لالتقاطهم."
       },
       "client_strings": {
-        "server_it_is_not_your_turn": "ليس دورك",
-        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
-        "server_the_game_is_over": "انتهت اللعبة",
-        "title": "آغون",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
         "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
-        "chess_origin": "حدد القطعة على {square}",
+        "board_wins": "فاز {name}",
         "chess_destination": "انتقل إلى {square}",
-        "chess_promote": "رقِّ إلى {piece}",
-        "chess_play": "العب النقلة",
-        "chess_continue": "اختر مربع الهبوط التالي",
         "chess_reset": "امسح التحديد",
         "enter_guard": "أعد حارسًا",
         "enter_queen": "أعد الملكة",
-        "removed_agon": "{name} · الحراس {guards} · الملكة {queen}",
-        "reserve_count": "{name} · الاحتياط {count}",
-        "place_reserve": "ضع قطعة من الاحتياط",
         "place_at": "ضع قطعة على {square}",
-        "remove_at": "أزل القطعة على {square}",
-        "remove_prompt": "اختر قطعة أخرى للخصم لتأخذها"
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "ivory": "العاجي",
+        "violet": "البنفسجي",
+        "seat_name": "{side} · {name}",
+        "reserve": "خارج اللوح: الحراس {guards} · الملكة {queen}",
+        "active_turn": "دور {side} · {name}",
+        "board_wait": "بانتظار {side} · {name}",
+        "pick_piece": "اختر قطعة محددة بإطار أو أعد قطعة متاحة.",
+        "pick_hex": "اختر خانة معلّمة للتحرك إليها.",
+        "pick_return": "اختر قطعة لإعادتها.",
+        "pick_rim": "اختر خانة معلّمة على الحلقة الخارجية.",
+        "select_guard": "اختر الحارس في {square}",
+        "select_queen": "اختر الملكة في {square}",
+        "last_step": "تحرّك {side} من {from} إلى {to}",
+        "last_queen": "أعاد {side} الملكة إلى {to}",
+        "last_guard": "أعاد {side} حارسًا إلى {to}",
+        "last_capture": "القطع المأسورة: {count} · {cells}",
+        "goal": "تفوز بجلوس ملكتك على العرش وإحاطتها بستة حراس.",
+        "plies_left": "الأدوار المتبقية قبل التعادل: {count}",
+        "turn_limit": "تم بلوغ حد 150 دورًا.",
+        "throne_win": "الملكة على العرش وحولها ستة حراس.",
+        "blocked": "لا توجد حركة قانونية للطرف الآخر."
       }
     },
     "de": {
       "display_name": "Agon",
       "short_description": "Agon: die Garde der Königin — bringe deine Königin zum Thron im Herzen des Sechseckbretts und umgebe sie mit Wachen.",
       "game_logic_rules": "Agon wird auf einem sechseckigen Brett mit 91 Feldern gespielt. Jeder Spieler hat eine Königin und elf Wachen, die in einem Keil an gegenüberliegenden Ecken des Rands starten. Ziehe in deinem Zug entweder einen deiner Steine auf ein angrenzendes leeres Feld oder setze einen deiner geschlagenen Steine auf ein leeres Feld des Außenrings wieder ein. Geschlagen wird durch Einklemmen: Nach deinem Schritt wird jeder gegnerische Stein entfernt, der in gerader Linie zwischen dem gezogenen Stein und einem anderen deiner Steine gefangen ist, und kann später von seinem Besitzer wieder eingesetzt werden; die Königin kann ebenso geschlagen und wieder eingesetzt werden. Du gewinnst in dem Moment, in dem deine Königin auf dem zentralen Thronfeld steht und alle sechs Felder darum von deinen Wachen gehalten werden. Ein Spieler ohne legalen Zug verliert. Vergehen 150 Halbzüge ohne Sieger, ist die Partie unentschieden.",
-      "game_ui_rules": "Wähle zum Ziehen deine Königin oder eine Wache und tippe auf ein markiertes Sechseck. Wähle zum Zurückholen einer geschlagenen Figur die Königin oder eine Wache und tippe auf ein markiertes Sechseck am äußeren Rand.",
+      "game_ui_rules": "Wähle einen umrandeten Stein und danach ein markiertes Feld. Wähle zum Zurückbringen einer Figur die Wache oder Dame und dann ein markiertes Feld am Rand. Die Raute kennzeichnet die Dame. Die Anzeigen zeigen die Steine außerhalb des Bretts.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Bringe deine Königin zum Thron und umgebe sie mit sechs Wachen — flankiere Gegner, um sie zu schlagen."
       },
       "client_strings": {
-        "server_it_is_not_your_turn": "du bist nicht dran",
-        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
-        "server_the_game_is_over": "das Spiel ist vorbei",
-        "title": "Agon",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
         "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
-        "chess_origin": "Figur auf {square} auswählen",
+        "board_wins": "{name} gewinnt",
         "chess_destination": "Nach {square} ziehen",
-        "chess_promote": "In {piece} umwandeln",
-        "chess_play": "Zug spielen",
-        "chess_continue": "Wähle das nächste Landefeld",
         "chess_reset": "Auswahl aufheben",
         "enter_guard": "Wache einsetzen",
         "enter_queen": "Dame einsetzen",
-        "removed_agon": "{name} · Wachen {guards} · Dame {queen}",
-        "reserve_count": "{name} · Reserve {count}",
-        "place_reserve": "Reserve einsetzen",
         "place_at": "Auf {square} setzen",
-        "remove_at": "Stein auf {square} entfernen",
-        "remove_prompt": "Wähle einen weiteren gegnerischen Stein"
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "ivory": "Elfenbein",
+        "violet": "Violett",
+        "seat_name": "{side} · {name}",
+        "reserve": "Draußen: {guards} Wachen · Dame {queen}",
+        "active_turn": "{side} am Zug · {name}",
+        "board_wait": "Warte auf {side} · {name}",
+        "pick_piece": "Wähle einen umrandeten Stein oder bring einen zurück.",
+        "pick_hex": "Wähle ein markiertes Feld als Ziel.",
+        "pick_return": "Wähle einen Stein zum Zurückbringen.",
+        "pick_rim": "Wähle ein markiertes Feld auf dem Außenring.",
+        "select_guard": "Wache auf {square} wählen",
+        "select_queen": "Dame auf {square} wählen",
+        "last_step": "{side} zog {from} → {to}",
+        "last_queen": "{side} setzte die Dame auf {to}",
+        "last_guard": "{side} setzte eine Wache auf {to}",
+        "last_capture": "Gefangen: {count} · {cells}",
+        "goal": "Gewinne mit der Dame auf dem Thron und sechs Wachen darum.",
+        "plies_left": "Züge bis zum Remis: {count}",
+        "turn_limit": "Das Limit von 150 Zügen ist erreicht.",
+        "throne_win": "Die Dame hält den Thron mit sechs Wachen.",
+        "blocked": "Die Gegenseite hat keinen erlaubten Zug."
       }
     },
     "es": {
       "display_name": "Agón",
       "short_description": "Agon: la guardia de la reina — lleva a tu reina al trono en el corazón del tablero hexagonal y rodéala de guardias.",
       "game_logic_rules": "Agon se juega en un tablero hexagonal de 91 celdas. Cada jugador tiene una reina y once guardias, que parten en cuña en esquinas opuestas del borde. En tu turno, mueve una de tus piezas a una celda adyacente vacía, o reintroduce una de tus piezas capturadas en una celda vacía del anillo exterior. Las capturas son por custodia: tras tu paso, toda pieza enemiga atrapada en línea recta entre la pieza movida y otra tuya es capturada y sale del tablero, lista para que su dueño la reintroduzca en un turno posterior; la reina puede ser capturada y reintroducida igual. Ganas en el momento en que tu reina esté en la celda del trono central con las seis celdas alrededor ocupadas por tus guardias. Un jugador sin jugada legal pierde. Si pasan 150 medias jugadas sin ganador, la partida es empate.",
-      "game_ui_rules": "Para mover, selecciona tu reina o un guardia y toca un hexágono resaltado. Para recuperar una pieza capturada, elige la reina o un guardia y toca un hexágono resaltado del anillo exterior.",
+      "game_ui_rules": "Elige una ficha marcada y luego un hexágono señalado. Para devolver una ficha capturada, elige devolver un guardia o la reina y toca un hexágono señalado del anillo exterior. El rombo identifica a la reina. Los paneles muestran las fichas fuera del tablero.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Lleva a tu reina al trono y rodéala con seis guardias — flanquea enemigos para capturarlos."
       },
       "client_strings": {
-        "server_it_is_not_your_turn": "no es tu turno",
-        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
-        "server_the_game_is_over": "la partida terminó",
-        "title": "Agón",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
         "board_draw": "Empate",
         "board_finished": "Partida terminada",
-        "chess_origin": "Seleccionar pieza en {square}",
+        "board_wins": "Gana {name}",
         "chess_destination": "Mover a {square}",
-        "chess_promote": "Coronar a {piece}",
-        "chess_play": "Jugar movimiento",
-        "chess_continue": "Elige la siguiente casilla de llegada",
         "chess_reset": "Borrar selección",
         "enter_guard": "Volver con un guardia",
         "enter_queen": "Volver con la reina",
-        "removed_agon": "{name} · Guardias {guards} · Reina {queen}",
-        "reserve_count": "{name} · Reserva {count}",
-        "place_reserve": "Colocar de la reserva",
         "place_at": "Colocar en {square}",
-        "remove_at": "Retirar la ficha de {square}",
-        "remove_prompt": "Elige otra ficha rival para retirar"
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "ivory": "Marfil",
+        "violet": "Violeta",
+        "seat_name": "{side} · {name}",
+        "reserve": "Fuera: {guards} guardias · reina {queen}",
+        "active_turn": "Turno {side} · {name}",
+        "board_wait": "Esperando a {side} · {name}",
+        "pick_piece": "Elige una ficha marcada o devuelve una disponible.",
+        "pick_hex": "Elige un hexágono marcado para mover.",
+        "pick_return": "Elige una ficha que devolver.",
+        "pick_rim": "Elige un hexágono marcado del anillo exterior.",
+        "select_guard": "Seleccionar guardia en {square}",
+        "select_queen": "Seleccionar reina en {square}",
+        "last_step": "{side} movió {from} → {to}",
+        "last_queen": "{side} devolvió la reina a {to}",
+        "last_guard": "{side} devolvió un guardia a {to}",
+        "last_capture": "Capturas: {count} · {cells}",
+        "goal": "Gana con tu reina en el trono rodeada de seis guardias.",
+        "plies_left": "Turnos hasta el empate: {count}",
+        "turn_limit": "Se alcanzó el límite de 150 turnos.",
+        "throne_win": "La reina ocupa el trono con seis guardias.",
+        "blocked": "El otro bando no tiene jugadas legales."
       }
     },
     "fr": {
       "display_name": "Agon",
       "short_description": "Agon : la garde de la reine — menez votre reine au trône au cœur du plateau hexagonal et entourez-la de gardes.",
       "game_logic_rules": "Agon se joue sur un plateau hexagonal de 91 cases. Chaque joueur a une reine et onze gardes, partant en coin aux angles opposés du bord. À votre tour, déplacez une de vos pièces vers une case adjacente vide, ou faites rentrer une de vos pièces capturées sur une case vide de l'anneau extérieur. Les captures sont par encadrement : après votre pas, toute pièce ennemie prise en ligne droite entre la pièce déplacée et une autre de vos pièces est capturée et quitte le plateau, prête à être réintroduite par son propriétaire plus tard ; la reine peut être capturée et réintroduite de même. Vous gagnez dès que votre reine se tient sur la case du trône central avec les six cases autour occupées par vos gardes. Un joueur sans coup légal perd. Si 150 demi-coups passent sans vainqueur, la partie est nulle.",
-      "game_ui_rules": "Pour jouer, sélectionnez votre reine ou un garde, puis touchez un hexagone en surbrillance. Pour ramener une pièce capturée, choisissez la reine ou un garde et touchez un hexagone en surbrillance sur l’anneau extérieur.",
+      "game_ui_rules": "Sélectionnez une pièce entourée, puis un hexagone marqué. Pour ramener une pièce capturée, choisissez un garde ou la reine, puis un hexagone marqué du bord. Le losange identifie la reine. Les panneaux indiquent les pièces hors du plateau.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Menez votre reine au trône et entourez-la de six gardes — flanquez les ennemis pour les capturer."
       },
       "client_strings": {
-        "server_it_is_not_your_turn": "ce n'est pas votre tour",
-        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
-        "server_the_game_is_over": "la partie est terminée",
-        "title": "Agon",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
         "board_draw": "Match nul",
         "board_finished": "Partie terminée",
-        "chess_origin": "Choisir la pièce en {square}",
+        "board_wins": "{name} gagne",
         "chess_destination": "Déplacer en {square}",
-        "chess_promote": "Promouvoir en {piece}",
-        "chess_play": "Jouer le coup",
-        "chess_continue": "Choisissez la prochaine case d’arrivée",
         "chess_reset": "Effacer la sélection",
         "enter_guard": "Rentrer un garde",
         "enter_queen": "Rentrer la reine",
-        "removed_agon": "{name} · Gardes {guards} · Reine {queen}",
-        "reserve_count": "{name} · Réserve {count}",
-        "place_reserve": "Placer une réserve",
         "place_at": "Placer en {square}",
-        "remove_at": "Retirer la pièce en {square}",
-        "remove_prompt": "Choisissez une autre pièce adverse à prendre"
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "ivory": "Ivoire",
+        "violet": "Violet",
+        "seat_name": "{side} · {name}",
+        "reserve": "Hors jeu : {guards} gardes · reine {queen}",
+        "active_turn": "Au tour de {side} · {name}",
+        "board_wait": "En attente de {side} · {name}",
+        "pick_piece": "Choisissez une pièce entourée ou ramenez-en une.",
+        "pick_hex": "Choisissez un hexagone marqué pour avancer.",
+        "pick_return": "Choisissez une pièce à ramener.",
+        "pick_rim": "Choisissez un hexagone marqué sur le bord.",
+        "select_guard": "Sélectionner le garde en {square}",
+        "select_queen": "Sélectionner la reine en {square}",
+        "last_step": "{side} a joué {from} → {to}",
+        "last_queen": "{side} a ramené sa reine en {to}",
+        "last_guard": "{side} a ramené un garde en {to}",
+        "last_capture": "Prises : {count} · {cells}",
+        "goal": "Gagnez avec votre reine sur le trône entourée de six gardes.",
+        "plies_left": "Tours avant la partie nulle : {count}",
+        "turn_limit": "La limite de 150 tours est atteinte.",
+        "throne_win": "La reine tient le trône avec six gardes.",
+        "blocked": "L’autre camp n’a aucun coup légal."
       }
     },
     "hi": {
       "display_name": "एगॉन",
       "short_description": "एगॉन: रानी का पहरा — अपनी रानी को षट्भुज बोर्ड के केंद्र के सिंहासन तक पहुँचाएँ और उसके चारों ओर पहरेदार खड़े करें।",
       "game_logic_rules": "एगॉन 91 खानों वाले षट्भुज बोर्ड पर खेला जाता है। हर खिलाड़ी के पास एक रानी और ग्यारह पहरेदार होते हैं, जो किनारे के विपरीत कोनों पर कील के आकार में शुरू होते हैं। अपनी बारी पर, अपने किसी मोहरे को निकटवर्ती खाली खाने में चलें, या अपने पकड़े गए मोहरों में से एक को बाहरी वलय के खाली खाने पर फिर से रखें। पकड़ घेराबंदी से होती है: आपके कदम के बाद, जो भी शत्रु मोहरा आपके चले गए मोहरे और आपके किसी अन्य मोहरे के बीच सीधी रेखा में फँसा हो, वह पकड़ा जाता है और बोर्ड से हट जाता है, और उसका मालिक बाद की बारी में उसे फिर रख सकता है; रानी को भी ऐसे ही पकड़ा और फिर रखा जा सकता है। आप उसी क्षण जीतते हैं जब आपकी रानी केंद्रीय सिंहासन खाने पर खड़ी हो और उसके चारों ओर के छह खाने आपके पहरेदारों के पास हों। जिस खिलाड़ी के पास कोई वैध चाल न हो, वह हारता है। यदि 150 अर्ध-चालें बिना विजेता के बीत जाएँ, तो खेल ड्रॉ होता है।",
-      "game_ui_rules": "चाल चलने के लिए अपनी रानी या पहरेदार चुनें, फिर चमकते षट्कोण पर टैप करें। पकड़ा गया मोहरा वापस लाने के लिए रानी या पहरेदार चुनें और बाहरी घेरे के चमकते षट्कोण पर टैप करें।",
+      "game_ui_rules": "घेरे वाला मोहरा, फिर निशान वाला षट्कोण चुनें। पकड़े गए मोहरे को लौटाने के लिए रक्षक या रानी चुनें, फिर बाहरी घेरे का निशान वाला षट्कोण चुनें। हीरे का निशान रानी का है। पटल बोर्ड से बाहर के मोहरे दिखाते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "अपनी रानी को सिंहासन तक ले जाएँ और उसके चारों ओर छह पहरेदार लगाएँ — शत्रुओं को घेरकर पकड़ें।"
       },
       "client_strings": {
-        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
-        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
-        "server_the_game_is_over": "खेल समाप्त हो गया है",
-        "title": "एगॉन",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
         "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
-        "chess_origin": "{square} की गोटी चुनें",
+        "board_wins": "{name} की जीत",
         "chess_destination": "{square} पर चलें",
-        "chess_promote": "{piece} में पदोन्नति",
-        "chess_play": "चाल चलें",
-        "chess_continue": "अगला उतरने का खाना चुनें",
         "chess_reset": "चयन हटाएँ",
         "enter_guard": "रक्षक वापस रखें",
         "enter_queen": "रानी वापस रखें",
-        "removed_agon": "{name} · रक्षक {guards} · रानी {queen}",
-        "reserve_count": "{name} · भंडार {count}",
-        "place_reserve": "भंडार से रखें",
         "place_at": "{square} पर रखें",
-        "remove_at": "{square} की गोटी हटाएँ",
-        "remove_prompt": "पकड़ने के लिए विरोधी की एक और गोटी चुनें"
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "ivory": "हाथीदाँत",
+        "violet": "बैंगनी",
+        "seat_name": "{side} · {name}",
+        "reserve": "बाहर: {guards} रक्षक · रानी {queen}",
+        "active_turn": "{side} की बारी · {name}",
+        "board_wait": "{side} की प्रतीक्षा · {name}",
+        "pick_piece": "घेरे वाला मोहरा चुनें या उपलब्ध मोहरा वापस लाएँ।",
+        "pick_hex": "चलने के लिए निशान वाला षट्कोण चुनें।",
+        "pick_return": "वापस लाने के लिए मोहरा चुनें।",
+        "pick_rim": "बाहरी घेरे पर निशान वाला षट्कोण चुनें।",
+        "select_guard": "{square} पर रक्षक चुनें",
+        "select_queen": "{square} पर रानी चुनें",
+        "last_step": "{side} ने {from} से {to} चला",
+        "last_queen": "{side} ने रानी को {to} पर लौटाया",
+        "last_guard": "{side} ने रक्षक को {to} पर लौटाया",
+        "last_capture": "पकड़े गए: {count} · {cells}",
+        "goal": "रानी को सिंहासन पर छह रक्षकों से घेरकर जीतें।",
+        "plies_left": "ड्रॉ से पहले बची बारियाँ: {count}",
+        "turn_limit": "150 बारियों की सीमा पूरी हुई।",
+        "throne_win": "रानी सिंहासन पर है और छह रक्षक उसके चारों ओर हैं।",
+        "blocked": "दूसरे पक्ष के पास कोई वैध चाल नहीं है।"
       }
     },
     "pt": {
       "display_name": "Agon",
       "short_description": "Agon: a guarda da rainha — leve sua rainha ao trono no coração do tabuleiro hexagonal e cerque-a de guardas.",
       "game_logic_rules": "Agon é jogado num tabuleiro hexagonal de 91 casas. Cada jogador tem uma rainha e onze guardas, partindo em cunha em cantos opostos da borda. Na sua vez, mova uma das suas peças para uma casa adjacente vazia, ou reintroduza uma das suas peças capturadas numa casa vazia do anel exterior. As capturas são por custódia: após o seu passo, qualquer peça inimiga apanhada em linha reta entre a peça movida e outra sua é capturada e sai do tabuleiro, pronta para ser reintroduzida pelo dono num turno posterior; a rainha pode ser capturada e reintroduzida da mesma forma. Você vence no momento em que sua rainha estiver na casa do trono central com as seis casas ao redor ocupadas pelos seus guardas. Um jogador sem lance legal perde. Se 150 meios-lances passarem sem vencedor, a partida empata.",
-      "game_ui_rules": "Para mover, selecione a sua rainha ou um guarda e toque num hexágono destacado. Para recuperar uma peça capturada, escolha a rainha ou um guarda e toque num hexágono destacado no anel exterior.",
+      "game_ui_rules": "Selecione uma peça contornada e depois um hexágono marcado. Para retornar uma peça capturada, escolha o guarda ou a rainha e um hexágono marcado do anel externo. O losango identifica a rainha. Os painéis mostram as peças fora do tabuleiro.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Leve sua rainha ao trono e cerque-a com seis guardas — flanqueie inimigos para capturá-los."
       },
       "client_strings": {
-        "server_it_is_not_your_turn": "não é a sua vez",
-        "server_that_move_is_not_allowed": "esse movimento não é permitido",
-        "server_the_game_is_over": "o jogo acabou",
-        "title": "Agon",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
         "board_draw": "Empate",
         "board_finished": "Fim da partida",
-        "chess_origin": "Selecionar peça em {square}",
+        "board_wins": "{name} venceu",
         "chess_destination": "Mover para {square}",
-        "chess_promote": "Promover a {piece}",
-        "chess_play": "Jogar lance",
-        "chess_continue": "Escolha a próxima casa de chegada",
         "chess_reset": "Limpar seleção",
         "enter_guard": "Voltar com um guarda",
         "enter_queen": "Voltar com a rainha",
-        "removed_agon": "{name} · Guardas {guards} · Rainha {queen}",
-        "reserve_count": "{name} · Reserva {count}",
-        "place_reserve": "Posicionar da reserva",
         "place_at": "Colocar em {square}",
-        "remove_at": "Retirar a peça em {square}",
-        "remove_prompt": "Escolha mais uma peça adversária"
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "ivory": "Marfim",
+        "violet": "Violeta",
+        "seat_name": "{side} · {name}",
+        "reserve": "Fora: {guards} guardas · rainha {queen}",
+        "active_turn": "Vez de {side} · {name}",
+        "board_wait": "Aguardando {side} · {name}",
+        "pick_piece": "Escolha uma peça contornada ou traga uma de volta.",
+        "pick_hex": "Escolha um hexágono marcado para mover.",
+        "pick_return": "Escolha uma peça para retornar.",
+        "pick_rim": "Escolha um hexágono marcado no anel externo.",
+        "select_guard": "Selecionar guarda em {square}",
+        "select_queen": "Selecionar rainha em {square}",
+        "last_step": "{side} moveu {from} → {to}",
+        "last_queen": "{side} trouxe a rainha para {to}",
+        "last_guard": "{side} trouxe um guarda para {to}",
+        "last_capture": "Capturas: {count} · {cells}",
+        "goal": "Vença com a rainha no trono cercada de seis guardas.",
+        "plies_left": "Turnos até o empate: {count}",
+        "turn_limit": "O limite de 150 turnos foi atingido.",
+        "throne_win": "A rainha ocupa o trono com seis guardas.",
+        "blocked": "O outro lado não tem jogada legal."
       }
     },
     "zh": {
       "display_name": "阿贡棋",
       "short_description": "阿贡棋：王后的卫队——把你的王后送上六边形棋盘中央的王座，并用卫兵环绕她。",
       "game_logic_rules": "阿贡棋在 91 格的六边形棋盘上进行。每位玩家有一名王后和十一名卫兵，从棋盘边缘相对的两角以楔形出发。轮到你时，可将一枚棋子走到相邻空格，或将一枚被吃的棋子从外圈的空格重新放回。吃子采用夹击：你落子后，任何被夹在你所移动的棋子与你另一枚棋子之间的直线上的敌子都会被吃掉并离开棋盘，其主人可在之后的回合将其重新放入；王后也可被吃并以同样方式返回。当你的王后站在中央王座格上，且其周围六格全部由你的卫兵占据时，你立即获胜。无合法步可走的玩家落败。若 150 个半回合过去仍无胜者，则平局。",
-      "game_ui_rules": "移动时，选中自己的女王或卫兵，再点击高亮的六角格。要让被俘的棋子回场，选择女王或卫兵，再点击外圈高亮的六角格。",
+      "game_ui_rules": "先选择带外圈的棋子，再选择带标记的六角格。要让被俘棋子回场，先选择让卫兵或女王回场，再选择外圈带标记的六角格。菱形标识女王。玩家栏显示离场棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "把王后送上王座，用六名卫兵环绕她——夹击敌人来吃子。"
       },
       "client_strings": {
-        "server_it_is_not_your_turn": "还没轮到你",
-        "server_that_move_is_not_allowed": "不允许这样走",
-        "server_the_game_is_over": "游戏已结束",
-        "title": "阿贡棋",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
         "board_draw": "平局",
         "board_finished": "游戏结束",
-        "chess_origin": "选择 {square} 上的棋子",
+        "board_wins": "{name} 获胜",
         "chess_destination": "移到 {square}",
-        "chess_promote": "升变为 {piece}",
-        "chess_play": "落子",
-        "chess_continue": "选择下一个落点",
         "chess_reset": "清除选择",
         "enter_guard": "放回卫兵",
         "enter_queen": "放回女王",
-        "removed_agon": "{name} · 卫兵 {guards} · 女王 {queen}",
-        "reserve_count": "{name} · 储备 {count}",
-        "place_reserve": "部署储备棋子",
         "place_at": "在 {square} 落子",
-        "remove_at": "移除 {square} 上的棋子",
-        "remove_prompt": "再选择一枚对方棋子吃掉"
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "ivory": "象牙色",
+        "violet": "紫色",
+        "seat_name": "{side} · {name}",
+        "reserve": "离场：卫兵 {guards} · 女王 {queen}",
+        "active_turn": "{side}方行动 · {name}",
+        "board_wait": "等待{side}方 · {name}",
+        "pick_piece": "选择带外圈的棋子，或让可回场的棋子回场。",
+        "pick_hex": "选择带标记的六角格移动。",
+        "pick_return": "选择一枚棋子回场。",
+        "pick_rim": "选择外圈带标记的六角格。",
+        "select_guard": "选择 {square} 的卫兵",
+        "select_queen": "选择 {square} 的女王",
+        "last_step": "{side}方从 {from} 移到 {to}",
+        "last_queen": "{side}方女王回到 {to}",
+        "last_guard": "{side}方卫兵回到 {to}",
+        "last_capture": "被俘：{count} 枚 · {cells}",
+        "goal": "让女王登上王座并由六名卫兵环绕即可获胜。",
+        "plies_left": "距和局剩余回合：{count}",
+        "turn_limit": "已达到 150 回合上限。",
+        "throne_win": "女王坐上王座，六名卫兵环绕。",
+        "blocked": "对方无合法行动。"
       }
     }
   },
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 598,
-      "height": 725,
-      "camera_controls": true
-    },
+    "assets": {},
     "boards": [
       {
         "id": "background",
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 598,
-        "height": 725,
-        "color": "#26313b",
-        "line_color": "#26313b"
+        "width": 560,
+        "height": 709,
+        "color": "#243044",
+        "line_color": "#243044"
       },
       {
-        "id": "board_0",
+        "id": "board",
         "kind": "free",
-        "x": 25,
-        "y": 95,
-        "width": 550,
-        "height": 550,
-        "color": "#26313b",
-        "line_color": "#26313b"
+        "x": 0,
+        "y": 118,
+        "width": 560,
+        "height": 485,
+        "color": "#243044",
+        "line_color": "#243044"
       }
     ],
-    "piece_types": {
-      "selected": {
-        "shape": "rect",
-        "width": 48,
-        "height": 48,
-        "color": "#f2ce76",
-        "font_size": 28,
-        "text_color": "#231f27"
-      },
-      "hint": {
-        "shape": "circle",
-        "width": 36.0,
-        "height": 36.0,
-        "color": "#adcab8",
-        "font_size": 21,
-        "text_color": "#231f27"
-      },
-      "void": {
-        "shape": "rect",
-        "width": 50,
-        "height": 50,
-        "color": "#26313b",
-        "font_size": 30,
-        "text_color": "#231f27"
-      },
-      "light_man": {
-        "shape": "circle",
-        "width": 36.5,
-        "height": 36.5,
-        "color": "#f7dba2",
-        "font_size": 22,
-        "text_color": "#3d2d2e"
-      },
-      "dark_man": {
-        "shape": "circle",
-        "width": 36.5,
-        "height": 36.5,
-        "color": "#352e42",
-        "font_size": 22,
-        "text_color": "#f7e1ad"
-      },
-      "white_fairy": {
-        "shape": "circle",
-        "width": 36.0,
-        "height": 36.0,
-        "color": "#f5e8c8",
-        "font_size": 21,
-        "text_color": "#292b35"
-      },
-      "black_fairy": {
-        "shape": "circle",
-        "width": 36.0,
-        "height": 36.0,
-        "color": "#2d3042",
-        "font_size": 21,
-        "text_color": "#f8e3b2"
-      },
-      "chess_piece": {
-        "shape": "image",
-        "width": 46.0,
-        "height": 46.0
-      },
-      "throne": {
-        "shape": "hex",
-        "width": 50,
-        "height": 50,
-        "color": "#d8a967",
-        "font_size": 30,
-        "text_color": "#775f57"
-      },
-      "surface_0": {
-        "shape": "hex",
-        "width": 50,
-        "height": 50,
-        "color": "#d6c2a0",
-        "font_size": 30,
-        "text_color": "#231f27"
-      },
-      "surface_1": {
-        "shape": "hex",
-        "width": 50,
-        "height": 50,
-        "color": "#637872",
-        "font_size": 30,
-        "text_color": "#231f27"
-      },
-      "surface_2": {
-        "shape": "hex",
-        "width": 50,
-        "height": 50,
-        "color": "#9a715f",
-        "font_size": 30,
-        "text_color": "#231f27"
-      }
-    },
-    "assets": {},
-    "strings": {
-      "server_it_is_not_your_turn": "it is not your turn",
-      "server_that_move_is_not_allowed": "that move is not allowed",
-      "server_the_game_is_over": "the game is over",
-      "title": "Agon",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "board_finished": "Game over",
-      "chess_origin": "Select piece on {square}",
-      "chess_destination": "Move to {square}",
-      "chess_promote": "Promote to {piece}",
-      "chess_play": "Play move",
-      "chess_continue": "Choose the next landing square",
-      "chess_reset": "Clear selection",
-      "enter_guard": "Return a guard",
-      "enter_queen": "Return the queen",
-      "removed_agon": "{name} · Guards {guards} · Queen {queen}",
-      "reserve_count": "{name} · Reserve {count}",
-      "place_reserve": "Place from reserve",
-      "place_at": "Place at {square}",
-      "remove_at": "Remove the piece on {square}",
-      "remove_prompt": "Choose one more opposing piece to take"
-    },
-    "ui_code": "const BOARD = {\"mode\": \"agon\", \"columns\": 11, \"rows\": 11, \"unit\": 50, \"reverseRanks\": false, \"tables\": [{\"x\": 25, \"y\": 95}], \"height\": 725, \"placement\": true, \"geometry\": \"hex\"};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Agon\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\", \"enter_guard\": \"Return a guard\", \"enter_queen\": \"Return the queen\", \"removed_agon\": \"{name} · Guards {guards} · Queen {queen}\", \"reserve_count\": \"{name} · Reserve {count}\", \"place_reserve\": \"Place from reserve\", \"place_at\": \"Place at {square}\", \"remove_at\": \"Remove the piece on {square}\", \"remove_prompt\": \"Choose one more opposing piece to take\"};\n\n// The server supplies complete legal moves. The board only builds a choice\n// among those moves and preserves their payloads, including promotion codes.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {mode, columns, rows, unit, reverseRanks, tables, height, geometry} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const moves = active ? (view.options || view.legal || view.moves || []) : [];\n    const pathFor = move => move.path || (BOARD.rotations && move.rotate !== undefined ? [move.rotate] :\n      mode === 'amazons' ? [move.from, move.to, move.arrow] :\n      mode === 'yote' && move.remove !== undefined ? [move.from, move.to, move.remove] : [move.from, move.to]);\n    const boardFor = move => move.board ?? 0;\n    const boardMoves = moves.filter(move => Number.isInteger(pathFor(move)[0]));\n    const same = (prefix, path) => prefix.every((point, i) => point === path[i]);\n    const matching = (board, prefix) => boardMoves.filter(move => boardFor(move) === board && same(prefix, pathFor(move)));\n    const current = previous?.count === state.move_count && previous?.seat === seat;\n    const placementPoint = move => move.place ?? move.enter;\n    const placements = moves.filter(move => placementPoint(move) !== undefined);\n    const canEnterQueen = mode === 'agon' && placements.some(move => move.queen);\n    const canEnterGuard = mode === 'agon' && placements.some(move => !move.queen);\n    const local = {count: state.move_count, seat, board: 0, path: [],\n      ...(BOARD.placement ? {placing: placements.length > 0 && (!boardMoves.length || current && previous?.placing)} : {}),\n      ...(mode === 'agon' ? {queen: canEnterQueen && (!canEnterGuard || current && previous?.queen === true)} : {}),\n      ...(BOARD.drawControls ? {offer: current && previous?.offer === true, resign: current && previous?.resign === true} : {})};\n    if (previous?.count === local.count && previous?.seat === seat && previous.path?.length &&\n        matching(previous.board, previous.path).length) {\n      local.board = previous.board;\n      local.path = previous.path.slice();\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const targeted = /^(from|to)_(\\d+)_(\\d+)$/.exec(event);\n    const place = /^(?:place|enter)_(\\d+)$/.exec(event);\n    const promotion = /^choose_(\\d+)$/.exec(event);\n    let makeMove;\n    if (BOARD.placement && event === 'choose_placement' && placements.length) {\n      local.path = [];\n      local.placing = !local.placing;\n    } else if (mode === 'agon' && ['enter_guard', 'enter_queen'].includes(event)) {\n      local.queen = event === 'enter_queen';\n    } else if (place && local.placing) {\n      makeMove = placements.find(move => placementPoint(move) === Number(place[1]) && move.queen === local.queen);\n    } else if (targeted) {\n      const board = Number(targeted[2]), point = Number(targeted[3]);\n      if (targeted[1] === 'from' && matching(board, [point]).length) {\n        local.path = local.board === board && local.path.length === 1 && local.path[0] === point ? [] : [point];\n        local.board = board;\n      } else if (targeted[1] === 'to' && board === local.board && local.path.length) {\n        const path = [...local.path, point];\n        const choices = matching(board, path);\n        if (choices.length) {\n          local.path = path;\n          if (choices.length === 1 && pathFor(choices[0]).length === path.length) makeMove = choices[0];\n        }\n      }\n    } else if (event === 'reset') {\n      local.path = [];\n    } else if (BOARD.drawControls && event === 'offer_draw') {\n      local.offer = !local.offer;\n    } else if (BOARD.drawControls && event === 'confirm_resign') {\n      local.resign = !local.resign;\n    } else if (promotion && local.path.length >= (BOARD.rotations ? 1 : 2)) {\n      makeMove = matching(local.board, local.path)\n        .filter(move => pathFor(move).length === local.path.length)[Number(promotion[1])];\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 20, color = '#eeeada') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push({id, type, board, position, ...extra});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const position = point => {\n      if (geometry === 'ring') {\n        const angle = -Math.PI / 2 + Math.PI / 8 * Math.floor(point / 4);\n        const radius = 93 + 45 * (point % 4);\n        return {x: 276 + radius * Math.cos(angle), y: 276 + radius * Math.sin(angle)};\n      }\n      const [row, col] = BOARD.locations?.[point] || [Math.floor(point / columns), point % columns];\n      if (geometry === 'hex') {\n        return {x: (0.5 + point % columns + (row - (rows - 1) / 2) / 2) * unit,\n          y: (1 + (rows - 1 - row) * 0.85) * unit};\n      }\n      return {x: (col + 0.5) * unit,\n        y: ((reverseRanks ? rows - 1 - row : row) + 0.5) * unit};\n    };\n    const coordinate = point => {\n      if (geometry === 'ring') return `${String.fromCharCode(97 + Math.floor(point / 4))}${1 + point % 4}`;\n      const [row, col] = BOARD.locations?.[point] || [Math.floor(point / columns), point % columns];\n      return String.fromCharCode(97 + col) + (reverseRanks ? row + 1 : rows - row);\n    };\n    const numericSymbols = BOARD.reserves ? '.PNBRQKEH' : '.PNBRQKCAM';\n    const canDeploy = view.reserves?.[seat];\n    const reserveName = gate => text(gate === 7 ? 'chess_elephant' : 'chess_hawk');\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    label('title', text('title'), 22, 15, 30);\n    if (state.status === 'over') {\n      label('status', winnerName ? text('board_wins', {name: winnerName}) :\n        text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 54);\n    } else if (active || name) {\n      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 54);\n    }\n\n    if (BOARD.reserves && canDeploy) {\n      const names = [7, 8].filter(gate => canDeploy & (1 << (gate - 7))).map(reserveName);\n      label('reserves', text('chess_reserves', {pieces: names.join(' · ')}), 22, height - 40, 17);\n    }\n    if (BOARD.placement) {\n      const reserve = view.reserve || view.hand || [];\n      reserve.forEach((count, i) => label('reserve_' + i, text('reserve_count', {name: state.players?.[i]?.name, count}),\n        22 + 270 * i, height - 39, 17));\n      if (mode === 'agon') {\n        (view.off || []).forEach(([guards, queen], i) => {\n          if (guards || queen) label('return_' + i, text('removed_agon', {name: state.players?.[i]?.name, guards, queen}),\n            22 + 270 * i, height - 39, 16);\n        });\n        if (local.placing && canEnterGuard && canEnterQueen) {\n          control(local.queen ? 'enter_guard' : 'enter_queen', text(local.queen ? 'enter_guard' : 'enter_queen'));\n        }\n      }\n      if (active && placements.length && boardMoves.length) {\n        control('choose_placement', text(local.placing ? 'chess_reset' : 'place_reserve'));\n      }\n    }\n    const placeByCell = new Map(local.placing ? placements.filter(move => move.queen === local.queen)\n      .map(move => [placementPoint(move), move]) : []);\n    const sourceCells = tables.map((_, board) => new Set(boardMoves.filter(move => boardFor(move) === board)\n      .map(move => pathFor(move)[0])));\n    const routes = local.path.length ? matching(local.board, local.path) : [];\n    const destinationCells = new Set(routes.map(move => pathFor(move)[local.path.length]).filter(Number.isInteger));\n    const boards = view.boards || [view.board || []];\n    for (const [boardIndex, table] of tables.entries()) {\n      const board = `board_${boardIndex}`;\n      const rawBoard = boards[boardIndex] || [];\n      let boardState = typeof rawBoard === 'string' ? rawBoard.split('') : rawBoard;\n      if (mode === 'gess' && rawBoard.length) {\n        const field = boardState;\n        boardState = Array.from({length: rows * columns}, (_, point) => {\n          const row = Math.floor(point / columns), col = point % columns;\n          return row === 0 || col === 0 || row === rows - 1 || col === columns - 1 ? '#' :\n            Number(field[(row - 1) * (columns - 2) + col - 1]);\n        });\n      }\n      const selectedBoard = boardIndex === local.board;\n      if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);\n      for (let col = 0; !geometry && col < columns; col++) {\n        label(`file_${boardIndex}_${col}`, String.fromCharCode(97 + col),\n          table.x + col * unit + unit / 2 - 4, table.y + rows * unit + 5, 14);\n      }\n      for (let row = 0; !geometry && row < rows; row++) {\n        label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),\n          table.y + row * unit + unit / 2 - 7, 14);\n      }\n      if (mode === 'lattice') {\n        const line = (from, to) => {\n          const points = [from, to].map(index => {\n            const pos = position(index);\n            return {x: table.x + pos.x, y: table.y + pos.y};\n          });\n          scene.paths.push({id: `lattice_${from}_${to}`, color: '#705342', width: 2, points});\n        };\n        for (let i = 0; i < rows; i++) {\n          line(i * columns, i * columns + columns - 1);\n          line(i, (rows - 1) * columns + i);\n        }\n        for (let r = 0; r < rows - 1; r++) {\n          for (let c = 0; c < columns - 1; c++) {\n            const from = r * columns + c;\n            line(from, from + columns + 1);\n            line(from + 1, from + columns);\n          }\n        }\n      }\n      for (const [point, original] of boardState.entries()) {\n        const aiming = mode === 'amazons' && local.path.length === 2;\n        const choosingCapture = mode === 'yote' && local.path.length === 2;\n        const moving = aiming || choosingCapture;\n        const jumped = choosingCapture ? (local.path[0] + local.path[1]) / 2 : -1;\n        const value = mode === 'phalanx' ? original + 1 :\n          moving && (point === local.path[0] || point === jumped) ? 0 :\n          moving && point === local.path[1] ? boardState[local.path[0]] : original;\n        if (geometry && value === '#') continue;\n        if (mode === 'agon') {\n          const q = point % columns - 5, r = Math.floor(point / columns) - 5;\n          if (Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) > 5) continue;\n        }\n        const pos = position(point);\n        if (geometry) {\n          const tone = geometry === 'hex' ? (point % columns + 2 * Math.floor(point / columns)) % 3 :\n            (point + Math.floor(point / 4)) % 2;\n          piece(`surface_${point}`, mode === 'agon' && point === 60 ? 'throne' : 'surface_' + tone, board, pos);\n        }\n        if (mode === 'focus') {\n          const [r, c] = BOARD.locations[point];\n          piece(`surface_${point}`, (r + c) % 2 ? 'focus_dark' : 'focus_light', board, pos);\n        }\n        if (mode === 'gess') {\n          const center = local.path[0];\n          const inFootprint = Math.abs(point % columns - center % columns) <= 1 &&\n            Math.abs(Math.floor(point / columns) - Math.floor(center / columns)) <= 1;\n          if (original === '#') piece(`margin_${point}`, 'margin', board, pos);\n          if (inFootprint) piece(`footprint_${point}`, 'footprint', board, pos);\n        }\n        if (mode === 'terrace') {\n          const row = Math.floor(point / columns), col = point % columns;\n          const level = 7 - Math.min(Math.max(col, 7 - row), Math.max(7 - col, row));\n          piece(`terrace_${point}`, 'terrace_' + level, board, pos);\n          label(`level_${point}`, String(level), table.x + pos.x - unit * .42,\n            table.y + pos.y - unit * .43, 13, '#243038');\n        }\n        const placeTarget = placeByCell.has(point);\n        const destination = selectedBoard && destinationCells.has(point);\n        const source = !local.placing && sourceCells[boardIndex].has(point) && local.path.length < 2;\n        if (selectedBoard && local.path.includes(point)) piece(`selected_${boardIndex}_${point}`, 'selected', board, pos);\n        if (destination || placeTarget) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);\n        if (value === '#' && mode !== 'gess') {\n          piece(`void_${point}`, 'void', board, pos);\n        } else if (value && value !== '#' && value !== '.' && value !== '_') {\n          if (mode === 'tower') {\n            piece(`man_${point}`, value[0].toLowerCase() === 'a' ? 'light_man' : 'dark_man', board, pos,\n              {text: (value[0] === value[0].toUpperCase() ? '◆' : '') + (value.length > 1 ? value.length : '')});\n          } else if (mode === 'ploy') {\n            piece(`oriented_${point}`, value.o === 0 ? 'ploy_green' : 'ploy_red', board, pos, {text: value.k});\n            for (const base of BOARD.directions[value.k][value.v]) {\n              const angle = (value.f + base) * Math.PI / 4;\n              piece(`needle_${point}_${base}`, 'ploy_needle', board, {\n                x: pos.x + unit * .29 * Math.sin(angle), y: pos.y - unit * .29 * Math.cos(angle),\n              });\n            }\n          } else if (mode === 'focus') {\n            const color = value[value.length - 1] === 'R' ? 'dark_man' : 'light_man';\n            piece(`stack_${point}`, color, board, pos, {text: String(value.length)});\n          } else if (['runners', 'phalanx', 'gess', 'yote'].includes(mode)) {\n            piece(`man_${point}`, value === 1 ? 'light_man' : 'dark_man', board, pos);\n          } else if (mode === 'amazons') {\n            if (value === 3) piece(`block_${point}`, 'arrow_block', board, pos, {text: '×'});\n            else piece(`queen_${aiming && point === local.path[1] ? local.path[0] : point}`,\n              'chess_piece', board, pos, {asset: value === 1 ? 'white_5' : 'black_5'});\n          } else if (mode === 'terrace') {\n            const royal = value % 10 === 5;\n            piece(`man_${point}`, (value < 20 ? 'ivory_' : 'slate_') + (royal ? 1 : value % 10),\n              board, pos, royal ? {text: 'T'} : {});\n          } else if (['draughts', 'lattice', 'agon'].includes(mode)) {\n            piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,\n              value % 2 === 0 ? {text: '◆'} : {});\n          } else {\n            const token = mode === 'numeric' ? numericSymbols[Math.abs(value)] : value.toUpperCase();\n            const white = mode === 'numeric' ? value > 0 : value === token;\n            const color = white ? 'white' : 'black';\n            const standard = '.PNBRQK'.indexOf(token);\n            piece(`man_${boardIndex}_${point}`, standard > 0 ? 'chess_piece' : `${color}_fairy`, board, pos,\n              standard > 0 ? {asset: `${color}_${standard}`} : {text: token || '?'});\n          }\n        }\n        if (placeTarget) {\n          scene.targets.push({id: (mode === 'agon' ? 'enter_' : 'place_') + point, board, position: pos, color: '#00000000',\n            hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n            aria_label: text('place_at', {square: coordinate(point)})});\n        }\n        if (!destination && !source) continue;\n        scene.targets.push({id: `${destination ? 'to' : 'from'}_${boardIndex}_${point}`,\n          board, position: pos, hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n          color: '#00000000', aria_label: text(destination ? (aiming ? 'arrow_target' : choosingCapture ? 'remove_at' : 'chess_destination') : 'chess_origin',\n            {square: (tables.length > 1 ? ['A ', 'B '][boardIndex] : '') + coordinate(point)})});\n      }\n    }\n\n    const table = tables[local.board];\n    if (local.path.length > 1) scene.paths.push({id: 'route', color: '#ffda7c', width: 5, points: local.path.map(point => {\n      const pos = position(point);\n      return {x: table.x + pos.x, y: table.y + pos.y};\n    })});\n    if (local.path.length >= (BOARD.rotations ? 1 : 2)) {\n      const complete = routes.filter(move => pathFor(move).length === local.path.length);\n      for (const [i, move] of complete.entries()) {\n        const code = move.promo || (typeof move.promote === 'string' ? move.promote :\n          move.promote ? '.PNBRQKCA'[move.promote] : '');\n        const rotation = move.steps ?? move.rot;\n        const choice = rotation && BOARD.rotations ? text(move.rot ? 'ploy_move_turn' : 'ploy_turn',\n          {degrees: rotation <= 4 ? rotation * 45 : (rotation - 8) * 45}) :\n          move.gate ? text('chess_gate', {piece: reserveName(move.gate)}) :\n          code ? text('chess_promote', {piece: code}) :\n            mode === 'phalanx' ? text('phalanx_size', {count: move.count}) : text('chess_play');\n        control(`choose_${i}`, choice);\n      }\n      if (destinationCells.size && (mode !== 'ploy' || local.path.length > 1)) label('continue', text(mode === 'amazons' ? 'arrow_prompt' :\n        mode === 'yote' ? 'remove_prompt' : 'chess_continue'), 22, height - (mode === 'yote' ? 63 : 29), 18);\n    }\n    if (local.path.length) control('reset', text('chess_reset'));\n    if (active && BOARD.drawControls) {\n      const drawActions = [];\n      const variant = BOARD.drawControls;\n      const type = (type, action) => variant === 'three' ? {action} : {type};\n      const described = move => `${coordinate(move.from)} → ${coordinate(move.to)}`;\n      if (variant === 'three') {\n        for (const claim of view.claims) {\n          const key = 'claim_' + (claim.move ? 'intended_' : 'current_') + claim.claim;\n          drawActions.push([text(key, {move: claim.move ? described(claim.move) : ''}), claim]);\n        }\n      } else {\n        if (view.claim_now) drawActions.push([text('claim'), {type: 'claim'}]);\n        for (const entry of view.claim_moves) {\n          const move = variant === 'embassy' ? view.moves[entry] : entry;\n          if (!move) continue;\n          const args = {from: coordinate(move.from), to: coordinate(move.to), promo: move.promo || move.promote || ''};\n          const intent = variant === 'embassy' ? {from: move.from, to: move.to, promote: move.promote} : move;\n          drawActions.push([text('claim_after', args), {type: 'claim', ...intent}]);\n        }\n      }\n      const plies = view.ply ?? 300 - view.plies_left;\n      if ((view.offer ?? view.draw_offer) === 1 - seat && plies >= 2) {\n        drawActions.push([text(variant === 'three' ? 'accept_draw' : 'accept'), type('accept', 'accept_draw')]);\n      }\n      if (local.resign) {\n        drawActions.push([text('chess_resign_confirm'), type('resign', 'resign')]);\n        control('confirm_resign', text('chess_reset'));\n      } else control('confirm_resign', text('resign'));\n      control('offer_draw', (local.offer ? '✓ ' : '') + text(variant === 'los' ? 'offer' : 'offer_draw'));\n      drawActions.forEach(([label, move], index) => {\n        const id = 'draw_action_' + index;\n        control(id, label);\n        if (event === id) makeMove = move;\n      });\n      if (makeMove?.from !== undefined && !makeMove.type && !makeMove.action && local.offer) {\n        makeMove = variant === 'embassy' ? {...makeMove, offer: true} : {...makeMove, offer_draw: true};\n      }\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "format": "buildplay-ui",
     "motion": {
       "move_ms": 240,
       "turn_pause_ms": 0
+    },
+    "piece_types": {
+      "ivory_piece": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#f8e2af",
+        "font_size": 22,
+        "text_color": "#272b44"
+      },
+      "violet_piece": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#583d78",
+        "font_size": 22,
+        "text_color": "#ffffff"
+      },
+      "throne": {
+        "shape": "hex",
+        "width": 56.5,
+        "height": 55,
+        "color": "#ce934b",
+        "font_size": 25,
+        "text_color": "#382c2d"
+      },
+      "rim": {
+        "shape": "hex",
+        "width": 56.5,
+        "height": 55,
+        "color": "#aa9275"
+      },
+      "ring_even": {
+        "shape": "hex",
+        "width": 56.5,
+        "height": 55,
+        "color": "#bbaa8c"
+      },
+      "ring_odd": {
+        "shape": "hex",
+        "width": 56.5,
+        "height": 55,
+        "color": "#878774"
+      },
+      "ready": {
+        "shape": "circle",
+        "width": 43,
+        "height": 43,
+        "color": "#14616a"
+      },
+      "selected": {
+        "shape": "circle",
+        "width": 46,
+        "height": 46,
+        "color": "#fff4c9"
+      },
+      "recent": {
+        "shape": "circle",
+        "width": 44,
+        "height": 44,
+        "color": "#dfb0ff"
+      },
+      "destination": {
+        "shape": "circle",
+        "width": 22,
+        "height": 22,
+        "color": "#124d55"
+      },
+      "captured": {
+        "shape": "circle",
+        "width": 25,
+        "height": 25,
+        "color": "#7d3546",
+        "font_size": 21,
+        "text_color": "#fff4e2"
+      }
+    },
+    "strings": {
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "board_wins": "{name} wins",
+      "chess_destination": "Move to {square}",
+      "chess_reset": "Clear selection",
+      "enter_guard": "Return a guard",
+      "enter_queen": "Return the queen",
+      "place_at": "Place at {square}",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "server_the_game_is_over": "the game is over",
+      "ivory": "Ivory",
+      "violet": "Violet",
+      "seat_name": "{side} · {name}",
+      "reserve": "Off board: {guards} guards · {queen} queen",
+      "active_turn": "{side} to move · {name}",
+      "board_wait": "Waiting for {side} · {name}",
+      "pick_piece": "Choose an outlined piece or an available return.",
+      "pick_hex": "Choose a marked hex to move.",
+      "pick_return": "Choose a piece to return.",
+      "pick_rim": "Choose a marked hex on the outer ring.",
+      "select_guard": "Select guard on {square}",
+      "select_queen": "Select queen on {square}",
+      "last_step": "{side} moved {from} → {to}",
+      "last_queen": "{side} returned the queen to {to}",
+      "last_guard": "{side} returned a guard to {to}",
+      "last_capture": "Captured: {count} · {cells}",
+      "goal": "Win with your queen on the throne and six guards around her.",
+      "plies_left": "Turns left before a draw: {count}",
+      "turn_limit": "The 150-turn limit was reached.",
+      "throne_win": "The queen holds the throne with six guards.",
+      "blocked": "The other side has no legal move."
+    },
+    "ui_code": "const WORDS = {\"active_turn\": \"{side} to move · {name}\", \"blocked\": \"The other side has no legal move.\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_wait\": \"Waiting for {side} · {name}\", \"board_wins\": \"{name} wins\", \"chess_destination\": \"Move to {square}\", \"chess_reset\": \"Clear selection\", \"enter_guard\": \"Return a guard\", \"enter_queen\": \"Return the queen\", \"goal\": \"Win with your queen on the throne and six guards around her.\", \"ivory\": \"Ivory\", \"last_capture\": \"Captured: {count} · {cells}\", \"last_guard\": \"{side} returned a guard to {to}\", \"last_queen\": \"{side} returned the queen to {to}\", \"last_step\": \"{side} moved {from} → {to}\", \"pick_hex\": \"Choose a marked hex to move.\", \"pick_piece\": \"Choose an outlined piece or an available return.\", \"pick_return\": \"Choose a piece to return.\", \"pick_rim\": \"Choose a marked hex on the outer ring.\", \"place_at\": \"Place at {square}\", \"plies_left\": \"Turns left before a draw: {count}\", \"reserve\": \"Off board: {guards} guards · {queen} queen\", \"seat_name\": \"{side} · {name}\", \"select_guard\": \"Select guard on {square}\", \"select_queen\": \"Select queen on {square}\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"throne_win\": \"The queen holds the throne with six guards.\", \"turn_limit\": \"The 150-turn limit was reached.\", \"violet\": \"Violet\"};\nconst CENTER = 60;\nconst THRONE_RING = [49, 50, 59, 61, 70, 71];\nconst HEX = {kind: 'polygon', points: [\n  {x: 0, y: -26}, {x: 24, y: -14}, {x: 24, y: 14},\n  {x: 0, y: 26}, {x: -24, y: 14}, {x: -24, y: -14}\n]};\n\nfunction cell(point) {\n  const q = point % 11 - 5;\n  const r = Math.floor(point / 11) - 5;\n  return {\n    ring: Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)),\n    position: {x: 280 + 50 * (q + r / 2), y: 240 - 42.5 * r},\n    square: String.fromCharCode(102 + q) + (6 - r),\n  };\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && !view.over &&\n      Number.isInteger(seat) && seat === turn;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => values[name]);\n    const side = index => t(index === 0 ? 'ivory' : 'violet');\n    const name = (index, limit = 16) => {\n      const letters = Array.from(state.players?.[index]?.name || side(index));\n      return letters.length > limit ? letters.slice(0, limit - 1).join('') + '…' : letters.join('');\n    };\n\n    const moves = active ? view.options || [] : [];\n    const steps = moves.filter(move => move.from !== undefined);\n    const returns = moves.filter(move => move.enter !== undefined);\n    const sources = new Set(steps.map(move => move.from));\n    const types = [false, true].filter(queen => returns.some(move => move.queen === queen));\n    const sameTurn = previous != null && previous.count === state.move_count && previous.seat === seat;\n    let from = sameTurn && sources.has(previous.from) ? previous.from : null;\n    let queen = sameTurn && types.includes(previous.queen) ? previous.queen : null;\n    let makeMove;\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const point = Number(event.slice(event.lastIndexOf('_') + 1));\n\n    if (event === 'cancel') {\n      from = queen = null;\n    } else if (event.startsWith('from_') && queen === null && sources.has(point)) {\n      from = from === point ? null : point;\n    } else if (event === 'return_guard' || event === 'return_queen') {\n      const choice = event === 'return_queen';\n      if (types.includes(choice)) {\n        queen = choice;\n        from = null;\n      }\n    } else if (event.startsWith('to_') && from !== null) {\n      makeMove = steps.find(move => move.from === from && move.to === point);\n    } else if (event.startsWith('enter_') && queen !== null) {\n      makeMove = returns.find(move => move.queen === queen && move.enter === point);\n    }\n\n    const destinations = new Set(queen !== null\n      ? returns.filter(move => move.queen === queen).map(move => move.enter)\n      : steps.filter(move => move.from === from).map(move => move.to));\n    const scene = {pieces: [], targets: [], labels: [], controls: []};\n    const piece = (id, type, position, z, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board', position, z, actions: [], ...extra});\n    const label = (id, text, x, y, font_size = 22, color = '#f5efe5') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const control = (id, key) => scene.controls.push({id, label: t(key), kind: 'button'});\n    for (const index of [0, 1]) {\n      const x = 18 + 282 * index;\n      const color = index === 0 ? '#f8e2af' : '#e5c8ff';\n      const [guards, capturedQueen] = view.off?.[index] || [0, 0];\n      label('player_' + index, t('seat_name', {side: side(index), name: name(index, 12)}), x, 10, 19, color);\n      label('reserve_' + index, t('reserve', {guards, queen: capturedQueen}), x, 36, 18, color);\n    }\n\n    const ended = state.status === 'over' || view.over;\n    const throneWin = view.over && view.winner != null &&\n      view.board?.[CENTER] === 2 + 2 * view.winner &&\n      THRONE_RING.every(point => view.board[point] === 1 + 2 * view.winner);\n    if (ended) {\n      label('status', view.draw ? t('board_draw') : view.winner != null\n        ? t('board_wins', {name: name(view.winner, 23)}) : t('board_finished'), 18, 67, 25);\n      if (view.draw || view.winner != null) {\n        label('prompt', t(view.draw ? 'turn_limit' : throneWin ? 'throne_win' : 'blocked'), 18, 100, 20);\n      }\n    } else if (turn != null) {\n      label('status', t(active ? 'active_turn' : 'board_wait', {name: name(turn, 18), side: side(turn)}), 18, 67, 25);\n      if (active) {\n        const prompt = queen !== null ? 'pick_rim' : from !== null ? 'pick_hex'\n          : steps.length ? 'pick_piece' : 'pick_return';\n        label('prompt', t(prompt), 18, 100, 20);\n      }\n    }\n\n    const last = view.last;\n    const lastCell = last ? last.move.to ?? last.move.enter : null;\n    if (last) {\n      const move = last.move;\n      const values = {side: side(last.seat), to: cell(lastCell).square};\n      const line = move.from !== undefined\n        ? t('last_step', {...values, from: cell(move.from).square})\n        : t(move.queen ? 'last_queen' : 'last_guard', values);\n      label('last_move', line, 18, 624, 20);\n      if (last.captured.length) {\n        label('last_capture', t('last_capture', {\n          count: last.captured.length, cells: last.captured.map(point => cell(point).square).join(' · ')\n        }), 18, 651, 19, '#ffd69b');\n      }\n    } else {\n      label('last_move', t('goal'), 18, 624, 18);\n    }\n    if (!ended && view.plies_left !== undefined) {\n      label('clock', t('plies_left', {count: view.plies_left}), 18, 678, 18, '#d7dfed');\n    }\n\n    for (const [point, value] of (view.board || []).entries()) {\n      const {ring, position, square} = cell(point);\n      if (ring > 5) continue;\n      const winningCell = throneWin && (point === CENTER || THRONE_RING.includes(point));\n      const isSource = queen === null && sources.has(point);\n      const destination = destinations.has(point);\n      const caught = last?.captured.includes(point);\n      const surface = ring === 0 ? 'throne' : ring === 5 ? 'rim' : ring % 2 ? 'ring_odd' : 'ring_even';\n      piece('hex_' + point, surface, position, 0, ring === 0 && !value ? {text: '✦'} : {});\n      if (point === from || winningCell || point === lastCell) {\n        piece('mark_' + point, point === from || winningCell ? 'selected' : 'recent', position, 1);\n      } else if (isSource) {\n        piece('ready_' + point, 'ready', position, 1);\n      }\n      if (destination || caught) {\n        piece('spot_' + point, destination ? 'destination' : 'captured', position, 2,\n          caught && !destination ? {text: '×'} : {});\n      }\n      if (value) {\n        const royal = value % 2 === 0;\n        piece('piece_' + point, value <= 2 ? 'ivory_piece' : 'violet_piece', position, 3,\n          royal ? {text: '◆'} : {});\n      }\n      if (isSource || destination) {\n        const id = isSource ? 'from_0_' : queen === null ? 'to_0_' : 'enter_';\n        const key = isSource ? value % 2 === 0 ? 'select_queen' : 'select_guard'\n          : queen === null ? 'chess_destination' : 'place_at';\n        scene.targets.push({id: id + point, board: 'board', position, color: '#00000000',\n          hit_shape: HEX, aria_label: t(key, {square})});\n      }\n    }\n\n    for (const choice of types) {\n      if (queen !== choice) control(choice ? 'return_queen' : 'return_guard', choice ? 'enter_queen' : 'enter_guard');\n    }\n    if (from !== null || queen !== null) control('cancel', 'chess_reset');\n    return {scene, local_state: {count: state.move_count, seat, from, queen},\n      ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "version": 1,
+    "viewport": {
+      "width": 560,
+      "height": 709,
+      "camera_controls": true
     }
   },
   "game_addition_request_id_and_secret": "unpublished-example-agon"
