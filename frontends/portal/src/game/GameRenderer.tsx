@@ -298,7 +298,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       const moves=explicit||animations===null?undefined:moveTracks(spec,animations);
       const started=Date.now();
       setDisplay(old=>({scene:next,previous:before,animate,feedback:newMove&&!current.current.reducedMotion,serial:old.serial+1,replay,
-        ghosts:animate?(timeline?timelineGhosts:newMove||replay?historyChanges(before,next).removed:[]):newMove?historyChanges(before,next).removed:[],moves,tracks,inferGroups,started}));
+        ghosts:animate?(timeline?timelineGhosts:newMove||replay?historyChanges(before,next).removed:[]):[],moves,tracks,inferGroups,started}));
       if(animate){
         const movement=explicit?0:animations===null?(newShot?620:spec.motion?.move_ms??1440):Math.max(0,...[...moves!.values()].map(track=>track.duration));
         const regularDuration=explicit?Math.max(0,...[...tracks!.values()].map(track=>track.duration+track.delay)):
