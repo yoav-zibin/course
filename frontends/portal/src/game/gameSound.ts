@@ -130,9 +130,9 @@ export function playGameMoveSound(kind: MoveSound) {
     const at = start + index * cue.duration * 0.72;
     const oscillator = audio.createOscillator();
     const gain = audio.createGain();
-    oscillator.type = kind === 'capture' || kind === 'hit' ? 'triangle' : 'sine';
+    oscillator.type = kind === 'capture' ? 'triangle' : 'sine';
     oscillator.frequency.setValueAtTime(frequency, at);
-    oscillator.frequency.exponentialRampToValueAtTime(Math.max(70, frequency * (kind === 'capture' || kind === 'hit' ? 0.78 : 1.035)), at + cue.duration);
+    oscillator.frequency.exponentialRampToValueAtTime(Math.max(70, frequency * (kind === 'capture' ? 0.78 : 1.035)), at + cue.duration);
     gain.gain.setValueAtTime(0.0001, at);
     gain.gain.exponentialRampToValueAtTime(0.035, at + 0.008);
     gain.gain.exponentialRampToValueAtTime(0.0001, at + cue.duration);
