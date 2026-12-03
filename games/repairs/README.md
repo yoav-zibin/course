@@ -2478,3 +2478,25 @@ The public Miscellaneous category retains Dragonimo and Star Count. Nine Stars
 (Demo), Solo Countdown (deployment check), and Tap to 10 (TEST GAME) were
 unpublished. Their stored versions and existing matches were retained. The
 separate Nine Stars listing remains available.
+
+### Vint v2
+
+Export the [pinned v1 authoring package][vint-v1]. Save the game and UI
+JavaScript as `server.js` and `ui.js`, and save the remaining declarative UI,
+the seven authored translations and the existing examples and schemas as
+`presentation.json`, `translations.json` and `unit_tests.json`. Save the
+rules and interface instructions to `rules.txt` and `ui_instructions.txt`.
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply
+`vint-v1.patch` with `patch -p1`.
+
+The new table identifies the two partnerships, counts down to the end of the
+auction, highlights legal cards, and shows the completed trick and its winner.
+The final board reports the server's scores and the defenders' undertrick bonus.
+Computer trump selection now weighs suit length and high cards. BuildPlay
+keeps one deal, a trick-target auction followed by a separate trump choice,
+a forced seven-trick contract after four opening passes, and a first lead by
+the bidder. Auction closure after twelve consecutive passes and basic trick
+and undertrick scoring follow [Pagat's translation of the 1886 rules][vint-rules].
+
+[vint-v1]: https://buildplay.fun/games/52ad8dbd-6acf-4dd7-ae21-a4eceec98c8c/versions/1
+[vint-rules]: https://www.pagat.com/auctionwhist/vint.html

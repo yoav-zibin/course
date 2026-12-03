@@ -16,7 +16,7 @@ CONTRACT_GAMES = {"brandeln", "forty_five", "rook"}
 INDEXED_GAMES = {"doppelkopf", "jass", "klaberjass", "schafkopf", "tarneeb"}
 STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "calabresella", "chicago",
                   "funfzehnern", "karnoffel", "knuffeln", "polignac", "ramsch", "reversis", "ristikontra"}
-AUCTION_GAMES = {"boston", "coinche", "dreierles", "dreiertarock", "five_hundred", "preference", "quadrille", "vint", "zwikken"}
+AUCTION_GAMES = {"boston", "coinche", "dreierles", "dreiertarock", "five_hundred", "preference", "quadrille", "zwikken"}
 TAROT_GAMES = {"dreierles", "dreiertarock"}
 GAMES = CHOICE_GAMES | EXCHANGE_GAMES | CONTRACT_GAMES | INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "cucumber", "german_whist", "knockout_whist", "sedma", "sueca"}
 TEAM_GAMES = {"bisca", "bierkopf", "ruff_and_honours", "tarocchi"} | (CHOICE_GAMES - ACTION_GAMES - {"oh_hell"}) | {"twenty_nine"} | CONTRACT_GAMES | {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
