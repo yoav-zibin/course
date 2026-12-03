@@ -73,6 +73,7 @@ const monopolyCityMatchPresentation:NonNullable<GameRendererProps['boardPresenta
 const pokerMatchPresentation:NonNullable<GameRendererProps['boardPresentation']>={
   presentScene:scene=>scene,
   controlsBelowBoard:true,
+  showSelectionFooter:false,
 };
 
 const matchPresentationWithoutSelectionFooter:NonNullable<GameRendererProps['boardPresentation']>={

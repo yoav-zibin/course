@@ -112,6 +112,7 @@ test('a tap-only payment selection keeps the offered placement target clickable'
   await expect(destination).toHaveCount(0);
   await page.getByRole('button',{name:/^Payment card:/}).click();
   await expect(destination).toBeVisible();
+  await expect(page.getByRole('button',{name:'Cancel selection',exact:true})).toHaveCount(0);
   expect(await moves(page)).toEqual([]);
   await destination.click();
   await expect.poll(()=>moves(page)).toEqual([{action:'build',x:2,y:0}]);
@@ -555,8 +556,12 @@ test('tapping a selected board piece again clears its highlight and selection to
   await mount(page,request,pkg);
   const piece=page.getByRole('button',{name:/^Movable piece:/});
   const cancel=page.getByRole('button',{name:'Cancel selection'});
+  const canvas=page.getByLabel(/Game board\. Use pieces/);
+  await expect(canvas).toBeVisible();
+  const before=await canvas.boundingBox();
   await piece.click();
   await expect(cancel).toBeVisible();
+  expect(await canvas.boundingBox()).toEqual(before);
   await expect(piece.locator('[stroke="#b8ff67"]')).toHaveCount(1);
   await piece.click();
   await expect(cancel).toBeHidden();
