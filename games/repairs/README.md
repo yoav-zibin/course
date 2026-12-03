@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Gwyddbwyll v2
+
+Export [pinned v1][gwyddbwyll-v1] as `ui.js`, `presentation.json` without
+`ui_code`, `translations.json` without synthesized English, `description.txt`,
+`rules.txt` from `game_logic_rules`, and `ui_instructions.txt` from
+`game_ui_rules`. Use sorted two-space UTF-8 JSON with a trailing newline.
+Apply [gwyddbwyll-v1.patch](gwyddbwyll-v1.patch) with `patch -p1`, or run
+`python3 tools/build_archived_tafl_games.py gwyddbwyll` to regenerate the
+authored presentation.
+
+BuildPlay uses [Nielsen’s 7×7 Brandub reconstruction][gwyddbwyll-brandub],
+with a 300-move draw cap. Legal pieces have rings, tap and drag destinations
+are centered on the marked squares, and the board identifies the active side,
+last move, and reason for the result.
+
+[gwyddbwyll-v1]: https://buildplay.fun/games/572d75d8-769a-4f97-8d95-2bb2b6796af0/versions/1
+[gwyddbwyll-brandub]: https://ludii.games/variantDetails.php?keyword=Brandub&variant=579
+
 ### Four Seasons Commons v3
 
 Export [pinned v2][four-seasons-commons-v2] as `server.js`, `ui.js`,

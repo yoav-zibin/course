@@ -1,0 +1,17 @@
+{
+  "attack_turn": ["Attackers to move", "Turno de los atacantes", "Aux attaquants de jouer", "Angreifer am Zug", "Vez dos atacantes", "进攻方行动", "आक्रमणकारियों की बारी", "دور المهاجمين"],
+  "guard_turn": ["Defenders to move", "Turno de los defensores", "Aux défenseurs de jouer", "Verteidiger am Zug", "Vez dos defensores", "防守方行动", "रक्षकों की बारी", "دور المدافعين"],
+  "attack_goal": ["Capture the king", "Captura al rey", "Capturez le roi", "Fange den König", "Capture o rei", "擒获国王", "राजा को पकड़ें", "أسر الملك"],
+  "guard_goal": ["Get the king to a gold corner", "Lleva al rey a una esquina dorada", "Menez le roi à un coin doré", "Bring den König in eine goldene Ecke", "Leve o rei a um canto dourado", "让国王到达金色角格", "राजा को सुनहरे कोने तक पहुँचाएँ", "أوصل الملك إلى ركن ذهبي"],
+  "pick_piece": ["Select a ringed piece", "Elige una pieza con un aro", "Choisissez une pièce cerclée", "Wähle eine umringte Figur", "Escolha uma peça com um aro", "选择带圆环的棋子", "घेरे वाली गोटी चुनें", "اختر قطعة محاطة بحلقة"],
+  "pick_square": ["Tap a dot or drag the piece there", "Toca un punto o arrastra allí la pieza", "Touchez un point ou glissez-y la pièce", "Tippe auf einen Punkt oder ziehe die Figur dorthin", "Toque num ponto ou arraste a peça até lá", "点击圆点或将棋子拖到圆点上", "बिंदु पर टैप करें या गोटी वहाँ खींचें", "اضغط على نقطة أو اسحب القطعة إليها"],
+  "board_waiting": ["Waiting for their move", "Esperando su jugada", "En attente de leur coup", "Warte auf den nächsten Zug", "Aguardando a jogada", "等待对方行动", "उनकी चाल की प्रतीक्षा है", "بانتظار نقلتهم"],
+  "attack_win": ["Attackers win", "Ganan los atacantes", "Les attaquants gagnent", "Die Angreifer gewinnen", "Os atacantes vencem", "进攻方获胜", "आक्रमणकारी जीते", "فاز المهاجمون"],
+  "guard_win": ["Defenders win", "Ganan los defensores", "Les défenseurs gagnent", "Die Verteidiger gewinnen", "Os defensores vencem", "防守方获胜", "रक्षक जीते", "فاز المدافعون"],
+  "king_caught": ["The king was captured", "El rey fue capturado", "Le roi a été capturé", "Der König wurde gefangen", "O rei foi capturado", "国王被擒获", "राजा पकड़ा गया", "أُسر الملك"],
+  "king_escaped": ["The king reached a corner", "El rey llegó a una esquina", "Le roi a atteint un coin", "Der König hat eine Ecke erreicht", "O rei chegou a um canto", "国王到达角格", "राजा कोने तक पहुँचा", "وصل الملك إلى ركن"],
+  "draw_limit": ["300 moves reached", "Se alcanzaron las 300 jugadas", "300 coups joués", "300 Züge gespielt", "300 jogadas disputadas", "已走满 300 步", "300 चालें पूरी हुईं", "بُلِغ حدّ 300 نقلة"],
+  "draw_blocked": ["No legal moves remain for the side to play", "El bando en turno no tiene jugadas legales", "Le camp au trait ne peut plus jouer", "Die Seite am Zug hat keinen legalen Zug", "O lado da vez não tem jogadas válidas", "轮到走棋的一方无合法走法", "जिस पक्ष की बारी है उसकी कोई वैध चाल नहीं", "لا توجد نقلة قانونية للطرف صاحب الدور"],
+  "review": ["Move history", "Historial de jugadas", "Historique des coups", "Zugverlauf", "Histórico de jogadas", "走棋记录", "चालों का इतिहास", "سجل النقلات"],
+  "last_slide": ["Last move: {from} → {to}", "Última jugada: {from} → {to}", "Dernier coup : {from} → {to}", "Letzter Zug: {from} → {to}", "Última jogada: {from} → {to}", "上一步：{from} → {to}", "पिछली चाल: {from} → {to}", "آخر نقلة: ⁦{from} → {to}⁩"]
+}

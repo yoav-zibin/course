@@ -46,6 +46,14 @@ def build(kind, package, source):
     width, height = size * unit + 46, size * unit + 128
     settings = {"size": size, "unit": unit, "marked": escapes(size, mode),
                 "throne": None if mode == "dux" else size * size // 2}
+    gwyddbwyll = kind == "gwyddbwyll"
+    text = TEXT
+    if gwyddbwyll:
+        source = (PACKAGES / "gwyddbwyll_ui.js").read_text(encoding="utf-8")
+        additions = json.loads((PACKAGES / "gwyddbwyll_text.json").read_text(encoding="utf-8"))
+        text = {**{key: TEXT[key] for key in ("board_draw", "board_finished", "tafl_from", "tafl_to")},
+                **additions}
+        width, height = size * unit + 56, size * unit + 174
     if mode in {"dux", "knights"}:
         settings["preset"] = mode
     selector = package["declarative_ui"]["strings"]
@@ -53,14 +61,14 @@ def build(kind, package, source):
     for i, loc in enumerate(LOCALES):
         prior = selector if loc == "en" else package["translations"][loc]["client_strings"]
         strings = {key: prior[key] for key in retained}
-        strings.update({key: values[i] for key, values in TEXT.items()})
+        strings.update({key: values[i] for key, values in text.items()})
         if loc == "en":
             english = strings
         else:
             package["translations"][loc]["client_strings"] = strings
-            if mode not in {"dux", "knights"}:
+            if not gwyddbwyll and mode not in {"dux", "knights"}:
                 package["translations"][loc]["game_ui_rules"] = INSTRUCTIONS[i]
-    if mode not in {"dux", "knights"}:
+    if not gwyddbwyll and mode not in {"dux", "knights"}:
         package["ui_instructions"] = INSTRUCTIONS[0]
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
@@ -68,7 +76,7 @@ def build(kind, package, source):
         "boards": [
             {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
              "color": "#332e32", "line_color": "#332e32"},
-            {"id": "board", "kind": "grid", "x": 22, "y": 95, "width": size * unit, "height": size * unit,
+            {"id": "board", "kind": "grid", "x": 28 if gwyddbwyll else 22, "y": 109 if gwyddbwyll else 95, "width": size * unit, "height": size * unit,
              "rows": size, "columns": size, "color": "#d3ab80", "alternate_color": "#af805f",
              "line_color": "#845c4b"},
         ],
@@ -86,6 +94,14 @@ def build(kind, package, source):
                    f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
         "motion": {"move_ms": 230, "turn_pause_ms": 0},
     }
+    if gwyddbwyll:
+        types = package["declarative_ui"]["piece_types"]
+        types.update({
+            "last": {**piece("rect", unit - 4, "#a9d8e680"), "border_color": "#244d64"},
+            "ready": piece("circle", unit * 0.87, "#f5e4b2"),
+            "focus": piece("circle", unit * 0.92, "#b4f1da"),
+            "hint": {**piece("circle", unit * 0.27, "#124438"), "border_color": "#d8ffea"},
+        })
 
 
 def main():
