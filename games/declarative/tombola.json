@@ -1570,10 +1570,17 @@
         "ticket": "البطاقة {seat}: {ticket}",
         "title": "Tombola",
         "winner": "فاز {name}",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "ticket_prev": "البطاقات السابقة",
-        "ticket_next": "بطاقات أخرى"
+        "board_turn": "دورك لسحب رقم",
+        "board_wait": "{name} يسحب الرقم التالي",
+        "ticket_prev": "البطاقة السابقة",
+        "ticket_next": "البطاقة التالية",
+        "goal": "أول صف مكتمل يفوز",
+        "last_ball": "آخر رقم: {number}",
+        "draw_count": "الأرقام المسحوبة: {count}/90",
+        "row_progress": "الصف {row}: تم تحديد {count} من 5",
+        "shared_win": "فوز مشترك",
+        "best_rows": "أفضل صف في كل بطاقة",
+        "results": "✓ البطاقات الفائزة"
       }
     },
     "de": {
@@ -1591,10 +1598,17 @@
         "ticket": "Karte {seat}: {ticket}",
         "title": "Tombola",
         "winner": "{name} gewinnt",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "ticket_prev": "Vorherige Karten",
-        "ticket_next": "Weitere Karten"
+        "board_turn": "Du ziehst die nächste Zahl",
+        "board_wait": "{name} zieht als Nächstes",
+        "ticket_prev": "Vorherige Karte",
+        "ticket_next": "Nächste Karte",
+        "goal": "Die erste volle Reihe gewinnt",
+        "last_ball": "Letzte Zahl: {number}",
+        "draw_count": "Gezogene Zahlen: {count}/90",
+        "row_progress": "Reihe {row}: {count} von 5 markiert",
+        "shared_win": "Geteilter Sieg",
+        "best_rows": "Beste Reihe je Karte",
+        "results": "✓ Gewinnerkarten"
       }
     },
     "es": {
@@ -1612,10 +1626,17 @@
         "ticket": "Cartón {seat}: {ticket}",
         "title": "Tombola",
         "winner": "Gana {name}",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "ticket_prev": "Boletos anteriores",
-        "ticket_next": "Más boletos"
+        "board_turn": "Te toca sacar un número",
+        "board_wait": "{name} saca el siguiente",
+        "ticket_prev": "Cartón anterior",
+        "ticket_next": "Siguiente cartón",
+        "goal": "Gana la primera fila completa",
+        "last_ball": "Último número: {number}",
+        "draw_count": "Números sorteados: {count}/90",
+        "row_progress": "Fila {row}: {count} de 5 marcados",
+        "shared_win": "Victoria compartida",
+        "best_rows": "Mejor fila de cada cartón",
+        "results": "✓ Cartones ganadores"
       }
     },
     "fr": {
@@ -1633,10 +1654,17 @@
         "ticket": "Carton {seat} : {ticket}",
         "title": "Tombola",
         "winner": "{name} gagne",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "ticket_prev": "Cartons précédents",
-        "ticket_next": "Autres cartons"
+        "board_turn": "À vous de tirer",
+        "board_wait": "{name} tire le prochain numéro",
+        "ticket_prev": "Carton précédent",
+        "ticket_next": "Carton suivant",
+        "goal": "La première ligne complète gagne",
+        "last_ball": "Dernier numéro : {number}",
+        "draw_count": "Numéros tirés : {count}/90",
+        "row_progress": "Ligne {row} : {count} sur 5 cochés",
+        "shared_win": "Victoire partagée",
+        "best_rows": "Meilleure ligne par carton",
+        "results": "✓ Cartons gagnants"
       }
     },
     "hi": {
@@ -1654,10 +1682,17 @@
         "ticket": "कार्ड {seat}: {ticket}",
         "title": "Tombola",
         "winner": "{name} जीते",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "ticket_prev": "पिछले टिकट",
-        "ticket_next": "और टिकट"
+        "board_turn": "नंबर निकालने की आपकी बारी",
+        "board_wait": "अगला नंबर {name} निकालेंगे",
+        "ticket_prev": "पिछला टिकट",
+        "ticket_next": "अगला टिकट",
+        "goal": "पहली पूरी पंक्ति जीतती है",
+        "last_ball": "नया नंबर: {number}",
+        "draw_count": "निकले नंबर: {count}/90",
+        "row_progress": "पंक्ति {row}: 5 में से {count} चिह्नित",
+        "shared_win": "साझा जीत",
+        "best_rows": "हर टिकट की सबसे आगे की पंक्ति",
+        "results": "✓ विजेता टिकट"
       }
     },
     "pt": {
@@ -1675,10 +1710,17 @@
         "ticket": "Cartão {seat}: {ticket}",
         "title": "Tombola",
         "winner": "{name} vence",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "ticket_prev": "Cartelas anteriores",
-        "ticket_next": "Mais cartelas"
+        "board_turn": "Sua vez de sortear",
+        "board_wait": "{name} faz o próximo sorteio",
+        "ticket_prev": "Cartela anterior",
+        "ticket_next": "Próxima cartela",
+        "goal": "A primeira linha completa vence",
+        "last_ball": "Último número: {number}",
+        "draw_count": "Números sorteados: {count}/90",
+        "row_progress": "Linha {row}: {count} de 5 marcados",
+        "shared_win": "Vitória compartilhada",
+        "best_rows": "Melhor linha de cada cartela",
+        "results": "✓ Cartelas vencedoras"
       }
     },
     "zh": {
@@ -1696,10 +1738,17 @@
         "ticket": "第 {seat} 张卡：{ticket}",
         "title": "Tombola",
         "winner": "{name} 获胜",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "ticket_prev": "上一组号码卡",
-        "ticket_next": "更多号码卡"
+        "board_turn": "轮到你抽号",
+        "board_wait": "接下来由 {name} 抽号",
+        "ticket_prev": "上一张号码卡",
+        "ticket_next": "下一张号码卡",
+        "goal": "先集齐一行即获胜",
+        "last_ball": "最新号码：{number}",
+        "draw_count": "已抽号码数：{count}/90",
+        "row_progress": "第 {row} 行已标记 {count}/5",
+        "shared_win": "共同获胜",
+        "best_rows": "各卡进度最快的一行",
+        "results": "✓ 获胜号码卡"
       }
     }
   },
@@ -1707,8 +1756,9 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 599
+      "width": 384,
+      "height": 486,
+      "camera_controls": true
     },
     "boards": [
       {
@@ -1716,8 +1766,8 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 599,
+        "width": 384,
+        "height": 486,
         "color": "#304743",
         "line_color": "#514960"
       }
@@ -1725,43 +1775,67 @@
     "piece_types": {
       "ticket": {
         "shape": "rect",
-        "width": 277,
-        "height": 181,
-        "color": "#d4c8a7",
-        "font_size": 163,
-        "text_color": "#b8bc9f"
+        "width": 352,
+        "height": 174,
+        "color": "#eee1c4",
+        "font_size": 208,
+        "text_color": "#231f27"
       },
       "winning_ticket": {
         "shape": "rect",
-        "width": 277,
-        "height": 181,
+        "width": 352,
+        "height": 174,
         "color": "#f6dda7",
-        "font_size": 163,
-        "text_color": "#7c5943"
+        "font_size": 208,
+        "text_color": "#231f27"
       },
       "ball": {
         "shape": "circle",
-        "width": 70,
-        "height": 70,
-        "color": "#eed397",
-        "font_size": 29,
-        "text_color": "#555741"
+        "width": 58,
+        "height": 58,
+        "color": "#f3d698",
+        "font_size": 28,
+        "text_color": "#28322e"
       },
       "number": {
         "shape": "rect",
         "width": 40,
         "height": 40,
-        "color": "#f0e3c8",
-        "font_size": 17,
-        "text_color": "#9b9d82"
+        "color": "#faf3e4",
+        "font_size": 22,
+        "text_color": "#293d39"
       },
       "hit": {
         "shape": "circle",
         "width": 40,
         "height": 40,
-        "color": "#93be9d",
+        "color": "#27584b",
+        "font_size": 22,
+        "text_color": "#ffffff"
+      },
+      "latest": {
+        "shape": "circle",
+        "width": 40,
+        "height": 40,
+        "color": "#e5aa50",
+        "font_size": 22,
+        "text_color": "#262d29"
+      },
+      "row_progress": {
+        "shape": "rect",
+        "width": 60,
+        "height": 34,
+        "color": "#fff8e9",
         "font_size": 18,
-        "text_color": "#456356"
+        "text_color": "#293d39"
+      },
+      "row_complete": {
+        "shape": "rect",
+        "width": 60,
+        "height": 34,
+        "color": "#27584b",
+        "font_size": 18,
+        "text_color": "#ffffff"
       }
     },
     "strings": {
@@ -1771,12 +1845,19 @@
       "draw": "Draw number",
       "drawn": "Drawn: {drawn}",
       "ticket": "Ticket {seat}: {ticket}",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "ticket_prev": "Previous tickets",
-      "ticket_next": "More tickets"
+      "board_turn": "Your turn to draw",
+      "board_wait": "{name} draws next",
+      "ticket_prev": "Previous ticket",
+      "ticket_next": "Next ticket",
+      "goal": "First full row wins",
+      "last_ball": "Latest number: {number}",
+      "draw_count": "Numbers drawn: {count}/90",
+      "row_progress": "Row {row}: {count} of 5 marked",
+      "shared_win": "Shared win",
+      "best_rows": "Best row on each ticket",
+      "results": "✓ Winning tickets"
     },
-    "ui_code": "const WORDS = {\"title\": \"Tombola\", \"winner\": \"Winner: {name}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"draw\": \"Draw number\", \"drawn\": \"Drawn: {drawn}\", \"ticket\": \"Ticket {seat}: {ticket}\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"ticket_prev\": \"Previous tickets\", \"ticket_next\": \"More tickets\"};\n\nconst TICKETS_PER_PAGE = 4;\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const cards = view.cards || [];\n    const draws = view.drawn || [];\n    const last = draws[draws.length - 1];\n    const winners = view.winners || [];\n    const maxPage = Math.max(0, Math.ceil(cards.length / TICKETS_PER_PAGE) - 1);\n    let page = previous?.seat === seat ? previous.page : Math.floor((seat || 0) / TICKETS_PER_PAGE);\n    page = Math.max(0, Math.min(maxPage, page + Number(event === 'next') - Number(event === 'previous')));\n    const scene = {pieces: [], labels: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f7e9d1') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, x, y, text) => scene.pieces.push({id, type, board: 'table', position: {x,y},\n      ...(text === undefined ? {} : {text})});\n    const control = (id, key) => scene.controls.push({id, kind: 'button', label: text(key)});\n    const name = i => state.players?.[i]?.name;\n    label('title', text('title'), 24, 14, 31);\n    if (winners.length) label('status', text('winner', {name: winners.map(name).join(' · ')}), 25, 55, 21);\n    else if (active) label('status', text('board_turn'), 25, 55, 21);\n    else if (turn !== undefined) label('status', text('board_wait', {name: name(turn)}), 25, 55, 21);\n    if (last !== undefined) {\n      piece('last_draw', 'ball', 67, 129, String(last));\n      label('recent', text('drawn', {drawn: draws.slice(-9).join(' · ')}), 119, 117, 20, '#edcf94');\n    }\n    for (const [slot, ticket] of cards.slice(page * TICKETS_PER_PAGE, (page + 1) * TICKETS_PER_PAGE).entries()) {\n      const i = page * TICKETS_PER_PAGE + slot;\n      const x = 159 + slot % 2 * 300;\n      const y = 278 + Math.floor(slot / 2) * 212;\n      piece('ticket_' + i, winners.includes(i) ? 'winning_ticket' : 'ticket', x, y);\n      label('player_' + i, name(i), x - 120, y - 85, 18, winners.includes(i) ? '#6a432c' : '#293d39');\n      for (const [r,row] of ticket.entries()) {\n        for (const [c, value] of row.entries()) {\n          piece(`number_${i}_${r}_${c}`, draws.includes(value) ? 'hit' : 'number',\n            x + (c - 2) * 47, y - 32 + r * 49, String(value));\n        }\n      }\n    }\n    if (active) control('draw', 'draw');\n    if (page > 0) control('previous', 'ticket_prev');\n    if (page < maxPage) control('next', 'ticket_next');\n    return {scene, local_state: {page, seat}, ...(active && event === 'draw' ? {make_move: {draw: true}} : {})};\n  }\n};\n"
+    "ui_code": "const WORDS = {\"title\": \"Tombola\", \"winner\": \"Winner: {name}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"draw\": \"Draw number\", \"drawn\": \"Drawn: {drawn}\", \"ticket\": \"Ticket {seat}: {ticket}\", \"board_turn\": \"Your turn to draw\", \"board_wait\": \"{name} draws next\", \"ticket_prev\": \"Previous ticket\", \"ticket_next\": \"Next ticket\", \"goal\": \"First full row wins\", \"last_ball\": \"Latest number: {number}\", \"draw_count\": \"Numbers drawn: {count}/90\", \"row_progress\": \"Row {row}: {count} of 5 marked\", \"shared_win\": \"Shared win\", \"best_rows\": \"Best row on each ticket\", \"results\": \"✓ Winning tickets\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && seat != null && seat === turn;\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const cards = view.cards || [];\n    const draws = view.drawn || [];\n    const last = draws[draws.length - 1];\n    const marked = new Set(draws);\n    const winners = view.winners || [];\n    const viewer = state.my_player_index ?? seat ?? turn ?? 0;\n    let ticketSeat = winners[0] ?? (active && previous?.viewer === viewer ? previous.ticketSeat : viewer);\n    if (active && cards.length) {\n      if (event === 'next') ticketSeat = (ticketSeat + 1) % cards.length;\n      if (event === 'previous') ticketSeat = (ticketSeat + cards.length - 1) % cards.length;\n    }\n    const scene = {pieces: [], labels: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f9f0dc') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, x, y, value, aria) => scene.pieces.push({\n      id, type, board: 'table', position: {x, y},\n      ...(value === undefined ? {} : {text: String(value)}),\n      ...(aria ? {aria_label: aria} : {}),\n    });\n    const control = (id, key) => scene.controls.push({id, kind: 'button', label: text(key)});\n    const name = (i, limit) => {\n      const full = state.players?.[i]?.name || String(i + 1);\n      const chars = Array.from(full);\n      return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : full;\n    };\n\n    if (winners.length > 1) label('status', text('shared_win'), 16, 15, 24);\n    else if (winners.length) label('status', text('winner', {name: name(winners[0], 10)}), 16, 15, 22);\n    else if (active) label('status', text('board_turn'), 16, 15, 24);\n    else if (turn != null && state.status === 'ongoing') {\n      label('status', text('board_wait', {name: name(turn, 8)}), 16, 15, 19);\n    }\n    label('goal', text('goal'), 16, 48, 17);\n    piece('last_draw', 'ball', 48, 115, last ?? '—', last === undefined ? undefined : text('last_ball', {number: last}));\n    label('draw_count', text('draw_count', {count: draws.length}), 92, 89, 16, '#f3d698');\n    label('recent', text('drawn', {drawn: draws.slice(-5).join(' · ') || '—'}), 92, 114, 17);\n\n    const ticket = cards[ticketSeat];\n    if (ticket) {\n      const winningTicket = winners.includes(ticketSeat);\n      piece('ticket', winningTicket ? 'winning_ticket' : 'ticket', 192, 241);\n      label('ticket_name', text('ticket', {seat: ticketSeat + 1, ticket: name(ticketSeat, 12)}),\n        26, 161, 19, '#192f2b');\n      for (const [r, row] of ticket.entries()) {\n        const count = row.filter(number => marked.has(number)).length;\n        const sorted = [...row].sort((a, b) => a - b);\n        for (const [c, number] of sorted.entries()) {\n          const type = number === last ? 'latest' : marked.has(number) ? 'hit' : 'number';\n          piece(`number_${ticketSeat}_${r}_${number}`, type, 48 + c * 56, 205 + r * 45, number);\n        }\n        piece('row_' + r, count === row.length ? 'row_complete' : 'row_progress',\n          330, 205 + r * 45, count + '/5', text('row_progress', {row: r + 1, count}));\n      }\n    }\n\n    if (cards.length) label('overview', text(winners.length ? 'results' : 'best_rows'), 16, 334, 17);\n    for (const [i, card] of cards.entries()) {\n      const best = Math.max(...card.map(row => row.filter(number => marked.has(number)).length));\n      const x = 16 + (i % 2) * 184;\n      const y = 361 + Math.floor(i / 2) * 26;\n      const lead = winners.includes(i) ? '✓' : i === turn ? '›' : ' ';\n      label('seat_' + i, `${lead} ${i + 1} · ${name(i, 7)}`, x, y, 15,\n        winners.includes(i) ? '#f3d698' : '#f9f0dc');\n      label('best_' + i, best + '/5', x + 144, y, 15, '#f3d698');\n    }\n\n    if (active) {\n      control('draw', 'draw');\n      if (cards.length > 2) control('previous', 'ticket_prev');\n      if (cards.length > 1) control('next', 'ticket_next');\n    }\n    return {scene, local_state: {ticketSeat, viewer}, ...(active && event === 'draw' ? {make_move: {draw: true}} : {})};\n  }\n};\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-tombola"
 }

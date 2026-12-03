@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Tombola v2
+
+Export [pinned v1][tombola-v1] as `ui.js`, `presentation.json` without
+`ui_code`, and `translations.json` without synthesized English. Use sorted,
+two-space UTF-8 JSON and one trailing newline per file. Apply
+[tombola-v1.patch](tombola-v1.patch) with `patch -p1`. Rebuild the
+[authored package](../declarative/tombola.json) with
+`python3 tools/build_archived_party_games.py tombola`.
+
+BuildPlay plays a single cinquina race for 2–10 seats, with one ticket each,
+rotating draws from 1–90, automatic marks, and a shared win for tickets
+completed on the same draw. [Treccani][tombola-treccani] and the
+[Ritorno al Futuro Italia rules][tombola-raf] describe cinquina as a row of
+five within the traditional set of prizes. The board now shows the next
+drawer, latest ball, row counts and every ticket's best row. The final scene
+opens a winning ticket and identifies every winner in the overview.
+
+[tombola-v1]: https://buildplay.fun/games/822793d5-1d94-4721-b170-ba31da15fc00/versions/1
+[tombola-treccani]: https://www.treccani.it/enciclopedia/tombola/
+[tombola-raf]: https://www.ritornoalfuturo.it/tombola/condizioni-di-partecipazione/
+
 ### Orapa Mine v2
 
 Export [pinned v1][orapa-v1] as `ui.js`, `presentation.json` without
