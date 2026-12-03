@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Ludus Latrunculorum v8 (`e823fd3f-35e9-42f4-b758-4c6c88db4ecd`), export
+the authoring package pinned at v7. Write the server code, UI code, rules and
+UI instructions to `server.js`, `ui.js`, `rules.txt` and `ui_instructions.txt`.
+Serialize the UI boards, piece types, strings and viewport, the approved examples
+and schemas (`unit_tests.json`), the seven authored translations and the
+`all_state_public` flag as sorted two-space UTF-8 JSON. End each file with a
+newline, apply `latrunculi-v7.patch` with `patch -p1`, and restore those fields.
+
+The compact board shows the active side, both soldier counts, legal slides,
+the selected destination, the last move and captured squares. It explains why
+the game ended and shows the final result. A forfeit clears the active turn and
+reports the winner. BuildPlay uses the Museum Quintana setup and capture rules
+with a 12-move limit without a capture. The side with more soldiers at that
+limit wins, and equal counts draw. Public pass-and-play starts directly on the
+board.
+[Published v7](https://buildplay.fun/games/e823fd3f-35e9-42f4-b758-4c6c88db4ecd/versions/7)
+· [Ludii's Museum Quintana ruleset](https://ludii.games/variantDetails.php?keyword=Ludus+Latrunculorum&variant=536)
+· [Locus Ludi's Seneca and Piso reconstructions](https://locusludi.ch/wp-content/uploads/2022/08/LUDUS-LATRUNCULORUM_rules_GB.pdf)
+
 For Mehen v13, apply `mehen-v12.patch` to the authoring package pinned at
 v12 (`da9757af-4ab4-4e8e-88ae-eb06f1cec5b5`). Extract the server and UI code
 and UI instructions as `server.js`, `ui.js` and `ui_instructions.txt`.
