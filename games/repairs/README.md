@@ -1298,3 +1298,18 @@ The server reports a win, loss or draw at hand ten. BuildPlay uses a fresh
 52-card deck per hand and counts equal ranks as tied hands.
 [Published BuildPlay variant](https://buildplay.fun/games/31cf7a90-88fd-4ace-94f5-099337eea572/versions/4)
 · [New York State Gaming Commission Casino War rules](https://gaming.ny.gov/subchapter-b-casino-gaming-parts-5300-5330#page=352)
+
+For Bo Bing v5 (`17611851-ae1f-4420-b479-fda58a057b08`), export the pinned
+v4 authoring package. Extract `ui.js` (the package's `ui_code`) and
+`ui_instructions.txt` as text. Serialize the boards, piece types, strings,
+viewport and seven authored translations as sorted two-space UTF-8 JSON.
+End each file with a newline and apply `bo-bing-v4.patch` with `patch -p1`.
+
+The compact bowl shows six dice in two rows. The scoreboard names the
+active player, and the last roll shows who rolled, the combination and the
+points it added. The final roll and winner stay visible in replay. BuildPlay
+uses the existing two-player race to 30 with one six-dice roll per turn
+and a fixed scoring table headed by four 4s and two 1s.
+[Published BuildPlay variant](https://buildplay.fun/games/17611851-ae1f-4420-b479-fda58a057b08/versions/4) ·
+[Licheng District traditional rules](https://www.qzlc.gov.cn/zwgk/qzbm/wtly/whly/mjms/201401/t20140121_1340869.htm) ·
+[Gold Cup Games scorecard](https://www.goldcup.games/bo-bing-bobng-mooncakes-game-bangyan-poah-ching-goan-pian-poah-tiong-chhiu/)
