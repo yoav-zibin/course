@@ -186,6 +186,23 @@ def build(record, motif):
             ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False) + ";\n"
                     + (HERE / "thread_and_tale_ui.js").read_text(),
         )
+    if key == "crossroads_journal":
+        words = json.loads((HERE / "crossroads_journal_strings.json").read_text())
+        for lang, entry in translations.items():
+            entry["client_strings"] = words[lang]
+        package["images"][0] = original_package["images"][0]
+        package["declarative_ui"].update(
+            viewport={"width": 480, "height": 368},
+            boards=[{"id": "table", "kind": "free", "x": 0, "y": 0, "width": 480, "height": 368,
+                     "color": "#34271f", "line_color": "#34271f"}],
+            piece_types={
+                kind: {"shape": "rect", "width": 106, "height": 49, "color": color}
+                for kind, color in [("tile", "#eddfc3"), ("current", "#ffd587"), ("legal", "#a4e3d3")]
+            },
+            strings=words["en"],
+            ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False, indent=2) + ";\n\n"
+                    + (HERE / "crossroads_journal_ui.js").read_text(),
+        )
     return package
 
 

@@ -1,23 +1,3 @@
-const WORDS = {
-  "entry": "Your text",
-  "server_choose_an_available_action": "Choose an available action.",
-  "player": "Player {n}",
-  "winner": "{name} wins",
-  "draw": "Tie for the highest score",
-  "replay": "Replay",
-  "ended": "Match ended",
-  "your_turn": "Your turn",
-  "turn": "{name}’s turn",
-  "progress": "Entries: {count} / 15",
-  "where": "Group at stop {stop}. Visits: {count}",
-  "stop": "Stop {stop}. Visits: {count}",
-  "last": "{name} wrote at stop {stop}",
-  "start": "The group starts at stop {stop}",
-  "write_entry": "Write an entry, then choose a stop",
-  "one_stop": "1 ahead: stop {stop}",
-  "two_stops": "2 ahead: stop {stop}"
-};
-
 const STOPS = [
   {x:66, y:137}, {x:182, y:137}, {x:298, y:137}, {x:414, y:137},
   {x:414, y:200}, {x:240, y:200}, {x:66, y:200},

@@ -4282,7 +4282,8 @@ as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
 without synthesized English. Use sorted, two-space UTF-8 JSON and one trailing
 newline. Apply [crossroads-journal-v2.patch](crossroads-journal-v2.patch) with
 `patch -p1`. The [maintained package](../declarative/crossroads_journal.json)
-embeds the [reducer](../declarative/crossroads_journal_ui.js).
+embeds the [reducer](../mobile_rewrites/crossroads_journal_ui.js). Rebuild with
+`python3 games/mobile_rewrites/build.py crossroads_journal`.
 
 Crossroads Journal uses a seven-stop loop for 2–4 players. Players write an
 entry and travel one or two stops. A new journal symbol gives two points, or a
