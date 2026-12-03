@@ -19,7 +19,7 @@ LETTER_CHESS = {
     "extinction_chess": (8, 8), "grand_chess": (10, 10), "grid_chess": (8, 8),
     "horde_chess": (8, 8), "king_of_the_hill": (8, 8), "losing_chess": (8, 8),
     "marseillais_chess": (8, 8), "monochromatic_chess": (8, 8),
-    "progressive_chess": (8, 8), "racing_kings": (8, 8),
+    "progressive_chess": (8, 8),
     "circular_chess": (8, 8), "embassy_chess": (10, 8), "hexagonal_chess": (11, 11),
     "kriegspiel": (8, 8), "three_minute_chess": (8, 8), "los_alamos_chess": (6, 6), "omega_chess": (12, 12), "three_check_chess": (8, 8),
 }

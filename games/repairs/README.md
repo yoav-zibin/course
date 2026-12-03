@@ -3,6 +3,29 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Racing Kings v2
+
+Export the [pinned v1 game][racing-kings-v1] as `server.js`, `ui.js`,
+`presentation.json` without the reducer, `translations.json` without the
+synthesized English locale, `rules.txt`, and `ui_instructions.txt`. Take
+`unit_tests.json` from the [v1 authored package][racing-kings-original].
+Use sorted two-space UTF-8 JSON and one final newline in each export.
+Apply [racing_kings-v1.patch](racing_kings-v1.patch) with `patch -p1`.
+The maintained package embeds the [Racing Kings reducer](../declarative/racing_kings_ui.js)
+after its English string table.
+
+BuildPlay uses pawnless armies on opposite back ranks. White races to rank 8
+and Black to rank 1, with a single Black reply to tie after a White finish.
+[Lichess][racing-kings-lichess] uses a shared finish on rank 8 and forbids
+either king from being put in check. The repair enforces that safety rule and
+awards White the win when White finishes and Black has no reply. The board
+marks the finish ranks and legal taps, shows the last move or capture, and
+explains how the race ended.
+
+[racing-kings-v1]: https://buildplay.fun/games/0ecc9d61-0df7-4092-9368-109e36752d73/versions/1
+[racing-kings-original]: https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/racing_kings.json
+[racing-kings-lichess]: https://lichess.org/variant/racingKings
+
 ### Codenames (Four Players) v2
 
 Export `server.js`, `ui.js`, `rules.txt`, `ui_instructions.txt`, and
