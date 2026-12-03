@@ -461,7 +461,7 @@ class NativeSmoke:
         self.events.append({"assertion": "native-match-history-is-readable"})
         self.capture("game-09-replay")
         self.tap("Go to end", scroll=False)
-        self.wait("Finished", scroll=False)
+        self.wait("Player 1 won", scroll=False)
         self.tap("Full screen", scroll=False)
         self.wait("Exit full screen", scroll=False)
         self.tap("Exit full screen", scroll=False)
