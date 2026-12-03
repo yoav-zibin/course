@@ -1705,3 +1705,19 @@ a 20-point minimum to knock, Feuer, and the published rank and suit tiebreaks.
 [Published v1](https://buildplay.fun/games/b16a2e36-123f-4a70-a00e-c7731142e338/versions/1)
 · [TS Spielkarten rules](https://ts-spielkarten.de/wp-content/uploads/2024/07/schwimmen-spielregeln-ts-spielkarten.pdf)
 · [Pagat rules and variants](https://www.pagat.com/commerce/schwimmen.html)
+
+For Onitama v6 (`d7967539-2c46-45fe-a12a-0687bc055681`), export the
+pinned v5 authoring package. Write the UI source and instructions to
+`ui.js` and `ui_instructions.txt`. Serialize the remaining declarative
+UI as `presentation.json` and the seven authored translations as
+`translations.json`, using sorted two-space UTF-8 JSON. End each file with
+a newline, apply `onitama-v5.patch` with `patch -p1`, and restore the fields.
+The presentation is also available in the [authored package](../declarative/onitama.json).
+
+The board names the active side, aligns cards with their move diagrams,
+and supports selecting a card and pawn in either order. It distinguishes
+captures from empty destinations, outlines the last move, and identifies
+whether a win came from capture or reaching the opposing temple. BuildPlay
+uses the base game's five-card deal and exchange with a 500-turn draw limit.
+[Published v5](https://buildplay.fun/games/d7967539-2c46-45fe-a12a-0687bc055681/versions/5)
+· [Arcane Wonders rulebook](https://www.arcanewonders.com/eu/wp-content/uploads/sites/6/2024/06/Onitama-Rulebook.pdf)
