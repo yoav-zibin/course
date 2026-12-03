@@ -5901,3 +5901,22 @@ and shows legal sources, capture squares, the acting seat, last move and
 result. Captured promotions return to their base type, promoted pieces
 cannot promote again, and the Drunk Elephant can step backward diagonally.
 A decisive result takes precedence over the move cap.
+
+### Last Card v2
+
+Export [pinned v1](https://buildplay.fun/games/4d37e30c-ca2d-428a-99b7-54dafac49cb2/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, and `ui_instructions.txt` from `game_ui_rules`. Use sorted
+two-space UTF-8 JSON and final newlines. Apply [last-card-v1.patch](last-card-v1.patch)
+with `patch -p1`. Rebuild the checked-in package from its
+[reducer](../declarative/last_card_ui.js) with
+`python3 tools/build_archived_pile_games.py last_card`.
+
+[Gibsons' rules](https://gibsonsgames.co.uk/en-eu/blogs/news/5-weeks-of-playing-cards-how-to-play-last-card)
+document suit and rank matching, wild aces, and draw penalties that stack by
+rank. [Two Player Cards](https://twoplayercards.com/last-card) documents the
+New Zealand ten as a skip. BuildPlay deals seven cards to two through five
+seats, uses same-rank stacking for 2s and 5s, skips on a 10, and ends after an
+empty hand or 200 turns. The board makes legal card faces directly tappable,
+shows the active seat and draw penalty, guides suit selection, displays
+public last-turn feedback, and identifies why the round ended.

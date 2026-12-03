@@ -27,6 +27,55 @@ TEXT = {
     "pile_table_next": ("More table cards", "Más cartas de la mesa", "Autres cartes de la table", "Weitere Tischkarten", "Mais cartas na mesa", "更多桌面牌", "मेज़ के और पत्ते", "المزيد من أوراق الطاولة"),
 }
 
+LAST_CARD_TEXT = {
+    "last_match": ("Match {rank} or {symbol}", "Iguala {rank} o {symbol}", "Suis {rank} ou {symbol}", "Passend: {rank} oder {symbol}",
+                   "Combine {rank} ou {symbol}", "跟出 {rank} 或 {symbol}", "{rank} या {symbol} मिलाएँ", "طابق {rank} أو {symbol}"),
+    "last_debt": ("Draw penalty: {number}", "Penalización: {number}", "Pénalité : {number}", "Ziehstrafe: {number}",
+                  "Penalidade: {number}", "罚抽 {number} 张", "दंड: {number} पत्ते", "عقوبة السحب: {number}"),
+    "last_stack": ("Stack a {rank} or draw", "Juega un {rank} o roba", "Joue un {rank} ou pioche", "Lege {rank} oder ziehe",
+                   "Jogue um {rank} ou compre", "叠加 {rank} 或摸牌", "{rank} खेलें या पत्ते लें", "العب {rank} أو اسحب"),
+    "last_highlight": ("Tap a highlighted card", "Toca una carta marcada", "Touche une carte marquée", "Markierte Karte antippen",
+                       "Toque numa carta marcada", "点按高亮的牌", "चमकता पत्ता टैप करें", "اضغط على ورقة مميزة"),
+    "last_draw_hint": ("Draw to end your turn", "Roba para pasar el turno", "Pioche pour finir ton tour", "Ziehe, um den Zug zu beenden",
+                       "Compre para encerrar a vez", "摸牌以结束回合", "बारी खत्म करने के लिए पत्ते लें", "اسحب لإنهاء دورك"),
+    "last_choose": ("Choose a suit for {card}", "Elige un palo para {card}", "Choisis la couleur de {card}", "Wähle die Farbe für {card}",
+                    "Escolha o naipe de {card}", "为 {card} 选择花色", "{card} के लिए सूट चुनें", "اختر نوعًا للورقة {card}"),
+    "last_select_ace": ("Select {card} to choose a suit", "Selecciona {card} para elegir palo",
+                        "Sélectionne {card} pour choisir la couleur", "Wähle {card}, um die Farbe festzulegen",
+                        "Selecione {card} para escolher o naipe", "选择 {card} 后指定花色",
+                        "{card} चुनकर सूट तय करें", "اختر {card} لتحديد نوع الورق"),
+    "last_played": ("{name} played {card}", "{name} jugó {card}", "{name} a joué {card}", "{name} spielte {card}",
+                    "{name} jogou {card}", "{name} 打出 {card}", "{name} ने {card} खेला", "لعب {name} الورقة {card}"),
+    "last_changed": ("{name} played {card} · chose {symbol}", "{name} jugó {card} · eligió {symbol}", "{name} a joué {card} · choix {symbol}",
+                     "{name} spielte {card} · wählte {symbol}", "{name} jogou {card} · escolheu {symbol}", "{name} 打出 {card} 并选了 {symbol}",
+                     "{name} ने {card} खेला · {symbol} चुना", "لعب {name} الورقة {card} واختار {symbol}"),
+    "last_skipped": ("{name} played {card} · next seat skips", "{name} jugó {card} · salta un turno",
+                     "{name} a joué {card} · tour suivant sauté", "{name} spielte {card} · ein Sitz setzt aus",
+                     "{name} jogou {card} · pula uma vez", "{name} 打出 {card}，跳过下一位",
+                     "{name} ने {card} खेला · अगली बारी छूटी", "لعب {name} الورقة {card} فتخطى اللاعب التالي"),
+    "last_drew": ("{name} drew {number}", "{name} robó {number}", "{name} a pioché {number}", "{name} zog {number}",
+                  "{name} comprou {number}", "{name} 摸了 {number} 张", "{name} ने {number} पत्ते लिए", "سحب {name} عدد {number} من الأوراق"),
+    "last_stock_empty": ("{name} passed · deck empty", "{name} pasó · mazo vacío", "{name} a passé · pioche vide", "{name} passt · Stapel leer",
+                         "{name} passou · monte vazio", "{name} 跳过，牌堆已空", "{name} ने बारी छोड़ी · गड्डी खाली", "مرّر {name} دوره · الرزمة فارغة"),
+    "last_ended": ("Match ended", "Partida terminada", "Partie terminée", "Partie beendet",
+                   "Partida encerrada", "对局结束", "मैच समाप्त", "انتهت المباراة"),
+    "last_empty_hand": ("Hand emptied", "Mano vacía", "Main vide", "Hand leer",
+                        "Mão vazia", "手牌已出完", "हाथ खाली", "نفدت أوراق اليد"),
+    "last_turn_limit": ("200-turn limit reached", "Límite de 200 turnos", "Limite de 200 tours", "Limit von 200 Zügen erreicht",
+                        "Limite de 200 turnos", "达到 200 回合上限", "200 बारियों की सीमा पूरी", "تم بلوغ حد 200 دور"),
+}
+
+LAST_CARD_INSTRUCTIONS = (
+    "Tap a highlighted card to play it. Tap an ace, then choose a suit. When facing a draw penalty, stack the same rank or draw to end your turn. Use More cards to browse a large hand.",
+    "Toca una carta marcada para jugarla. Toca un as y elige un palo. Ante una penalización, juega una carta del mismo valor o roba para terminar tu turno. Usa Más cartas para recorrer una mano grande.",
+    "Touche une carte marquée pour la jouer. Touche un as puis choisis une couleur. En cas de pénalité, joue une carte de même rang ou pioche pour finir ton tour. Utilise Plus de cartes pour parcourir une grande main.",
+    "Tippe auf eine markierte Karte, um sie zu spielen. Tippe auf ein Ass und wähle eine Farbe. Lege bei einer Ziehstrafe eine Karte gleichen Rangs oder ziehe und beende den Zug. Mit Mehr Karten blätterst du durch eine große Hand.",
+    "Toque numa carta marcada para a jogar. Toque num ás e escolha um naipe. Perante uma penalidade, jogue uma carta do mesmo valor ou compre para encerrar a vez. Use Mais cartas para percorrer uma mão grande.",
+    "点按高亮的牌即可打出。点按 A 后选择花色。遇到罚抽时，叠加相同点数的牌，或摸牌并结束回合。手牌较多时，用「更多牌」翻页。",
+    "चमकता पत्ता टैप करके खेलें। इक्का टैप करके सूट चुनें। दंड होने पर उसी रैंक का पत्ता खेलें या पत्ते लेकर बारी खत्म करें। बड़े हाथ में बाकी पत्ते देखने के लिए और पत्ते चुनें।",
+    "اضغط على ورقة مميزة للعبها. اضغط على الآس ثم اختر نوع الورق. عند وجود عقوبة، العب ورقة من الرتبة نفسها أو اسحب لإنهاء دورك. استخدم «أوراق أخرى» لتصفح يد كبيرة.",
+)
+
 
 def capture_helpers(code, kind):
     # Keep the pure selection rules identical to the server without bringing
@@ -53,6 +102,9 @@ def rebuild(kind, package, source):
     english = package["declarative_ui"]["strings"]
     if kind == "tablanette":
         package["declarative_ui"]["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source
+        return
+    if kind == "last_card":
+        rebuild_last_card(package, source)
         return
     for i, locale in enumerate(LOCALES):
         strings = english if locale == "en" else package["translations"][locale]["client_strings"]
@@ -88,6 +140,26 @@ def rebuild(kind, package, source):
     }
 
 
+def rebuild_last_card(package, source):
+    ui = package["declarative_ui"]
+    ui["viewport"] = {"width": 416, "height": 443, "camera_controls": True}
+    ui["boards"][0].update(width=416, height=443)
+    ui["boards"][1].update(x=12, y=111, width=392, height=144)
+    for face in ("red", "dark"):
+        ui["piece_types"][face].update(width=82, height=58, font_size=26)
+    ui["piece_types"]["highlight"].update(width=90, height=66)
+    ui["piece_types"]["selected"] = {"shape": "rect", "width": 90, "height": 66, "color": "#95e8d4"}
+    for index, locale in enumerate(LOCALES):
+        strings = ui["strings"] if locale == "en" else package["translations"][locale]["client_strings"]
+        for key in ("pile_table", "pile_table_prev", "pile_table_next"):
+            strings.pop(key, None)
+        strings.update({key: translations[index] for key, translations in LAST_CARD_TEXT.items()})
+        if locale != "en":
+            package["translations"][locale]["game_ui_rules"] = LAST_CARD_INSTRUCTIONS[index]
+    package["ui_instructions"] = LAST_CARD_INSTRUCTIONS[0]
+    ui["ui_code"] = f"const WORDS = {json.dumps(ui['strings'], ensure_ascii=False)};\n\n" + source
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=list(GAMES))
@@ -97,8 +169,8 @@ def main():
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        if kind == "tablanette":
-            renderer = "tablanette_ui.js"
+        if kind in {"last_card", "tablanette"}:
+            renderer = f"{kind}_ui.js"
         else:
             renderer = "archived_capture_ui.js" if kind in PARTITION_GAMES else "archived_pile_ui.js"
         rebuild(kind, package, (PACKAGES / renderer).read_text(encoding="utf-8"))
