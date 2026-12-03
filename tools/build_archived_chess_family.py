@@ -62,14 +62,6 @@ ARROW_LABEL = ("Shoot at {square}", "Disparar a {square}", "Tirer sur {square}",
 ARROW_PROMPT = ("Choose the arrow’s target", "Elige el blanco de la flecha", "Choisissez la cible de la flèche",
                 "Wähle das Ziel des Pfeils", "Escolha o alvo da flecha", "选择射箭目标",
                 "तीर का निशाना चुनें", "اختر هدف السهم")
-SEIRAWAN_TEXT = {
-    "chess_elephant": ("Elephant", "Elefante", "Éléphant", "Elefant", "Elefante", "象", "हाथी", "فيل"),
-    "chess_hawk": ("Hawk", "Halcón", "Faucon", "Falke", "Falcão", "鹰", "बाज़", "صقر"),
-    "chess_gate": ("Deploy {piece}", "Desplegar {piece}", "Déployer {piece}", "{piece} einsetzen",
-                   "Posicionar {piece}", "部署{piece}", "{piece} उतारें", "انشر {piece}"),
-    "chess_reserves": ("Reserves · {pieces}", "Reserva · {pieces}", "Réserve · {pieces}", "Reserve · {pieces}",
-                       "Reserva · {pieces}", "后备 · {pieces}", "आरक्षित मोहरे · {pieces}", "الاحتياط · {pieces}"),
-}
 AGON_TEXT = {
     "enter_guard": ("Return a guard", "Volver con un guardia", "Rentrer un garde", "Wache einsetzen",
                     "Voltar com um guarda", "放回卫兵", "रक्षक वापस रखें", "أعد حارسًا"),
@@ -207,7 +199,7 @@ KRIEGSPIEL_TEXT = {
 
 
 def rebuild(kind, package, source, assets):
-    if kind in {"khet", "kharbaga"}:
+    if kind in {"khet", "kharbaga", "seirawan_chess"}:
         spec = package["declarative_ui"]
         reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
@@ -233,7 +225,7 @@ def rebuild(kind, package, source, assets):
         tables[0]["y"] = 118
     if kind == "alice_chess":
         tables.append({"x": 25, "y": 95 + rows * unit + 57})
-    height = tables[-1]["y"] + board_height + (80 if kind in {"seirawan_chess", "focus", "yote", "agon", "kamisado", "bagh_bandi", "fox_and_geese", "fox_and_geese_orthogonal", "bizingo", "khet"} else 56)
+    height = tables[-1]["y"] + board_height + (80 if kind in {"focus", "yote", "agon", "kamisado", "bagh_bandi", "fox_and_geese", "fox_and_geese_orthogonal", "bizingo", "khet"} else 56)
     colors = ("#e1be91", "#73515b") if mode == "draughts" else ("#dbc6a4", "#526c6b")
     if mode == "ploy":
         colors = ("#d8c8a1", "#7d826a")
@@ -335,8 +327,6 @@ def rebuild(kind, package, source, assets):
             strings.update({key: words[i] for key, words in PLACEMENT_TEXT.items()})
         if mode == "phalanx":
             strings["phalanx_size"] = PHALANX_SIZE[i]
-        if kind == "seirawan_chess":
-            strings.update({key: words[i] for key, words in SEIRAWAN_TEXT.items()})
         if loc == "en":
             source_strings = strings
         else:
@@ -384,8 +374,6 @@ def rebuild(kind, package, source, assets):
                                                          package["server_code"], re.MULTILINE | re.DOTALL)[1])
     if mode in {"focus", "yote", "agon"}:
         settings["placement"] = True
-    if kind == "seirawan_chess":
-        settings["reserves"] = True
     if geometry:
         settings["geometry"] = geometry
         shape = "circle" if geometry == "ring" else "hex"

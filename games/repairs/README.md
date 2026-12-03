@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Seirawan chess v2
+
+Export [pinned v1][seirawan-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `rules.txt`, `ui_instructions.txt`,
+and `translations.json` without English. Take `unit_tests.json` from the
+[original authored package][seirawan-original]. Write sorted two-space UTF-8
+JSON and end each file with a newline. Apply
+[seirawan-chess-v1.patch](seirawan-chess-v1.patch) with `patch -p1`. Rebuild the
+[authored package](../declarative/seirawan_chess.json) from the
+[reducer](../declarative/seirawan_chess_ui.js) with
+`python3 tools/build_archived_chess_family.py seirawan_chess`.
+
+The board marks legal moves, reserve choices, check, and the last move.
+Players can promote to a Hawk or Elephant, and a reserve placement requires
+an independently legal move. Repetition accounts for available reserve moves
+and legal en passant captures. BuildPlay retains ordinary castling without
+reserve placement and its 70-half-move draw limit.
+
+[seirawan-v1]: https://buildplay.fun/games/774b3d6d-f1cc-4192-86d9-0a41be80cf7e/versions/1
+[seirawan-original]: https://github.com/yoav-zibin/course/blob/108b126/games/declarative/seirawan_chess.json
+
 ### Machi Koro v11
 
 Export [pinned v10][machi-koro-v10-market] as `ui.js`, `strings.json`, and
