@@ -5691,3 +5691,21 @@ allows picture cards from seven upward, clears on four matching cards including
 twos, and draws at 200 turns. The repair accepts any legal set of matching
 cards, keeps large hands within the board, and shows the active seat, pile and
 stock sizes, previous action, and result.
+
+### Kriegspiel v2
+
+Export [pinned v1](https://buildplay.fun/games/ed77f01c-c3c1-4c59-806f-0e7e2171cb37/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui-instructions.txt`
+from `game_ui_rules`. Use LF endings, sorted two-space UTF-8 JSON, and final
+newlines. Apply [kriegspiel-v1.patch](kriegspiel-v1.patch) with `patch -p1`
+and retain the other import fields. Regenerate the reducer with
+`python3 tools/build_archived_chess_family.py kriegspiel`.
+
+The [ICGA rules for Wild 16](https://www.game-ai-forum.org/icga-tournaments/event_info.php?id=20)
+and [FIDE Laws of Chess](https://handbook.fide.com/chapter/e012023) provide the
+reference for private retries and chess movement. BuildPlay uses its own
+referee announcements and a 300-half-move cap. The repair centers the tap
+targets, shows source and attempt markers, keeps check visible after a refusal,
+orients the board to the viewer, and removes every promotion choice for a
+refused route.
