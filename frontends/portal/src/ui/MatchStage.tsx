@@ -19,6 +19,8 @@ import type {MatchHistoryController} from './matchHistory';
 import {matchGameName,matchHandoffNotice} from './match-game';
 import {PreviousOpponents} from './PreviousOpponents';
 
+const THREE_MINUTE_CHESS_ID='a2e9e477-2404-4ec1-afe0-f24940d87f61';
+
 function TurnClock({deadline,serverTime}:{deadline?:string|null;serverTime?:string|null}) {
   const [clock,setClock]=useState('');
   useEffect(()=>{
@@ -45,6 +47,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
   const checkers=match.game_id===CHECKERS_GAME_ID;
   const checkersDrag=checkers&&game?.declarative_ui?.ui_code?.includes("checkers-drop-");
   const chessDrag=match.game_id===CHESS_GAME_ID&&game?.declarative_ui?.ui_code?.includes("chess-drop-");
+  const blitzChessDrag=match.game_id===THREE_MINUTE_CHESS_ID&&match.game_version>=2;
   const boardPresentation=backgammon?backgammonMatchPresentation:matchBoardPresentation(match.game_id,fillBoard);
   const hasInstructions=Boolean(game&&(game.tutorial_text||game.game_logic_rules||game.game_ui_rules));
   const sharingScope=JSON.stringify([p.baseUrl,p.account?.id,match.id]),currentSharingScope=useRef(sharingScope);currentSharingScope.current=sharingScope;
@@ -152,7 +155,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
         <Button onPress={p.actions.dismissLocalTurnFeedback}>{copyText("Pass the device")}</Button>
       </Card>
       :match.awaitingHandoff?<Card style={{alignItems:'center',padding:40}}><Title small>{copyText("Pass the device")}</Title>{handoffNotice&&<Copy>{handoffNotice}</Copy>}<Copy muted>{copyText("The next player’s board stays hidden until they are ready.")}</Copy><Button onPress={()=>run(()=>p.actions.revealLocal())}>{copyText("I’m ready")}</Button></Card>
-      :game?.declarative_ui&&message?<View testID="game-stage" style={[{backgroundColor:colors.surface,width:'100%',minWidth:0},fittedBoard&&{flex:1,minHeight:0}]} onLayout={event=>{if(fittedBoard)setFrameHeight(event.nativeEvent.layout.height);}}><GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} showDestinationsAfterSelection={backgammon||chessDrag||checkersDrag} publicView={game.all_state_public===true} omitPieceId={backgammon&&hasInstructions?'help':undefined} boardPresentation={boardPresentation} frameHeight={fittedBoard?frameHeight:undefined} fillFrame={fillBoard&&backgammon} presentationHistory={p.actions.presentationHistory()} contextKey={`${p.account?.id||'visitor'}:${match.id}:${game.version}`} onMove={submit} onAnimationStateChange={history.onAnimationStateChange} onScene={history.onScene} onError={error=>{history.stopPlayback();setRendererError(error.message);reportClientIssue('game_error',error);}}/></View>
+      :game?.declarative_ui&&message?<View testID="game-stage" style={[{backgroundColor:colors.surface,width:'100%',minWidth:0},fittedBoard&&{flex:1,minHeight:0}]} onLayout={event=>{if(fittedBoard)setFrameHeight(event.nativeEvent.layout.height);}}><GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} showDestinationsAfterSelection={backgammon||chessDrag||checkersDrag||blitzChessDrag} publicView={game.all_state_public===true} omitPieceId={backgammon&&hasInstructions?'help':undefined} boardPresentation={boardPresentation} frameHeight={fittedBoard?frameHeight:undefined} fillFrame={fillBoard&&backgammon} presentationHistory={p.actions.presentationHistory()} contextKey={`${p.account?.id||'visitor'}:${match.id}:${game.version}`} onMove={submit} onAnimationStateChange={history.onAnimationStateChange} onScene={history.onScene} onError={error=>{history.stopPlayback();setRendererError(error.message);reportClientIssue('game_error',error);}}/></View>
       :<Empty>{copyText("Loading the match’s saved game version…")}</Empty>}
     {rendererError&&<Notice error>{rendererError}</Notice>}
     {history.error&&history.error!==p.error&&<Notice error>{history.error}</Notice>}
