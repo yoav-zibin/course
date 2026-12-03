@@ -463,11 +463,10 @@ test('bundled public-state game is playable offline without handoffs, persists, 
   await page.reload();await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'I’m ready'})).toHaveCount(0);
   for(const cell of [4,2,5,3]){await page.getByRole('button',{name:`Cell ${cell}`,exact:true}).click();await expect(page.getByRole('button',{name:'Cell '+cell,exact:true})).toHaveCount(0);}
-  await expect(page.getByTestId('match-outcome')).toHaveText('Player 1 won');
   await ensureMatchMenuOpen(page);
   await expect(page.getByTestId('match-outcome')).toHaveText('Player 1 won');
   await ensureMatchMenuClosed(page);await page.getByRole('button',{name:'Previous move',exact:true}).click();await expect(page.getByTestId('history-status')).toHaveText('Move 4 of 5');
-  await page.getByRole('button',{name:'Play history',exact:true}).click();await expect(page.getByTestId('match-outcome')).toHaveText('Player 1 won');await expect(page.getByTestId('history-status')).toHaveCount(0);await expect(page.getByRole('button',{name:'Play history',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Play history',exact:true}).click();await expect(page.getByTestId('history-status')).toHaveCount(0);await ensureMatchMenuOpen(page);await expect(page.getByTestId('match-outcome')).toHaveText('Player 1 won');await ensureMatchMenuClosed(page);await expect(page.getByRole('button',{name:'Play history',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Go to end',exact:true})).toBeDisabled();
   await context.setOffline(false);
   await page.goto('/portal#local');

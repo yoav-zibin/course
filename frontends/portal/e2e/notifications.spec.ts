@@ -116,7 +116,8 @@ test('a free rematch starts with both players and the opponent can open it from 
   await loginAs(requester,alice);await requester.goto(`/portal#match=${match.id}`);
   const created=requester.waitForResponse(response=>response.request().method()==='POST'&&
     new URL(response.url()).pathname===`/matches/${match.id}/rematch`);
-  await requester.getByTestId('finished-match-actions').getByRole('button',{name:'Play again',exact:true}).click();
+  await requester.getByTestId('match-menu-button').click();
+  await requester.getByRole('dialog',{name:'Match menu',exact:true}).getByRole('button',{name:'Play again',exact:true}).click();
   const rematch=await created;expect(rematch.ok()).toBeTruthy();const next=await rematch.json();
   expect(next.status).toBe('ongoing');
   expect(next.players.map((player:any)=>player.user_id)).toEqual([alice.id,bob.id]);
