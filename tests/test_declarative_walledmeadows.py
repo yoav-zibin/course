@@ -272,7 +272,7 @@ def test_waiting_players_get_no_actions_and_see_who_they_are():
 
 def test_a_large_map_shows_a_window_with_arrows():
     game = logic()
-    row = [(G, 1, x, 0) for x in range(1, 20)]   # a long city band to the east
+    row = [(G, 0, x, 0) for x in range(1, 20)]   # a long city band to the east
     state = board([(D, 1, 0, 0)] + row, current=B)
     view = game.call('viewFor', state, 'p0', ctx=ctx(), seed=1)
     first = reduce(message(view, 0))
