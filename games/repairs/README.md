@@ -1900,3 +1900,26 @@ exact finishes, treasures and the 150-action cap.
 · [Florentine Codex, book 8, folio 18v](https://florentinecodex.getty.edu/book/8/folio/18v)
 · [The Ringling Museum’s Patolli account](https://emuseum.ringling.org/objects/details.detail.detailactions.detailviewreportscontroller%3Ageneratereport/2/Objects/3514842?sid=wE4s5ORrKoiqJ4al&t%3Aac=24926#page=1)
 · [Ancient Games’ playable reconstruction](https://ancient.games/pages/patolli)
+
+For Pallanguzhi v7 (`d50b020c-1e2d-4fb9-a734-775e4248df43`), export the
+pinned v6 authoring package. Write the server and UI code and the UI
+instructions to `server.js`, `ui.js` and `ui_instructions.txt`. Serialize
+the rest of the declarative UI as `presentation.json`, the approved examples
+and schemas as `unit_tests.json`, and the seven authored translations as
+`translations.json`. Use sorted two-space UTF-8 JSON and one trailing
+newline per file. Apply `pallanguzhi-v6.patch` with `patch -p1` and restore
+the fields.
+
+The compact board labels each row and its captured count, marks the
+counterclockwise route and legal pits, and offers a cancellable sow
+confirmation with the shell count. The last sow marks the start, landing and
+captures, and the final scene explains the outcome. Either player wins
+when their captured count reaches 43 at the end of a turn, including when
+the waiting player gets there through pasu. The rules report results with
+a zero-token pot. BuildPlay keeps seven pits per side, six shells per pit,
+relay sowing, capture beyond a gap, immediate four-shell pasu for the
+pit owner and one round with its 300-turn limit.
+[Published v6](https://buildplay.fun/games/d50b020c-1e2d-4fb9-a734-775e4248df43/versions/6)
+· [Funskool relay rules](https://www.funskoolindia.com/wp-content/uploads/2024/09/Mancala-Instructions.pdf#page=2)
+· [Centre for Contemporary Folklore](https://centreforcontemporaryfolklore.org/2025/05/02/traditional-games-of-tamil-nadu/)
+· [Pallanguzhi rule guide](https://www.pallanguzhi.com/how-to-play-pallanguzhi)
