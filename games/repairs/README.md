@@ -5401,3 +5401,21 @@ Export `declarative_ui.ui_code` from
 as `ui.js` and apply [monochromatic-chess-v2.patch](monochromatic-chess-v2.patch)
 with `patch -p1`. The artwork and markers are passive so the renderer offers
 only the legal square targets and promotion controls as board actions.
+
+### Careers v2
+
+Export [pinned v1](https://buildplay.fun/games/00e00ae5-39bc-409b-a234-f80ddc373f6b/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt`, and
+`ui-instructions.txt`. Take `unit-tests.json` and `description.txt` from the
+[original package](https://github.com/yoav-zibin/course/blob/108b126/games/declarative/careers.json).
+Write sorted two-space UTF-8 JSON with unescaped Unicode and a final newline.
+Apply [careers-v1.patch](careers-v1.patch) with `patch -p1`. Rebuild the
+[authored presentation](../declarative/careers_ui.js) with
+`python3 tools/build_archived_path_games.py careers`.
+
+[Parker Brothers' rules](https://www.hasbro.com/common/instruct/Careers%281956%29.PDF#page=2)
+describe private success formulas and career paths. BuildPlay's published
+variant uses public seat multipliers, a 20-space loop, one die, and a
+240-point target. The repair corrects the catalog description, labels the
+rewards and scoring, and retains the roll and landing for feedback and replay.

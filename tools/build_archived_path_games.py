@@ -18,8 +18,35 @@ TEXT = {
 }
 
 
+def rebuild_careers(package):
+    strings = package["declarative_ui"]["strings"]
+    reducer = (PACKAGES / "careers_ui.js").read_text(encoding="utf-8")
+    width, height = 480, 588
+    reward_colors = {"fame": "#ffdc91", "hearts": "#ffbfb2", "money": "#abe1bd", "mixed": "#e0d7c5"}
+    types = {
+        reward: {**piece("rect", 64, color), "height": 32, "font_size": 20}
+        for reward, color in reward_colors.items()
+    }
+    for seat, color in enumerate(("#ffdc91", "#abe1ff", "#dfc8fa", "#ffbfb2")):
+        types[f"pawn_{seat}"] = {**piece("circle", 18, color), "font_size": 14}
+    types["landing"] = {**piece("rect", 72, "#ffffff"), "height": 40}
+    types["die"] = piece("dice", 42, "#fff8e7")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": "#294840", "line_color": "#64827d"},
+        ],
+        "piece_types": types, "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + reducer,
+    }
+
+
 def rebuild(package, mode, reducer):
-    height = {"careers":558,"mall":565,"date":540,"payday":565,"clue":698}[mode]
+    if mode == "careers":
+        rebuild_careers(package)
+        return
+    height = {"mall":565,"date":540,"payday":565,"clue":698}[mode]
     english = package["declarative_ui"]["strings"]
     for i,locale in enumerate(LOCALES):
         strings = english if i == 0 else package["translations"][locale]["client_strings"]
