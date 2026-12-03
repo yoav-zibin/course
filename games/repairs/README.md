@@ -6144,3 +6144,22 @@ no blockades or three-sixes penalty, and a win for the first four pawns home.
 The repair separates the opening and first move draws in numeric-seed play,
 makes the active color and available moves visible, keeps the previous roll
 and action on the board, and replays moves along the track.
+
+### Go Fish (Rank Duel) v2
+
+Export [pinned v1](https://buildplay.fun/games/c6611d6c-f853-4f61-a521-28f3a0838948/versions/1)
+as `ui.js`, `boards.json`, `viewport.json`, `piece_types.json`,
+`strings.json` and `translations.json` without synthesized English. Use
+sorted two-space UTF-8 JSON and one final newline for each file. Apply
+[go-fish-rank-duel-v1.patch](go-fish-rank-duel-v1.patch) with `patch -p1`
+and retain the original rules and other authoring fields.
+
+[Bicycle Cards](https://bicyclecards.com/how-to-play/go-fish/) documents
+the seven-card duel, asking for a held rank, and four-card books.
+[Pagat](https://www.pagat.com/quartet/gofish.html) documents ending and
+refill variants. Rank Duel automatically draws one card for an empty
+hand when possible, keeps the turn after a transfer or matching draw,
+and scores by books after all 13 are laid down or a required draw is
+unavailable. The repair makes the rank cards directly tappable, splits
+long hands into two rows, and shows turn ownership, request and draw
+results, completed books, and final book totals.
