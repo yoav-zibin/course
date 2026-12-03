@@ -2500,3 +2500,12 @@ and undertrick scoring follow [Pagat's translation of the 1886 rules][vint-rules
 
 [vint-v1]: https://buildplay.fun/games/52ad8dbd-6acf-4dd7-ae21-a4eceec98c8c/versions/1
 [vint-rules]: https://www.pagat.com/auctionwhist/vint.html
+
+### Vint v3
+
+Write the UI code from [pinned v2][vint-v2] to `ui.js` and apply
+`vint-v2.patch` with `patch -p1`. Only legal cards advertise a tap action.
+Unplayable cards, cards already on the table, and decorative highlights
+are passive. Legal plays dispatch directly from the visible card.
+
+[vint-v2]: https://buildplay.fun/games/52ad8dbd-6acf-4dd7-ae21-a4eceec98c8c/versions/2
