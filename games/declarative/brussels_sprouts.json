@@ -1210,13 +1210,22 @@
         "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "صِل ذراعين حرتين في المنطقة نفسها دون عبور خط. يضيف الوصل ذراعين حرتين. تبين المناطق الأذرع التي يمكن وصلها. يفوز صاحب آخر وصلة."
       },
       "client_strings": {
+        "arm": "الذراع {n}",
+        "board_draw": "تعادل",
+        "region": "المنطقة {n}",
         "server_illegal": "اختر حركة قانونية في دورك.",
         "title": "Brussels Sprouts",
         "turn": "دور {name}",
         "winners": "الفائز: {names}",
-        "board_draw": "تعادل",
-        "region": "المنطقة {n}",
-        "arm": "الذراع {n}"
+        "choose_arm": "اختر ذراعًا حرة.",
+        "choose_partner": "اضغط على ذراع مميزة أو على ذراعك للإلغاء.",
+        "waiting": "في انتظار الوصلة التالية.",
+        "no_pairs": "لم يبقَ أي زوج.",
+        "match_finished": "انتهت المباراة",
+        "history": "عرض سجل النقلات",
+        "new_arms": "النقلة {n} · علامة + تميز الأذرع الجديدة",
+        "new_arm": "ذراع جديدة {n}",
+        "cancel_arm": "الذراع {n}، إلغاء التحديد"
       }
     },
     "de": {
@@ -1228,13 +1237,22 @@
         "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "Verbinde zwei freie Arme derselben Region ohne Kreuzung. Die Verbindung erzeugt zwei freie Arme. Die Regionen zeigen verbindbare Arme. Wer zuletzt verbindet, gewinnt."
       },
       "client_strings": {
+        "arm": "Arm {n}",
+        "board_draw": "Unentschieden",
+        "region": "Region {n}",
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
         "title": "Brussels Sprouts",
         "turn": "{name} ist am Zug",
         "winners": "Gewonnen: {names}",
-        "board_draw": "Unentschieden",
-        "region": "Region {n}",
-        "arm": "Arm {n}"
+        "choose_arm": "Wähle einen freien Arm.",
+        "choose_partner": "Hellen Arm wählen. Erneut tippen: abwählen.",
+        "waiting": "Warten auf die nächste Verbindung.",
+        "no_pairs": "Es gibt keine Paare mehr.",
+        "match_finished": "Spiel beendet",
+        "history": "Zugverlauf wird angezeigt",
+        "new_arms": "Zug {n} · + markiert neue Arme",
+        "new_arm": "Neuer Arm {n}",
+        "cancel_arm": "Arm {n}, Auswahl aufheben"
       }
     },
     "es": {
@@ -1246,13 +1264,22 @@
         "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "Une dos brazos libres de la misma región sin cruzar líneas. La conexión crea dos brazos libres. Las regiones indican qué brazos pueden unirse. Gana quien haga la última conexión."
       },
       "client_strings": {
+        "arm": "Brazo {n}",
+        "board_draw": "Empate",
+        "region": "Región {n}",
         "server_illegal": "Elige una jugada válida en tu turno.",
         "title": "Brussels Sprouts",
         "turn": "Turno de {name}",
         "winners": "Gana: {names}",
-        "board_draw": "Empate",
-        "region": "Región {n}",
-        "arm": "Brazo {n}"
+        "choose_arm": "Elige un brazo libre.",
+        "choose_partner": "Toca un brazo iluminado o el tuyo para salir.",
+        "waiting": "Esperando la próxima conexión.",
+        "no_pairs": "No quedan pares.",
+        "match_finished": "Partida terminada",
+        "history": "Viendo el historial de jugadas",
+        "new_arms": "Jugada {n} · + marca los brazos nuevos",
+        "new_arm": "Brazo nuevo {n}",
+        "cancel_arm": "Brazo {n}, anular selección"
       }
     },
     "fr": {
@@ -1264,13 +1291,22 @@
         "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "Reliez deux bras libres d’une même région sans croiser de ligne. La connexion crée deux bras libres. Les régions montrent les bras reliables. La dernière connexion gagne."
       },
       "client_strings": {
+        "arm": "Branche {n}",
+        "board_draw": "Match nul",
+        "region": "Région {n}",
         "server_illegal": "Choisissez un coup légal à votre tour.",
         "title": "Brussels Sprouts",
         "turn": "Tour de {name}",
         "winners": "Victoire : {names}",
-        "board_draw": "Match nul",
-        "region": "Région {n}",
-        "arm": "Branche {n}"
+        "choose_arm": "Choisissez une branche libre.",
+        "choose_partner": "Touchez une branche claire ou la vôtre.",
+        "waiting": "En attente de la prochaine liaison.",
+        "no_pairs": "Il ne reste aucune paire.",
+        "match_finished": "Partie terminée",
+        "history": "Historique des coups",
+        "new_arms": "Coup {n} · + marque les nouvelles branches",
+        "new_arm": "Nouvelle branche {n}",
+        "cancel_arm": "Branche {n}, annuler la sélection"
       }
     },
     "hi": {
@@ -1282,13 +1318,22 @@
         "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "एक ही क्षेत्र की दो खाली भुजाएँ जोड़ें और रेखा न काटें। नई जोड़ से दो खाली भुजाएँ मिलती हैं। क्षेत्र बताते हैं कि कौन सी भुजाएँ जुड़ सकती हैं। अंतिम जोड़ जीतता है।"
       },
       "client_strings": {
+        "arm": "भुजा {n}",
+        "board_draw": "बराबरी",
+        "region": "क्षेत्र {n}",
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
         "title": "Brussels Sprouts",
         "turn": "{name} की बारी",
         "winners": "विजेता: {names}",
-        "board_draw": "बराबरी",
-        "region": "क्षेत्र {n}",
-        "arm": "भुजा {n}"
+        "choose_arm": "एक खाली भुजा चुनें।",
+        "choose_partner": "चमकती भुजा या अपनी भुजा फिर से छुएँ।",
+        "waiting": "अगले जोड़ की प्रतीक्षा है।",
+        "no_pairs": "कोई जोड़ी नहीं बची।",
+        "match_finished": "मैच समाप्त",
+        "history": "चालों का इतिहास देख रहे हैं",
+        "new_arms": "चाल {n} · + नई भुजाओं का निशान है",
+        "new_arm": "नई भुजा {n}",
+        "cancel_arm": "भुजा {n}, चयन हटाएँ"
       }
     },
     "pt": {
@@ -1300,13 +1345,22 @@
         "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "Liga dois braços livres da mesma região sem cruzar linhas. A ligação cria dois braços livres. As regiões mostram os braços que se podem ligar. A última ligação vence."
       },
       "client_strings": {
+        "arm": "Braço {n}",
+        "board_draw": "Empate",
+        "region": "Região {n}",
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
         "title": "Brussels Sprouts",
         "turn": "Vez de {name}",
         "winners": "Vitória: {names}",
-        "board_draw": "Empate",
-        "region": "Região {n}",
-        "arm": "Braço {n}"
+        "choose_arm": "Escolha um braço livre.",
+        "choose_partner": "Toque num braço em destaque ou no seu.",
+        "waiting": "Aguardando a próxima ligação.",
+        "no_pairs": "Não há mais pares.",
+        "match_finished": "Partida encerrada",
+        "history": "Histórico de jogadas",
+        "new_arms": "Jogada {n} · + marca os novos braços",
+        "new_arm": "Braço novo {n}",
+        "cancel_arm": "Braço {n}, limpar seleção"
       }
     },
     "zh": {
@@ -1318,55 +1372,95 @@
         "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "连接同一区域内的两个空闲端点，不能穿过现有连线。新连线增加两个空闲端点。区域显示哪些端点可以相连。最后连线的玩家获胜。"
       },
       "client_strings": {
+        "arm": "枝端 {n}",
+        "board_draw": "平局",
+        "region": "区域 {n}",
         "server_illegal": "请在自己的回合选择合法走法。",
         "title": "Brussels Sprouts",
         "turn": "轮到 {name}",
         "winners": "获胜：{names}",
-        "board_draw": "平局",
-        "region": "区域 {n}",
-        "arm": "枝端 {n}"
+        "choose_arm": "选择一条空闲枝端。",
+        "choose_partner": "点击高亮枝端，或再次点选以取消。",
+        "waiting": "等待下一次连接。",
+        "no_pairs": "已无可连接的枝端对。",
+        "match_finished": "对局结束",
+        "history": "正在查看走法记录",
+        "new_arms": "第 {n} 步 · + 标记新增枝端",
+        "new_arm": "新增枝端 {n}",
+        "cancel_arm": "枝端 {n}，取消选择"
       }
     }
   },
   "game_addition_request_id_and_secret": "unpublished-example-brussels_sprouts",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 650,
-      "height": 642
-    },
     "boards": [
       {
         "id": "main",
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 650,
-        "height": 642,
-        "color": "#263a37",
-        "line_color": "#526f63"
+        "width": 416,
+        "height": 508,
+        "color": "#233c33"
       }
     ],
+    "format": "buildplay-ui",
     "piece_types": {
-      "arm": {
+      "available": {
         "shape": "rect",
-        "width": 31,
-        "height": 31,
-        "color": "#e6c58c",
-        "font_size": 18,
-        "text_color": "#231f27"
+        "width": 42,
+        "height": 42,
+        "color": "#f0d092",
+        "border_color": "#f9e2b2",
+        "text_color": "#20352d",
+        "font_size": 19,
+        "action_outline": "none"
+      },
+      "selected": {
+        "shape": "rect",
+        "width": 42,
+        "height": 42,
+        "color": "#9fe6c4",
+        "border_color": "#e2ffef",
+        "text_color": "#173b2c",
+        "font_size": 19,
+        "action_outline": "none"
+      },
+      "inactive": {
+        "shape": "rect",
+        "width": 42,
+        "height": 42,
+        "color": "#304c40",
+        "border_color": "#748d7f",
+        "text_color": "#dae6dc",
+        "font_size": 19,
+        "action_outline": "none"
       }
     },
     "strings": {
+      "arm": "Arm {n}",
+      "board_draw": "Draw",
+      "region": "Region {n}",
+      "server_illegal": "Choose a legal move on your turn.",
       "title": "Brussels Sprouts",
       "turn": "Player {name}'s turn",
       "winners": "{names} wins",
-      "server_illegal": "Choose a legal move on your turn.",
-      "board_draw": "Draw",
-      "region": "Region {n}",
-      "arm": "Arm {n}"
+      "choose_arm": "Choose a free arm.",
+      "choose_partner": "Tap a lit arm. Tap yours to clear.",
+      "waiting": "Waiting for the next connection.",
+      "no_pairs": "No pairs remain.",
+      "match_finished": "Match finished",
+      "history": "Viewing move history",
+      "new_arms": "Move {n} · + marks new arms",
+      "new_arm": "New arm {n}",
+      "cancel_arm": "Arm {n}, clear selection"
     },
-    "ui_code": "const BOARD = {\"mode\": \"brussels\"};\nconst WORDS = {\"title\": \"Brussels Sprouts\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_draw\": \"Draw\", \"region\": \"Region {n}\", \"arm\": \"Arm {n}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const paper = BOARD.mode === 'paper';\n    const hacking = BOARD.mode === 'hackenbush';\n    const brussels = BOARD.mode === 'brussels';\n    const seat = paper ? view.active : brussels ? view.seat : view.to_move;\n    const over = state.status === 'over' || view.phase === 'over' || view.winners?.length > 0;\n    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index === seat;\n    const key = state.move_count + ':' + seat;\n    let from = active && key === previous?.key ? previous.from : null;\n    const first = /^start_(\\d+)$/.exec(event);\n    if (active && first) {\n      const cell = Number(first[1]);\n      from = from === cell ? null : cell;\n    }\n    const w = {...WORDS, ...state.strings};\n    const t = (key, params = {}) => w[key].replace(/\\{(\\w+)\\}/g, (_, name) => params[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const scene = {labels: [], pieces: [], targets: [], paths: [], controls: []};\n    const moves = new Map();\n    const point = ([x, y]) => ({x, y});\n    const ink = '#f3e9d8';\n    const muted = '#b3cec1';\n    const label = (id, text, x, y, font_size, color = ink) =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const line = (id, points, color, width) =>\n      scene.paths.push({id, points: points.map(point), color, width});\n    const piece = (id, position, type, extra) =>\n      scene.pieces.push({id, board: 'main', position: point(position), type, ...extra});\n    const target = (id, position, aria_label, move, size = 35) => {\n      scene.targets.push({id, board: 'main', position: point(position), aria_label, color: '#ffe49b',\n        hit_area: {x: -size / 2, y: -size / 2, width: size, height: size}});\n      if (move) moves.set(id, move);\n    };\n    const control = (id, name, move) => {\n      scene.controls.push({id, kind: 'button', label: name});\n      moves.set(id, move);\n    };\n    const winner = brussels ? view.winners[0] : view.winner;\n    label('title', t('title'), 25, 15, 30);\n    if (paper) {\n      const colors = ['#e8be73', '#a1d9f2'];\n      const keys = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];\n      const pos = cell => [91 + (cell % 9) * 59, 123 + Math.floor(cell / 9) * 44];\n      const status = over ? t('winner', {name:names[winner]}) :\n        view.phase === 'between' ? t('point_winner', {name:names[view.pointWinner]}) :\n          view.bounce ? t('bounce_event', {name:names[seat]}) :\n            active ? t('your_turn', {name:names[seat]}) : t('waiting', {name:names[seat]});\n      label('status', status, 25, 51, 18, muted);\n      view.scores.forEach((score, i) => label('score_' + i, t('score', {name:names[i], score, n:score}),\n        26 + i * 315, 80, 17, colors[i]));\n      const outline = [[0,0],[3,0],[3,-1],[5,-1],[5,0],[8,0],[8,10],[5,10],\n        [5,11],[3,11],[3,10],[0,10],[0,0]];\n      line('rim', outline.map(([x,y]) => pos((y + 1) * 9 + x)), '#aabfaf', 3);\n      line('center', [pos(54), pos(62)], '#65887b', 2);\n      for (let r = 0; r <= 10; r++) for (let c = 0; c < 9; c++) piece('dot_' + r + '_' + c, pos((r+1)*9+c), 'dot');\n      for (const [i, value] of Array.from(view.lines).entries()) {\n        if (value === '.') continue;\n        const [a, b] = BOARD.edges[i].map(pos);\n        const dx = b[0] - a[0], dy = b[1] - a[1];\n        const length = dx && dy ? 'diagonal' : dx ? 'horizontal' : 'vertical';\n        piece('trail_' + i, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], length + '_' + value,\n          {rotation: Math.atan2(dy, dx) * 180 / Math.PI});\n      }\n      piece('ball', pos(view.ball), 'ball', {text:'⚽', z:5});\n      if (active && view.phase === 'between') control('next_pitch', t('next'), {type:'next'});\n      if (active && view.phase === 'play') for (const direction of view.legal) {\n        target('kick_' + direction, pos(view.destinations[direction]), t(keys[direction]), {type:'kick',direction}, 39);\n      }\n    } else if (hacking) {\n      const status = over ? (winner == null ? t('draw') : t('wins', {name:names[winner]})) :\n        active ? t('your_turn') : t('turn_of', {name:names[seat]});\n      label('status', status, 25, 53, 18, muted);\n      label('cut_hint', t('cut_hint'), 25, 79, 16, muted);\n      label('branches', t('branches_left', {count:view.edges.filter(Boolean).length}), 25, 499, 17, muted);\n      line('ground', [[16,462],[630,462]], '#c39467', 7);\n      BOARD.points.forEach((position, i) => {\n        if (position[1] === 462) piece('root_' + i, position, 'root');\n      });\n      for (const [i, alive] of view.edges.entries()) {\n        if (!alive) continue;\n        const [a, b] = BOARD.edges[i].map(node => BOARD.points[node]);\n        line('branch_' + i, [a, b], '#8bd39e', 6);\n        if (!active) continue;\n        const dx = b[0] - a[0], dy = b[1] - a[1];\n        const trim = .33;\n        const id = 'cut_' + i;\n        scene.targets.push({id, board:'main', position:point([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]),\n          aria_label:t('cut_branch', {branch:i+1}), color:'#d1ffbf58',\n          hit_shape:{kind:'line',from:point([-dx*trim,-dy*trim]),to:point([dx*trim,dy*trim]),width:18}});\n        moves.set(id,{edge:i});\n      }\n    } else {\n      const options = active ? (brussels ? view.choices : view.options) : [];\n      const status = over ? (winner == null ? t('board_draw') : t(brussels ? 'winners' : 'wins',\n        {names:names[winner],name:names[winner]})) :\n        brussels ? t('turn', {name:names[seat]}) :\n          active ? t('your_move',{name:names[seat]}) : t('waiting_for',{names:names[seat]});\n      const origins = new Set(options.flatMap(move => [move.a, move.b]));\n      const viable = origins.has(from) ? from : null;\n      const other = new Map(options.filter(move => move.a === viable || move.b === viable)\n        .map(move => [move.a === viable ? move.b : move.a,move]));\n      label('status', status, 25, 55, 18, muted);\n      if (!brussels) {\n        if (active) label('hint', t(viable === null ? 'select_first' : 'select_second'), 25, 84, 16, muted);\n        const links = new Map();\n        for (const [a,b] of view.halves) {\n          const id = Math.min(a,b) + '_' + Math.max(a,b);\n          const seen = links.get(id);\n          links.set(id,{a,b,loop:!!seen});\n        }\n        for (const [id, edge] of links) {\n          const a = BOARD.points[view.spots[edge.a]], b = BOARD.points[view.spots[edge.b]];\n          if (!edge.loop) line('curve_' + id, [a,b], '#bbdec2', 3);\n          else {\n            const dx = b[0]-a[0], dy = b[1]-a[1], x = (a[0]+b[0])/2, y = (a[1]+b[1])/2;\n            line('loop_' + id, [a,[x-dy*.26,y+dx*.26],b,[x+dy*.26,y-dx*.26],a], '#bbdec2', 3);\n          }\n        }\n        for (const [i, cell] of view.spots.entries()) {\n          const position = BOARD.points[cell];\n          const lives = 3 - view.deg[i];\n          const name = t(lives ? 'spot_aria' : 'spot_dead', {point:i+1,count:lives});\n          piece('spot_' + cell, position, lives ? 'sprout' : 'dead', {text:String(lives),selected:viable===cell,aria_label:name});\n          if (other.has(cell) && viable !== cell) target('join_' + cell, position, name, other.get(cell));\n          else if (origins.has(cell)) target('start_' + cell, position, name, null);\n        }\n        if (other.has(viable)) control('loop', t('loop_button'), other.get(viable));\n      } else {\n        const heights = [];\n        view.regions.forEach((region, r) => {\n          const row = Math.floor(r/2);\n          heights[row] = Math.max(heights[row] ?? 0, 55 + region.length * 38);\n        });\n        for (const [r, region] of view.regions.entries()) {\n          const y = 116 + heights.slice(0,Math.floor(r/2)).reduce((a,b) => a+b,0);\n          const left = 26 + (r % 2) * 315;\n          label('region_' + r, t('region', {n:r+1}), left, y, 17, muted);\n          for (const [row, cycle] of region.entries()) {\n            const space = Math.min(35, 260 / Math.max(1, cycle.length - 1));\n            for (const [i, arm] of cycle.entries()) {\n              const position = [left + 13 + space*i, y+47+row*38];\n              piece('arm_' + arm, position, 'arm', {text:String(arm+1),selected:viable===arm});\n              const name = t('arm', {n:arm+1});\n              if (other.has(arm)) target('join_' + arm, position, name, other.get(arm), 32);\n              else if (origins.has(arm)) target('start_' + arm, position, name, null, 32);\n            }\n          }\n        }\n      }\n    }\n    const move = active ? moves.get(event) : null;\n    return {scene, local_state:{key,from}, ...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"arm\": \"Arm {n}\", \"board_draw\": \"Draw\", \"region\": \"Region {n}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Brussels Sprouts\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"choose_arm\": \"Choose a free arm.\", \"choose_partner\": \"Tap a lit arm. Tap yours to clear.\", \"waiting\": \"Waiting for the next connection.\", \"no_pairs\": \"No pairs remain.\", \"match_finished\": \"Match finished\", \"history\": \"Viewing move history\", \"new_arms\": \"Move {n} · + marks new arms\", \"new_arm\": \"New arm {n}\", \"cancel_arm\": \"Arm {n}, clear selection\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const {view} = state;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, params = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => params[name] ?? '');\n    const playerName = seat => Array.from(state.players[seat]?.name || '').slice(0, 16).join('');\n    const winner = view.winners[0];\n    const over = state.status === 'over' || winner != null;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const choices = active ? view.choices : [];\n    const origins = new Set(choices.flatMap(({a, b}) => [a, b]));\n    const key = state.move_count + ':' + view.seat;\n    let selected = key === previous?.key && origins.has(previous.selected) ? previous.selected : null;\n    const tap = message.event?.type === 'tap' && /^arm_(\\d+)$/.exec(message.event.id);\n    const arm = tap ? Number(tap[1]) : null;\n    let move;\n    if (origins.has(arm)) {\n      if (selected === null) {\n        selected = arm;\n      } else if (selected === arm) {\n        selected = null;\n      } else {\n        move = choices.find(({a, b}) => (a === selected && b === arm) || (b === selected && a === arm));\n        if (move) selected = null;\n      }\n    }\n\n    const partners = new Set(choices.filter(({a, b}) => a === selected || b === selected)\n      .map(({a, b}) => a === selected ? b : a));\n    const scene = {labels: [], pieces: [], paths: []};\n    const label = (id, text, x, y, font_size, color) => scene.labels.push({id, text, x, y, font_size, color});\n    const status = winner != null ? t('winners', {names: playerName(winner)}) :\n      over ? t('match_finished') : t('turn', {name: playerName(view.seat)});\n    label('status', status, 14, 12, 25, '#fbf4df');\n    const hint = winner != null ? t('no_pairs') :\n      over ? '' : state.replay ? t('history') :\n      active ? t(selected === null ? 'choose_arm' : 'choose_partner') : t('waiting');\n    if (hint) label('hint', hint, 14, 44, 18, '#d4e8d9');\n    const moved = view.next > 8;\n    if (moved) label('move', t('new_arms', {n: (view.next - 8) / 2}), 14, 71, 16, '#ffdf97');\n\n    let top = 103;\n    for (let index = 0; index < view.regions.length; index += 2) {\n      let rowHeight = 0;\n      for (const [column, region] of view.regions.slice(index, index + 2).entries()) {\n        const number = index + column + 1;\n        const left = 14 + column * 198;\n        const lines = region.reduce((sum, cycle) => sum + Math.ceil(cycle.length / 4), 0);\n        const height = 34 + 46 * lines;\n        const hasSelection = region.some(cycle => cycle.includes(selected));\n        const corners = [[left, top], [left + 190, top], [left + 190, top + height],\n          [left, top + height], [left, top]];\n        scene.paths.push({id: 'outline_' + number, points: corners.map(([x, y]) => ({x, y})),\n          color: hasSelection ? '#93e2be' : '#567566', width: hasSelection ? 2.5 : 1.5});\n        label('region_' + number, t('region', {n: number}), left + 9, top + 6, 17, '#d4e8d9');\n        let row = 0;\n        for (const cycle of region) {\n          for (const [i, id] of cycle.entries()) {\n            const isNew = moved && id >= view.next - 2;\n            const isSelected = id === selected;\n            const canTap = selected === null ? origins.has(id) : isSelected || partners.has(id);\n            const type = isSelected ? 'selected' : canTap ? 'available' : 'inactive';\n            scene.pieces.push({\n              id: 'arm_' + id, board: 'main', type,\n              position: {x: left + 26 + 46 * (i % 4), y: top + 53 + 46 * (row + Math.floor(i / 4))},\n              text: (isNew ? '+' : '') + (id + 1), selected: isSelected,\n              aria_label: t(isSelected ? 'cancel_arm' : isNew ? 'new_arm' : 'arm', {n: id + 1}),\n              actions: canTap ? ['tap'] : [],\n            });\n          }\n          row += Math.ceil(cycle.length / 4);\n        }\n        rowHeight = Math.max(rowHeight, height);\n      }\n      top += rowHeight + 8;\n    }\n    return {scene, local_state: {key, selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "version": 1,
+    "viewport": {
+      "width": 416,
+      "height": 508,
+      "camera_controls": true
+    }
   }
 }
