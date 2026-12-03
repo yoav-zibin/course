@@ -180,11 +180,12 @@ export class PortalStore {
   private decorate(match: Match | null): Match | null {
     if (!match) return null;
     const local = this.data.local[match.id];
-    const cloud = local ? this.data.responses[`/matches/${encodeURIComponent(match.id)}`] as Match | undefined : undefined;
-    const players = local && cloud ? local.players.map(player => {
+    const cloud: Match | undefined = local ? this.data.responses[`/matches/${encodeURIComponent(match.id)}`] : undefined;
+    const cloudPlayers = cloud?.players;
+    const players = local && Array.isArray(cloudPlayers) ? local.players.map(player => {
       if (!player.user_id) return player;
-      const rating = cloud.players.find(seat => seat.user_id === player.user_id)?.rating;
-      return {...player, rating};
+      const rating = cloudPlayers.find(seat => seat.user_id === player.user_id)?.rating;
+      return rating == null ? player : {...player, rating};
     }) : (local || match).players;
     return {...match, ...(local || {}), players, ...(local ? {match_kind: singlePlayerKind(local)!, cloud_pending: needsCloudSave(local), saving_on_device:this.repository.deviceTurns(this.identity())?.isSaving(local.id)??false, awaitingHandoff: this.awaitingLocalHandoff(local)} : {cloud_pending:!!this.data.creations?.[match.id]}),
       pending: this.data.queues[match.id]?.length || 0, conflict: this.data.conflicts[match.id] || this.unknownOnlineMoves.get(match.id) || null};
