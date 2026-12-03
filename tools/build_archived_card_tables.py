@@ -7,7 +7,7 @@ from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 GAMES = {
     "casino_war_duel": "war",
     "faro": "faro", "brag": "stay", "guts": "stay", "sette_e_mezzo_single_deal": "indexed",
-    "red_dog": "indexed", "trente_et_quarante": "indexed",
+    "red_dog": "red_dog", "trente_et_quarante": "indexed",
     "sette_e_mezzo": "sette", "oicho_kabu": "oicho", "blackjack_dealer_duel": "blackjack", "baccarat": "baccarat", "five_card_draw": "five_card_draw",
 }
 DISCARD = ("Mark {card}", "Marcar {card}", "Marquer {card}", "{card} markieren",
@@ -16,15 +16,13 @@ DISCARD = ("Mark {card}", "Marcar {card}", "Marquer {card}", "{card} markieren",
 
 DEALER_CONFIRM = ("Reveal and resolve", "Revelar y resolver", "Révéler et résoudre", "Aufdecken und auswerten",
                   "Revelar e resolver", "翻牌并结算", "पत्ता खोलें और नतीजा देखें", "اكشف الأوراق واحسم النتيجة")
-LAST_REVEAL = ("Last reveal", "Última revelación", "Dernier tirage", "Letzte Aufdeckung", "Última revelação",
-               "上次翻牌", "पिछला खुलासा", "آخر كشف")
 
 
 def rebuild(kind, package, source):
     english = package["declarative_ui"]["strings"]
-    if kind in {"faro", "guts"}:
+    if kind in {"faro", "guts", "red_dog"}:
         reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
-        separator = "\n\n" if kind == "faro" else "\n"
+        separator = "\n" if kind == "guts" else "\n\n"
         package["declarative_ui"]["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};" + separator + reducer
         return
     if GAMES[kind] in {"five_card_draw", "stay", "indexed", "blackjack"}:
@@ -35,8 +33,6 @@ def rebuild(kind, package, source):
             elif kind == "blackjack_dealer_duel":
                 words["dealer_confirm"] = DEALER_CONFIRM[i]
             else:
-                if kind == "red_dog":
-                    words["red_dog_revealed"] = LAST_REVEAL[i]
                 for key in ("board_turn", "board_wait", "board_wins", "board_draw", "board_finished"):
                     words[key] = STRINGS[key][i]
     height = 488

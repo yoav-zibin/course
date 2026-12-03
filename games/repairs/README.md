@@ -4583,3 +4583,27 @@ describe related two-player variants with relaxed obligations during the draw.
 [tute-v1]: https://buildplay.fun/games/e12f976e-d1db-44af-aa90-7e4323bda3b4/versions/1
 [tute-fournier]: https://www.nhfournier.es/como-jugar/tute/
 [tute-club]: https://www.cccj.es/reglaments/tute.htm
+
+### Red Dog v2
+
+Export [pinned v1][red-dog-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `rules.txt`, `ui_instructions.txt`,
+and `translations.json` without English. Take `unit_tests.json` from the
+[original package][red-dog-original]. Write sorted two-space UTF-8 JSON and
+end each export with a single newline. Apply [red-dog-v1.patch](red-dog-v1.patch)
+with `patch -p1`. Rebuild the [authored package](../declarative/red_dog.json)
+presentation with `python3 tools/build_archived_card_tables.py red_dog`.
+
+BuildPlay deals one independent hand to each of two to five players from a
+single deck. Each player chooses one or two virtual chips after seeing their
+end cards. The highest net score wins, with ties at the top. The
+[Massachusetts rules][red-dog-mass] and [Washington rules][red-dog-wa]
+confirm ace-high ranks, the strict spread, the pair payout and the consecutive
+push. A consecutive push now leaves the next card in the deck. The table
+shows the active seat, available wager, spread or pair odds, last wager and
+chip change, and the result.
+
+[red-dog-v1]: https://buildplay.fun/games/c7eff4c2-c47c-4fc7-93d8-7514cc17ecf3/versions/1
+[red-dog-original]: https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/red_dog.json
+[red-dog-mass]: https://massgaming.com/wp-content/uploads/Rules-Red-Dog-10-08-2020.pdf
+[red-dog-wa]: https://wsgc.wa.gov/sites/default/files/2023-11/112_red-dog.pdf
