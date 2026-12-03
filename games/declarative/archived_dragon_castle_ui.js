@@ -1,12 +1,18 @@
-const HOUSE_KEYS=['merchants','soldiers','farmers','winds','seasons','dragons'];
+const HOUSE_KEYS=['merchants','soldiers','farmers','seasons','winds','dragons'];
+const SPECIAL_GLYPHS=['春夏秋冬','↑→↓←','◇✦★'];
 
 function renderDragon({v,t,names,active,tap,local,label,piece,hit,button,choice}){
   const M=DM;
   const castle=DC.layouts[v.layout];
   const type=c=>c==='.'?'void':c==='_'?'down':'dragon_'+dtype(c);
+  const glyph=c=>{
+    if(c==='.')return '';
+    if(c==='_')return '◆';
+    const tile=DC.faces[DA.indexOf(c)];
+    return tile.number||SPECIAL_GLYPHS[tile.type-3][tile.symbol-1];
+  };
   const face=c=>c==='.'?t('empty'):c==='_'?t('facedown'):
-    t(HOUSE_KEYS[dtype(c)])+' '+(DC.faces[DA.indexOf(c)]?.number??DA.indexOf(c)+1);
-  const glyph=c=>c==='.'?'':c==='_'?'◆':dnumber(c)||['風','春','龍'][dtype(c)-3];
+    t(HOUSE_KEYS[dtype(c)])+' '+glyph(c);
   const cell=i=>{
     const at=DC.realm_cells[i];
     return t('cell',{row:Math.floor(at/6)+1,col:at%6+1});
@@ -19,54 +25,96 @@ function renderDragon({v,t,names,active,tap,local,label,piece,hit,button,choice}
   const action=(id,title,move)=>{if(legal(move))button(id,title,move);};
   const realm=v.seat>=0?v.seat:Math.max(0,v.actor);
   const p=v.players[realm], heights=p.height.split(',');
-  label('status',v.phase==='over'?t('winner',{players:v.winners.map(i=>names[i]).join(' · ')}):
-    t(active?'your_turn':'waiting',{player:names[v.actor]}),22,63,18,'#f5d781');
-  label('round',t('round',{n:v.round})+' · '+t('countdown',{n:v.totalCountdown,max:v.n}),22,90,17);
-  label('castle_head',t('castle_title'),22,130,21);
-  label('realm_head',t('realm_of',{player:names[realm]}),471,130,18);
-  const castleWidth=410/castle.width,castleHeight=326/castle.height;
+  const over=v.phase==='over';
+  const wrapped=(id,value,x,y,size,columns,color)=>{
+    const lines=[];
+    // Wide characters use roughly twice the space of the average Latin letter.
+    const width=text=>Array.from(text).reduce((sum,c)=>sum+(/[\u2e80-\uffef]/u.test(c)?2:1),0);
+    let line='';
+    for(const word of value.match(/[^\s\u2e80-\uffef]+|[\u2e80-\uffef]/gu)??[]){
+      const space=line&&!/[\u2e80-\uffef]/u.test(line.slice(-1)+word[0])?' ':'';
+      if(line&&width(line+space+word)>columns){lines.push(line);line='';}
+      line+=(line?space:'')+word;
+    }
+    if(line)lines.push(line);
+    lines.forEach((text,i)=>label(id+'_'+i,text,x,y+i*(size+3),size,color));
+  };
+
+  if(over){
+    const winners=v.winners.map(i=>names[i]);
+    wrapped('status',t('winner',{players:winners.join(' · ')}),22,55,19,44,'#f5d781');
+  }else{
+    label('status',t(active?'your_turn':'waiting',{player:names[v.actor]}),22,55,20,'#f5d781');
+    const round=v.firedCountdown?t('final_round'):t('round',{n:v.round});
+    label('round',round+' · '+t('countdown',{n:Math.min(v.totalCountdown,v.n),max:v.n}),22,83,15);
+  }
+  const hint=v.phase==='second'?face(v.held)+' · '+t('help_second'):
+    v.phase==='place'?[...v.held].map(face).join(' / ')+' · '+t('help_place'):t('help_'+v.phase);
+  wrapped('hint',hint,22,110,15,56);
+  label('castle_head',t('castle_title'),22,151,20);
+  label('realm_head',t('realm_of',{player:names[realm]}),22,438,19);
+
+  const castleWidth=438/castle.width;
   const focus=/^dragon_castle_(\d+)$/.exec(tap);
   if(focus)local.fields.spirit_castle=focus[1];
   for(const [i,c] of [...v.castleTop].entries()){
-    if(c==='.')continue;
-    const x=41+i%castle.width*castleWidth,y=175+Math.floor(i/castle.width)*castleHeight;
+    const picked=i===v.pickCell&&v.phase==='second';
+    if(c==='.'&&!picked)continue;
+    const x=21+(i%castle.width+0.5)*castleWidth,y=198+Math.floor(i/castle.width)*27;
     const height=Number(v.castleHeight[i]);
-    for(let h=1;h<height;h++)piece('stack_'+i+'_'+h,'tile_stack',x+2*h,y+3*h);
-    piece('top_'+i,type(c),x,y,String(glyph(c)));
-    label('castle_height_'+i,String(height),x+9,y+4,10,'#2b4140');
     const move=!eligible.has(i)?null:v.phase==='start'?M('take',i,-2):
-      c===v.held?M('pair',i,-2):null;
-    if(active)hit('dragon_castle_'+i,x,y,33,31,face(c)+' · '+t('floor',{n:height}),
-      move&&(v.phase==='start'||legal(move))?move:null);
+      c===v.held&&legal(M('pair',i,-2))?M('pair',i,-2):null;
+    if(picked||move)piece('castle_mark_'+i,move?'dragon_legal':'dragon_selected',x,y);
+    piece('top_'+i,type(c),x,y,String(glyph(c)));
+    if(height)label('castle_height_'+i,String(height),x+8,y+2,9,'#2b4140');
+    if(move||(active&&local.spirit&&c!=='.'))hit('dragon_castle_'+i,x,y,38,27,
+      central(i)+' · '+face(c)+' · '+t('floor',{n:height}),move);
   }
-  const held=v.phase==='place'&&active?+choice('dragon_held',t('held'),[...v.held].map((c,i)=>[i,face(c)]),0):0;
+
+  const held=v.phase==='place'&&active&&v.held.length>1?
+    +choice('dragon_held',t('held'),[...v.held].map((c,i)=>[i,face(c)]),0):0;
   const realmSelect=/^dragon_realm_(\d+)$/.exec(tap);
   if(realmSelect)local.fields.spirit_realm=realmSelect[1];
-  const shrineSet=v.phase==='shrine'?v.event.split(':')[0]:'';
+  const [shrineSet,limit]=v.phase==='shrine'?v.event.split(':'):['',0];
+  const shrineLimit=Math.min(Number(limit),p.pool);
   if(!local.shrines)local.shrines='';
   if(realmSelect&&active&&shrineSet.includes(DA[+realmSelect[1]])){
     const c=DA[+realmSelect[1]];
-    local.shrines=local.shrines.includes(c)?local.shrines.replace(c,''):local.shrines+c;
+    if(local.shrines.includes(c))local.shrines=local.shrines.replace(c,'');
+    else if(local.shrines.length<shrineLimit)local.shrines+=c;
   }
-  const free=new Set(v.phase==='place'&&active?dfree(publicState.players[realm]):[]);
+  const groups=active&&v.phase==='consolidate'?dnormal(publicState.players[realm]):[];
+  const groupAt=new Map(groups.flatMap(g=>g.map(i=>[i,g[0]])));
+  const free=new Set(active&&v.phase==='place'?dfree(publicState.players[realm]):[]);
   for(const [i,position] of DC.realm_cells.entries()){
-    const x=484+position%6*30,y=189+Math.floor(position/6)*38,c=p.top[i];
+    const x=39+position%6*35,y=481+Math.floor(position/6)*30,c=p.top[i];
     const selected=local.shrines.includes(DA[i]);
-    piece('realm_'+i,selected?'dragon_selected':type(c),x,y,p.shrines[i]==='1'?'⌂':String(glyph(c)));
-    if(Number(heights[i])>0)label('realm_height_'+i,heights[i],x+8,y+6,9,'#2b4140');
-    const move=M('place',held,i);
-    if(active&&(v.phase!=='shrine'||shrineSet.includes(DA[i])))hit('dragon_realm_'+i,x,y,31,34,cell(i)+' · '+face(c),
-      free.has(i)&&legal(move)?move:null);
+    const shrineOption=shrineSet.includes(DA[i])&&(selected||local.shrines.length<shrineLimit);
+    const move=groupAt.has(i)?M('consolidate',groupAt.get(i),-2):
+      free.has(i)&&legal(M('place',held,i))?M('place',held,i):null;
+    if(selected||move||(active&&shrineOption))piece('realm_mark_'+i,selected?'dragon_selected':'dragon_legal',x,y);
+    piece('realm_'+i,type(c),x,y,p.shrines[i]==='1'||selected?'⌂':String(glyph(c)));
+    if(Number(heights[i])>0)label('realm_height_'+i,heights[i],x+8,y+3,9,'#2b4140');
+    if(move||(active&&(shrineOption||local.spirit)))hit('dragon_realm_'+i,x,y,35,30,
+      cell(i)+' · '+(selected||p.shrines[i]==='1'?t('built_shrine'):face(c)),move);
   }
-  label('spirit_name',t('spirit')+' · '+t('spirit'+v.spirit),471,422,16,'#f1d78d');
-  label('dragon_name',t('dragon')+' · '+t('dragon'+v.dragon),471,452,16,'#e9b2a0');
+
   v.players.forEach((q,i)=>{
-    const x=22+(i%2)*324,y=521+Math.floor(i/2)*46;
-    label('player_'+i,names[i]+' · '+t('points',{n:v.totals[i]??q.vp}),x,y,16);
-    label('supply_'+i,t('supplies',{pool:q.pool,shrines:[...q.shrines].filter(c=>c==='1').length,tokens:q.countdown}),x,y+21,13);
+    const y=446+i*52;
+    const color=i===v.actor||v.winners.includes(i)?'#f5d781':'#fff2d9';
+    const summary=names[i]+' · '+t('points',{n:v.totals[i]??q.vp});
+    label('player_'+i,summary,245,y,15,color);
+    const counts={pool:q.pool,shrines:[...q.shrines].filter(c=>c==='1').length,tokens:q.countdown};
+    if(over){
+      const shrineVP=q.height.split(',').reduce((sum,h,j)=>sum+(q.shrines[j]==='1'?Math.min(3,Number(h)):0),0);
+      wrapped('total_'+i,t('score_parts',{sets:q.vp,shrines:shrineVP,tokens:q.countdown*2,dragon:v.totals[i]-q.vp-shrineVP-q.countdown*2}),245,y+19,12,32);
+    }else wrapped('supply_'+i,t('supplies',counts),245,y+19,12,33);
   });
-  label('hint',t('help_'+v.phase),22,621,16);
-  label('dragon_effect',t('dragon_effect'+v.dragon),22,650,13);
+  if(tap==='dragon_spirit_panel')local.spirit=!local.spirit;
+  const detail=active&&local.spirit?'spirit':'dragon';
+  const card=v[detail];
+  label('card_name',t(detail)+' · '+t(detail+card),22,655,16,'#f5d781');
+  wrapped('card_effect',t(detail+'_effect'+card),22,680,13,62);
   if(!active)return;
   const recommendation=v.recommendation;
   if(recommendation){
@@ -83,11 +131,11 @@ function renderDragon({v,t,names,active,tap,local,label,piece,hit,button,choice}
     action('dragon_discard',t('discard'),M('discard'));
   }
   if(v.phase==='consolidate'){
-    dnormal(publicState.players[realm]).forEach(g=>action('dragon_group_'+g[0],
-      t('consolidate_action',{n:g.length,cell:cell(g[0])})+' · '+g.map(i=>i+1).join('/'),M('consolidate',g[0],-2)));
+    groups.forEach(g=>action('dragon_group_'+g[0],
+      t('consolidate_action',{n:g.length,cell:cell(g[0])}),M('consolidate',g[0],-2)));
   }
   if(v.phase==='shrine'){
-    action('dragon_shrine_confirm',t('shrine_action',{n:local.shrines.length}),M('shrine',0,0,0,0,local.shrines));
+    action('dragon_shrine_confirm',local.shrines.length?t('shrine_action',{n:local.shrines.length}):t('skip_shrines'),M('shrine',0,0,0,0,local.shrines));
   }
   if(v.phase==='end')action('dragon_end',t('end_turn'),M('end'));
   if(v.phase==='score'){
@@ -99,17 +147,19 @@ function renderDragon({v,t,names,active,tap,local,label,piece,hit,button,choice}
       M('goal',0,0,0,0,goals());
     action('dragon_goal_confirm',t('confirm_goal'),move);
   }
-  if(v.usedSpirit||['shrine','score'].includes(v.phase))return;
+  const spiritPhase=v.spirit===1?['start','second'].includes(v.phase):
+    [3,6].includes(v.spirit)?v.phase==='second':v.spirit===8?v.phase==='consolidate':
+    v.phase!=='consolidate'||[0,5,9].includes(v.spirit);
+  if(v.usedSpirit||!spiritPhase||['shrine','score'].includes(v.phase))return;
   const costs=[...(p.pool?[[-1,t('pay_shrine')]]:[]),...[...p.top].flatMap((c,i)=>
     c!=='.'&&c!=='_'&&p.shrines[i]==='0'?[[i,t('pay_tile',{cell:cell(i),tile:face(c)})]]:[])];
   if(!costs.length)return;
-  if(tap==='dragon_spirit_panel')local.spirit=!local.spirit;
-  button('dragon_spirit_panel',t('spirit_optional')+' · '+t('spirit'+v.spirit));
+  button('dragon_spirit_panel',local.spirit?t('show_dragon'):t('spirit_optional')+' · '+t('spirit'+v.spirit));
   if(!local.spirit)return;
   const cost=+choice('spirit_cost',t('payment'),costs,-1);
   const spots=DC.realm_cells.map((_,i)=>[i,cell(i)]);
   const realmChoice=(id,key)=>+choice(id,t(key),spots,0);
-  const castleSpots=[...v.castleTop].flatMap((c,i)=>c==='.'?[]:[[i,String(i+1)+' · '+face(c)]]);
+  const castleSpots=[...v.castleTop].flatMap((c,i)=>c==='.'?[]:[[i,central(i)+' · '+face(c)]]);
   let move=null;
   if([1,3,6,7].includes(v.spirit)&&castleSpots.length){
     const at=+choice('spirit_castle',t('choose_tile'),castleSpots,0);
@@ -132,5 +182,4 @@ function renderDragon({v,t,names,active,tap,local,label,piece,hit,button,choice}
     else move=M('spirit',cost,at);
   }
   if(move)action('dragon_activate',t('activate'),move);
-  label('spirit_effect',t('spirit_effect'+v.spirit),22,679,13);
 }

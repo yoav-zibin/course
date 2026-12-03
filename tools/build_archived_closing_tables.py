@@ -6,7 +6,7 @@ from build_archived_tactical_cards import tile
 
 TABLES = {
     "a_few_acres_of_snow": ("acres", "Acres", "#273e43", (12, 135, 656, 420), "#d8e1c7", 695),
-    "dragon_castle": ("dragon_castle", "Dragon", "#203d39", (12, 156, 656, 344), "#456c5e", 710),
+    "dragon_castle": ("dragon_castle", "Dragon", "#203d39", (16, 175, 448, 253), "#34594f", 760),
     "oath": ("oath", "Oath", "#303e49", (12, 155, 656, 430), "#4c5958", 770),
 }
 
@@ -61,12 +61,20 @@ def rebuild(package, kind):
     all_types = pieces()
     prefixes = {"acres": ("atlas_",), "dragon_castle": ("dragon_", "tile_stack", "void", "down"),
                 "oath": ("oath_",)}
+    width = 480 if kind == "dragon_castle" else 680
+    if kind == "dragon_castle":
+        all_types["void"] = tile(28, 21, "#597a6d", 15)
+        all_types["down"] = tile(28, 21, "#b0ab91", 14)
+        all_types["dragon_selected"] = tile(34, 27, "#ffdd84", 17)
+        all_types["dragon_legal"] = tile(34, 27, "#aef3cc", 17)
+        for key in (f"dragon_{i}" for i in range(6)):
+            all_types[key].update(width=28, height=21)
     return {
         "format": "buildplay-ui",
         "version": 1,
-        "viewport": {"width": 680, "height": viewport},
+        "viewport": {"width": width, "height": viewport, **({"camera_controls": True} if kind == "dragon_castle" else {})},
         "boards": [
-            {"id":"main","kind":"free","x":0,"y":0,"width":680,"height":viewport,"color":color,"line_color":color},
+            {"id":"main","kind":"free","x":0,"y":0,"width":width,"height":viewport,"color":color,"line_color":color},
             {"id":"field","kind":"zone","x":x,"y":y,"width":width,"height":height,"color":field,"line_color":"#948976"},
         ],
         "piece_types": {key: value for key, value in all_types.items() if key.startswith(prefixes[source])},

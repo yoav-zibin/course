@@ -6243,3 +6243,23 @@ uses that variant with automatic draws and a 160-turn cap. Following
 double pawn move affects position identity only if there is a legal
 en passant reply. The board highlights the last move and check, marks
 paralyzed pieces, shows legal actions, and explains the result.
+
+### Dragon Castle v2
+
+Export [pinned v1](https://buildplay.fun/games/ce19c3f8-dcc2-492a-9bb8-931560765995/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `unit-tests.json` from
+the approved authoring examples and schemas. Write sorted two-space UTF-8 JSON
+and end all exports with one LF. Apply [dragon-castle-v1.patch](dragon-castle-v1.patch)
+with `patch -p1` and retain the other import fields. The generated package is
+[dragon_castle.json](../declarative/dragon_castle.json).
+
+[Horrible Guild](https://horribleguild.com/us/product/dragon-castle/) and the
+[English CMON rulebook](https://cmon-files.s3.amazonaws.com/pdf/assets_item/resource/112/DRC001_Rulebook_website.pdf)
+describe tile availability, consolidation, Shrines, equal turns and Dragon
+objectives. This edition uses 116 tiles, the existing castle layout per player
+count, and a random Spirit and Dragon for two to four players. Harmony checks
+tile-stack symmetry and Shrine symmetry independently for each axis. Mirrored
+Shrines must still be at matching heights. The table distinguishes Special
+tile faces, highlights legal picks and placements, and shows draft, round and
+scoring feedback in a narrow layout with zoom controls.
