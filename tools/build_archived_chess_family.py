@@ -188,7 +188,9 @@ def triangle_board(unit, code):
 
 
 def rebuild(kind, package, source, assets):
-    if kind in {"khet", "kharbaga", "seirawan_chess", "los_alamos_chess", "ploy", "turkish_draughts", "monochromatic_chess", "kriegspiel"}:
+    if kind == "circe_chess":
+        package["server_code"] = (PACKAGES / "circe_chess_server.js").read_text(encoding="utf-8")
+    if kind in {"khet", "kharbaga", "circe_chess", "seirawan_chess", "los_alamos_chess", "ploy", "turkish_draughts", "monochromatic_chess", "kriegspiel"}:
         spec = package["declarative_ui"]
         reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer

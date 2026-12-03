@@ -378,6 +378,24 @@ using public gift counts and its own cards. The rules credit Kota Nakayama.
 [hanamikoji-v1]: https://buildplay.fun/games/a79e990f-68a5-4074-a310-acf449b43418/versions/1
 [hanamikoji-rules]: https://en.emperors4.com/game/hanamikoji
 
+### Circe chess v2
+
+Export [pinned v1](https://buildplay.fun/games/4335291b-65c9-4624-a0e0-8e2fe4b5f87f/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `rules.txt` from
+`game_logic_rules`. Take `unit_tests.json` from the original authored package.
+Use LF endings, sorted two-space UTF-8 JSON, and a final newline. Apply
+[circe-chess-v1.patch](circe-chess-v1.patch) with `patch -p1`. Rebuild the
+[authored package](../declarative/circe_chess.json) from the checked-in
+JavaScript with `python3 tools/build_archived_chess_family.py circe_chess`.
+
+BuildPlay uses orthodox Circe rebirth with kings excluded, and retains its
+automatic 160-half-move draw cap. A reborn rook can castle with an unmoved
+king. Repetition counts positions across rebirths and distinguishes only
+legal en passant captures. The board highlights legal moves, check, and
+rebirth and shows the reason the game ended. [WFCC Circe definition](https://www.wfcc.ch/wp-content/uploads/Agenda-Batumi-WCCC-2023.pdf#page=34)
+· [Fairy Chess Classification](https://juliasfairies.com/fairy-terms/fairy-classification-project/fairy-classification-text-layout/)
+
 ### Seirawan chess v2
 
 Export [pinned v1][seirawan-v1] as `server.js`, `ui.js`,
