@@ -3,6 +3,28 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### High Society v2
+
+Export [pinned v1][high-society-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, and `translations.json` without
+synthesized English. Take `unit_tests.json` from the
+[original authored package][high-society-original]. Use sorted two-space
+UTF-8 JSON with final newlines and apply
+[high-society-v1.patch](high-society-v1.patch) with `patch -p1`.
+Rebuild the [authored package](../declarative/high_society.json) with
+`python3 tools/build_archived_auction_games.py high_society`.
+
+BuildPlay follows the 16-card Osprey game for three to five players,
+including the fourth green card ending, reverse auctions for disgrace,
+and the poorest-player elimination. Seat one opens and a result with no
+eligible winner is a draw. The table shows face-up money and won cards,
+bid selection, the latest auction action, and each player's final status,
+cash and eligibility. [Osprey Games rulebook][high-society-rules]
+
+[high-society-v1]: https://buildplay.fun/games/dc9bf377-acd6-4328-9c99-45b43452fb97/versions/1
+[high-society-original]: https://github.com/yoav-zibin/course/blob/108b126a6898c77bb24a18f3b9dd452eb641cc0d/games/declarative/high_society.json
+[high-society-rules]: https://board-game-rules.com/wp-content/uploads/2025/01/high-society_Official-Rules.pdf
+
 ### Guts v3
 
 Export the reducer from [pinned v2][guts-v2] as `ui.js` with a final newline.

@@ -103,6 +103,38 @@ def rebuild_modern_art(package):
     }
 
 
+def rebuild_high_society(package):
+    english = package["declarative_ui"]["strings"]
+    localized = json.loads((PACKAGES / "high_society_strings.json").read_text(encoding="utf-8"))
+    keep = ("activity_turn", "bid", "board_draw", "choose_note", "discard_card",
+            "discard_luxury", "pass", "points", "server_illegal")
+    for i, locale in enumerate(LOCALES):
+        strings = english if i == 0 else package["translations"][locale]["client_strings"]
+        used = {key: strings[key] for key in keep}
+        strings.clear()
+        strings.update(used)
+        strings.update({key: phrases[i] for key, phrases in localized.items()})
+    reducer = (PACKAGES / "high_society_ui.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": 420, "height": 592},
+        "boards": [
+            {"id": "table", "kind": "free", "x": 0, "y": 0, "width": 420, "height": 592,
+             "color": "#213e39", "line_color": "#436d5f"},
+            {"id": "scoreboard", "kind": "zone", "x": 6, "y": 66, "width": 408, "height": 256,
+             "color": "#2d5147", "line_color": "#446f61"},
+        ],
+        "piece_types": {
+            "lot": {**piece("rect", 64, "#f2d09a"), "height": 76, "font_size": 30},
+            "lot_green": {**piece("rect", 64, "#a5cbb0"), "height": 76, "font_size": 30},
+            "lot_bad": {**piece("rect", 64, "#e5b6a2"), "height": 76, "font_size": 30},
+            "note": {**piece("rect", 56, "#c6dec0"), "height": 41, "font_size": 23},
+            "note_selected": {**piece("rect", 56, "#ffdf99"), "height": 41, "font_size": 23},
+        },
+        "strings": english,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + reducer,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=list(GAMES))
@@ -115,6 +147,8 @@ if __name__ == "__main__":
         package = json.loads(path.read_text(encoding="utf-8"))
         if GAMES[kind] == "art":
             rebuild_modern_art(package)
+        elif GAMES[kind] == "society":
+            rebuild_high_society(package)
         else:
             rebuild(package, GAMES[kind], reducer)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
