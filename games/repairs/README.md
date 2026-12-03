@@ -6308,3 +6308,21 @@ document full-board play, a point per new line, and another turn after a
 scoring move. This repair centers the legal tap areas, puts the letter
 picker and instructions above the board, and distinguishes the latest
 placement, newly scored lines and final result.
+
+### Bagels v2
+
+Export [pinned v1](https://buildplay.fun/games/a21b22bb-fc9d-462e-9201-6128c06e763c/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json`
+without synthesized English, and `text.json` with the import fields
+`description`, `rules`, `ui_instructions`, and `tutorial`. Write sorted
+two-space UTF-8 JSON and end every file with one LF. Apply
+[bagels-v1.patch](bagels-v1.patch) with `patch -p1` and retain the remaining
+import fields. The [Bagels package](../declarative/bagels.json) embeds
+[bagels_ui.js](../declarative/bagels_ui.js) after its sorted English `WORDS`
+object.
+
+The [Creative Computing listing](https://mirrors.apple2.org.za/ftp.apple.asimov.net/unsorted/Basic_Computer_Games_Microcomputer_Edition_1978_Creative_Computing.pdf#page=24)
+defines Fermi, Pico and Bagels for a three-digit secret with distinct digits.
+BuildPlay keeps its two- to four-player race for one code, with ten guesses
+per player and a draw if nobody cracks it. The keypad makes legal digits
+visible and the public history shows the latest clue first.
