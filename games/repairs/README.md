@@ -5574,3 +5574,21 @@ by [Transum](https://www.transum.org/software/game/ultimate/noughts_and_crosses.
 The repair centers each tap target, highlights the required mini-board,
 marks won and drawn boards, and identifies the turn and winning line. The
 rules engine records the latest accepted square for move feedback and replay.
+
+### Cookie Fu v2
+
+Export [pinned v1](https://buildplay.fun/games/075567c0-7fa4-4e6d-930a-587c81cb53e2/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, `ui-instructions.txt` from `game_ui_rules`, and
+`all-state-public.json`. Take `unit-tests.json` from the
+[original package](https://github.com/yoav-zibin/course/blob/108b126/games/declarative/cookie_fu.json).
+Use LF endings, sorted two-space UTF-8 JSON, and one trailing newline per
+file. Apply [cookie-fu-v1.patch](cookie-fu-v1.patch) with `patch -p1`.
+Rebuild the authored UI with `python3 tools/build_archived_dice_games.py cookie_fu`.
+
+[Blue Kabuto's Dynasty Edition](https://bluekabuto.com/cookiefu/cookiefu_retail.html)
+uses Fortune and Fu dice for combat. BuildPlay keeps its existing two- or
+three-player scoring duel with three ordinary dice. The repair shows dice
+and round results together, marks the legal reroll, keeps triple rolls for
+computer seats, and enables public-state pass-and-play.

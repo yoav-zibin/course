@@ -83,7 +83,7 @@ HIDDEN_FIXTURES.update({
     "bottom_of_the_9th", "brisca", "brusquembille", "buckaroo",
     "bulls_and_cows_duel", "bulls_and_cows_letters", "calabresella", "chicago",
     "chicken_cha_cha_cha", "cho_han", "choboichi", "chuck_a_luck", "circular_chess",
-    "coinche", "conflict_of_heroes", "cookie_fu", "cosmic_wimpout",
+    "coinche", "conflict_of_heroes", "cosmic_wimpout",
     "couch_of_power", "crocodile_dentist", "crown_and_anchor", "cucumber", "dameo",
     "dark_souls_the_board_game", "demon_dice", "dialect", "diceland",
     "dinosaur_island", "doom_the_board_game", "doppelkopf", "dordle", "dragon_dice",

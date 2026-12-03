@@ -5,7 +5,7 @@ import json
 from build_archived_abstract_games import LOCALES, PACKAGES, piece
 
 GAMES = {
-    "barbut", "bau_cua", "beetle", "cho_han", "choboichi", "chuck_a_luck", "cosmic_wimpout",
+    "barbut", "bau_cua", "beetle", "cho_han", "choboichi", "chuck_a_luck", "cookie_fu", "cosmic_wimpout",
     "crown_and_anchor", "dreidel", "hazard", "keno", "kitsune_bakuchi", "macao", "mexico",
     "pass_the_pigs", "poker_dice", "sic_bo",
 }
@@ -127,6 +127,8 @@ def main():
         package = json.loads(path.read_text(encoding="utf-8"))
         if kind == "crown_and_anchor":
             rebuild_crown_and_anchor(package)
+        elif kind == "cookie_fu":
+            package["declarative_ui"]["ui_code"] = (PACKAGES / "cookie_fu_ui.js").read_text(encoding="utf-8")
         else:
             rebuild(kind, package, source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
