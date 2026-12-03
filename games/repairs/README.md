@@ -3,6 +3,17 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Quarto v5, apply `quarto-v4.patch` to the [pinned v4 package][quarto-v4].
+Extract the UI code and instructions as `ui.js` and `ui_instructions.txt`.
+Serialize the declarative UI without `ui_code` as `presentation.json` and
+the seven authored translations as `translations.json`. Use sorted,
+two-space UTF-8 JSON, end each file with a newline, and apply `patch -p1`.
+The board shows the current action and the piece to place. Outlined pool
+pieces can be handed over. The board marks the last placement and winning
+squares. Standard rows, columns and diagonals win automatically.
+
+[quarto-v4]: https://buildplay.fun/games/28d4c330-0bea-4144-9bd0-1d6c30e519b9/versions/4
+
 For Ludus Latrunculorum v10, apply `latrunculi-v9.patch` to the pinned v9
 package's `ui.js` and `ui_instructions.txt`, and its boards, piece types,
 strings, viewport and translations as sorted two-space UTF-8 JSON with
