@@ -5962,3 +5962,21 @@ BuildPlay plays one deal for three to five players with automatic pay-suit
 rewards, one-coin bids and clockwise passes during shedding. The repair
 applies the bid tiebreak, gives the winner first lead, keeps a run going when
 its last player holds the next card, and shows legal cards, moves and scores.
+
+### Battle Sheep v2
+
+Export [pinned v1](https://buildplay.fun/games/2421b144-2f50-4c51-acd5-61b58ef87e90/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt`,
+`ui-instructions.txt`, and `tutorial.json` with the HTML and text fields.
+Use sorted two-space UTF-8 JSON and final newlines. Apply
+[battle-sheep-v1.patch](battle-sheep-v1.patch) with `patch -p1`.
+Rebuild the [authored package](../declarative/battle_sheep.json) with
+`python3 tools/build_archived_hex_tactics.py battle_sheep`.
+
+[Blue Orange’s illustrated rules](https://blueorangegames.eu/wp-content/uploads/2017/05/BATTLE-SHEEP_rules_ML.pdf#page=2)
+specify farthest-stop slides and a largest connected herd tiebreak.
+BuildPlay uses a fixed 32-hex board for two to four players, with
+16 sheep per player and edge placement. The repair restores the tiebreak,
+shows running pasture counts and ownership symbols, marks the last move,
+and replaces the long list of split quantities with Fewer and More controls.

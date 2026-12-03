@@ -38,12 +38,12 @@ def rebuild(package, mode, reducer):
     max_x = max(x for x, _ in coords)
     min_y = min(y for _, y in coords)
     max_y = max(y for _, y in coords)
-    width = 610
+    width = 552 if mode == "sheep" else 610
     rows = max_y - min_y + 1
     padding = (width - (max_x-min_x)*x_step) / 2
     top = 108 if mode == "fish" else 139 if mode == "sheep" else 88
     board_height = (rows - 1)*y_step + 76
-    height = top + board_height + (35 if mode == "fish" else 14)
+    height = top + board_height + (66 if mode == "sheep" else 35 if mode == "fish" else 14)
     background, board, border, ink, subdued, accent = STYLES[mode]
     cells = [
         {"id": str(i), "x": padding + (x-min_x)*x_step, "y": 38+(y-min_y)*y_step,
@@ -56,6 +56,12 @@ def rebuild(package, mode, reducer):
                  enumerate(("#b6ddea", "#9fcadd", "#83bfd7"), 1)}
         types.update({f"penguin_{i}": piece("hex", 46, PLAYERS[i], "#192e3b") for i in range(2)})
         types["water"] = piece("hex", 48, "#182f41")
+    elif mode == "sheep":
+        types = {
+            f"flock_{i}": {**piece("circle", 51, color), "font_size": 21, "action_outline": "ellipse"}
+            for i, color in enumerate(PLAYERS)
+        }
+        types["last_ring"] = {**piece("circle", 57, accent), "action_outline": "none"}
     else:
         token = "flock" if mode == "sheep" else "stone"
         types = {f"{token}_{i}": piece("circle", 43 if mode == "sheep" else 39, color)
@@ -67,8 +73,12 @@ def rebuild(package, mode, reducer):
             strings["cancel"] = CANCEL[i]
     settings = {"mode": mode, "height": height, "ink": ink, "subdued": subdued,
                 "accent": accent, "players": PLAYERS, "hit": 40 if mode == "fish" else 44}
+    if mode == "sheep":
+        settings = {"width": width, "height": height, "ink": ink, "accent": accent, "players": PLAYERS}
+        reducer = (PACKAGES / "battle_sheep_ui.js").read_text(encoding="utf-8")
     package["declarative_ui"] = {
-        "format": "buildplay-ui", "version": 1, "viewport": {"width": width, "height": height},
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, **({"camera_controls": True} if mode == "sheep" else {})},
         "boards": [
             {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width,
              "height": height, "color": background},
