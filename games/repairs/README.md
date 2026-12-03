@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Domineering v7, start with the [pinned v6 package][domineering-v6].
+Extract `server.js`, `ui.js` and `ui_instructions.txt`. Serialize the
+declarative UI without `ui_code` as `presentation.json`, the seven authored
+translations as `translations.json`, and the existing approved examples and
+schemas as `unit_tests.json`. Use sorted, two-space UTF-8 JSON and a trailing
+newline in each file. Apply `domineering-v6.patch` with `patch -p1`.
+
+The compact 6×6 board shows the active player's name and domino direction.
+Arrows mark legal starting squares. Each placed domino spans two cells,
+and a white outline marks the last placement. The outcome names the winner
+and shows which side ran out of placements. Vertical still starts, and the
+first side unable to place a domino loses. [UC Berkeley GamesCrafters][domineering-berkeley]
+· [Cambridge University Press][domineering-cambridge]
+
+[domineering-v6]: https://buildplay.fun/games/a5275b2a-5fab-4d10-ad98-722537e06f94/versions/6
+[domineering-berkeley]: https://gamescrafters.berkeley.edu/games.php?game=domineering
+[domineering-cambridge]: https://doi.org/10.1017/9781316135167.021
+
 For Sim v8 (`079a76b2-2a42-44b5-9de6-0ccf5fc54328`), export the
 authoring package pinned at v7. Write the server code, UI code, rules and UI
 instructions to `server.js`, `ui.js`, `rules.txt` and `ui_instructions.txt`.
