@@ -90,6 +90,22 @@ cash and eligibility. [Osprey Games rulebook][high-society-rules]
 [high-society-original]: https://github.com/yoav-zibin/course/blob/108b126a6898c77bb24a18f3b9dd452eb641cc0d/games/declarative/high_society.json
 [high-society-rules]: https://board-game-rules.com/wp-content/uploads/2025/01/high-society_Official-Rules.pdf
 
+### Imhotep v2
+
+Export [pinned v1][imhotep-v1] as `ui.js`, `presentation.json` without
+`ui_code`, `ui_instructions.txt` from `game_ui_rules`, and `translations.json`
+without synthesized English. Use sorted two-space UTF-8 JSON and final
+newlines. Apply [imhotep-v1.patch](imhotep-v1.patch) with `patch -p1` to
+reproduce the changed fields in the [authored package](../declarative/imhotep.json).
+
+BuildPlay uses a six-round worker-placement variant for two to four players.
+The [KOSMOS rulebook][imhotep-rules] describes the separate ship-and-site game.
+The board keeps all actions and player resources visible, marks legal moves
+and blocked spaces, and shows the last action and final score breakdown.
+
+[imhotep-v1]: https://buildplay.fun/games/fb4cef89-6e99-4217-ab01-75e4c04eebbc/versions/1
+[imhotep-rules]: https://www.yucata.de/Games/Imhotep/images/rules/rules1.pdf
+
 ### Guts v3
 
 Export the reducer from [pinned v2][guts-v2] as `ui.js` with a final newline.
