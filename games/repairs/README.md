@@ -5766,3 +5766,22 @@ its finite Movement and Opportunity decks and the shared outcome at 10:04.
 A Reroll All Power tile can reroll locked Biffs once per challenge. The team
 can identify its current decision, legal movement destinations, card
 requirements, dice results, track progress, and the reason for defeat.
+
+### Julepe v2
+
+Export [pinned v1](https://buildplay.fun/games/aca8e496-7df6-4503-b4a4-f7d66894d325/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Use LF endings, sorted
+two-space UTF-8 JSON, and final newlines. Apply
+[julepe-v1.patch](julepe-v1.patch) with `patch -p1`. Regenerate the authored
+reducer with `python3 tools/build_archived_trick_games.py julepe`.
+
+[Fournier's rules](https://www.nhfournier.es/como-jugar/julepe/) document the
+40-card deck, ranks, and trick-taking obligations. [Ludoteka's rules](https://www.ludoteka.com/juegos/julepe/reglas)
+document the forced dealer, voluntary trump ace, and defense rules. BuildPlay
+keeps three players, three deals, captured card points for meeting the trick
+target, and a ten-point penalty for falling short, with the defender exempt
+from the penalty. A dealer facing a single entrant is forced and needs two
+tricks even when the dealer has the trump ace. The board explains decisions
+and exchanges, marks legal cards, and carries the last trick and deal scores
+across a redeal.
