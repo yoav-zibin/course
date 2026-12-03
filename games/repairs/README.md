@@ -3,6 +3,29 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Cheat (BS) v2
+
+Export [pinned v1][cheat-bs-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `ui_instructions.txt`, and
+`translations.json` without synthesized English. Take `unit_tests.json`
+from the [v1 source package][cheat-bs-original]. Use sorted two-space UTF-8
+JSON and a single trailing newline per file. Apply
+[cheat-bs-v1.patch](cheat-bs-v1.patch) with `patch -p1`. Rebuild the
+[authored package](../declarative/cheat_bs.json) presentation with
+`python3 tools/build_archived_bluff.py cheat_bs`.
+
+The game uses the ascending claim sequence from [Bicycle][cheat-bs-bicycle]
+and [Pagat][cheat-bs-pagat]. BuildPlay opens with seat one, supports three
+to six players, and gives opponents one clockwise response each until a
+challenge or all pass. The move cap uses the fewest cards remaining.
+The table distinguishes the active claim from the last challenge and tracks
+selected cards across pages. An unchallenged final claim stays in the pile.
+
+[cheat-bs-v1]: https://buildplay.fun/games/50aafe00-b37a-4788-81f0-ee8a9552ce3f/versions/1
+[cheat-bs-original]: https://github.com/yoav-zibin/course/blob/0c338e7ed0dd80a0de9f1717e11ce80b43794dea/games/declarative/cheat_bs.json
+[cheat-bs-bicycle]: https://bicyclecards.com/how-to-play/i-doubt-it
+[cheat-bs-pagat]: https://www.pagat.com/beating/cheat.html
+
 ### Hanamikoji (Duel) v2
 
 Export [pinned v1][hanamikoji-v1] as `server.js`, `ui.js`,
