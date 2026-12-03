@@ -52,8 +52,12 @@ TEXTS = {
     'wins': ['{name} wins!', '¡Gana {name}!', '{name} gagne !', '{name} gewinnt!', '{name} venceu!', '{name}获胜！', '{name} जीते!', 'فاز {name}!'],
     'draw': ['Draw', 'Empate', 'Match nul', 'Unentschieden', 'Empate', '平局', 'बराबरी', 'تعادل'],
     'hint_place': ['Tap a glowing hole', 'Toca un hueco iluminado', 'Touchez un trou lumineux', 'Tippe auf ein leuchtendes Loch', 'Toque em um buraco iluminado', '点击发光的空孔', 'चमकता छेद छुएँ', 'المس ثقبًا مضيئًا'],
-    'hint_twist': ['Tap an arrow to turn that plate', 'Toca una flecha para girar esa placa', 'Touchez une flèche pour tourner la plaque', 'Tippe auf einen Pfeil, um die Platte zu drehen', 'Toque em uma seta para girar a placa', '点击箭头转动那块转盘', 'प्लेट घुमाने के लिए तीर छुएँ', 'المس سهمًا لتدوير تلك الصفيحة'],
-    'hint_over': ['Five in a row wins', 'Cinco en línea gana', 'Cinq alignées gagnent', 'Fünf in einer Reihe gewinnt', 'Cinco em linha vence', '五子连线获胜', 'पाँच की पंक्ति जीतती है', 'خمس في صف تفوز'],
+    'hint_twist': ['{cell} selected · Choose an arrow', '{cell} elegido · Elige una flecha', '{cell} choisi · Choisissez une flèche', '{cell} gewählt · Wähle einen Pfeil', '{cell} selecionado · Escolha uma seta', '已选 {cell} · 请选择箭头', '{cell} चुना · तीर चुनें', 'تم اختيار {cell} · اختر سهمًا'],
+    'draw_both': ['Both colors have five in a row', 'Ambos colores tienen cinco en línea', 'Les deux couleurs ont cinq billes alignées', 'Beide Farben haben fünf in einer Reihe', 'As duas cores têm cinco em linha', '双方都已五子连线', 'दोनों रंगों के पाँच कंचे एक पंक्ति में हैं', 'لكل لون خمس كرات في صف'],
+    'draw_full': ['The board is full with no line of five', 'Tablero lleno sin cinco en línea', 'Plateau plein, sans ligne de cinq', 'Brett voll, keine Fünferreihe', 'Tabuleiro cheio sem cinco em linha', '棋盘已满，双方均未五子连线', 'बोर्ड भर गया और किसी के पाँच एक पंक्ति में नहीं हैं', 'امتلأت اللوحة دون خمس كرات في صف'],
+    'win_place': ['The placement made five in a row', 'La colocación completó cinco en línea', 'La pose a aligné cinq billes', 'Das Legen ergab eine Fünferreihe', 'A colocação formou cinco em linha', '放珠后即成五子连线', 'कंचा रखते ही पाँच की पंक्ति बनी', 'أكمل وضع الكرة صفًا من خمس كرات'],
+    'win_twist': ['The twist made five in a row', 'El giro completó cinco en línea', 'La rotation a aligné cinq billes', 'Die Drehung ergab eine Fünferreihe', 'O giro formou cinco em linha', '转盘转动后形成五子连线', 'घुमाने पर पाँच की पंक्ति बनी', 'أكمل التدوير صفًا من خمس كرات'],
+    'ended': ['Match ended', 'Partida terminada', 'Partie terminée', 'Partie beendet', 'Partida encerrada', '对局结束', 'मैच समाप्त', 'انتهت المباراة'],
     'turn_cw': ['Turn the {plate} clockwise', 'Girar la {plate} en sentido horario', 'Tourner la {plate} dans le sens horaire', '{plate} im Uhrzeigersinn drehen', 'Girar a {plate} no sentido horário', '顺时针转动{plate}', '{plate} को घड़ी की दिशा में घुमाएँ', 'أدر {plate} باتجاه عقارب الساعة'],
     'turn_ccw': ['Turn the {plate} counterclockwise', 'Girar la {plate} en sentido antihorario', 'Tourner la {plate} dans le sens antihoraire', '{plate} gegen den Uhrzeigersinn drehen', 'Girar a {plate} no sentido anti-horário', '逆时针转动{plate}', '{plate} को घड़ी की उल्टी दिशा में घुमाएँ', 'أدر {plate} عكس اتجاه عقارب الساعة'],
     'winning_marble': ['Winning marble at {cell}', 'Canica ganadora en {cell}', 'Bille gagnante en {cell}', 'Gewinnkugel auf {cell}', 'Bolinha vencedora em {cell}', '{cell}的获胜弹珠', '{cell} पर जीतने वाला कंचा', 'كرة فائزة في {cell}'],
@@ -555,6 +559,8 @@ def package():
                     before_views + after_views, ['Before: mover', 'Before: spectator', 'After: mover', 'After: spectator'])]}
         if 'payouts' in after:
             case['expected_payouts'] = after['payouts']
+        if 'outcome' in after:
+            case['expected_outcome'] = after['outcome']
         cases.append(case)
     expected = {'Five in a row by placing, without a turn': 0, 'Turning a plate completes five': 0,
                 'A turn that gives both players five is a draw': -1}

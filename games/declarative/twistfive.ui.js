@@ -46,9 +46,12 @@ var LINES = (function () {
   }
   return out;
 })();
+function five(board, seat) {
+  return LINES.find(function (line) { return line.every(function (cell) { return board[cell] === seat; }); });
+}
 function placementWins(board, seat, cell) {
   var b = board.slice(); b[cell] = seat;
-  return LINES.some(function (line) { return line.every(function (x) { return b[x] === seat; }); });
+  return Boolean(five(b, seat));
 }
 function plateCenter(q) { return {x: 105 + PLATE * (q & 1), y: 105 + PLATE * (q >> 1)}; }
 function cellCenter(cell) { return {x: (cell % 6) * CELL + CELL / 2, y: Math.floor(cell / 6) * CELL + CELL / 2}; }
@@ -68,7 +71,10 @@ var gameUI = {
     var color = function (seat) { return seat === 0 ? S.gold : S.black; };
     var name = function (seat) {
       var p = players[seat];
-      var label = fill(S.seat_name, {color: color(seat), name: p && p.name ? p.name : fill(S.player, {n: seat + 1})});
+      var playerName = p && p.name ? p.name : fill(S.player, {n: seat + 1});
+      var chars = Array.from(playerName);
+      if (chars.length > 20) playerName = chars.slice(0, 19).join('') + '…';
+      var label = fill(S.seat_name, {color: color(seat), name: playerName});
       // Your own seat says so everywhere it is named.
       return seat === m.my_player_index ? fill(S.you, {name: label}) : label;
     };
@@ -129,16 +135,21 @@ var gameUI = {
       var placed = view.board.slice(); placed[local.pending] = view.cur;
       for (var p = 0; p < 4; p++) for (var d = 0; d < 2; d++) {
         var direction = DIRECTIONS[d], after = twisted(placed, p, direction), preview = [];
-        plateCells(p).forEach(function (cellAfter) {
-          if (after[cellAfter] < 0) return;
+        var cells = plateCells(p);
+        var occupied = cells.filter(function (cellAfter) { return after[cellAfter] >= 0; });
+        // Mark the corners of an empty plate so it also previews on touch.
+        var previewCells = occupied.length ? occupied : [cells[0], cells[2], cells[6], cells[8]];
+        previewCells.forEach(function (cellAfter) {
           var at = cellCenter(cellAfter);
-          preview.push({position: {x: at.x + 75, y: at.y + 75}, color: after[cellAfter] === 0 ? '#ffc93c' : '#2a2a3a'});
+          var ghost = {position: {x: at.x + 75, y: at.y + 75}, color: '#647995'};
+          if (after[cellAfter] >= 0) ghost.asset = after[cellAfter] === 0 ? 'gold' : 'black';
+          preview.push(ghost);
         });
         var target = {id: 'twist-' + p + '-' + direction, board: 'frame', position: arrowAt(p, direction),
                       asset: direction === 'clockwise' ? 'arrow_cw' : 'arrow_ccw',
                       hit_area: {x: -38, y: -38, width: 76, height: 76}, color: '#ffd76a',
-                      aria_label: fill(direction === 'clockwise' ? S.turn_cw : S.turn_ccw, {plate: plateNames[p]})};
-        if (preview.length) target.preview = preview;
+                      aria_label: fill(direction === 'clockwise' ? S.turn_cw : S.turn_ccw, {plate: plateNames[p]}),
+                      preview: preview};
         targets.push(target);
       }
     } else if (acting && !result.make_move) {
@@ -148,26 +159,35 @@ var gameUI = {
                       aria_label: fill(S.hole, {cell: cellName(h)}), color: view.cur === 0 ? '#ffcc4d' : '#c9d6ea'});
       }
     }
-    var status;
-    if (m.status === 'over' || view.winner !== null) status = view.winner === -1 ? S.draw : fill(S.wins, {name: name(view.winner)});
+    var lines = view.line ? [view.line] : [];
+    if (view.winner === -1) lines = [five(view.board, 0), five(view.board, 1)].filter(Boolean);
+    var status, hint;
+    if (view.winner === -1) {
+      status = S.draw;
+      hint = lines.length === 2 ? S.draw_both : S.draw_full;
+    } else if (view.winner !== null) {
+      status = fill(S.wins, {name: name(view.winner)});
+      hint = view.last && view.last.direction ? S.win_twist : S.win_place;
+    } else if (m.status === 'over') status = S.ended;
     else if (twisting) status = fill(S.twist_turn, {name: name(view.cur)});
     else if (acting) status = fill(S.place_turn, {name: name(view.cur)});
     else status = fill(S.waiting, {name: name(view.cur)});
-    var hint = twisting ? S.hint_twist : acting ? S.hint_place : view.winner !== null || m.status === 'over' ? S.hint_over : '';
-    labels.push({id: 'status', text: status, x: 16, y: 6, font_size: 20, color: view.winner !== null && view.winner >= 0 ? '#ffd76a' : '#f4f1e8'});
-    if (hint) labels.push({id: 'hint', text: hint, x: 16, y: 33, font_size: 15, color: '#ffd76a'});
+    if (twisting) hint = fill(S.hint_twist, {cell: cellName(local.pending)});
+    else if (acting && !result.make_move) hint = S.hint_place;
+    labels.push({id: 'status', text: status, x: 16, y: 5, font_size: 23, color: view.winner !== null && view.winner >= 0 ? '#ffd76a' : '#f4f1e8'});
+    if (hint) labels.push({id: 'hint', text: hint, x: 16, y: 33, font_size: 20, color: '#ffd76a'});
     // No small decorations: the host sizes the canvas so its smallest object
     // stays at least 32px, so a tiny icon would force scrolling.
-    if (view.line) {
+    lines.forEach(function (line, i) {
       // Paths draw below pieces, so the five winning marbles also get rings
       // drawn above everything.
-      view.line.forEach(function (cell, k) {
-        pieces.push({id: 'win-' + k, type: 'win_ring', board: 'board', position: {cell: String(cell)}, z: 6, actions: [],
+      line.forEach(function (cell, k) {
+        pieces.push({id: 'win-' + (i * 5 + k), type: 'win_ring', board: 'board', position: {cell: String(cell)}, z: 6, actions: [],
                      aria_label: fill(S.winning_marble, {cell: cellName(cell)})});
       });
-      var a = cellCenter(view.line[0]), b = cellCenter(view.line[4]);
-      paths.push({id: 'win-line', points: [{x: a.x + 75, y: a.y + 135}, {x: b.x + 75, y: b.y + 135}], color: '#ff5d8f', width: 10});
-    }
+      var a = cellCenter(line[0]), b = cellCenter(line[4]);
+      paths.push({id: i === 0 ? 'win-line' : 'win-line-' + i, points: [{x: a.x + 75, y: a.y + 135}, {x: b.x + 75, y: b.y + 135}], color: '#ff5d8f', width: 10});
+    });
     result.scene = {pieces: pieces, targets: targets, labels: labels, controls: controls, paths: paths};
     if (!event) {
       // The final scene contains the accepted position. Explicit, parallel
