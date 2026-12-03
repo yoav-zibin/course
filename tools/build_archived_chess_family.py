@@ -262,7 +262,7 @@ def rebuild(kind, package, source, assets):
         types.update({
             "recent_square": piece("rect", unit - 2, "#dbbb69"),
             "checked_square": piece("rect", unit - 2, "#fa9087"),
-            "source_dot": piece("circle", unit * .21, "#11323e"),
+            "source_dot": piece("circle", unit * .21, "#f6c65b"),
             "target_dot": piece("circle", unit * .24, "#fdf8df"),
             "target_outline": piece("circle", unit * .36, "#11323e"),
         })
@@ -306,6 +306,8 @@ def rebuild(kind, package, source, assets):
                           for size in range(1, 5)})
     selector = package["declarative_ui"]["strings"]
     retained = sorted(key for key in selector if kind in DRAW_CONTROLS or kind == "three_minute_chess" or mode in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo", "khet"} or key.startswith("server_") or key == "title")
+    if kind == "three_check_chess":
+        retained = [key for key in retained if key not in THREE_CHECK_TEXT]
     instructions = DRAUGHTS_INSTRUCTIONS if mode in {"draughts", "tower", "runners"} else CHESS_INSTRUCTIONS
     if mode == "amazons":
         instructions = AMAZON_INSTRUCTIONS
