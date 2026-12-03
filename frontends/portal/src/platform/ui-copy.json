@@ -3494,6 +3494,69 @@
     "hi": "अपने मैचों में वापस जाएँ।",
     "ar": "عُد إلى مبارياتك."
   },
+  "Previous opponents": {
+    "es": "Oponentes anteriores",
+    "fr": "Adversaires précédents",
+    "de": "Frühere Gegner",
+    "pt": "Adversários anteriores",
+    "zh": "以往的对手",
+    "hi": "पिछले प्रतिद्वंद्वी",
+    "ar": "الخصوم السابقون"
+  },
+  "Could not load previous opponents.": {
+    "es": "No se pudieron cargar los oponentes anteriores.",
+    "fr": "Impossible de charger les adversaires précédents.",
+    "de": "Frühere Gegner konnten nicht geladen werden.",
+    "pt": "Não foi possível carregar os adversários anteriores.",
+    "zh": "无法加载以往的对手。",
+    "hi": "पिछले प्रतिद्वंद्वियों की सूची लोड नहीं हो सकी।",
+    "ar": "تعذّر تحميل قائمة الخصوم السابقين."
+  },
+  "Add to match": {
+    "es": "Añadir a la partida",
+    "fr": "Ajouter à la partie",
+    "de": "Zur Partie hinzufügen",
+    "pt": "Adicionar à partida",
+    "zh": "加入对局",
+    "hi": "मैच में जोड़ें",
+    "ar": "إضافة إلى المباراة"
+  },
+  "Send invite": {
+    "es": "Enviar invitación",
+    "fr": "Envoyer l’invitation",
+    "de": "Einladung senden",
+    "pt": "Enviar convite",
+    "zh": "发送邀请",
+    "hi": "आमंत्रण भेजें",
+    "ar": "إرسال دعوة"
+  },
+  "Invited": {
+    "es": "Invitación enviada",
+    "fr": "Invitation envoyée",
+    "de": "Eingeladen",
+    "pt": "Convite enviado",
+    "zh": "已邀请",
+    "hi": "आमंत्रण भेजा गया",
+    "ar": "تمت الدعوة"
+  },
+  "Accept invitation": {
+    "es": "Aceptar invitación",
+    "fr": "Accepter l’invitation",
+    "de": "Einladung annehmen",
+    "pt": "Aceitar convite",
+    "zh": "接受邀请",
+    "hi": "आमंत्रण स्वीकार करें",
+    "ar": "قبول الدعوة"
+  },
+  "{v0} seconds per turn": {
+    "es": "{v0} s por turno",
+    "fr": "{v0} s par tour",
+    "de": "{v0} Sekunden pro Zug",
+    "pt": "{v0} s por turno",
+    "zh": "每回合 {v0} 秒",
+    "hi": "हर चाल के लिए {v0} सेकंड",
+    "ar": "{v0} ثانية لكل دور"
+  },
   "Invite friends": {
     "es": "Invitar amigos",
     "fr": "Inviter des amis",

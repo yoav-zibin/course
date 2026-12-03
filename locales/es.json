@@ -138,6 +138,8 @@
   "notify.invite_request": "{name} te invitó a jugar a {game}",
   "notify.rematch_request": "{name} pidió una revancha en {game}",
   "notify.rematch_started": "{name} inició una revancha en {game}",
+  "notify.opponent_added": "{name} te añadió a una partida en {game}",
+  "notify.opponent_invited": "{name} te invitó a una partida en {game}",
   "notify.test": "Notificación de prueba de BuildPlay",
   "ui.app_name": "BuildPlay",
   "ui.nav.portal": "Portal",
