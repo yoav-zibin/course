@@ -2262,3 +2262,21 @@ equal scores. [Pagat’s rules][bastra-pagat] · [Clearwave’s rules][bastra-cl
 [bastra-v1]: https://buildplay.fun/games/515b2eec-7f69-459f-a6b4-6f667dfa54b5/versions/1
 [bastra-pagat]: https://www.pagat.com/fishing/basra.html
 [bastra-clearwave]: https://gamenight.clearwaveapps.com/play/basra/
+
+### Boggle v5
+
+From [pinned v4](https://buildplay.fun/games/7ef83fe8-54d9-4e5b-aedc-3a22ea3a7bae/versions/4),
+write the declarative UI code and game logic rules to `ui.js` and
+`rules.txt`. Extract the presentation's boards, piece types, strings and
+viewport into their matching JSON files. Write the seven authored locales
+without synthesized English to `translations.json`, and write the tutorial's
+HTML and text to `tutorial.json` as `html` and `text`. Use sorted two-space
+UTF-8 JSON and one trailing newline per file. Apply `boggle-v4.patch` with
+`patch -p1`.
+
+The shorter board shows the current word and traces its route, gives distinct
+feedback for duplicate and out-of-list words, and uses the acting player's
+claim count in pass-and-play. BuildPlay takes turns claiming words once per
+match, with a ten-claim limit per player and consecutive passes ending the
+hunt. It uses classic 4×4 adjacency and length-based scoring for its English
+word list. [Hasbro rules](https://www.hasbro.com/common/instruct/40960.pdf)
