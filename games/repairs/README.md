@@ -3,6 +3,11 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Janggi v10, export [pinned v9][janggi-v9] and write its presentation
+code to `ui.js` with one trailing newline. Apply `janggi-v9.patch` with
+`patch -p1`. Pass-and-play shows the active player's name and keeps the
+board facing the same direction through moves and replays.
+
 For Janggi v9, export the [pinned v8 authoring package][janggi-v8].
 Write the server and UI code and the UI instructions to `server.js`, `ui.js`
 and `ui_instructions.txt`. Serialize the rest of `declarative_ui`, the seven
@@ -21,6 +26,7 @@ after two consecutive passes or 240 turns. See the
 [Korean Janggi Federation tournament rules][janggi-kojf].
 
 [janggi-v8]: https://buildplay.fun/games/544109aa-ca2e-4ee3-b057-8d6165708992/versions/8
+[janggi-v9]: https://buildplay.fun/games/544109aa-ca2e-4ee3-b057-8d6165708992/versions/9
 [janggi-kja]: https://koreajanggi.cafe24.com/business/business3.php
 [janggi-kojf]: https://kojf.net/theme/sample30/html/content03.php
 
