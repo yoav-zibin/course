@@ -3,6 +3,28 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Kisolo v9, export the [pinned v8 authoring package][kisolo-v8].
+Write `server_code`, the UI code and the UI instructions to `server.js`,
+`ui.js` and `ui_instructions.txt`. Serialize the declarative UI without
+`ui_code`, the seven authored translations and the existing examples with
+their schemas as `presentation.json`, `translations.json` and
+`unit_tests.json`. Use sorted, two-space UTF-8 JSON and one trailing newline
+per file. Apply `kisolo-v8.patch` with `patch -p1`.
+
+The displayed rows follow the two counterclockwise circuits and keep facing
+pits aligned. The board distinguishes sowing from mandatory captures, shows
+front-row totals and marks the source and emptied pits from the last move.
+The terminal view has no legal pits and gives the reason for a win or draw.
+The BuildPlay variant uses a regular 4×7 opening with three seeds per pit,
+compulsory facing captures, a relay from the next occupied pit, an occupied
+previous landing pit for relay captures, a front-row win and digital draw
+limits. [Townshend, pp. 45–47][kisolo-townshend] ·
+[Digital Ludeme Project][kisolo-ludii]
+
+[kisolo-v8]: https://buildplay.fun/games/d6d9c54e-1953-411c-a05b-e06f00716e19/versions/8
+[kisolo-townshend]: https://urem.ulb.ac.be/IMG/pdf/1582-pdf-mancala_zaire_townshend_cedaf_1977.pdf#page=47
+[kisolo-ludii]: https://ludii.games/details.php?keyword=Kisolo
+
 For Omweso v7, export the [pinned v6 authoring package][omweso-v6].
 Write the server code, UI code, description and instructions to
 `server.js`, `ui.js`, `description.txt` and `ui_instructions.txt`.
