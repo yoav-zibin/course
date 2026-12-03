@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Hanamikoji (Duel) v2
+
+Export [pinned v1][hanamikoji-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `translations.json` without the
+synthesized English entry, `rules.txt`, and `ui_instructions.txt`. Use sorted
+two-space UTF-8 JSON with final newlines and a single final newline per
+source or text file. Apply [hanamikoji-v1.patch](hanamikoji-v1.patch) with
+`patch -p1`. Rebuild the [authored presentation](../declarative/hanamikoji.json)
+from its [reducer](../declarative/hanamikoji_ui.js) with
+`python3 tools/build_archived_tactical_cards.py hanamikoji`.
+
+BuildPlay uses seat one to open and a five-round cap. The four actions,
+alternating round starters, persistent favor markers, and priority for 11
+charm points follow [EmperorS4's rules][hanamikoji-rules]. The table shows
+scores by seat, favor ownership by marker, each Competition pair, and the
+final gift counts including Secret cards. The computer balances its offer
+using public gift counts and its own cards. The rules credit Kota Nakayama.
+
+[hanamikoji-v1]: https://buildplay.fun/games/a79e990f-68a5-4074-a310-acf449b43418/versions/1
+[hanamikoji-rules]: https://en.emperors4.com/game/hanamikoji
+
 ### Seirawan chess v2
 
 Export [pinned v1][seirawan-v1] as `server.js`, `ui.js`,

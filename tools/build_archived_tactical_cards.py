@@ -1,4 +1,5 @@
 """Compile the scene descriptions for four archived tactical card games."""
+import argparse
 import json
 import re
 
@@ -7,7 +8,7 @@ from build_archived_abstract_games import PACKAGES
 GAMES = {
     "dead_mans_draw": ("#322925", "#4b3630", 657),
     "balloon_cup": ("#25374d", "#344e67", 692),
-    "hanamikoji": ("#3c293a", "#543c51", 689),
+    "hanamikoji": ("#3c293a", "#543c51", 794),
     "sea_salt_and_paper": ("#203b49", "#335463", 665),
 }
 
@@ -58,12 +59,21 @@ def rebuild(package, kind, source):
         "favor_empty": tile(34, 34, "#d8ccba", 21, "circle"),
     })
     strings = package["declarative_ui"]["strings"]
+    width = 680
+    field_x, field_y, field_height = 12, 145, 304
+    if kind == "hanamikoji":
+        width = 470
+        field_x, field_y, field_height = 10, 172, 168
+        for i in range(7):
+            portrait = types["portrait_" + str(i)]
+            types["geisha_" + str(i)] = {**portrait, "width": 48, "height": 47}
+        source = (PACKAGES / "hanamikoji_ui.js").read_text(encoding="utf-8")
     return {
-        "format": "buildplay-ui", "version": 1, "viewport": {"width": 680, "height": height},
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": width, "height": height},
         "boards": [
-            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 680, "height": height,
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
              "color": bg, "line_color": bg},
-            {"id": "table", "kind": "zone", "x": 12, "y": 145, "width": 656, "height": 304,
+            {"id": "table", "kind": "zone", "x": field_x, "y": field_y, "width": width - 2 * field_x, "height": field_height,
              "color": field, "line_color": "#998776"},
         ],
         "piece_types": types, "strings": strings,
@@ -74,7 +84,10 @@ def rebuild(package, kind, source):
 
 if __name__ == "__main__":
     source = (PACKAGES / "archived_tactical_cards_ui.js").read_text(encoding="utf-8")
-    for kind in GAMES:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("game", nargs="?", choices=GAMES)
+    args = parser.parse_args()
+    for kind in ([args.game] if args.game else GAMES):
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
         package["declarative_ui"] = rebuild(package, kind, source)
