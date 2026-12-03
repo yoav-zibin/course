@@ -12,7 +12,7 @@ ARCHIVED_TABLE_GAMES |= STAGED_TABLE_GAMES | SEQUENCE_GAMES
 ACTION_GAMES = ARCHIVED_TABLE_GAMES | {"one_thousand_one", "mariage", "skitgubbe", "trappola", "trekort", "tute", "twenty_nine"}
 CHOICE_GAMES = ACTION_GAMES | {"auction_whist", "bid_euchre", "oh_hell", "pinochle"}
 EXCHANGE_GAMES = {"bourre", "rams"}
-CONTRACT_GAMES = {"brandeln", "forty_five", "rook", "swedish_whist"}
+CONTRACT_GAMES = {"brandeln", "forty_five", "rook"}
 INDEXED_GAMES = {"doppelkopf", "jass", "klaberjass", "schafkopf", "tarneeb"}
 STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "calabresella", "chicago",
                   "funfzehnern", "karnoffel", "knuffeln", "polignac", "ramsch", "reversis", "ristikontra"}
@@ -141,8 +141,7 @@ def rebuild(kind, package, source):
     if kind in {"calabresella", "karnoffel", "knuffeln", "ramsch", "ristikontra", "cucu", "kille_varmland", "poch"}:
         settings["shared_outcome"] = True
     selector = package["declarative_ui"]["strings"]
-    retained = sorted(key for key in selector if kind in ACTION_GAMES or key.startswith("server_") or key == "title" or
-                      kind == "swedish_whist" and key in {"high", "low"})
+    retained = sorted(key for key in selector if kind in ACTION_GAMES or key.startswith("server_") or key == "title")
     for index, locale in enumerate(LOCALES):
         previous = selector if locale == "en" else package["translations"][locale]["client_strings"]
         strings = {key: previous[key] for key in retained}
