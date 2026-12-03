@@ -13,6 +13,9 @@ previews the last drop and records the last sow, capture and result.
 Pass-and-play opens directly on the public board. The computer accounts for
 the final sweep when choosing a move. The 600-move limit and sweep remain
 as specified by the published BuildPlay rules.
+Apply `toguz-korgool-v8-tutorial.patch` afterward to the sorted two-space
+UTF-8 `tutorial.json` and `translations.json`. This metadata update explains
+the single-ball move, tuz restrictions, end-of-game sweep and draw.
 
 For Guess Who v13, apply `guess-who-v12.patch` to the authoring package pinned
 at v12 (`3edeeff4-d411-4ed6-b6f3-4f38ae235492`). Extract the server and UI code,
