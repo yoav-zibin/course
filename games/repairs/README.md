@@ -5461,3 +5461,21 @@ document variations in when the center can be used. BuildPlay opens the
 center after the first two placements and draws after 200 total moves.
 The revised board identifies the active player, marks the closed center,
 supports tap and drag slides, and emphasizes the latest move and winning line.
+
+### Yahtzee v2
+
+Export [pinned v1](https://buildplay.fun/games/fa3650a5-ef8e-4688-9306-ffa270baecd5/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt`,
+`ui-instructions.txt`, and `all-state-public.json`. Take `unit-tests.json`
+from the [original package](https://github.com/yoav-zibin/course/blob/4152994/games/declarative/yahtzee.json).
+Use sorted two-space UTF-8 JSON with unescaped Unicode and a final newline.
+Apply [yahtzee-v1.patch](yahtzee-v1.patch) with `patch -p1`. Rebuild the
+authored package with `python3 tools/build_archived_table_sheets.py yahtzee`.
+
+[Hasbro's rulebook](https://www.hasbro.com/common/instruct/yahtzee.pdf)
+describes thirteen rounds, up to three rolls per turn, the upper bonus and
+repeat-Yahtzee Joker rules. BuildPlay retains its two- to six-player variant
+with regular category scoring on every roll. The new scorecard shows the
+active player, playable scores, held dice, the last score and the result.
+Rerolling applies the chosen holds in one move.

@@ -13,8 +13,10 @@ def piece(shape, width, height, color, **text):
 
 
 def rebuild(package, kind, source):
-    dice = kind in {"orchard", "yahtzee"}
-    height = {"orchard": 619, "yahtzee": 619, "nain_jaune": 640}.get(kind, 565)
+    if kind == "yahtzee":
+        return rebuild_yahtzee(package, source)
+    dice = kind == "orchard"
+    height = {"orchard": 619, "nain_jaune": 640}.get(kind, 565)
     strings = package["declarative_ui"]["strings"]
     types = {
         "edge": piece("rect", 76, 84, "#89d0c2"),
@@ -57,6 +59,31 @@ def rebuild(package, kind, source):
     }
 
 
+def rebuild_yahtzee(package, source):
+    width, height = 620, 678
+    strings = package["declarative_ui"]["strings"]
+    return {
+        "format": "buildplay-ui",
+        "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": width,
+             "height": height, "color": "#213935", "line_color": "#213935"},
+        ],
+        "piece_types": {
+            "die": piece("dice", 80, 80, "#f7efdf", text_color="#213935"),
+            "empty_die": piece("rect", 80, 80, "#39554e"),
+            "held": piece("rect", 94, 94, "#edbd63"),
+            "roll_button": piece("rect", 196, 50, "#edbd63", font_size=23, text_color="#213935"),
+            "open_score": piece("rect", 274, 46, "#d4e5d8", font_size=21, text_color="#213935"),
+            "empty_score": piece("rect", 274, 46, "#39554e", font_size=21, text_color="#dfede4"),
+            "filled_score": piece("rect", 274, 46, "#2c453f", font_size=21, text_color="#dfede4"),
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=list(GAMES))
@@ -67,11 +94,13 @@ if __name__ == "__main__":
         kind = GAMES[game]
         filename = {
             "orchard": "archived_dice_sheets_ui.js",
-            "yahtzee": "archived_dice_sheets_ui.js",
+            "yahtzee": "yahtzee_ui.js",
             "nain_jaune": "nain_jaune_ui.js",
         }.get(kind, "archived_hand_tables_ui.js")
         source = (PACKAGES / filename).read_text(encoding="utf-8")
         path = PACKAGES / f"{game}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
         package["declarative_ui"] = rebuild(package, kind, source)
+        if kind == "yahtzee":
+            package["server_code"] = (PACKAGES / "yahtzee_rules.js").read_text(encoding="utf-8")
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
