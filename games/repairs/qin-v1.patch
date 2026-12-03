@@ -170,8 +170,8 @@
 -      scene.controls.push({id,label,kind:'button'});
 -      if (move) moves.set(id,move);
 +    const piece = (id, type, position, extra = {}) => {
-+      scene.pieces.push({id, type, board: 'main', position, ...extra});
-@@ -46,21 +51,24 @@
++      scene.pieces.push({id, type, board: 'main', position, actions: [], ...extra});
+@@ -46,21 +51,26 @@
 -    const winnerNames = view.winners?.map(i=>names[i]).join(' · ') || (view.winner == null ? '' : names[view.winner]);
 -    const status = over ? (winnerNames ? t(qin?'wins':'winners',{names:winnerNames,name:winnerNames}):
 -      t('board_draw')) : t(qin ? active?'your_move':'waiting_for' : 'turn',{name:names[seat]});
@@ -198,8 +198,10 @@
 +        hit_area: {x: -width / 2, y: -height / 2, width, height}, ...extra});
 +    };
 +
-+    const status = over ? (view.draw ? t('board_draw') : t('wins', {name: names[view.winner]}))
-+      : t(active ? 'qin_your_turn' : 'qin_turn', {name: names[view.to_move]});
++    let status = t(active ? 'qin_your_turn' : 'qin_turn', {name: names[view.to_move]});
++    if (over) {
++      status = view.draw ? t('board_draw') : view.winner == null ? t('over') : t('wins', {name: names[view.winner]});
++    }
 +    label('status', status, 14, 8, 27);
 +    for (const [i, name] of names.entries()) {
 +      const x = 14 + i * 292;
@@ -217,7 +219,7 @@
 +      const n = i + 1;
 +      if (view.last?.includes(i) || owner >= 0 || START.has(i)) {
 +        piece('rim_' + i, view.last?.includes(i) ? 'last' : owner >= 0 ? 'rim_' + owner : 'start', pos);
-@@ -68,18 +76,6 @@
+@@ -68,18 +78,6 @@
 -      let options=[];
 -      if (active && selected!==null) {
 -        const twin = hand.indexOf(hand[selected]);
@@ -242,7 +244,7 @@
 +      piece('cell_' + i, color >= 0 ? 'region_' + color : town ? 'village' : 'field', pos, {
 +        text: town ? '⌂' : COLOR_MARKS[color] ?? '',
 +        aria_label: t(key, {n, name: names[owner]}),
-@@ -87,60 +83,3 @@
+@@ -87,60 +85,3 @@
 -      if (active && selected!==null) control('turn_tile',t('turn_button'));
 -      if (active && selected!==null) control('clear',t('back_button'));
 -    } else if (keltis) {
@@ -306,7 +308,7 @@
 +      if (view.pg[i] && owner >= 0) {
 +        piece('pagoda_' + i, 'pagoda_' + owner, {x: x + 11, y: y - 11},
 +          {text: String(view.pg[i]), z: 1});
-@@ -149,2 +88,41 @@
+@@ -149,2 +90,41 @@
 -    const move=active && !over ? moves.get(event):null;
 -    return {scene,local_state:{key,selected,rot},...(move?{make_move:move}:{})};
 +

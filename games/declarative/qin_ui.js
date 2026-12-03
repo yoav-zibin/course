@@ -44,15 +44,17 @@ const gameUI = {
       scene.labels.push({id, text, x, y, font_size, color});
     };
     const piece = (id, type, position, extra = {}) => {
-      scene.pieces.push({id, type, board: 'main', position, ...extra});
+      scene.pieces.push({id, type, board: 'main', position, actions: [], ...extra});
     };
     const target = (id, position, aria_label, width, height, extra = {}) => {
       scene.targets.push({id, board: 'main', position, aria_label, color: '#ffe9a89e',
         hit_area: {x: -width / 2, y: -height / 2, width, height}, ...extra});
     };
 
-    const status = over ? (view.draw ? t('board_draw') : t('wins', {name: names[view.winner]}))
-      : t(active ? 'qin_your_turn' : 'qin_turn', {name: names[view.to_move]});
+    let status = t(active ? 'qin_your_turn' : 'qin_turn', {name: names[view.to_move]});
+    if (over) {
+      status = view.draw ? t('board_draw') : view.winner == null ? t('over') : t('wins', {name: names[view.winner]});
+    }
     label('status', status, 14, 8, 27);
     for (const [i, name] of names.entries()) {
       const x = 14 + i * 292;
