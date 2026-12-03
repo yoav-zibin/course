@@ -3030,3 +3030,27 @@ targets and a dedicated ace suit choice support narrow screens.
 
 [macau-v1]: https://buildplay.fun/games/37cd9e7e-6b01-4d03-986c-5aa7844095f3/versions/1
 [macau-lite]: https://litegames.freshdesk.com/en/support/solutions/articles/60000701373-crazy-eights-rules-macau
+
+### Fünfzehnern v2
+
+Export the [pinned v1 game][funfzehnern-v1] rules and reducer as
+`server.js` and `ui.js` with their original line endings. Save the
+description, rules, and UI instructions as `description.txt`, `rules.txt`,
+and `ui_instructions.txt`. Save the remaining declarative UI fields as
+`presentation.json` with sorted top-level keys. Save the original authored
+tutorial, seven translations, and approved examples and schemas as
+`tutorial.json`, `translations.json`, and `unit_tests.json`. Use two-space
+UTF-8 JSON and trailing newlines for these files. Apply
+[funfzehnern-v1.patch](funfzehnern-v1.patch) with `patch -p1`. The maintained
+source is [the complete game package](../declarative/funfzehnern.json).
+
+BuildPlay's four-player variant deals two packets of four per player and
+compares captured points after eight tricks. The lead is unrestricted and
+the trick winner leads again, including across the redeal. See the
+[Denexa rules][funfzehnern-denexa] for the traditional eight-card hand,
+restricted leading, Zwang and scoring against fifteen. The repair shuffles
+with the platform's match seed and shows the completed trick, who took it,
+what it scored, the current turn and legal cards.
+
+[funfzehnern-v1]: https://buildplay.fun/games/2a3a12a0-d0ec-42a3-90c8-3cec09464cdd/versions/1
+[funfzehnern-denexa]: https://www.denexa.com/blog/funfzehnern-fifteens/
