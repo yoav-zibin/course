@@ -97,6 +97,9 @@ highlights legal card actions, and reports the last play and result.
 Deals use the match seed. Runs use a low Ace and put Jack after 7.
 The existing offer-and-pass flow and fixed meld groups are preserved.
 
+For Conquian v8, apply `conquian-v7.patch` to v7’s `ui.js` to keep the
+seat panels, stock and empty slot read-only.
+
 The [match outcome catalog](match-outcomes.json) records the pinned source and
 terminal result rule for each candidate. `tools/update_game_outcomes.py`
 generates the server-code edit, verifies its version, and submits it through
