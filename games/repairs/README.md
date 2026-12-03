@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Jeson Mor v2
+
+Export [pinned v1][jeson-mor-v1] and apply [jeson-mor-v1.patch](jeson-mor-v1.patch)
+with `patch -p1`. Write `declarative_ui.ui_code` to `ui.js`, the remaining
+presentation to `presentation.json`, the seven authored locales to
+`translations.json`, and the English UI instructions to `ui_instructions.txt`.
+Use sorted two-space UTF-8 JSON and end each file with a newline. The authored
+package is in [jeson_mor.json](../declarative/jeson_mor.json).
+
+White opens at the bottom and the coordinates match the rules. Players can tap
+or drag highlighted knights to legal destinations and see the active side,
+captures, e5 control and the result. The BuildPlay variant uses nine knights
+per side on a 9×9 board, immediate wins for leaving e5 or taking the last
+opposing knight, loss with no legal move, and a draw after 400 moves without
+a winner. [igGameCenter rules][jeson-mor-iggamecenter] · [Gambiter rules][jeson-mor-gambiter]
+
+[jeson-mor-v1]: https://buildplay.fun/games/5842a776-5df9-491d-b263-0d7db10c67b9/versions/1
+[jeson-mor-iggamecenter]: https://www.iggamecenter.com/en/rules/jesonmor
+[jeson-mor-gambiter]: https://gambiter.com/chess/variants/Jeson_mor.html
+
 ### Lewis & Clark v2
 
 Export [pinned v1][lewis-and-clark-v1] and write the server code, UI code,
