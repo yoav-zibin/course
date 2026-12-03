@@ -16,6 +16,15 @@ def test_random_opponents_use_game_player_count_and_elo(api: Api) -> None:
         user = store.get_user(user_id)
         store.put_user(replace(user, game_ratings={game: rating}))
 
+    bracket = "/matches/random-opponent/bracket"
+    assert api.request("GET", bracket, params={"game_id": game}).status_code == 401
+    for user_id, game_id, lower in [
+        (alice, game, 1500), (bob, game, 1500), (carol, game, 1600), (carol, other_game, 1500),
+    ]:
+        assert api.ok("GET", bracket, as_user=user_id, params={"game_id": game_id}) == {
+            "lower": lower, "upper": lower + 99,
+        }
+
     def find(user_id, players=2, game_id=game):
         return api.ok("POST", "/matches/random-opponent", as_user=user_id,
                       json={"game_id": game_id, "target_player_count": players})
@@ -42,6 +51,9 @@ def test_random_opponents_use_game_player_count_and_elo(api: Api) -> None:
     assert started["id"] == match_id and started["status"] == "ongoing"
     assert sorted(player["rating"] for player in started["players"]) == [1500, 1599]
     assert started["invite_code"] is None
+    notifications = api.ok("GET", "/users/me/notifications", as_user=alice)["items"]
+    assert any(row["event"] == "random_match_started" and row["match_id"] == match_id
+               for row in notifications)
     assert api.request("GET", path, as_user=dave).status_code == 404
     assert find(dave)["id"] != match_id
 

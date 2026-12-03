@@ -144,6 +144,7 @@
   "notify.player_left": "{name} saiu de {game}",
   "notify.invite_request": "{name} convidou você para jogar {game}",
   "notify.rematch_request": "{name} pediu uma revanche em {game}",
+  "notify.random_match_started": "Sua partida com adversários aleatórios em {game} começou.",
   "notify.rematch_started": "{name} iniciou uma revanche em {game}",
   "notify.opponent_added": "{name} adicionou você a uma partida em {game}",
   "notify.opponent_invited": "{name} convidou você para uma partida em {game}",

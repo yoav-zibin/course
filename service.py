@@ -2847,6 +2847,13 @@ class GamePlatform:
         rating = user.game_ratings.get(game_id, ratings.INITIAL_RATING)
         return rating // 100 * 100
 
+    def matchmaking_bracket(self, *, caller_id: str, game_id: str) -> dict[str, int]:
+        game = self._get_live_game(game_id)
+        if not game.published:
+            raise NotFoundError("game not found")
+        lower = self._matchmaking_elo_floor(self.get_user(caller_id), game_id)
+        return {"lower": lower, "upper": lower + 99}
+
     def _resize_random_lobby(self, match: Match, players: list[str]) -> Match:
         owner = match.owner_user_id if match.owner_user_id in players else players[0]
         return self._save(replace(match, owner_user_id=owner,
@@ -3223,7 +3230,7 @@ class GamePlatform:
             self._record_previous_opponents(joined_match.active_human_user_ids, joining_user_id=caller_id)
         joiner = self._store.get_user(caller_id)
         self._notify_match_event(
-            "notify.player_joined",
+            "notify.random_match_started" if random_opponent and auto_start else "notify.player_joined",
             match=saved,
             recipient_ids=[
                 user_id for user_id in saved.human_user_ids if user_id != caller_id

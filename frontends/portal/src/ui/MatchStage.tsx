@@ -71,6 +71,12 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
   const privateReady=activePlayers===1?t('ui.match.ready_one','Ready to start with 1 player.'):text(p,'ui.match.ready_many','Ready to start with {count} players.',{count:activePlayers});
   const awaitingRematch=Boolean(match.awaiting_rematch_confirmation);
   const targetPlayers=match.target_player_count??(game?Math.max(...game.allowed_player_counts):null);
+  const practiceWhileWaiting=()=>run(async()=>{
+    if(!targetPlayers||targetPlayers<2||!game?.server_code)return;
+    const practice=await p.actions.startPractice(match.game_id,{humans:1,computers:targetPlayers-1,
+      gameVersion:match.game_version,sourceMatchId:match.id,humanSeat:Math.floor(Math.random()*targetPlayers)});
+    showSelectedMatch(practice.id);
+  });
   const availableSeat=!singlePlayer&&!randomOpponent&&waiting&&(awaitingRematch?Boolean(match.can_respond_to_rematch):targetPlayers!==null&&activePlayers<targetPlayers);
   const canLeave=over?Boolean(p.account&&match.players.some(player=>player.kind==='human'&&player.user_id===p.account?.id)):participant&&(waiting||Boolean(game?.allows_leave_mid_match));
   const turns=match.turn_of_player_indices||[],yourTurn=participant&&Boolean(seat&&turns.includes(seat.player_index));
@@ -146,8 +152,13 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     {waiting&&details}
     {singlePlayer&&waiting?<Card><Copy muted>{copyText('Private to your account')}</Copy>{owner&&<Button disabled={p.loading||Boolean(match.cloud_pending)||!p.network||!game?.allowed_player_counts.includes(activePlayers)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}</Card>
       :awaitingRematch?<Card><Title small>{copyText('Waiting for rematch confirmation')}</Title><Copy muted>{copyText('The match starts once every original player accepts the stake.')}</Copy></Card>
-      :!singlePlayer&&waiting?<Card><Title small>{randomOpponent?copyText("Waiting for opponents"):owner?copyText("Your lobby is ready"):copyText("Waiting for the host")}</Title>
+      :!singlePlayer&&waiting?<Card style={randomOpponent?{padding:24,borderColor:colors.accent}:undefined}><Title small={!randomOpponent}>{randomOpponent?copyText("Waiting for opponents"):owner?copyText("Your lobby is ready"):copyText("Waiting for the host")}</Title>
         {targetPlayers!==null&&<Copy muted>{copyText("{joined} of {total} seats filled. The match starts automatically when all seats are filled.",{joined:activePlayers,total:targetPlayers})}</Copy>}
+        {randomOpponent&&participant&&<>
+          <Copy>{copyText('You’ll get a notification when the match starts. You can practice or play another game while you wait.')}</Copy>
+          <Row><Button disabled={p.loading||!game?.server_code||!targetPlayers} onPress={practiceWhileWaiting}>{copyText('Play against the computer')}</Button>
+            <Button secondary onPress={()=>navigate('games')}>{copyText('Play another game')}</Button></Row>
+        </>}
         {owner&&!randomOpponent&&<Copy small muted>{copyText("You can start early when enough players have joined.")}</Copy>}
         {owner&&!randomOpponent&&!game?.allowed_player_counts.includes(activePlayers)&&<Copy small muted>{copyText("This game needs")} {game?.allowed_player_counts.filter(count=>targetPlayers===null||count<=targetPlayers).join(', ')} {copyText("players.")}</Copy>}</Card>
       :match.awaitingHandoff&&feedbackText?<Card style={{alignItems:'center',padding:40}}>

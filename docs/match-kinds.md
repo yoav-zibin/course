@@ -86,6 +86,12 @@ The game's `newMatch` determines the opening turn. The host can start early once
 the current roster is a size the game supports. If the game permits joins
 after start, they can fill seats up to the chosen limit.
 
+The random-opponent page reads the signed-in player's inclusive rating range
+from `GET /matches/random-opponent/bracket?game_id=…`. The server uses the same
+range when matching players. Starting computer practice or browsing another
+game leaves the random-opponent lobby active. Players who were waiting receive
+an in-app notification when the final player joins and the match starts.
+
 The website uses `/invite/abcd` for multiplayer lobbies and matches once the
 server acknowledges creation. The four-letter address can be copied directly.
 A visitor can join an open lobby or watch the match after it starts. The code

@@ -144,6 +144,7 @@
   "notify.player_left": "{name} ने {game} छोड़ दिया",
   "notify.invite_request": "{name} ने आपको {game} खेलने के लिए आमंत्रित किया",
   "notify.rematch_request": "{name} ने {game} में फिर से खेलने का अनुरोध किया",
+  "notify.random_match_started": "{game} में रैंडम विरोधियों के साथ आपका मैच शुरू हो गया है।",
   "notify.rematch_started": "{name} ने {game} में दोबारा मैच शुरू किया",
   "notify.opponent_added": "{name} ने आपको {game} के एक मैच में जोड़ दिया",
   "notify.opponent_invited": "{name} ने आपको {game} के एक मैच में आमंत्रित किया",

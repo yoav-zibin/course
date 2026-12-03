@@ -144,6 +144,7 @@
   "notify.player_left": "{name} left {game}",
   "notify.invite_request": "{name} invited you to play {game}",
   "notify.rematch_request": "{name} requested a rematch in {game}",
+  "notify.random_match_started": "Your random-opponent match in {game} has started.",
   "notify.rematch_started": "{name} started a rematch in {game}",
   "notify.opponent_added": "{name} added you to a match in {game}",
   "notify.opponent_invited": "{name} invited you to a match in {game}",

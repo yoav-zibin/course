@@ -4025,6 +4025,42 @@
     "hi": "अपने 100 अंक वाले Elo रेटिंग वर्ग में खिलाड़ी खोजें।",
     "ar": "اعثر على لاعبين ضمن فئتك التي تمتد على 100 نقطة Elo."
   },
+  "Find players with skills close to yours. Your rating range for this game is {v0}–{v1}.": {
+    "es": "Encuentra jugadores con un nivel similar al tuyo. Tu rango de Elo en este juego es {v0}–{v1}.",
+    "fr": "Trouvez des joueurs de votre niveau. Votre plage Elo dans ce jeu est de {v0} à {v1}.",
+    "de": "Finde Spieler auf deinem Niveau. Dein Wertungsbereich für dieses Spiel ist {v0}–{v1}.",
+    "pt": "Encontre jogadores com habilidade parecida. Sua faixa de classificação neste jogo é {v0}–{v1}.",
+    "zh": "寻找水平相近的玩家。你在这款游戏中的匹配分数范围是 {v0}–{v1}。",
+    "hi": "अपने जैसे कौशल वाले खिलाड़ी खोजें। इस गेम में आपकी रेटिंग सीमा {v0}–{v1} है।",
+    "ar": "ابحث عن لاعبين بمستوى مهارة قريب من مستواك. نطاق تصنيفك في هذه اللعبة هو {v0}–{v1}."
+  },
+  "Find players with a similar rating in this game.": {
+    "es": "Encuentra jugadores con una puntuación similar en este juego.",
+    "fr": "Trouvez des joueurs ayant un classement similaire dans ce jeu.",
+    "de": "Finde Spieler mit einer ähnlichen Wertung in diesem Spiel.",
+    "pt": "Encontre jogadores com classificação semelhante neste jogo.",
+    "zh": "寻找这款游戏中评分相近的玩家。",
+    "hi": "इस गेम में समान रेटिंग वाले खिलाड़ी खोजें।",
+    "ar": "ابحث عن لاعبين لديهم تصنيف مماثل في هذه اللعبة."
+  },
+  "You’ll get a notification when the match starts. You can practice or play another game while you wait.": {
+    "es": "Te avisaremos cuando empiece la partida. Puedes practicar o jugar a otro juego mientras esperas.",
+    "fr": "Vous recevrez une notification au début de la partie. En attendant, entraînez-vous ou choisissez un autre jeu.",
+    "de": "Du wirst benachrichtigt, wenn die Partie beginnt. In der Zwischenzeit kannst du üben oder ein anderes Spiel spielen.",
+    "pt": "Você receberá uma notificação quando a partida começar. Enquanto espera, pratique ou jogue outro jogo.",
+    "zh": "对局开始时你会收到通知。等待期间，你可以练习或选择其他游戏。",
+    "hi": "मैच शुरू होने पर आपको सूचना मिलेगी। तब तक आप अभ्यास कर सकते हैं या कोई दूसरा गेम खेल सकते हैं।",
+    "ar": "ستتلقى إشعارًا عند بدء المباراة. يمكنك التدرب أو لعب لعبة أخرى أثناء الانتظار."
+  },
+  "Play another game": {
+    "es": "Jugar a otro juego",
+    "fr": "Choisir un autre jeu",
+    "de": "Ein anderes Spiel spielen",
+    "pt": "Jogar outro jogo",
+    "zh": "玩其他游戏",
+    "hi": "दूसरा गेम खेलें",
+    "ar": "العب لعبة أخرى"
+  },
   "Finding a match…": {
     "es": "Buscando partida…",
     "fr": "Recherche d’une partie…",

@@ -1248,6 +1248,11 @@ def match_random_opponent(platform: Platform, caller_id: CallerId, body: RandomO
     return _match_out(platform, match, caller_id=caller_id)
 
 
+@router.get("/matches/random-opponent/bracket")
+def matchmaking_bracket(platform: Platform, caller_id: CallerId, game_id: str) -> dict[str, int]:
+    return platform.matchmaking_bracket(caller_id=caller_id, game_id=game_id)
+
+
 @router.post("/matches/single-player-sync")
 def sync_single_player(platform: Platform, caller_id: CallerId, body: SinglePlayerSync) -> MatchOut:
     match = platform.sync_single_player(

@@ -3910,3 +3910,9 @@ talon half in exchange contracts, and separate Pagat scoring.
 [tapp-tarock-v1]: https://buildplay.fun/games/e419284e-5b78-4f2c-87f6-51c755fca209/versions/1
 [tapp-tarock-parlett]: https://rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=512
 [tapp-tarock-piatnik]: https://www.piatnik.com/ueber-uns/magazin/die-abwechslungsreichen-spielvarianten-des-tarock
+
+### Aurora Stations signal die
+
+Aurora Stations v10 keeps the signal die visible and makes it the legal roll
+control. Apply [aurora-stations-v9-die.patch](aurora-stations-v9-die.patch) to
+the published v9 `ui.js` export.

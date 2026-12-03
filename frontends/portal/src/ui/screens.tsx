@@ -123,7 +123,20 @@ export function GameDetail() {
   const [setupError,setSetupError]=useState('');
   const [starting,setStarting]=useState(false);
   const [matching,setMatching]=useState(false);
+  const [ratingBracket,setRatingBracket]=useState<{scope:string;lower:number;upper:number}>();
   const [rulesExpanded,setRulesExpanded]=useState(false);
+  const bracketScope=JSON.stringify([p.baseUrl,p.account?.id,game?.id]);
+  const bracketGameId=game?.allowed_player_counts.some(count=>count>1)?game.id:null;
+  useEffect(()=>{
+    if(!p.account||!p.network||!bracketGameId)return;
+    let current=true;
+    void p.actions.matchmakingBracket(bracketGameId).then(bounds=>{
+      if(current&&Number.isSafeInteger(bounds.lower)&&Number.isSafeInteger(bounds.upper)){
+        setRatingBracket({scope:bracketScope,...bounds});
+      }
+    }).catch(()=>{});
+    return ()=>{current=false;};
+  },[p.account?.id,p.network,p.actions,bracketGameId,bracketScope]);
   useEffect(()=>{setRulesExpanded(false);setSelectedPlayers(null);},[game?.id]);
   useEffect(()=>{setOnlineSetup(false);setSetupError('');},[game?.id,p.account?.id]);
   useEffect(()=>{
@@ -142,6 +155,9 @@ export function GameDetail() {
   const passTitle=t('ui.practice.pass','Pass and play');
   const inviteLabel=copyText('Invite your friends to play');
   const randomLabel=copyText('Random opponent');
+  const randomHint=ratingBracket?.scope===bracketScope
+    ? copyText('Find players with skills close to yours. Your rating range for this game is {v0}–{v1}.',{v0:ratingBracket.lower,v1:ratingBracket.upper})
+    : copyText('Find players with a similar rating in this game.');
   const start=async(mode:PlayMode)=>{
     if(!p.account){openAccount();return;}
     if(creating.current||(solo&&mode!=='pass'))return;
@@ -190,7 +206,7 @@ export function GameDetail() {
         {!p.network&&!game.server_code&&<Copy small muted>{copyText("Connect once to download this game before playing offline.")}</Copy>}
         <Button onPress={()=>chooseMode('pass')}>{solo?copyText('Start game'):passTitle}</Button>
       </Card>
-      {!solo&&<Card testID="play-random" style={s.column}><Title small>{randomLabel}</Title><Copy muted style={s.modeDescription}>{copyText('Find players in your 100-point Elo bracket.')}</Copy>
+      {!solo&&<Card testID="play-random" style={s.column}><Title small>{randomLabel}</Title><Copy muted style={s.modeDescription}>{randomHint}</Copy>
         <Button disabled={matching||!p.network} onPress={()=>chooseMode('random')}>{matching?copyText('Finding a match…'):randomLabel}</Button>
       </Card>}
     </View>
