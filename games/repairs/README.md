@@ -6099,3 +6099,21 @@ with the winner first, and a 60–60 draw. BuildPlay plays one two-player
 hand with French suits, seat 0 opening, and no trump exchanges or claims.
 The repair uses the platform's match-seeded shuffle and shows legal cards,
 the active player, stock, trick points, and the final score.
+
+### Oath v2
+
+Export [pinned v1](https://buildplay.fun/games/a7a50baf-7676-4713-a039-8114154c4e12/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Trim trailing JavaScript newlines to one final
+newline. Use two-space sorted UTF-8 JSON with final newlines. Apply
+[oath-v1.patch](oath-v1.patch) with `patch -p1` and retain the other import
+fields. The presentation source is
+[archived_oath_ui.js](../declarative/archived_oath_ui.js).
+
+The four-player first-game setup and Chronicle follow the base
+[Law of Oath](https://nastol.io/storage/games/files/oath_chronicles_of_empire_and_exile/667361/Oath_Law_of_Oath.pdf)
+with BuildPlay's existing digital conventions. The board groups sites by
+region, labels the current decision and the turn owner, and shows the game
+winner during Chronicle cleanup. Short decision lists are immediately
+available. Pawns keep their identity across travel, and players awaiting
+board selection in the next game have valid neutral seat markers.

@@ -175,31 +175,45 @@ function renderOath(ctx){
     });
   };
   const site=i=>v.sites[i]?.card?card(v.sites[i].card):word('site')+' '+(i+1)+' · '+t('hidden_card');
+  const decisionSeat=ctx.state.turn_of_player_indices?.[0]??v.active_seat;
   const status=v.over?t('session_winner',{player:names[v.winner]??'—'}):
-    active?t('your_turn'):v.my_seat<0?t('spectator'):t('waiting',{player:names[v.active_seat]});
-  label('turn',status,22,65,19,'#f3d591');
-  label('chronicle',t('round_game',{game:v.game_no,round:v.round}),432,63,17);
-  label('decision',word(v.prompt.key||v.phase)+(v.decision?.stage?' · '+word(v.decision.stage):''),22,98,18);
+    active?t('your_turn'):t('waiting',{player:names[decisionSeat]??'—'});
+  label('turn',status,22,58,24,'#f3d591');
+  label('chronicle',t('round_game',{game:v.game_no,round:v.round}),22,88,18);
+  if(!v.over&&v.decision&&v.chronicle_winner<0&&v.actor_seat!==decisionSeat&&names[v.actor_seat]){
+    label('turn_owner',t('turn_owner',{player:names[v.actor_seat]}),315,88,18);
+  }
+  if(!v.over&&v.chronicle_winner>=0&&!v.phase.startsWith('setup')){
+    label('game_winner',t('game_winner',{player:names[v.chronicle_winner]}),22,113,20,'#f3d591');
+    label('decision',word(v.prompt.key||v.phase),22,511,18);
+  }else if(!v.over){
+    const decision=v.decision;
+    label('decision',[word(decision?.action||v.prompt.key||v.phase),word(decision?.stage)].filter(Boolean).join(' · '),22,113,19);
+  }
   const goal=({supremacy:265,people:266,protection:264,devotion:263})[v.oath.goal];
-  label('oath',card(goal)+' · '+(names[v.oath.owner]??'—'),22,126,16);
+  label('oath',card(goal)+' · '+(names[v.oath.owner]??'—')+(v.oath.usurper?' · '+word('usurper'):''),22,139,16);
   const focus=/^oath_site_hit_(\d+)$/.exec(tap);
   if(focus)local.site=local.site===+focus[1]?null:+focus[1];
+  const regions=['cradle','provinces','hinterland'];
+  regions.forEach((region,i)=>label('region_'+i,word(region),28+i*217,165,18,'#f3d591'));
   v.sites.forEach((s,i)=>{
-    const x=122+i%3*217,y=230+Math.floor(i/3)*129;
+    const region=i<2?0:i<5?1:2;
+    const x=122+region*217,y=241+(i-[0,2,5][region])*113;
     const selected=local.site===i;
     piece('site_'+i,selected?'oath_focused':s.faceUp?'oath_site':'oath_hidden',x,y);
     label('site_name_'+i,site(i),x-91,y-46,15,'#284447');
     label('site_stock_'+i,(s.favor?'◉ '+s.favor+'  ':'')+(s.secrets?'✦ '+s.secrets:'')+
       Object.entries(s.warbands??{}).filter(([,n])=>n).map(([color,n])=>'  '+['◆','●','▲','■','◇','○'][color]+' '+n).join(''),x-91,y-22,14,'#485b59');
     (s.denizens??[]).slice(0,3).forEach((c,j)=>label('site_denizen_'+i+'_'+j,'· '+card(c),x-89,y-1+j*15,12,'#324b4b'));
-    seats.forEach((p,j)=>{if(p.pawn===i)piece('pawn_'+i+'_'+j,'oath_'+p.color,x+81-j*21,y+36,String(j+1));});
+    seats.forEach((p,j)=>{if(p.pawn===i&&p.color>=0)piece('pawn_'+j,'oath_'+p.color,x+81-j*21,y+36,String(j+1));});
     hit('oath_site_hit_'+i,x,y,202,108,site(i));
   });
   seats.forEach((p,i)=>{
     const x=22+i%2*325,y=606+Math.floor(i/2)*39;
-    piece('marker_'+i,'oath_'+p.color,x+9,y+12,String(i+1));
-    label('seat_'+i,names[i]+' · '+word(p.citizen?'citizen':i===v.chancellor?'chancellor':'exile'),x+25,y,14);
-    label('seat_stock_'+i,'◉ '+p.favor+'   ✦ '+(p.secrets+(p.downSecrets??0))+'   ▲ '+p.warbands+'   ▥ '+p.supply,x+25,y+17,13);
+    const highlighted=i===(v.over?v.winner:decisionSeat);
+    piece('marker_'+i,p.color>=0?'oath_'+p.color:'oath_marker',x+9,y+12,String(i+1));
+    label('seat_'+i,names[i]+' · '+word(i===v.chancellor?'chancellor':p.citizen?'citizen':'exile'),x+25,y,16,highlighted?'#f3d591':undefined);
+    label('seat_stock_'+i,'◉ '+p.favor+'   ✦ '+p.secrets+(p.downSecrets?' (+'+p.downSecrets+'↓)':'')+'   ▲ '+p.warbands+'   ▥ '+p.supply,x+25,y+18,14);
   });
   const mine=seats[v.my_seat];
   if(mine){
@@ -214,7 +228,7 @@ function renderOath(ctx){
   const suits=['discord','arcane','order','hearth','beast','nomad'];
   if(banks.length)label('economy',word('banks')+' · '+banks.map((n,i)=>word(suits[i])+' '+n).join(' / '),22,571,13);
   if(v.prompt.text)label('prompt_text',v.prompt.text,22,550,14,'#f3d591');
-  if(v.prompt.numbers?.length)label('prompt_numbers',word('roll')+' · '+v.prompt.numbers.join(' / '),439,125,14);
+  if(v.prompt.numbers?.length)label('prompt_numbers',word('roll')+' · '+v.prompt.numbers.join(' / '),22,511,18,'#f3d591');
   if(v.decision?.battle){
     const battle=v.decision.battle;
     label('battle_info',word('battle')+' · '+word(v.decision.stage)+' · '+(battle.targets?.sites??[]).map(site).join(' / '),22,530,14);
@@ -223,6 +237,8 @@ function renderOath(ctx){
   const options=oathChoices(v);
   const targetName=i=>names[i]??word('bandits');
   function moveLabel(move){
+    if(move.type==='begin')return word(move.action);
+    if(move.type==='rest')return t('rest_action');
     const fields=Object.entries(move).flatMap(([k,value])=>{
       if(k==='type')return [];
       if(k==='site'||k==='target'&&['travel_site','brass_travel','shrouded_destination'].includes(move.type))return [site(value)];
@@ -238,11 +254,23 @@ function renderOath(ctx){
   }
   const rec=v.recommended_choice;
   const recommended=rec&&options.find(x=>x.group===rec.group&&x.index===rec.index);
-  if(recommended)button('table_recommend',t('recommended')+' · '+moveLabel(recommended.move),recommended.move);
   if(v.decision?.kind==='exchange_draft')oathExchange(ctx,seats,word,card,site);
   const manual=options.filter(o=>o.move.type!=='delegate_action');
-  if(!manual.length)return;
+  if(manual.length<=18){
+    manual.forEach((o,i)=>button('oath_move_'+i,moveLabel(o.move),o.move));
+    if(recommended?.move.type==='delegate_action'||!manual.length&&recommended){
+      button('table_recommend',moveLabel(recommended.move),recommended.move);
+    }
+    return;
+  }
+  if(recommended)button('table_recommend',recommended.move.type==='delegate_action'?moveLabel(recommended.move):
+    t('recommended')+' · '+moveLabel(recommended.move),recommended.move);
   const types=[...new Set(manual.map(o=>o.move.type))];
+  if(tap==='oath_clear_filter'){
+    delete local.fields.oath_filter;
+    delete local.fields.oath_action_type;
+    local.page=0;
+  }
   const action=choice('oath_action_type',word('action'),[['',t('table_all')],...types.map(k=>[k,word(k)])],'');
   if(ctx.event?.type==='change'&&['oath_filter','oath_action_type'].includes(ctx.event.id))local.page=0;
   const query=input('oath_filter',t('manual_filter'),'text','',0,80).toLowerCase();
@@ -252,6 +280,7 @@ function renderOath(ctx){
   if(tap==='oath_next')page++;
   const max=Math.max(0,Math.ceil(found.length/18)-1);
   local.page=Math.max(0,Math.min(max,page));
+  if(!found.length)button('oath_clear_filter',t('clear_filter'));
   found.slice(local.page*18,(local.page+1)*18).forEach((o,i)=>button('oath_move_'+i,moveLabel(o.move),o.move));
   if(local.page>0)button('oath_previous','‹ '+t('table_page',{n:local.page,total:max+1}));
   if(local.page<max)button('oath_next',t('table_page',{n:local.page+2,total:max+1})+' ›');

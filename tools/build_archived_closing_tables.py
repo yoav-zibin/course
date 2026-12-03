@@ -53,6 +53,7 @@ def rebuild(package, kind):
         common = "class InvalidMove extends Error {}\n" + definitions + legality + apply_move + "};\n" + policy
     else:
         common = (PACKAGES / "archived_oath_data.js").read_text(encoding="utf-8")
+        base = base.replace("const context={v,", "const context={state,v,")
     strings = package["declarative_ui"]["strings"]
     ui = (PACKAGES / f"archived_{source}_ui.js").read_text(encoding="utf-8")
     if source == "acres":
