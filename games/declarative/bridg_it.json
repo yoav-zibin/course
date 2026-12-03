@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Bridg-It is David Gale's connection game (described by Martin Gardner in Scientific American, October 1958; sold by Hassenfeld Brothers from 1960), implemented here in the commercial board's form, following Wikipedia's 'Shannon switching game' article, Gale section. The board carries two interleaved dot grids: 30 red dots in 5 rows of 6 at positions (i, j + 0.5) for i in 0..5, j in 0..4, and 30 blue dots in 6 rows of 5 at (i + 0.5, j) for i in 0..4, j in 0..5. Seat 0 plays Red and moves first, linking the left side of the board to the right; seat 1 plays Blue, linking the top to the bottom. On a turn a player places one bridge between two orthogonally neighbouring dots of their own colour: Red has 49 possible bridges (25 horizontal and 24 vertical), and Blue has 49 (25 vertical and 24 horizontal). 41 pairs of bridges cross, one red and one blue; a bridge may never cross an opponent's bridge, so placing a bridge blocks the slot that crosses it for the rest of the game. The first player to complete an unbroken chain of their own bridges between their two sides wins immediately. Bridges are unlimited (the boxed set's 20 bridges per side are components; a limited supply with repositioning is only a described variant) and are never moved or removed. In theory exactly one player always completes a chain, so a draw cannot occur; a 300-move safety cap ends the game as a draw purely as a safeguard and is unreachable in real play (at most 98 bridges fit on the board). Against the computer, the computer completes its chain whenever it can, blocks your imminent chain by claiming the bridge that crosses it, and otherwise shortens its own route to its sides while lengthening yours.",
-  "ui_instructions": "Show the two interleaved dot grids on a light board: 30 red dots in 5 rows of 6 and 30 blue dots in 6 rows of 5, with red bars marking the left and right edges and blue bars marking the top and bottom edges. Claimed bridges are thick lines in the owner's colour, the most recently placed bridge is ringed in gold, and bridges still available are drawn faintly. At the top show both players' names with their colour (Red or Blue), whose turn it is, how many bridges each side has placed, and the move number. On your turn, every bridge you may legally place is a round tappable slot at least 30 by 30 pixels centred on the bridge; tapping it places the bridge, and slots crossed out by an opponent's bridge are never offered.",
+  "ui_instructions": "Red starts and connects left to right. Blue connects top to bottom. On your turn, tap a marked gap to bridge two neighboring dots of your color. A bridge blocks the crossing gap for the rest of the game. Gold marks the latest bridge and outlines the winning chain when the game ends.",
   "tutorial": {
     "text": "Place bridges between your dots — Red chains left to right, Blue top to bottom — and block the crossings.",
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Red links the left side of the board to the right side; Blue links the top to the bottom. Red moves first, and each turn places one bridge between two neighbouring dots of your own colour.</p><p>A bridge may never cross an opponent's bridge: once a bridge is placed, the slot crossing it is blocked for the rest of the game. Bridges are never moved or removed.</p><p>The first player to complete an unbroken chain between their two sides wins. Exactly one player can ever complete a chain, so keep building yours while blocking theirs.</p>"
@@ -1893,7 +1893,7 @@
       "display_name": "Bridg-It",
       "short_description": "El juego de conexión de David Gale: las rojas encadenan de izquierda a derecha contra el arriba-abajo de las azules, y cada puente bloquea la ranura que cruza.",
       "game_logic_rules": "Bridg-It es el juego de conexión de David Gale (descrito por Martin Gardner en Scientific American, octubre de 1958; vendido por Hassenfeld Brothers desde 1960), implementado aquí en la forma del tablero comercial, según el artículo de Wikipedia «Shannon switching game», sección de Gale. El tablero lleva dos rejillas de puntos entrelazadas: 30 puntos rojos en 5 filas de 6, en las posiciones (i, j + 0.5) para i de 0 a 5 y j de 0 a 4, y 30 puntos azules en 6 filas de 5, en (i + 0.5, j) para i de 0 a 4 y j de 0 a 5. El asiento 0 juega con las rojas y mueve primero, uniendo el lado izquierdo del tablero con el derecho; el asiento 1 juega con las azules, uniendo la parte superior con la inferior. En cada turno, un jugador coloca un puente entre dos puntos vecinos ortogonales de su color: las rojas tienen 49 puentes posibles (25 horizontales y 24 verticales) y las azules 49 (25 verticales y 24 horizontales). 41 pares de puentes se cruzan, uno rojo y uno azul; un puente nunca puede cruzar un puente del oponente, de modo que colocar un puente bloquea la ranura que lo cruza para el resto de la partida. Gana de inmediato el primer jugador que complete una cadena ininterrumpida de sus puentes entre sus dos lados. Los puentes son ilimitados (los 20 puentes por jugador del juego en caja son componentes; un suministro limitado con recolocación es solo una variante descrita) y nunca se mueven ni se retiran. En teoría, exactamente un jugador completa siempre una cadena, por lo que el empate es imposible; un tope de seguridad de 300 jugadas termina la partida en empate solo como salvaguarda y es inalcanzable en el juego real (en el tablero caben como máximo 98 puentes). Contra el ordenador, este completa su cadena siempre que puede, bloquea tu cadena inminente reclamando el puente que la cruza y, en los demás casos, acorta su propia ruta hacia sus lados mientras alarga la tuya.",
-      "game_ui_rules": "Muestra las dos rejillas de puntos entrelazadas sobre un tablero claro: 30 puntos rojos en 5 filas de 6 y 30 puntos azules en 6 filas de 5, con barras rojas que marcan los bordes izquierdo y derecho y barras azules que marcan los bordes superior e inferior. Los puentes reclamados son líneas gruesas del color de su dueño, el puente colocado más recientemente lleva un anillo dorado y los puentes aún disponibles se dibujan tenues. En la parte superior muestra los nombres de ambos jugadores con su color (Rojas o Azules), el turno de quién es, cuántos puentes ha colocado cada bando y el número de jugada. En tu turno, cada puente que puedas colocar legalmente es una ranura redonda pulsable de al menos 30 por 30 píxeles centrada en el puente; pulsarla coloca el puente, y las ranuras invalidadas por un puente del oponente nunca se ofrecen.",
+      "game_ui_rules": "El rojo empieza y conecta la izquierda con la derecha. El azul conecta la parte superior con la inferior. En tu turno, toca un hueco marcado para unir dos puntos vecinos de tu color. Un puente bloquea el hueco que cruza durante el resto de la partida. El dorado marca el último puente y resalta la cadena ganadora al final.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Red links the left side of the board to the right side; Blue links the top to the bottom. Red moves first, and each turn places one bridge between two neighbouring dots of your own colour.": "Las rojas unen el lado izquierdo del tablero con el derecho; las azules unen la parte superior con la inferior. Las rojas mueven primero, y cada turno coloca un puente entre dos puntos vecinos de tu color.",
@@ -1905,7 +1905,7 @@
         "waiting_platform": "Esperando a la plataforma…",
         "replay": "Viendo la jugada {index} de {total} · solo lectura",
         "your_move": "Tu turno, {name}.",
-        "waiting_for": "Esperando a {names}.",
+        "waiting_for": "Turno de {names}.",
         "wins": "¡{name} gana!",
         "draw": "La partida termina en empate.",
         "over": "La partida ha terminado.",
@@ -1913,10 +1913,8 @@
         "board_label": "Tablero",
         "red_player": "{name} · Rojas",
         "blue_player": "{name} · Azules",
-        "bridges_count": "Rojas {red} · Azules {blue}",
-        "moves_count": "Jugada {count}",
-        "place_hint": "Coloca un puente entre dos de tus puntos.",
-        "place_on_slot": "Colocar un puente en la ranura {edge}",
+        "place_hint": "Toca un hueco marcado para colocar un puente.",
+        "place_on_slot": "Puente de {from} a {to}",
         "server_send_a_bridge_to_place": "envía un puente para colocar",
         "server_the_game_is_over": "la partida ha terminado",
         "server_it_is_not_your_turn": "no es tu turno",
@@ -1924,14 +1922,21 @@
         "server_that_bridge_belongs_to_your_opponent": "ese puente pertenece a tu oponente",
         "server_that_bridge_is_already_placed": "ese puente ya está colocado",
         "server_that_bridge_crosses_an_opponent_bridge": "ese puente cruza un puente del oponente",
-        "clear_line": "Borrar selección"
+        "red_goal": "Rojo · de izquierda a derecha",
+        "blue_goal": "Azul · de arriba abajo",
+        "red_side": "Rojo",
+        "blue_side": "Azul",
+        "red_connected": "El rojo conectó la izquierda con la derecha.",
+        "blue_connected": "El azul conectó la parte superior con la inferior.",
+        "red_last": "Jugada {count} · El rojo colocó el puente resaltado.",
+        "blue_last": "Jugada {count} · El azul colocó el puente resaltado."
       }
     },
     "fr": {
       "display_name": "Bridg-It",
       "short_description": "Le jeu de connexion de David Gale : le Rouge chaîne de gauche à droite contre le haut-bas du Bleu, et chaque pont bloque l'emplacement qu'il croise.",
       "game_logic_rules": "Bridg-It est le jeu de connexion de David Gale (décrit par Martin Gardner dans Scientific American, octobre 1958 ; vendu par Hassenfeld Brothers à partir de 1960), implémenté ici sous la forme du plateau commercial, d'après l'article de Wikipédia « Shannon switching game », section Gale. Le plateau porte deux grilles de points entrelacées : 30 points rouges en 5 rangées de 6, aux positions (i, j + 0.5) pour i de 0 à 5 et j de 0 à 4, et 30 points bleus en 6 rangées de 5, en (i + 0.5, j) pour i de 0 à 4 et j de 0 à 5. Le siège 0 joue le Rouge et joue en premier, reliant le côté gauche du plateau au côté droit ; le siège 1 joue le Bleu, reliant le haut au bas. À chaque tour, un joueur place un pont entre deux points voisins orthogonaux de sa couleur : le Rouge a 49 ponts possibles (25 horizontaux et 24 verticaux) et le Bleu 49 (25 verticaux et 24 horizontaux). 41 paires de ponts se croisent, un rouge et un bleu ; un pont ne peut jamais croiser un pont adverse, donc placer un pont bloque l'emplacement qui le croise pour le reste de la partie. Le premier joueur à compléter une chaîne ininterrompue de ses ponts entre ses deux côtés gagne immédiatement. Les ponts sont illimités (les 20 ponts par camp du jeu en boîte sont des composants ; un stock limité avec repositionnement n'est qu'une variante décrite) et ne sont jamais déplacés ni retirés. En théorie, exactement un joueur complète toujours une chaîne, donc le nul est impossible ; un plafond de sécurité de 300 coups termine la partie par un nul uniquement à titre de sauvegarde et est inatteignable en jeu réel (98 ponts au maximum tiennent sur le plateau). Contre l'ordinateur, celui-ci complète sa chaîne dès qu'il le peut, bloque votre chaîne imminente en réclamant le pont qui la croise et, sinon, raccourcit sa propre route vers ses côtés tout en allongeant la vôtre.",
-      "game_ui_rules": "Affichez les deux grilles de points entrelacées sur un plateau clair : 30 points rouges en 5 rangées de 6 et 30 points bleus en 6 rangées de 5, avec des barres rouges marquant les bords gauche et droit et des barres bleues marquant les bords supérieur et inférieur. Les ponts réclamés sont des lignes épaisses de la couleur de leur propriétaire, le pont placé le plus récemment porte un anneau doré, et les ponts encore disponibles sont dessinés en filigrane. En haut, affichez les noms des deux joueurs avec leur couleur (Rouge ou Bleu), à qui le tour est, combien de ponts chaque camp a placés et le numéro du coup. À votre tour, chaque pont que vous pouvez légalement placer est un emplacement rond touchable d'au moins 30 par 30 pixels centré sur le pont ; le toucher place le pont, et les emplacements barrés par un pont adverse ne sont jamais proposés.",
+      "game_ui_rules": "Les rouges commencent et relient la gauche à la droite. Les bleus relient le haut et le bas. À votre tour, touchez un espace marqué pour relier deux points voisins de votre couleur. Un pont bloque le passage qu’il croise jusqu’à la fin de la partie. L’or indique le dernier pont et souligne le chemin gagnant en fin de partie.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Red links the left side of the board to the right side; Blue links the top to the bottom. Red moves first, and each turn places one bridge between two neighbouring dots of your own colour.": "Le Rouge relie le côté gauche du plateau au côté droit ; le Bleu relie le haut au bas. Le Rouge joue en premier, et chaque tour place un pont entre deux points voisins de votre couleur.",
@@ -1943,7 +1948,7 @@
         "waiting_platform": "En attente de la plateforme…",
         "replay": "Coup {index} sur {total} · lecture seule",
         "your_move": "À vous de jouer, {name}.",
-        "waiting_for": "En attente de {names}.",
+        "waiting_for": "Au tour de {names}.",
         "wins": "{name} gagne !",
         "draw": "La partie est nulle.",
         "over": "La partie est terminée.",
@@ -1951,10 +1956,8 @@
         "board_label": "Plateau",
         "red_player": "{name} · Rouge",
         "blue_player": "{name} · Bleu",
-        "bridges_count": "Rouge {red} · Bleu {blue}",
-        "moves_count": "Coup {count}",
-        "place_hint": "Placez un pont entre deux de vos points.",
-        "place_on_slot": "Placer un pont sur l'emplacement {edge}",
+        "place_hint": "Touchez un espace marqué pour poser un pont.",
+        "place_on_slot": "Pont de {from} à {to}",
         "server_send_a_bridge_to_place": "envoyez un pont à placer",
         "server_the_game_is_over": "la partie est terminée",
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -1962,14 +1965,21 @@
         "server_that_bridge_belongs_to_your_opponent": "ce pont appartient à votre adversaire",
         "server_that_bridge_is_already_placed": "ce pont est déjà placé",
         "server_that_bridge_crosses_an_opponent_bridge": "ce pont croise un pont de l'adversaire",
-        "clear_line": "Effacer la sélection"
+        "red_goal": "Rouge · de gauche à droite",
+        "blue_goal": "Bleu · de haut en bas",
+        "red_side": "Rouge",
+        "blue_side": "Bleu",
+        "red_connected": "Les rouges ont relié la gauche à la droite.",
+        "blue_connected": "Les bleus ont relié le haut et le bas.",
+        "red_last": "Coup {count} · Les rouges ont posé le pont surligné.",
+        "blue_last": "Coup {count} · Les bleus ont posé le pont surligné."
       }
     },
     "de": {
       "display_name": "Bridg-It",
       "short_description": "David Gales Verbindungsspiel: Rot kettet von links nach rechts gegen Blaus Oben-nach-unten — und jede Brücke blockiert das Feld, das sie kreuzt.",
       "game_logic_rules": "Bridg-It ist David Gales Verbindungsspiel (beschrieben von Martin Gardner in Scientific American, Oktober 1958; ab 1960 von Hassenfeld Brothers verkauft), hier in der Form des kommerziellen Bretts umgesetzt, nach dem Wikipedia-Artikel „Shannon switching game“, Abschnitt Gale. Das Brett trägt zwei verschränkte Punktraster: 30 rote Punkte in 5 Reihen zu 6 an den Positionen (i, j + 0.5) für i von 0 bis 5 und j von 0 bis 4, und 30 blaue Punkte in 6 Reihen zu 5 an (i + 0.5, j) für i von 0 bis 4 und j von 0 bis 5. Platz 0 spielt Rot und zieht zuerst und verbindet die linke Brettseite mit der rechten; Platz 1 spielt Blau und verbindet die obere mit der unteren Seite. In jedem Zug legt ein Spieler eine Brücke zwischen zwei orthogonal benachbarte Punkte der eigenen Farbe: Rot hat 49 mögliche Brücken (25 waagerechte und 24 senkrechte), Blau 49 (25 senkrechte und 24 waagerechte). 41 Brückenpaare kreuzen sich, je eine rote und eine blaue; eine Brücke darf niemals eine gegnerische Brücke kreuzen, also blockiert das Legen einer Brücke das Feld, das sie kreuzt, für den Rest der Partie. Wer zuerst eine ununterbrochene Kette eigener Brücken zwischen seinen beiden Seiten vollendet, gewinnt sofort. Brücken sind unbegrenzt (die 20 Brücken pro Seite der Schachtel sind Bauteile; ein begrenzter Vorrat mit Umsetzen ist nur eine beschriebene Variante) und werden nie bewegt oder entfernt. Theoretisch vollendet immer genau ein Spieler eine Kette, ein Unentschieden ist also unmöglich; eine Sicherheitsgrenze von 300 Zügen beendet die Partie nur als Schutzmaßnahme unentschieden und ist im echten Spiel unerreichbar (höchstens 98 Brücken passen aufs Brett). Gegen den Computer vollendet dieser seine Kette, wann immer er kann, blockiert deine drohende Kette, indem er die Brücke beansprucht, die sie kreuzt, und verkürzt sonst seinen eigenen Weg zu seinen Seiten, während er deinen verlängert.",
-      "game_ui_rules": "Zeige die zwei verschränkten Punktraster auf einem hellen Brett: 30 rote Punkte in 5 Reihen zu 6 und 30 blaue Punkte in 6 Reihen zu 5, mit roten Balken an den linken und rechten Rändern und blauen Balken an den oberen und unteren Rändern. Gelegte Brücken sind dicke Linien in der Farbe ihres Besitzers, die zuletzt gelegte Brücke trägt einen goldenen Ring, und noch verfügbare Brücken sind blass gezeichnet. Oben zeige die Namen beider Spieler mit ihrer Farbe (Rot oder Blau), wer am Zug ist, wie viele Brücken jede Seite gelegt hat und die Zugnummer. In deinem Zug ist jede Brücke, die du legal legen darfst, ein runder, antippbarer Platz von mindestens 30 mal 30 Pixeln, zentriert auf der Brücke; Antippen legt die Brücke, und von einer gegnerischen Brücke durchkreuzte Plätze werden nie angeboten.",
+      "game_ui_rules": "Rot beginnt und verbindet links mit rechts. Blau verbindet oben mit unten. Tippe in deinem Zug auf eine markierte Lücke, um zwei benachbarte Punkte deiner Farbe zu verbinden. Eine Brücke blockiert die kreuzende Lücke für den Rest der Partie. Gold markiert die letzte Brücke und hebt am Ende die siegreiche Kette hervor.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Red links the left side of the board to the right side; Blue links the top to the bottom. Red moves first, and each turn places one bridge between two neighbouring dots of your own colour.": "Rot verbindet die linke Brettseite mit der rechten; Blau verbindet die obere mit der unteren. Rot zieht zuerst, und jeder Zug legt eine Brücke zwischen zwei benachbarte Punkte der eigenen Farbe.",
@@ -1981,7 +1991,7 @@
         "waiting_platform": "Warten auf die Plattform…",
         "replay": "Zug {index} von {total} · nur Ansicht",
         "your_move": "Du bist dran, {name}.",
-        "waiting_for": "Warten auf {names}.",
+        "waiting_for": "{names} ist am Zug.",
         "wins": "{name} gewinnt!",
         "draw": "Das Spiel endet unentschieden.",
         "over": "Die Partie ist vorbei.",
@@ -1989,10 +1999,8 @@
         "board_label": "Brett",
         "red_player": "{name} · Rot",
         "blue_player": "{name} · Blau",
-        "bridges_count": "Rot {red} · Blau {blue}",
-        "moves_count": "Zug {count}",
-        "place_hint": "Lege eine Brücke zwischen zwei deiner Punkte.",
-        "place_on_slot": "Eine Brücke auf Feld {edge} legen",
+        "place_hint": "Tippe auf eine markierte Lücke, um eine Brücke zu setzen.",
+        "place_on_slot": "Brücke von {from} nach {to}",
         "server_send_a_bridge_to_place": "sende eine zu legende Brücke",
         "server_the_game_is_over": "das Spiel ist vorbei",
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2000,14 +2008,21 @@
         "server_that_bridge_belongs_to_your_opponent": "diese Brücke gehört deinem Gegner",
         "server_that_bridge_is_already_placed": "diese Brücke ist bereits gelegt",
         "server_that_bridge_crosses_an_opponent_bridge": "diese Brücke kreuzt eine gegnerische Brücke",
-        "clear_line": "Auswahl aufheben"
+        "red_goal": "Rot · von links nach rechts",
+        "blue_goal": "Blau · von oben nach unten",
+        "red_side": "Rot",
+        "blue_side": "Blau",
+        "red_connected": "Rot hat links und rechts verbunden.",
+        "blue_connected": "Blau hat oben und unten verbunden.",
+        "red_last": "Zug {count} · Rot hat die markierte Brücke gesetzt.",
+        "blue_last": "Zug {count} · Blau hat die markierte Brücke gesetzt."
       }
     },
     "pt": {
       "display_name": "Bridg-It",
       "short_description": "O jogo de ligação de David Gale: o Vermelho encadeia da esquerda para a direita contra o cima-baixo do Azul, e cada ponte bloqueia o espaço que cruza.",
       "game_logic_rules": "Bridg-It é o jogo de ligação de David Gale (descrito por Martin Gardner na Scientific American, outubro de 1958; vendido pela Hassenfeld Brothers a partir de 1960), implementado aqui na forma do tabuleiro comercial, segundo o artigo da Wikipédia «Shannon switching game», secção de Gale. O tabuleiro tem duas grelhas de pontos entrelaçadas: 30 pontos vermelhos em 5 filas de 6, nas posições (i, j + 0.5) para i de 0 a 5 e j de 0 a 4, e 30 pontos azuis em 6 filas de 5, em (i + 0.5, j) para i de 0 a 4 e j de 0 a 5. O assento 0 joga com o Vermelho e joga primeiro, ligando o lado esquerdo do tabuleiro ao direito; o assento 1 joga com o Azul, ligando o topo à base. Em cada turno, um jogador coloca uma ponte entre dois pontos vizinhos ortogonais da sua cor: o Vermelho tem 49 pontes possíveis (25 horizontais e 24 verticais) e o Azul 49 (25 verticais e 24 horizontais). 41 pares de pontes cruzam-se, uma vermelha e uma azul; uma ponte nunca pode cruzar uma ponte do oponente, por isso colocar uma ponte bloqueia o espaço que a cruza para o resto do jogo. O primeiro jogador a completar uma cadeia ininterrupta das suas pontes entre os seus dois lados vence de imediato. As pontes são ilimitadas (as 20 pontes por lado do jogo em caixa são componentes; um fornecimento limitado com reposicionamento é apenas uma variante descrita) e nunca são movidas nem removidas. Em teoria, exatamente um jogador completa sempre uma cadeia, logo o empate é impossível; um limite de segurança de 300 jogadas termina o jogo empatado apenas como salvaguarda e é inalcançável no jogo real (no máximo cabem 98 pontes no tabuleiro). Contra o computador, este completa a sua cadeia sempre que pode, bloqueia a tua cadeia iminente reivindicando a ponte que a cruza e, nos outros casos, encurta a sua própria rota para os seus lados enquanto alonga a tua.",
-      "game_ui_rules": "Mostra as duas grelhas de pontos entrelaçadas sobre um tabuleiro claro: 30 pontos vermelhos em 5 filas de 6 e 30 pontos azuis em 6 filas de 5, com barras vermelhas a marcar os bordos esquerdo e direito e barras azuis a marcar os bordos superior e inferior. As pontes reclamadas são linhas grossas da cor do dono, a ponte colocada mais recentemente tem um anel dourado e as pontes ainda disponíveis são desenhadas suavemente. No topo mostra os nomes dos dois jogadores com a sua cor (Vermelho ou Azul), de quem é a vez, quantas pontes cada lado colocou e o número da jogada. Na tua vez, cada ponte que podes colocar legalmente é um espaço redondo tocável de pelo menos 30 por 30 píxeis centrado na ponte; tocar coloca a ponte, e os espaços invalidados por uma ponte do oponente nunca são oferecidos.",
+      "game_ui_rules": "O vermelho começa e liga a esquerda à direita. O azul liga o topo à base. Na sua vez, toque num espaço marcado para unir dois pontos vizinhos da sua cor. Uma ponte bloqueia o espaço que cruza pelo resto da partida. A cor dourada indica a última ponte e destaca o caminho vencedor no fim da partida.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Red links the left side of the board to the right side; Blue links the top to the bottom. Red moves first, and each turn places one bridge between two neighbouring dots of your own colour.": "O Vermelho liga o lado esquerdo do tabuleiro ao direito; o Azul liga o topo à base. O Vermelho joga primeiro, e cada turno coloca uma ponte entre dois pontos vizinhos da sua cor.",
@@ -2019,7 +2034,7 @@
         "waiting_platform": "Aguardando a plataforma…",
         "replay": "Vendo a jogada {index} de {total} · somente leitura",
         "your_move": "Sua vez, {name}.",
-        "waiting_for": "Esperando por {names}.",
+        "waiting_for": "É a vez de {names}.",
         "wins": "{name} vence!",
         "draw": "O jogo termina empatado.",
         "over": "A partida acabou.",
@@ -2027,10 +2042,8 @@
         "board_label": "Tabuleiro",
         "red_player": "{name} · Vermelho",
         "blue_player": "{name} · Azul",
-        "bridges_count": "Vermelho {red} · Azul {blue}",
-        "moves_count": "Jogada {count}",
-        "place_hint": "Coloque uma ponte entre dois dos seus pontos.",
-        "place_on_slot": "Colocar uma ponte no espaço {edge}",
+        "place_hint": "Toque num espaço marcado para colocar uma ponte.",
+        "place_on_slot": "Ponte de {from} a {to}",
         "server_send_a_bridge_to_place": "envie uma ponte para colocar",
         "server_the_game_is_over": "o jogo acabou",
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2038,14 +2051,21 @@
         "server_that_bridge_belongs_to_your_opponent": "essa ponte pertence ao seu oponente",
         "server_that_bridge_is_already_placed": "essa ponte já está colocada",
         "server_that_bridge_crosses_an_opponent_bridge": "essa ponte cruza uma ponte do oponente",
-        "clear_line": "Limpar seleção"
+        "red_goal": "Vermelho · da esquerda à direita",
+        "blue_goal": "Azul · de cima para baixo",
+        "red_side": "Vermelho",
+        "blue_side": "Azul",
+        "red_connected": "O vermelho ligou a esquerda à direita.",
+        "blue_connected": "O azul ligou o topo à base.",
+        "red_last": "Jogada {count} · O vermelho colocou a ponte realçada.",
+        "blue_last": "Jogada {count} · O azul colocou a ponte realçada."
       }
     },
     "zh": {
       "display_name": "连桥棋",
       "short_description": "大卫·盖尔的连桥游戏：红方从左向右连成链，对抗蓝方的从上到下——你放下的每座桥都会封死与之交叉的位置。",
       "game_logic_rules": "Bridg-It（过桥棋）是大卫·盖尔的连接游戏（由马丁·加德纳在 1958 年 10 月的《科学美国人》中介绍；1960 年起由 Hassenfeld Brothers 销售），本实现采用其商业棋盘形式，依据维基百科“Shannon switching game”条目的 Gale 部分。棋盘上有两组交错的圆点网格：30 个红点排成 5 行、每行 6 个，位于 (i, j + 0.5)，其中 i 为 0 至 5、j 为 0 至 4；30 个蓝点排成 6 行、每行 5 个，位于 (i + 0.5, j)，其中 i 为 0 至 4、j 为 0 至 5。0 号座位执红并先行，将棋盘左侧与右侧相连；1 号座位执蓝，将上侧与下侧相连。每回合，一名玩家在自己颜色的两个正交相邻圆点之间放置一座桥：红方有 49 座可能的桥（25 座横桥、24 座竖桥），蓝方也有 49 座（25 座竖桥、24 座横桥）。共有 41 对桥相互交叉（一红一蓝）；桥绝不能与对手的桥交叉，因此放下一座桥就会在本局剩余时间内封死与之交叉的位置。率先在自己两侧之间完成一条不间断桥链的玩家立即获胜。桥的数量不限（盒装版每方 20 座桥只是组件；限量供应加重新摆放只是一种有记载的变体），且桥永不移动、永不移除。理论上恰好总有一名玩家完成链条，因此平局不可能发生；300 步的安全上限仅作为保障措施判平局，在真实对局中不可达（棋盘上最多放 98 座桥）。对战电脑时，电脑只要能完成链条就会完成，会通过抢占与之交叉的桥来阻挡你即将成形的链条，其余时候则缩短自己通往两侧的路线并拉长你的路线。",
-      "game_ui_rules": "在一块浅色棋盘上显示两组交错的圆点网格：30 个红点排成 5 行、每行 6 个，30 个蓝点排成 6 行、每行 5 个，左右边缘用红色条标记，上下边缘用蓝色条标记。已放置的桥是其主人颜色的粗线，最近放置的桥带金色环，仍可用的桥以淡线绘制。顶部显示两位玩家的姓名及其颜色（红方或蓝方）、当前轮到谁、每方已放置的桥数以及步数。在你的回合，你可以合法放置的每座桥都是一个以桥为中心、至少 30×30 像素的圆形可点区域；点击即可放置该桥，被对手的桥交叉封死的位置从不提供。",
+      "game_ui_rules": "红方先手，目标是连通左右两边。蓝方的目标是连通上下两边。轮到你时，点击标记的空位，用桥连接两个相邻的同色点。桥一旦放置，与它交叉的空位在本局内就不能再用。金色标记最近放置的桥，并在结束时勾勒获胜路线。",
       "tutorial_strings": {
         "How to play": "玩法说明",
         "Red links the left side of the board to the right side; Blue links the top to the bottom. Red moves first, and each turn places one bridge between two neighbouring dots of your own colour.": "红方将棋盘左侧与右侧相连；蓝方将棋盘上侧与下侧相连。红方先行，每回合在自己颜色的两个相邻圆点之间放置一座桥。",
@@ -2057,7 +2077,7 @@
         "waiting_platform": "正在等待平台…",
         "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
         "your_move": "轮到你了，{name}。",
-        "waiting_for": "正在等待 {names}。",
+        "waiting_for": "轮到 {names} 落桥。",
         "wins": "{name} 获胜！",
         "draw": "本局平局。",
         "over": "比赛结束。",
@@ -2065,10 +2085,8 @@
         "board_label": "棋盘",
         "red_player": "{name} · 红方",
         "blue_player": "{name} · 蓝方",
-        "bridges_count": "红方 {red} · 蓝方 {blue}",
-        "moves_count": "第 {count} 步",
-        "place_hint": "在你的两个圆点之间放置一座桥。",
-        "place_on_slot": "在 {edge} 号位置放置一座桥",
+        "place_hint": "点击标记的空位放置一座桥。",
+        "place_on_slot": "从 {from} 到 {to} 的桥",
         "server_send_a_bridge_to_place": "发送一座要放置的桥",
         "server_the_game_is_over": "游戏已经结束",
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2076,14 +2094,21 @@
         "server_that_bridge_belongs_to_your_opponent": "那座桥属于你的对手",
         "server_that_bridge_is_already_placed": "那座桥已经放置了",
         "server_that_bridge_crosses_an_opponent_bridge": "那座桥与对手的桥交叉",
-        "clear_line": "清除选择"
+        "red_goal": "红方 · 从左到右",
+        "blue_goal": "蓝方 · 从上到下",
+        "red_side": "红方",
+        "blue_side": "蓝方",
+        "red_connected": "红方已连通左右两边。",
+        "blue_connected": "蓝方已连通上下两边。",
+        "red_last": "第 {count} 步 · 红方放置了高亮的桥。",
+        "blue_last": "第 {count} 步 · 蓝方放置了高亮的桥。"
       }
     },
     "hi": {
       "display_name": "ब्रिज-इट",
       "short_description": "डेविड गेल का कनेक्शन खेल: लाल बाएँ से दाएँ शृंखला बनाता है, नीला ऊपर से नीचे — और हर पुल उस स्लॉट को बंद कर देता है जिसे वह काटता है।",
       "game_logic_rules": "ब्रिज-इट डेविड गेल का कनेक्शन खेल है (जिसका वर्णन मार्टिन गार्डनर ने साइंटिफ़िक अमेरिकन, अक्टूबर 1958 में किया था; 1960 से हैसनफ़ेल्ड ब्रदर्स द्वारा बेचा गया), यहाँ इसे व्यावसायिक बोर्ड के रूप में लागू किया गया है, विकिपीडिया के «Shannon switching game» लेख के गेल खंड के अनुसार। बोर्ड पर बिंदुओं की दो गुँथी हुई जालियाँ हैं: 30 लाल बिंदु 6 की 5 पंक्तियों में, स्थितियों (i, j + 0.5) पर, जहाँ i 0 से 5 और j 0 से 4 है, और 30 नीले बिंदु 5 की 6 पंक्तियों में, स्थितियों (i + 0.5, j) पर, जहाँ i 0 से 4 और j 0 से 5 है। आसन 0 लाल खेलता है और पहले चलता है, बोर्ड के बाएँ किनारे को दाएँ से जोड़ते हुए; आसन 1 नीला खेलता है, ऊपर को नीचे से जोड़ते हुए। हर बारी में खिलाड़ी अपने रंग के दो लंबरूप पड़ोसी बिंदुओं के बीच एक पुल रखता है: लाल के पास 49 संभव पुल हैं (25 क्षैतिज और 24 ऊर्ध्वाधर) और नीले के पास 49 (25 ऊर्ध्वाधर और 24 क्षैतिज)। 41 पुल-जोड़े एक-दूसरे को काटते हैं, एक लाल और एक नीला; कोई पुल प्रतिद्वंद्वी के पुल को कभी नहीं काट सकता, इसलिए पुल रखने से उसे काटने वाला स्लॉट खेल के बाकी समय के लिए बंद हो जाता है। जो खिलाड़ी सबसे पहले अपने दो किनारों के बीच अपने पुलों की अटूट शृंखला पूरी करता है, वह तुरंत जीत जाता है। पुल असीमित हैं (बॉक्स वाले सेट के प्रति-पक्ष 20 पुल केवल घटक हैं; सीमित आपूर्ति और पुनः स्थिति केवल एक वर्णित प्रकार है) और पुल कभी हटाए या हटाए नहीं जाते। सिद्धांततः ठीक एक खिलाड़ी हमेशा शृंखला पूरी करता है, इसलिए बराबरी असंभव है; 300 चालों की सुरक्षा सीमा केवल सुरक्षा उपाय के रूप में खेल को बराबर समाप्त करती है और वास्तविक खेल में अप्राप्य है (बोर्ड पर अधिकतम 98 पुल आते हैं)। कंप्यूटर के विरुद्ध, कंप्यूटर जब भी संभव हो अपनी शृंखला पूरी करता है, उसे काटने वाले पुल पर दावा करके तुम्हारी आसन्न शृंखला को रोकता है, और बाकी समय अपने किनारों तक का अपना रास्ता छोटा करते हुए तुम्हारा रास्ता लंबा करता है।",
-      "game_ui_rules": "हलके बोर्ड पर बिंदुओं की दो गुँथी हुई जालियाँ दिखाओ: 30 लाल बिंदु 6 की 5 पंक्तियों में और 30 नीले बिंदु 5 की 6 पंक्तियों में, बाएँ और दाएँ किनारों पर लाल पट्टियाँ और ऊपर व नीचे के किनारों पर नीली पट्टियाँ। दावा किए गए पुल मालिक के रंग की मोटी रेखाएँ हैं, सबसे हाल में रखा गया पुल सुनहरी अंगूठी पहनता है, और अभी भी उपलब्ध पुल हल्के खींचे जाते हैं। ऊपर दोनों खिलाड़ियों के नाम उनके रंग (लाल या नीला) के साथ दिखाओ, किसकी बारी है, हर पक्ष ने कितने पुल रखे हैं, और चाल संख्या। तुम्हारी बारी में, तुम कानूनी रूप से जो भी पुल रख सकते हो, वह पुल पर केंद्रित कम से कम 30 गुणा 30 पिक्सेल का गोल टैप-योग्य स्लॉट है; उस पर टैप करने से पुल रखा जाता है, और प्रतिद्वंद्वी के पुल से कटे हुए स्लॉट कभी पेश नहीं किए जाते।",
+      "game_ui_rules": "लाल पहले चलता है और बाएँ से दाएँ जोड़ता है। नीला ऊपर से नीचे जोड़ता है। अपनी बारी में अपने रंग के दो पास-पास के बिंदुओं को जोड़ने के लिए चिह्नित जगह पर टैप करें। पुल जिस जगह को काटता है, वह बाकी खेल के लिए बंद हो जाती है। सुनहरा रंग आखिरी पुल दिखाता है और खेल के अंत में विजेता की शृंखला को उभारता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Red links the left side of the board to the right side; Blue links the top to the bottom. Red moves first, and each turn places one bridge between two neighbouring dots of your own colour.": "लाल बोर्ड के बाएँ किनारे को दाएँ किनारे से जोड़ता है; नीला ऊपर को नीचे से जोड़ता है। लाल पहले चलता है, और हर बारी में अपने रंग के दो पड़ोसी बिंदुओं के बीच एक पुल रखा जाता है।",
@@ -2095,7 +2120,7 @@
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा हो रही है…",
         "replay": "चाल {index} / {total} देख रहे हैं · केवल पठन",
         "your_move": "आपकी चाल, {name}।",
-        "waiting_for": "{names} की प्रतीक्षा हो रही है।",
+        "waiting_for": "{names} की बारी।",
         "wins": "{name} जीत गया!",
         "draw": "खेल बराबरी पर समाप्त हुआ।",
         "over": "मैच समाप्त हो गया है।",
@@ -2103,10 +2128,8 @@
         "board_label": "बोर्ड",
         "red_player": "{name} · लाल",
         "blue_player": "{name} · नीला",
-        "bridges_count": "लाल {red} · नीला {blue}",
-        "moves_count": "चाल {count}",
-        "place_hint": "अपने दो बिंदुओं के बीच एक पुल रखें।",
-        "place_on_slot": "स्लॉट {edge} पर पुल रखें",
+        "place_hint": "पुल लगाने के लिए चिह्नित जगह पर टैप करें।",
+        "place_on_slot": "{from} से {to} तक पुल",
         "server_send_a_bridge_to_place": "रखने के लिए एक पुल भेजें",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
         "server_it_is_not_your_turn": "आपकी बारी नहीं है",
@@ -2114,14 +2137,21 @@
         "server_that_bridge_belongs_to_your_opponent": "वह पुल आपके प्रतिद्वंद्वी का है",
         "server_that_bridge_is_already_placed": "वह पुल पहले से रखा हुआ है",
         "server_that_bridge_crosses_an_opponent_bridge": "वह पुल प्रतिद्वंद्वी के पुल को काटता है",
-        "clear_line": "चयन हटाएँ"
+        "red_goal": "लाल · बाएँ से दाएँ",
+        "blue_goal": "नीला · ऊपर से नीचे",
+        "red_side": "लाल",
+        "blue_side": "नीला",
+        "red_connected": "लाल ने बाएँ और दाएँ किनारों को जोड़ दिया।",
+        "blue_connected": "नीले ने ऊपर और नीचे के किनारों को जोड़ दिया।",
+        "red_last": "चाल {count} · लाल ने हाइलाइट किया गया पुल लगाया।",
+        "blue_last": "चाल {count} · नीले ने हाइलाइट किया गया पुल लगाया।"
       }
     },
     "ar": {
       "display_name": "بريدج-إت",
       "short_description": "لعبة الاتصال لديفيد غيل: الأحمر يسلسل من اليسار إلى اليمين ضد الأزرق من الأعلى إلى الأسفل — وكل جسر تضعه يحجب الخانة التي يتقاطع معها.",
       "game_logic_rules": "بريدج-إت هي لعبة الاتصال لديفيد غيل (وصفها مارتن غاردنر في مجلة ساينتفك أميركان، أكتوبر 1958؛ وباعتها شركة هاسنفيلد براذرز منذ عام 1960)، وهي مطبقة هنا في شكل اللوحة التجارية، وفق مقالة ويكيبيديا «Shannon switching game»، قسم غيل. تحمل اللوحة شبكتين متداخلتين من النقاط: 30 نقطة حمراء في 5 صفوف من 6، عند المواضع (i, j + 0.5) حيث i من 0 إلى 5 وj من 0 إلى 4، و30 نقطة زرقاء في 6 صفوف من 5، عند (i + 0.5, j) حيث i من 0 إلى 4 وj من 0 إلى 5. يلعب المقعد 0 بالأحمر ويتحرك أولًا، واصلًا الجانب الأيسر من اللوحة بالأيمن؛ ويلعب المقعد 1 بالأزرق، واصلًا الأعلى بالأسفل. في كل دور يضع اللاعب جسرًا واحدًا بين نقطتين متجاورتين تعامديًا من لونه: للأحمر 49 جسرًا ممكنًا (25 أفقيًا و24 عموديًا)، وللأزرق 49 (25 عموديًا و24 أفقيًا). تتقاطع 41 زوجًا من الجسور، واحد أحمر وواحد أزرق؛ ولا يمكن لجسر أن يتقاطع أبدًا مع جسر للخصم، لذا فإن وضع جسر يحجب الخانة التي تتقاطع معه لبقية اللعبة. وأول لاعب يكمل سلسلة غير منقطعة من جسوره بين جانبيه يفوز فورًا. الجسور غير محدودة (الجسور العشرون لكل جانب في العلبة هي مكونات فقط؛ والإمداد المحدود مع إعادة التموضع مجرد صيغة موصوفة) ولا تُنقل الجسور ولا تُزال أبدًا. نظريًا يكمل لاعب واحد بالضبط سلسلة دائمًا، لذا فإن التعادل مستحيل؛ وحد أمان من 300 نقلة ينهي اللعبة بالتعادل كإجراء احترازي فقط وهو غير قابل للبلوغ في اللعب الحقيقي (تتسع اللوحة لـ98 جسرًا كحد أقصى). ضد الحاسوب، يكمل الحاسوب سلسلته كلما استطاع، ويحجب سلسلتك الوشيكة بالمطالبة بالجسر الذي يتقاطع معها، وإلا فإنه يقصّر طريقه إلى جانبيه بينما يطيل طريقك.",
-      "game_ui_rules": "اعرض شبكتي النقاط المتداخلتين على لوحة فاتحة: 30 نقطة حمراء في 5 صفوف من 6 و30 نقطة زرقاء في 6 صفوف من 5، مع أشرطة حمراء تحدد الحافتين اليسرى واليمنى وأشرطة زرقاء تحدد الحافتين العلوية والسفلية. الجسور المُطالب بها خطوط سميكة بلون مالكها، والجسر الموضوع أخيرًا يرتدي حلقة ذهبية، والجسور المتاحة بعد تُرسم باهتة. في الأعلى اعرض اسمَي اللاعبَين مع لونهما (الأحمر أو الأزرق)، ودور مَن، وكم جسرًا وضع كل جانب، ورقم النقلة. في دورك، كل جسر يمكنك وضعه قانونيًا هو خانة دائرية قابلة للنقر بحجم 30 في 30 بكسل على الأقل متمركزة على الجسر؛ والنقر عليها يضع الجسر، والخانات المحظورة بجسر للخصم لا تُعرض أبدًا.",
+      "game_ui_rules": "يبدأ الأحمر ويصل بين اليسار واليمين. ويصل الأزرق بين الأعلى والأسفل. في دورك، اضغط على فجوة محددة لتصل بين نقطتين متجاورتين من لونك. يحجب الجسر الفجوة المتقاطعة معه حتى نهاية المباراة. يميز اللون الذهبي آخر جسر ويبرز المسار الفائز بعد انتهاء المباراة.",
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
         "Red links the left side of the board to the right side; Blue links the top to the bottom. Red moves first, and each turn places one bridge between two neighbouring dots of your own colour.": "يربط الأحمر الجانب الأيسر من اللوحة بالجانب الأيمن؛ ويربط الأزرق الأعلى بالأسفل. يتحرك الأحمر أولًا، وكل دور يضع جسرًا واحدًا بين نقطتين متجاورتين من لونك.",
@@ -2133,7 +2163,7 @@
         "waiting_platform": "في انتظار المنصة…",
         "replay": "عرض النقلة {index} من {total} · للقراءة فقط",
         "your_move": "دورك يا {name}.",
-        "waiting_for": "في انتظار {names}.",
+        "waiting_for": "دور {names}.",
         "wins": "فاز {name}!",
         "draw": "انتهت اللعبة بالتعادل.",
         "over": "انتهت المباراة.",
@@ -2141,10 +2171,8 @@
         "board_label": "اللوحة",
         "red_player": "{name} · الأحمر",
         "blue_player": "{name} · الأزرق",
-        "bridges_count": "الأحمر {red} · الأزرق {blue}",
-        "moves_count": "النقلة {count}",
-        "place_hint": "ضع جسرًا بين نقطتين من نقاطك.",
-        "place_on_slot": "ضع جسرًا على الخانة {edge}",
+        "place_hint": "اضغط على فجوة محددة لوضع جسر.",
+        "place_on_slot": "جسر من {from} إلى {to}",
         "server_send_a_bridge_to_place": "أرسل جسرًا لوضعه",
         "server_the_game_is_over": "انتهت اللعبة",
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2152,7 +2180,14 @@
         "server_that_bridge_belongs_to_your_opponent": "ذلك الجسر يخص خصمك",
         "server_that_bridge_is_already_placed": "ذلك الجسر موضوع بالفعل",
         "server_that_bridge_crosses_an_opponent_bridge": "ذلك الجسر يتقاطع مع جسر للخصم",
-        "clear_line": "امسح التحديد"
+        "red_goal": "الأحمر · من اليسار إلى اليمين",
+        "blue_goal": "الأزرق · من الأعلى إلى الأسفل",
+        "red_side": "الأحمر",
+        "blue_side": "الأزرق",
+        "red_connected": "وصل الأحمر بين الطرفين الأيسر والأيمن.",
+        "blue_connected": "وصل الأزرق بين الطرفين العلوي والسفلي.",
+        "red_last": "النقلة {count} · وضع الأحمر الجسر المميز.",
+        "blue_last": "النقلة {count} · وضع الأزرق الجسر المميز."
       }
     }
   },
@@ -2160,9 +2195,9 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 602,
-      "height": 677,
-      "camera_controls": false
+      "width": 554,
+      "height": 697,
+      "camera_controls": true
     },
     "boards": [
       {
@@ -2170,70 +2205,56 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 602,
-        "height": 677,
-        "color": "#293743",
-        "line_color": "#293743"
+        "width": 554,
+        "height": 697,
+        "color": "#202e3a",
+        "line_color": "#202e3a"
       },
       {
         "id": "field",
         "kind": "free",
-        "x": 32,
-        "y": 122,
+        "x": 8,
+        "y": 112,
         "width": 538,
         "height": 538,
-        "color": "#344954",
-        "line_color": "#997e70"
+        "color": "#263c4b",
+        "line_color": "#455b68"
       }
     ],
     "piece_types": {
-      "dot": {
-        "shape": "circle",
-        "width": 10,
-        "height": 10,
-        "color": "#f4e4b9",
-        "font_size": 6,
-        "text_color": "#302b37"
-      },
-      "new_dot": {
-        "shape": "circle",
-        "width": 13,
-        "height": 13,
-        "color": "#f9c78b",
-        "font_size": 8,
-        "text_color": "#302b37"
-      },
-      "selected": {
-        "shape": "circle",
-        "width": 19,
-        "height": 19,
-        "color": "#f9d487",
-        "font_size": 11,
-        "text_color": "#463b45"
-      },
-      "preview": {
-        "shape": "circle",
-        "width": 12,
-        "height": 12,
-        "color": "#8fd6a8",
-        "font_size": 7,
-        "text_color": "#354440"
-      },
       "red": {
         "shape": "circle",
-        "width": 29,
-        "height": 29,
-        "color": "#f5ad91",
-        "font_size": 17,
-        "text_color": "#663d42"
+        "width": 23,
+        "height": 23,
+        "color": "#ffac99",
+        "font_size": 14,
+        "text_color": "#42252a"
       },
       "blue": {
         "shape": "circle",
-        "width": 29,
-        "height": 29,
-        "color": "#a3d6df",
-        "font_size": 17,
-        "text_color": "#374e63"
+        "width": 23,
+        "height": 23,
+        "color": "#a7deff",
+        "font_size": 14,
+        "text_color": "#20364a"
+      },
+      "red_slot": {
+        "shape": "circle",
+        "width": 20,
+        "height": 20,
+        "color": "#202e3a",
+        "font_size": 12,
+        "text_color": "#ffac99",
+        "border_color": "#ffac99"
+      },
+      "blue_slot": {
+        "shape": "circle",
+        "width": 20,
+        "height": 20,
+        "color": "#202e3a",
+        "font_size": 12,
+        "text_color": "#a7deff",
+        "border_color": "#a7deff"
       }
     },
     "strings": {
@@ -2241,7 +2262,7 @@
       "waiting_platform": "Waiting for the platform…",
       "replay": "Viewing move {index} of {total} · read only",
       "your_move": "Your move, {name}.",
-      "waiting_for": "Waiting for {names}.",
+      "waiting_for": "{names} to move.",
       "wins": "{name} wins!",
       "draw": "The game is a draw.",
       "over": "The match is over.",
@@ -2249,10 +2270,8 @@
       "board_label": "Board",
       "red_player": "{name} · Red",
       "blue_player": "{name} · Blue",
-      "bridges_count": "Red {red} · Blue {blue}",
-      "moves_count": "Move {count}",
-      "place_hint": "Place a bridge between two of your dots.",
-      "place_on_slot": "Place a bridge on slot {edge}",
+      "place_hint": "Tap a marked gap to place a bridge.",
+      "place_on_slot": "Bridge from {from} to {to}",
       "server_send_a_bridge_to_place": "send a bridge to place",
       "server_the_game_is_over": "the game is over",
       "server_it_is_not_your_turn": "it is not your turn",
@@ -2260,9 +2279,16 @@
       "server_that_bridge_belongs_to_your_opponent": "that bridge belongs to your opponent",
       "server_that_bridge_is_already_placed": "that bridge is already placed",
       "server_that_bridge_crosses_an_opponent_bridge": "that bridge crosses an opponent bridge",
-      "clear_line": "Clear selection"
+      "red_goal": "Red · left to right",
+      "blue_goal": "Blue · top to bottom",
+      "red_side": "Red",
+      "blue_side": "Blue",
+      "red_connected": "Red connected left to right.",
+      "blue_connected": "Blue connected top to bottom.",
+      "red_last": "Move {count} · Red placed the highlighted bridge.",
+      "blue_last": "Move {count} · Blue placed the highlighted bridge."
     },
-    "ui_code": "const BOARD = {\"kind\": \"bridg_it\", \"left\": 32, \"top\": 122, \"unit\": 95, \"margin\": 31, \"edges\": [[0, 0.5, 1, 0.5], [1, 0.5, 2, 0.5], [2, 0.5, 3, 0.5], [3, 0.5, 4, 0.5], [4, 0.5, 5, 0.5], [0, 1.5, 1, 1.5], [1, 1.5, 2, 1.5], [2, 1.5, 3, 1.5], [3, 1.5, 4, 1.5], [4, 1.5, 5, 1.5], [0, 2.5, 1, 2.5], [1, 2.5, 2, 2.5], [2, 2.5, 3, 2.5], [3, 2.5, 4, 2.5], [4, 2.5, 5, 2.5], [0, 3.5, 1, 3.5], [1, 3.5, 2, 3.5], [2, 3.5, 3, 3.5], [3, 3.5, 4, 3.5], [4, 3.5, 5, 3.5], [0, 4.5, 1, 4.5], [1, 4.5, 2, 4.5], [2, 4.5, 3, 4.5], [3, 4.5, 4, 4.5], [4, 4.5, 5, 4.5], [0, 0.5, 0, 1.5], [1, 0.5, 1, 1.5], [2, 0.5, 2, 1.5], [3, 0.5, 3, 1.5], [4, 0.5, 4, 1.5], [5, 0.5, 5, 1.5], [0, 1.5, 0, 2.5], [1, 1.5, 1, 2.5], [2, 1.5, 2, 2.5], [3, 1.5, 3, 2.5], [4, 1.5, 4, 2.5], [5, 1.5, 5, 2.5], [0, 2.5, 0, 3.5], [1, 2.5, 1, 3.5], [2, 2.5, 2, 3.5], [3, 2.5, 3, 3.5], [4, 2.5, 4, 3.5], [5, 2.5, 5, 3.5], [0, 3.5, 0, 4.5], [1, 3.5, 1, 4.5], [2, 3.5, 2, 4.5], [3, 3.5, 3, 4.5], [4, 3.5, 4, 4.5], [5, 3.5, 5, 4.5], [0.5, 0, 0.5, 1], [1.5, 0, 1.5, 1], [2.5, 0, 2.5, 1], [3.5, 0, 3.5, 1], [4.5, 0, 4.5, 1], [0.5, 1, 0.5, 2], [1.5, 1, 1.5, 2], [2.5, 1, 2.5, 2], [3.5, 1, 3.5, 2], [4.5, 1, 4.5, 2], [0.5, 2, 0.5, 3], [1.5, 2, 1.5, 3], [2.5, 2, 2.5, 3], [3.5, 2, 3.5, 3], [4.5, 2, 4.5, 3], [0.5, 3, 0.5, 4], [1.5, 3, 1.5, 4], [2.5, 3, 2.5, 4], [3.5, 3, 3.5, 4], [4.5, 3, 4.5, 4], [0.5, 4, 0.5, 5], [1.5, 4, 1.5, 5], [2.5, 4, 2.5, 5], [3.5, 4, 3.5, 5], [4.5, 4, 4.5, 5], [0.5, 0, 1.5, 0], [1.5, 0, 2.5, 0], [2.5, 0, 3.5, 0], [3.5, 0, 4.5, 0], [0.5, 1, 1.5, 1], [1.5, 1, 2.5, 1], [2.5, 1, 3.5, 1], [3.5, 1, 4.5, 1], [0.5, 2, 1.5, 2], [1.5, 2, 2.5, 2], [2.5, 2, 3.5, 2], [3.5, 2, 4.5, 2], [0.5, 3, 1.5, 3], [1.5, 3, 2.5, 3], [2.5, 3, 3.5, 3], [3.5, 3, 4.5, 3], [0.5, 4, 1.5, 4], [1.5, 4, 2.5, 4], [2.5, 4, 3.5, 4], [3.5, 4, 4.5, 4], [0.5, 5, 1.5, 5], [1.5, 5, 2.5, 5], [2.5, 5, 3.5, 5], [3.5, 5, 4.5, 5]]};\nconst WORDS = {\"title\": \"Bridg-It\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"wins\": \"{name} wins!\", \"draw\": \"The game is a draw.\", \"over\": \"The match is over.\", \"spectating\": \"You are spectating.\", \"board_label\": \"Board\", \"red_player\": \"{name} · Red\", \"blue_player\": \"{name} · Blue\", \"bridges_count\": \"Red {red} · Blue {blue}\", \"moves_count\": \"Move {count}\", \"place_hint\": \"Place a bridge between two of your dots.\", \"place_on_slot\": \"Place a bridge on slot {edge}\", \"server_send_a_bridge_to_place\": \"send a bridge to place\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_bridge_slot_is_not_on_the_board\": \"that bridge slot is not on the board\", \"server_that_bridge_belongs_to_your_opponent\": \"that bridge belongs to your opponent\", \"server_that_bridge_is_already_placed\": \"that bridge is already placed\", \"server_that_bridge_crosses_an_opponent_bridge\": \"that bridge crosses an opponent bridge\", \"clear_line\": \"Clear selection\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const join = BOARD.kind === 'join_five';\n    const key = state.move_count + ':' + seat;\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const local = {key, from: active && previous?.key === key ? previous.from : null};\n    if (event === 'clear') local.from = null;\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f8ecd4') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const colors = ['#f5ad91', '#a3d6df'];\n    const dot = (id, type, position) => scene.pieces.push({id, type, position, board: 'field'});\n    const point = (x, y) => ({x: BOARD.margin + x * BOARD.unit, y: BOARD.margin + y * BOARD.unit});\n    const path = (id, a, b, color, width) => scene.paths.push({id, points: [a, b].map(({x, y}) => ({\n      x: BOARD.left + x, y: BOARD.top + y,\n    })), color, width});\n    const target = (id, position, aria_label, width = BOARD.unit - 1) =>\n      scene.targets.push({id, position, board: 'field', color: '#00000000', aria_label,\n        hit_area: {x: 0, y: 0, width, height: width}});\n    const player = i => state.players?.[i]?.name;\n    const turn = player(state.turn_of_player_indices?.[0]);\n    const winner = player(view.winner);\n    label('title', text('title'), 23, 15, 31);\n    label('status', state.status === 'over' ? winner ? text('wins', {name: winner}) : text('draw') :\n      active ? text('your_move', {name: turn}) : turn ? text('waiting_for', {names: turn}) : '', 24, 56, 22);\n    let makeMove;\n    if (join) {\n      const size = 24;\n      const at = index => point(index % size, Math.floor(index / size));\n      const legal = active ? view.legal || [] : [];\n      const source = /^segment_from_(\\d+)$/.exec(event);\n      const destination = /^segment_to_(\\d+)$/.exec(event);\n      if (source && legal.some(([, a, b]) => a === Number(source[1]) || b === Number(source[1]))) {\n        local.from = Number(source[1]);\n      }\n      if (destination && local.from !== null) {\n        const end = Number(destination[1]);\n        const move = legal.find(([, a, b]) => (a === end && b === local.from) || (b === end && a === local.from));\n        if (move) makeMove = {segment: move[0]};\n      }\n      for (const [i, [a, b, by]] of (view.drawn || []).entries()) path('line_' + i, at(a), at(b), colors[by], 3);\n      for (const [index, value] of (view.dots || '').split('').entries()) {\n        if (value === '1') dot('dot_' + index, index === view.last?.add ? 'new_dot' : 'dot', at(index));\n      }\n      const ends = new Set();\n      for (const [id, a, b, add] of legal) {\n        if (local.from === null) {\n          ends.add(a);\n          ends.add(b);\n        } else if (a === local.from || b === local.from) {\n          ends.add(a === local.from ? b : a);\n          path('preview_' + id, at(a), at(b), '#8fd6a8', 2);\n          dot('preview_dot_' + id, 'preview', at(add));\n        }\n      }\n      if (local.from !== null) {\n        dot('selected', 'selected', at(local.from));\n        scene.controls.push({id: 'clear', label: text('clear_line'), kind: 'button'});\n      }\n      for (const end of ends) {\n        const kind = local.from === null ? 'from' : 'to';\n        const coordinate = String.fromCharCode(65 + end % size) + (1 + Math.floor(end / size));\n        dot('end_' + end, 'preview', at(end));\n        target('segment_' + kind + '_' + end, at(end), text('point_end', {point: coordinate}));\n      }\n      if (active) label('hint', text(local.from === null ? 'pick_end_hint' : 'pick_other_hint'), 24, 91, 17, '#f1cd95');\n      for (const [i, score] of (view.scores || []).entries()) {\n        label('score_' + i, text('player_lines', {name: player(i), count: score}), 24 + 270 * i, 664, 17, colors[i]);\n      }\n    } else {\n      const legal = active ? view.options || [] : [];\n      for (let i = 0; i < 30; i++) {\n        dot('red_' + i, 'red', point(i % 6, Math.floor(i / 6) + .5));\n        dot('blue_' + i, 'blue', point(i % 5 + .5, Math.floor(i / 5)));\n      }\n      path('west', point(0, .3), point(0, 4.7), colors[0], 5);\n      path('east', point(5, .3), point(5, 4.7), colors[0], 5);\n      path('north', point(.3, 0), point(4.7, 0), colors[1], 5);\n      path('south', point(.3, 5), point(4.7, 5), colors[1], 5);\n      BOARD.edges.forEach(([ax, ay, bx, by], edge) => {\n        const owner = edge < 49 ? 0 : 1;\n        const placed = (owner ? view.blue : view.red)?.[edge % 49] === '1';\n        if (placed || legal.includes(edge)) path('bridge_' + edge, point(ax, ay), point(bx, by),\n          placed ? colors[owner] : owner ? '#506b7c' : '#795953', placed ? 8 : 3);\n        if (legal.includes(edge)) {\n          const id = 'edge_' + edge;\n          target(id, point((ax + bx) / 2, (ay + by) / 2), text('place_on_slot', {edge: edge + 1}), BOARD.unit * .46);\n          if (event === id) makeMove = {edge};\n        }\n      });\n      if (active) label('hint', text('place_hint'), 24, 91, 17, '#f1cd95');\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n"
+    "ui_code": "const BOARD = {\"left\": 8, \"top\": 112, \"unit\": 95, \"margin\": 31, \"edges\": [[0, 0.5, 1, 0.5], [1, 0.5, 2, 0.5], [2, 0.5, 3, 0.5], [3, 0.5, 4, 0.5], [4, 0.5, 5, 0.5], [0, 1.5, 1, 1.5], [1, 1.5, 2, 1.5], [2, 1.5, 3, 1.5], [3, 1.5, 4, 1.5], [4, 1.5, 5, 1.5], [0, 2.5, 1, 2.5], [1, 2.5, 2, 2.5], [2, 2.5, 3, 2.5], [3, 2.5, 4, 2.5], [4, 2.5, 5, 2.5], [0, 3.5, 1, 3.5], [1, 3.5, 2, 3.5], [2, 3.5, 3, 3.5], [3, 3.5, 4, 3.5], [4, 3.5, 5, 3.5], [0, 4.5, 1, 4.5], [1, 4.5, 2, 4.5], [2, 4.5, 3, 4.5], [3, 4.5, 4, 4.5], [4, 4.5, 5, 4.5], [0, 0.5, 0, 1.5], [1, 0.5, 1, 1.5], [2, 0.5, 2, 1.5], [3, 0.5, 3, 1.5], [4, 0.5, 4, 1.5], [5, 0.5, 5, 1.5], [0, 1.5, 0, 2.5], [1, 1.5, 1, 2.5], [2, 1.5, 2, 2.5], [3, 1.5, 3, 2.5], [4, 1.5, 4, 2.5], [5, 1.5, 5, 2.5], [0, 2.5, 0, 3.5], [1, 2.5, 1, 3.5], [2, 2.5, 2, 3.5], [3, 2.5, 3, 3.5], [4, 2.5, 4, 3.5], [5, 2.5, 5, 3.5], [0, 3.5, 0, 4.5], [1, 3.5, 1, 4.5], [2, 3.5, 2, 4.5], [3, 3.5, 3, 4.5], [4, 3.5, 4, 4.5], [5, 3.5, 5, 4.5], [0.5, 0, 0.5, 1], [1.5, 0, 1.5, 1], [2.5, 0, 2.5, 1], [3.5, 0, 3.5, 1], [4.5, 0, 4.5, 1], [0.5, 1, 0.5, 2], [1.5, 1, 1.5, 2], [2.5, 1, 2.5, 2], [3.5, 1, 3.5, 2], [4.5, 1, 4.5, 2], [0.5, 2, 0.5, 3], [1.5, 2, 1.5, 3], [2.5, 2, 2.5, 3], [3.5, 2, 3.5, 3], [4.5, 2, 4.5, 3], [0.5, 3, 0.5, 4], [1.5, 3, 1.5, 4], [2.5, 3, 2.5, 4], [3.5, 3, 3.5, 4], [4.5, 3, 4.5, 4], [0.5, 4, 0.5, 5], [1.5, 4, 1.5, 5], [2.5, 4, 2.5, 5], [3.5, 4, 3.5, 5], [4.5, 4, 4.5, 5], [0.5, 0, 1.5, 0], [1.5, 0, 2.5, 0], [2.5, 0, 3.5, 0], [3.5, 0, 4.5, 0], [0.5, 1, 1.5, 1], [1.5, 1, 2.5, 1], [2.5, 1, 3.5, 1], [3.5, 1, 4.5, 1], [0.5, 2, 1.5, 2], [1.5, 2, 2.5, 2], [2.5, 2, 3.5, 2], [3.5, 2, 4.5, 2], [0.5, 3, 1.5, 3], [1.5, 3, 2.5, 3], [2.5, 3, 3.5, 3], [3.5, 3, 4.5, 3], [0.5, 4, 1.5, 4], [1.5, 4, 2.5, 4], [2.5, 4, 3.5, 4], [3.5, 4, 4.5, 4], [0.5, 5, 1.5, 5], [1.5, 5, 2.5, 5], [2.5, 5, 3.5, 5], [3.5, 5, 4.5, 5]]};\nconst WORDS = {\"title\": \"Bridg-It\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"{names} to move.\", \"wins\": \"{name} wins!\", \"draw\": \"The game is a draw.\", \"over\": \"The match is over.\", \"spectating\": \"You are spectating.\", \"board_label\": \"Board\", \"red_player\": \"{name} · Red\", \"blue_player\": \"{name} · Blue\", \"place_hint\": \"Tap a marked gap to place a bridge.\", \"place_on_slot\": \"Bridge from {from} to {to}\", \"server_send_a_bridge_to_place\": \"send a bridge to place\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_bridge_slot_is_not_on_the_board\": \"that bridge slot is not on the board\", \"server_that_bridge_belongs_to_your_opponent\": \"that bridge belongs to your opponent\", \"server_that_bridge_is_already_placed\": \"that bridge is already placed\", \"server_that_bridge_crosses_an_opponent_bridge\": \"that bridge crosses an opponent bridge\", \"red_goal\": \"Red · left to right\", \"blue_goal\": \"Blue · top to bottom\", \"red_side\": \"Red\", \"blue_side\": \"Blue\", \"red_connected\": \"Red connected left to right.\", \"blue_connected\": \"Blue connected top to bottom.\", \"red_last\": \"Move {count} · Red placed the highlighted bridge.\", \"blue_last\": \"Move {count} · Blue placed the highlighted bridge.\"};\n\nfunction winningChain(edges, seat) {\n  const alongGoal = point => point[seat];\n  const key = point => point.join(',');\n  const neighbors = new Map();\n  for (const {edge, ends: [a, b]} of edges) {\n    for (const [from, to] of [[a, b], [b, a]]) {\n      const id = key(from);\n      if (!neighbors.has(id)) neighbors.set(id, {point: from, links: []});\n      neighbors.get(id).links.push({to: key(to), edge});\n    }\n  }\n  const queue = [...neighbors.keys()].filter(id => alongGoal(neighbors.get(id).point) === 0);\n  const previous = new Map(queue.map(id => [id, null]));\n  for (let i = 0; i < queue.length; i++) {\n    let id = queue[i];\n    const node = neighbors.get(id);\n    if (alongGoal(node.point) === 5) {\n      const chain = new Set();\n      while (previous.get(id)) {\n        const link = previous.get(id);\n        chain.add(link.edge);\n        id = link.from;\n      }\n      return chain;\n    }\n    for (const {to, edge} of node.links) {\n      if (previous.has(to)) continue;\n      previous.set(to, {from: id, edge});\n      queue.push(to);\n    }\n  }\n  return new Set();\n}\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && seat != null && seat === turn;\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const team = ['red', 'blue'];\n    const colors = ['#ffac99', '#a7deff'];\n    const name = i => {\n      const player = state.players?.[i]?.name;\n      return player ? text(team[i] + '_player', {name: player}) : text(team[i] + '_side');\n    };\n    const scene = {pieces: [], labels: [], paths: [], targets: []};\n    const label = (id, value, y, font_size, color = '#f6f3eb', x = 22) =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, position) =>\n      scene.pieces.push({id, type, position, board: 'field', actions: []});\n    const point = (x, y) => ({x: BOARD.margin + x * BOARD.unit, y: BOARD.margin + y * BOARD.unit});\n    const path = (id, a, b, color, width) => scene.paths.push({\n      id, points: [a, b].map(({x, y}) => ({x: BOARD.left + x, y: BOARD.top + y})), color, width,\n    });\n\n    const legal = new Set(active ? view.options || [] : []);\n    const placed = [];\n    const slots = [];\n    BOARD.edges.forEach(([ax, ay, bx, by], edge) => {\n      const owner = edge < 49 ? 0 : 1;\n      const bridge = {edge, owner, ends: [[ax, ay], [bx, by]]};\n      if ((owner ? view.blue : view.red)?.[edge % 49] === '1') placed.push(bridge);\n      else if (legal.has(edge)) slots.push(bridge);\n    });\n    const winner = team[view.winner] ? view.winner : null;\n    const chain = winner === null ? new Set() : winningChain(placed.filter(bridge => bridge.owner === winner), winner);\n\n    label('red_goal', text('red_goal'), 14, 19, colors[0]);\n    label('blue_goal', text('blue_goal'), 14, 19, colors[1], 278);\n    let status = text('waiting_platform');\n    if (winner !== null) status = text('wins', {name: name(winner)});\n    else if (view.draw) status = text('draw');\n    else if (state.status === 'over') status = text('over');\n    else if (turn != null) status = text(active ? 'your_move' : 'waiting_for', {name: name(turn), names: name(turn)});\n    const length = Array.from(status).length;\n    label('status', status, 47, Math.min(26, 800 / Math.max(length, 1)), colors[winner ?? turn]);\n\n    let detail = '';\n    if (state.replay) detail = text('replay', state.replay);\n    else if (chain.size) detail = text(team[winner] + '_connected');\n    else if (active) detail = text('place_hint');\n    else if (state.status === 'ongoing' && state.my_player_index === null) detail = text('spectating');\n    if (detail) label('hint', detail, 80, 21);\n\n    path('west', point(0, .28), point(0, 4.72), colors[0], 5);\n    path('east', point(5, .28), point(5, 4.72), colors[0], 5);\n    path('north', point(.28, 0), point(4.72, 0), colors[1], 5);\n    path('south', point(.28, 5), point(4.72, 5), colors[1], 5);\n\n    const coordinate = ([x, y]) => String.fromCharCode(65 + x * 2) + (1 + y * 2);\n    const event = message.event?.type === 'tap' ? message.event.id : null;\n    let makeMove;\n    for (const {edge, owner, ends: [a, b]} of slots) {\n      const segment = [point(...a), point(...b)];\n      const midpoint = {x: (segment[0].x + segment[1].x) / 2, y: (segment[0].y + segment[1].y) / 2};\n      const id = 'edge_' + edge;\n      path('guide_' + edge, ...segment, owner ? '#577c96' : '#96665f', 3);\n      piece('slot_' + edge, team[owner] + '_slot', midpoint);\n      scene.targets.push({\n        id, board: 'field', position: midpoint, color: '#00000000',\n        hit_area: {x: -23, y: -23, width: 46, height: 46},\n        aria_label: text('place_on_slot', {from: coordinate(a), to: coordinate(b)}),\n      });\n      if (event === id) makeMove = {edge};\n    }\n\n    for (const {edge, owner, ends} of placed) {\n      const segment = ends.map(p => point(...p));\n      const highlighted = chain.has(edge) || edge === view.last;\n      if (highlighted) path('highlight_' + edge, ...segment, '#ffdc81', 15);\n      path('bridge_' + edge, ...segment, colors[owner], chain.size && !highlighted ? 5 : 8);\n    }\n    for (let i = 0; i < 30; i++) {\n      piece('red_' + i, 'red', point(i % 6, Math.floor(i / 6) + .5));\n      piece('blue_' + i, 'blue', point(i % 5 + .5, Math.floor(i / 5)));\n    }\n\n    if (Number.isInteger(view.last) && placed.some(bridge => bridge.edge === view.last)) {\n      const owner = view.last < 49 ? 0 : 1;\n      label('last', text(team[owner] + '_last', {count: view.moves}), 665, 20, '#ffdc81');\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-bridg_it"
 }

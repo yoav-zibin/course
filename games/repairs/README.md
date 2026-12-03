@@ -3477,3 +3477,24 @@ for the physical edition.
 [yinsh-v4]: https://buildplay.fun/games/8343f669-f3bd-4c02-a3e9-cbd86d8da2ec/versions/4
 [yinsh-gipf]: https://www.gipf.com/yinsh/rules/rules.html
 [yinsh-rio]: https://www.riograndegames.com/wp-content/uploads/2013/02/Yinsh-Rules.pdf
+
+### Bridg-It v2
+
+Export the reducer from [pinned v1][bridg-it-v1] to `ui.js` and the
+English interface instructions to `ui_instructions.txt`. Use
+`presentation.json` for the presentation without `ui_code` and
+`translations.json` for the seven authored locales. Use sorted two-space
+UTF-8 JSON and a trailing newline in each export. Apply
+[bridg-it-v1.patch](bridg-it-v1.patch) with `patch -p1`. The source package
+is [bridg_it.json](../declarative/bridg_it.json).
+
+Centered markers show legal bridges, and the header shows each side’s goal
+and the player to act. Gold marks the last bridge and outlines the winning
+chain. BuildPlay uses Gale’s placement rules on the commercial board geometry
+with Red first, Blue second, and an unlimited supply of permanent bridges.
+See [Gardner’s account][bridg-it-gardner] and
+[the Gathering 4 Gardner rules card][bridg-it-g4g].
+
+[bridg-it-v1]: https://buildplay.fun/games/332bffa4-e6a0-446e-b5a9-484e969c2d10/versions/1
+[bridg-it-gardner]: https://bobson.ludost.net/copycrime/mgardner/gardner03.pdf#page=212
+[bridg-it-g4g]: https://www.gathering4gardner.org/wp-content/uploads/2021/03/CardDeckOfGames-English.pdf#page=17
