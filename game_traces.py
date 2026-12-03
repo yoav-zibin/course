@@ -44,6 +44,7 @@ import time
 TRACE_KIND = "game_test_traces"
 CHUNK_CHARS = 180_000
 MAX_MOVES_PER_MATCH = 1000
+NON_TESTED_FIELDS = frozenset({"game_id", "alternative_names", "hidden_alternative_names", "category"})
 
 # The five play resolutions, mirroring RESOLUTIONS in static/game-test.js.
 RESOLUTIONS = (
@@ -91,8 +92,7 @@ def inputs_hash(body_dict) -> str:
     # without it — including payloads stored before the field existed.
     # Catalog metadata has no effect on gameplay evidence.
     if isinstance(body_dict, dict):
-        body_dict = {k: v for k, v in body_dict.items()
-                     if k not in {"game_id", "alternative_names", "hidden_alternative_names", "category"}}
+        body_dict = {k: v for k, v in body_dict.items() if k not in NON_TESTED_FIELDS}
     return hashlib.sha256(canonical_json(body_dict).encode("utf-8")).hexdigest()
 
 
@@ -234,21 +234,46 @@ def latest_submission(store, digest):
 
 
 def matching_submission(store, digest, game_id, expected_hash):
+    match, _ = _find_candidate_submissions(store, digest, game_id, expected_hash)
+    return match
+
+
+def _find_candidate_submissions(store, digest, game_id, expected_hash):
+    """Find the exact test and, on a miss, the newest test in the same scope."""
     pointer = store.raw_get(candidate_ref(store, digest, game_id, expected_hash))
     if pointer:
         row = submission_by_id(store, digest, pointer["submission_id"])
         if row and row.get("game_id") == game_id and row["inputs_hash"] == expected_hash:
-            return row
+            return row, None
     # Backward compatibility for recorded inputs predating the candidate index.
+    latest = None
     for row in reversed(submissions_with_ids(store, digest)):
-        if row["inputs_hash"] != expected_hash:
+        exact = row["inputs_hash"] == expected_hash
+        if not exact and (latest is not None or game_id is None or row.get("game_id") != game_id):
             continue
         target = row.get("game_id")
         if "game_id" not in row:
             target = load_submission_body(store, row, include_credential=False).get("game_id")
         if target == game_id or target is None:
-            return row
-    return None
+            if exact:
+                return row, None
+            latest = row
+    return None, latest
+
+
+def _merged_edit_mismatch(store, submitted, expected):
+    summary = "the merged PATCH payload differs from the recorded test"
+    try:
+        tested = load_submission_body(store, submitted, include_credential=False)
+    except ValueError:
+        return summary
+    fields = sorted(
+        key for key in expected.keys() - NON_TESTED_FIELDS - {"game_addition_request_id_and_secret"}
+        if key not in tested or canonical_json(tested[key]) != canonical_json(expected[key])
+    )
+    if "declarative_ui" in fields and "client_code" in fields:
+        fields.remove("client_code")  # The compatibility HTML is generated from the presentation.
+    return summary + (f" (different fields: {', '.join(fields)})" if fields else "")
 
 
 def record_row(store, row):
@@ -964,10 +989,18 @@ def assert_complete(platform, body, *, submission_id=None):
     if store is None or not traces_supported(store):
         return
     credential = body.game_addition_request_id_and_secret
+    alternate = None
     if submission_id is None:
-        row = matching_submission(store, secret_hash(credential), body.game_id,
-                                  inputs_hash(body.model_dump()))
+        expected = body.model_dump()
+        row, alternate = _find_candidate_submissions(store, secret_hash(credential), body.game_id,
+                                                     inputs_hash(expected))
         submission_id = row["id"] if row else ""
+    if alternate is not None:
+        raise InvalidRequestError(
+            "Game testing is incomplete: " + _merged_edit_mismatch(store, alternate, expected)
+            + ". Include the tested values in PATCH or run the full test flow "
+              "for the exact payload after merging with the current game."
+        )
     _, gaps = evaluate(store, credential, body, submission_id=submission_id)
     if gaps:
         raise InvalidRequestError(

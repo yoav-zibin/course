@@ -161,6 +161,11 @@ record the full test flow for it under the credential used by PATCH, and then
 send the changed fields to PATCH. Trace matching uses that merged payload,
 not the small patch body. When using the master password, record the flow under
 the master password; the target game ID is excluded from trace identity.
+If PATCH reports that the merged payload differs from a recorded test, compare
+the listed fields against the complete tested package. PATCH retains the latest
+published value for every omitted field. Include the tested values for those
+fields, or record a new test for the exact result of merging your changes into
+the current version. A successful test status applies to that submission.
 
 For example, renaming a game requires no gameplay validation:
 

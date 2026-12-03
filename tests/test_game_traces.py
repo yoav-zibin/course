@@ -263,6 +263,31 @@ def test_assert_complete_gate(store, body):
     gt.assert_complete(FakePlatform(), body)  # no raise once complete
 
 
+def test_edit_gate_reports_fields_from_another_test_of_the_same_game(store, body):
+    class FakePlatform:
+        _store = store
+
+    tested = body.model_copy(update={"game_id": "first-game"})
+    row = submit(store, tested)
+    complete_run(store, tested, row["id"])
+    submit(store, tested.model_copy(update={"game_id": "different-game"}))
+
+    changed = tested.model_copy(update={
+        "all_state_public": not tested.all_state_public,
+        "ui_instructions": "A different instruction",
+    })
+    with pytest.raises(InvalidRequestError) as error:
+        gt.assert_complete(FakePlatform(), changed)
+    message = str(error.value)
+    assert "merged PATCH payload differs from the recorded test" in message
+    assert "different fields: all_state_public, ui_instructions" in message
+    assert SECRET not in message and "A different instruction" not in message
+
+    gt.assert_complete(FakePlatform(), tested)
+    with pytest.raises(InvalidRequestError, match="no test run"):
+        gt.assert_complete(FakePlatform(), changed.model_copy(update={"game_id": "third-game"}))
+
+
 def test_vm_lease_and_retry_do_not_delay_another_candidate(store, body):
     import time
 
