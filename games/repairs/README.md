@@ -2764,3 +2764,12 @@ adjacent moves, shared clues, three strikes and a 60-move limit.
 [baker-street-v1]: https://buildplay.fun/games/a140bd3a-e699-4454-bc52-f58570a6c525/versions/1
 [baker-street-gibsons]: https://gibsonsgames.co.uk/products/221b-baker-street
 [baker-street-video]: https://www.youtube.com/watch?v=Od1n3IbAmSs
+
+### 221B Baker Street v3
+
+Export the reducer from [pinned v2][baker-street-v2] to `ui.js` and apply
+[baker-street-v2.patch](baker-street-v2.patch) with `patch -p1`.
+On-board labels shorten long display names and include the seat number
+so players can identify turns and results on the fitted board.
+
+[baker-street-v2]: https://buildplay.fun/games/a140bd3a-e699-4454-bc52-f58570a6c525/versions/2
