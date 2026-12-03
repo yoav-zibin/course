@@ -5141,3 +5141,22 @@ seat and scores at the 240-turn limit. The
 describes the standard seven-by-seven race and return-home finish. The
 updated variant shows the slide preview, usable entrances, reachable
 destinations, each pawn on shared squares, and the result.
+
+### Courier Chess v2
+
+Export [pinned v1](https://buildplay.fun/games/06213cd5-06bd-4603-b407-fc22ec78e2c5/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `rules.txt` and
+`ui_instructions.txt` from the published text fields. Take `unit_tests.json`
+from the [original package](../declarative/courier_chess.json).
+Write sorted two-space UTF-8 JSON and a final newline in each export.
+Apply [courier-chess-v1.patch](courier-chess-v1.patch) with `patch -p1`.
+
+The BuildPlay variant uses the 12 × 8 board, sliding bishops and couriers,
+optional home-rank pawn doubles with en passant, automatic Fers promotion,
+and a draw after 120 half-moves. Checkmate wins and stalemate draws.
+Rick Knowlton's [AncientChess rules](https://veryspecial.us/free-downloads/AncientChess.com-CourierChess.pdf#page=2)
+describe the historical Alfil leap, compulsory opening moves, and stalemate
+as a loss. The patch keeps BuildPlay's published movement and starting
+position, rejects royal-king captures, centers square targets, and displays
+side to move, legal actions, checks, the last move, and the result.
