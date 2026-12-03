@@ -27,6 +27,13 @@ game that the BuildPlay variant adapts.
 [koenigrufen-piatnik]: https://www.piatnik.com/uploads/media/default/0001/05/041040e18620720f3a0d4b7d6a04f1709191a5d3.pdf
 [koenigrufen-tarockcup]: https://www.haudum.at/userupload/editorupload/files/tarockcup/dokumente/Spielregeln_Tarockcup.pdf
 
+For Königrufen v3, export `declarative_ui.ui_code` from the
+[pinned v2 game][koenigrufen-v2] as `ui.js` and apply
+`koenigrufen-v2.patch` with `patch -p1`. The card artwork and highlights
+declare no actions so taps reach the king-call and legal-play targets.
+
+[koenigrufen-v2]: https://buildplay.fun/games/fb8da1b3-ef0e-47ab-8683-9816144b3a86/versions/2
+
 ### Bura v2
 
 Export the [pinned v1 authoring package](https://buildplay.fun/games/7af5b0e5-4ffb-4686-b73f-c3890a1568ff/versions/1).
