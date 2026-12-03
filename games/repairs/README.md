@@ -4777,3 +4777,24 @@ chip change, and the result.
 [red-dog-original]: https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/red_dog.json
 [red-dog-mass]: https://massgaming.com/wp-content/uploads/Rules-Red-Dog-10-08-2020.pdf
 [red-dog-wa]: https://wsgc.wa.gov/sites/default/files/2023-11/112_red-dog.pdf
+
+### Nain Jaune v2
+
+Export [pinned v1][nain-jaune-v1] as `ui.js`, `presentation.json` without
+`ui_code`, `translations.json` without synthesized English, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8 JSON
+and one trailing newline per file. Apply [nain-jaune-v1.patch](nain-jaune-v1.patch)
+with `patch -p1`. Rebuild the [authored package](../declarative/nain_jaune.json)
+from its [reducer](../declarative/nain_jaune_ui.js) with
+`python3 tools/build_archived_table_sheets.py nain_jaune`.
+
+BuildPlay uses a single deal for 3–8 players. Kings and a full circuit of
+passes let the last player lead any rank. The five classic cards award
+bonus counters automatically, and the first player to empty their hand wins.
+The table shows the whole hand, legal plays, required passes, the last play
+and any bonus it earned, and the final winner. [Djeco rulebook][nain-jaune-djeco]
+· [PAPJ rules][nain-jaune-papj]
+
+[nain-jaune-v1]: https://buildplay.fun/games/c7d87fcd-5f4c-40b1-b261-672c294da4f2/versions/1
+[nain-jaune-djeco]: https://www.magasindejouets.fr/img/cms/regles/djeco/DJ05237-RDJ-FR-EN-DE-ES-IT-PT-NL-SV-DA-RU.pdf#page=5
+[nain-jaune-papj]: https://www.papj.fr/contentpapj/uploads/2021/05/Regle-du-jeu-Le-nain-jaune.pdf

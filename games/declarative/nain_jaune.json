@@ -15,7 +15,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
-  "ui_instructions": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+  "ui_instructions": "Tap a highlighted card to play it. Start a run with any rank, then play the next rank shown. Tap Pass when you have no card of that rank. Playing a bonus card earns the counters shown. Empty your hand first to win.",
   "unit_tests": {
     "cases": [
       {
@@ -1103,7 +1103,7 @@
       "display_name": "Nain Jaune",
       "short_description": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
       "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
-      "game_ui_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها. ابدأ سلسلة بأي قيمة ثم العب القيمة التالية المعروضة. اضغط على تمرير إن لم تكن لديك ورقة بهذه القيمة. يمنحك لعب ورقة مكافأة الرقائق المعروضة. يفوز أول من يلعب كل أوراقه.",
       "tutorial_strings": {
         "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
       },
@@ -1116,21 +1116,27 @@
         "turn": "دور {name}",
         "winners": "الفائز: {names}",
         "table_wins": "فاز {name}",
-        "table_draw": "تعادل",
         "table_turn": "دورك",
         "table_wait": "بانتظار {name}",
         "table_hand": "يدك",
-        "table_previous": "الأوراق السابقة",
-        "table_more": "أوراق أخرى",
         "table_lead": "ابدأ بأي رتبة",
-        "table_need": "الرتبة التالية · {rank}"
+        "table_need": "الرتبة التالية · {rank}",
+        "table_waiting": "في انتظار اللعب",
+        "table_ended": "انتهت المباراة",
+        "table_totals": "{cards} ورقة · +{bonus}",
+        "table_blocked": "ليس لديك ورقة بقيمة {rank}",
+        "table_passed": "مرّر {name}",
+        "table_claim": "لعب {name} ورقة {card} · +{bonus} رقائق",
+        "table_played": "لعب {name} ورقة {card}",
+        "table_prizes": "أوراق المكافأة · الرقائق المكتسبة",
+        "table_play_hint": "أوراقك · اضغط على ورقة مميزة"
       }
     },
     "de": {
       "display_name": "Nain Jaune",
       "short_description": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
       "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
-      "game_ui_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie auszuspielen. Beginne eine Folge mit einem beliebigen Wert und spiele dann den angezeigten nächsten Wert. Tippe auf Passen, wenn dir dieser Wert fehlt. Eine Bonuskarte bringt die angezeigten Chips. Wer zuerst keine Karten mehr hat, gewinnt.",
       "tutorial_strings": {
         "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
       },
@@ -1143,21 +1149,27 @@
         "turn": "{name} ist am Zug",
         "winners": "Gewonnen: {names}",
         "table_wins": "{name} gewinnt",
-        "table_draw": "Unentschieden",
         "table_turn": "Du bist dran",
         "table_wait": "Warte auf {name}",
         "table_hand": "Deine Hand",
-        "table_previous": "Vorherige Karten",
-        "table_more": "Weitere Karten",
         "table_lead": "Beliebigen Rang ausspielen",
-        "table_need": "Nächster Rang · {rank}"
+        "table_need": "Nächster Rang · {rank}",
+        "table_waiting": "Warten auf den Zug",
+        "table_ended": "Partie beendet",
+        "table_totals": "{cards} Karten · +{bonus}",
+        "table_blocked": "Keine Karte mit Wert {rank}",
+        "table_passed": "{name} hat gepasst",
+        "table_claim": "{name} spielte {card} · +{bonus} Chips",
+        "table_played": "{name} spielte {card}",
+        "table_prizes": "Bonuskarten · Gewinn in Chips",
+        "table_play_hint": "Deine Hand · Tippe auf eine markierte Karte"
       }
     },
     "es": {
       "display_name": "Nain Jaune",
       "short_description": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
       "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
-      "game_ui_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla. Abre una secuencia con cualquier valor y luego juega el siguiente valor indicado. Toca Pasar si no tienes cartas de ese valor. Al jugar una carta de premio ganas las fichas indicadas. Gana quien se queda sin cartas primero.",
       "tutorial_strings": {
         "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
       },
@@ -1170,21 +1182,27 @@
         "turn": "Turno de {name}",
         "winners": "Gana: {names}",
         "table_wins": "Gana {name}",
-        "table_draw": "Empate",
         "table_turn": "Tu turno",
         "table_wait": "Esperando a {name}",
         "table_hand": "Tu mano",
-        "table_previous": "Cartas anteriores",
-        "table_more": "Más cartas",
         "table_lead": "Abre con cualquier valor",
-        "table_need": "Siguiente valor · {rank}"
+        "table_need": "Siguiente valor · {rank}",
+        "table_waiting": "Esperando una jugada",
+        "table_ended": "Partida terminada",
+        "table_totals": "{cards} cartas · +{bonus}",
+        "table_blocked": "No tienes cartas de valor {rank}",
+        "table_passed": "{name} pasó",
+        "table_claim": "{name} jugó {card} · +{bonus} fichas",
+        "table_played": "{name} jugó {card}",
+        "table_prizes": "Cartas de premio · fichas que otorgan",
+        "table_play_hint": "Tu mano · Toca una carta resaltada"
       }
     },
     "fr": {
       "display_name": "Nain Jaune",
       "short_description": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
       "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
-      "game_ui_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Ouvrez une suite avec n’importe quelle valeur, puis jouez la valeur suivante indiquée. Touchez Passer si vous n’avez aucune carte de cette valeur. Jouer une belle carte rapporte les jetons indiqués. Videz votre main en premier pour gagner.",
       "tutorial_strings": {
         "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
       },
@@ -1197,21 +1215,27 @@
         "turn": "Tour de {name}",
         "winners": "Victoire : {names}",
         "table_wins": "{name} gagne",
-        "table_draw": "Match nul",
         "table_turn": "À vous",
         "table_wait": "En attente de {name}",
         "table_hand": "Votre main",
-        "table_previous": "Cartes précédentes",
-        "table_more": "Autres cartes",
         "table_lead": "Ouvrez avec toute valeur",
-        "table_need": "Valeur suivante · {rank}"
+        "table_need": "Valeur suivante · {rank}",
+        "table_waiting": "En attente d’un coup",
+        "table_ended": "Partie terminée",
+        "table_totals": "{cards} cartes · +{bonus}",
+        "table_blocked": "Aucune carte de valeur {rank} en main",
+        "table_passed": "{name} a passé",
+        "table_claim": "{name} a joué {card} · +{bonus} jetons",
+        "table_played": "{name} a joué {card}",
+        "table_prizes": "Belles cartes · jetons à gagner",
+        "table_play_hint": "Votre main · Touchez une carte en surbrillance"
       }
     },
     "hi": {
       "display_name": "Nain Jaune",
       "short_description": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
       "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
-      "game_ui_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_ui_rules": "उभरे हुए पत्ते पर टैप करके उसे खेलें। क्रम किसी भी दर्जे से शुरू करें, फिर दिखाया गया अगला दर्जा खेलें। उस दर्जे का पत्ता न हो तो पास पर टैप करें। बोनस पत्ता खेलने पर दिखाए गए टोकन मिलते हैं। सबसे पहले सारे पत्ते खेलने वाला जीतता है।",
       "tutorial_strings": {
         "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
       },
@@ -1224,21 +1248,27 @@
         "turn": "{name} की बारी",
         "winners": "विजेता: {names}",
         "table_wins": "{name} जीते",
-        "table_draw": "ड्रॉ",
         "table_turn": "आपकी बारी",
         "table_wait": "{name} की प्रतीक्षा",
         "table_hand": "आपके पत्ते",
-        "table_previous": "पिछले पत्ते",
-        "table_more": "और पत्ते",
         "table_lead": "किसी भी रैंक से शुरू करें",
-        "table_need": "अगला रैंक · {rank}"
+        "table_need": "अगला रैंक · {rank}",
+        "table_waiting": "चाल की प्रतीक्षा",
+        "table_ended": "मैच समाप्त",
+        "table_totals": "{cards} पत्ते · +{bonus}",
+        "table_blocked": "हाथ में {rank} नहीं है",
+        "table_passed": "{name} ने बारी छोड़ी",
+        "table_claim": "{name} ने {card} खेला · +{bonus} टोकन",
+        "table_played": "{name} ने {card} खेला",
+        "table_prizes": "बोनस पत्ते · मिलने वाले टोकन",
+        "table_play_hint": "आपके पत्ते · उभरे हुए पत्ते पर टैप करें"
       }
     },
     "pt": {
       "display_name": "Nain Jaune",
       "short_description": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
       "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
-      "game_ui_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+      "game_ui_rules": "Toque em uma carta destacada para jogá-la. Inicie uma sequência com qualquer valor e depois jogue o próximo valor indicado. Toque em Passar se você não tiver uma carta desse valor. Jogar uma carta de bônus rende as fichas indicadas. Esvazie sua mão primeiro para vencer.",
       "tutorial_strings": {
         "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
       },
@@ -1251,21 +1281,27 @@
         "turn": "Vez de {name}",
         "winners": "Vitória: {names}",
         "table_wins": "{name} vence",
-        "table_draw": "Empate",
         "table_turn": "Sua vez",
         "table_wait": "Esperando {name}",
         "table_hand": "Sua mão",
-        "table_previous": "Cartas anteriores",
-        "table_more": "Mais cartas",
         "table_lead": "Saia com qualquer valor",
-        "table_need": "Próximo valor · {rank}"
+        "table_need": "Próximo valor · {rank}",
+        "table_waiting": "Aguardando jogada",
+        "table_ended": "Partida encerrada",
+        "table_totals": "{cards} cartas · +{bonus}",
+        "table_blocked": "Você não tem cartas de valor {rank}",
+        "table_passed": "{name} passou",
+        "table_claim": "{name} jogou {card} · +{bonus} fichas",
+        "table_played": "{name} jogou {card}",
+        "table_prizes": "Cartas de bônus · fichas concedidas",
+        "table_play_hint": "Sua mão · Toque em uma carta destacada"
       }
     },
     "zh": {
       "display_name": "Nain Jaune",
       "short_description": "不分花色递增出牌。K 结束序列。无法接牌就跳过。其他人都跳过后，最后出牌者开新序列。五张盘面牌可拿奖励。先出完牌获胜。",
       "game_logic_rules": "不分花色递增出牌。K 结束序列。无法接牌就跳过。其他人都跳过后，最后出牌者开新序列。五张盘面牌可拿奖励。先出完牌获胜。",
-      "game_ui_rules": "不分花色递增出牌。K 结束序列。无法接牌就跳过。其他人都跳过后，最后出牌者开新序列。五张盘面牌可拿奖励。先出完牌获胜。",
+      "game_ui_rules": "点按高亮的牌即可打出。可以用任意点数开新的一轮牌序，然后打出提示的下一个点数。没有对应点数的牌时，点按跳过。打出奖励牌可获得显示的筹码。最先出完手牌的人获胜。",
       "tutorial_strings": {
         "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "不分花色递增出牌。K 结束序列。无法接牌就跳过。其他人都跳过后，最后出牌者开新序列。五张盘面牌可拿奖励。先出完牌获胜。"
       },
@@ -1278,14 +1314,20 @@
         "turn": "轮到 {name}",
         "winners": "获胜：{names}",
         "table_wins": "{name} 获胜",
-        "table_draw": "平局",
         "table_turn": "轮到你",
         "table_wait": "等待 {name}",
         "table_hand": "你的手牌",
-        "table_previous": "上一页牌",
-        "table_more": "更多牌",
         "table_lead": "任意点数开局",
-        "table_need": "下一点数 · {rank}"
+        "table_need": "下一点数 · {rank}",
+        "table_waiting": "等待出牌",
+        "table_ended": "对局结束",
+        "table_totals": "{cards} 张牌 · +{bonus}",
+        "table_blocked": "手中没有 {rank}",
+        "table_passed": "{name} 跳过了",
+        "table_claim": "{name} 打出 {card} · +{bonus} 枚筹码",
+        "table_played": "{name} 打出 {card}",
+        "table_prizes": "奖励牌 · 可获筹码",
+        "table_play_hint": "你的手牌 · 点按高亮的牌"
       }
     }
   },
@@ -1295,7 +1337,7 @@
     "version": 1,
     "viewport": {
       "width": 620,
-      "height": 565
+      "height": 640
     },
     "boards": [
       {
@@ -1304,7 +1346,7 @@
         "x": 0,
         "y": 0,
         "width": 620,
-        "height": 565,
+        "height": 640,
         "color": "#293e43",
         "line_color": "#506760"
       },
@@ -1312,115 +1354,69 @@
         "id": "felt",
         "kind": "zone",
         "x": 12,
-        "y": 138,
+        "y": 185,
         "width": 596,
-        "height": 400,
+        "height": 441,
         "color": "#3e5554",
         "line_color": "#627972"
       }
     ],
     "piece_types": {
-      "edge": {
-        "shape": "rect",
-        "width": 76,
-        "height": 84,
-        "color": "#89d0c2"
-      },
-      "selected": {
-        "shape": "rect",
-        "width": 72,
-        "height": 78,
-        "color": "#f5cd86",
-        "font_size": 32,
-        "text_color": "#333848"
-      },
       "cool": {
         "shape": "rect",
-        "width": 65,
-        "height": 74,
-        "color": "#ece8d7",
-        "font_size": 28,
+        "width": 88,
+        "height": 66,
+        "color": "#e4e4dc",
+        "font_size": 33,
         "text_color": "#263b46"
       },
       "red": {
         "shape": "rect",
-        "width": 65,
-        "height": 74,
-        "color": "#ece8d7",
-        "font_size": 28,
-        "text_color": "#a23947"
+        "width": 88,
+        "height": 66,
+        "color": "#e4e4dc",
+        "font_size": 33,
+        "text_color": "#963545"
       },
-      "die": {
+      "playable_black": {
         "shape": "rect",
-        "width": 83,
-        "height": 83,
-        "color": "#f1e5cf",
-        "font_size": 55,
-        "text_color": "#38494f"
+        "width": 96,
+        "height": 72,
+        "color": "#b6efcf",
+        "font_size": 34,
+        "text_color": "#263b46"
       },
-      "die_hold": {
+      "playable_red": {
         "shape": "rect",
-        "width": 83,
-        "height": 83,
-        "color": "#eacc86",
-        "font_size": 55,
-        "text_color": "#38494f"
+        "width": 96,
+        "height": 72,
+        "color": "#b6efcf",
+        "font_size": 34,
+        "text_color": "#893241"
       },
-      "unrolled": {
-        "shape": "circle",
-        "width": 60,
-        "height": 60,
-        "color": "#536b63",
-        "font_size": 26,
-        "text_color": "#dddcbf"
-      },
-      "progress": {
-        "shape": "circle",
-        "width": 60,
-        "height": 60,
-        "color": "#d5bb83",
-        "font_size": 26,
-        "text_color": "#30474b"
-      },
-      "flower_0": {
+      "pass_button": {
         "shape": "rect",
-        "width": 72,
-        "height": 76,
-        "color": "#da8c96",
-        "font_size": 35,
-        "text_color": "#31414b"
+        "width": 154,
+        "height": 64,
+        "color": "#f4d58b",
+        "font_size": 24,
+        "text_color": "#263b46"
       },
-      "flower_1": {
+      "prize": {
         "shape": "rect",
-        "width": 72,
-        "height": 76,
-        "color": "#edcd7e",
-        "font_size": 35,
-        "text_color": "#31414b"
+        "width": 108,
+        "height": 42,
+        "color": "#25443f",
+        "font_size": 22,
+        "text_color": "#f7e8d9"
       },
-      "flower_2": {
+      "yellow_prize": {
         "shape": "rect",
-        "width": 72,
-        "height": 76,
-        "color": "#92bed7",
-        "font_size": 35,
-        "text_color": "#31414b"
-      },
-      "flower_3": {
-        "shape": "rect",
-        "width": 72,
-        "height": 76,
-        "color": "#b19bc7",
-        "font_size": 35,
-        "text_color": "#31414b"
-      },
-      "flower_4": {
-        "shape": "rect",
-        "width": 72,
-        "height": 76,
-        "color": "#e3e6d6",
-        "font_size": 35,
-        "text_color": "#31414b"
+        "width": 108,
+        "height": 42,
+        "color": "#f4d58b",
+        "font_size": 22,
+        "text_color": "#263b46"
       }
     },
     "strings": {
@@ -1432,15 +1428,21 @@
       "winners": "{names} wins",
       "server_illegal": "Choose a legal move on your turn.",
       "table_wins": "{name} wins",
-      "table_draw": "Draw",
       "table_turn": "Your turn",
       "table_wait": "Waiting for {name}",
       "table_hand": "Your hand",
-      "table_previous": "Previous cards",
-      "table_more": "More cards",
       "table_lead": "Lead any rank",
-      "table_need": "Next rank · {rank}"
+      "table_need": "Next rank · {rank}",
+      "table_waiting": "Waiting for play",
+      "table_ended": "Match ended",
+      "table_totals": "{cards} cards · +{bonus}",
+      "table_blocked": "No {rank} in your hand",
+      "table_passed": "{name} passed",
+      "table_claim": "{name} played {card} · +{bonus} counters",
+      "table_played": "{name} played {card}",
+      "table_prizes": "Bonus cards · counters awarded",
+      "table_play_hint": "Your hand · Tap a highlighted card"
     },
-    "ui_code": "const BOARD = {\"kind\": \"nain_jaune\"};\nconst WORDS = {\"title\": \"Nain Jaune\", \"pass\": \"Pass\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"table_wins\": \"{name} wins\", \"table_draw\": \"Draw\", \"table_turn\": \"Your turn\", \"table_wait\": \"Waiting for {name}\", \"table_hand\": \"Your hand\", \"table_previous\": \"Previous cards\", \"table_more\": \"More cards\", \"table_lead\": \"Lead any rank\", \"table_need\": \"Next rank · {rank}\"};\n\nconst GESTURES=['P','S','D','W','F','C'];\nconst GOITA_KIND=[0,0,1,1,2,2,3,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6,7,7,7,7,7,7,7,7,7,7];\nconst GOITA_GLYPH=['王','飛','角','金','銀','桂','香','歩'];\nconst BONUSES=[[21,1],[9,2],[49,3],[37,4],[18,5]];\nconst RANK='A23456789'.split('').concat(['10','J','Q','K']);\nconst SUIT='♣♦♥♠';\n\nfunction cardFace(card) {\n  return RANK[(card%13+1)%13] + SUIT[Math.floor(card/13)];\n}\n\nconst gameUI={\n  reduce(message,previous) {\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view;\n    const mode=BOARD.kind;\n    const spell=mode==='spellbinder';\n    const goita=mode==='goita';\n    const s={...WORDS,...state.strings};\n    const t=(key,args={})=>(s[key]??key).replace(/\\{(\\w+)\\}/g,(_,id)=>args[id]??'');\n    const names=state.players.map(p=>Array.from(p.name).slice(0,14).join(''));\n    const turn=state.turn_of_player_indices?.[0];\n    const seat=state.acting_for_player_index;\n    const active=state.status==='ongoing'&&!state.replay&&seat!=null&&turn===seat;\n    const over=state.status==='over';\n    const key=state.move_count+':'+seat;\n    let [left,right]=previous?.key===key?previous.picked:[null,null];\n    let page=previous?.key===key?previous.page:0;\n    const tap=event?.type==='tap'?event.id:'';\n    const commands=new Map();\n    const scene={pieces:[],targets:[],labels:[],controls:[]};\n    const label=(id,text,x,y,font_size=20,color='#f7e8d9')=>scene.labels.push({id,text,x,y,font_size,color});\n    const tile=(id,type,text,x,y,hit)=>{\n      scene.pieces.push({id:'tile_'+id,type,text,board:'main',position:{x,y},actions:[]});\n      if(hit) {\n        scene.targets.push({id,board:'main',position:{x,y},aria_label:hit.label,color:'#00000000',\n          hit_area:{x:-36,y:-39,width:72,height:78}});\n        if(hit.move)commands.set(id,hit.move);\n      }\n    };\n    const button=(id,label,move)=>{\n      scene.controls.push({id,label,kind:'button'}); if(move)commands.set(id,move);\n    };\n    const winner=goita&&v.winner>=0&&v.winner!=null?[v.winner,v.winner+2]:v.winners??[];\n    const status=over?winner.length&&(!spell||winner.length===1)?\n      t('table_wins',{name:winner.map(i=>names[i]).join(' · ')}):t('table_draw'):\n      active?t('table_turn'):t('table_wait',{name:names[turn]});\n    label('title',t('title'),24,15,33);\n    label('status',status,24,57,21,'#c0dcd6');\n\n    if(spell) {\n      v.hp.forEach((hp,i)=>{\n        const x=25+i*300;\n        label('wizard_'+i,names[i],x,97,18);\n        label('hp_'+i,'♥'.repeat(hp)+'♡'.repeat(6-hp),x,128,27,i?'#8ac5d2':'#eb9298');\n        const [first,second]=v.history[i];\n        label('history_'+i,[first,second].filter(Boolean).join('  ·  '),x,168,22,'#edd693');\n      });\n      label('rules_1','PP · '+t('shield')+'    SD · '+t('missile'),24,226,20);\n      label('rules_2','WFP · '+t('wounds'),24,259,20);\n      const selection=/^(left|right)_(\\d)$/.exec(tap);\n      if(active&&selection) {\n        if(selection[1]==='left')left=Number(selection[2]);\n        else right=Number(selection[2]);\n      }\n      if(active) {\n        for(const [side,current,y] of [['left',left,358],['right',right,489]]) {\n          label('hand_'+side,t('hand_'+side),24,y-65,20,'#c0dcd6');\n          GESTURES.forEach((gesture,i)=>tile(side+'_'+i,i===current?'selected':'cool',gesture,\n            65+i*98,y,{label:t('hand_'+side)+' · '+gesture}));\n        }\n        if(left!=null&&right!=null)button('cast',t('cast'),{gesture:left*6+right});\n      }\n    } else {\n      const options=active?(goita?v.options:v.choices):[];\n      const hand=goita?v.your_hand:v.hand;\n      const counts=v.counts;\n      const pieceNames=goita?t('types').split('|'):[];\n      const glyph=card=>goita?GOITA_GLYPH[GOITA_KIND[card]]:cardFace(card);\n      const color=card=>goita?'cool':/[♦♥]$/.test(cardFace(card))?'red':'cool';\n      counts.forEach((count,i)=>{\n        const score=goita?v.scores[i%2]:v.bonuses[i];\n        label('seat_'+i,names[i]+' · '+count+(score?' · +'+score:''),24+i%3*198,96+Math.floor(i/3)*23,15,\n          i===turn?'#efd693':'#f7e8d9');\n      });\n      const top=goita?v.attack:v.last;\n      if(top>=0)tile('top',color(top),glyph(top),304,234);\n      if(goita) {\n        if(top>=0)label('attack',t('attack_line',{name:names[v.attack_by],piece:pieceNames[GOITA_KIND[top]],\n          passes:v.passes}),24,187,16,'#efd693');\n      } else {\n        label('required',v.need<0?t('table_lead'):t('table_need',{rank:RANK[v.need]}),24,178,18,'#efd693');\n        BONUSES.forEach(([card,value],i)=>{\n          const x=41+i*120;\n          label('bonus_'+i,cardFace(card)+'  +'+value,x,298,19,'#efd693');\n        });\n      }\n      if(tap==='earlier')page=Math.max(0,page-1);\n      const lastPage=Math.max(0,Math.ceil(hand.length/14)-1);\n      if(tap==='later')page=Math.min(lastPage,page+1);\n      label('hand',t('table_hand'),24,347,20,'#c0dcd6');\n      hand.slice(page*14,(page+1)*14).forEach((card,i)=>{\n        const action=options.find(o=>(o.attack??o.defend??o.card)===card);\n        const id='hand_'+(page*14+i), x=58+i%7*85, y=420+Math.floor(i/7)*88;\n        if(action)tile('highlight_'+id,'edge','',x,y);\n        tile(id,color(card),glyph(card),x,y,action?\n          {label:goita?pieceNames[GOITA_KIND[card]]:glyph(card),move:action}:null);\n      });\n      if(page>0)button('earlier',t('table_previous'));\n      if(page<lastPage)button('later',t('table_more'));\n      if(options.some(m=>m.pass))button('pass',t(goita?'pass_word':'pass'),{pass:true});\n    }\n    const move=active?commands.get(tap):null;\n    return {scene,local_state:{key,picked:[left,right],page},...(move?{make_move:move}:{})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"title\": \"Nain Jaune\", \"pass\": \"Pass\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"table_wins\": \"{name} wins\", \"table_turn\": \"Your turn\", \"table_wait\": \"Waiting for {name}\", \"table_hand\": \"Your hand\", \"table_lead\": \"Lead any rank\", \"table_need\": \"Next rank · {rank}\", \"table_waiting\": \"Waiting for play\", \"table_ended\": \"Match ended\", \"table_totals\": \"{cards} cards · +{bonus}\", \"table_blocked\": \"No {rank} in your hand\", \"table_passed\": \"{name} passed\", \"table_claim\": \"{name} played {card} · +{bonus} counters\", \"table_played\": \"{name} played {card}\", \"table_prizes\": \"Bonus cards · counters awarded\", \"table_play_hint\": \"Your hand · Tap a highlighted card\"};\n\nconst RANKS = 'A23456789'.split('').concat(['10', 'J', 'Q', 'K']);\nconst SUITS = '♣♦♥♠';\nconst PRIZES = [[21, 1], [9, 2], [49, 3], [37, 4], [18, 5]];\nconst rank = card => (card % 13 + 1) % 13;\nconst face = card => RANKS[rank(card)] + SUITS[Math.floor(card / 13)];\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => {\n      const characters = Array.from(player.name);\n      return characters.length > 13 ? characters.slice(0, 12).join('') + '…' : player.name;\n    });\n    const turn = state.turn_of_player_indices?.[0];\n    const seat = state.acting_for_player_index;\n    const over = state.status === 'over';\n    const active = state.status === 'ongoing' && !state.replay && seat != null && turn === seat;\n    const choices = active ? view.choices : [];\n    const playable = new Map(choices.filter(move => move.card != null).map(move => [move.card, move]));\n    const pass = choices.find(move => move.pass);\n    const scene = {pieces: [], targets: [], labels: [], controls: []};\n    const moves = new Map();\n\n    function label(id, text, x, y, font_size, color = '#f7e8d9') {\n      scene.labels.push({id, text, x, y, font_size, color});\n    }\n    function piece(id, type, text, x, y) {\n      scene.pieces.push({id, type, text, board: 'main', position: {x, y}, actions: []});\n    }\n    function cardPiece(card, x, y, playable) {\n      const red = /[♦♥]$/.test(face(card));\n      const type = playable ? (red ? 'playable_red' : 'playable_black') : (red ? 'red' : 'cool');\n      piece('card_' + card, type, face(card), x, y);\n    }\n    function action(id, aria_label, x, y, width, height, move) {\n      scene.targets.push({id, board: 'main', position: {x, y}, aria_label, color: '#00000000',\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n      moves.set(id, move);\n    }\n\n    const winner = view.winners[0];\n    let status = turn == null ? t('table_waiting') : t('table_wait', {name: names[turn]});\n    if (over) status = winner == null ? t('table_ended') : t('table_wins', {name: names[winner]});\n    if (active) status = t('table_turn');\n    label('title', t('title'), 22, 12, 32);\n    label('status', status, 22, 50, 24, '#f4d58b');\n\n    view.counts.forEach((count, index) => {\n      const x = 22 + index % 4 * 149;\n      const y = 90 + Math.floor(index / 4) * 49;\n      label('seat_' + index, names[index], x, y, 18, index === turn || index === winner ? '#f4d58b' : '#f7e8d9');\n      label('total_' + index, t('table_totals', {cards: count, bonus: view.bonuses[index]}),\n        x, y + 22, 16, '#c0dcd6');\n    });\n\n    const nextRank = RANKS[view.need];\n    const lastWasPass = view.last >= 0 && (view.seat !== view.leader || (view.need < 0 && rank(view.last) !== 12));\n    if (!over) {\n      const prompt = pass ? t('table_blocked', {rank: nextRank}) :\n        nextRank == null ? t('table_lead') : t('table_need', {rank: nextRank});\n      label('next', prompt, 126, 196, 23, '#f4d58b');\n    }\n    if (pass) {\n      const text = t('pass');\n      piece('pass_button', 'pass_button', text, 519, 225);\n      action('pass', text, 519, 225, 154, 64, pass);\n    }\n    if (view.last >= 0) {\n      cardPiece(view.last, 65, 244, false);\n      if (lastWasPass) {\n        const passer = (view.seat + names.length - 1) % names.length;\n        label('last_pass', t('table_passed', {name: names[passer]}), 126, 228, 20);\n      }\n      const points = PRIZES.find(([card]) => card === view.last)?.[1];\n      const lastPlay = points ?\n        t('table_claim', {name: names[view.leader], card: face(view.last), bonus: points * names.length}) :\n        t('table_played', {name: names[view.leader], card: face(view.last)});\n      label('last_play', lastPlay, 126, 261, 19);\n    }\n\n    label('prizes', t('table_prizes'), 22, 293, 19, '#c0dcd6');\n    PRIZES.forEach(([card, value], index) => {\n      const x = 70 + 120 * index;\n      piece('prize_' + card, card === 18 ? 'yellow_prize' : 'prize',\n        face(card) + '  +' + value * names.length, x, 336);\n    });\n\n    if (view.hand.length) {\n      label('hand', t(playable.size ? 'table_play_hint' : 'table_hand'), 22, 371, 21, '#c0dcd6');\n      const hand = view.hand.slice().sort((a, b) => rank(a) - rank(b) || a - b);\n      hand.forEach((card, index) => {\n        const x = 70 + index % 5 * 120;\n        const y = 436 + Math.floor(index / 5) * 78;\n        const move = playable.get(card);\n        cardPiece(card, x, y, !!move);\n        if (move) action('play_' + card, face(card), x, y, 96, 72, move);\n      });\n    }\n\n    const move = event?.type === 'tap' ? moves.get(event.id) : null;\n    return move ? {scene, make_move: move} : {scene};\n  },\n};\n"
   }
 }

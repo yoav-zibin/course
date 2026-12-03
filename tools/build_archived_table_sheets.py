@@ -14,7 +14,7 @@ def piece(shape, width, height, color, **text):
 
 def rebuild(package, kind, source):
     dice = kind in {"orchard", "yahtzee"}
-    height = 619 if dice else 565
+    height = {"orchard": 619, "yahtzee": 619, "nain_jaune": 640}.get(kind, 565)
     strings = package["declarative_ui"]["strings"]
     types = {
         "edge": piece("rect", 76, 84, "#89d0c2"),
@@ -29,6 +29,16 @@ def rebuild(package, kind, source):
     flowers = ("#da8c96", "#edcd7e", "#92bed7", "#b19bc7", "#e3e6d6")
     for i, color in enumerate(flowers):
         types[f"flower_{i}"] = piece("rect", 72, 76, color, font_size=35, text_color="#31414b")
+    if kind == "nain_jaune":
+        types = {
+            "cool": piece("rect", 88, 66, "#e4e4dc", font_size=33, text_color="#263b46"),
+            "red": piece("rect", 88, 66, "#e4e4dc", font_size=33, text_color="#963545"),
+            "playable_black": piece("rect", 96, 72, "#b6efcf", font_size=34, text_color="#263b46"),
+            "playable_red": piece("rect", 96, 72, "#b6efcf", font_size=34, text_color="#893241"),
+            "pass_button": piece("rect", 154, 64, "#f4d58b", font_size=24, text_color="#263b46"),
+            "prize": piece("rect", 108, 42, "#25443f", font_size=22, text_color="#f7e8d9"),
+            "yellow_prize": piece("rect", 108, 42, "#f4d58b", font_size=22, text_color="#263b46"),
+        }
     return {
         "format": "buildplay-ui",
         "version": 1,
@@ -36,13 +46,14 @@ def rebuild(package, kind, source):
         "boards": [
             {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 620, "height": height,
              "color": "#293e43", "line_color": "#506760"},
-            {"id": "felt", "kind": "zone", "x": 12, "y": 138, "width": 596, "height": (449 if dice else 400),
+            {"id": "felt", "kind": "zone", "x": 12, "y": 185 if kind == "nain_jaune" else 138,
+             "width": 596, "height": {"nain_jaune": 441}.get(kind, 449 if dice else 400),
              "color": "#3e5554", "line_color": "#627972"},
         ],
         "piece_types": types,
         "strings": strings,
-        "ui_code": f"const BOARD = {json.dumps({'kind': kind})};\n"
-                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "ui_code": ("" if kind == "nain_jaune" else f"const BOARD = {json.dumps({'kind': kind})};\n")
+                   + f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
     }
 
 
@@ -54,7 +65,11 @@ if __name__ == "__main__":
         if game not in GAMES:
             parser.error(f"Unknown game: {game}")
         kind = GAMES[game]
-        filename = "archived_dice_sheets_ui.js" if kind in {"orchard", "yahtzee"} else "archived_hand_tables_ui.js"
+        filename = {
+            "orchard": "archived_dice_sheets_ui.js",
+            "yahtzee": "archived_dice_sheets_ui.js",
+            "nain_jaune": "nain_jaune_ui.js",
+        }.get(kind, "archived_hand_tables_ui.js")
         source = (PACKAGES / filename).read_text(encoding="utf-8")
         path = PACKAGES / f"{game}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
