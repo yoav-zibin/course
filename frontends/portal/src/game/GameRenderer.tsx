@@ -933,7 +933,8 @@ function SceneControl({control,enabled,dispatch}:{control:Control;enabled:boolea
     <Text style={styles.fieldLabel}>{playerText(control.label)}</Text>
     {control.kind==='choice'?<ScrollView horizontal contentContainerStyle={styles.row}>{control.options?.map((option,index)=><Pressable key={index} accessibilityRole="radio" accessibilityState={{checked:Object.is(option.value,control.value),disabled:!enabled}} disabled={!enabled}
       onPress={()=>dispatch({type:'change',id:control.id,value:option.value})} style={[styles.tool,Object.is(option.value,control.value)&&styles.chosen,!enabled&&styles.disabled]}><Text style={styles.toolText}>{Object.is(option.value,control.value)?'✓ ':''}{playerText(option.label)}</Text></Pressable>)}</ScrollView>:
-      <TextInput accessibilityLabel={playerText(control.label)} editable={enabled} value={draft} maxLength={control.kind==='number'?undefined:8000} keyboardType={control.kind==='number'?'numeric':'default'} onChangeText={value=>{setInvalid(false);setDraft(control.kind==='text'?Array.from(value).slice(0,4000).join(''):value);}} onEndEditing={submit} onSubmitEditing={submit} style={[styles.input,!enabled&&styles.disabled]}/>}
+      <TextInput accessibilityLabel={playerText(control.label)} editable={enabled} value={draft} maxLength={control.kind==='number'?undefined:8000} keyboardType={control.kind==='number'?'numeric':'default'} onChangeText={value=>{setInvalid(false);setDraft(control.kind==='text'?Array.from(value).slice(0,4000).join(''):value);}} onBlur={Platform.OS==='web'?submit:undefined}
+        onEndEditing={Platform.OS==='web'?undefined:submit} onSubmitEditing={submit} style={[styles.input,!enabled&&styles.disabled]}/>}
     {invalid&&enabled&&<Text accessibilityRole="alert" style={styles.inputError}>{invalidLabel}</Text>}
   </View>;
 }

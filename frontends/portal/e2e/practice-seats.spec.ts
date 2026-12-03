@@ -57,7 +57,8 @@ async function randomSeat(page:Page,value:number){
   await page.addInitScript(value=>{if(window===window.top)Math.random=()=>value;},value);
 }
 
-test('game details show a shared player count above the three play cards',async({page})=>{
+test('game details show a shared player count and align play actions',async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
   await page.route(url=>/^\/games\/practice-seat-fixture(?:\/versions\/1)?$/.test(url.pathname),route=>route.fulfill({json:{...fixture,allowed_player_counts:[4,2]}}));
   await page.goto('/portal#game=practice-seat-fixture');
   const cards=page.locator('[data-testid="play-computer"], [data-testid="play-online"], [data-testid="play-pass"]');
@@ -72,6 +73,10 @@ test('game details show a shared player count above the three play cards',async(
     await expect(page.getByTestId(id).getByRole('heading',{name:title,exact:true})).toBeVisible();
     await expect(page.getByTestId(id).getByRole('button',{name:id==='play-online'?'Invite your friends to play':title,exact:true})).toBeVisible();
   }
+  await expect.poll(async()=>{
+    const bottoms=await cards.getByRole('button').evaluateAll(buttons=>buttons.map(button=>button.getBoundingClientRect().bottom));
+    return Math.max(...bottoms)-Math.min(...bottoms);
+  }).toBeLessThanOrEqual(1);
   await page.getByTestId('play-online').getByRole('button',{name:'Invite your friends to play',exact:true}).click();
   const multiplayer=page.getByRole('dialog',{name:'Multiplayer',exact:true});
   await expect(multiplayer.getByRole('button',{name:/^Players: /})).toHaveCount(0);
@@ -80,6 +85,37 @@ test('game details show a shared player count above the three play cards',async(
   const request=page.waitForRequest(request=>request.method()==='POST'&&new URL(request.url()).pathname==='/matches');
   await multiplayer.getByRole('button',{name:'Invite your friends to play',exact:true}).click();
   expect((await request).postDataJSON()).toMatchObject({game_id:fixture.id,match_kind:'multiplayer',target_player_count:4});
+});
+
+test('clicking a scene action submits edits made in browser text fields',async({page})=>{
+  const game={
+    ...fixture,
+    server_code:fixture.server_code.replace('m.go!==true','m.first!=="alpha"||m.second!=="beta"'),
+    declarative_ui:{...fixture.declarative_ui,ui_code:`const gameUI={reduce(message,localState){
+      const active=message.type==='ui_event';
+      const event=active?message.event:null;
+      const answers=localState||{};
+      if(event?.type==='change')answers[event.id]=event.value;
+      return {
+        scene:{controls:[
+          {id:'first',kind:'text',label:'First answer',value:answers.first||''},
+          {id:'second',kind:'text',label:'Second answer',value:answers.second||''},
+          {id:'submit',kind:'button',label:'Send answers'}
+        ]},
+        local_state:answers,
+        ...(event?.id==='submit'?{make_move:{...answers}}:{})
+      };
+    }};`},
+  };
+  await page.route(url=>/^\/games\/practice-seat-fixture(?:\/versions\/1)?$/.test(url.pathname),route=>route.fulfill({json:game}));
+  await page.goto('/portal#game=practice-seat-fixture');
+  await page.getByTestId('play-pass').getByRole('button').click();
+  await expect(page).toHaveURL(/#match=local-/);
+  const id=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
+  await page.getByRole('textbox',{name:'First answer'}).fill('alpha');
+  await page.getByRole('textbox',{name:'Second answer'}).fill('beta');
+  await page.getByRole('button',{name:'Send answers'}).click();
+  await expect.poll(async()=> (await savedMatch(page,id))?.move_count).toBe(1);
 });
 
 test('fixed-count and solo games skip the selector and mixed games default above one',async({page})=>{

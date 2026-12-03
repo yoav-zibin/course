@@ -179,18 +179,18 @@ export function GameDetail() {
     </Card>
     <Title small>{t('ui.portal.choose_play_mode','How would you like to play?')}</Title>
     <View style={s.columns}>
-      {!solo&&<Card testID="play-computer" style={s.column}><Title small>{computerTitle}</Title><Copy muted>{copyText('A private match against computers, saved to your account. Your seat is chosen randomly.')}</Copy>
-        <Button onPress={()=>chooseMode('computer')}>{computerTitle}</Button>
+      {!solo&&<Card testID="play-computer" style={s.column}><Title small>{computerTitle}</Title><Copy muted style={s.modeDescription}>{copyText('A private match against computers, saved to your account. Your seat is chosen randomly.')}</Copy>
         {!p.network&&!game.server_code&&<Copy small muted>{copyText('Connect once to download this game before playing offline.')}</Copy>}
+        <Button onPress={()=>chooseMode('computer')}>{computerTitle}</Button>
       </Card>}
-      <Card testID="play-online" style={s.column}><Title small>{multiplayerTitle}</Title><Copy muted>{copyText('Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.')}</Copy>
+      <Card testID="play-online" style={s.column}><Title small>{multiplayerTitle}</Title><Copy muted style={s.modeDescription}>{copyText('Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.')}</Copy>
         <Button disabled={solo} onPress={()=>chooseMode('online')}>{inviteLabel}</Button>
       </Card>
-      <Card testID="play-pass" style={s.column}><Title small>{solo?copyText('Single player'):passTitle}</Title><Copy muted>{solo?copyText('A private game saved to your account.'):copyText('Take turns with friends on one device. Only your account sees this match.')}</Copy>
-        <Button onPress={()=>chooseMode('pass')}>{solo?copyText('Start game'):passTitle}</Button>
+      <Card testID="play-pass" style={s.column}><Title small>{solo?copyText('Single player'):passTitle}</Title><Copy muted style={s.modeDescription}>{solo?copyText('A private game saved to your account.'):copyText('Take turns with friends on one device. Only your account sees this match.')}</Copy>
         {!p.network&&!game.server_code&&<Copy small muted>{copyText("Connect once to download this game before playing offline.")}</Copy>}
+        <Button onPress={()=>chooseMode('pass')}>{solo?copyText('Start game'):passTitle}</Button>
       </Card>
-      {!solo&&<Card testID="play-random" style={s.column}><Title small>{randomLabel}</Title><Copy muted>{copyText('Find players in your 100-point Elo bracket.')}</Copy>
+      {!solo&&<Card testID="play-random" style={s.column}><Title small>{randomLabel}</Title><Copy muted style={s.modeDescription}>{copyText('Find players in your 100-point Elo bracket.')}</Copy>
         <Button disabled={matching||!p.network} onPress={()=>chooseMode('random')}>{matching?copyText('Finding a match…'):randomLabel}</Button>
       </Card>}
     </View>
@@ -282,4 +282,4 @@ export function LocalMatches() {
   </>;
 }
 
-const s=StyleSheet.create({eyebrow:{fontSize:12,letterSpacing:2,fontWeight:'700',color:colors.accent},grid:{flexDirection:'row',flexWrap:'wrap',gap:16},gameCard:{width:GAME_CARD_WIDTH,flexGrow:1,maxWidth:380,padding:18},columns:{flexDirection:'row',flexWrap:'wrap',gap:18},column:{flex:1,minWidth:260}});
+const s=StyleSheet.create({eyebrow:{fontSize:12,letterSpacing:2,fontWeight:'700',color:colors.accent},grid:{flexDirection:'row',flexWrap:'wrap',gap:16},gameCard:{width:GAME_CARD_WIDTH,flexGrow:1,maxWidth:380,padding:18},columns:{flexDirection:'row',flexWrap:'wrap',gap:18},column:{flex:1,minWidth:260},modeDescription:{flexGrow:1}});

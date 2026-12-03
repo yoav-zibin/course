@@ -2107,3 +2107,14 @@ each side on the safe central rosette, and the 150-move safeguard.
 [Pinned v9](https://buildplay.fun/games/c147e88e-6922-4044-8d99-90d48709022b/versions/9)
 · [Irving Finkel at the British Museum](https://www.youtube.com/watch?v=2ti53r9WzYw)
 · [RoyalUr rules](https://royalur.net/rules)
+
+### Score-sheet and detective-note spacing
+
+Kismet v11 moves both score-section headings clear of the first category in
+each section. Apply [kismet-v10.patch](kismet-v10.patch) to the published v10
+`ui.js` export.
+
+Clue Master Detective v7 separates the wrapped Room notes from the seat rows
+and recent suggestions. Apply
+[clue-master-detective-v6-notes.patch](clue-master-detective-v6-notes.patch) to
+the published v6 `ui.js` and `viewport.json` exports.
