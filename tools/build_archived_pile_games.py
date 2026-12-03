@@ -6,8 +6,8 @@ import re
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS
 
 PARTITION_GAMES = {"basra", "tablanet"}
-CHOICE_GAMES = {"escoba", "cuarenta"} | PARTITION_GAMES
-GAMES = {"escoba": ("escoba", None), "cuarenta": ("cuarenta", None),
+CHOICE_GAMES = {"cuarenta"} | PARTITION_GAMES
+GAMES = {"cuarenta": ("cuarenta", None),
          "basra": ("basra", None), "tablanet": ("tablanet", None),
          "bastra": ("capture", None), "last_card": ("shed", 12), "macau": ("shed", 12),
          "one_card": ("shed", 5), "tablanette": ("capture", None), "whot": ("whot", None),
@@ -61,10 +61,8 @@ def rebuild(kind, package, source):
     if kind in PARTITION_GAMES:
         settings.update(partition=True, mandatory=kind == "basra")
         source = capture_helpers(package["server_code"], kind) + "\n\n" + source
-    elif kind in CHOICE_GAMES:
-        rank_values = dict(zip("1234567JHK" if kind == "escoba" else "A234567",
-                               range(1, 11 if kind == "escoba" else 8), strict=True))
-        settings.update(values=rank_values)
+    elif kind == "cuarenta":
+        settings.update(values=dict(zip("A234567", range(1, 8), strict=True)))
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
         "viewport": {"width": 620, "height": height},

@@ -3916,3 +3916,26 @@ talon half in exchange contracts, and separate Pagat scoring.
 Aurora Stations v10 keeps the signal die visible and makes it the legal roll
 control. Apply [aurora-stations-v9-die.patch](aurora-stations-v9-die.patch) to
 the published v9 `ui.js` export.
+
+### Escoba v2
+
+Export the [pinned v1 package][escoba-v1] reducer as `ui.js` and the remaining
+declarative UI as `presentation.json`. Export the seven authored locales as
+`translations.json` and the interface instructions as `ui_instructions.txt`.
+Use sorted two-space UTF-8 JSON and a final newline for each export. Apply
+[escoba-v1.patch](escoba-v1.patch) with `patch -p1`. The maintained sources are
+[the package](../declarative/escoba.json) and [the reducer](../declarative/escoba_ui.js).
+
+The compact table exposes card taps directly and shows the selected total
+against 15. It reports a play, opening sweep, or escoba and displays both
+players' scoring breakdown at the end of the deck. Early endings without a
+score show that the match ended.
+
+BuildPlay uses a two-player single-deck variant with a fixed dealer, a required
+capture when the chosen card can make 15, and one point each for majorities
+in cards, coins and sevens, the seven of coins, and each escoba.
+[Fournier][escoba-fournier] · [Pagat][escoba-pagat]
+
+[escoba-v1]: https://buildplay.fun/games/c9ba57fe-37cb-40a1-b2a4-075e76b452c4/versions/1
+[escoba-fournier]: https://www.nhfournier.es/como-jugar/escoba/
+[escoba-pagat]: https://www.pagat.com/es/fishing/escoba.html
