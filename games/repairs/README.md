@@ -3498,3 +3498,25 @@ See [Gardner’s account][bridg-it-gardner] and
 [bridg-it-v1]: https://buildplay.fun/games/332bffa4-e6a0-446e-b5a9-484e969c2d10/versions/1
 [bridg-it-gardner]: https://bobson.ludost.net/copycrime/mgardner/gardner03.pdf#page=212
 [bridg-it-g4g]: https://www.gathering4gardner.org/wp-content/uploads/2021/03/CardDeckOfGames-English.pdf#page=17
+
+### Mystery Date v2
+
+Export the [pinned v1 game][mystery-date-v1] to `server.js`, `ui.js`,
+`presentation.json`, `translations.json`, `unit_tests.json`, and
+`ui_instructions.txt`. Remove `ui_code` from the presentation export and
+omit the synthesized English translation. Use sorted two-space UTF-8 JSON
+with a trailing newline. Use the v1 authoring package for the approved
+examples. Apply [mystery-date-v1.patch](mystery-date-v1.patch) with
+`patch -p1`. The maintained sources are
+[the game package](../declarative/mystery_date.json) and
+[the reducer](../declarative/mystery_date_ui.js).
+
+The board names the four dates, counts the player's sets, and explains
+draws, duds, door guesses, and the deck-exhaustion result. Only the drawer
+sees the identity of a drawn date card. BuildPlay uses a 2–4 player card
+variant with one fixed mystery date, four kinds of date cards, and duds in
+the deck. The [1965 Classic Edition rulebook][mystery-date-rules] documents
+the original four dates and the matching-set objective.
+
+[mystery-date-v1]: https://buildplay.fun/games/72b4ee31-7f7a-44a9-8537-304ec046b0de/versions/1
+[mystery-date-rules]: https://winning-moves.com/images/MysteryDate_rules.pdf
