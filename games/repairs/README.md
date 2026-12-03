@@ -2199,3 +2199,18 @@ For Pendulum Foundry v5, extract `ui.js` from the
 shorter label on the rack to keep the adjacent reserves readable.
 
 [pendulum-foundry-v4]: https://buildplay.fun/games/882fad40-0f0d-4b95-a3bf-1efe06e50225/versions/4
+
+### Fresco v2
+
+Export the [pinned v1 game](https://buildplay.fun/games/43ea2734-dec0-4999-816c-27166948f01c/versions/1).
+Write `declarative_ui.ui_code` to `ui.js` and serialize the rest of that
+object and the seven authored translations as `presentation.json` and
+`translations.json`. Use sorted two-space UTF-8 JSON and end each file with a
+newline. Apply `fresco-v1.patch` with `patch -p1`.
+
+The compact board names the current phase and Leonardo’s controller, checks
+apprentice allocations while they are edited, and marks selectable tiles and
+booths. Purchase, restoration and work options show their costs and effects.
+The scoreboard marks the active painter or final winners and shows the cash
+conversion at the end. The original base-game implementation includes the
+alternating Leonardo controller in two-player games. [Queen Games rulebook](https://rules.queen-games.com/fresco_en.pdf)
