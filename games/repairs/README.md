@@ -1466,3 +1466,22 @@ draw on equal scores.
 [Published v8](https://buildplay.fun/games/0b35477f-4419-409d-b20e-328ecd839b02/versions/8)
 · [Pagat's draw-and-discard Scat rules](https://www.pagat.com/draw/scat.html)
 · [Bicycle's widow variant](https://bicyclecards.com/how-to-play/thirty-one/)
+
+For SOS v5 (`fe2ca717-19c3-4ab0-be80-4c11d869f1ff`), export the v4
+authoring package. Write the server code, UI code and UI instructions to
+`server.js`, `ui.js` and `ui_instructions.txt`. Serialize the UI's boards,
+piece types, strings and viewport, plus the approved examples and schemas
+(`unit_tests.json`) and the seven authored translations, as sorted two-space
+UTF-8 JSON. End each file with a newline and apply `sos-v4.patch` with
+`patch -p1`. Restore the changed fields and add `assets.json` as the UI's
+assets.
+
+The board shows whose turn it is, offers S and O above the legal cells, and
+marks the latest placement, newly scored lines, and both final scores. The
+computer avoids creating immediate scoring opportunities for its opponent
+when it has a safer non-scoring move. BuildPlay plays two-player General SOS
+on a fixed 7×7 board. Every completed SOS scores a point and earns another
+turn if a square remains. High score wins and equal scores draw.
+[Published v4](https://buildplay.fun/games/fe2ca717-19c3-4ab0-be80-4c11d869f1ff/versions/4)
+· [Just Paper Games' General SOS rules](https://justpapergames.com/games/sos/)
+· [Museums Victoria's archive of a traditional SOS variant](https://museumsvictoria.com.au/media/3794/australian-childrens-folklore-issue13-nov1987.pdf#page=7)
