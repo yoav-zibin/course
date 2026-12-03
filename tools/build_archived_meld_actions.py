@@ -4,7 +4,8 @@ import json
 
 from build_archived_abstract_games import PACKAGES
 
-GAMES = ("yaniv", "tonk", "chinchon", "phom")
+# Chinchón has its own presentation in its authored game package.
+GAMES = ("yaniv", "tonk", "phom")
 
 
 def card_type(width, height, color, **text):

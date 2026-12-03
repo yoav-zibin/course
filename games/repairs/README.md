@@ -2891,3 +2891,28 @@ Trick headings and seat captions clear the card artwork, and score changes
 sit inside their seat panels.
 
 [gong-zhu-v3]: https://buildplay.fun/games/847c6738-cc21-4459-8adc-67297ff8cc4f/versions/3
+
+### Chinchón v2
+
+Export the [pinned v1 game][chinchon-v1] and use the approved examples from
+the original `games/declarative/chinchon.json`. Write the server rules,
+reducer and English interface instructions to `server.js`, `ui.js` and
+`ui_instructions.txt`. Save the rest of the presentation, seven authored
+translations, and examples with schemas as `presentation.json`,
+`translations.json` and `unit_tests.json`. Use sorted two-space UTF-8 JSON
+and end each file with a newline. Apply [chinchon-v1.patch](chinchon-v1.patch)
+with `patch -p1`.
+
+Players tap either highlighted draw pile, then select a card to discard or
+close. Gold dots identify closing discards. The result shows both players'
+melds, unmatched cards and points, and any cards the defender laid off. The
+scoring engine can extend a run repeatedly, as documented by
+[Heraclio Fournier][chinchon-fournier] and the
+[Club Conservador de Cartes i Jocs][chinchon-club]. The BuildPlay variant is
+one deal for two players with a 40-card Spanish deck, a five-point closing
+limit, a defender tie-break on nonzero closes, and an outright win for a
+seven-card Chinchón.
+
+[chinchon-v1]: https://buildplay.fun/games/37e94b59-e53e-43dd-9aa5-1b85a7d88fee/versions/1
+[chinchon-fournier]: https://www.nhfournier.es/como-jugar/chinchon/
+[chinchon-club]: https://www.cccj.es/reglaments/chinchon.htm
