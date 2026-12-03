@@ -84,6 +84,16 @@ history and feedback counts remain available as display elements.
 
 [mastermind-rules]: https://www.hasbro.com/common/documents/430e4f3f6bfd10148a8ef35124427085/E0A7EB4950569047F5C0080A51F685F8.pdf#page=2
 
+For Conquian v7, apply `conquian-v6.patch` to the authoring package pinned
+at v6 (`830f4b4e-7a8e-4600-ad9e-06866c125f9b`). Extract `server.js`,
+`ui.js`, `rules.txt` and `ui_instructions.txt` as text. Serialize boards,
+piece types, strings, viewport, approved examples and schemas
+(`unit_tests.json`), and the seven authored translations as sorted,
+two-space UTF-8 JSON. The repair shows both players’ melds and progress,
+highlights legal card actions, and reports the last play and result.
+Deals use the match seed. Runs use a low Ace and put Jack after 7.
+The existing offer-and-pass flow and fixed meld groups are preserved.
+
 The [match outcome catalog](match-outcomes.json) records the pinned source and
 terminal result rule for each candidate. `tools/update_game_outcomes.py`
 generates the server-code edit, verifies its version, and submits it through
