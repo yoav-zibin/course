@@ -5505,3 +5505,21 @@ repeat-Yahtzee Joker rules. BuildPlay retains its two- to six-player variant
 with regular category scoring on every roll. The new scorecard shows the
 active player, playable scores, held dice, the last score and the result.
 Rerolling applies the chosen holds in one move.
+
+### Bavarian Tarock v2
+
+Export [pinned v1](https://buildplay.fun/games/a0f4e7d3-1cca-46c9-aeca-0edafae9d65a/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json`
+without synthesized English, and `description.txt`, `rules.txt`, and
+`ui-instructions.txt` from the public description, logic rules, and UI rules.
+Use LF endings, sorted two-space UTF-8 JSON, and a final newline. Apply
+[bavarian-tarock-v1.patch](bavarian-tarock-v1.patch) with `patch -p1` and
+reassemble with the original authoring fields.
+
+[The International Playing-Card Society article](https://www.academia.edu/143035225/German_Tarok_Part_2_Bavarian_Tarock)
+describes Bavarian Tarock as a family of point-trick contract games. The
+[ASS Altenburger Bavarian deck](https://www.spielkarten.com/produkt/fsc-schafkopf-tarock-bayerisches-bild/)
+has 36 cards. BuildPlay retains its simplified three- or four-seat game,
+with a 32-card deck, random trump, eight tricks, and shared first place on
+a tie. The new table keeps the full hand and latest completed trick visible,
+shows the led suit and turn, and marks legal cards for direct taps.
