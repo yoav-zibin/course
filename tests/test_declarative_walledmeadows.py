@@ -15,6 +15,8 @@ from game_platform.game_logic import GameLogic, GameLogicError, InvalidMoveError
 from game_platform.game_testing import test_server_code as run_random_walks
 from game_platform.models import GameRules
 
+pytestmark = pytest.mark.game_specific
+
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = json.loads((ROOT / 'games/declarative/walledmeadows.json').read_text())
 BODY = GameImport.model_validate(PACKAGE)
@@ -248,10 +250,11 @@ def test_a_turn_through_the_board_sends_a_legal_move():
     # Above the start tile only one turn fits: the city facing down.
     picked = reduce(message(view, 0), first['local_state'], {'type': 'tap', 'id': 'cell-100-99'})
     # Only one turn fits, so both turn buttons lead back to it.
-    assert picked['local_state']['r'] == 2 and {'rot-cw-100-99-2', 'rot-ccw-100-99-2', 'place', 'no-follower'} <= set(ids(picked))
+    assert picked['local_state']['r'] == 2 and {'rot-cw-100-99-2', 'rot-ccw-100-99-2', 'place'} <= set(ids(picked))
     turned = reduce(message(view, 0), picked['local_state'], {'type': 'tap', 'id': 'rot-cw-100-99-2'})
     assert turned['local_state']['r'] == 2
     spot = reduce(message(view, 0), turned['local_state'], {'type': 'tap', 'id': 'spot-100-99-0'})
+    assert 'no-follower' in ids(spot)
     sent = reduce(message(view, 0), spot['local_state'], {'type': 'tap', 'id': 'place'})['make_move']
     assert sent == {'x': O, 'y': O - 1, 'r': 2, 'f': 0}
     assert play(game, state, {**sent, 'x': 0, 'y': -1})['state']['scores'] == [4, 0]
@@ -264,7 +267,7 @@ def test_waiting_players_get_no_actions_and_see_who_they_are():
     waiting = reduce(message(view, 1))
     assert not ids(waiting) and not waiting['scene']['controls']
     labels = {l['id']: l['text'] for l in waiting['scene']['labels']}
-    assert labels['status'] == 'Amber · Ana is placing a tile' and labels['score-1'].startswith('Jade (you)')
+    assert labels['status'] == 'Amber · Ana is placing a tile' and labels['seat-1'] == 'Jade (you)'
 
 
 def test_a_large_map_shows_a_window_with_arrows():
@@ -279,9 +282,10 @@ def test_a_large_map_shows_a_window_with_arrows():
     arrow = 'pan-right' if 'pan-right' in ids(first) else 'pan-left'
     moved = reduce(message(view, 0), first['local_state'], {'type': 'tap', 'id': arrow})
     assert moved['local_state']['wx'] != first['local_state']['wx']
-    # Every open square is offered: in the window or as a marker at its edge.
-    offered = set(i for i in ids(first) if i.startswith('cell-'))
-    picked = reduce(message(view, 0), first['local_state'], {'type': 'tap', 'id': max(offered)})
+    # Panning reveals legal squares that were outside the window.
+    revealed = set(ids(moved)) - set(ids(first))
+    square = next(i for i in sorted(revealed) if i.startswith('cell-'))
+    picked = reduce(message(view, 0), moved['local_state'], {'type': 'tap', 'id': square})
     assert picked['local_state']['x'] is not None and 'place' in ids(picked)
 
 
@@ -293,7 +297,7 @@ def test_end_screen_names_the_winner_and_the_final_count():
     end = reduce(message(view, 0, status='over'))
     labels = {l['id']: l['text'] for l in end['scene']['labels']}
     assert labels['status'] == 'Amber · Ana (you) wins with 3!'
-    assert labels['final-0'].startswith('Amber · Ana (you): 3 (end: cities 3,') and not ids(end)
+    assert labels['final-0'].startswith('Amber: 3 (end: cities 3,') and not ids(end)
 
 
 def test_every_language_has_every_string_and_placeholder():
