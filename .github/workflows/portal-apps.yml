@@ -84,11 +84,9 @@ jobs:
           BUILDPLAY_PERF_INPUT: ${{ github.workspace }}/BuildPlay.apk
         run: node --test "$GITHUB_WORKSPACE/tests/performance/release-size.test.mjs"
       - name: Enable emulator acceleration
+        id: android-kvm
         run: sudo chmod a+rw /dev/kvm
       - name: Test native file storage and launch standalone app
-        env:
-          BUILDPLAY_PERF_PLATFORM: android
-          BUILDPLAY_PERF_INPUT: ${{ github.workspace }}/android-test-results/first-draw.json
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
@@ -100,12 +98,30 @@ jobs:
           script: |
             bash android/gradlew --project-dir android --no-daemon --max-workers=2 -PreactNativeArchitectures=x86_64 :legacy-portal:connectedDebugAndroidTest
             bash scripts/smoke-android.sh "$GITHUB_WORKSPACE/BuildPlay.apk" "$GITHUB_WORKSPACE/android-test-results"
-            python3 "$GITHUB_WORKSPACE/tests/performance/measure-android-first-draw.py" --serial "${ANDROID_SERIAL:-emulator-5554}" "$BUILDPLAY_PERF_INPUT"
-            node --test "$GITHUB_WORKSPACE/tests/performance/cold-startup.test.mjs"
             adb shell svc wifi disable
             adb shell svc data disable
             python3 scripts/native-smoke.py fun.buildplay.debug "$GITHUB_WORKSPACE/android-test-results"
             if [ -n "${BUILDPLAY_GOOGLE_SERVICES_FILE:-}" ]; then bash scripts/verify-native-analytics.sh android "$GITHUB_WORKSPACE/BuildPlay.apk" "${ANDROID_SERIAL:-emulator-5554}" "$GITHUB_WORKSPACE/android-test-results/analytics.json"; fi
+      - name: Check Android cold first draw
+        if: ${{ !cancelled() && steps.android-kvm.outcome == 'success' }}
+        env:
+          BUILDPLAY_PERF_PLATFORM: android
+          BUILDPLAY_PERF_INPUT: ${{ github.workspace }}/android-test-results/first-draw.json
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          # The fixed first-draw baseline was measured on API 35 x86_64.
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          avd-name: first-draw
+          emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -noaudio -no-boot-anim
+          script: |
+            mkdir -p "$(dirname "$BUILDPLAY_PERF_INPUT")"
+            serial="${ANDROID_SERIAL:-emulator-5554}"
+            adb -s "$serial" install --no-streaming "$GITHUB_WORKSPACE/BuildPlay.apk"
+            python3 "$GITHUB_WORKSPACE/tests/performance/measure-android-first-draw.py" --serial "$serial" "$BUILDPLAY_PERF_INPUT"
+            node --test "$GITHUB_WORKSPACE/tests/performance/cold-startup.test.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

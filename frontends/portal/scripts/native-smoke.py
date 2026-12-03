@@ -212,7 +212,8 @@ class NativeSmoke:
             arguments.extend(["-a", "android.intent.action.VIEW", "-d", "buildplay://portal#local"])
         self.command(*arguments)
 
-    def assert_bug_control(self, stage: str, *, clear_navigation: bool = False, docked: bool = False):
+    def assert_bug_control(self, stage: str, *, clear_navigation: bool = False,
+                           docked: bool = False, dock_anchor: tuple[int, int] | None = None):
         node = self.wait(self.BUG_BUTTON, clickable=True, scroll=False)
         box = bounds(node)
         if box is None or box[0] < 0 or box[1] < 0 or box[2] > self.width or box[3] > self.height:
@@ -230,9 +231,13 @@ class NativeSmoke:
             menu_box = bounds(self.wait("Match menu", clickable=True, scroll=False))
             if menu_box is None or abs(menu_box[1] - box[1]) > self.height * .01 or box[2] > menu_box[0]:
                 raise RuntimeError("Bug control is not in the match dock")
+        elif dock_anchor is not None:
+            if abs(box[0] - dock_anchor[0]) > self.width * .01 or abs(box[1] - dock_anchor[1]) > self.height * .01:
+                raise RuntimeError("Full-screen controls did not start at the dock's top-left position")
         elif getattr(self, "bug_drag_origin", None) is not None and abs(box[0] - self.bug_drag_origin[0]) < self.width * .05:
             raise RuntimeError(f"Chosen bug control position was reset during {stage}")
         self.events.append({"assertion": "bug-control-visible-in-screen", "stage": stage, "bounds": box})
+        return box
 
     def drag_bug_control(self):
         """Move the real native control without opening or submitting a report."""
@@ -406,10 +411,10 @@ class NativeSmoke:
         self.wait("Single-player matches")
         self.bug_report_from_account()
         self.tap("Pass and play")
-        self.assert_bug_control("game-dock", docked=True)
+        dock_box = self.assert_bug_control("game-dock", docked=True)
         self.tap("Full screen", scroll=False)
         self.wait("Exit full screen", clickable=True, scroll=False)
-        self.assert_bug_control("game-full-screen")
+        self.assert_bug_control("game-full-screen", dock_anchor=(dock_box[0], dock_box[1]))
         self.capture("bug-04-full-screen")
         self.tap("Exit full screen", scroll=False)
         self.open_match_menu()
