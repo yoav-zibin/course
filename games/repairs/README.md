@@ -3358,3 +3358,11 @@ stays in place.
 [breakthrough-base]: https://github.com/yoav-zibin/course/blob/cad14c1210d2c6943f52c6ce290ad4cca79f12e5/games/declarative/breakthrough.json
 [breakthrough-rules]: https://superdupergames.org/rules/break.pdf
 [breakthrough-contest]: https://www.abstractgames.org/uploads/1/1/6/4/116462923/abstract_games_issue_7.pdf#page=10
+
+### Mouche v3
+
+Export `declarative_ui.ui_code` from [pinned v2][mouche-v2] as `ui.js` and
+apply [mouche-v2.patch](mouche-v2.patch) with `patch -p1`. Card art and highlights
+are passive so taps reach the corresponding exchange and play targets.
+
+[mouche-v2]: https://buildplay.fun/games/67c765e0-32f5-4b5c-a000-7a4cffc7ac79/versions/2
