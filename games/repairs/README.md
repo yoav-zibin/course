@@ -6263,3 +6263,21 @@ tile-stack symmetry and Shrine symmetry independently for each axis. Mirrored
 Shrines must still be at matching heights. The table distinguishes Special
 tile faces, highlights legal picks and placements, and shows draft, round and
 scoring feedback in a narrow layout with zoom controls.
+
+### Pente v5
+
+Export [pinned v4](https://buildplay.fun/games/7bdaddac-cea2-4b94-8d11-232a7c1ac998/versions/4)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui-instructions.txt`
+from `game_ui_rules`. Use sorted two-space UTF-8 JSON and final newlines.
+Apply [pente-v4.patch](pente-v4.patch) with `patch -p1`. Regenerate `ui.js`
+by prefixing [pente_ui.js](../declarative/pente_ui.js) with `const WORDS = ...;`
+using the revised English presentation strings as sorted JSON and a blank line.
+
+BuildPlay uses the 19×19 tournament opening, pair captures, and wins by five or
+more in a line or at least five pairs. The opening restrictions apply to Black's
+first two placements, including in solo play. Black's total placements include
+the stones White has captured. The board displays the opening restriction,
+color and turn, both capture totals, the last placement and any winning line.
+[Winning Moves rules](https://winning-moves.com/images/Pente_Rules_2022a.pdf)
+· [Pente Net rules](https://www.pente.net/instructions.html)
