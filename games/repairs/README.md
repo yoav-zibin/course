@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Take-away Nim v7, export the [pinned v6 authoring package][take-away-nim-v6].
+Write the server code, UI code and UI instructions to `server.js`, `ui.js`
+and `ui_instructions.txt`. Serialize the rest of `declarative_ui`, the seven
+authored translations, and the existing approved examples and schemas as
+`presentation.json`, `translations.json` and `unit_tests.json`. Use sorted,
+two-space UTF-8 JSON with one trailing newline per file. Apply
+`take-away-nim-v6.patch` with `patch -p1`.
+
+The compact board names the active player, shows the number of stones left,
+and marks the stones removed on the previous turn. Only legal take buttons
+appear, and the empty pile shows who took the last stone. BuildPlay uses
+15 stones and two players, who alternate taking one to three stones. Taking
+the last stone wins. [University of Maryland one-pile Nim notes][one-pile-nim]
+· [UCLA Math Circle take-away games][take-away-games]
+
+[take-away-nim-v6]: https://buildplay.fun/games/ff4a4668-8ec4-4274-b2d3-508cc64b282c/versions/6
+[one-pile-nim]: https://www.cs.umd.edu/~gasarch/TOPICS/nimnotes.pdf#page=1
+[take-away-games]: https://circles.math.ucla.edu/circles/lib/data/Handout-1824-1659.pdf#page=1
+
 For Seega v9, export the [pinned v8 authoring package][seega-v8].
 Write the server and UI code and the UI instructions to `server.js`,
 `ui.js` and `ui_instructions.txt`. Serialize the rest of `declarative_ui`
