@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### King v3
+
+Export [pinned v2](https://buildplay.fun/games/0c3d86cf-230b-49fc-990e-682faf68448c/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code` or `assets`,
+`translations.json` without synthesized English, and `ui-instructions.txt`
+from `game_ui_rules`. Export the approved examples and schemas as
+`unit-tests.json`. Use sorted two-space UTF-8 JSON and final newlines.
+Apply [king-v2.patch](king-v2.patch) with `patch -p1` and reassemble with
+the original card artwork and import fields. To regenerate `ui.js`, prefix
+[king_ui.js](../declarative/king_ui.js) with `const WORDS = ...;` using the
+updated English presentation strings as sorted JSON and a blank line.
+
+[Wei-Hwa Huang's Rıfkı rules](https://www.pagat.com/compendium/rifki.html)
+and [the cardgames.zone rules](https://www.cardgames.zone/en/spiel/king)
+document the six penalty contracts and the positive trump contract. BuildPlay
+keeps its eight-deal version with rotating dealer, six single-use penalties,
+two uses of Trumps, and free discard when void in the led suit. The repair
+offers one Trumps button while preserving both uses, reports the result in
+free play, highlights legal cards, and keeps the last completed trick and
+deal scores visible.
+
 ### Tablanette v2
 
 Export [pinned v1](https://buildplay.fun/games/e1a59d5f-1461-4ad9-86f9-098c16f91c8e/versions/1)
