@@ -5803,3 +5803,24 @@ from the penalty. A dealer facing a single entrant is forced and needs two
 tricks even when the dealer has the trump ace. The board explains decisions
 and exchanges, marks legal cards, and carries the last trick and deal scores
 across a redeal.
+
+### Quartermaster General v2
+
+Export [pinned v1](https://buildplay.fun/games/6eae05a7-d6a4-4d4d-91d8-4e04eb4c137a/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui-instructions.txt` from `game_ui_rules`.
+Take `examples.json` from the v1 authoring package's `unit_tests`.
+Use LF endings, sorted two-space UTF-8 JSON, and one final newline per file.
+Apply [quartermaster-general-v1.patch](quartermaster-general-v1.patch) with
+`patch -p1` and retain the other import fields. The editable reducer is
+[quartermaster_general_ui.js](../declarative/quartermaster_general_ui.js).
+
+[Ares Games’ WW2 Second Edition](https://www.aresgames.eu/games/euro-games/ww2-quartermaster-general)
+uses national decks, supply lines, and team scoring. BuildPlay keeps its
+two-to-three-player, eight-region, eight-round variant with seven units
+per player and dice combat. The repair shows linked regions, legal
+placements and attacks, standings, reserves, and battle results. The written
+rules now specify the defender's bonus, ties, and casualties. When the
+computer has no preferred attack, it considers every legal placement
+before passing, even if all placements have negative heuristic scores.
