@@ -71,6 +71,45 @@ def rebuild_crown_and_anchor(package):
     spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False, sort_keys=True)};\n\n" + source
 
 
+def rebuild_chuck_a_luck(package):
+    spec = package["declarative_ui"]
+    copy = {key: CROWN_COPY[key] for key in (
+        "seat_name", "seat_turn", "round_progress", "match_ended", "first_roll",
+        "roll_summary", "roll_change", "choose_stake", "stake_amount", "selected_stake",
+    )}
+    copy.update({
+        "choose_number": ("Pick a number to roll", "Elige un número para tirar", "Choisissez un numéro pour lancer", "Zahl wählen und würfeln", "Escolha um número para rolar", "选一个数字来掷骰子", "पासे फेंकने के लिए संख्या चुनें", "اختر رقمًا لرمي النرد"),
+        "roll_bet": ("Roll for {face} with stake {n}", "Tirar al {face} con apuesta de {n}", "Lancer pour le {face} avec une mise de {n}", "Auf {face} würfeln, Einsatz {n}", "Rolar para {face} com aposta de {n}", "押 {n} 分选 {face} 并掷骰子", "{n} अंक लगाकर {face} के लिए पासे फेंकें", "ارمِ النرد للرقم {face} برهان {n}"),
+        "matching_face": ("Matching die: {n}", "Dado coincidente: {n}", "Dé correspondant : {n}", "Treffer: {n}", "Dado correspondente: {n}", "命中的骰子：{n}", "मेल खाने वाला पासा: {n}", "نرد مطابق: {n}"),
+    })
+    keep = (
+        "title", "waiting", "your_turn", "winner", "draw", "score", "replay",
+        "server_illegal", "roll_heading", "number",
+    )
+    for index, locale in enumerate(LOCALES):
+        entry = spec if locale == "en" else package["translations"][locale]
+        field = "strings" if locale == "en" else "client_strings"
+        entry[field] = {key: entry[field][key] for key in keep}
+        entry[field].update({key: variants[index] for key, variants in copy.items()})
+
+    spec["viewport"] = {"width": 480, "height": 520}
+    spec["boards"] = [
+        {"id": "table", "kind": "free", "x": 0, "y": 0, **spec["viewport"],
+         "color": "#253040", "line_color": "#253040"},
+        {"id": "tray", "kind": "zone", "x": 12, "y": 136, "width": 456, "height": 132,
+         "color": "#344953", "line_color": "#a49776"},
+    ]
+    spec["piece_types"] = {
+        "die": piece("rect", 60, "#f3e4c7", "#283540"),
+        "matching_die": piece("rect", 60, "#edc978", "#283540"),
+        "choice": dict(piece("rect", 128, "#455b68", "#f9f1e4"), height=52, font_size=28,
+                       border_color="#b2c5c8"),
+        "selected_stake": dict(piece("rect", 128, "#edc978", "#283540"), height=52, font_size=28),
+    }
+    source = (PACKAGES / "chuck_a_luck_ui.js").read_text(encoding="utf-8")
+    spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False, sort_keys=True)};\n\n" + source
+
+
 def rebuild(kind, package, source):
     height = 601 if kind == "keno" else 503 if kind in {"beetle", "bau_cua"} else 440
     background, panel = (
@@ -127,6 +166,8 @@ def main():
         package = json.loads(path.read_text(encoding="utf-8"))
         if kind == "crown_and_anchor":
             rebuild_crown_and_anchor(package)
+        elif kind == "chuck_a_luck":
+            rebuild_chuck_a_luck(package)
         elif kind == "cookie_fu":
             package["declarative_ui"]["ui_code"] = (PACKAGES / "cookie_fu_ui.js").read_text(encoding="utf-8")
         else:
