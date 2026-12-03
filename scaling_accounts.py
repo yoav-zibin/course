@@ -469,6 +469,11 @@ def _merge_finalize(store, job):
         ))[:100],
         token_balance=into.token_balance + source.token_balance,
         game_ratings=merge_ratings(into.game_ratings, source.game_ratings),
+        previous_opponent_ids=(into.previous_opponent_ids | source.previous_opponent_ids)
+        - {into.id, *into.replaced_user_ids, *absorbed},
+        previous_opponents_backfilled=(
+            into.previous_opponents_backfilled and source.previous_opponents_backfilled
+        ),
         verified_login_bonus_granted=(
             into.verified_login_bonus_granted or source.verified_login_bonus_granted
         ),
@@ -504,6 +509,7 @@ def _merge_finalize(store, job):
                 replaced_user_ids=(),
                 token_balance=0,
                 game_ratings={},
+                previous_opponent_ids=frozenset(),
                 notifications=(),
                 updated_at=_now(),
             )

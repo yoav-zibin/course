@@ -1264,6 +1264,8 @@ def test_online_merge_preserves_signin_balances_library_and_logic_ids_without_gl
     assert merged["id"] == bob
     assert store.get_user(bob).token_balance == 28
     assert store.get_user(alice).token_balance == 0
+    assert store.get_user(bob).previous_opponent_ids == {carol}
+    assert not store.get_user(alice).previous_opponent_ids
     assert store.find_linked_account("email", "alice@example.com").id == bob
     assert not hasattr(store.get_game(game), "owner_user_id")
     assert store.list_all_game_versions() == versions_before
@@ -1271,6 +1273,14 @@ def test_online_merge_preserves_signin_balances_library_and_logic_ids_without_gl
     assert result.seat_of(bob).logic_player_id == alice
     assert result.moves[0].made_by_user_id == bob
     assert api.ok("GET", "/auth/me", as_user=alice)["user_id"] == bob
+    store.put_user(replace(store.get_user(carol), previous_opponent_ids=frozenset({alice})))
+    lobby = api.ok("POST", "/matches", as_user=carol, json={"game_id": game, "target_player_count": 2})
+    lobby_path = f"/matches/{lobby['id']}"
+    listed = api.ok("GET", f"{lobby_path}/previous-opponents", as_user=carol)
+    assert [user["user_id"] for user in listed] == [bob]
+    started = api.ok("POST", f"{lobby_path}/invite-opponent", as_user=carol, json={"user_id": bob})
+    assert [player["user_id"] for player in started["players"]] == [carol, bob]
+    assert started["turn_of_player_indices"] == [0]
     assert (
         api.ok("GET", "/v2/users/me/saved-games", as_user=bob)["items"][0]["id"] == game
     )

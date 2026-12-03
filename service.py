@@ -3195,21 +3195,33 @@ class GamePlatform:
     def has_match_opponent_invite(self, match: Match, user_id: str | None) -> bool:
         return match.status == "waiting_for_players" and bool(self._opponent_invites_for(match, user_id))
 
-    def _opponent_invite_lobby(self, caller_id: str, match_id: str) -> Match:
-        match = self._get_owned_match(caller_id=caller_id, match_id=match_id)
-        if (match.effective_match_kind != "multiplayer" or match.awaiting_rematch_confirmation
-                or match.status != "waiting_for_players" or not match.seat_of(caller_id)):
-            raise ConflictError("previous opponents can only be invited to an open multiplayer lobby")
+    def _opponent_invite_match(self, caller_id: str, match_id: str) -> Match:
+        match = self._store.get_match(match_id)
+        if match is None or not self._match_is_declarative(match):
+            raise NotFoundError("match not found")
+        if match.owner_user_id != caller_id:
+            raise ForbiddenError("only the match's owner can do this")
         return match
+
+    @staticmethod
+    def _check_opponent_invite_lobby(match: Match) -> None:
+        if (match.effective_match_kind != "multiplayer" or match.awaiting_rematch_confirmation
+                or match.status != "waiting_for_players" or not match.seat_of(match.owner_user_id)):
+            raise ConflictError("previous opponents can only be invited to an open multiplayer lobby")
 
     def list_match_opponents(
         self, *, caller_id: str, match_id: str,
     ) -> list[tuple[User, int, bool]]:
-        self._plain_read(lambda: self._opponent_invite_lobby(caller_id, match_id))
+        def read_lobby():
+            match = self._opponent_invite_match(caller_id, match_id)
+            self._check_opponent_invite_lobby(match)
+            return match
+
+        self._plain_read(read_lobby)
         self._backfill_previous_opponents(caller_id)
 
         def read():
-            match = self._opponent_invite_lobby(caller_id, match_id)
+            match = read_lobby()
             owner = self._require_user(caller_id)
             excluded = {caller_id, *match.human_user_ids, *match.removed_user_ids}
             users = {}
@@ -3227,10 +3239,10 @@ class GamePlatform:
         return self._plain_read(read)
 
     def invite_previous_opponent(self, *, caller_id: str, match_id: str, user_id: str) -> Match:
-        self._plain_read(lambda: self._get_owned_match(caller_id=caller_id, match_id=match_id))
+        self._plain_read(lambda: self._opponent_invite_match(caller_id, match_id))
         self._backfill_previous_opponents(caller_id)
         with self._lock:
-            match = self._get_owned_match(caller_id=caller_id, match_id=match_id)
+            match = self._opponent_invite_match(caller_id, match_id)
             owner = self._require_user(caller_id)
             player = self._opponent_account(user_id)
             if (player is None or player.id == caller_id
@@ -3240,13 +3252,15 @@ class GamePlatform:
             player_ids = {player.id, *player.replaced_user_ids}
             if not player_ids.isdisjoint(match.human_user_ids):
                 return match
-            match = self._opponent_invite_lobby(caller_id, match_id)
+            self._check_opponent_invite_lobby(match)
             if not player_ids.isdisjoint(match.removed_user_ids):
                 raise ForbiddenError("this opponent was removed from this match")
             if not player_ids.isdisjoint(match.invited_opponent_ids):
                 return match
             if len(match.seats) >= self._match_capacity(match):
                 raise ConflictError("the match is full")
+            if not self._get_game(match.game_id).published:
+                raise ConflictError("this game is no longer published")
             if match.bet_per_player == 0 and match.turn_seconds is None:
                 match = self._join(match, caller_id=player.id, added_by_owner=True)
                 event = "notify.opponent_added"
