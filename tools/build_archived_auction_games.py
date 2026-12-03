@@ -77,7 +77,8 @@ def rebuild(package, mode, reducer):
 
 def rebuild_modern_art(package):
     english = package["declarative_ui"]["strings"]
-    localized = json.loads((PACKAGES / "modern_art_open_auction_strings.json").read_text(encoding="utf-8"))
+    source = PACKAGES / "modern_art_open_auction"
+    localized = json.loads((source / "strings.json").read_text(encoding="utf-8"))
     keep = ("activity_turn", "balance", "bid", "board_draw", "choose_bid", "offer_art",
             "own_cards", "pass", "server_illegal", "winners")
     for i, locale in enumerate(LOCALES):
@@ -86,7 +87,7 @@ def rebuild_modern_art(package):
         strings.clear()
         strings.update(used)
         strings.update({key: phrases[i] for key, phrases in localized.items()})
-    reducer = (PACKAGES / "modern_art_open_auction_ui.js").read_text(encoding="utf-8")
+    reducer = (source / "ui.js").read_text(encoding="utf-8")
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1, "viewport": {"width": 400, "height": 488},
         "boards": [
