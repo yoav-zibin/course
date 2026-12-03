@@ -2567,3 +2567,24 @@ tile-track game.
 
 [glen-more-v1]: https://buildplay.fun/games/c035f00d-1dda-43aa-8991-2946a936ab2e/versions/1
 [glen-more-rules]: https://tesera.ru/images/items/21484/Game_365_gameRules.pdf
+
+### Sugoroku v2
+
+Export the [pinned v1 package][sugoroku-v1]. Write the rules engine and
+presentation reducer to `server.js` and `ui.js`, and the English interface
+instructions to `ui_instructions.txt`. Save the rest of `declarative_ui`,
+the seven authored translations, and the approved examples with their schemas
+to `presentation.json`, `translations.json`, and `unit_tests.json`.
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply
+[sugoroku-v1.patch](sugoroku-v1.patch) with `patch -p1`.
+The authored package is [sugoroku.json](../declarative/sugoroku.json).
+
+The board gives each point a larger tap area, marks legal origins and
+destinations, shows each player's checkers at home and on the bar, and keeps
+the last action and the reason for the result visible. A winning move is
+legal even if it leaves an unused die. BuildPlay keeps two moves on doubles,
+an immediate win for a six-point block with an opposing checker on the bar,
+and a draw at 200 turns. [Japan Backgammon League rules][sugoroku-rules]
+
+[sugoroku-v1]: https://buildplay.fun/games/e249642e-d42b-4658-b433-34a3d07073ed/versions/1
+[sugoroku-rules]: https://backgammon.or.jp/wp-content/uploads/2024/03/Bansugoroku_web_JBL.pdf#page=3
