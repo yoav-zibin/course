@@ -3,6 +3,22 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Oware v6, export the [pinned v5 authoring package][oware-v5].
+Write its UI code and UI instructions to `ui.js` and `ui_instructions.txt`.
+Serialize the declarative UI without `ui_code` and the seven authored
+translations as `presentation.json` and `translations.json` using sorted,
+two-space UTF-8 JSON. End each file with a newline and apply
+`oware-v5.patch` with `patch -p1`.
+
+The board gives each row its own captured total, outlines legal pits, explains
+mandatory feeding, marks the last sow and captures, and names the winner or
+draw with the ending reason. BuildPlay's Abapa rules cancel a grand-slam
+capture, end play at six or fewer seeds or when feeding is impossible, and
+leave unsown or uncaptured seeds on the board. [World Nomad Games][oware-rules]
+
+[oware-v5]: https://buildplay.fun/games/b48c72c8-b499-4526-b0e7-d326d76e13f2/versions/5
+[oware-rules]: https://worldnomadgames.com/media/images/2018/08/30/29-oware-rules-en.pdf
+
 For Hackenbush v6, export the [pinned v5 authoring package][hackenbush-v5].
 Write the server code, UI code and UI instructions to `server.js`, `ui.js`
 and `ui_instructions.txt`. Serialize the declarative UI without `ui_code`,
