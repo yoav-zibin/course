@@ -3,6 +3,17 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Toguz Korgool v8, apply `toguz-korgool-v7.patch` to the authoring
+package pinned at v7 (`81721e8f-747f-4815-9d9f-d86d224b2892`). Extract
+`server.js`, `ui.js` and `ui_instructions.txt` as text. Serialize the UI's
+assets, boards, piece types, strings and viewport, plus the approved examples
+and schemas, seven authored translations and public-state flag, as sorted,
+two-space UTF-8 JSON. The board identifies both kazans and the active seat,
+previews the last drop and records the last sow, capture and result.
+Pass-and-play opens directly on the public board. The computer accounts for
+the final sweep when choosing a move. The 600-move limit and sweep remain
+as specified by the published BuildPlay rules.
+
 For Guess Who v13, apply `guess-who-v12.patch` to the authoring package pinned
 at v12 (`3edeeff4-d411-4ed6-b6f3-4f38ae235492`). Extract the server and UI code,
 rules and UI instructions as text. Serialize the boards, piece types, strings,
