@@ -18,7 +18,7 @@ const gameUI = {
     const label = (id, text, x, y, font_size, color = '#fff5e1') =>
       scene.labels.push({id, text, x, y, font_size, color});
     const piece = (id, type, x, y, text, extra = {}) =>
-      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, ...extra});
+      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, actions: [], ...extra});
     const moves = new Map();
     const source = view.pos[turn];
     const legal = new Set(active ? view.options.map(move => move.to) : []);
