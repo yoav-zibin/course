@@ -4,7 +4,10 @@ import type {MoveSound} from './moveFeedback';
 export const GAME_SOUND_PREFERENCE_KEY = 'buildplay:game-sounds:v1';
 
 type BrowserAudioContext = AudioContext & {state: AudioContextState};
-type AudioContextWindow = Window & {webkitAudioContext?: new () => BrowserAudioContext};
+type AudioContextWindow = Window & {
+  AudioContext?: new () => BrowserAudioContext;
+  webkitAudioContext?: new () => BrowserAudioContext;
+};
 
 let context: BrowserAudioContext | null = null;
 
