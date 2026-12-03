@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Sim v8 (`079a76b2-2a42-44b5-9de6-0ccf5fc54328`), export the
+authoring package pinned at v7. Write the server code, UI code, rules and UI
+instructions to `server.js`, `ui.js`, `rules.txt` and `ui_instructions.txt`.
+Serialize the rest of `declarative_ui` as `presentation.json` and the seven
+authored translations as `translations.json`. Use sorted two-space UTF-8 JSON
+and one trailing newline in each file. Apply `sim-v7.patch` with `patch -p1`
+and restore the changed fields.
+
+Choose two numbered dots to claim their line. The available second dots are
+highlighted. Green lines are solid and pink lines are dashed. The result
+outlines the losing triangle. The computer takes an unclaimed line that
+avoids closing its own triangle whenever it has one. The two-player,
+six-dot rules count triangles formed by the original dots.
+[Published v7](https://buildplay.fun/games/079a76b2-2a42-44b5-9de6-0ccf5fc54328/versions/7)
+· [Canadian Mathematical Society rules](https://cms.math.ca/wp-content/uploads/2026/02/Wholeissue_52_1-2.pdf#page=17)
+· [Martin Gardner’s account](https://www.wkbpic.com/wkbx/SA/1973/1973-01-01.pdf#page=112)
+
 For Quarto v5, apply `quarto-v4.patch` to the [pinned v4 package][quarto-v4].
 Extract the UI code and instructions as `ui.js` and `ui_instructions.txt`.
 Serialize the declarative UI without `ui_code` as `presentation.json` and
