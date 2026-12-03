@@ -5748,3 +5748,21 @@ The board highlights legal cards, distinguishes the three suits, explains
 the current decision, and carries the last trick and points across a redeal.
 A Fox played from an emptying hand advances play immediately because there
 is no card to exchange.
+
+### Back to the Future: Back in Time v2
+
+Export [pinned v1](https://buildplay.fun/games/d5ea11bf-5b48-4fb2-a61d-e106d182e874/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui-instructions.txt`
+from `game_ui_rules`. Use LF endings, sorted two-space UTF-8 JSON, and a
+trailing newline per file. Apply
+[back-to-the-future-back-in-time-v1.patch](back-to-the-future-back-in-time-v1.patch)
+with `patch -p1`. Regenerate the authored UI with
+`python3 tools/build_archived_campaign_boards.py back_to_the_future_back_in_time`.
+
+[Funko's rulebook](https://funko.com/on/demandware.static/-/Sites-funko-master-catalog/default/dw04d5329d/images/Games%20PDFs/48720_Back-to-the-Future_Instructions.pdf)
+covers the 2020 cooperative game for two to four players. BuildPlay retains
+its finite Movement and Opportunity decks and the shared outcome at 10:04.
+A Reroll All Power tile can reroll locked Biffs once per challenge. The team
+can identify its current decision, legal movement destinations, card
+requirements, dice results, track progress, and the reason for defeat.

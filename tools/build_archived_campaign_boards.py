@@ -1,4 +1,5 @@
 """Compile the board maps and available decision menus for four campaigns."""
+import argparse
 import json
 import re
 
@@ -14,6 +15,47 @@ COORDS = [(101, 244), (327, 232), (550, 245), (560, 372), (552, 515), (338, 548)
           (107, 537), (103, 401), (284, 374), (407, 382)]
 
 
+def hill_valley(strings, code, color, height):
+    data = json.loads(code.split("const BTT_DATA=", 1)[1].split(";\n", 1)[0])
+    board = {
+        "coords": [(307, 219), (470, 223), (538, 316), (538, 428), (389, 468),
+                   (227, 468), (77, 428), (77, 316), (144, 223), (307, 343)],
+        "adj": data["adjacency"],
+        "route": data["delorean_route"],
+        "trouble": [{key: card[key] for key in ("location", "requires")} for card in data["trouble"]],
+        "opportunities": data["opportunity"],
+        "parts": data["parts"],
+        "movement": data["movement"],
+        "track": data["turn_tracks"],
+    }
+    for key, constant in [("starter", "BASE"), ("advanced", "ADV"), ("dual", "DUAL")]:
+        board[key] = json.loads(code.split(f"const BTT_{constant}=", 1)[1].split(";", 1)[0])
+    source = (PACKAGES / "back_to_the_future_back_in_time_ui.js").read_text(encoding="utf-8")
+    types = {
+        "building": tile(116, 67, "#766c82", 18),
+        "square": tile(116, 67, "#8c775f", 18),
+        "highlight": tile(116, 67, "#e1cd83", 18),
+        "marker": tile(25, 25, "#e7d8b6", 16),
+        "danger": tile(25, 25, "#f3aaa3", 16),
+        "car_marker": tile(25, 25, "#b8e4ed", 21),
+    }
+    types.update({f"banner_{i}": tile(25, 24, fill, 13)
+                  for i, fill in enumerate(("#e9a69d", "#9cbbe7", "#edd093", "#a4cfb1"))})
+    width = 614
+    # The map and Power tile labels share the server game's rule data.
+    conversion = code.split("const BTT_CONVERT=", 1)[1].split(";", 1)[0]
+    return {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": width,
+                    "height": height, "color": color, "line_color": color}],
+        "piece_types": types, "strings": strings,
+        "ui_code": f"const BOARD = {json.dumps(board, ensure_ascii=False)};\n"
+                   f"BOARD.convert = {conversion};\n"
+                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 def rebuild(package, kind, source):
     color, height = GAMES[kind]
     source_strings = package["declarative_ui"]["strings"]
@@ -24,6 +66,8 @@ def rebuild(package, kind, source):
         for key in unused_rules:
             translation["client_strings"].pop(key, None)
     code = package["server_code"]
+    if kind == "back_to_the_future_back_in_time":
+        return hill_valley(strings, code, color, height)
     if kind == "commands_and_colors_ancients":
         raw = json.loads(code.split("const CC_DATA=", 1)[1].split(";\n", 1)[0])
         leaders = [item["name"] for item in raw["leaders"]]
@@ -53,9 +97,6 @@ def rebuild(package, kind, source):
     if kind == "domaine":
         data["cards"] = json.loads(code.split("const DC=", 1)[1].split(";\n", 1)[0])
         data["alphabet"] = re.search(r"const DA='([^']+)'", code)[1]
-    if kind == "back_to_the_future_back_in_time":
-        raw = json.loads(code.split("const BTT_DATA=", 1)[1].split(";\n", 1)[0])
-        data.update(coords=COORDS, adj=raw["adjacency"])
     if kind == "burgle_bros":
         raw = code.split("const B_KINDS=", 1)[1].split(";\n", 1)[0]
         data["rooms"] = list(range(len(json.loads(raw.replace("'", '"'))) + 2))
@@ -75,8 +116,6 @@ def rebuild(package, kind, source):
              for key, (w, h, fill, size) in specs.items()}
     if kind == "burgle_bros":
         types["highlight"] = tile(48, 54, "#d7d998", 21)
-    if kind == "back_to_the_future_back_in_time":
-        types["highlight"] = tile(108, 65, "#d7d998", 21)
     types.update({f"banner_{i}": tile(30, 25, fills, 13)
                   for i, fills in enumerate(("#e9a69d", "#9cbbe7", "#edd093", "#a4cfb1", "#d1aad8"))})
     return {
@@ -91,8 +130,13 @@ def rebuild(package, kind, source):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("kinds", nargs="*", metavar="game")
+    args = parser.parse_args()
+    if unknown := set(args.kinds) - GAMES.keys():
+        parser.error(f"unknown games: {', '.join(sorted(unknown))}")
     source = (PACKAGES / "archived_campaign_boards_ui.js").read_text(encoding="utf-8")
-    for kind in GAMES:
+    for kind in args.kinds or GAMES:
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
         package["declarative_ui"] = rebuild(package, kind, source)
