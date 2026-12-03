@@ -5444,3 +5444,20 @@ describe private success formulas and career paths. BuildPlay's published
 variant uses public seat multipliers, a 20-space loop, one die, and a
 240-point target. The repair corrects the catalog description, labels the
 rewards and scoring, and retains the roll and landing for feedback and replay.
+
+### Picaria v2
+
+Export [pinned v1](https://buildplay.fun/games/d8a85dba-d277-4e3d-85c5-d447a31ea542/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, and `ui_instructions.txt` from `game_ui_rules`. Use sorted,
+two-space UTF-8 JSON with a final newline. Apply [picaria-v1.patch](picaria-v1.patch)
+with `patch -p1`, or regenerate the source package with
+`python3 tools/build_archived_abstract_games.py picaria`.
+
+The [Zaslavsky ruleset in Ludii](https://ludii.games/variantDetails.php?keyword=Picaria&variant=587)
+uses nine points, three pieces per player and adjacent slides.
+[IllumiNative and NIEA](https://www.niea.org/s/Activity113-5NIEA-Illuminative_PicariaA-Zuni-Pueblo-Math-GameFinal.pdf)
+document variations in when the center can be used. BuildPlay opens the
+center after the first two placements and draws after 200 total moves.
+The revised board identifies the active player, marks the closed center,
+supports tap and drag slides, and emphasizes the latest move and winning line.

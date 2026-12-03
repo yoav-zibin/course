@@ -437,6 +437,67 @@ TSORO_INSTRUCTIONS = (
 )
 
 
+PICARIA_STRINGS = {
+    **{key: TSORO_STRINGS[key] for key in
+       ("goal", "turn", "player", "place_hint", "placing", "moving", "winning_line", "history", "stone_at", "landing")},
+    "move_hint": ("Select or drag a marked piece", "Toca o arrastra una ficha marcada",
+                  "Touchez ou glissez une pierre marquée", "Markierten Stein antippen oder ziehen",
+                  "Toque ou arraste uma peça marcada", "选中或拖动标记的棋子",
+                  "चिह्नित गोटी चुनें या खींचें", "اختر قطعة مميزة أو اسحبها"),
+    "centre_closed": ("Centre opens after two placements", "El centro se abre tras dos jugadas",
+                      "Centre libre après deux poses", "Die Mitte wird nach zwei Zügen frei",
+                      "O centro abre após duas jogadas", "落下两子后开放中心",
+                      "दो गोटियाँ रखने के बाद केंद्र खुलेगा", "تتاح نقطة الوسط بعد وضع قطعتين"),
+    "draw_limit": ("200 moves played", "Se jugaron 200 turnos", "200 coups joués",
+                   "200 Züge gespielt", "200 jogadas disputadas", "已走满 200 步",
+                   "200 चालें पूरी हुईं", "اكتملت 200 نقلة"),
+}
+
+
+def build_picaria(package):
+    retained = {"title", "board_draw", "board_finished", "board_position", "board_reserve", "board_wins"}
+    retained.update(key for key in package["declarative_ui"]["strings"] if key.startswith("server_"))
+    strings = {}
+    for index, locale in enumerate(LOCALES):
+        translation = package["translations"].get(locale)
+        old = package["declarative_ui"]["strings"] if translation is None else translation["client_strings"]
+        localized = {key: old[key] for key in sorted(retained)}
+        localized.update({key: variants[index] for key, variants in PICARIA_STRINGS.items()})
+        if translation is None:
+            strings = localized
+            package["ui_instructions"] = TSORO_INSTRUCTIONS[index]
+        else:
+            translation["client_strings"] = localized
+            translation["game_ui_rules"] = TSORO_INSTRUCTIONS[index]
+    width, height = 400, 443
+    background = "#2f211d"
+    panel = "#4e362a"
+    source = (PACKAGES / "picaria_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "boards": [
+            {"id": "board", "kind": "free", "width": width, "height": height,
+             "x": 0, "y": 0, "color": background, "line_color": background},
+            {"id": "panel", "kind": "zone", "width": 380, "height": 321,
+             "x": 10, "y": 91, "color": panel, "line_color": panel},
+        ],
+        "piece_types": {
+            "socket": {**piece("circle", 16, "#ecd0a5"), "action_outline": "none"},
+            "closed": {**piece("circle", 38, panel, "#ecd0a5"), "action_outline": "none"},
+            "first": {**piece("circle", 76, "#28262d", "#f6eee2"),
+                      "border_color": "#c7bab7", "action_outline": "ellipse"},
+            "second": {**piece("circle", 76, "#fff0d5"),
+                       "border_color": "#8c735c", "action_outline": "ellipse"},
+            "last": {**piece("circle", 89, "#eaaa53"), "action_outline": "none"},
+            "win": {**piece("circle", 92, "#f9d66f"), "action_outline": "none"},
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 480, "turn_pause_ms": 0},
+    }
+
+
 def build_tsoro(package):
     config = json.loads(package["server_code"].splitlines()[0].removeprefix("const CFG=").removesuffix(";"))
     source_strings = package["declarative_ui"]["strings"]
@@ -632,6 +693,8 @@ def main():
         package = json.loads(path.read_text())
         if kind == "achi":
             build_achi(package)
+        elif kind == "picaria":
+            build_picaria(package)
         elif kind == "tsoro_yematatu":
             build_tsoro(package)
         elif kind == "breakthrough":
