@@ -3434,3 +3434,25 @@ win, automatic defense, and scoring when the draw pile is exhausted.
 
 [sleeping-queens-v1]: https://buildplay.fun/games/99cdd028-e7ce-4f0d-88a2-365dc58f0689/versions/1
 [sleeping-queens-rules]: https://gamewright.com/pdfs/Rules/SleepingQueensTM-RULES.pdf
+
+### Commands & Colors: Ancients v2
+
+Export the [pinned v1 game][ancients-v1] to `server.js`, `ui.js`,
+`presentation.json`, and `translations.json`. Separate the reducer from
+the presentation and omit the synthesized English translation. Use sorted,
+two-space UTF-8 JSON and one trailing newline per file. Apply
+[commands-and-colors-ancients-v1.patch](commands-and-colors-ancients-v1.patch)
+with `patch -p1`. The maintained authoring files are
+[the game package](../declarative/commands_and_colors_ancients.json) and
+[the reducer](../declarative/commands_and_colors_ancients_ui.js).
+
+The board identifies the army, phase, legal sources, legal destinations and
+battle results. Leadership choices require an eligible leader in the chosen
+section. The card still offers its one-unit option. A mounted order presents
+one fallback when the army has neither mounted units nor leaders. BuildPlay
+uses the two-player Akragas scenario with Syracuse opening and victory at
+five banners. [GMT rulebook][ancients-rules] · [GMT scenario book][ancients-scenario]
+
+[ancients-v1]: https://buildplay.fun/games/484e286d-a6d9-4e1e-8fa4-c178559feb8c/versions/1
+[ancients-rules]: https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/living_rules/CC_Rules_2009.pdf
+[ancients-scenario]: https://www.gmtgames.com/living_rules/CC%20Scenario2ndEd-201.pdf#page=2

@@ -25,13 +25,35 @@ def rebuild(package, kind, source):
         for key in unused_rules:
             translation["client_strings"].pop(key, None)
     code = package["server_code"]
+    if kind == "commands_and_colors_ancients":
+        raw = json.loads(code.split("const CC_DATA=", 1)[1].split(";\n", 1)[0])
+        leaders = [item["name"] for item in raw["leaders"]]
+        reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
+        width, height = 636, 596
+        hex_colors = {
+            "hex_0": "#a59075", "hex_1": "#c1ad8e", "hex_2": "#a8a78a",
+            "hex_boundary": "#d5bd97", "hex_source": "#efd088",
+            "hex_focus": "#f9edbc", "hex_destination": "#8de3b8",
+        }
+        shapes = {key: tile(42, 39, fill, 16, "hex") for key, fill in hex_colors.items()}
+        for seat, fill in enumerate(("#ffb0a8", "#a1d3ff")):
+            shapes[f"unit_{seat}"] = tile(40, 30, fill, 13)
+            shapes[f"banner_{seat}"] = tile(25, 24, fill, 14)
+        die_colors = ("#a4e1a0", "#a1d3ff", "#ffb0a8", "#f5d475", "#f6eddb", "#f6eddb")
+        shapes.update({f"die_{i}": tile(25, 23, fill, 17) for i, fill in enumerate(die_colors)})
+        return {
+            "format": "buildplay-ui", "version": 1,
+            "viewport": {"width": width, "height": height, "camera_controls": True},
+            "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": width,
+                        "height": height, "color": color, "line_color": color}],
+            "piece_types": shapes, "strings": strings,
+            "ui_code": f"const LEADERS = {json.dumps(leaders)};\n"
+                       f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + reducer,
+        }
     data = {"kind": kind}
     if kind == "domaine":
         data["cards"] = json.loads(code.split("const DC=", 1)[1].split(";\n", 1)[0])
         data["alphabet"] = re.search(r"const DA='([^']+)'", code)[1]
-    if kind == "commands_and_colors_ancients":
-        raw = json.loads(code.split("const CC_DATA=", 1)[1].split(";\n", 1)[0])
-        data["leaders"] = [item["name"] for item in raw["leaders"]]
     if kind == "back_to_the_future_back_in_time":
         raw = json.loads(code.split("const BTT_DATA=", 1)[1].split(";\n", 1)[0])
         data.update(coords=COORDS, adj=raw["adjacency"])
