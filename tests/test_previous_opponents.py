@@ -43,7 +43,7 @@ def test_paid_and_speed_invites_require_explicit_acceptance(api, settings):
         assert [row["user_id"] for row in waiting["players"]] == [host]
     assert api.ok("GET", path + "/previous-opponents", as_user=host)[0]["invited"]
     assert api.ok("GET", path, as_user=opponent)["can_accept_opponent_invite"]
-    assert not api.ok("GET", path)["can_accept_opponent_invite"]
+    assert "can_accept_opponent_invite" not in api.ok("GET", path)
     assert api.ok("POST", f"/invites/{match['invite_code']}/accept", as_user=opponent)["status"] == "waiting_for_players"
     assert api.ok("GET", f"/users/{opponent}", as_user=opponent)["token_balance"] == 20
     notifications = api.ok("GET", "/users/me/notifications", as_user=opponent)["items"]
@@ -51,7 +51,7 @@ def test_paid_and_speed_invites_require_explicit_acceptance(api, settings):
     started = api.ok("POST", path + "/join", as_user=opponent)
     assert started["status"] == "ongoing"
     assert started["token_pot"] == 2 * settings.get("bet_per_player", 0)
-    assert not started["can_accept_opponent_invite"]
+    assert "can_accept_opponent_invite" not in started
 
 
 def test_backfill_and_invite_resolve_aliases_and_skip_missing_accounts(api):

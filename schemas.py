@@ -750,7 +750,7 @@ class MatchOut(BaseModel):
     rematch_match_id: str | None
     awaiting_rematch_confirmation: bool = False
     can_respond_to_rematch: bool = False
-    can_accept_opponent_invite: bool = False
+    can_accept_opponent_invite: bool = Field(default=False, exclude_if=lambda can_accept: not can_accept)
     created_at: dt.datetime
     updated_at: dt.datetime
     # Speed matches: seconds per move (None for a regular match); when the human
