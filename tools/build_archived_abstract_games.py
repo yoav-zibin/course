@@ -428,6 +428,113 @@ def build_tsoro(package):
     }
 
 
+BREAKTHROUGH_STRINGS = {
+    "gold": ("Gold", "Dorado", "Or", "Gold", "Dourado", "金方", "सुनहरा", "الذهبي"),
+    "blue": ("Blue", "Azul", "Bleu", "Blau", "Azul", "蓝方", "नीला", "الأزرق"),
+    "gold_goal": ("↑ Gold goal", "↑ Meta dorada", "↑ Arrivée or", "↑ Ziel für Gold",
+                  "↑ Meta do dourado", "↑ 金方目标线", "↑ सुनहरे का लक्ष्य", "↑ هدف الذهبي"),
+    "blue_goal": ("↓ Blue goal", "↓ Meta azul", "↓ Arrivée bleue", "↓ Ziel für Blau",
+                  "↓ Meta do azul", "↓ 蓝方目标线", "↓ नीले का लक्ष्य", "↓ هدف الأزرق"),
+    "turn": ("{mark} {name} to move", "{mark} Turno de {name}", "{mark} À {name} de jouer",
+             "{mark} {name} ist am Zug", "{mark} Vez de {name}", "{mark} 轮到 {name}",
+             "{mark} {name} की बारी", "{mark} دور {name}"),
+    "select_hint": ("Choose a ringed pawn", "Elige un peón con un aro", "Choisissez un pion cerclé",
+                    "Wähle einen umrandeten Bauern", "Escolha um peão com aro", "选择带圆环的棋子",
+                    "घेरे वाला प्यादा चुनें", "اختر بيدقًا محاطًا بحلقة"),
+    "destination_hint": ("Dot: move · Frame: capture", "Punto: mover · Marco: capturar",
+                         "Point : avancer · Cadre : prendre", "Punkt: ziehen · Rahmen: schlagen",
+                         "Ponto: mover · Moldura: capturar", "圆点：移动 · 边框：吃子",
+                         "बिंदु: चलें · चौखटा: प्यादा लें", "نقطة: تحرّك · إطار: خذ البيدق"),
+    "goal_hint": ("Reach the far row with a pawn", "Lleva un peón a la última fila",
+                  "Amenez un pion sur la dernière rangée", "Erreiche mit einem Bauern die letzte Reihe",
+                  "Leve um peão à última fila", "让一枚棋子到达对方底线",
+                  "एक प्यादा आखिरी पंक्ति तक पहुँचाएँ", "أوصل بيدقًا إلى الصف البعيد"),
+    "history": ("Move history", "Historial de jugadas", "Historique des coups", "Zugverlauf",
+                "Histórico de jogadas", "走棋记录", "चालों का इतिहास", "سجل النقلات"),
+    "select_pawn": ("Select pawn on {square}", "Elige el peón en {square}", "Choisir le pion en {square}",
+                    "Bauern auf {square} wählen", "Escolher o peão em {square}", "选择 {square} 的棋子",
+                    "{square} पर प्यादा चुनें", "اختر البيدق في {square}"),
+    "deselect": ("Deselect pawn on {square}", "Deselecciona el peón en {square}",
+                 "Désélectionner le pion en {square}", "Bauern auf {square} abwählen",
+                 "Desmarcar o peão em {square}", "取消选择 {square} 的棋子",
+                 "{square} पर प्यादे का चयन हटाएँ", "ألغِ اختيار البيدق في {square}"),
+    "move_to": ("Move to {square}", "Mueve a {square}", "Avancer en {square}", "Nach {square} ziehen",
+                "Mover para {square}", "移动到 {square}", "{square} पर चलें", "تحرك إلى {square}"),
+    "capture_at": ("Capture on {square}", "Captura en {square}", "Prendre en {square}",
+                   "Auf {square} schlagen", "Capturar em {square}", "在 {square} 吃子",
+                   "{square} पर प्यादा लें", "خذ البيدق في {square}"),
+    "last_move": ("Last move  {from} → {to}", "Última jugada  {from} → {to}", "Dernier coup  {from} → {to}",
+                  "Letzter Zug  {from} → {to}", "Última jogada  {from} → {to}", "上一步  {from} → {to}",
+                  "पिछली चाल  {from} → {to}", "آخر نقلة  {from} → {to}"),
+    "last_capture": ("Capture  {from} × {to}", "Captura  {from} × {to}", "Prise  {from} × {to}",
+                     "Geschlagen  {from} × {to}", "Captura  {from} × {to}", "吃子  {from} × {to}",
+                     "प्यादा लिया  {from} × {to}", "أخذ بيدق  {from} × {to}"),
+    "won_goal": ("A pawn reached the far row", "Un peón llegó a la última fila",
+                 "Un pion a atteint la dernière rangée", "Ein Bauer hat die letzte Reihe erreicht",
+                 "Um peão chegou à última fila", "一枚棋子到达对方底线",
+                 "एक प्यादा आखिरी पंक्ति तक पहुँचा", "وصل بيدق إلى الصف البعيد"),
+    "won_blocked": ("Opponent has no legal move", "El rival no tiene jugadas legales",
+                    "L’adversaire ne peut plus jouer", "Die Gegenseite hat keinen legalen Zug",
+                    "O adversário não tem jogadas válidas", "对方无棋可走",
+                    "प्रतिद्वंद्वी के पास कोई वैध चाल नहीं", "لا توجد نقلة قانونية للخصم"),
+    "won_capture": ("All opposing pawns captured", "Todos los peones rivales capturados",
+                    "Tous les pions adverses ont été pris", "Alle gegnerischen Bauern wurden geschlagen",
+                    "Todos os peões adversários foram capturados", "对方棋子已全部被吃",
+                    "प्रतिद्वंद्वी के सभी प्यादे लिए गए", "أُخذت جميع بيادق الخصم"),
+}
+BREAKTHROUGH_INSTRUCTIONS = (
+    "Gold plays first and moves up. Blue moves down. Select a ringed pawn, then tap a dot to move or a framed pawn to capture.",
+    "El dorado empieza y avanza hacia arriba. El azul avanza hacia abajo. Elige un peón con aro y toca un punto para mover o un peón enmarcado para capturar.",
+    "Or commence et monte. Bleu descend. Choisissez un pion cerclé, puis touchez un point pour avancer ou un pion encadré pour le prendre.",
+    "Gold beginnt und zieht nach oben. Blau zieht nach unten. Wähle einen umrandeten Bauern und tippe auf einen Punkt zum Ziehen oder einen markierten Bauern zum Schlagen.",
+    "O dourado começa e avança para cima. O azul avança para baixo. Escolha um peão com aro e toque num ponto para mover ou num peão marcado para capturar.",
+    "金方先走并向上移动，蓝方向下移动。选择带圆环的棋子，再点击圆点移动，或点击带边框的棋子吃子。",
+    "सुनहरा पहले चलता है और ऊपर बढ़ता है। नीला नीचे बढ़ता है। घेरे वाला प्यादा चुनें, फिर चलने के लिए बिंदु या लेने के लिए चौखटे वाला प्यादा दबाएँ।",
+    "يبدأ الذهبي ويتحرك إلى أعلى، ويتحرك الأزرق إلى أسفل. اختر بيدقًا محاطًا بحلقة، ثم اضغط على نقطة للتحرك أو على بيدق مؤطر لأخذه.",
+)
+
+
+def build_breakthrough(package):
+    old_strings = package["declarative_ui"]["strings"]
+    retained = {"title", "board_draw", "board_finished", "board_wins"}
+    retained.update(key for key in old_strings if key.startswith("server_"))
+    for index, locale in enumerate(LOCALES):
+        translation = package["translations"].get(locale)
+        old = old_strings if translation is None else translation["client_strings"]
+        localized = {key: old[key] for key in sorted(retained)}
+        localized.update({key: values[index] for key, values in BREAKTHROUGH_STRINGS.items()})
+        if translation is None:
+            strings = localized
+            package["ui_instructions"] = BREAKTHROUGH_INSTRUCTIONS[index]
+        else:
+            translation["client_strings"] = localized
+            translation["game_ui_rules"] = BREAKTHROUGH_INSTRUCTIONS[index]
+    width, height = 528, 651
+    background = "#263944"
+    source = (PACKAGES / "breakthrough_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "board", "kind": "free", "width": width, "height": height,
+             "x": 0, "y": 0, "color": background, "line_color": background},
+        ],
+        "piece_types": {
+            "tile_light": piece("rect", 60, "#57747b"),
+            "tile_dark": piece("rect", 60, "#39505b"),
+            "gold_pawn": piece("circle", 42, "#f5ce93"),
+            "blue_pawn": piece("circle", 42, "#afd6e6"),
+            "source_ring": piece("circle", 49, "#eef7ef"),
+            "selected": piece("rect", 58, "#8be0c3"),
+            "step": piece("circle", 19, "#b1f4d6"),
+            "capture": piece("rect", 56, "#ffbe78"),
+            "last": piece("rect", 58, "#8f83bf"),
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 220, "turn_pause_ms": 0},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=[*GAMES, *GRAPH_GAMES])
@@ -441,6 +548,8 @@ def main():
         package = json.loads(path.read_text())
         if kind == "tsoro_yematatu":
             build_tsoro(package)
+        elif kind == "breakthrough":
+            build_breakthrough(package)
         elif kind in GRAPH_GAMES:
             build_graph(kind, package, graph_source)
         else:

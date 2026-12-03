@@ -3333,3 +3333,28 @@ sliding, target matching and resetting failed attempts.
 
 [ricochet-robots-v1]: https://buildplay.fun/games/3be0e069-956d-4320-94fe-c78549a354da/versions/1
 [ricochet-robots-rules]: https://www.riograndegames.com/wp-content/uploads/2013/02/RicochetRobots.pdf
+
+### Breakthrough v2
+
+From [pinned v1][breakthrough-v1], export the server as `server.js`,
+the reducer as `ui.js`, the rest of the declarative package as
+`presentation.json`, the seven authored translations as `translations.json`,
+and the English interface instructions as `ui_instructions.txt`. Use the
+original examples from the [maintained package's history][breakthrough-base]
+for `unit_tests.json`. Format JSON with sorted keys, two-space indentation,
+UTF-8 text and a final newline. Apply [breakthrough-v1.patch](breakthrough-v1.patch)
+with `patch -p1`. To regenerate the [maintained package](../declarative/breakthrough.json)
+presentation, run `python3 tools/build_archived_abstract_games.py breakthrough`.
+
+The repair centers each tap area over its square, distinguishes moves from
+captures, marks each side's goal rank and names the side to move. It carries the
+latest accepted move through the view so the board can mark and animate its
+path after a reload or in replay. The 8×8 setup and forward movement follow
+[Dan Troyka's rules][breakthrough-rules] and the [2001 contest
+publication][breakthrough-contest]. The BuildPlay win and draw adjudication
+stays in place.
+
+[breakthrough-v1]: https://buildplay.fun/games/2fb4ca69-25f2-4d3b-ba40-bdb0be28903d/versions/1
+[breakthrough-base]: https://github.com/yoav-zibin/course/blob/cad14c1210d2c6943f52c6ce290ad4cca79f12e5/games/declarative/breakthrough.json
+[breakthrough-rules]: https://superdupergames.org/rules/break.pdf
+[breakthrough-contest]: https://www.abstractgames.org/uploads/1/1/6/4/116462923/abstract_games_issue_7.pdf#page=10

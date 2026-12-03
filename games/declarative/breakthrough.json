@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Each side fills its two home rows with sixteen pawns. A pawn moves one square straight forward into an empty square, or one square diagonally forward — onto an empty square, or capturing an enemy pawn there. Pawns never move backward and never capture straight ahead. Win by landing any of your pawns on the far row, by capturing every enemy pawn, or by leaving your opponent no legal move. If 300 plies pass with no winner, the game is drawn.",
-  "ui_instructions": "Tap one of your pieces, then tap a highlighted destination.",
+  "ui_instructions": "Gold plays first and moves up. Blue moves down. Select a ringed pawn, then tap a dot to move or a framed pawn to capture.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Race a pawn through the gap before it closes.</p>",
     "text": "Race a pawn through the gap before it closes."
@@ -129,7 +129,12 @@
           "over": false,
           "plies": 1,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "from": 48,
+            "to": 40,
+            "capture": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -297,7 +302,12 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "from": 48,
+            "to": 40,
+            "capture": false
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -462,7 +472,12 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "from": 48,
+            "to": 40,
+            "capture": false
+          }
         },
         "images": [
           {
@@ -988,7 +1003,12 @@
           "over": false,
           "plies": 13,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "from": 27,
+            "to": 20,
+            "capture": true
+          }
         },
         "expected_turn": [
           "u2"
@@ -1080,7 +1100,12 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "from": 27,
+            "to": 20,
+            "capture": true
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -1169,7 +1194,12 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "from": 27,
+            "to": 20,
+            "capture": true
+          }
         },
         "images": [
           {
@@ -1571,7 +1601,12 @@
           "over": true,
           "plies": 41,
           "seat": 1,
-          "winner": 0
+          "winner": 0,
+          "last_move": {
+            "from": 9,
+            "to": 1,
+            "capture": false
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -1648,7 +1683,12 @@
           "seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "from": 9,
+            "to": 1,
+            "capture": false
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -1724,7 +1764,12 @@
           "seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "from": 9,
+            "to": 1,
+            "capture": false
+          }
         },
         "images": [
           {
@@ -2067,6 +2112,30 @@
             "integer",
             "null"
           ]
+        },
+        "last_move": {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "maximum": 63,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "to": {
+              "maximum": 63,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "capture": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "capture"
+          ],
+          "type": "object"
         }
       },
       "required": [
@@ -2150,6 +2219,30 @@
           "maximum": 1,
           "minimum": -1,
           "type": "integer"
+        },
+        "last_move": {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "maximum": 63,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "to": {
+              "maximum": 63,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "capture": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "capture"
+          ],
+          "type": "object"
         }
       },
       "required": [
@@ -2166,108 +2259,128 @@
       "type": "object"
     }
   },
-  "server_code": "\nconst N = 8, BUDGET = 300;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const board = state.board, seat = state.seat, mine = seat + 1;\n  const dr = seat === 0 ? -1 : 1;\n  const moves = [];\n  for (let i = 0; i < 64; i++) {\n    if (board[i] !== mine) continue;\n    const r = Math.floor(i / N), c = i % N;\n    const nr = r + dr;\n    if (nr < 0 || nr >= N) continue;\n    const j = nr * N + c;\n    if (board[j] === 0) moves.push({ from: i, to: j });\n    for (const dc of [-1, 1]) {\n      const nc = c + dc;\n      if (nc < 0 || nc >= N) continue;\n      const jj = nr * N + nc;\n      if (board[jj] !== mine) moves.push({ from: i, to: jj });\n    }\n  }\n  return moves;\n}\nfunction sameMove(a, b) { return a.from === b.from && a.to === b.to; }\nconst game = {\n  newMatch(ctx) {\n    const board = Array(64).fill(0);\n    for (let i = 0; i < 16; i++) board[i] = 2;\n    for (let i = 48; i < 64; i++) board[i] = 1;\n    return { state: { board, seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board, seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies, options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    const mine = seat + 1;\n    st.plies = state.plies + 1;\n    st.board[move.to] = mine;\n    st.board[move.from] = 0;\n    st.seat = 1 - seat;\n    const far = seat === 0 ? 0 : N - 1;\n    let reached = false;\n    for (let c = 0; c < N; c++) if (st.board[far * N + c] === mine) reached = true;\n    const enemyLeft = st.board.some((v) => v === 2 - seat);\n    if (reached || !enemyLeft) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    if (legalMoves(st).length === 0) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    const seat = state.seat, far = seat === 0 ? 0 : N - 1;\n    for (const o of opts) if (Math.floor(o.to / N) === far) return o;\n    for (const o of opts) if (state.board[o.to] !== 0) return o;\n    return opts[Math.floor(ctx.random() * opts.length)];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\nconst N = 8, BUDGET = 300;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const board = state.board, seat = state.seat, mine = seat + 1;\n  const dr = seat === 0 ? -1 : 1;\n  const moves = [];\n  for (let i = 0; i < 64; i++) {\n    if (board[i] !== mine) continue;\n    const r = Math.floor(i / N), c = i % N;\n    const nr = r + dr;\n    if (nr < 0 || nr >= N) continue;\n    const j = nr * N + c;\n    if (board[j] === 0) moves.push({ from: i, to: j });\n    for (const dc of [-1, 1]) {\n      const nc = c + dc;\n      if (nc < 0 || nc >= N) continue;\n      const jj = nr * N + nc;\n      if (board[jj] !== mine) moves.push({ from: i, to: jj });\n    }\n  }\n  return moves;\n}\nfunction sameMove(a, b) { return a.from === b.from && a.to === b.to; }\nconst game = {\n  newMatch(ctx) {\n    const board = Array(64).fill(0);\n    for (let i = 0; i < 16; i++) board[i] = 2;\n    for (let i = 48; i < 64; i++) board[i] = 1;\n    return { state: { board, seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board, seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies, options: legalMoves(state),\n      ...(state.last_move ? {last_move: state.last_move} : {})\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    const mine = seat + 1;\n    st.plies = state.plies + 1;\n    st.last_move = {from: move.from, to: move.to, capture: state.board[move.to] !== 0};\n    st.board[move.to] = mine;\n    st.board[move.from] = 0;\n    st.seat = 1 - seat;\n    const far = seat === 0 ? 0 : N - 1;\n    let reached = false;\n    for (let c = 0; c < N; c++) if (st.board[far * N + c] === mine) reached = true;\n    const enemyLeft = st.board.some((v) => v === 2 - seat);\n    if (reached || !enemyLeft) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    if (legalMoves(st).length === 0) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    const seat = state.seat, far = seat === 0 ? 0 : N - 1;\n    for (const o of opts) if (Math.floor(o.to / N) === far) return o;\n    for (const o of opts) if (state.board[o.to] !== 0) return o;\n    return opts[Math.floor(ctx.random() * opts.length)];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 552,
-      "height": 647
+      "width": 528,
+      "height": 651
     },
     "boards": [
       {
         "id": "board",
         "kind": "free",
-        "width": 552,
-        "height": 647,
+        "width": 528,
+        "height": 651,
         "x": 0,
         "y": 0,
         "color": "#263944",
         "line_color": "#263944"
-      },
-      {
-        "id": "panel",
-        "kind": "zone",
-        "width": 512,
-        "height": 512,
-        "x": 20.0,
-        "y": 79.0,
-        "color": "#39505b",
-        "line_color": "#39505b"
       }
     ],
     "piece_types": {
-      "empty": {
+      "tile_light": {
         "shape": "rect",
-        "width": 53,
-        "height": 53,
-        "color": "#263944",
-        "font_size": 31,
-        "text_color": "#231f27"
-      },
-      "alternate": {
-        "shape": "rect",
-        "width": 53,
-        "height": 53,
-        "color": "#263944",
-        "font_size": 31,
-        "text_color": "#231f27"
-      },
-      "socket": {
-        "shape": "circle",
-        "width": 12,
-        "height": 12,
-        "color": "#afd6e6",
-        "font_size": 7,
-        "text_color": "#231f27"
-      },
-      "first": {
-        "shape": "circle",
-        "width": 47,
-        "height": 47,
-        "color": "#f5ce93",
-        "font_size": 28,
-        "text_color": "#231f27"
-      },
-      "second": {
-        "shape": "circle",
-        "width": 47,
-        "height": 47,
-        "color": "#afd6e6",
-        "font_size": 28,
-        "text_color": "#231f27"
-      },
-      "legal": {
-        "shape": "rect",
-        "width": 59,
-        "height": 59,
-        "color": "#92ad98",
+        "width": 60,
+        "height": 60,
+        "color": "#57747b",
         "font_size": 35,
+        "text_color": "#231f27"
+      },
+      "tile_dark": {
+        "shape": "rect",
+        "width": 60,
+        "height": 60,
+        "color": "#39505b",
+        "font_size": 35,
+        "text_color": "#231f27"
+      },
+      "gold_pawn": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42,
+        "color": "#f5ce93",
+        "font_size": 25,
+        "text_color": "#231f27"
+      },
+      "blue_pawn": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42,
+        "color": "#afd6e6",
+        "font_size": 25,
+        "text_color": "#231f27"
+      },
+      "source_ring": {
+        "shape": "circle",
+        "width": 49,
+        "height": 49,
+        "color": "#eef7ef",
+        "font_size": 29,
         "text_color": "#231f27"
       },
       "selected": {
         "shape": "rect",
-        "width": 59,
-        "height": 59,
-        "color": "#ffe4a2",
-        "font_size": 35,
+        "width": 58,
+        "height": 58,
+        "color": "#8be0c3",
+        "font_size": 34,
+        "text_color": "#231f27"
+      },
+      "step": {
+        "shape": "circle",
+        "width": 19,
+        "height": 19,
+        "color": "#b1f4d6",
+        "font_size": 11,
+        "text_color": "#231f27"
+      },
+      "capture": {
+        "shape": "rect",
+        "width": 56,
+        "height": 56,
+        "color": "#ffbe78",
+        "font_size": 33,
+        "text_color": "#231f27"
+      },
+      "last": {
+        "shape": "rect",
+        "width": 58,
+        "height": 58,
+        "color": "#8f83bf",
+        "font_size": 34,
         "text_color": "#231f27"
       }
     },
     "strings": {
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "board_wins": "{name} wins",
       "server_it_is_not_your_turn": "it is not your turn",
       "server_that_move_is_not_allowed": "that move is not allowed",
       "server_the_game_is_over": "the game is over",
       "title": "Breakthrough",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "board_finished": "Game over",
-      "board_position": "Play at position {n}",
-      "board_select": "Select position {n}"
+      "gold": "Gold",
+      "blue": "Blue",
+      "gold_goal": "↑ Gold goal",
+      "blue_goal": "↓ Blue goal",
+      "turn": "{mark} {name} to move",
+      "select_hint": "Choose a ringed pawn",
+      "destination_hint": "Dot: move · Frame: capture",
+      "goal_hint": "Reach the far row with a pawn",
+      "history": "Move history",
+      "select_pawn": "Select pawn on {square}",
+      "deselect": "Deselect pawn on {square}",
+      "move_to": "Move to {square}",
+      "capture_at": "Capture on {square}",
+      "last_move": "Last move  {from} → {to}",
+      "last_capture": "Capture  {from} × {to}",
+      "won_goal": "A pawn reached the far row",
+      "won_blocked": "Opponent has no legal move",
+      "won_capture": "All opposing pawns captured"
     },
-    "ui_code": "const BOARD = {\"kind\": \"breakthrough\", \"columns\": 8, \"positions\": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [6, 1], [7, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [6, 2], [7, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3], [7, 3], [0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [5, 5], [6, 5], [7, 5], [0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6], [6, 6], [7, 6], [0, 7], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7]], \"edges\": [], \"unit\": 62, \"left\": 59.0, \"top\": 118.0, \"height\": 647, \"line\": \"#afd6e6\", \"graph\": false, \"marks\": [\"\", \"\\u265f\", \"\\u265f\"]};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Breakthrough\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {kind, positions, edges, unit, left, top, columns, height} = BOARD;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(state.acting_for_player_index);\n    const local = {turn: state.move_count, seat: state.acting_for_player_index, source: null};\n    const moves = active ? view.actions || view.options || [] : [];\n    const pointFor = move => move.b ?? move.to ?? move.at;\n    const sourceFor = move => {\n      const from = move.a ?? move.from;\n      return from >= 0 ? from : undefined;\n    };\n    const sources = new Set(moves.map(sourceFor));\n    sources.delete(undefined);\n    if (previous?.turn === local.turn && previous?.seat === local.seat &&\n        sources.has(previous.source)) local.source = previous.source;\n    const continuingCapture = (kind === 'felli' && Number.isInteger(view.chain) && view.chain >= 0) || (kind === 'adugo' && view.chain);\n    if (continuingCapture && sources.size === 1) local.source = sources.values().next().value;\n\n    let makeMove;\n    if (active && message.event?.type === 'tap') {\n      const id = message.event.id;\n      const matched = /^(source|to)_(\\d+)$/.exec(id);\n      if (matched?.[1] === 'source') {\n        const from = Number(matched[2]);\n        if (sources.has(from)) local.source = from === local.source ? null : from;\n      } else if (id === 'stop' || id === 'pass') {\n        makeMove = moves.find(move => move[id] === true);\n      } else if (matched) {\n        makeMove = moves.find(move => pointFor(move) === Number(matched[2]) &&\n          (sourceFor(move) ?? local.source) === local.source);\n      }\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {labels: [], paths: [], pieces: [], targets: [], controls: []};\n    const label = (id, content, x, y, font_size = 20) =>\n      scene.labels.push({id, text: content, x, y, font_size, color: '#f7f1e2'});\n    const piece = (id, type, position, text) =>\n      scene.pieces.push({id, type, board: 'board', position, ...(text ? {text} : {})});\n    const turn = state.turn_of_player_indices?.[0];\n    const player = index => state.players?.[index]?.name;\n    const winner = player(view.winner);\n    label('title', text('title'), 23, 18, 30);\n    if (state.status === 'over') {\n      label('status', winner ? text('board_wins', {name: winner}) : text(view.draw ? 'board_draw' : 'board_finished'), 24, 56);\n    } else if (active || player(turn)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: player(turn)}), 24, 56);\n    }\n\n    const meta = kind === 'ultimate_tic_tac_toe';\n    const layout = positions.map(([x, y]) => ({x: left + unit * x, y: top + unit * y}));\n    for (const [a, b] of edges) {\n      scene.paths.push({id: `edge_${a}_${b}`, points: [layout[a], layout[b]], color: BOARD.line, width: 3});\n    }\n    if (meta) {\n      for (let group = 0; group < 9; group++) {\n        const claimed = view.boards?.[group] || 0;\n        const type = ['subboard', 'subboard_first', 'subboard_second', 'subboard_draw'][claimed];\n        piece(`subboard_${group}`, view.forced === group ? 'subboard_forced' : type, layout[group * 9 + 4]);\n      }\n    }\n    const destinations = new Set(moves.filter(move => (sourceFor(move) ?? local.source) === local.source).map(pointFor));\n    const buildTarget = (point, source) => {\n      scene.targets.push({\n        id: `${source ? 'source' : 'to'}_${point}`, board: 'board', position: layout[point],\n        hit_area: {x: 0, y: 0, width: unit - 2, height: unit - 2}, color: '#00000000',\n        aria_label: text(source ? 'board_select' : 'board_position', {n: point + 1})\n      });\n    };\n    for (const [point, pos] of layout.entries()) {\n      const value = kind === 'hare_and_hounds'\n        ? view.hounds?.includes(point) ? 1 : view.hare === point ? 2 : 0\n        : (view.board || view.cells || [])[point] || 0;\n      if (destinations.has(point) || sources.has(point)) {\n        piece(`halo_${point}`, point === local.source ? 'selected' : 'legal', pos);\n      }\n      const empty = BOARD.graph ? 'socket' : (point + Math.floor(point / columns)) % 2 ? 'alternate' : 'empty';\n      piece(`point_${point}`, value ? ['empty', 'first', 'second'][value] : empty, pos, BOARD.marks[value]);\n      if (destinations.has(point)) buildTarget(point, false);\n      if (sources.has(point)) buildTarget(point, true);\n    }\n    const reserve = kind === 'picaria' ? view.placed?.map(count => 3 - count) : view.reserve;\n    if (reserve?.some(Boolean)) {\n      label('reserve', text('board_reserve', {a: reserve[0], b: reserve[1]}), 24, height - 37);\n    } else if (kind === 'adugo' && Number.isInteger(view.captured)) {\n      label('captured', text('dogs_captured', {count: view.captured}), 24, height - 37);\n    } else if (kind === 'hare_and_hounds' && Number.isInteger(view.sideways)) {\n      label('sideways', text('board_sideways', {n: view.sideways}), 24, height - 37);\n    } else if (meta && active) {\n      label('send', text(Number.isInteger(view.forced) ? 'forced_hint' : 'free_hint'), 24, height - 37, 18);\n    }\n    for (const [id, key] of [['stop', 'stop_button'], ['pass', 'pass_button']]) {\n      if (moves.some(move => move[id])) scene.controls.push({id, kind: 'button', label: text(key)});\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_wins\": \"{name} wins\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Breakthrough\", \"gold\": \"Gold\", \"blue\": \"Blue\", \"gold_goal\": \"↑ Gold goal\", \"blue_goal\": \"↓ Blue goal\", \"turn\": \"{mark} {name} to move\", \"select_hint\": \"Choose a ringed pawn\", \"destination_hint\": \"Dot: move · Frame: capture\", \"goal_hint\": \"Reach the far row with a pawn\", \"history\": \"Move history\", \"select_pawn\": \"Select pawn on {square}\", \"deselect\": \"Deselect pawn on {square}\", \"move_to\": \"Move to {square}\", \"capture_at\": \"Capture on {square}\", \"last_move\": \"Last move  {from} → {to}\", \"last_capture\": \"Capture  {from} × {to}\", \"won_goal\": \"A pawn reached the far row\", \"won_blocked\": \"Opponent has no legal move\", \"won_capture\": \"All opposing pawns captured\"};\n\nconst SIZE = 8;\nconst CELL = 60;\nconst COLORS = ['#f5ce93', '#afd6e6'];\nconst MARKS = ['●', '◆'];\nconst PAWNS = ['gold_pawn', 'blue_pawn'];\nconst point = index => ({\n  x: 54 + index % SIZE * CELL,\n  y: 124 + Math.floor(index / SIZE) * CELL,\n});\nconst square = index => 'abcdefgh'[index % SIZE] + (SIZE - Math.floor(index / SIZE));\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const board = view.board || [];\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay &&\n      Number.isInteger(turn) && turn === state.acting_for_player_index;\n    const moves = active ? view.options || [] : [];\n    const sources = new Set(moves.map(move => move.from));\n    const local = {turn: state.move_count, seat: turn, source: null};\n\n    if (previous?.turn === local.turn && previous?.seat === local.seat &&\n        sources.has(previous.source)) local.source = previous.source;\n\n    let makeMove;\n    if (active && message.event?.type === 'tap') {\n      const id = message.event.id;\n      const source = /^source_(\\d+)$/.exec(id);\n      const target = /^to_(\\d+)$/.exec(id);\n      if (source && sources.has(Number(source[1]))) {\n        const index = Number(source[1]);\n        local.source = local.source === index ? null : index;\n      } else if (target) {\n        makeMove = moves.find(move => move.from === local.source && move.to === Number(target[1]));\n      }\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const name = seat => {\n      const fallback = text(seat === 0 ? 'gold' : 'blue');\n      const characters = Array.from(state.players?.[seat]?.name || fallback);\n      return characters.length > 18 ? characters.slice(0, 17).join('') + '…' : characters.join('');\n    };\n    const scene = {pieces: [], targets: [], paths: [], labels: []};\n    const label = (id, value, x, y, font_size, color = '#f7f1e2') =>\n      scene.labels.push({id, text: value, x, y, color, font_size});\n    const piece = (id, type, position, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board', position, actions: [], ...extra});\n    const target = (id, position, aria_label) => scene.targets.push({\n      id, board: 'board', position, aria_label, color: '#00000000',\n      hit_area: {x: -29, y: -29, width: 58, height: 58},\n    });\n\n    const last = view.last_move;\n    const winner = view.winner;\n    const finished = view.over || state.status === 'over';\n    if (finished && Number.isInteger(winner)) {\n      const rival = 2 - winner;\n      const goalRow = winner === 0 ? board.slice(0, SIZE) : board.slice(-SIZE);\n      const reason = goalRow.includes(winner + 1) ? 'won_goal' :\n        board.includes(rival) ? 'won_blocked' : 'won_capture';\n      label('status', text('board_wins', {name: name(winner)}), 24, 12, 28, COLORS[winner]);\n      label('hint', text(reason), 24, 48, 22);\n    } else if (finished) {\n      label('status', text(view.draw ? 'board_draw' : 'board_finished'), 24, 12, 28);\n    } else if (state.replay) {\n      label('status', text('history'), 24, 12, 28);\n    } else if (Number.isInteger(turn)) {\n      label('status', text('turn', {mark: MARKS[turn], name: name(turn)}), 24, 12, 28, COLORS[turn]);\n      const hint = !active ? 'goal_hint' : local.source === null ? 'select_hint' : 'destination_hint';\n      label('hint', text(hint), 24, 48, 22);\n    }\n\n    label('gold_goal', text('gold_goal'), 24, 75, 17, COLORS[0]);\n    label('blue_goal', text('blue_goal'), 24, 580, 17, COLORS[1]);\n    for (const [index, y] of [92, 576].entries()) {\n      scene.paths.push({\n        id: `goal_${index}`, points: [{x: 24, y}, {x: 504, y}], color: COLORS[index], width: 4,\n      });\n    }\n    const destinations = new Set(moves.filter(move => move.from === local.source).map(move => move.to));\n    for (let index = 0; index < SIZE * SIZE; index++) {\n      const position = point(index);\n      const row = Math.floor(index / SIZE);\n      const col = index % SIZE;\n      const value = board[index] || 0;\n      const destination = destinations.has(index);\n      const isLast = last?.from === index || last?.to === index;\n      const tile = (row + col) % 2 === 0 ? 'tile_light' : 'tile_dark';\n      const cell = index === local.source ? 'selected' :\n        destination && value ? 'capture' : isLast ? 'last' : tile;\n      piece(`square_${index}`, cell, position);\n      if (value) {\n        if (sources.has(index) && index !== local.source) piece(`source_ring_${index}`, 'source_ring', position);\n        piece(`pawn_${index}`, PAWNS[value - 1], position, {text: MARKS[value - 1]});\n      } else if (destination) {\n        piece(`step_${index}`, 'step', position);\n      }\n      if (destination) {\n        target(`to_${index}`, position, text(value ? 'capture_at' : 'move_to', {square: square(index)}));\n      }\n      if (sources.has(index)) {\n        target(`source_${index}`, position, text(index === local.source ? 'deselect' : 'select_pawn', {square: square(index)}));\n      }\n      if (col === 0) label(`rank_${row}`, String(SIZE - row), 7, position.y - 9, 15);\n      if (row === SIZE - 1) label(`file_${col}`, 'abcdefgh'[col], position.x - 4, 601, 15);\n    }\n    if (last) {\n      label('last_move', text(last.capture ? 'last_capture' : 'last_move',\n        {from: square(last.from), to: square(last.to)}), 24, 624, 19);\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const last = view.last_move;\n    if (!last) return [];\n    return [{\n      piece_id: `pawn_${last.to}`,\n      path: [last.from, last.to].map(index => ({board: 'board', position: point(index)})),\n    }];\n  },\n};\n",
     "motion": {
       "move_ms": 220,
       "turn_pause_ms": 0
@@ -2278,161 +2391,259 @@
       "display_name": "الاختراق",
       "short_description": "الاختراق: جيشان من الجنود يتسابقان على لوحة 8 في 8 — أول الواصلين إلى الجانب البعيد، أو آخر جيش قائم، يفوز.",
       "game_logic_rules": "يملأ كل جانب صفي انطلاقه بستة عشر جندياً. يتحرك الجندي مربعاً واحداً مستقيماً للأمام إلى مربع فارغ، أو مربعاً واحداً قطرياً للأمام — إلى مربع فارغ، أو آسراً جندي عدو هناك. والجنود لا يتراجعون أبداً ولا يأسرون مستقيماً. الفوز بإنزال أيٍّ من جنودك على الصف البعيد، أو بأسر كل جنود العدو، أو بترك الخصم بلا حركة قانونية. وإن مرّت 300 نصف حركة دون فائز، تعادلت المباراة.",
-      "game_ui_rules": "اضغط على إحدى قطعك ثم على وجهة مميزة.",
+      "game_ui_rules": "يبدأ الذهبي ويتحرك إلى أعلى، ويتحرك الأزرق إلى أسفل. اختر بيدقًا محاطًا بحلقة، ثم اضغط على نقطة للتحرك أو على بيدق مؤطر لأخذه.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Race a pawn through the gap before it closes.": "اسابق بجندي عبر الثغرة قبل أن تنغلق."
       },
       "client_strings": {
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
+        "board_wins": "فاز {name}",
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
         "title": "الاختراق",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
-        "board_finished": "انتهت اللعبة",
-        "board_position": "العب في الموضع {n}",
-        "board_select": "حدد الموضع {n}"
+        "gold": "الذهبي",
+        "blue": "الأزرق",
+        "gold_goal": "↑ هدف الذهبي",
+        "blue_goal": "↓ هدف الأزرق",
+        "turn": "{mark} دور {name}",
+        "select_hint": "اختر بيدقًا محاطًا بحلقة",
+        "destination_hint": "نقطة: تحرّك · إطار: خذ البيدق",
+        "goal_hint": "أوصل بيدقًا إلى الصف البعيد",
+        "history": "سجل النقلات",
+        "select_pawn": "اختر البيدق في {square}",
+        "deselect": "ألغِ اختيار البيدق في {square}",
+        "move_to": "تحرك إلى {square}",
+        "capture_at": "خذ البيدق في {square}",
+        "last_move": "آخر نقلة  {from} → {to}",
+        "last_capture": "أخذ بيدق  {from} × {to}",
+        "won_goal": "وصل بيدق إلى الصف البعيد",
+        "won_blocked": "لا توجد نقلة قانونية للخصم",
+        "won_capture": "أُخذت جميع بيادق الخصم"
       }
     },
     "de": {
       "display_name": "Breakthrough",
       "short_description": "Breakthrough: Zwei Bauernarmeen rennen über ein 8-mal-8-Brett — wer zuerst die ferne Seite erreicht oder als letzte Armee steht, gewinnt.",
       "game_logic_rules": "Jede Seite füllt ihre zwei Grundreihen mit sechzehn Bauern. Ein Bauer zieht ein Feld gerade vorwärts auf ein leeres Feld, oder ein Feld diagonal vorwärts — auf ein leeres Feld, oder er schlägt dort einen feindlichen Bauern. Bauern ziehen nie rückwärts und schlagen nie geradeaus. Gewinne, indem du einen deiner Bauern auf die ferne Reihe bringst, alle feindlichen Bauern schlägst, oder dem Gegner keinen legalen Zug lässt. Vergehen 300 Halbzüge ohne Sieger, ist die Partie unentschieden.",
-      "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Zielfeld.",
+      "game_ui_rules": "Gold beginnt und zieht nach oben. Blau zieht nach unten. Wähle einen umrandeten Bauern und tippe auf einen Punkt zum Ziehen oder einen markierten Bauern zum Schlagen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Race a pawn through the gap before it closes.": "Renne einen Bauern durch die Lücke, bevor sie sich schließt."
       },
       "client_strings": {
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
+        "board_wins": "{name} gewinnt",
         "server_it_is_not_your_turn": "du bist nicht dran",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
         "title": "Breakthrough",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
-        "board_finished": "Spiel beendet",
-        "board_position": "Auf Feld {n} spielen",
-        "board_select": "Feld {n} auswählen"
+        "gold": "Gold",
+        "blue": "Blau",
+        "gold_goal": "↑ Ziel für Gold",
+        "blue_goal": "↓ Ziel für Blau",
+        "turn": "{mark} {name} ist am Zug",
+        "select_hint": "Wähle einen umrandeten Bauern",
+        "destination_hint": "Punkt: ziehen · Rahmen: schlagen",
+        "goal_hint": "Erreiche mit einem Bauern die letzte Reihe",
+        "history": "Zugverlauf",
+        "select_pawn": "Bauern auf {square} wählen",
+        "deselect": "Bauern auf {square} abwählen",
+        "move_to": "Nach {square} ziehen",
+        "capture_at": "Auf {square} schlagen",
+        "last_move": "Letzter Zug  {from} → {to}",
+        "last_capture": "Geschlagen  {from} × {to}",
+        "won_goal": "Ein Bauer hat die letzte Reihe erreicht",
+        "won_blocked": "Die Gegenseite hat keinen legalen Zug",
+        "won_capture": "Alle gegnerischen Bauern wurden geschlagen"
       }
     },
     "es": {
       "display_name": "Breakthrough",
       "short_description": "Breakthrough: dos ejércitos de peones corren por un tablero de 8 por 8 — el primero en llegar al otro lado, o el último ejército en pie, gana.",
       "game_logic_rules": "Cada bando llena sus dos filas iniciales con dieciséis peones. Un peón se mueve una casilla recta hacia adelante a una casilla vacía, o una casilla en diagonal hacia adelante — a una casilla vacía, o capturando un peón enemigo allí. Los peones nunca retroceden y nunca capturan de frente. Se gana llevando cualquiera de tus peones a la fila lejana, capturando todos los peones enemigos, o dejando al rival sin jugadas legales. Si pasan 300 pliegos sin ganador, la partida es tablas.",
-      "game_ui_rules": "Toca una de tus fichas y luego un destino resaltado.",
+      "game_ui_rules": "El dorado empieza y avanza hacia arriba. El azul avanza hacia abajo. Elige un peón con aro y toca un punto para mover o un peón enmarcado para capturar.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Race a pawn through the gap before it closes.": "Corre un peón por el hueco antes de que se cierre."
       },
       "client_strings": {
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
+        "board_wins": "Gana {name}",
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida terminó",
         "title": "Breakthrough",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
-        "board_draw": "Empate",
-        "board_finished": "Partida terminada",
-        "board_position": "Juega en la posición {n}",
-        "board_select": "Selecciona la posición {n}"
+        "gold": "Dorado",
+        "blue": "Azul",
+        "gold_goal": "↑ Meta dorada",
+        "blue_goal": "↓ Meta azul",
+        "turn": "{mark} Turno de {name}",
+        "select_hint": "Elige un peón con un aro",
+        "destination_hint": "Punto: mover · Marco: capturar",
+        "goal_hint": "Lleva un peón a la última fila",
+        "history": "Historial de jugadas",
+        "select_pawn": "Elige el peón en {square}",
+        "deselect": "Deselecciona el peón en {square}",
+        "move_to": "Mueve a {square}",
+        "capture_at": "Captura en {square}",
+        "last_move": "Última jugada  {from} → {to}",
+        "last_capture": "Captura  {from} × {to}",
+        "won_goal": "Un peón llegó a la última fila",
+        "won_blocked": "El rival no tiene jugadas legales",
+        "won_capture": "Todos los peones rivales capturados"
       }
     },
     "fr": {
       "display_name": "Breakthrough",
       "short_description": "Breakthrough : deux armées de pions courent sur un plateau de 8 sur 8 — le premier de l'autre côté, ou la dernière armée debout, gagne.",
       "game_logic_rules": "Chaque camp remplit ses deux rangées de départ avec seize pions. Un pion avance d'une case tout droit vers une case vide, ou d'une case en diagonale vers l'avant — vers une case vide, ou en capturant un pion adverse qui s'y trouve. Les pions ne reculent jamais et ne capturent jamais tout droit. On gagne en posant l'un de vos pions sur la rangée lointaine, en capturant tous les pions adverses, ou en laissant l'adversaire sans coup légal. Si 300 plis passent sans vainqueur, la partie est nulle.",
-      "game_ui_rules": "Touchez un de vos pions, puis une destination en surbrillance.",
+      "game_ui_rules": "Or commence et monte. Bleu descend. Choisissez un pion cerclé, puis touchez un point pour avancer ou un pion encadré pour le prendre.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Race a pawn through the gap before it closes.": "Lancez un pion dans la brèche avant qu'elle ne se referme."
       },
       "client_strings": {
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
+        "board_wins": "{name} gagne",
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
         "title": "Breakthrough",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
-        "board_finished": "Partie terminée",
-        "board_position": "Jouer en position {n}",
-        "board_select": "Choisir la position {n}"
+        "gold": "Or",
+        "blue": "Bleu",
+        "gold_goal": "↑ Arrivée or",
+        "blue_goal": "↓ Arrivée bleue",
+        "turn": "{mark} À {name} de jouer",
+        "select_hint": "Choisissez un pion cerclé",
+        "destination_hint": "Point : avancer · Cadre : prendre",
+        "goal_hint": "Amenez un pion sur la dernière rangée",
+        "history": "Historique des coups",
+        "select_pawn": "Choisir le pion en {square}",
+        "deselect": "Désélectionner le pion en {square}",
+        "move_to": "Avancer en {square}",
+        "capture_at": "Prendre en {square}",
+        "last_move": "Dernier coup  {from} → {to}",
+        "last_capture": "Prise  {from} × {to}",
+        "won_goal": "Un pion a atteint la dernière rangée",
+        "won_blocked": "L’adversaire ne peut plus jouer",
+        "won_capture": "Tous les pions adverses ont été pris"
       }
     },
     "hi": {
       "display_name": "ब्रेकथ्रू",
       "short_description": "ब्रेकथ्रू: 8 गुणा 8 बोर्ड पर दो प्यादा सेनाएँ दौड़ती हैं — जो पहले दूर किनारे पहुँचे, या अंतिम बची सेना, वह जीते।",
       "game_logic_rules": "हर पक्ष अपनी दो शुरुआती पंक्तियों को सोलह प्यादों से भरता है। प्यादा एक खाना सीधे आगे खाली खाने में चलता है, या एक खाना तिरछे आगे — खाली खाने में, या वहाँ के दुश्मन प्यादे को मारकर। प्यादे कभी पीछे नहीं चलते और कभी सामने से नहीं मारते। अपने किसी प्यादे को दूर वाली पंक्ति पर पहुँचाकर, सभी दुश्मन प्यादों को मारकर, या प्रतिद्वंद्वी के पास कोई वैध चाल न छोड़कर जीतें। यदि 300 अर्ध-चालों में कोई विजेता न हो, तो खेल ड्रॉ होता है।",
-      "game_ui_rules": "अपनी एक गोटी पर टैप करें, फिर चमकते गंतव्य पर टैप करें।",
+      "game_ui_rules": "सुनहरा पहले चलता है और ऊपर बढ़ता है। नीला नीचे बढ़ता है। घेरे वाला प्यादा चुनें, फिर चलने के लिए बिंदु या लेने के लिए चौखटे वाला प्यादा दबाएँ।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Race a pawn through the gap before it closes.": "दरार बंद होने से पहले उससे एक प्यादा दौड़ाएँ।"
       },
       "client_strings": {
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
+        "board_wins": "{name} की जीत",
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
         "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
         "title": "ब्रेकथ्रू",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
-        "board_finished": "खेल समाप्त",
-        "board_position": "स्थान {n} पर खेलें",
-        "board_select": "स्थान {n} चुनें"
+        "gold": "सुनहरा",
+        "blue": "नीला",
+        "gold_goal": "↑ सुनहरे का लक्ष्य",
+        "blue_goal": "↓ नीले का लक्ष्य",
+        "turn": "{mark} {name} की बारी",
+        "select_hint": "घेरे वाला प्यादा चुनें",
+        "destination_hint": "बिंदु: चलें · चौखटा: प्यादा लें",
+        "goal_hint": "एक प्यादा आखिरी पंक्ति तक पहुँचाएँ",
+        "history": "चालों का इतिहास",
+        "select_pawn": "{square} पर प्यादा चुनें",
+        "deselect": "{square} पर प्यादे का चयन हटाएँ",
+        "move_to": "{square} पर चलें",
+        "capture_at": "{square} पर प्यादा लें",
+        "last_move": "पिछली चाल  {from} → {to}",
+        "last_capture": "प्यादा लिया  {from} × {to}",
+        "won_goal": "एक प्यादा आखिरी पंक्ति तक पहुँचा",
+        "won_blocked": "प्रतिद्वंद्वी के पास कोई वैध चाल नहीं",
+        "won_capture": "प्रतिद्वंद्वी के सभी प्यादे लिए गए"
       }
     },
     "pt": {
       "display_name": "Breakthrough",
       "short_description": "Breakthrough: dois exércitos de peões correm num tabuleiro de 8 por 8 — o primeiro a chegar ao lado oposto, ou o último exército de pé, vence.",
       "game_logic_rules": "Cada lado enche as suas duas filas iniciais com dezasseis peões. Um peão move-se uma casa em frente para uma casa vazia, ou uma casa na diagonal para a frente — para uma casa vazia, ou capturando um peão inimigo ali. Os peões nunca recuam e nunca capturam em frente. Vence pousando qualquer um dos seus peões na fila distante, capturando todos os peões inimigos, ou deixando o adversário sem jogadas legais. Se 300 lances passarem sem vencedor, o jogo é empate.",
-      "game_ui_rules": "Toque numa das suas peças e depois num destino destacado.",
+      "game_ui_rules": "O dourado começa e avança para cima. O azul avança para baixo. Escolha um peão com aro e toque num ponto para mover ou num peão marcado para capturar.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Race a pawn through the gap before it closes.": "Corra um peão pela brecha antes que ela se feche."
       },
       "client_strings": {
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
+        "board_wins": "{name} venceu",
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_move_is_not_allowed": "esse movimento não é permitido",
         "server_the_game_is_over": "o jogo acabou",
         "title": "Breakthrough",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
-        "board_draw": "Empate",
-        "board_finished": "Fim da partida",
-        "board_position": "Jogar na posição {n}",
-        "board_select": "Selecionar a posição {n}"
+        "gold": "Dourado",
+        "blue": "Azul",
+        "gold_goal": "↑ Meta do dourado",
+        "blue_goal": "↓ Meta do azul",
+        "turn": "{mark} Vez de {name}",
+        "select_hint": "Escolha um peão com aro",
+        "destination_hint": "Ponto: mover · Moldura: capturar",
+        "goal_hint": "Leve um peão à última fila",
+        "history": "Histórico de jogadas",
+        "select_pawn": "Escolher o peão em {square}",
+        "deselect": "Desmarcar o peão em {square}",
+        "move_to": "Mover para {square}",
+        "capture_at": "Capturar em {square}",
+        "last_move": "Última jogada  {from} → {to}",
+        "last_capture": "Captura  {from} × {to}",
+        "won_goal": "Um peão chegou à última fila",
+        "won_blocked": "O adversário não tem jogadas válidas",
+        "won_capture": "Todos os peões adversários foram capturados"
       }
     },
     "zh": {
       "display_name": "突破棋",
       "short_description": "突破棋：两支步兵军队在 8×8 棋盘上竞速——先抵达对方底线，或歼灭对方者胜。",
       "game_logic_rules": "每方用十六枚步兵填满己方两行起始行。步兵向前直行一格进入空格，或向前斜行一格——进入空格，或吃掉那里的敌方步兵。步兵从不后退，也从不直着吃子。把你任意一枚步兵送上对方底线、吃掉对方全部步兵，或使对方无合法着法，即获胜。若 300 个半回合无人获胜，则平局。",
-      "game_ui_rules": "点击自己的一枚棋子，再点击高亮的目的地。",
+      "game_ui_rules": "金方先走并向上移动，蓝方向下移动。选择带圆环的棋子，再点击圆点移动，或点击带边框的棋子吃子。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Race a pawn through the gap before it closes.": "趁缺口未合，派一枚步兵冲过去。"
       },
       "client_strings": {
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
+        "board_wins": "{name} 获胜",
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_move_is_not_allowed": "不允许这样走",
         "server_the_game_is_over": "游戏已结束",
         "title": "突破棋",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
-        "board_draw": "平局",
-        "board_finished": "游戏结束",
-        "board_position": "在位置 {n} 落子",
-        "board_select": "选择位置 {n}"
+        "gold": "金方",
+        "blue": "蓝方",
+        "gold_goal": "↑ 金方目标线",
+        "blue_goal": "↓ 蓝方目标线",
+        "turn": "{mark} 轮到 {name}",
+        "select_hint": "选择带圆环的棋子",
+        "destination_hint": "圆点：移动 · 边框：吃子",
+        "goal_hint": "让一枚棋子到达对方底线",
+        "history": "走棋记录",
+        "select_pawn": "选择 {square} 的棋子",
+        "deselect": "取消选择 {square} 的棋子",
+        "move_to": "移动到 {square}",
+        "capture_at": "在 {square} 吃子",
+        "last_move": "上一步  {from} → {to}",
+        "last_capture": "吃子  {from} × {to}",
+        "won_goal": "一枚棋子到达对方底线",
+        "won_blocked": "对方无棋可走",
+        "won_capture": "对方棋子已全部被吃"
       }
     }
   },
