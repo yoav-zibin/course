@@ -6289,3 +6289,22 @@ the stones White has captured. The board displays the opening restriction,
 color and turn, both capture totals, the last placement and any winning line.
 [Winning Moves rules](https://winning-moves.com/images/Pente_Rules_2022a.pdf)
 · [Pente Net rules](https://www.pente.net/instructions.html)
+
+### SOS (6×6) v2
+
+Export [pinned v1](https://buildplay.fun/games/ebd855dc-bb35-4002-a108-32bce42a8a9f/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json`
+without synthesized English, `rules.txt`, and `ui-instructions.txt`.
+Use sorted two-space UTF-8 JSON and final newlines. Apply
+[sos-6-v1.patch](sos-6-v1.patch) with `patch -p1` and retain the other
+authoring fields. The checked-in package is
+[sos_6.json](../declarative/sos_6.json). Its embedded UI code prefixes
+[sos_6_ui.js](../declarative/sos_6_ui.js) with `const WORDS = ...;`
+using the English presentation strings as sorted JSON and a blank line.
+
+[Sketchpad Arcade's 6×6 rules](https://www.sketchpadarcade.com/doodle-sos)
+and [Cardfinity's scoring example](https://www.cardfinity.net/games/sos/)
+document full-board play, a point per new line, and another turn after a
+scoring move. This repair centers the legal tap areas, puts the letter
+picker and instructions above the board, and distinguishes the latest
+placement, newly scored lines and final result.

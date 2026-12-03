@@ -6,12 +6,11 @@ from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 
 LAYOUTS = {
     "gomoku_15": ("gomoku", 15, 15, 37),
-    "sos_6": ("sos", 6, 6, 82),
     "tic_tac_toe_4x5": ("tictactoe", 5, 4, 99),
     "kayles_13": ("kayles", 7, 2, 72),
     "qubic": ("layers", 4, 4, 63),
 }
-# Score Four keeps its gravity-specific presentation in its game package.
+# Score Four and six-by-six SOS keep their own presentations.
 TEXT = {
     **STRINGS,
     "line_remove_one": ("Remove one pin", "Quitar un bolo", "Enlever une quille", "Einen Kegel entfernen", "Tirar um pino", "取走一个瓶", "एक पिन हटाएँ", "أزل قطعة واحدة"),
@@ -23,7 +22,7 @@ TEXT = {
 
 def rebuild(kind, package, source):
     mode, columns, rows, unit = LAYOUTS[kind]
-    top = 120 if mode == "sos" else 95
+    top = 95
     offset = (595 - columns * unit) // 2
     height = top + unit * rows + 30
     settings = {"mode": mode, "columns": columns, "cell": unit, "top": top, "offset": offset}
