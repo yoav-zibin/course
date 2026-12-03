@@ -7,7 +7,6 @@ export const CHESS_GAME_ID='5ceeb4a4-da2f-4218-884e-d485968d9c78';
 export const FOUR_PLAYER_CHESS_GAME_ID='9ec4c247-3a06-4099-a529-7912e53f31fa';
 export const MONOPOLY_CITY_GAME_ID='1a94829a-e417-4c3f-b344-c6581412dcb7';
 export const MEHEN_GAME_ID='da9757af-4ab4-4e8e-88ae-eb06f1cec5b5';
-const WAR_GAME_ID='12f59de6-21d0-4d89-a6ab-3c50345d5b68';
 export const POKER_GAME_ID='52558ab7-e15e-4295-832a-31088ccd2ad1';
 
 export function fillsMatchLandscape(gameId:string|undefined,width:number,height:number) {
@@ -20,7 +19,6 @@ const chessPresentation:NonNullable<GameRendererProps['boardPresentation']>={
     return {...scene,labels:scene.labels?.filter(label=>label.id!=='title'),
       controls:scene.controls?.filter(control=>control.label!==(strings?.text_20||'Resign'))};
   },
-  showSelectionFooter:false,
   animateOwnPaths:true,
 };
 const chessLandscapePresentation={...chessPresentation,visibleBoard:()=>true};
@@ -56,7 +54,6 @@ const fourPlayerChessMatchPresentation:NonNullable<GameRendererProps['boardPrese
 
 export const checkersMatchPresentation:NonNullable<GameRendererProps['boardPresentation']>={
   presentScene:scene=>({...scene,labels:[]}),
-  showSelectionFooter:false,
   animateOwnPaths:true,
 };
 
@@ -76,11 +73,6 @@ const pokerMatchPresentation:NonNullable<GameRendererProps['boardPresentation']>
   showSelectionFooter:false,
 };
 
-const matchPresentationWithoutSelectionFooter:NonNullable<GameRendererProps['boardPresentation']>={
-  presentScene:scene=>scene,
-  showSelectionFooter:false,
-};
-
 export function matchBoardPresentation(gameId:string,landscape:boolean) {
   switch(gameId) {
     case CHESS_GAME_ID: return chessMatchPresentation(landscape);
@@ -88,8 +80,6 @@ export function matchBoardPresentation(gameId:string,landscape:boolean) {
     case CHECKERS_GAME_ID: return checkersMatchPresentation;
     case CONNECT_FOUR_GAME_ID: return connectFourMatchPresentation;
     case MONOPOLY_CITY_GAME_ID: return monopolyCityMatchPresentation;
-    case MEHEN_GAME_ID:
-    case WAR_GAME_ID: return matchPresentationWithoutSelectionFooter;
     case POKER_GAME_ID: return pokerMatchPresentation;
   }
 }

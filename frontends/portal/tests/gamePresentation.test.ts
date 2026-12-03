@@ -26,8 +26,12 @@ test('Chess, Connect Four and Monopoly City opt into their own move paths',()=>{
   assert.equal(chessMatchPresentation(true).animateOwnPaths,true);
   assert.equal(connectFourMatchPresentation.animateOwnPaths,true);
   assert.equal(matchBoardPresentation(MONOPOLY_CITY_GAME_ID,false)?.animateOwnPaths,true);
-  assert.equal(matchBoardPresentation(MEHEN_GAME_ID,false)?.showSelectionFooter,false);
+  assert.equal(matchBoardPresentation(MEHEN_GAME_ID,false),undefined);
   assert.equal(matchBoardPresentation('other-game',false),undefined);
+  // The presentation layer exposes no selection-footer behaviour for any
+  // game, listed or not (Uno below has no registry entry of its own).
+  for(const id of [MONOPOLY_CITY_GAME_ID,POKER_GAME_ID,'b167b753-0bde-4ce8-960b-063b658bcce4'])
+    assert.equal('showSelectionFooter' in (matchBoardPresentation(id,false)??{}),false);
   assert.equal(backgammonMatchPresentation?.animateOwnPaths,undefined);
 });
 
@@ -59,7 +63,7 @@ test('Backgammon keeps checker, die, and cube actions without redundant badges o
     labels:[{id:'hint_move',text:'Try a move',x:30,y:30}]},{view:{}} as StateMessage);
   assert.deepEqual(scene.pieces,[checker,die,cube,{...tools[0],position:{x:30,y:-18}}]);
   assert.deepEqual(scene.labels,[]);
-  assert.equal(presentation.showSelectionFooter,false);
+  assert.equal('showSelectionFooter' in presentation,false);
 });
 
 test('exact reviewed historical Backgammon UIs receive bundled repair while rules and version remain pinned',async()=>{
