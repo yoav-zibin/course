@@ -2509,3 +2509,23 @@ Unplayable cards, cards already on the table, and decorative highlights
 are passive. Legal plays dispatch directly from the visible card.
 
 [vint-v2]: https://buildplay.fun/games/52ad8dbd-6acf-4dd7-ae21-a4eceec98c8c/versions/2
+
+### 3 Minute Chess v2
+
+Export [pinned v1][three-minute-chess-v1] as `server.js`, `ui.js`,
+`rules.txt`, and `ui_instructions.txt`. Save the remaining declarative UI
+and seven authored translations as `presentation.json` and
+`translations.json`. Sort JSON keys and use two-space UTF-8 indentation.
+End every file with one newline. Apply [three-minute-chess-v1.patch](three-minute-chess-v1.patch)
+with `patch -p1`. The complete example is [three_minute_chess.json](../declarative/three_minute_chess.json).
+
+The board marks playable pieces, legal destinations, the checked king,
+and the last move. It shows the active color and explains the final result.
+Promotion names are localized, and resignation has a confirmation. The
+rules recognize dead positions with any number of bishops confined to one
+square color, validate square coordinates before conversion, and use legal
+moves to resolve notation ambiguity. BuildPlay uses 3+0 chess with automatic
+threefold and 50-move draws and a 400-half-move cap. [FIDE Laws of Chess][three-minute-chess-rules]
+
+[three-minute-chess-v1]: https://buildplay.fun/games/a2e9e477-2404-4ec1-afe0-f24940d87f61/versions/1
+[three-minute-chess-rules]: https://handbook.fide.com/chapter/E012023
