@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Duell is a two-player chess variant by Geoffrey Hayes, played with dice on a 9x8 board. It was published in the UK by Denys Fisher (1975) as Conquest, in Germany as Tactix and in the US by Lakeside Industries as Duell. This account follows Wikipedia's \"Duell (game)\" article, cross-checked against David Parlett's near-verbatim quote of his Games & Puzzles review (issue 48, May 1976) of the original game.\n\nSetup: each player has nine dice — eight ordinary dice and one key die — placed on their home rank, the row nearest them. Read along the rank, the top faces are five, one, two, six, the key die, six, two, one, five (the sequence reads the same from the far side). Each die is a standard die (opposite faces sum to seven) and is set with its three-face pointing at its owner. The key die is a special die marked with a single spot on every face. The middle square of each home rank — the square the key die starts on — is that player's key space. South (the first player) sits on rank 1; North sits on rank 8.\n\nMoves: on your turn you move exactly one of your dice. A die moves exactly as many squares as the number on its top face at the start of the move; the key die, showing a single spot on every face, always moves exactly one square. The die is rolled from square to square along its path, so a new face comes uppermost with every square crossed, and the number it shows at the end decides its next move. A move runs in a straight line but may make a single 90-degree turn at any point. A move may not pass over any die of either colour. It captures an opposing die by landing exactly on its square; the captured die is removed. A die may not land on a square occupied by one of its own side.\n\nWinning: you win at once by capturing the opponent's key die, or by moving your own key die onto the opponent's key space (the centre square of the opponent's home rank). A later house refinement, suggested by Parlett but not part of the original rules, would also require the landed key die to survive a reply; it is not used here.\n\nTwo safety rules are added by this implementation, on points the sources leave open: a player who begins a turn with no legal move at all loses the game, and if 300 moves are played with no winner the game is a draw (a winning 300th move still wins).",
-  "ui_instructions": "You are the South player if your dice are blue, and the North player if they are red. South's home rank is at the bottom of the board and North's at the top. The two gold squares in the centres of the home ranks are the key spaces. Each die shows its top face as pips; the key die wears a gold crown and always shows a single spot.\n\nSouth moves first. On your turn, tap one of your dice to select it, then tap a highlighted square to roll it there. A die moves exactly the number on its top face, in a straight line or turning once at a right angle, and the pips it shows change as it tumbles. If a destination can be reached by turning at either of two corners, the client asks you to tap the corner square where the die should turn. You capture by landing exactly on an enemy die; the banners show how many dice each player has captured.\n\nWin by capturing the enemy key die (the crowned one), or by rolling your own key die onto the gold key space in the centre of the far home rank. The counter above the board shows the moves played; at 300 moves with no winner the game is a draw.",
+  "ui_instructions": "South plays blue and moves first. North plays red. The dot beside a player’s name marks the active seat. Each crowned key die starts on a gold square. On your turn, tap a highlighted die, then tap a highlighted destination. Its number previews the top face after the roll. Orange destinations capture. If a square shows a turn arrow, tap it and then choose one of the two highlighted corners. The number at each corner shows the final top face for that route. Tap the selected die again or use Clear selection to start over. The last roll appears below the board. Win by capturing the opposing key die, reaching the far gold square with your own key die, or leaving your opponent without a legal move. The game is drawn after 300 moves without a winner.",
   "unit_tests": {
     "state_schema": {
       "type": "object",
@@ -70,6 +70,35 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 300
+        },
+        "last_move": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 71
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 71
+            },
+            "bend": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 71
+            },
+            "captured": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "captured"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -192,6 +221,35 @@
             ],
             "additionalProperties": false
           }
+        },
+        "last_move": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 71
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 71
+            },
+            "bend": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 71
+            },
+            "captured": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "captured"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -1132,7 +1190,12 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 1
+          "moves": 1,
+          "last_move": {
+            "from": 3,
+            "to": 57,
+            "captured": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -1401,7 +1464,12 @@
               "bend": 35,
               "to": 34
             }
-          ]
+          ],
+          "last_move": {
+            "from": 3,
+            "to": 57,
+            "captured": false
+          }
         },
         "expected_view_of_other": {
           "pieces": [
@@ -1667,7 +1735,12 @@
               "bend": 35,
               "to": 34
             }
-          ]
+          ],
+          "last_move": {
+            "from": 3,
+            "to": 57,
+            "captured": false
+          }
         },
         "images": [
           {
@@ -3811,7 +3884,13 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 11
+          "moves": 11,
+          "last_move": {
+            "from": 20,
+            "bend": 38,
+            "to": 39,
+            "captured": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -3911,7 +3990,13 @@
               "from": 67,
               "to": 66
             }
-          ]
+          ],
+          "last_move": {
+            "from": 20,
+            "bend": 38,
+            "to": 39,
+            "captured": false
+          }
         },
         "expected_view_of_other": {
           "pieces": [
@@ -4008,7 +4093,13 @@
               "from": 67,
               "to": 66
             }
-          ]
+          ],
+          "last_move": {
+            "from": 20,
+            "bend": 38,
+            "to": 39,
+            "captured": false
+          }
         },
         "images": [
           {
@@ -4518,7 +4609,12 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 15
+          "moves": 15,
+          "last_move": {
+            "from": 20,
+            "to": 38,
+            "captured": true
+          }
         },
         "expected_turn": [
           "u2"
@@ -4572,7 +4668,12 @@
               "from": 67,
               "to": 66
             }
-          ]
+          ],
+          "last_move": {
+            "from": 20,
+            "to": 38,
+            "captured": true
+          }
         },
         "expected_view_of_other": {
           "pieces": [
@@ -4623,7 +4724,12 @@
               "from": 67,
               "to": 66
             }
-          ]
+          ],
+          "last_move": {
+            "from": 20,
+            "to": 38,
+            "captured": true
+          }
         },
         "images": [
           {
@@ -5732,7 +5838,12 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 23
+          "moves": 23,
+          "last_move": {
+            "from": 40,
+            "to": 41,
+            "captured": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -5839,7 +5950,12 @@
               "from": 67,
               "to": 66
             }
-          ]
+          ],
+          "last_move": {
+            "from": 40,
+            "to": 41,
+            "captured": false
+          }
         },
         "expected_view_of_other": {
           "pieces": [
@@ -5943,7 +6059,12 @@
               "from": 67,
               "to": 66
             }
-          ]
+          ],
+          "last_move": {
+            "from": 40,
+            "to": 41,
+            "captured": false
+          }
         },
         "images": [
           {
@@ -6359,7 +6480,12 @@
           "to_move": 1,
           "winner": 0,
           "draw": false,
-          "moves": 32
+          "moves": 32,
+          "last_move": {
+            "from": 58,
+            "to": 67,
+            "captured": true
+          }
         },
         "expected_turn": null,
         "expected_payouts": {
@@ -6394,7 +6520,12 @@
             4
           ],
           "moves": 32,
-          "options": []
+          "options": [],
+          "last_move": {
+            "from": 58,
+            "to": 67,
+            "captured": true
+          }
         },
         "expected_view_of_other": {
           "pieces": [
@@ -6425,7 +6556,12 @@
             4
           ],
           "moves": 32,
-          "options": []
+          "options": [],
+          "last_move": {
+            "from": 58,
+            "to": 67,
+            "captured": true
+          }
         },
         "images": [
           {
@@ -6823,7 +6959,12 @@
           "to_move": 1,
           "winner": 0,
           "draw": false,
-          "moves": 41
+          "moves": 41,
+          "last_move": {
+            "from": 58,
+            "to": 67,
+            "captured": false
+          }
         },
         "expected_turn": null,
         "expected_payouts": {
@@ -6865,7 +7006,12 @@
             4
           ],
           "moves": 41,
-          "options": []
+          "options": [],
+          "last_move": {
+            "from": 58,
+            "to": 67,
+            "captured": false
+          }
         },
         "expected_view_of_other": {
           "pieces": [
@@ -6903,7 +7049,12 @@
             4
           ],
           "moves": 41,
-          "options": []
+          "options": [],
+          "last_move": {
+            "from": 58,
+            "to": 67,
+            "captured": false
+          }
         },
         "images": [
           {
@@ -7323,7 +7474,12 @@
           "to_move": 1,
           "winner": null,
           "draw": true,
-          "moves": 300
+          "moves": 300,
+          "last_move": {
+            "from": 0,
+            "to": 9,
+            "captured": false
+          }
         },
         "expected_turn": null,
         "expected_payouts": {
@@ -7373,7 +7529,12 @@
             4
           ],
           "moves": 300,
-          "options": []
+          "options": [],
+          "last_move": {
+            "from": 0,
+            "to": 9,
+            "captured": false
+          }
         },
         "expected_view_of_other": {
           "pieces": [
@@ -7418,7 +7579,12 @@
             4
           ],
           "moves": 300,
-          "options": []
+          "options": [],
+          "last_move": {
+            "from": 0,
+            "to": 9,
+            "captured": false
+          }
         },
         "images": [
           {
@@ -7471,13 +7637,13 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 900\"><rect width=\"800\" height=\"900\" fill=\"#f7f2e7\"/><text x=\"400\" y=\"52\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"34\" fill=\"#1c2430\">A capture</text><rect x=\"40\" y=\"110\" width=\"720\" height=\"640\" fill=\"#e8cf9f\"/><rect x=\"360\" y=\"670\" width=\"80\" height=\"80\" fill=\"#f0d060\"/><rect x=\"360\" y=\"110\" width=\"80\" height=\"80\" fill=\"#f0d060\"/><path d=\"M40 110L40 750M120 110L120 750M200 110L200 750M280 110L280 750M360 110L360 750M440 110L440 750M520 110L520 750M600 110L600 750M680 110L680 750M760 110L760 750M40 110L760 110M40 190L760 190M40 270L760 270M40 350L760 350M40 430L760 430M40 510L760 510M40 590L760 590M40 670L760 670M40 750L760 750\" stroke=\"#8a6d3b\" stroke-width=\"3.6\" fill=\"none\"/><rect x=\"208.0\" y=\"518.0\" width=\"64.0\" height=\"64.0\" rx=\"11.2\" fill=\"#274b8f\" stroke=\"#14100a\" stroke-width=\"2.4\"/><circle cx=\"223.2\" cy=\"533.2\" r=\"6.8\" fill=\"#fdf6e3\"/><circle cx=\"256.8\" cy=\"566.8\" r=\"6.8\" fill=\"#fdf6e3\"/><rect x=\"208.0\" y=\"358.0\" width=\"64.0\" height=\"64.0\" rx=\"11.2\" fill=\"#8f2727\" stroke=\"#14100a\" stroke-width=\"2.4\"/><circle cx=\"240.0\" cy=\"390.0\" r=\"6.8\" fill=\"#fdf6e3\"/><rect x=\"368.0\" y=\"678.0\" width=\"64.0\" height=\"64.0\" rx=\"11.2\" fill=\"#274b8f\" stroke=\"#14100a\" stroke-width=\"2.4\"/><rect x=\"368.0\" y=\"678.0\" width=\"64.0\" height=\"64.0\" rx=\"11.2\" fill=\"none\" stroke=\"#d4a017\" stroke-width=\"5.6\"/><circle cx=\"400.0\" cy=\"710.0\" r=\"6.8\" fill=\"#fdf6e3\"/><g transform=\"translate(408.0 681.2) scale(1.100)\"><path d=\"M6 30 L4 12 L13 20 L20 8 L27 20 L36 12 L34 30 Z\" fill=\"#d4a017\" stroke=\"#7a5c00\" stroke-width=\"1.6\"/></g><rect x=\"368.0\" y=\"118.0\" width=\"64.0\" height=\"64.0\" rx=\"11.2\" fill=\"#8f2727\" stroke=\"#14100a\" stroke-width=\"2.4\"/><rect x=\"368.0\" y=\"118.0\" width=\"64.0\" height=\"64.0\" rx=\"11.2\" fill=\"none\" stroke=\"#d4a017\" stroke-width=\"5.6\"/><circle cx=\"400.0\" cy=\"150.0\" r=\"6.8\" fill=\"#fdf6e3\"/><g transform=\"translate(408.0 121.2) scale(1.100)\"><path d=\"M6 30 L4 12 L13 20 L20 8 L27 20 L36 12 L34 30 Z\" fill=\"#d4a017\" stroke=\"#7a5c00\" stroke-width=\"1.6\"/></g><text x=\"400\" y=\"812\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"26\" fill=\"#1c2430\">Landing exactly on an enemy die captures it</text></svg>"
     }
   ],
-  "server_code": "\"use strict\";\n\n// Duell server code (v2 Game API) — Duell, Geoffrey Hayes's\n// 1975 dice game (published in the UK by Denys Fisher as\n// \"Conquest\", in Germany as \"Tactix\" and in the US by Lakeside\n// Industries as \"Duell\"), implemented from Wikipedia's\n// \"Duell (game)\" article, cross-checked against David Parlett's\n// near-verbatim quote of his Games & Puzzles #48 (May 1976)\n// review of the original game.\n//\n//   * Board: 9 files x 8 ranks. Squares are indexed 0-71 in\n//     reading order: square = rank * 9 + file, where rank 0 is\n//     seat 0's home rank (the bottom of the board, \"rank 1\")\n//     and rank 7 is seat 1's home rank (\"rank 8\"). Files run\n//     0-8 left to right from seat 0's side.\n//   * Pieces: each player has nine dice — eight ordinary dice\n//     and one key die — all placed on their home rank. Read by\n//     file, the top faces are 5, 1, 2, 6, key, 6, 2, 1, 5 (the\n//     sequence is a palindrome, so it reads identically from\n//     the far side). The key die sits on file 4, the centre of\n//     the home rank; that square is the player's \"key space\".\n//   * Dice orientation: every die is a standard die (opposite\n//     faces sum to 7) and all dice share one chirality, as\n//     Wikipedia's setup requires. A die's orientation is stored\n//     as (top, north); the east face follows from the fixed\n//     chirality (canonical die: top 1, north 2, east 3). At the\n//     start, per Wikipedia, the 3-face of each die faces its\n//     controlling player: seat 0 sits south of rank 0, so seat\n//     0's dice have north face 4 (south face 3); seat 1 sits\n//     north of rank 7, so seat 1's dice have north face 3.\n//   * The key die (Parlett's review, verbatim from the\n//     original rules): it is \"marked with a single spot on\n//     every face\" and so \"moves one square at a time\". Its\n//     stored orientation rolls like any die, but its move\n//     distance is always 1 and views always show its top as 1.\n//   * Move: the player moves exactly one of their dice. A die\n//     moves exactly as many squares as the number on its top\n//     face at the start of the move (key die: 1), rolling along\n//     its path so a new face comes uppermost with every square\n//     crossed. The path is a straight line, optionally with a\n//     single 90-degree turn at an intermediate square. A move\n//     may not pass over any die of either colour; it captures\n//     an opposing die by landing exactly on its square; it may\n//     not land on its own die. The move object is {from, to}\n//     for a straight move and {from, bend, to} for a turning\n//     move, where bend is the square at which the die turns.\n//   * Winning (checked immediately after the move): capturing\n//     the opponent's key die wins; moving your own key die\n//     onto the opponent's key space (the square the enemy key\n//     die started on) wins at once. (Parlett's suggestion that\n//     the landed key die must also survive a reply is his own\n//     house refinement, explicitly not in the original rules,\n//     and is not used here.)\n//   * Safety rules (documented platform additions; the sources\n//     are silent on both points): a player who begins a turn\n//     with no legal move at all loses, and if 300 moves have\n//     been played with no winner the game is a draw (checked\n//     last, so a winning 300th move still wins).\n//   * Settling: this game itself stakes no tokens; if there is\n//     a pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn\n//     game splits the pot between the humans.\n// The opening position is fixed, so newMatch needs no\n// randomness and never calls ctx.random(). applyMove and\n// viewFor never call ctx.random() either.\n\nconst FILES = 9;\nconst RANKS = 8;\nconst NSQ = 72;\nconst MOVE_CAP = 300;\nconst TOPS = [5, 1, 2, 6, 1, 6, 2, 1, 5]; // by file; index 4 is the key die\nconst KING_INDEX_IN_ROW = 4;\n// KEY_SPACE[seat] = the square that seat's key die must reach:\n// the centre square of the OPPONENT's home rank.\nconst KEY_SPACE = [7 * FILES + 4, 4];\n\nfunction rankOf(sq) { return Math.floor(sq / FILES); }\nfunction fileOf(sq) { return sq % FILES; }\nfunction seatOfIndex(i) { return i < 9 ? 0 : 1; }\n\n// ---- Die geometry -------------------------------------------------\n// A die orientation is (top, north); east is fixed by chirality.\n// EAST_OF maps \"top,north\" to the east face. It is built by\n// rolling the canonical die (top 1, north 2, east 3) in every\n// direction until the rotation group closes (24 orientations).\n// Rolls of a (top, north, east) triple one square:\n//   north: (7 - north, top, east)\n//   south: (north, 7 - top, east)\n//   east:  (7 - east, north, top)\n//   west:  (east, north, 7 - top)\nconst EAST_OF = (() => {\n  const table = {};\n  const seen = {};\n  const queue = [[1, 2, 3]];\n  seen[\"1,2,3\"] = true;\n  while (queue.length) {\n    const cur = queue.shift();\n    const t = cur[0], n = cur[1], e = cur[2];\n    table[t + \",\" + n] = e;\n    const nexts = [\n      [7 - n, t, e],\n      [n, 7 - t, e],\n      [7 - e, n, t],\n      [e, n, 7 - t]\n    ];\n    for (const nx of nexts) {\n      const key = nx[0] + \",\" + nx[1] + \",\" + nx[2];\n      if (!seen[key]) { seen[key] = true; queue.push(nx); }\n    }\n  }\n  return table;\n})();\n// Roll a (top, north) orientation one square in direction\n// (dx, dy) and return the new [top, north].\nfunction rollOnce(top, north, dx, dy) {\n  if (dy === 1) return [7 - north, top];\n  if (dy === -1) return [north, 7 - top];\n  const east = EAST_OF[top + \",\" + north];\n  if (dx === 1) return [7 - east, north];\n  return [east, north];\n}\n// Roll along a whole path of unit steps; steps is an array of\n// [dx, dy]. Returns the final [top, north].\nfunction rollPath(top, north, steps) {\n  let t = top, n = north;\n  for (const s of steps) {\n    const r = rollOnce(t, n, s[0], s[1]);\n    t = r[0]; n = r[1];\n  }\n  return [t, n];\n}\n\nconst DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]]; // north, east, south, west\nfunction onBoard(f, r) { return f >= 0 && f < FILES && r >= 0 && r < RANKS; }\n\n// Occupancy lookup: occ[sq] = piece index or -1.\nfunction occupancy(state) {\n  const occ = new Array(NSQ).fill(-1);\n  for (let i = 0; i < state.pieces.length; i++) {\n    if (state.pieces[i].sq >= 0) occ[state.pieces[i].sq] = i;\n  }\n  return occ;\n}\n// The squares a path visits. For a straight move: the squares\n// strictly between from and to, then to. For a bend move: the\n// squares from one step after `from` through `bend`, then the\n// squares strictly between bend and to, then to. Returns null\n// when the geometry is not a straight line or a single\n// right-angled turn with both legs at least one square.\nfunction pathSquares(from, bend, to) {\n  const ff = fileOf(from), fr = rankOf(from);\n  const tf = fileOf(to), tr = rankOf(to);\n  const squares = [];\n  if (bend === null || bend === undefined) {\n    if (ff !== tf && fr !== tr) return null;\n    const df = Math.sign(tf - ff), dr = Math.sign(tr - fr);\n    let f = ff, r = fr;\n    while (f !== tf || r !== tr) {\n      f += df; r += dr;\n      squares.push(r * FILES + f);\n    }\n    return squares;\n  }\n  const bf = fileOf(bend), br = rankOf(bend);\n  if (bend === from || bend === to) return null;\n  // First leg: from -> bend must be a straight orthogonal run.\n  if (bf !== ff && br !== fr) return null;\n  // Second leg: bend -> to must be a straight orthogonal run,\n  // perpendicular to the first leg.\n  if (bf !== tf && br !== tr) return null;\n  const firstHorizontal = br === fr;\n  const secondHorizontal = tr === br;\n  if (firstHorizontal === secondHorizontal) return null;\n  let f = ff, r = fr;\n  const df1 = Math.sign(bf - ff), dr1 = Math.sign(br - fr);\n  while (f !== bf || r !== br) {\n    f += df1; r += dr1;\n    squares.push(r * FILES + f);\n  }\n  const df2 = Math.sign(tf - bf), dr2 = Math.sign(tr - br);\n  while (f !== tf || r !== tr) {\n    f += df2; r += dr2;\n    squares.push(r * FILES + f);\n  }\n  return squares;\n}\n// The unit steps [dx, dy] along a validated path.\nfunction pathSteps(from, bend, to) {\n  const squares = pathSquares(from, bend, to);\n  if (!squares) return null;\n  const steps = [];\n  let prev = from;\n  for (const sq of squares) {\n    steps.push([fileOf(sq) - fileOf(prev), rankOf(sq) - rankOf(prev)]);\n    prev = sq;\n  }\n  return steps;\n}\nfunction moveDistance(piece) { return piece.king ? 1 : piece.top; }\n\n// Every legal move for `seat` in this state, in a fixed order:\n// by piece index, straight moves (north, east, south, west),\n// then turning moves (first direction, bend distance, second\n// direction). A move is legal when every intermediate square\n// is empty and the final square is empty or holds an enemy die.\nfunction legalMoves(state, seat) {\n  const occ = occupancy(state);\n  const moves = [];\n  for (let i = 0; i < state.pieces.length; i++) {\n    const piece = state.pieces[i];\n    if (piece.sq < 0 || seatOfIndex(i) !== seat) continue;\n    const dist = moveDistance(piece);\n    const ff = fileOf(piece.sq), fr = rankOf(piece.sq);\n    const tryLand = function (to, bend) {\n      const target = occ[to];\n      if (target >= 0 && seatOfIndex(target) === seat) return;\n      if (bend === null) moves.push({ from: piece.sq, to: to });\n      else moves.push({ from: piece.sq, bend: bend, to: to });\n    };\n    // Straight moves.\n    for (const d of DIRS) {\n      let ok = true;\n      for (let s = 1; s < dist; s++) {\n        const f = ff + d[0] * s, r = fr + d[1] * s;\n        if (!onBoard(f, r) || occ[r * FILES + f] >= 0) { ok = false; break; }\n      }\n      if (!ok) continue;\n      const tf = ff + d[0] * dist, tr = fr + d[1] * dist;\n      if (onBoard(tf, tr)) tryLand(tr * FILES + tf, null);\n    }\n    // Turning moves: first leg of k squares (1..dist-1) in one\n    // direction, then the remaining dist-k squares at a right\n    // angle. The bend square itself must be empty (the die\n    // passes over it).\n    for (const d1 of DIRS) {\n      for (let k = 1; k < dist; k++) {\n        const bf = ff + d1[0] * k, br = fr + d1[1] * k;\n        if (!onBoard(bf, br)) break;\n        // Squares before the bend must be clear too.\n        let clear = true;\n        for (let s = 1; s < k; s++) {\n          if (occ[(fr + d1[1] * s) * FILES + (ff + d1[0] * s)] >= 0) { clear = false; break; }\n        }\n        if (!clear) break;\n        if (occ[br * FILES + bf] >= 0) break;\n        for (const d2 of DIRS) {\n          if (d2[0] * d1[0] + d2[1] * d1[1] !== 0) continue;\n          const rest = dist - k;\n          let ok = true;\n          for (let s = 1; s < rest; s++) {\n            const f = bf + d2[0] * s, r = br + d2[1] * s;\n            if (!onBoard(f, r) || occ[r * FILES + f] >= 0) { ok = false; break; }\n          }\n          if (!ok) continue;\n          const tf = bf + d2[0] * rest, tr = br + d2[1] * rest;\n          if (onBoard(tf, tr)) tryLand(tr * FILES + tf, br * FILES + bf);\n        }\n      }\n    }\n  }\n  return moves;\n}\nfunction countOnBoard(state, seat) {\n  let n = 0;\n  for (let i = 0; i < state.pieces.length; i++) {\n    if (state.pieces[i].sq >= 0 && seatOfIndex(i) === seat) n++;\n  }\n  return n;\n}\n// Early-exit existence check used for the no-legal-move rule\n// (legalMoves itself is only called where the full list is\n// needed, e.g. by the generators).\nfunction hasAnyMove(state, seat) {\n  const occ = occupancy(state);\n  for (let i = 0; i < state.pieces.length; i++) {\n    const piece = state.pieces[i];\n    if (piece.sq < 0 || seatOfIndex(i) !== seat) continue;\n    const dist = moveDistance(piece);\n    const ff = fileOf(piece.sq), fr = rankOf(piece.sq);\n    for (const d of DIRS) {\n      let blocked = false;\n      for (let s = 1; s < dist; s++) {\n        const f = ff + d[0] * s, r = fr + d[1] * s;\n        if (!onBoard(f, r) || occ[r * FILES + f] >= 0) { blocked = true; break; }\n      }\n      if (blocked) continue;\n      const tf = ff + d[0] * dist, tr = fr + d[1] * dist;\n      if (!onBoard(tf, tr)) continue;\n      const target = occ[tr * FILES + tf];\n      if (target < 0 || seatOfIndex(target) !== seat) return true;\n    }\n    for (const d1 of DIRS) {\n      for (let k = 1; k < dist; k++) {\n        const bf = ff + d1[0] * k, br = fr + d1[1] * k;\n        if (!onBoard(bf, br) || occ[br * FILES + bf] >= 0) break;\n        let clear = true;\n        for (let s = 1; s < k; s++) {\n          if (occ[(fr + d1[1] * s) * FILES + (ff + d1[0] * s)] >= 0) { clear = false; break; }\n        }\n        if (!clear) break;\n        for (const d2 of DIRS) {\n          if (d2[0] * d1[0] + d2[1] * d1[1] !== 0) continue;\n          const rest = dist - k;\n          let ok = true;\n          for (let s = 1; s < rest; s++) {\n            const f = bf + d2[0] * s, r = br + d2[1] * s;\n            if (!onBoard(f, r) || occ[r * FILES + f] >= 0) { ok = false; break; }\n          }\n          if (!ok) continue;\n          const tf = bf + d2[0] * rest, tr = br + d2[1] * rest;\n          if (!onBoard(tf, tr)) continue;\n          const target = occ[tr * FILES + tf];\n          if (target < 0 || seatOfIndex(target) !== seat) return true;\n        }\n      }\n    }\n  }\n  return false;\n}\n// Can the die with index `idx` legally land on `target` in\n// this state? Used by the computer player's threat checks —\n// far cheaper than enumerating the opponent's whole move\n// list. The two possible bend squares are the corners of the\n// rectangle spanned by the die and the target. `occ` is the\n// state's occupancy array (see occupancy()).\nfunction canReach(state, occ, idx, target) {\n  const piece = state.pieces[idx];\n  if (piece.sq < 0 || piece.sq === target) return false;\n  const dist = moveDistance(piece);\n  const ff = fileOf(piece.sq), fr = rankOf(piece.sq);\n  const tf = fileOf(target), tr = rankOf(target);\n  function runClear(f0, r0, f1, r1) {\n    // Squares strictly between two collinear squares.\n    const df = Math.sign(f1 - f0), dr = Math.sign(r1 - r0);\n    let f = f0 + df, r = r0 + dr;\n    while (f !== f1 || r !== r1) {\n      if (occ[r * FILES + f] >= 0) return false;\n      f += df; r += dr;\n    }\n    return true;\n  }\n  // Straight.\n  if ((ff === tf || fr === tr) && Math.abs(tf - ff) + Math.abs(tr - fr) === dist) {\n    if (runClear(ff, fr, tf, tr)) return true;\n  }\n  // Turning: bend at (tf, fr) or (ff, tr).\n  const corners = [[tf, fr], [ff, tr]];\n  for (const c of corners) {\n    const bf = c[0], br = c[1];\n    if ((bf === ff && br === fr) || (bf === tf && br === tr)) continue;\n    const leg1 = Math.abs(bf - ff) + Math.abs(br - fr);\n    const leg2 = Math.abs(tf - bf) + Math.abs(tr - br);\n    if (leg1 + leg2 !== dist || leg1 === 0 || leg2 === 0) continue;\n    // The bend square is passed over, so it must be empty,\n    // and so must every other intermediate square.\n    if (occ[br * FILES + bf] >= 0) continue;\n    if (!runClear(ff, fr, bf, br)) continue;\n    if (!runClear(bf, br, tf, tr)) continue;\n    return true;\n  }\n  return false;\n}\nfunction canAnyReach(state, occ, seat, target) {\n  for (let i = 0; i < state.pieces.length; i++) {\n    if (state.pieces[i].sq >= 0 && seatOfIndex(i) === seat && canReach(state, occ, i, target)) return true;\n  }\n  return false;\n}\nfunction kingIndex(seat) { return seat * 9 + KING_INDEX_IN_ROW; }\n\nfunction cloneState(state) {\n  return {\n    pieces: state.pieces.map(function (p) {\n      return { sq: p.sq, top: p.top, north: p.north, king: p.king };\n    }),\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\n// Apply a move (assumed legal) to a fresh copy of the state and\n// resolve the game end, in this order: key die captured wins;\n// key die reaching the enemy key space wins; the opponent\n// having no legal move loses; the 300-move cap draws (checked\n// last, so a winning 300th move still wins).\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  const occ = occupancy(next);\n  const idx = occ[move.from];\n  const piece = next.pieces[idx];\n  const bend = move.bend === undefined ? null : move.bend;\n  const steps = pathSteps(move.from, bend, move.to);\n  const rolled = rollPath(piece.top, piece.north, steps);\n  const targetIdx = occ[move.to];\n  const capturedKing = targetIdx >= 0 && next.pieces[targetIdx].king;\n  if (targetIdx >= 0) next.pieces[targetIdx].sq = -1;\n  piece.sq = move.to;\n  piece.top = rolled[0];\n  piece.north = rolled[1];\n  next.moves += 1;\n  next.to_move = 1 - seat;\n  if (capturedKing) { next.winner = seat; return next; }\n  if (piece.king && move.to === KEY_SPACE[seat]) { next.winner = seat; return next; }\n  if (!hasAnyMove(next, 1 - seat)) { next.winner = seat; return next; }\n  if (next.moves >= MOVE_CAP) { next.draw = true; return next; }\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\nfunction isSquare(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value < NSQ;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const pieces = [];\n    for (let seat = 0; seat < 2; seat++) {\n      for (let f = 0; f < 9; f++) {\n        pieces.push({\n          sq: seat * 7 * FILES + f,\n          top: TOPS[f],\n          // The 3-face points at the controlling player: seat 0\n          // sits to the south (so its north face is 4), seat 1\n          // to the north (so its north face is 3).\n          north: seat === 0 ? 4 : 3,\n          king: f === KING_INDEX_IN_ROW\n        });\n      }\n    }\n    const state = { pieces: pieces, to_move: 0, winner: null, draw: false, moves: 0 };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a move\");\n    }\n    const keys = Object.keys(move);\n    for (const k of keys) {\n      if (k !== \"from\" && k !== \"to\" && k !== \"bend\") throw new InvalidMove(\"send a move\");\n    }\n    if (!keys.includes(\"from\") || !keys.includes(\"to\")) {\n      throw new InvalidMove(\"send a move\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (!isSquare(move.from) || !isSquare(move.to) || (move.bend !== undefined && !isSquare(move.bend))) {\n      throw new InvalidMove(\"that square is not on the board\");\n    }\n    const occ = occupancy(state);\n    const idx = occ[move.from];\n    if (idx < 0) {\n      throw new InvalidMove(\"there is no die on that square\");\n    }\n    if (seatOfIndex(idx) !== seat) {\n      throw new InvalidMove(\"that die is not yours\");\n    }\n    const piece = state.pieces[idx];\n    const bend = move.bend === undefined ? null : move.bend;\n    const squares = pathSquares(move.from, bend, move.to);\n    if (!squares) {\n      throw new InvalidMove(\"moves are straight or turn once at a right angle\");\n    }\n    const dist = moveDistance(piece);\n    if (squares.length !== dist) {\n      throw new InvalidMove(\"the die must move exactly \" + dist + \" squares\");\n    }\n    const target = occ[move.to];\n    if (target >= 0 && seatOfIndex(target) === seat) {\n      throw new InvalidMove(\"that square holds your own die\");\n    }\n    for (let i = 0; i < squares.length - 1; i++) {\n      if (occ[squares[i]] >= 0) {\n        throw new InvalidMove(\"the path is blocked by another die\");\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    const enemy = 1 - seat;\n    // One-ply heuristic:\n    //   * winning at once (key capture, key die home, or\n    //     leaving the opponent without a move) is best;\n    //   * a move after which the opponent can capture our key\n    //     die or land their key die on our key space loses on\n    //     the spot and is avoided whenever anything else\n    //     exists;\n    //   * captures score; the key die is shepherded toward the\n    //     enemy key space; dice advance toward the far rank;\n    //     a high resulting top face is strong (per the\n    //     contemporary review: \"in an open game sixes are\n    //     strongest\"), and leaving the moved die where it can\n    //     simply be taken is penalised.\n    // Near-ties are broken with ctx.random (seeded, so the call\n    // stays deterministic for a given seed).\n    let bestScore = -Infinity;\n    const scored = [];\n    const occBefore = occupancy(state);\n    for (const m of legal) {\n      const next = applyUnchecked(state, seat, m);\n      let score;\n      if (next.winner === seat) {\n        score = 1000000;\n      } else {\n        const movedIdx = occBefore[m.from];\n        const moved = next.pieces[movedIdx];\n        score = 0;\n        if (occBefore[m.to] >= 0) score += 150; // a capture\n        // Does the opponent win at once in reply? A reply wins\n        // by capturing our key die or by landing the enemy key\n        // die on its key space; both are checked directly with\n        // canReach, so no deep search is needed. (A reply that\n        // also left us without any move would win too, but that\n        // needs a total blockade and is not worth the search.)\n        const myKingAfter = next.pieces[kingIndex(seat)].sq;\n        const occNext = occupancy(next);\n        const doomed = myKingAfter >= 0 && canAnyReach(next, occNext, enemy, myKingAfter)\n          || canReach(next, occNext, kingIndex(enemy), KEY_SPACE[enemy]);\n        if (doomed) score -= 900000;\n        if (moved.king) {\n          const tf = fileOf(KEY_SPACE[seat]), tr = rankOf(KEY_SPACE[seat]);\n          const d = Math.abs(fileOf(m.to) - tf) + Math.abs(rankOf(m.to) - tr);\n          score += 60 - 12 * d;\n        } else {\n          const advance = seat === 0 ? rankOf(m.to) - rankOf(m.from) : rankOf(m.from) - rankOf(m.to);\n          score += 6 * advance;\n          score += 3 * moved.top;\n          // Penalise hanging the moved die for nothing.\n          if (occBefore[m.to] < 0 && canAnyReach(next, occNext, enemy, m.to)) score -= 45;\n        }\n      }\n      scored.push({ move: m, score: score });\n      if (score > bestScore) bestScore = score;\n    }\n    const nearBest = scored.filter(function (s) { return s.score >= bestScore - 6; });\n    return nearBest[Math.floor(ctx.random() * nearBest.length)].move;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    const occ = occupancy(state);\n    // Play-first weighting: a purely uniform walk wanders for\n    // hundreds of moves, so a winning move is always taken,\n    // captures are strongly preferred, and moves that take the\n    // key die closer to the enemy key space are favoured. This\n    // keeps the platform's random walks brisk without changing\n    // the rules.\n    const wins = [];\n    const captures = [];\n    const keySteps = [];\n    for (const m of legal) {\n      const idx = occ[m.from];\n      const piece = state.pieces[idx];\n      const target = occ[m.to];\n      if ((target >= 0 && state.pieces[target].king) || (piece.king && m.to === KEY_SPACE[seat])) {\n        wins.push(m); continue;\n      }\n      if (target >= 0) { captures.push(m); continue; }\n      if (piece.king) {\n        const tf = fileOf(KEY_SPACE[seat]), tr = rankOf(KEY_SPACE[seat]);\n        const before = Math.abs(fileOf(m.from) - tf) + Math.abs(rankOf(m.from) - tr);\n        const after = Math.abs(fileOf(m.to) - tf) + Math.abs(rankOf(m.to) - tr);\n        if (after < before) keySteps.push(m);\n      }\n    }\n    if (wins.length > 0) {\n      return wins[Math.floor(ctx.random() * wins.length)];\n    }\n    if (captures.length > 0 && ctx.random() < 0.8) {\n      return captures[Math.floor(ctx.random() * captures.length)];\n    }\n    if (keySteps.length > 0 && ctx.random() < 0.6) {\n      return keySteps[Math.floor(ctx.random() * keySteps.length)];\n    }\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n\n  viewFor(state, playerId, ctx) {\n    // The whole board is public: every viewer, including a\n    // spectator, sees the same position. The key die shows a\n    // single spot on every face, so its top is always shown as\n    // 1 whatever its stored orientation. `captured[s]` is how\n    // many enemy dice seat s has taken; `key_spaces[s]` is the\n    // square seat s's key die must reach to win.\n    const pieces = [];\n    for (let i = 0; i < state.pieces.length; i++) {\n      const p = state.pieces[i];\n      if (p.sq < 0) continue;\n      pieces.push({\n        sq: p.sq,\n        top: p.king ? 1 : p.top,\n        north: p.north,\n        king: p.king,\n        seat: seatOfIndex(i)\n      });\n    }\n    return {\n      pieces: pieces,\n      to_move: state.to_move,\n      winner: state.winner,\n      draw: state.draw,\n      captured: [9 - countOnBoard(state, 1), 9 - countOnBoard(state, 0)],\n      key_spaces: [KEY_SPACE[0], KEY_SPACE[1]],\n      moves: state.moves\n    };\n  }\n};\n\n{\n  const originalView = game.viewFor;\n  game.viewFor = function(state, viewer, ctx) {\n    const view = originalView.call(this, state, viewer, ctx);\n    return {...view, options: state.winner === null && !state.draw ? legalMoves(state, state.to_move) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Duell server code (v2 Game API) — Duell, Geoffrey Hayes's\n// 1975 dice game (published in the UK by Denys Fisher as\n// \"Conquest\", in Germany as \"Tactix\" and in the US by Lakeside\n// Industries as \"Duell\"), implemented from Wikipedia's\n// \"Duell (game)\" article, cross-checked against David Parlett's\n// near-verbatim quote of his Games & Puzzles #48 (May 1976)\n// review of the original game.\n//\n//   * Board: 9 files x 8 ranks. Squares are indexed 0-71 in\n//     reading order: square = rank * 9 + file, where rank 0 is\n//     seat 0's home rank (the bottom of the board, \"rank 1\")\n//     and rank 7 is seat 1's home rank (\"rank 8\"). Files run\n//     0-8 left to right from seat 0's side.\n//   * Pieces: each player has nine dice — eight ordinary dice\n//     and one key die — all placed on their home rank. Read by\n//     file, the top faces are 5, 1, 2, 6, key, 6, 2, 1, 5 (the\n//     sequence is a palindrome, so it reads identically from\n//     the far side). The key die sits on file 4, the centre of\n//     the home rank; that square is the player's \"key space\".\n//   * Dice orientation: every die is a standard die (opposite\n//     faces sum to 7) and all dice share one chirality, as\n//     Wikipedia's setup requires. A die's orientation is stored\n//     as (top, north); the east face follows from the fixed\n//     chirality (canonical die: top 1, north 2, east 3). At the\n//     start, per Wikipedia, the 3-face of each die faces its\n//     controlling player: seat 0 sits south of rank 0, so seat\n//     0's dice have north face 4 (south face 3); seat 1 sits\n//     north of rank 7, so seat 1's dice have north face 3.\n//   * The key die (Parlett's review, verbatim from the\n//     original rules): it is \"marked with a single spot on\n//     every face\" and so \"moves one square at a time\". Its\n//     stored orientation rolls like any die, but its move\n//     distance is always 1 and views always show its top as 1.\n//   * Move: the player moves exactly one of their dice. A die\n//     moves exactly as many squares as the number on its top\n//     face at the start of the move (key die: 1), rolling along\n//     its path so a new face comes uppermost with every square\n//     crossed. The path is a straight line, optionally with a\n//     single 90-degree turn at an intermediate square. A move\n//     may not pass over any die of either colour; it captures\n//     an opposing die by landing exactly on its square; it may\n//     not land on its own die. The move object is {from, to}\n//     for a straight move and {from, bend, to} for a turning\n//     move, where bend is the square at which the die turns.\n//   * Winning (checked immediately after the move): capturing\n//     the opponent's key die wins; moving your own key die\n//     onto the opponent's key space (the square the enemy key\n//     die started on) wins at once. (Parlett's suggestion that\n//     the landed key die must also survive a reply is his own\n//     house refinement, explicitly not in the original rules,\n//     and is not used here.)\n//   * Safety rules (documented platform additions; the sources\n//     are silent on both points): a player who begins a turn\n//     with no legal move at all loses, and if 300 moves have\n//     been played with no winner the game is a draw (checked\n//     last, so a winning 300th move still wins).\n//   * Settling: this game itself stakes no tokens; if there is\n//     a pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn\n//     game splits the pot between the humans.\n// The opening position is fixed, so newMatch needs no\n// randomness and never calls ctx.random(). applyMove and\n// viewFor never call ctx.random() either.\n\nconst FILES = 9;\nconst RANKS = 8;\nconst NSQ = 72;\nconst MOVE_CAP = 300;\nconst TOPS = [5, 1, 2, 6, 1, 6, 2, 1, 5]; // by file; index 4 is the key die\nconst KING_INDEX_IN_ROW = 4;\n// KEY_SPACE[seat] = the square that seat's key die must reach:\n// the centre square of the OPPONENT's home rank.\nconst KEY_SPACE = [7 * FILES + 4, 4];\n\nfunction rankOf(sq) { return Math.floor(sq / FILES); }\nfunction fileOf(sq) { return sq % FILES; }\nfunction seatOfIndex(i) { return i < 9 ? 0 : 1; }\n\n// ---- Die geometry -------------------------------------------------\n// A die orientation is (top, north); east is fixed by chirality.\n// EAST_OF maps \"top,north\" to the east face. It is built by\n// rolling the canonical die (top 1, north 2, east 3) in every\n// direction until the rotation group closes (24 orientations).\n// Rolls of a (top, north, east) triple one square:\n//   north: (7 - north, top, east)\n//   south: (north, 7 - top, east)\n//   east:  (7 - east, north, top)\n//   west:  (east, north, 7 - top)\nconst EAST_OF = (() => {\n  const table = {};\n  const seen = {};\n  const queue = [[1, 2, 3]];\n  seen[\"1,2,3\"] = true;\n  while (queue.length) {\n    const cur = queue.shift();\n    const t = cur[0], n = cur[1], e = cur[2];\n    table[t + \",\" + n] = e;\n    const nexts = [\n      [7 - n, t, e],\n      [n, 7 - t, e],\n      [7 - e, n, t],\n      [e, n, 7 - t]\n    ];\n    for (const nx of nexts) {\n      const key = nx[0] + \",\" + nx[1] + \",\" + nx[2];\n      if (!seen[key]) { seen[key] = true; queue.push(nx); }\n    }\n  }\n  return table;\n})();\n// Roll a (top, north) orientation one square in direction\n// (dx, dy) and return the new [top, north].\nfunction rollOnce(top, north, dx, dy) {\n  if (dy === 1) return [7 - north, top];\n  if (dy === -1) return [north, 7 - top];\n  const east = EAST_OF[top + \",\" + north];\n  if (dx === 1) return [7 - east, north];\n  return [east, north];\n}\n// Roll along a whole path of unit steps; steps is an array of\n// [dx, dy]. Returns the final [top, north].\nfunction rollPath(top, north, steps) {\n  let t = top, n = north;\n  for (const s of steps) {\n    const r = rollOnce(t, n, s[0], s[1]);\n    t = r[0]; n = r[1];\n  }\n  return [t, n];\n}\n\nconst DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]]; // north, east, south, west\nfunction onBoard(f, r) { return f >= 0 && f < FILES && r >= 0 && r < RANKS; }\n\n// Occupancy lookup: occ[sq] = piece index or -1.\nfunction occupancy(state) {\n  const occ = new Array(NSQ).fill(-1);\n  for (let i = 0; i < state.pieces.length; i++) {\n    if (state.pieces[i].sq >= 0) occ[state.pieces[i].sq] = i;\n  }\n  return occ;\n}\n// The squares a path visits. For a straight move: the squares\n// strictly between from and to, then to. For a bend move: the\n// squares from one step after `from` through `bend`, then the\n// squares strictly between bend and to, then to. Returns null\n// when the geometry is not a straight line or a single\n// right-angled turn with both legs at least one square.\nfunction pathSquares(from, bend, to) {\n  const ff = fileOf(from), fr = rankOf(from);\n  const tf = fileOf(to), tr = rankOf(to);\n  const squares = [];\n  if (bend === null || bend === undefined) {\n    if (ff !== tf && fr !== tr) return null;\n    const df = Math.sign(tf - ff), dr = Math.sign(tr - fr);\n    let f = ff, r = fr;\n    while (f !== tf || r !== tr) {\n      f += df; r += dr;\n      squares.push(r * FILES + f);\n    }\n    return squares;\n  }\n  const bf = fileOf(bend), br = rankOf(bend);\n  if (bend === from || bend === to) return null;\n  // First leg: from -> bend must be a straight orthogonal run.\n  if (bf !== ff && br !== fr) return null;\n  // Second leg: bend -> to must be a straight orthogonal run,\n  // perpendicular to the first leg.\n  if (bf !== tf && br !== tr) return null;\n  const firstHorizontal = br === fr;\n  const secondHorizontal = tr === br;\n  if (firstHorizontal === secondHorizontal) return null;\n  let f = ff, r = fr;\n  const df1 = Math.sign(bf - ff), dr1 = Math.sign(br - fr);\n  while (f !== bf || r !== br) {\n    f += df1; r += dr1;\n    squares.push(r * FILES + f);\n  }\n  const df2 = Math.sign(tf - bf), dr2 = Math.sign(tr - br);\n  while (f !== tf || r !== tr) {\n    f += df2; r += dr2;\n    squares.push(r * FILES + f);\n  }\n  return squares;\n}\n// The unit steps [dx, dy] along a validated path.\nfunction pathSteps(from, bend, to) {\n  const squares = pathSquares(from, bend, to);\n  if (!squares) return null;\n  const steps = [];\n  let prev = from;\n  for (const sq of squares) {\n    steps.push([fileOf(sq) - fileOf(prev), rankOf(sq) - rankOf(prev)]);\n    prev = sq;\n  }\n  return steps;\n}\nfunction moveDistance(piece) { return piece.king ? 1 : piece.top; }\n\n// Every legal move for `seat` in this state, in a fixed order:\n// by piece index, straight moves (north, east, south, west),\n// then turning moves (first direction, bend distance, second\n// direction). A move is legal when every intermediate square\n// is empty and the final square is empty or holds an enemy die.\nfunction legalMoves(state, seat) {\n  const occ = occupancy(state);\n  const moves = [];\n  for (let i = 0; i < state.pieces.length; i++) {\n    const piece = state.pieces[i];\n    if (piece.sq < 0 || seatOfIndex(i) !== seat) continue;\n    const dist = moveDistance(piece);\n    const ff = fileOf(piece.sq), fr = rankOf(piece.sq);\n    const tryLand = function (to, bend) {\n      const target = occ[to];\n      if (target >= 0 && seatOfIndex(target) === seat) return;\n      if (bend === null) moves.push({ from: piece.sq, to: to });\n      else moves.push({ from: piece.sq, bend: bend, to: to });\n    };\n    // Straight moves.\n    for (const d of DIRS) {\n      let ok = true;\n      for (let s = 1; s < dist; s++) {\n        const f = ff + d[0] * s, r = fr + d[1] * s;\n        if (!onBoard(f, r) || occ[r * FILES + f] >= 0) { ok = false; break; }\n      }\n      if (!ok) continue;\n      const tf = ff + d[0] * dist, tr = fr + d[1] * dist;\n      if (onBoard(tf, tr)) tryLand(tr * FILES + tf, null);\n    }\n    // Turning moves: first leg of k squares (1..dist-1) in one\n    // direction, then the remaining dist-k squares at a right\n    // angle. The bend square itself must be empty (the die\n    // passes over it).\n    for (const d1 of DIRS) {\n      for (let k = 1; k < dist; k++) {\n        const bf = ff + d1[0] * k, br = fr + d1[1] * k;\n        if (!onBoard(bf, br)) break;\n        // Squares before the bend must be clear too.\n        let clear = true;\n        for (let s = 1; s < k; s++) {\n          if (occ[(fr + d1[1] * s) * FILES + (ff + d1[0] * s)] >= 0) { clear = false; break; }\n        }\n        if (!clear) break;\n        if (occ[br * FILES + bf] >= 0) break;\n        for (const d2 of DIRS) {\n          if (d2[0] * d1[0] + d2[1] * d1[1] !== 0) continue;\n          const rest = dist - k;\n          let ok = true;\n          for (let s = 1; s < rest; s++) {\n            const f = bf + d2[0] * s, r = br + d2[1] * s;\n            if (!onBoard(f, r) || occ[r * FILES + f] >= 0) { ok = false; break; }\n          }\n          if (!ok) continue;\n          const tf = bf + d2[0] * rest, tr = br + d2[1] * rest;\n          if (onBoard(tf, tr)) tryLand(tr * FILES + tf, br * FILES + bf);\n        }\n      }\n    }\n  }\n  return moves;\n}\nfunction countOnBoard(state, seat) {\n  let n = 0;\n  for (let i = 0; i < state.pieces.length; i++) {\n    if (state.pieces[i].sq >= 0 && seatOfIndex(i) === seat) n++;\n  }\n  return n;\n}\n// Early-exit existence check used for the no-legal-move rule\n// (legalMoves itself is only called where the full list is\n// needed, e.g. by the generators).\nfunction hasAnyMove(state, seat) {\n  const occ = occupancy(state);\n  for (let i = 0; i < state.pieces.length; i++) {\n    const piece = state.pieces[i];\n    if (piece.sq < 0 || seatOfIndex(i) !== seat) continue;\n    const dist = moveDistance(piece);\n    const ff = fileOf(piece.sq), fr = rankOf(piece.sq);\n    for (const d of DIRS) {\n      let blocked = false;\n      for (let s = 1; s < dist; s++) {\n        const f = ff + d[0] * s, r = fr + d[1] * s;\n        if (!onBoard(f, r) || occ[r * FILES + f] >= 0) { blocked = true; break; }\n      }\n      if (blocked) continue;\n      const tf = ff + d[0] * dist, tr = fr + d[1] * dist;\n      if (!onBoard(tf, tr)) continue;\n      const target = occ[tr * FILES + tf];\n      if (target < 0 || seatOfIndex(target) !== seat) return true;\n    }\n    for (const d1 of DIRS) {\n      for (let k = 1; k < dist; k++) {\n        const bf = ff + d1[0] * k, br = fr + d1[1] * k;\n        if (!onBoard(bf, br) || occ[br * FILES + bf] >= 0) break;\n        let clear = true;\n        for (let s = 1; s < k; s++) {\n          if (occ[(fr + d1[1] * s) * FILES + (ff + d1[0] * s)] >= 0) { clear = false; break; }\n        }\n        if (!clear) break;\n        for (const d2 of DIRS) {\n          if (d2[0] * d1[0] + d2[1] * d1[1] !== 0) continue;\n          const rest = dist - k;\n          let ok = true;\n          for (let s = 1; s < rest; s++) {\n            const f = bf + d2[0] * s, r = br + d2[1] * s;\n            if (!onBoard(f, r) || occ[r * FILES + f] >= 0) { ok = false; break; }\n          }\n          if (!ok) continue;\n          const tf = bf + d2[0] * rest, tr = br + d2[1] * rest;\n          if (!onBoard(tf, tr)) continue;\n          const target = occ[tr * FILES + tf];\n          if (target < 0 || seatOfIndex(target) !== seat) return true;\n        }\n      }\n    }\n  }\n  return false;\n}\n// Can the die with index `idx` legally land on `target` in\n// this state? Used by the computer player's threat checks —\n// far cheaper than enumerating the opponent's whole move\n// list. The two possible bend squares are the corners of the\n// rectangle spanned by the die and the target. `occ` is the\n// state's occupancy array (see occupancy()).\nfunction canReach(state, occ, idx, target) {\n  const piece = state.pieces[idx];\n  if (piece.sq < 0 || piece.sq === target) return false;\n  const occupant = occ[target];\n  if (occupant >= 0 && seatOfIndex(occupant) === seatOfIndex(idx)) return false;\n  const dist = moveDistance(piece);\n  const ff = fileOf(piece.sq), fr = rankOf(piece.sq);\n  const tf = fileOf(target), tr = rankOf(target);\n  function runClear(f0, r0, f1, r1) {\n    // Squares strictly between two collinear squares.\n    const df = Math.sign(f1 - f0), dr = Math.sign(r1 - r0);\n    let f = f0 + df, r = r0 + dr;\n    while (f !== f1 || r !== r1) {\n      if (occ[r * FILES + f] >= 0) return false;\n      f += df; r += dr;\n    }\n    return true;\n  }\n  // Straight.\n  if ((ff === tf || fr === tr) && Math.abs(tf - ff) + Math.abs(tr - fr) === dist) {\n    if (runClear(ff, fr, tf, tr)) return true;\n  }\n  // Turning: bend at (tf, fr) or (ff, tr).\n  const corners = [[tf, fr], [ff, tr]];\n  for (const c of corners) {\n    const bf = c[0], br = c[1];\n    if ((bf === ff && br === fr) || (bf === tf && br === tr)) continue;\n    const leg1 = Math.abs(bf - ff) + Math.abs(br - fr);\n    const leg2 = Math.abs(tf - bf) + Math.abs(tr - br);\n    if (leg1 + leg2 !== dist || leg1 === 0 || leg2 === 0) continue;\n    // The bend square is passed over, so it must be empty,\n    // and so must every other intermediate square.\n    if (occ[br * FILES + bf] >= 0) continue;\n    if (!runClear(ff, fr, bf, br)) continue;\n    if (!runClear(bf, br, tf, tr)) continue;\n    return true;\n  }\n  return false;\n}\nfunction canAnyReach(state, occ, seat, target) {\n  for (let i = 0; i < state.pieces.length; i++) {\n    if (state.pieces[i].sq >= 0 && seatOfIndex(i) === seat && canReach(state, occ, i, target)) return true;\n  }\n  return false;\n}\nfunction kingIndex(seat) { return seat * 9 + KING_INDEX_IN_ROW; }\n\nfunction cloneState(state) {\n  return {\n    pieces: state.pieces.map(function (p) {\n      return { sq: p.sq, top: p.top, north: p.north, king: p.king };\n    }),\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\n// Apply a move (assumed legal) to a fresh copy of the state and\n// resolve the game end, in this order: key die captured wins;\n// key die reaching the enemy key space wins; the opponent\n// having no legal move loses; the 300-move cap draws (checked\n// last, so a winning 300th move still wins).\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  const occ = occupancy(next);\n  const idx = occ[move.from];\n  const piece = next.pieces[idx];\n  const bend = move.bend === undefined ? null : move.bend;\n  const steps = pathSteps(move.from, bend, move.to);\n  const rolled = rollPath(piece.top, piece.north, steps);\n  const targetIdx = occ[move.to];\n  const capturedKing = targetIdx >= 0 && next.pieces[targetIdx].king;\n  if (targetIdx >= 0) next.pieces[targetIdx].sq = -1;\n  piece.sq = move.to;\n  piece.top = rolled[0];\n  piece.north = rolled[1];\n  next.moves += 1;\n  next.to_move = 1 - seat;\n  if (capturedKing) { next.winner = seat; return next; }\n  if (piece.king && move.to === KEY_SPACE[seat]) { next.winner = seat; return next; }\n  if (!hasAnyMove(next, 1 - seat)) { next.winner = seat; return next; }\n  if (next.moves >= MOVE_CAP) { next.draw = true; return next; }\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\nfunction isSquare(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value < NSQ;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const pieces = [];\n    for (let seat = 0; seat < 2; seat++) {\n      for (let f = 0; f < 9; f++) {\n        pieces.push({\n          sq: seat * 7 * FILES + f,\n          top: TOPS[f],\n          // The 3-face points at the controlling player: seat 0\n          // sits to the south (so its north face is 4), seat 1\n          // to the north (so its north face is 3).\n          north: seat === 0 ? 4 : 3,\n          king: f === KING_INDEX_IN_ROW\n        });\n      }\n    }\n    const state = { pieces: pieces, to_move: 0, winner: null, draw: false, moves: 0 };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a move\");\n    }\n    const keys = Object.keys(move);\n    for (const k of keys) {\n      if (k !== \"from\" && k !== \"to\" && k !== \"bend\") throw new InvalidMove(\"send a move\");\n    }\n    if (!keys.includes(\"from\") || !keys.includes(\"to\")) {\n      throw new InvalidMove(\"send a move\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (!isSquare(move.from) || !isSquare(move.to) || (move.bend !== undefined && !isSquare(move.bend))) {\n      throw new InvalidMove(\"that square is not on the board\");\n    }\n    const occ = occupancy(state);\n    const idx = occ[move.from];\n    if (idx < 0) {\n      throw new InvalidMove(\"there is no die on that square\");\n    }\n    if (seatOfIndex(idx) !== seat) {\n      throw new InvalidMove(\"that die is not yours\");\n    }\n    const piece = state.pieces[idx];\n    const bend = move.bend === undefined ? null : move.bend;\n    const squares = pathSquares(move.from, bend, move.to);\n    if (!squares) {\n      throw new InvalidMove(\"moves are straight or turn once at a right angle\");\n    }\n    const dist = moveDistance(piece);\n    if (squares.length !== dist) {\n      throw new InvalidMove(\"the die must move exactly \" + dist + \" squares\");\n    }\n    const target = occ[move.to];\n    if (target >= 0 && seatOfIndex(target) === seat) {\n      throw new InvalidMove(\"that square holds your own die\");\n    }\n    for (let i = 0; i < squares.length - 1; i++) {\n      if (occ[squares[i]] >= 0) {\n        throw new InvalidMove(\"the path is blocked by another die\");\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    next.last_move = {from: move.from, to: move.to, captured: target >= 0};\n    if (move.bend !== undefined) next.last_move.bend = move.bend;\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    const enemy = 1 - seat;\n    // One-ply heuristic:\n    //   * winning at once (key capture, key die home, or\n    //     leaving the opponent without a move) is best;\n    //   * a move after which the opponent can capture our key\n    //     die or land their key die on our key space loses on\n    //     the spot and is avoided whenever anything else\n    //     exists;\n    //   * captures score; the key die is shepherded toward the\n    //     enemy key space; dice advance toward the far rank;\n    //     a high resulting top face is strong (per the\n    //     contemporary review: \"in an open game sixes are\n    //     strongest\"), and leaving the moved die where it can\n    //     simply be taken is penalised.\n    // Near-ties are broken with ctx.random (seeded, so the call\n    // stays deterministic for a given seed).\n    let bestScore = -Infinity;\n    const scored = [];\n    const occBefore = occupancy(state);\n    for (const m of legal) {\n      const next = applyUnchecked(state, seat, m);\n      let score;\n      if (next.winner === seat) {\n        score = 1000000;\n      } else {\n        const movedIdx = occBefore[m.from];\n        const moved = next.pieces[movedIdx];\n        score = 0;\n        if (occBefore[m.to] >= 0) score += 150; // a capture\n        // Does the opponent win at once in reply? A reply wins\n        // by capturing our key die or by landing the enemy key\n        // die on its key space; both are checked directly with\n        // canReach, so no deep search is needed. (A reply that\n        // also left us without any move would win too, but that\n        // needs a total blockade and is not worth the search.)\n        const myKingAfter = next.pieces[kingIndex(seat)].sq;\n        const occNext = occupancy(next);\n        const doomed = myKingAfter >= 0 && canAnyReach(next, occNext, enemy, myKingAfter)\n          || canReach(next, occNext, kingIndex(enemy), KEY_SPACE[enemy]);\n        if (doomed) score -= 900000;\n        if (moved.king) {\n          const tf = fileOf(KEY_SPACE[seat]), tr = rankOf(KEY_SPACE[seat]);\n          const d = Math.abs(fileOf(m.to) - tf) + Math.abs(rankOf(m.to) - tr);\n          score += 60 - 12 * d;\n        } else {\n          const advance = seat === 0 ? rankOf(m.to) - rankOf(m.from) : rankOf(m.from) - rankOf(m.to);\n          score += 6 * advance;\n          score += 3 * moved.top;\n          // Penalise hanging the moved die for nothing.\n          if (occBefore[m.to] < 0 && canAnyReach(next, occNext, enemy, m.to)) score -= 45;\n        }\n      }\n      scored.push({ move: m, score: score });\n      if (score > bestScore) bestScore = score;\n    }\n    const nearBest = scored.filter(function (s) { return s.score >= bestScore - 6; });\n    return nearBest[Math.floor(ctx.random() * nearBest.length)].move;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    const occ = occupancy(state);\n    // Play-first weighting: a purely uniform walk wanders for\n    // hundreds of moves, so a winning move is always taken,\n    // captures are strongly preferred, and moves that take the\n    // key die closer to the enemy key space are favoured. This\n    // keeps the platform's random walks brisk without changing\n    // the rules.\n    const wins = [];\n    const captures = [];\n    const keySteps = [];\n    for (const m of legal) {\n      const idx = occ[m.from];\n      const piece = state.pieces[idx];\n      const target = occ[m.to];\n      if ((target >= 0 && state.pieces[target].king) || (piece.king && m.to === KEY_SPACE[seat])) {\n        wins.push(m); continue;\n      }\n      if (target >= 0) { captures.push(m); continue; }\n      if (piece.king) {\n        const tf = fileOf(KEY_SPACE[seat]), tr = rankOf(KEY_SPACE[seat]);\n        const before = Math.abs(fileOf(m.from) - tf) + Math.abs(rankOf(m.from) - tr);\n        const after = Math.abs(fileOf(m.to) - tf) + Math.abs(rankOf(m.to) - tr);\n        if (after < before) keySteps.push(m);\n      }\n    }\n    if (wins.length > 0) {\n      return wins[Math.floor(ctx.random() * wins.length)];\n    }\n    if (captures.length > 0 && ctx.random() < 0.8) {\n      return captures[Math.floor(ctx.random() * captures.length)];\n    }\n    if (keySteps.length > 0 && ctx.random() < 0.6) {\n      return keySteps[Math.floor(ctx.random() * keySteps.length)];\n    }\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n\n  viewFor(state, playerId, ctx) {\n    // The whole board is public: every viewer, including a\n    // spectator, sees the same position. The key die shows a\n    // single spot on every face, so its top is always shown as\n    // 1 whatever its stored orientation. `captured[s]` is how\n    // many enemy dice seat s has taken; `key_spaces[s]` is the\n    // square seat s's key die must reach to win.\n    const pieces = [];\n    for (let i = 0; i < state.pieces.length; i++) {\n      const p = state.pieces[i];\n      if (p.sq < 0) continue;\n      pieces.push({\n        sq: p.sq,\n        top: p.king ? 1 : p.top,\n        north: p.north,\n        king: p.king,\n        seat: seatOfIndex(i)\n      });\n    }\n    return {\n      pieces: pieces,\n      to_move: state.to_move,\n      winner: state.winner,\n      draw: state.draw,\n      captured: [9 - countOnBoard(state, 1), 9 - countOnBoard(state, 0)],\n      key_spaces: [KEY_SPACE[0], KEY_SPACE[1]],\n      moves: state.moves,\n      ...(state.last_move ? {last_move: state.last_move} : {})\n    };\n  }\n};\n\n{\n  const originalView = game.viewFor;\n  game.viewFor = function(state, viewer, ctx) {\n    const view = originalView.call(this, state, viewer, ctx);\n    return {...view, options: state.winner === null && !state.draw ? legalMoves(state, state.to_move) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "es": {
       "display_name": "Duell",
       "short_description": "Duell, la variante de ajedrez de Geoffrey Hayes de 1975 que se juega con dados que ruedan sobre un tablero de 9x8 (también publicada como Conquest y Tactix). Cada dado se mueve exactamente el número de su cara superior, rodando al avanzar; captura el dado llave enemigo — o lleva tu propio dado llave hasta el espacio llave enemigo — para ganar.",
       "game_logic_rules": "Duell es una variante de ajedrez para dos jugadores de Geoffrey Hayes, que se juega con dados sobre un tablero de 9x8. Fue publicada en el Reino Unido por Denys Fisher (1975) como Conquest, en Alemania como Tactix y en Estados Unidos por Lakeside Industries como Duell. Esta descripción sigue el artículo de Wikipedia «Duell (game)», contrastado con la cita casi literal que David Parlett hace de su reseña en Games & Puzzles (número 48, mayo de 1976) del juego original.\n\nPreparación: cada jugador tiene nueve dados — ocho dados ordinarios y un dado llave — colocados en su fila inicial, la más cercana a él. Leyendo a lo largo de la fila, las caras superiores son cinco, uno, dos, seis, el dado llave, seis, dos, uno, cinco (la secuencia se lee igual desde el otro lado). Cada dado es un dado estándar (las caras opuestas suman siete) y se coloca con su cara del tres mirando a su dueño. El dado llave es un dado especial marcado con un solo punto en cada cara. La casilla central de cada fila inicial — la casilla donde empieza el dado llave — es el espacio llave de ese jugador. El Sur (el primer jugador) se sienta en la fila 1; el Norte, en la fila 8.\n\nMovimientos: en tu turno mueves exactamente uno de tus dados. Un dado se mueve exactamente tantas casillas como el número de su cara superior al comienzo del movimiento; el dado llave, que muestra un solo punto en cada cara, siempre se mueve exactamente una casilla. El dado rueda de casilla en casilla a lo largo de su camino, de modo que una cara nueva queda arriba con cada casilla cruzada, y el número que muestra al final decide su siguiente movimiento. Un movimiento sigue una línea recta, pero puede hacer un único giro de 90 grados en cualquier punto. Un movimiento no puede pasar por encima de ningún dado de ninguno de los dos colores. Captura un dado contrario aterrizando exactamente en su casilla; el dado capturado se retira. Un dado no puede aterrizar en una casilla ocupada por uno de su propio bando.\n\nCómo ganar: ganas de inmediato capturando el dado llave del oponente, o moviendo tu propio dado llave hasta el espacio llave del oponente (la casilla central de la fila inicial contraria). Un refinamiento casero posterior, sugerido por Parlett pero que no forma parte de las reglas originales, exigiría además que el dado llave recién llegado sobreviviera una respuesta; aquí no se utiliza.\n\nEsta implementación añade dos reglas de seguridad, en puntos que las fuentes dejan abiertos: un jugador que comienza un turno sin ningún movimiento legal pierde la partida, y si se juegan 300 movimientos sin ganador, la partida es un empate (un movimiento número 300 que gana sigue ganando).",
-      "game_ui_rules": "Eres el jugador del Sur si tus dados son azules, y el del Norte si son rojos. La fila inicial del Sur está en la parte inferior del tablero y la del Norte en la superior. Las dos casillas doradas en los centros de las filas iniciales son los espacios llave. Cada dado muestra su cara superior con puntos; el dado llave lleva una corona dorada y siempre muestra un solo punto.\n\nEl Sur mueve primero. En tu turno, toca uno de tus dados para seleccionarlo y luego toca una casilla resaltada para rodarlo hasta allí. Un dado se mueve exactamente el número de su cara superior, en línea recta o girando una vez en ángulo recto, y los puntos que muestra cambian mientras rueda. Si a un destino se puede llegar girando en cualquiera de dos esquinas, el cliente te pide que toques la casilla de la esquina donde el dado debe girar. Capturas aterrizando exactamente sobre un dado enemigo; los rótulos muestran cuántos dados ha capturado cada jugador.\n\nGana capturando el dado llave enemigo (el coronado), o rodando tu propio dado llave hasta el espacio llave dorado en el centro de la fila inicial lejana. El contador sobre el tablero muestra las jugadas realizadas; a los 300 movimientos sin ganador la partida es un empate.",
+      "game_ui_rules": "Sur juega con azul y mueve primero. Norte juega con rojo. El punto junto al nombre señala el turno. Cada dado rey coronado empieza en una casilla dorada. En tu turno, toca un dado resaltado y después un destino resaltado. Su número muestra la cara superior al terminar el giro. Las casillas naranjas permiten capturar. Si aparece una flecha de giro, toca la casilla y elige uno de los dos giros resaltados. El número en cada giro muestra la cara superior final por esa ruta. Toca de nuevo el dado seleccionado o usa Borrar selección para empezar de nuevo. La última jugada aparece debajo del tablero. Ganas si capturas el dado rey rival, llegas a su casilla dorada con tu rey o dejas al rival sin jugadas legales. La partida acaba en tablas tras 300 jugadas sin ganador.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Each side has nine dice on its home row: eight ordinary dice showing five, one, two, six, six, two, one and five, and in the middle a key die marked with a single spot on every face, so it always moves exactly one square. South, in blue, moves first.": "Cada bando tiene nueve dados en su fila inicial: ocho dados ordinarios que muestran cinco, uno, dos, seis, seis, dos, uno y cinco, y en el centro un dado llave marcado con un solo punto en cada cara, así que siempre se mueve exactamente una casilla. El Sur, en azul, mueve primero.",
@@ -7519,14 +7685,31 @@
         "server_the_die_must_move_exactly_count_squares": "el dado debe moverse exactamente {count} casillas",
         "server_the_path_is_blocked_by_another_die": "el camino está bloqueado por otro dado",
         "board_cell": "Casilla {cell}",
-        "board_cancel": "Borrar selección"
+        "board_cancel": "Borrar selección",
+        "ended": "La partida terminó.",
+        "key_captured": "Se capturó el dado rey rival.",
+        "key_arrived": "El dado rey llegó a la casilla dorada rival.",
+        "blocked": "El rival no tiene jugadas legales.",
+        "move_limit": "Se alcanzó el límite de 300 jugadas.",
+        "choose_die": "Toca un dado resaltado.",
+        "choose_landing": "Toca una casilla. Su número es la cara final.",
+        "route_choice": "Toca un giro para elegir la ruta.",
+        "objective": "Captura el rey o llega a la casilla dorada rival.",
+        "last_roll": "{from} → {to} · Cara superior {top}",
+        "last_capture": "{from} → {to} · Captura · Cara {top}",
+        "landing_face": "{square}, termina con {top}",
+        "capture_face": "Captura en {square}, termina con {top}",
+        "landing_routes": "{square}, elige entre dos rutas",
+        "capture_routes": "Captura en {square}, elige entre dos rutas",
+        "bend_face": "Gira en {square}, termina con {top}",
+        "replay": "Repetición"
       }
     },
     "fr": {
       "display_name": "Duell",
       "short_description": "Duell, la variante d'échecs de Geoffrey Hayes (1975) qui se joue avec des dés roulants sur un plateau de 9x8 (aussi publiée sous les noms Conquest et Tactix). Chaque dé se déplace exactement du nombre indiqué sur sa face supérieure, en roulant au fur et à mesure ; capturez le dé clé adverse — ou conduisez votre propre dé clé jusqu'à la case clé adverse — pour gagner.",
       "game_logic_rules": "Duell est une variante d'échecs à deux joueurs de Geoffrey Hayes, qui se joue avec des dés sur un plateau de 9x8. Elle a été publiée au Royaume-Uni par Denys Fisher (1975) sous le nom Conquest, en Allemagne sous le nom Tactix et aux États-Unis par Lakeside Industries sous le nom Duell. Cette description suit l'article de Wikipédia « Duell (game) », recoupé avec la citation presque mot pour mot, par David Parlett, de sa critique du jeu original parue dans Games & Puzzles (numéro 48, mai 1976).\n\nMise en place : chaque joueur dispose de neuf dés — huit dés ordinaires et un dé clé — placés sur sa rangée de départ, la plus proche de lui. En lisant le long de la rangée, les faces supérieures sont cinq, un, deux, six, le dé clé, six, deux, un, cinq (la séquence se lit de la même façon depuis l'autre côté). Chaque dé est un dé standard (les faces opposées totalisent sept) et est posé avec sa face « trois » tournée vers son propriétaire. Le dé clé est un dé spécial marqué d'un seul point sur chaque face. La case centrale de chaque rangée de départ — la case où commence le dé clé — est la case clé de ce joueur. Le Sud (le premier joueur) siège sur la rangée 1 ; le Nord sur la rangée 8.\n\nDéplacements : à votre tour, vous déplacez exactement un de vos dés. Un dé se déplace exactement du nombre de cases indiqué sur sa face supérieure au début du déplacement ; le dé clé, qui montre un seul point sur chaque face, se déplace toujours d'exactement une case. Le dé roule de case en case le long de son trajet, de sorte qu'une nouvelle face se retrouve sur le dessus à chaque case franchie, et le nombre qu'il montre à la fin décide de son prochain déplacement. Un déplacement suit une ligne droite, mais peut effectuer un seul virage à 90 degrés à tout moment. Un déplacement ne peut pas passer par-dessus un dé, de quelque couleur que ce soit. Il capture un dé adverse en atterrissant exactement sur sa case ; le dé capturé est retiré. Un dé ne peut pas atterrir sur une case occupée par un dé de son propre camp.\n\nGain : vous gagnez immédiatement en capturant le dé clé de l'adversaire, ou en conduisant votre propre dé clé jusqu'à la case clé de l'adversaire (la case centrale de la rangée de départ adverse). Un raffinement maison ultérieur, suggéré par Parlett mais ne faisant pas partie des règles d'origine, exigerait en outre que le dé clé fraîchement arrivé survive à une réplique ; il n'est pas utilisé ici.\n\nCette mise en œuvre ajoute deux règles de sécurité, sur des points que les sources laissent ouverts : un joueur qui commence un tour sans aucun coup légal perd la partie, et si 300 coups sont joués sans vainqueur, la partie est nulle (un 300e coup gagnant reste gagnant).",
-      "game_ui_rules": "Vous êtes le joueur du Sud si vos dés sont bleus, et celui du Nord s'ils sont rouges. La rangée de départ du Sud se trouve en bas du plateau et celle du Nord en haut. Les deux cases dorées au centre des rangées de départ sont les cases clés. Chaque dé montre sa face supérieure en points ; le dé clé porte une couronne dorée et montre toujours un seul point.\n\nLe Sud joue en premier. À votre tour, touchez un de vos dés pour le sélectionner, puis touchez une case en surbrillance pour l'y faire rouler. Un dé se déplace exactement du nombre de sa face supérieure, en ligne droite ou en tournant une fois à angle droit, et les points qu'il montre changent pendant qu'il roule. Si une destination peut être atteinte en tournant à l'un ou l'autre de deux coins, le client vous demande de toucher la case du coin où le dé doit tourner. Vous capturez en atterrissant exactement sur un dé ennemi ; les bandeaux indiquent combien de dés chaque joueur a capturés.\n\nGagnez en capturant le dé clé ennemi (celui qui est couronné), ou en faisant rouler votre propre dé clé jusqu'à la case clé dorée au centre de la rangée de départ éloignée. Le compteur au-dessus du plateau indique les coups joués ; à 300 coups sans vainqueur, la partie est nulle.",
+      "game_ui_rules": "Le Sud joue en bleu et commence. Le Nord joue en rouge. Le point près du nom indique à qui de jouer. Chaque dé roi couronné commence sur une case dorée. À votre tour, touchez un dé en surbrillance puis une destination en surbrillance. Son chiffre indique la face du dessus après le déplacement. Les cases orange permettent une prise. Si une flèche apparaît, touchez la case puis choisissez l’un des deux virages indiqués. Le chiffre au virage indique la face finale pour ce chemin. Retouchez le dé choisi ou utilisez Effacer la sélection pour recommencer. Le dernier coup figure sous le plateau. Vous gagnez en prenant le dé roi adverse, en atteignant sa case dorée avec votre roi ou en bloquant tous ses coups. Au bout de 300 coups sans vainqueur, la partie est nulle.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Each side has nine dice on its home row: eight ordinary dice showing five, one, two, six, six, two, one and five, and in the middle a key die marked with a single spot on every face, so it always moves exactly one square. South, in blue, moves first.": "Chaque camp dispose de neuf dés sur sa rangée de départ : huit dés ordinaires montrant cinq, un, deux, six, six, deux, un et cinq, et au centre un dé clé marqué d'un seul point sur chaque face, qui se déplace donc toujours d'exactement une case. Le Sud, en bleu, joue en premier.",
@@ -7568,14 +7751,31 @@
         "server_the_die_must_move_exactly_count_squares": "le dé doit se déplacer d'exactement {count} cases",
         "server_the_path_is_blocked_by_another_die": "le chemin est bloqué par un autre dé",
         "board_cell": "Case {cell}",
-        "board_cancel": "Effacer la sélection"
+        "board_cancel": "Effacer la sélection",
+        "ended": "La partie est terminée.",
+        "key_captured": "Le dé roi adverse a été pris.",
+        "key_arrived": "Le dé roi a atteint la case dorée adverse.",
+        "blocked": "L’adversaire ne peut plus jouer.",
+        "move_limit": "La limite de 300 coups a été atteinte.",
+        "choose_die": "Touchez un dé en surbrillance.",
+        "choose_landing": "Touchez une case. Son chiffre indique la face finale.",
+        "route_choice": "Touchez un virage pour choisir le chemin.",
+        "objective": "Prenez le roi ou atteignez la case dorée adverse.",
+        "last_roll": "{from} → {to} · Face du dessus {top}",
+        "last_capture": "{from} → {to} · Prise · Face {top}",
+        "landing_face": "{square}, termine sur {top}",
+        "capture_face": "Prise en {square}, termine sur {top}",
+        "landing_routes": "{square}, choisissez entre deux chemins",
+        "capture_routes": "Prise en {square}, choisissez entre deux chemins",
+        "bend_face": "Tournez en {square}, termine sur {top}",
+        "replay": "Replay"
       }
     },
     "de": {
       "display_name": "Duell",
       "short_description": "Duell, Geoffrey Hayes' Schachvariante von 1975, gespielt mit rollenden Würfeln auf einem 9x8-Brett (auch als Conquest und Tactix veröffentlicht). Jeder Würfel zieht genau so viele Felder, wie seine obere Seite zeigt, und kippt dabei weiter; schlage den gegnerischen Schlüsselwürfel — oder bringe deinen eigenen Schlüsselwürfel auf das gegnerische Schlüsselfeld —, um zu gewinnen.",
       "game_logic_rules": "Duell ist eine Schachvariante für zwei Spieler von Geoffrey Hayes, die mit Würfeln auf einem 9x8-Brett gespielt wird. Sie erschien im Vereinigten Königreich bei Denys Fisher (1975) als Conquest, in Deutschland als Tactix und in den USA bei Lakeside Industries als Duell. Diese Darstellung folgt dem Wikipedia-Artikel „Duell (game)“, abgeglichen mit David Parletts fast wörtlichem Zitat seiner Besprechung des Originalspiels in Games & Puzzles (Heft 48, Mai 1976).\n\nAufstellung: Jeder Spieler hat neun Würfel — acht gewöhnliche Würfel und einen Schlüsselwürfel — auf seiner Heimat­reihe, der ihm am nächsten gelegenen Reihe. Entlang der Reihe gelesen zeigen die Oberseiten fünf, eins, zwei, sechs, den Schlüsselwürfel, sechs, zwei, eins, fünf (die Folge liest sich von der anderen Seite gleich). Jeder Würfel ist ein Standardwürfel (gegenüberliegende Seiten summieren sich zu sieben) und wird so gesetzt, dass seine Drei-Seite zu seinem Besitzer zeigt. Der Schlüsselwürfel ist ein besonderer Würfel, der auf jeder Seite mit einem einzigen Punkt markiert ist. Das Mittelfeld jeder Heimatreihe — das Feld, auf dem der Schlüsselwürfel beginnt — ist das Schlüsselfeld dieses Spielers. Süd (der erste Spieler) sitzt an Reihe 1; Nord an Reihe 8.\n\nZüge: In deinem Zug bewegst du genau einen deiner Würfel. Ein Würfel bewegt sich genau so viele Felder, wie die Zahl auf seiner Oberseite zu Beginn des Zuges angibt; der Schlüsselwürfel, der auf jeder Seite einen einzigen Punkt zeigt, bewegt sich immer genau ein Feld. Der Würfel wird von Feld zu Feld entlang seines Weges gerollt, sodass mit jedem überquerten Feld eine neue Seite nach oben kommt, und die Zahl, die er am Ende zeigt, bestimmt seinen nächsten Zug. Ein Zug verläuft in gerader Linie, darf aber an beliebiger Stelle genau einmal im rechten Winkel abbiegen. Ein Zug darf über keinen Würfel beider Farben hinwegziehen. Er schlägt einen gegnerischen Würfel, indem er genau auf dessen Feld landet; der geschlagene Würfel wird entfernt. Ein Würfel darf nicht auf einem Feld landen, das von einem eigenen Würfel besetzt ist.\n\nGewinnen: Du gewinnst sofort, indem du den Schlüsselwürfel des Gegners schlägst oder deinen eigenen Schlüsselwürfel auf das Schlüsselfeld des Gegners ziehst (das Mittelfeld der gegnerischen Heimatreihe). Eine spätere Hausregel-Verfeinerung, von Parlett vorgeschlagen, aber kein Teil der Originalregeln, würde zusätzlich verlangen, dass der gelandete Schlüsselwürfel eine Antwort übersteht; sie wird hier nicht verwendet.\n\nDiese Umsetzung fügt zwei Sicherheitsregeln an Punkten hinzu, die die Quellen offenlassen: Ein Spieler, der einen Zug ohne jeden legalen Zug beginnt, verliert das Spiel, und wenn 300 Züge ohne Sieger gespielt werden, ist das Spiel unentschieden (ein gewinnender 300. Zug gewinnt weiterhin).",
-      "game_ui_rules": "Du bist der Süd-Spieler, wenn deine Würfel blau sind, und der Nord-Spieler, wenn sie rot sind. Die Heimatreihe des Südens liegt unten auf dem Brett, die des Nordens oben. Die beiden goldenen Felder in den Mitten der Heimatreihen sind die Schlüsselfelder. Jeder Würfel zeigt seine Oberseite als Punkte; der Schlüsselwürfel trägt eine goldene Krone und zeigt immer einen einzigen Punkt.\n\nSüd zieht zuerst. Tippe in deinem Zug auf einen deiner Würfel, um ihn auszuwählen, und dann auf ein markiertes Feld, um ihn dorthin zu rollen. Ein Würfel bewegt sich genau um die Zahl seiner Oberseite, in gerader Linie oder einmal im rechten Winkel abbiegend, und die Punkte, die er zeigt, ändern sich beim Rollen. Kann ein Ziel durch Abbiegen an einer von zwei Ecken erreicht werden, bittet dich der Client, auf das Eckfeld zu tippen, an dem der Würfel abbiegen soll. Du schlägst, indem du genau auf einem gegnerischen Würfel landest; die Banner zeigen, wie viele Würfel jeder Spieler geschlagen hat.\n\nGewinne, indem du den gegnerischen Schlüsselwürfel (den gekrönten) schlägst oder deinen eigenen Schlüsselwürfel auf das goldene Schlüsselfeld in der Mitte der fernen Heimatreihe rollst. Der Zähler über dem Brett zeigt die gespielten Züge; bei 300 Zügen ohne Sieger ist das Spiel unentschieden.",
+      "game_ui_rules": "Süd spielt Blau und beginnt. Nord spielt Rot. Der Punkt neben dem Namen markiert die Seite am Zug. Beide gekrönten Königswürfel beginnen auf einem Goldfeld. Tippe am Zug auf einen markierten Würfel und dann auf ein markiertes Zielfeld. Die Zahl zeigt die Oberseite nach dem Zug. Auf orangefarbenen Feldern schlägst du einen Würfel. Zeigt ein Feld einen Pfeil, tippe darauf und wähle eine der beiden markierten Ecken. Die Zahl an der Ecke zeigt die Oberseite am Ende dieses Wegs. Tippe erneut auf den gewählten Würfel oder auf Auswahl aufheben, um neu zu wählen. Der letzte Zug steht unter dem Brett. Du gewinnst, wenn du den gegnerischen König schlägst, mit deinem König das gegnerische Goldfeld erreichst oder den Gegner ohne gültigen Zug lässt. Nach 300 Zügen ohne Sieger endet die Partie unentschieden.",
       "tutorial_strings": {
         "How to play": "Spielanleitung",
         "Each side has nine dice on its home row: eight ordinary dice showing five, one, two, six, six, two, one and five, and in the middle a key die marked with a single spot on every face, so it always moves exactly one square. South, in blue, moves first.": "Jede Seite hat neun Würfel auf ihrer Heimatreihe: acht gewöhnliche Würfel mit fünf, eins, zwei, sechs, sechs, zwei, eins und fünf oben, und in der Mitte einen Schlüsselwürfel, der auf jeder Seite mit einem einzigen Punkt markiert ist und sich daher immer genau ein Feld bewegt. Süd, in Blau, zieht zuerst.",
@@ -7617,14 +7817,31 @@
         "server_the_die_must_move_exactly_count_squares": "der Würfel muss genau {count} Felder weit ziehen",
         "server_the_path_is_blocked_by_another_die": "der Weg ist durch einen anderen Würfel blockiert",
         "board_cell": "Feld {cell}",
-        "board_cancel": "Auswahl aufheben"
+        "board_cancel": "Auswahl aufheben",
+        "ended": "Die Partie ist beendet.",
+        "key_captured": "Der gegnerische König wurde geschlagen.",
+        "key_arrived": "Der König erreichte das gegnerische Goldfeld.",
+        "blocked": "Der Gegner hat keinen gültigen Zug.",
+        "move_limit": "Das Limit von 300 Zügen wurde erreicht.",
+        "choose_die": "Tippe auf einen markierten Würfel.",
+        "choose_landing": "Tippe auf ein Feld. Die Zahl zeigt die neue Oberseite.",
+        "route_choice": "Tippe auf eine Ecke, um den Weg zu wählen.",
+        "objective": "Schlage den König oder erreiche das Goldfeld.",
+        "last_roll": "{from} → {to} · Oben liegt {top}",
+        "last_capture": "{from} → {to} · Geschlagen · Oben {top}",
+        "landing_face": "{square}, danach liegt {top} oben",
+        "capture_face": "Schlagen auf {square}, danach {top} oben",
+        "landing_routes": "{square}, wähle zwischen zwei Wegen",
+        "capture_routes": "Schlagen auf {square}, wähle zwischen zwei Wegen",
+        "bend_face": "Abbiegen auf {square}, danach {top} oben",
+        "replay": "Wiedergabe"
       }
     },
     "pt": {
       "display_name": "Duell",
       "short_description": "Duell, a variante de xadrez de Geoffrey Hayes de 1975 jogada com dados que rolam num tabuleiro de 9x8 (também publicada como Conquest e Tactix). Cada dado move-se exatamente o número da sua face superior, rolando pelo caminho; capture o dado-chave inimigo — ou leve o seu próprio dado-chave até à casa-chave inimiga — para vencer.",
       "game_logic_rules": "Duell é uma variante de xadrez para dois jogadores de Geoffrey Hayes, jogada com dados sobre um tabuleiro de 9x8. Foi publicada no Reino Unido pela Denys Fisher (1975) como Conquest, na Alemanha como Tactix e nos Estados Unidos pela Lakeside Industries como Duell. Esta descrição segue o artigo da Wikipédia «Duell (game)», confrontado com a citação quase literal, feita por David Parlett, da sua crítica ao jogo original na Games & Puzzles (número 48, maio de 1976).\n\nPreparação: cada jogador tem nove dados — oito dados comuns e um dado-chave — colocados na sua fileira inicial, a mais próxima de si. Lendo ao longo da fileira, as faces superiores são cinco, um, dois, seis, o dado-chave, seis, dois, um, cinco (a sequência lê-se da mesma forma do outro lado). Cada dado é um dado padrão (as faces opostas somam sete) e é colocado com a sua face do três voltada para o dono. O dado-chave é um dado especial marcado com um único ponto em cada face. A casa central de cada fileira inicial — a casa onde o dado-chave começa — é a casa-chave desse jogador. O Sul (o primeiro jogador) senta-se na fileira 1; o Norte, na fileira 8.\n\nMovimentos: na sua vez, move exatamente um dos seus dados. Um dado move-se exatamente tantas casas quanto o número da sua face superior no início do movimento; o dado-chave, que mostra um único ponto em cada face, move-se sempre exatamente uma casa. O dado rola de casa em casa ao longo do seu caminho, de modo que uma nova face fica por cima a cada casa atravessada, e o número que mostra no fim decide o seu próximo movimento. Um movimento segue em linha reta, mas pode fazer uma única curva de 90 graus em qualquer ponto. Um movimento não pode passar por cima de nenhum dado de qualquer cor. Captura um dado adversário aterrando exatamente na sua casa; o dado capturado é removido. Um dado não pode aterrar numa casa ocupada por um do seu próprio lado.\n\nComo vencer: vence de imediato capturando o dado-chave do adversário, ou movendo o seu próprio dado-chave para a casa-chave do adversário (a casa central da fileira inicial contrária). Um refinamento caseiro posterior, sugerido por Parlett mas que não faz parte das regras originais, exigiria ainda que o dado-chave recém-chegado sobrevivesse a uma resposta; não é usado aqui.\n\nEsta implementação acrescenta duas regras de segurança, em pontos que as fontes deixam em aberto: um jogador que começa uma vez sem nenhum movimento legal perde a partida, e se forem jogados 300 movimentos sem vencedor, a partida é um empate (um 300.º movimento vencedor continua a vencer).",
-      "game_ui_rules": "És o jogador do Sul se os teus dados forem azuis, e o do Norte se forem vermelhos. A fileira inicial do Sul está na parte inferior do tabuleiro e a do Norte na superior. As duas casas douradas nos centros das fileiras iniciais são as casas-chave. Cada dado mostra a sua face superior em pontos; o dado-chave usa uma coroa dourada e mostra sempre um único ponto.\n\nO Sul move primeiro. Na tua vez, toca num dos teus dados para o selecionar e depois toca numa casa destacada para o rolar até lá. Um dado move-se exatamente o número da sua face superior, em linha reta ou virando uma vez em ângulo reto, e os pontos que mostra mudam enquanto rola. Se um destino puder ser alcançado virando em qualquer um de dois cantos, o cliente pede-te que toques na casa do canto onde o dado deve virar. Capturas aterrando exatamente sobre um dado inimigo; os letreiros mostram quantos dados cada jogador capturou.\n\nVence capturando o dado-chave inimigo (o coroado), ou rolando o teu próprio dado-chave até à casa-chave dourada no centro da fileira inicial distante. O contador sobre o tabuleiro mostra as jogadas feitas; aos 300 movimentos sem vencedor a partida é um empate.",
+      "game_ui_rules": "Sul joga com azul e começa. Norte joga com vermelho. O ponto ao lado do nome indica a vez. Cada dado-rei coroado começa numa casa dourada. Na sua vez, toque num dado destacado e depois num destino destacado. O número indica a face superior após o movimento. As casas laranja permitem capturar. Se houver uma seta de curva, toque na casa e escolha uma das duas curvas destacadas. O número na curva mostra a face superior final desse trajeto. Toque novamente no dado selecionado ou use Limpar seleção para recomeçar. A última jogada aparece abaixo do tabuleiro. Você vence ao capturar o dado-rei adversário, alcançar a casa dourada oposta com seu rei ou deixar o adversário sem jogadas legais. A partida empata após 300 jogadas sem vencedor.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Each side has nine dice on its home row: eight ordinary dice showing five, one, two, six, six, two, one and five, and in the middle a key die marked with a single spot on every face, so it always moves exactly one square. South, in blue, moves first.": "Cada lado tem nove dados na sua fileira inicial: oito dados comuns a mostrar cinco, um, dois, seis, seis, dois, um e cinco, e no centro um dado-chave marcado com um único ponto em cada face, pelo que se move sempre exatamente uma casa. O Sul, de azul, move primeiro.",
@@ -7666,14 +7883,31 @@
         "server_the_die_must_move_exactly_count_squares": "o dado tem de se mover exatamente {count} casas",
         "server_the_path_is_blocked_by_another_die": "o caminho está bloqueado por outro dado",
         "board_cell": "Casa {cell}",
-        "board_cancel": "Limpar seleção"
+        "board_cancel": "Limpar seleção",
+        "ended": "A partida terminou.",
+        "key_captured": "O dado-rei adversário foi capturado.",
+        "key_arrived": "O dado-rei chegou à casa dourada adversária.",
+        "blocked": "O adversário não tem jogadas legais.",
+        "move_limit": "O limite de 300 jogadas foi atingido.",
+        "choose_die": "Toque num dado destacado.",
+        "choose_landing": "Toque numa casa. O número indica a face final.",
+        "route_choice": "Toque numa curva para escolher o trajeto.",
+        "objective": "Capture o rei ou alcance a casa dourada adversária.",
+        "last_roll": "{from} → {to} · Face superior {top}",
+        "last_capture": "{from} → {to} · Captura · Face {top}",
+        "landing_face": "{square}, termina com {top}",
+        "capture_face": "Captura em {square}, termina com {top}",
+        "landing_routes": "{square}, escolha entre dois trajetos",
+        "capture_routes": "Captura em {square}, escolha entre dois trajetos",
+        "bend_face": "Vire em {square}, termina com {top}",
+        "replay": "Repetição"
       }
     },
     "zh": {
       "display_name": "骰子决斗",
       "short_description": "《骰子决斗》是杰弗里·海斯于1975年设计的国际象棋变体，在9×8棋盘上以滚动的骰子对弈（也曾以《征服》和《战术》之名出版）。每颗骰子恰好移动其顶面点数所指示的格数，并沿途翻滚；吃掉对方的主骰——或把自己的主骰送入对方的主骰格——即可获胜。",
       "game_logic_rules": "《骰子决斗》是杰弗里·海斯设计的一款双人国际象棋变体，在9×8的棋盘上用骰子对弈。它于1975年在英国由Denys Fisher以《Conquest》之名出版，在德国名为《Tactix》，在美国由Lakeside Industries以《Duell》之名出版。本说明依据维基百科“Duell (game)”条目，并与大卫·帕莱特在其《Games & Puzzles》第48期（1976年5月）对原版游戏评论的近乎逐字引用相互印证。\n\n布局：每位玩家有九颗骰子——八颗普通骰子和一颗主骰——摆放在离自己最近的底线一行上。沿该行读去，顶面点数依次为五、一、二、六、主骰、六、二、一、五（从对面读去顺序相同）。每颗骰子都是标准骰子（相对两面点数之和为七），并以三点一面朝向其主人摆放。主骰是一颗特殊骰子，每面都只有一个圆点。每行底线的中央格——主骰起始所在的格——就是该玩家的主骰格。南边的玩家（先行者）坐落在第1行；北边的玩家坐落在第8行。\n\n行棋：轮到你时，恰好移动你的一颗骰子。一颗骰子恰好移动其移动开始时顶面点数所指示的格数；主骰每面只有一个圆点，因此永远恰好移动一格。骰子沿其路径逐格翻滚，每经过一格就有一面新面朝上，其最终显示的点数决定它下一步的步数。移动沿直线进行，但可在任意一点做一次90度转弯。移动不得越过任何一方的任何骰子。骰子恰好落在对方骰子所在的格上即可将其吃掉，被吃的骰子被移除。骰子不得落在己方骰子所在的格上。\n\n获胜：吃掉对方的主骰，或把自己的主骰移入对方的主骰格（对方底线的中央格），即立即获胜。帕莱特曾建议一条后来的家庭规则修正——要求落位的主骰还须熬过对方的一步回应——但它不属于原始规则，本实现不采用。\n\n本实现在原始资料未作说明的两点上增加了两条安全规则：一方在轮到自己行棋时若无任何合法步可走，则判负；若对弈满300步仍无胜者，则为和棋（第300步若是制胜步，仍然获胜）。",
-      "game_ui_rules": "如果你的骰子是蓝色，你就是南边的玩家；如果是红色，你就是北边的玩家。南边的底线位于棋盘底部，北边的底线位于顶部。两行底线中央的金色格子就是主骰格。每颗骰子以圆点显示其顶面；主骰戴着金色皇冠，永远只显示一个圆点。\n\n南边先行。轮到你时，点选你的一颗骰子将其选中，然后点击一个高亮的格子，把骰子滚到那里。骰子恰好移动其顶面点数的格数，沿直线行进或直角转弯一次，翻滚时显示的圆点也随之改变。如果某个目的地可以经由两个拐角中的任意一个到达，客户端会请你点击骰子应当转弯的拐角格。你恰好落在敌方骰子上即可将其吃掉；横幅会显示每位玩家吃掉了多少颗骰子。\n\n吃掉对方的主骰（戴皇冠的那颗），或把自己的主骰滚入远端底线中央的金色主骰格，即可获胜。棋盘上方的计数器显示已进行的步数；满300步仍无胜者则为和棋。",
+      "game_ui_rules": "南方使用蓝骰并先走，北方使用红骰。姓名旁的圆点标记当前行动的一方。两枚带王冠的王骰各自从金色格出发。轮到你时，先点选高亮的骰子，再点击高亮的目标格。格中的数字预示翻滚后的顶面点数。橙色目标格表示吃子。如果格中显示转弯箭头，点击该格，再从两个高亮的转弯格中选择一个。转弯格的数字表示沿该路线走完后的顶面点数。再次点击所选骰子或使用“取消选择”可重新选择。棋盘下方显示上一步。吃掉对方王骰、让自己的王骰到达对方金色格，或让对方无棋可走即可获胜。300 步内无人获胜则为平局。",
       "tutorial_strings": {
         "How to play": "玩法说明",
         "Each side has nine dice on its home row: eight ordinary dice showing five, one, two, six, six, two, one and five, and in the middle a key die marked with a single spot on every face, so it always moves exactly one square. South, in blue, moves first.": "每方在自己的底线上有九颗骰子：八颗普通骰子，顶面点数依次为五、一、二、六、六、二、一、五，中间是一颗主骰，每面都只有一个圆点，因此永远恰好移动一格。蓝色的南方先行。",
@@ -7715,14 +7949,31 @@
         "server_the_die_must_move_exactly_count_squares": "骰子必须恰好移动{count}格",
         "server_the_path_is_blocked_by_another_die": "路径被另一颗骰子挡住了",
         "board_cell": "格位 {cell}",
-        "board_cancel": "取消选择"
+        "board_cancel": "取消选择",
+        "ended": "对局已结束。",
+        "key_captured": "对方的王骰已被吃掉。",
+        "key_arrived": "王骰到达了对方的金色格。",
+        "blocked": "对方无棋可走。",
+        "move_limit": "已达到 300 步上限。",
+        "choose_die": "点击高亮的骰子。",
+        "choose_landing": "点击一个格子，数字表示翻滚后的点数。",
+        "route_choice": "点击转弯格以选择路线。",
+        "objective": "吃掉对方的王骰，或让王骰到达对方金色格。",
+        "last_roll": "{from} → {to} · 顶面 {top} 点",
+        "last_capture": "{from} → {to} · 吃子 · 顶面 {top} 点",
+        "landing_face": "{square}，翻滚后为 {top} 点",
+        "capture_face": "在 {square} 吃子，翻滚后为 {top} 点",
+        "landing_routes": "{square}，可选两条路线",
+        "capture_routes": "在 {square} 吃子，可选两条路线",
+        "bend_face": "在 {square} 转弯，翻滚后为 {top} 点",
+        "replay": "回放"
       }
     },
     "hi": {
       "display_name": "पासा द्वंद्व",
       "short_description": "डुएल, जेफ्री हेस का 1975 का शतरंज रूपांतरण, जो 9x8 बोर्ड पर लुढ़कते पासों से खेला जाता है (यह Conquest और Tactix नाम से भी प्रकाशित हुआ)। प्रत्येक पासा ठीक अपने ऊपरी फलक की संख्या के बराबर खाने चलता है और चलते-चलते लुढ़कता है; दुश्मन के कुंजी पासे को मारें — या अपने कुंजी पासे को दुश्मन के कुंजी खाने तक पहुँचाएँ — और जीतें।",
       "game_logic_rules": "डुएल जेफ्री हेस का दो खिलाड़ियों वाला शतरंज रूपांतरण है, जो 9x8 बोर्ड पर पासों से खेला जाता है। यह यूनाइटेड किंगडम में Denys Fisher द्वारा (1975) Conquest नाम से, जर्मनी में Tactix नाम से और अमेरिका में Lakeside Industries द्वारा Duell नाम से प्रकाशित हुआ। यह विवरण विकिपीडिया के «Duell (game)» लेख पर आधारित है, जिसे डेविड पारलेट द्वारा Games & Puzzles (अंक 48, मई 1976) में मूल खेल की उनकी समीक्षा के लगभग शब्दशः उद्धरण से सत्यापित किया गया है।\n\nविन्यास: प्रत्येक खिलाड़ी के पास नौ पासे हैं — आठ साधारण पासे और एक कुंजी पासा — जो उसकी घरेलू पंक्ति, यानी उसके सबसे निकट वाली पंक्ति पर रखे जाते हैं। पंक्ति के साथ-साथ पढ़ने पर ऊपरी फलक हैं: पाँच, एक, दो, छह, कुंजी पासा, छह, दो, एक, पाँच (यह क्रम दूसरी ओर से भी वैसा ही पढ़ा जाता है)। प्रत्येक पासा एक मानक पासा है (विपरीत फलकों का योग सात होता है) और इस तरह रखा जाता है कि उसका तीन वाला फलक उसके मालिक की ओर हो। कुंजी पासा एक विशेष पासा है जिसके प्रत्येक फलक पर एक ही बिंदु अंकित है। प्रत्येक घरेलू पंक्ति का मध्य खाना — वह खाना जहाँ से कुंजी पासा शुरू होता है — उस खिलाड़ी का कुंजी खाना है। दक्षिण (पहला खिलाड़ी) पंक्ति 1 पर बैठता है; उत्तर पंक्ति 8 पर।\n\nचालें: अपनी बारी पर आप अपने पासों में से ठीक एक को चलाते हैं। कोई पासा ठीक उतने खाने चलता है जितनी संख्या चाल की शुरुआत में उसके ऊपरी फलक पर होती है; कुंजी पासा, जिसके हर फलक पर एक ही बिंदु है, हमेशा ठीक एक खाना चलता है। पासा अपने रास्ते पर खाने-दर-खाने लुढ़कता है, जिससे हर खाने को पार करने पर एक नया फलक ऊपर आता है, और अंत में जो संख्या दिखती है वही उसकी अगली चाल तय करती है। चाल सीधी रेखा में चलती है, लेकिन किसी भी बिंदु पर एक बार 90 डिग्री का मोड़ ले सकती है। कोई चाल किसी भी रंग के किसी पासे के ऊपर से नहीं गुजर सकती। यह ठीक उसी खाने पर उतरकर विरोधी पासे को मारती है जिस पर वह पासा है; मारा गया पासा हटा दिया जाता है। कोई पासा अपने ही पक्ष के पासे वाले खाने पर नहीं उतर सकता।\n\nजीत: आप विरोधी के कुंजी पासे को मारकर, या अपने कुंजी पासे को विरोधी के कुंजी खाने (विरोधी घरेलू पंक्ति का मध्य खाना) तक ले जाकर तुरंत जीतते हैं। पारलेट द्वारा सुझाया गया एक बाद का घरेलू परिष्करण — जिसमें उतरे हुए कुंजी पासे को एक जवाबी चाल से भी बचना होता — मूल नियमों का हिस्सा नहीं है और यहाँ उपयोग नहीं किया गया है।\n\nयह कार्यान्वयन उन दो बिंदुओं पर दो सुरक्षा नियम जोड़ता है जिन्हें स्रोत खुले छोड़ देते हैं: जो खिलाड़ी अपनी बारी की शुरुआत में कोई भी वैध चाल नहीं रखता, वह खेल हारता है, और यदि बिना विजेता के 300 चालें खेली जाएँ तो खेल ड्रॉ होता है (जीतने वाली 300वीं चाल फिर भी जीतती है)।",
-      "game_ui_rules": "यदि आपके पासे नीले हैं तो आप दक्षिण के खिलाड़ी हैं, और यदि लाल हैं तो उत्तर के। दक्षिण की घरेलू पंक्ति बोर्ड के नीचे है और उत्तर की ऊपर। घरेलू पंक्तियों के केंद्रों में स्थित दो सुनहरे खाने कुंजी खाने हैं। प्रत्येक पासा अपना ऊपरी फलक बिंदुओं के रूप में दिखाता है; कुंजी पासा सुनहरा मुकुट पहनता है और हमेशा एक ही बिंदु दिखाता है।\n\nदक्षिण पहले चलता है। अपनी बारी पर, अपने किसी पासे को चुनने के लिए उसे छुएँ, फिर उसे वहाँ लुढ़काने के लिए किसी उजागर खाने को छुएँ। कोई पासा ठीक अपने ऊपरी फलक की संख्या के बराबर चलता है, सीधी रेखा में या एक बार समकोण पर मुड़कर, और लुढ़कते समय उसके दिखने वाले बिंदु बदलते रहते हैं। यदि किसी गंतव्य तक दो कोनों में से किसी पर भी मुड़कर पहुँचा जा सकता है, तो क्लाइंट आपसे उस कोने वाले खाने को छूने को कहता है जहाँ पासे को मुड़ना चाहिए। आप ठीक किसी दुश्मन पासे पर उतरकर उसे मारते हैं; बैनर दिखाते हैं कि प्रत्येक खिलाड़ी ने कितने पासे मारे हैं।\n\nदुश्मन के कुंजी पासे (मुकुट वाले) को मारकर, या अपने कुंजी पासे को दूर वाली घरेलू पंक्ति के केंद्र में स्थित सुनहरे कुंजी खाने तक लुढ़काकर जीतें। बोर्ड के ऊपर का काउंटर खेली गई चालें दिखाता है; बिना विजेता के 300 चालों पर खेल ड्रॉ होता है।",
+      "game_ui_rules": "दक्षिण नीले पासों से पहले चलता है। उत्तर लाल पासों से खेलता है। नाम के पास का बिंदु बताता है कि किसकी बारी है। मुकुट वाला हर राजा पासा एक सुनहरे खाने से शुरू करता है। अपनी बारी पर चिह्नित पासे पर और फिर चिह्नित खाने पर टैप करें। उसका अंक बताता है कि चाल के अंत में कौन-सा अंक ऊपर होगा। नारंगी खाने पर विरोधी का पासा पकड़ा जाता है। मुड़ने का तीर दिखे, तो खाने पर टैप करके दो चिह्नित मोड़ों में से एक चुनें। मोड़ का अंक उस रास्ते से पहुँचने के बाद की ऊपरी सतह बताता है। फिर से चुनने के लिए चुने हुए पासे या “चयन हटाएँ” पर टैप करें। आखिरी चाल बोर्ड के नीचे दिखती है। विरोधी का राजा पकड़ने, अपने राजा को सामने वाले सुनहरे खाने पर पहुँचाने या विरोधी की सभी वैध चालें रोकने पर आप जीतते हैं। 300 चालों तक कोई विजेता न हो तो मैच ड्रॉ है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Each side has nine dice on its home row: eight ordinary dice showing five, one, two, six, six, two, one and five, and in the middle a key die marked with a single spot on every face, so it always moves exactly one square. South, in blue, moves first.": "प्रत्येक पक्ष के पास उसकी घरेलू पंक्ति पर नौ पासे हैं: आठ साधारण पासे जिनके ऊपर पाँच, एक, दो, छह, छह, दो, एक और पाँच हैं, और बीच में एक कुंजी पासा जिसके प्रत्येक फलक पर एक ही बिंदु अंकित है, इसलिए वह हमेशा ठीक एक खाना चलता है। नीला दक्षिण पहले चलता है।",
@@ -7764,14 +8015,31 @@
         "server_the_die_must_move_exactly_count_squares": "पासे को ठीक {count} खाने चलना होगा",
         "server_the_path_is_blocked_by_another_die": "रास्ता किसी अन्य पासे से अवरुद्ध है",
         "board_cell": "खाना {cell}",
-        "board_cancel": "चयन हटाएँ"
+        "board_cancel": "चयन हटाएँ",
+        "ended": "मैच समाप्त हुआ।",
+        "key_captured": "विरोधी का राजा पासा पकड़ा गया।",
+        "key_arrived": "राजा पासा सामने वाले सुनहरे खाने तक पहुँचा।",
+        "blocked": "विरोधी के पास कोई वैध चाल नहीं है।",
+        "move_limit": "300 चालों की सीमा पूरी हुई।",
+        "choose_die": "किसी चिह्नित पासे पर टैप करें।",
+        "choose_landing": "खाने पर टैप करें। अंक अगली ऊपरी सतह का है।",
+        "route_choice": "रास्ता चुनने के लिए मोड़ पर टैप करें।",
+        "objective": "राजा पकड़ें या सामने के सुनहरे खाने तक पहुँचें।",
+        "last_roll": "{from} → {to} · ऊपर {top}",
+        "last_capture": "{from} → {to} · पकड़ा · ऊपर {top}",
+        "landing_face": "{square}, अंत में ऊपर {top}",
+        "capture_face": "{square} पर पकड़ें, अंत में ऊपर {top}",
+        "landing_routes": "{square}, दो रास्तों में से चुनें",
+        "capture_routes": "{square} पर पकड़ें, दो रास्तों में से चुनें",
+        "bend_face": "{square} पर मुड़ें, अंत में ऊपर {top}",
+        "replay": "रीप्ले"
       }
     },
     "ar": {
       "display_name": "مبارزة النرد",
       "short_description": "مبارزة النرد (Duell)، نسخة الشطرنج التي ابتكرها جيفري هايز عام 1975 وتُلعب بنرد متدحرج على لوحة 9×8 (نُشرت أيضًا باسمَي Conquest وTactix). يتحرك كل حجر نرد بعدد الخطوات المساوي للعدد على وجهه العلوي تمامًا وهو يتدحرج في طريقه؛ الْقِط حجر النرد الرئيسي للخصم — أو أوصِل حجرك الرئيسي إلى خانة الخصم الرئيسية — لتفوز.",
       "game_logic_rules": "مبارزة النرد لعبة شطرنج معدَّلة لاعبَين من ابتكار جيفري هايز، تُلعب بالنرد على لوحة 9×8. نُشرت في المملكة المتحدة لدى Denys Fisher (عام 1975) باسم Conquest، وفي ألمانيا باسم Tactix، وفي الولايات المتحدة لدى Lakeside Industries باسم Duell. يتبع هذا الشرح مقال ويكيبيديا «Duell (game)»، وقد جرى التحقق منه مقابل الاقتباس شبه الحرفي الذي أورده ديفيد بارليت من مراجعته للعبة الأصلية في مجلة Games & Puzzles (العدد 48، أيار 1976).\n\nالإعداد: يملك كل لاعب تسعة أحجار نرد — ثمانية عادية وحجرًا رئيسيًا واحدًا — توضع على صفّه الرئيسي، أي الصف الأقرب إليه. وبالقراءة على امتداد الصف تكون الأوجه العلوية: خمسة، واحد، اثنان، ستة، الحجر الرئيسي، ستة، اثنان، واحد، خمسة (ويُقرأ التسلسل نفسه من الجهة المقابلة). كل حجر نرد قياسي (مجموع الأوجه المتقابلة سبعة) ويوضع بحيث يكون وجه الثلاثة مواجهًا لمالكه. والحجر الرئيسي حجر خاص موسوم بنقطة واحدة على كل وجه. والخانة الوسطى من كل صف رئيسي — وهي الخانة التي يبدأ منها الحجر الرئيسي — هي الخانة الرئيسية لذلك اللاعب. يجلس الجنوب (اللاعب الأول) على الصف 1؛ والشمال على الصف 8.\n\nالنقلات: في دورك تحرّك حجر نرد واحدًا من أحجارك بالضبط. يتحرك الحجر بعدد خانات مساوٍ تمامًا للعدد على وجهه العلوي عند بدء النقلة؛ أما الحجر الرئيسي، الذي يظهر نقطة واحدة على كل وجه، فيتحرك دائمًا خانة واحدة بالضبط. يتدحرج الحجر من خانة إلى خانة على امتداد مساره، بحيث يعلو وجه جديد مع كل خانة يعبرها، والعدد الذي يظهره في النهاية يحدد نقلته التالية. تسير النقلة في خط مستقيم، لكنها قد تنعطف مرة واحدة بزاوية 90 درجة في أي نقطة. لا يجوز للنقلة أن تمر فوق أي حجر نرد من أي لون. وهي تلتقط حجر الخصم بالهبوط على خانته بالضبط؛ ويُزال الحجر الملتقط. ولا يجوز للحجر أن يهبط على خانة يشغلها حجر من جانبه.\n\nالفوز: تفوز فورًا بالتقاط الحجر الرئيسي للخصم، أو بتحريك حجرك الرئيسي إلى الخانة الرئيسية للخصم (الخانة الوسطى من صف الخصم الرئيسي). وهناك تحسين منزلي لاحق اقترحه بارليت — يشترط أيضًا أن ينجو الحجر الرئيسي الهابط من ردّ — لكنه ليس جزءًا من القواعد الأصلية ولا يُستخدم هنا.\n\nيضيف هذا التنفيذ قاعدتَي سلامة في نقطتين تركتهما المصادر مفتوحتين: اللاعب الذي يبدأ دوره دون أي نقلة قانونية يخسر المباراة، وإذا لُعبت 300 نقلة دون فائز فالمباراة تعادل (والنقلة رقم 300 الفائزة تظل فائزة).",
-      "game_ui_rules": "أنت لاعب الجنوب إذا كانت أحجار نردك زرقاء، ولاعب الشمال إذا كانت حمراء. يقع صف الجنوب الرئيسي في أسفل اللوحة وصف الشمال في أعلاها. والخانتان الذهبيتان في وسطَي الصفين الرئيسيين هما الخانتان الرئيسيتان. يظهر كل حجر نرد وجهه العلوي على هيئة نقاط؛ ويرتدي الحجر الرئيسي تاجًا ذهبيًا ويظهر دائمًا نقطة واحدة.\n\nيتحرك الجنوب أولًا. في دورك، المس أحد أحجارك لتحديده، ثم المس خانة مظللة لتدحرجه إليها. يتحرك الحجر بعدد خانات مساوٍ تمامًا لعدد وجهه العلوي، في خط مستقيم أو منعطفًا مرة واحدة بزاوية قائمة، وتتغير النقاط التي يظهرها أثناء تدحرجه. وإذا أمكن الوصول إلى وجهة بالانعطاف عند أي من ركنين، يطلب منك العميل لمس خانة الركن الذي ينبغي أن ينعطف عنده الحجر. وتلتقط بالهبوط على حجر نرد للعدو بالضبط؛ وتظهر اللافتات عدد الأحجار التي التقطها كل لاعب.\n\nافز بالتقاط الحجر الرئيسي للعدو (المتوَّج)، أو بتدحرج حجرك الرئيسي إلى الخانة الرئيسية الذهبية في وسط الصف الرئيسي البعيد. يظهر العدّاد فوق اللوحة النقلات الملعوبة؛ وعند 300 نقلة دون فائز تكون المباراة تعادلًا.",
+      "game_ui_rules": "يلعب الجنوب بالنرد الأزرق ويبدأ أولاً، ويلعب الشمال بالأحمر. تشير النقطة بجانب الاسم إلى صاحب الدور. يبدأ كل نرد ملك متوّج على مربع ذهبي. في دورك اضغط على نرد مميز ثم على وجهة مميزة. يوضح الرقم الوجه العلوي بعد الحركة. تتيح المربعات البرتقالية أسر نرد الخصم. إذا ظهر سهم انعطاف فاضغط على المربع ثم اختر أحد المنعطفين المميزين. يوضح الرقم عند المنعطف الوجه العلوي النهائي لذلك المسار. اضغط على النرد المختار مجدداً أو اختر «امسح التحديد» للبدء من جديد. تظهر آخر حركة أسفل اللوحة. تفوز بأسر نرد الملك الخصم، أو بإيصال ملكك إلى المربع الذهبي المقابل، أو بترك خصمك من دون حركة قانونية. تنتهي المباراة بالتعادل بعد 300 حركة من دون فائز.",
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
         "Each side has nine dice on its home row: eight ordinary dice showing five, one, two, six, six, two, one and five, and in the middle a key die marked with a single spot on every face, so it always moves exactly one square. South, in blue, moves first.": "يملك كل جانب تسعة أحجار نرد على صفّه الرئيسي: ثمانية أحجار عادية تظهر خمسة وواحدًا واثنين وستة وستة واثنين وواحدًا وخمسة، وفي الوسط حجر رئيسي موسوم بنقطة واحدة على كل وجه، لذا يتحرك دائمًا خانة واحدة بالضبط. الجنوب، بالأزرق، يتحرك أولًا.",
@@ -7813,7 +8081,24 @@
         "server_the_die_must_move_exactly_count_squares": "يجب أن يتحرك الحجر {count} خانات بالضبط",
         "server_the_path_is_blocked_by_another_die": "المسار مسدود بحجر نرد آخر",
         "board_cell": "المربع {cell}",
-        "board_cancel": "امسح التحديد"
+        "board_cancel": "امسح التحديد",
+        "ended": "انتهت المباراة.",
+        "key_captured": "أُسر نرد الملك الخصم.",
+        "key_arrived": "وصل نرد الملك إلى المربع الذهبي المقابل.",
+        "blocked": "ليس للخصم أي حركة قانونية.",
+        "move_limit": "تم بلوغ حد 300 حركة.",
+        "choose_die": "اضغط على نرد مميز.",
+        "choose_landing": "اضغط على مربع. رقمه يوضح الوجه التالي.",
+        "route_choice": "اضغط على منعطف لاختيار المسار.",
+        "objective": "أسر الملك أو الوصول إلى المربع الذهبي المقابل.",
+        "last_roll": "{from} ← {to} · الوجه العلوي {top}",
+        "last_capture": "{from} ← {to} · أسر · الوجه {top}",
+        "landing_face": "{square}، ينتهي بوجه {top}",
+        "capture_face": "أسر في {square}، ينتهي بوجه {top}",
+        "landing_routes": "{square}، اختر أحد مسارين",
+        "capture_routes": "أسر في {square}، اختر أحد مسارين",
+        "bend_face": "انعطف عند {square}، ينتهي بوجه {top}",
+        "replay": "إعادة العرض"
       }
     }
   },
@@ -7822,8 +8107,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 648,
-      "height": 638
+      "width": 612,
+      "height": 655
     },
     "boards": [
       {
@@ -7831,70 +8116,120 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 648,
-        "height": 638,
-        "color": "#243c3a",
-        "line_color": "#3f605b"
+        "width": 612,
+        "height": 655,
+        "color": "#192e2e",
+        "line_color": "#192e2e"
       },
       {
         "id": "main",
-        "x": 18,
-        "y": 150,
-        "width": 612,
-        "height": 488,
-        "color": "#324c49",
-        "line_color": "#729386",
         "kind": "grid",
         "rows": 8,
         "columns": 9,
-        "alternate_color": "#46625d"
+        "x": 9,
+        "y": 104,
+        "width": 594,
+        "height": 480,
+        "color": "#294541",
+        "alternate_color": "#3e5f56",
+        "line_color": "#6d9282"
       }
     ],
     "piece_types": {
       "goal": {
         "shape": "rect",
-        "width": 51,
-        "height": 51,
-        "color": "#9b855a",
-        "font_size": 30,
+        "width": 62,
+        "height": 57,
+        "color": "#a7803b",
+        "font_size": 37,
         "text_color": "#231f27",
-        "border_color": "#d3ba77"
+        "border_color": "#ffdf8c"
+      },
+      "available": {
+        "shape": "rect",
+        "width": 54,
+        "height": 52,
+        "color": "#56796e",
+        "font_size": 32,
+        "text_color": "#231f27",
+        "border_color": "#98e6ce"
+      },
+      "chosen": {
+        "shape": "rect",
+        "width": 55,
+        "height": 52,
+        "color": "#668c77",
+        "font_size": 32,
+        "text_color": "#231f27",
+        "border_color": "#ffdf8c"
+      },
+      "landing": {
+        "shape": "counter",
+        "width": 34,
+        "height": 34,
+        "color": "#98e6ce",
+        "font_size": 24,
+        "text_color": "#163a35"
+      },
+      "bend_alt": {
+        "shape": "counter",
+        "width": 34,
+        "height": 34,
+        "color": "#ffdf8c",
+        "font_size": 24,
+        "text_color": "#493614"
+      },
+      "capture": {
+        "shape": "counter",
+        "width": 34,
+        "height": 34,
+        "color": "#ffac92",
+        "font_size": 24,
+        "text_color": "#502419"
+      },
+      "crown": {
+        "shape": "counter",
+        "width": 19,
+        "height": 19,
+        "color": "#ffdf8c",
+        "font_size": 15,
+        "text_color": "#493614"
       },
       "die_0": {
         "shape": "dice",
-        "width": 46,
-        "height": 46,
-        "color": "#f7dec3",
+        "width": 45,
+        "height": 45,
+        "color": "#a9d7f4",
         "font_size": 27,
-        "text_color": "#263741",
-        "border_color": "#617a7d"
+        "text_color": "#243139",
+        "border_color": "#344a55"
       },
       "key_0": {
         "shape": "dice",
-        "width": 46,
-        "height": 46,
-        "color": "#f7dec3",
+        "width": 45,
+        "height": 45,
+        "color": "#a9d7f4",
         "font_size": 27,
-        "text_color": "#634a32",
-        "border_color": "#d8a759"
+        "text_color": "#594324",
+        "border_color": "#ffdf8c"
       },
       "die_1": {
         "shape": "dice",
-        "width": 46,
-        "height": 46,
-        "color": "#a9cbd6",
+        "width": 45,
+        "height": 45,
+        "color": "#ffc1b4",
         "font_size": 27,
-        "text_color": "#263741",
-        "border_color": "#617a7d"
+        "text_color": "#243139",
+        "border_color": "#344a55"
       },
       "key_1": {
         "shape": "dice",
-        "width": 46,
-        "height": 46,
-        "color": "#a9cbd6",
+        "width": 45,
+        "height": 45,
+        "color": "#ffc1b4",
         "font_size": 27,
-        "text_color": "#634a32",
-        "border_color": "#d8a759"
+        "text_color": "#594324",
+        "border_color": "#ffdf8c"
       }
     },
     "strings": {
@@ -7932,8 +8267,25 @@
       "server_the_die_must_move_exactly_count_squares": "the die must move exactly {count} squares",
       "server_the_path_is_blocked_by_another_die": "the path is blocked by another die",
       "board_cell": "Square {cell}",
-      "board_cancel": "Clear selection"
+      "board_cancel": "Clear selection",
+      "ended": "The match ended.",
+      "key_captured": "The opposing key die was captured.",
+      "key_arrived": "The key die reached the far gold square.",
+      "blocked": "The opponent has no legal move.",
+      "move_limit": "The 300-move limit was reached.",
+      "choose_die": "Tap a highlighted die.",
+      "choose_landing": "Tap a square. Its number is the next face.",
+      "route_choice": "Tap a corner to choose the route.",
+      "objective": "Capture the key or reach the far gold square.",
+      "last_roll": "{from} → {to} · Top face {top}",
+      "last_capture": "{from} → {to} · Capture · Top face {top}",
+      "landing_face": "{square}, ends showing {top}",
+      "capture_face": "Capture on {square}, ends showing {top}",
+      "landing_routes": "{square}, choose between two routes",
+      "capture_routes": "Capture on {square}, choose between two routes",
+      "bend_face": "Turn at {square}, ends showing {top}",
+      "replay": "Replay"
     },
-    "ui_code": "const BOARD = {\"mode\": \"duell\", \"names\": [\"A1\", \"B1\", \"C1\", \"D1\", \"E1\", \"F1\", \"G1\", \"H1\", \"I1\", \"A2\", \"B2\", \"C2\", \"D2\", \"E2\", \"F2\", \"G2\", \"H2\", \"I2\", \"A3\", \"B3\", \"C3\", \"D3\", \"E3\", \"F3\", \"G3\", \"H3\", \"I3\", \"A4\", \"B4\", \"C4\", \"D4\", \"E4\", \"F4\", \"G4\", \"H4\", \"I4\", \"A5\", \"B5\", \"C5\", \"D5\", \"E5\", \"F5\", \"G5\", \"H5\", \"I5\", \"A6\", \"B6\", \"C6\", \"D6\", \"E6\", \"F6\", \"G6\", \"H6\", \"I6\", \"A7\", \"B7\", \"C7\", \"D7\", \"E7\", \"F7\", \"G7\", \"H7\", \"I7\", \"A8\", \"B8\", \"C8\", \"D8\", \"E8\", \"F8\", \"G8\", \"H8\", \"I8\"], \"points\": [{\"x\": 52, \"y\": 607.5}, {\"x\": 120, \"y\": 607.5}, {\"x\": 188, \"y\": 607.5}, {\"x\": 256, \"y\": 607.5}, {\"x\": 324, \"y\": 607.5}, {\"x\": 392, \"y\": 607.5}, {\"x\": 460, \"y\": 607.5}, {\"x\": 528, \"y\": 607.5}, {\"x\": 596, \"y\": 607.5}, {\"x\": 52, \"y\": 546.5}, {\"x\": 120, \"y\": 546.5}, {\"x\": 188, \"y\": 546.5}, {\"x\": 256, \"y\": 546.5}, {\"x\": 324, \"y\": 546.5}, {\"x\": 392, \"y\": 546.5}, {\"x\": 460, \"y\": 546.5}, {\"x\": 528, \"y\": 546.5}, {\"x\": 596, \"y\": 546.5}, {\"x\": 52, \"y\": 485.5}, {\"x\": 120, \"y\": 485.5}, {\"x\": 188, \"y\": 485.5}, {\"x\": 256, \"y\": 485.5}, {\"x\": 324, \"y\": 485.5}, {\"x\": 392, \"y\": 485.5}, {\"x\": 460, \"y\": 485.5}, {\"x\": 528, \"y\": 485.5}, {\"x\": 596, \"y\": 485.5}, {\"x\": 52, \"y\": 424.5}, {\"x\": 120, \"y\": 424.5}, {\"x\": 188, \"y\": 424.5}, {\"x\": 256, \"y\": 424.5}, {\"x\": 324, \"y\": 424.5}, {\"x\": 392, \"y\": 424.5}, {\"x\": 460, \"y\": 424.5}, {\"x\": 528, \"y\": 424.5}, {\"x\": 596, \"y\": 424.5}, {\"x\": 52, \"y\": 363.5}, {\"x\": 120, \"y\": 363.5}, {\"x\": 188, \"y\": 363.5}, {\"x\": 256, \"y\": 363.5}, {\"x\": 324, \"y\": 363.5}, {\"x\": 392, \"y\": 363.5}, {\"x\": 460, \"y\": 363.5}, {\"x\": 528, \"y\": 363.5}, {\"x\": 596, \"y\": 363.5}, {\"x\": 52, \"y\": 302.5}, {\"x\": 120, \"y\": 302.5}, {\"x\": 188, \"y\": 302.5}, {\"x\": 256, \"y\": 302.5}, {\"x\": 324, \"y\": 302.5}, {\"x\": 392, \"y\": 302.5}, {\"x\": 460, \"y\": 302.5}, {\"x\": 528, \"y\": 302.5}, {\"x\": 596, \"y\": 302.5}, {\"x\": 52, \"y\": 241.5}, {\"x\": 120, \"y\": 241.5}, {\"x\": 188, \"y\": 241.5}, {\"x\": 256, \"y\": 241.5}, {\"x\": 324, \"y\": 241.5}, {\"x\": 392, \"y\": 241.5}, {\"x\": 460, \"y\": 241.5}, {\"x\": 528, \"y\": 241.5}, {\"x\": 596, \"y\": 241.5}, {\"x\": 52, \"y\": 180.5}, {\"x\": 120, \"y\": 180.5}, {\"x\": 188, \"y\": 180.5}, {\"x\": 256, \"y\": 180.5}, {\"x\": 324, \"y\": 180.5}, {\"x\": 392, \"y\": 180.5}, {\"x\": 460, \"y\": 180.5}, {\"x\": 528, \"y\": 180.5}, {\"x\": 596, \"y\": 180.5}]};\nconst WORDS = {\"title\": \"Duell\", \"your_turn\": \"Your turn\", \"waiting\": \"Waiting…\", \"turn_of\": \"{name} to move\", \"you_win\": \"You win!\", \"you_lose\": \"You lose.\", \"wins\": \"{name} wins!\", \"draw\": \"The game is a draw.\", \"spectating\": \"Spectating\", \"south_player\": \"{name} · South\", \"north_player\": \"{name} · North\", \"captured\": \"Captured: {count}\", \"moves\": \"Moves: {count}\", \"select_hint\": \"Tap one of your dice to select it.\", \"move_hint\": \"Tap a highlighted square to move your die there, or tap the die again to deselect.\", \"bend_hint\": \"That square can be reached two ways — tap the corner square where the die should turn.\", \"key_hint\": \"Your key die wins by reaching the gold key space in the centre of the far home row.\", \"empty_square\": \"Square {square}, empty\", \"key_space_square\": \"Square {square}, a key space, empty\", \"south_die_on_square\": \"Square {square}, south die showing {top}\", \"north_die_on_square\": \"Square {square}, north die showing {top}\", \"south_key_on_square\": \"Square {square}, south key die\", \"north_key_on_square\": \"Square {square}, north key die\", \"server_send_a_move\": \"send a move\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_square_is_not_on_the_board\": \"that square is not on the board\", \"server_there_is_no_die_on_that_square\": \"there is no die on that square\", \"server_that_die_is_not_yours\": \"that die is not yours\", \"server_that_square_holds_your_own_die\": \"that square holds your own die\", \"server_moves_are_straight_or_turn_once_at_a_right_angle\": \"moves are straight or turn once at a right angle\", \"server_the_die_must_move_exactly_count_squares\": \"the die must move exactly {count} squares\", \"server_the_path_is_blocked_by_another_die\": \"the path is blocked by another die\", \"board_cell\": \"Square {cell}\", \"board_cancel\": \"Clear selection\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const star = BOARD.mode === 'star';\n    const seat = view.to_move;\n    const over = state.status === 'over' || view.winner != null || view.draw;\n    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index === seat;\n    const key = state.move_count + ':' + seat;\n    let from = active && previous?.key === key ? previous.from : null;\n    let to = active && previous?.key === key ? previous.to : null;\n    const start = /^origin_(\\d+)$/.exec(event);\n    if (active && start) {\n      const cell = Number(start[1]);\n      from = from === cell ? null : cell;\n      to = null;\n    }\n    if (event === 'cancel') {\n      from = null;\n      to = null;\n    }\n    const w = {...WORDS,...state.strings};\n    const t = (key,args={}) => w[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names = state.players.map(player=>Array.from(player.name).slice(0,16).join(''));\n    const scene = {labels:[],pieces:[],targets:[],paths:[],controls:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color='#f6eddc') => scene.labels.push({id,text,x,y,font_size,color});\n    const position = index => ({cell:String(star ? index : (7-Math.floor(index/9))*9+index%9)});\n    const piece = (id,type,index,extra) => scene.pieces.push({id,type,board:'main',position:position(index),...extra});\n    const target = (id,index,aria_label,move,size=42) => {\n      scene.targets.push({id,board:'main',position:position(index),aria_label,color:'#f6dfa166',\n        hit_area:{x:-size/2,y:-size/2,width:size,height:size}});\n      if (move) moves.set(id,move);\n    };\n    const control = (id,label,move) => {\n      scene.controls.push({id,kind:'button',label});\n      if (move) moves.set(id,move);\n    };\n    const status = over ? view.winner != null ? t('wins',{name:names[view.winner]}) : t('draw') :\n      active ? t(star ? 'your_move':'your_turn') : t(star ? 'waiting_for':'turn_of',{name:names[seat]});\n    label('title',t('title'),24,17,32);\n    label('status',status,24,61,19,'#b7dfd2');\n    if (star) {\n      label('score',t('score_count',{black:view.score_b,white:view.score_w}),24,93,18,'#f5d693');\n      for (const [index,value] of Array.from(view.board).entries()) {\n        if (value !== '0') piece('stone_'+index,'stone_'+value,index,{selected:view.last===index});\n        else if (active) target('cell_'+index,index,t('board_cell',{cell:BOARD.names[index]}),{at:index},31);\n      }\n      if (active) {\n        control('pass',t('pass_button'),{pass:true});\n        if (view.can_swap) control('swap',t('swap_button'),{swap:true});\n      }\n    } else {\n      const operations = active ? view.options : [];\n      const choices = operations.filter(move=>move.from===from);\n      const routes = new Map();\n      for (const move of choices) {\n        const entries = routes.get(move.to) ?? [];\n        routes.set(move.to,[...entries,move]);\n      }\n      const destination = /^land_(\\d+)$/.exec(event);\n      if (active && destination && (routes.get(Number(destination[1]))?.length ?? 0)>1) to = Number(destination[1]);\n      label('hint',t(to !== null ? 'bend_hint':from !== null ? 'move_hint':'select_hint'),24,89,16,'#e7ca93');\n      view.captured.forEach((count,i)=>label('score_'+i,names[i]+' · '+t('captured',{count}),24+i*302,120,15));\n      for (const [i,space] of view.key_spaces.entries()) piece('goal_'+i,'goal',space);\n      for (const die of view.pieces) {\n        const square = BOARD.names[die.sq];\n        const owner = die.seat === 0 ? 'south':'north';\n        const aria_label = t(owner+(die.king?'_key_on_square':'_die_on_square'),{square,top:die.top});\n        const options = operations.some(move=>move.from===die.sq);\n        piece('die_'+die.sq,die.king ? 'key_'+die.seat : 'die_'+die.seat,die.sq,\n          {selected:die.sq===from,die_value:die.top,aria_label});\n        if (active && options && to === null) target('origin_'+die.sq,die.sq,aria_label,null);\n      }\n      if (to === null) {\n        for (const [cell,entries] of routes) target('land_'+cell,cell,\n          t('board_cell',{cell:BOARD.names[cell]}),entries.length===1 ? entries[0] : null);\n      } else {\n        for (const move of routes.get(to) ?? []) {\n          const bend = move.bend;\n          if (bend !== undefined) {\n            const points = [from,bend,to].map(index=>BOARD.points[index]);\n            scene.paths.push({id:'route_'+bend,color:'#b7d8b370',points,width:4});\n            target('bend_'+bend,bend,t('board_cell',{cell:BOARD.names[bend]}),move);\n          }\n        }\n      }\n      if (active && from !== null) control('cancel',t('board_cancel'));\n    }\n    const move = active ? moves.get(event) : null;\n    return {scene,local_state:{key,from,to},...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"title\": \"Duell\", \"your_turn\": \"Your turn\", \"waiting\": \"Waiting…\", \"turn_of\": \"{name} to move\", \"you_win\": \"You win!\", \"you_lose\": \"You lose.\", \"wins\": \"{name} wins!\", \"draw\": \"The game is a draw.\", \"spectating\": \"Spectating\", \"south_player\": \"{name} · South\", \"north_player\": \"{name} · North\", \"captured\": \"Captured: {count}\", \"moves\": \"Moves: {count}\", \"select_hint\": \"Tap one of your dice to select it.\", \"move_hint\": \"Tap a highlighted square to move your die there, or tap the die again to deselect.\", \"bend_hint\": \"That square can be reached two ways — tap the corner square where the die should turn.\", \"key_hint\": \"Your key die wins by reaching the gold key space in the centre of the far home row.\", \"empty_square\": \"Square {square}, empty\", \"key_space_square\": \"Square {square}, a key space, empty\", \"south_die_on_square\": \"Square {square}, south die showing {top}\", \"north_die_on_square\": \"Square {square}, north die showing {top}\", \"south_key_on_square\": \"Square {square}, south key die\", \"north_key_on_square\": \"Square {square}, north key die\", \"server_send_a_move\": \"send a move\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_square_is_not_on_the_board\": \"that square is not on the board\", \"server_there_is_no_die_on_that_square\": \"there is no die on that square\", \"server_that_die_is_not_yours\": \"that die is not yours\", \"server_that_square_holds_your_own_die\": \"that square holds your own die\", \"server_moves_are_straight_or_turn_once_at_a_right_angle\": \"moves are straight or turn once at a right angle\", \"server_the_die_must_move_exactly_count_squares\": \"the die must move exactly {count} squares\", \"server_the_path_is_blocked_by_another_die\": \"the path is blocked by another die\", \"board_cell\": \"Square {cell}\", \"board_cancel\": \"Clear selection\", \"ended\": \"The match ended.\", \"key_captured\": \"The opposing key die was captured.\", \"key_arrived\": \"The key die reached the far gold square.\", \"blocked\": \"The opponent has no legal move.\", \"move_limit\": \"The 300-move limit was reached.\", \"choose_die\": \"Tap a highlighted die.\", \"choose_landing\": \"Tap a square. Its number is the next face.\", \"route_choice\": \"Tap a corner to choose the route.\", \"objective\": \"Capture the key or reach the far gold square.\", \"last_roll\": \"{from} → {to} · Top face {top}\", \"last_capture\": \"{from} → {to} · Capture · Top face {top}\", \"landing_face\": \"{square}, ends showing {top}\", \"capture_face\": \"Capture on {square}, ends showing {top}\", \"landing_routes\": \"{square}, choose between two routes\", \"capture_routes\": \"Capture on {square}, choose between two routes\", \"bend_face\": \"Turn at {square}, ends showing {top}\", \"replay\": \"Replay\"};\n\nconst FILES = 9;\nconst RANKS = 8;\nconst CELL_WIDTH = 66;\nconst CELL_HEIGHT = 60;\nconst BOARD_X = 9;\nconst BOARD_Y = 104;\n\nconst file = square => square % FILES;\nconst rank = square => Math.floor(square / FILES);\nconst row = square => RANKS - 1 - rank(square);\nconst squareName = square => String.fromCharCode(65 + file(square)) + (rank(square) + 1);\nconst cell = square => ({cell: String(row(square) * FILES + file(square))});\nconst waypoint = square => ({board: 'main', position: cell(square)});\nconst center = square => ({\n  x: BOARD_X + (file(square) + 0.5) * CELL_WIDTH,\n  y: BOARD_Y + (row(square) + 0.5) * CELL_HEIGHT,\n});\nconst route = move => move.bend === undefined ? [move.from, move.to] : [move.from, move.bend, move.to];\n\n// The view supplies top and north. Recover east from the same die chirality\n// as the rules (top 1, north 2, east 3), then roll each leg in order.\nconst EAST = new Map();\nfunction recordOrientation(top, north, east) {\n  const key = top * 7 + north;\n  if (EAST.has(key)) return;\n  EAST.set(key, east);\n  recordOrientation(7 - north, top, east);\n  recordOrientation(7 - east, north, top);\n}\nrecordOrientation(1, 2, 3);\n\nfunction faceAfter(die, move) {\n  if (die.king) return 1;\n  let {top, north} = die;\n  let east = EAST.get(top * 7 + north);\n  const squares = route(move);\n  for (let i = 1; i < squares.length; i++) {\n    const from = squares[i - 1], to = squares[i];\n    const dx = file(to) - file(from), dy = rank(to) - rank(from);\n    for (let step = 0; step < Math.abs(dx || dy); step++) {\n      if (dx > 0) [top, east] = [7 - east, top];\n      else if (dx < 0) [top, east] = [east, 7 - top];\n      else if (dy > 0) [top, north] = [7 - north, top];\n      else [top, north] = [north, 7 - top];\n    }\n  }\n  return top;\n}\n\nconst SEAT_INK = ['#c0e6ff', '#ffd0c7'];\nconst GOLD = '#ffdf8c';\nconst CAPTURE = '#ffac92';\nconst QUIET = '#98e6ce';\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const seat = view.to_move;\n    const won = view.winner != null;\n    const over = state.status === 'over' || won || view.draw;\n    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index === seat;\n    const names = state.players.map(player => Array.from(player.name).slice(0, 16).join(''));\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n\n    const origins = new Map();\n    for (const move of active ? view.options : []) {\n      if (!origins.has(move.from)) origins.set(move.from, []);\n      origins.get(move.from).push(move);\n    }\n    const key = state.move_count + ':' + seat;\n    let from = active && previous?.key === key && origins.has(previous.from) ? previous.from : null;\n    let to = from === null ? null : (previous.to ?? null);\n    let makeMove;\n    const origin = /^origin_(\\d+)$/.exec(event);\n    if (origin) {\n      const square = Number(origin[1]);\n      if (origins.has(square) && (to === null || from === square)) {\n        from = from === square ? null : square;\n        to = null;\n      }\n    }\n    if (event === 'cancel') from = to = null;\n\n    const dice = new Map(view.pieces.map(die => [die.sq, die]));\n    const routes = new Map();\n    for (const move of origins.get(from) ?? []) {\n      if (!routes.has(move.to)) routes.set(move.to, []);\n      routes.get(move.to).push(move);\n    }\n    const landing = /^land_(\\d+)$/.exec(event);\n    if (landing && to === null) {\n      const square = Number(landing[1]);\n      const options = routes.get(square);\n      if (options?.length === 1) makeMove = options[0];\n      else if (options?.length > 1) to = square;\n    } else if (to !== null) {\n      const bend = /^bend_(\\d+)$/.exec(event);\n      if (bend) makeMove = routes.get(to)?.find(move => move.bend === Number(bend[1]));\n    }\n\n    const scene = {labels: [], pieces: [], targets: [], paths: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#fbf5e9') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, square, extra = {}) =>\n      scene.pieces.push({id, type, ...waypoint(square), ...extra});\n    const path = (id, move, color, width) =>\n      scene.paths.push({id, points: route(move).map(center), color, width});\n    const target = (id, square, aria_label) => {\n      scene.targets.push({id, ...waypoint(square), aria_label, color: '#00000000',\n        hit_area: {x: -33, y: -30, width: 66, height: 60}});\n    };\n\n    const last = view.last_move;\n    const status = won ? text('wins', {name: names[view.winner]}) :\n      view.draw ? text('draw') :\n      over ? text('ended') :\n      text('turn_of', {name: names[seat]});\n    label('status', status, 15, 7, 32, won || view.draw ? GOLD : SEAT_INK[seat]);\n    if (won) {\n      const losingKeyExists = view.pieces.some(die => die.king && die.seat !== view.winner);\n      const winnerKey = view.pieces.find(die => die.king && die.seat === view.winner);\n      label('hint', text(!losingKeyExists ? 'key_captured' :\n        winnerKey?.sq === view.key_spaces[view.winner] ? 'key_arrived' : 'blocked'), 15, 46, 25);\n    } else if (view.draw) {\n      label('hint', text('move_limit'), 15, 46, 25);\n    } else if (active) {\n      label('hint', text(to !== null ? 'route_choice' : from === null ? 'choose_die' : 'choose_landing'), 15, 46, 25);\n    } else if (!over) {\n      label('hint', text(state.replay ? 'replay' : state.my_player_index == null ? 'spectating' : 'waiting'), 15, 46, 25);\n    }\n\n    for (const side of [1, 0]) {\n      const y = side === 1 ? 80 : 590;\n      const isTurn = !over && seat === side;\n      const isWinner = won && view.winner === side;\n      const marker = isTurn || isWinner ? '● ' : '';\n      label('seat_' + side, marker + text(side === 1 ? 'north_player' : 'south_player', {name: names[side]}),\n        15, y, 22, isWinner ? GOLD : SEAT_INK[side]);\n      label('captures_' + side, text('captured', {count: view.captured[side]}), 404, y, 22, SEAT_INK[side]);\n    }\n    if (last) {\n      const args = {from: squareName(last.from), to: squareName(last.to), top: dice.get(last.to)?.top ?? ''};\n      label('last_roll', text(last.captured ? 'last_capture' : 'last_roll', args), 15, 622, 23, GOLD);\n      if (from === null) path('last_route', last, '#e8c16bb0', 5);\n    } else if (!over) {\n      label('objective', text('objective'), 15, 622, 23, GOLD);\n    }\n\n    for (const square of view.key_spaces) piece('goal_' + square, 'goal', square, {z: -2});\n    for (const die of view.pieces) {\n      const owner = die.seat === 0 ? 'south' : 'north';\n      const aria = text(owner + (die.king ? '_key_on_square' : '_die_on_square'),\n        {square: squareName(die.sq), top: die.top});\n      const selectable = origins.has(die.sq) && (to === null || from === die.sq);\n      if (selectable) {\n        piece('origin_ring_' + die.sq, die.sq === from ? 'chosen' : 'available', die.sq, {z: -1});\n        target('origin_' + die.sq, die.sq, aria);\n      }\n      piece('die_' + die.sq, (die.king ? 'key_' : 'die_') + die.seat, die.sq,\n        {die_value: die.top, aria_label: aria, selected: die.sq === from});\n      if (die.king) scene.pieces.push({id: 'crown_' + die.sq, type: 'crown', board: 'main',\n        parent: 'die_' + die.sq, position: {x: 15, y: -15}, text: '♛', z: 1});\n    }\n    if (to === null) {\n      for (const [square, options] of routes) {\n        const capture = dice.has(square);\n        const preview = options.length === 1 ? faceAfter(dice.get(from), options[0]) : '↱';\n        piece('preview_' + square, capture ? 'capture' : 'landing', square,\n          {text: String(preview), z: 3});\n        target('land_' + square, square, text(options.length > 1 ?\n          (capture ? 'capture_routes' : 'landing_routes') :\n          (capture ? 'capture_face' : 'landing_face'), {square: squareName(square), top: preview}));\n      }\n    } else {\n      const options = routes.get(to);\n      if (options) {\n        piece('chosen_landing', 'chosen', to, {z: -1});\n        for (const [i, move] of options.entries()) {\n          const color = i === 0 ? QUIET : GOLD;\n          const preview = faceAfter(dice.get(from), move);\n          path('route_' + move.bend, move, color, 5);\n          piece('preview_' + move.bend, i === 0 ? 'landing' : 'bend_alt', move.bend,\n            {text: String(preview), z: 3});\n          target('bend_' + move.bend, move.bend,\n            text('bend_face', {square: squareName(move.bend), top: preview}));\n        }\n      }\n    }\n    if (from !== null) scene.controls.push({id: 'cancel', kind: 'button', label: text('board_cancel')});\n    return {scene, local_state: {key, from, to}, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const move = view.last_move;\n    if (!move) return [];\n    return [{piece_id: 'die_' + move.to, path: route(move).map(waypoint), duration_ms: 600}];\n  }\n};\n"
   }
 }

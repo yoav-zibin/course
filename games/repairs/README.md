@@ -3,6 +3,31 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Duell v2
+
+Export [pinned v1][duell-v1] as `server.js`, `ui.js`, `presentation.json`,
+`translations.json` and `ui_instructions.txt`. Exclude the reducer from
+the presentation and the synthesized English locale from the translations.
+Copy `unit_tests.json` from the [original authored package][duell-original].
+Use sorted two-space UTF-8 JSON and a final newline in each file. Apply
+[duell-v1.patch](duell-v1.patch) with `patch -p1`. The maintained
+[package](../declarative/duell.json) regenerates its board from
+[the reducer](../declarative/duell_ui.js) with
+`python3 tools/build_archived_positions.py duell`.
+
+The [Parker rulebook][duell-rules] and [David Parlett's account of
+Conquest][duell-parlett] describe the exact roll distance, single optional
+right-angle turn, and immediate wins by key capture or reaching the opposing
+key space. BuildPlay uses nine files and eight ranks, South first, a loss
+when blocked, and a 300-move draw limit. The board now previews the resulting
+face for each route, shows the last roll and explains the finish. The computer
+checks landing occupancy before treating the far key square as a threat.
+
+[duell-v1]: https://buildplay.fun/games/fcc286f2-55a0-411f-86bc-91f4363673a3/versions/1
+[duell-original]: https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/duell.json
+[duell-rules]: https://www.spiele4us.de/wp-content/uploads/2022/10/duell-von-parker-1975-gebraucht-g003201720.pdf#page=2
+[duell-parlett]: https://www.parlettgames.uk/gamester/conquest.html
+
 ### Y v2
 
 Export [pinned v1][y-v1] as `server.js`, `ui.js`, `presentation.json`,
