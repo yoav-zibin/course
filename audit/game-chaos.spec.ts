@@ -156,10 +156,11 @@ for(const {game,players} of cases)test(`${game.name} [${game.id}@${game.version}
     initialBoard=true;
     const touch=isMobile?await page.context().newCDPSession(page):null;
     const passDevice=page.getByRole('button',{name:'Pass the device',exact:true});
-    const finished=page.getByTestId('finished-match-actions');
+    // Match end is tracked from the single-player sync payload (matchStatus):
+    // the portal no longer renders a finished-match bar to probe.
     const alerts=page.getByRole('alert');
     for(let i=0;i<72;i++){
-      if(await finished.isVisible())break;
+      if(matchStatus==='over')break;
       if(await passDevice.isVisible()){
         actions.push({kind:'handoff',label:'Pass the device'});
         await passDevice.click();
@@ -178,7 +179,7 @@ for(const {game,players} of cases)test(`${game.name} [${game.id}@${game.version}
       // Read its existence and geometry together, then wait for the next UI.
       const board=await boardPoints(page);
       if(!board){
-        await expect.poll(async()=>await passDevice.isVisible()||await ready.isVisible()||await finished.isVisible()||await stage.isVisible(),
+        await expect.poll(async()=>await passDevice.isVisible()||await ready.isVisible()||matchStatus==='over'||await stage.isVisible(),
           {timeout:6000,message:'Expected the board, a seat handoff, or a finished match'}).toBe(true);
         continue;
       }

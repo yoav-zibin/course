@@ -40,7 +40,8 @@ test('Random opponent plays and rematches in unshareable matches', async ({page,
   }
   const rematched = page.waitForResponse(response => response.request().method() === 'POST'
     && new URL(response.url()).pathname === `/matches/${lobby.id}/rematch`);
-  const playAgain = page.getByTestId('finished-match-actions').getByRole('button', {name: 'Play again', exact: true});
+  const playAgain = page.getByRole('dialog', {name: 'Match menu', exact: true}).getByRole('button', {name: 'Play again', exact: true});
+  await page.getByTestId('match-menu-button').click();
   await playAgain.click();
   const response = await rematched;
   expect(response.ok(), await response.text()).toBeTruthy();
