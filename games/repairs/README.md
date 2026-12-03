@@ -23,6 +23,30 @@ during a chain. [Phutball Endgames are Hard][phutball-endgames] ·
 [phutball-endgames]: https://library.slmath.org/books/Book42/files/dephut.pdf
 [phutball-draws]: https://www.math.ucla.edu/~sucharit/phutball.pdf
 
+### Rook v2
+
+Export [pinned v1][rook-v1] as `server.js`, `ui.js`, `presentation.json`
+without `ui_code`, `rules.txt`, `ui_instructions.txt`, and
+`translations.json` without English. Take `unit_tests.json` from the
+[original package][rook-original]. Write sorted two-space UTF-8 JSON and
+end each file with a newline. Apply [rook-v1.patch](rook-v1.patch) with
+`patch -p1`. Rebuild the [authored package](../declarative/rook.json) from
+the [reducer](../declarative/rook_ui.js) with
+`python3 tools/build_archived_trick_games.py rook`.
+
+The [Hasbro rules][rook-rules] describe four-player Classic Rook with
+opposite-seat partnerships, a 41-card deck, 70-point opening bids, a
+five-card nest and a 300-point target. BuildPlay uses standard suit
+symbols, requires the dealer to bid after three opening passes, and caps
+the match at 30 deals. The table explains each phase, highlights legal
+cards, groups partners and their scores, and reports completed tricks
+and contracts. The score schema permits up to 465 points after an
+above-target tie leads to a further deal.
+
+[rook-v1]: https://buildplay.fun/games/bd32b8ff-0a2e-4c3c-92c1-0f8f86f7a438/versions/1
+[rook-original]: https://github.com/yoav-zibin/course/blob/b3264d42ce161f6b1b8b8f8953744723b970bbdd/games/declarative/rook.json
+[rook-rules]: https://www.hasbro.com/common/documents/dad2886e1c4311ddbd0b0800200c9a66/6CD81F5B5056900B10F3889FF6C3D912.pdf
+
 ### Tabula v2
 
 Export [pinned v1][tabula-v1] as `server.js`, `ui.js`, `presentation.json`
