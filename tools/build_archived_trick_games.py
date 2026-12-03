@@ -74,10 +74,11 @@ INSTRUCTIONS = (
 
 
 def rebuild(kind, package, source):
-    if kind == "mouche":
+    if kind in {"german_whist", "mouche"}:
         ui = package["declarative_ui"]
-        authored_ui = (PACKAGES / "mouche_ui.js").read_text(encoding="utf-8")
-        ui["ui_code"] = f"const WORDS = {json.dumps(ui['strings'], ensure_ascii=False)};\n\n" + authored_ui
+        authored_ui = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
+        words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=kind == "german_whist")
+        ui["ui_code"] = f"const WORDS = {words};\n\n" + authored_ui
         return
 
     suits = ("CSHD" if kind in {"doppelkopf", "schafkopf"} else

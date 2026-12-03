@@ -3556,3 +3556,27 @@ See the [Lemery Games rulebook][bagh-chal-lemery] and
 [bagh-chal-original]: https://github.com/yoav-zibin/course/blob/0a9c63ce3eaade1a98b20b8499b57210efa44d60/games/declarative/bagh_chal.json
 [bagh-chal-lemery]: https://c.tabletopia.com/games/bagh-chal-the-ancient-game-of-nepal/rules/bagh-chal-rulebook/en
 [bagh-chal-nepal]: https://www.baghchaal.com/rules/
+
+### German Whist v2
+
+Export the rules and reducer from [pinned v1][german-whist-v1] to
+`server.js` and `ui.js`. Save the presentation without `ui_code`, the
+seven authored translations, the [original approved examples][german-whist-source],
+and the English interface instructions as `presentation.json`,
+`translations.json`, `unit_tests.json`, and `ui_instructions.txt`.
+Use sorted two-space UTF-8 JSON and a final newline in each export.
+Apply [german-whist-v1.patch](german-whist-v1.patch) with `patch -p1`.
+The maintained sources are [the package](../declarative/german_whist.json)
+and [the reducer](../declarative/german_whist_ui.js).
+
+The opening deal uses the platform's match-specific shuffle. The table
+shows trump, the current phase and leader, playable cards, the public
+draw prize, the last trick and its winner, and the scoring-stage totals.
+The two-player variant requires following suit in both stages and plays
+all 26 tricks. Only the last 13 count. See [Pagat][german-whist-pagat]
+and [Card Commons][german-whist-commons].
+
+[german-whist-v1]: https://buildplay.fun/games/0a2bb36a-2929-406c-abd2-fbd5cde744d2/versions/1
+[german-whist-source]: https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/german_whist.json
+[german-whist-pagat]: https://www.pagat.com/whist/german_whist.html
+[german-whist-commons]: https://play.jamesdamore.com/german-whist/rules/

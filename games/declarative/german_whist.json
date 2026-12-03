@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "German Whist is a two-player trick-taking card game, played with a standard 52-card deck. Ranks run ace high to 2 low. This package uses one variant only: the winner is decided by the tricks won in the second stage of the hand, not by all 26 tricks. Setup: deal 13 cards to each player, alternating, starting with seat 0 (the non-dealer). Turn the 27th card face up; its suit is trump for the whole hand. The remaining 25 cards form the face-down talon. Play: seat 0 leads the first trick. The leader plays any card; the follower must follow suit if able. The highest card of the led suit wins the trick, unless the follower plays a trump, in which case the highest trump wins. A card of another suit never wins. The trick winner leads the next trick. Stage 1 (the first 13 tricks): after each trick, the winner takes the face-up card, the loser takes the next face-down talon card unseen, and the next talon card is turned face up. Each player keeps 13 cards in hand until the talon is empty. Stage 2 (the last 13 tricks): no cards are drawn; hands shrink as tricks are played until both hands are empty. Ending: after 26 tricks the player who won more tricks in stage 2 wins the hand. Stage 2 has 13 tricks, so there is no tie. In a single-player match the computer leads its lowest non-trump card, follows by winning cheaply when it can, and otherwise plays its lowest legal card.",
-  "ui_instructions": "Tap a highlighted card to play it.",
+  "ui_instructions": "Tap a highlighted card. Follow the led suit if you have it. In stage 1, the trick winner draws the face-up card. Only stage 2 tricks count toward the result.",
   "tutorial": {
     "text": "Lead a card, follow suit if you can, and win the most tricks in the last 13 tricks.",
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Deal 13 cards each. The upcard's suit is trump.</p><p>Lead a card. Follow suit if you can. The highest card of the led suit wins the trick, unless a trump is played.</p><p>In the first 13 tricks, the winner takes the upcard and the loser draws from the talon. In the last 13 tricks, no cards are drawn.</p><p>Win the most tricks in the last 13 tricks to win the hand.</p>"
@@ -179,6 +179,10 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 1
+            },
+            "prize": {
+              "type": "string",
+              "pattern": "^(A|K|Q|J|10|[2-9])(S|H|D|C)$"
             }
           }
         },
@@ -362,6 +366,10 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 1
+            },
+            "prize": {
+              "type": "string",
+              "pattern": "^(A|K|Q|J|10|[2-9])(S|H|D|C)$"
             }
           }
         },
@@ -456,65 +464,65 @@
         "state": {
           "hands": [
             [
-              "4S",
               "QH",
-              "JH",
-              "10H",
-              "7H",
-              "5H",
-              "10D",
-              "7D",
+              "4H",
+              "AD",
+              "4D",
               "2D",
+              "AC",
               "KC",
-              "9C",
               "8C",
-              "5C"
+              "7C",
+              "6C",
+              "4C",
+              "3C",
+              "2C"
             ],
             [
-              "AS",
+              "KS",
               "QS",
               "6S",
-              "AH",
-              "2H",
-              "AD",
-              "QD",
+              "5S",
+              "3S",
+              "2S",
+              "KH",
+              "JH",
+              "10H",
+              "5H",
               "JD",
-              "9D",
-              "4D",
-              "10C",
-              "4C",
-              "3C"
+              "7D",
+              "10C"
             ]
           ],
           "talon": [
-            "QC",
-            "9S",
-            "3D",
-            "JS",
-            "3S",
-            "JC",
-            "7C",
-            "5D",
-            "8H",
+            "QD",
             "10S",
-            "AC",
-            "8D",
-            "8S",
+            "9S",
             "KD",
-            "KS",
-            "6C",
-            "2C",
-            "6H",
-            "4H",
-            "5S",
+            "3D",
+            "8D",
+            "5D",
             "9H",
-            "2S",
-            "KH",
+            "QC",
+            "AH",
+            "7S",
+            "7H",
+            "10D",
+            "8S",
+            "9C",
+            "9D",
             "3H",
-            "7S"
+            "4S",
+            "6H",
+            "8H",
+            "2H",
+            "6D",
+            "5C",
+            "JS",
+            "AS"
           ],
-          "upcard": "6D",
-          "trump": "D",
+          "upcard": "JC",
+          "trump": "C",
           "trick": {
             "leader": 0,
             "cards": []
@@ -532,75 +540,75 @@
         "player_id": "u1",
         "other_player_id": "u2",
         "move": {
-          "card": "5C"
+          "card": "2C"
         },
         "expected_state": {
           "hands": [
             [
-              "4S",
               "QH",
-              "JH",
-              "10H",
-              "7H",
-              "5H",
-              "10D",
-              "7D",
-              "2D",
-              "KC",
-              "9C",
-              "8C"
-            ],
-            [
-              "AS",
-              "QS",
-              "6S",
-              "AH",
-              "2H",
+              "4H",
               "AD",
-              "QD",
-              "JD",
-              "9D",
               "4D",
-              "10C",
+              "2D",
+              "AC",
+              "KC",
+              "8C",
+              "7C",
+              "6C",
               "4C",
               "3C"
+            ],
+            [
+              "KS",
+              "QS",
+              "6S",
+              "5S",
+              "3S",
+              "2S",
+              "KH",
+              "JH",
+              "10H",
+              "5H",
+              "JD",
+              "7D",
+              "10C"
             ]
           ],
           "talon": [
-            "QC",
-            "9S",
-            "3D",
-            "JS",
-            "3S",
-            "JC",
-            "7C",
-            "5D",
-            "8H",
+            "QD",
             "10S",
-            "AC",
-            "8D",
-            "8S",
+            "9S",
             "KD",
-            "KS",
-            "6C",
-            "2C",
-            "6H",
-            "4H",
-            "5S",
+            "3D",
+            "8D",
+            "5D",
             "9H",
-            "2S",
-            "KH",
+            "QC",
+            "AH",
+            "7S",
+            "7H",
+            "10D",
+            "8S",
+            "9C",
+            "9D",
             "3H",
-            "7S"
+            "4S",
+            "6H",
+            "8H",
+            "2H",
+            "6D",
+            "5C",
+            "JS",
+            "AS"
           ],
-          "upcard": "6D",
-          "trump": "D",
+          "upcard": "JC",
+          "trump": "C",
           "trick": {
             "leader": 0,
             "cards": [
               {
                 "player": 0,
-                "card": "5C"
+                "card": "2C"
               }
             ]
           },
@@ -619,26 +627,26 @@
         ],
         "view_of_mover": {
           "hand": [
-            "4S",
             "QH",
-            "JH",
-            "10H",
-            "7H",
-            "5H",
-            "10D",
-            "7D",
+            "4H",
+            "AD",
+            "4D",
             "2D",
+            "AC",
             "KC",
-            "9C",
             "8C",
-            "5C"
+            "7C",
+            "6C",
+            "4C",
+            "3C",
+            "2C"
           ],
           "hand_counts": [
             13,
             13
           ],
-          "upcard": "6D",
-          "trump": "D",
+          "upcard": "JC",
+          "trump": "C",
           "talon_count": 26,
           "trick": {
             "leader": 0,
@@ -654,68 +662,68 @@
           "winner": null,
           "options": [
             {
-              "card": "4S"
-            },
-            {
               "card": "QH"
             },
             {
-              "card": "JH"
+              "card": "4H"
             },
             {
-              "card": "10H"
+              "card": "AD"
             },
             {
-              "card": "7H"
-            },
-            {
-              "card": "5H"
-            },
-            {
-              "card": "10D"
-            },
-            {
-              "card": "7D"
+              "card": "4D"
             },
             {
               "card": "2D"
             },
             {
-              "card": "KC"
+              "card": "AC"
             },
             {
-              "card": "9C"
+              "card": "KC"
             },
             {
               "card": "8C"
             },
             {
-              "card": "5C"
+              "card": "7C"
+            },
+            {
+              "card": "6C"
+            },
+            {
+              "card": "4C"
+            },
+            {
+              "card": "3C"
+            },
+            {
+              "card": "2C"
             }
           ]
         },
         "view_of_other": {
           "hand": [
-            "AS",
+            "KS",
             "QS",
             "6S",
-            "AH",
-            "2H",
-            "AD",
-            "QD",
+            "5S",
+            "3S",
+            "2S",
+            "KH",
+            "JH",
+            "10H",
+            "5H",
             "JD",
-            "9D",
-            "4D",
-            "10C",
-            "4C",
-            "3C"
+            "7D",
+            "10C"
           ],
           "hand_counts": [
             13,
             13
           ],
-          "upcard": "6D",
-          "trump": "D",
+          "upcard": "JC",
+          "trump": "C",
           "talon_count": 26,
           "trick": {
             "leader": 0,
@@ -733,32 +741,32 @@
         },
         "expected_view_of_mover": {
           "hand": [
-            "4S",
             "QH",
-            "JH",
-            "10H",
-            "7H",
-            "5H",
-            "10D",
-            "7D",
+            "4H",
+            "AD",
+            "4D",
             "2D",
+            "AC",
             "KC",
-            "9C",
-            "8C"
+            "8C",
+            "7C",
+            "6C",
+            "4C",
+            "3C"
           ],
           "hand_counts": [
             12,
             13
           ],
-          "upcard": "6D",
-          "trump": "D",
+          "upcard": "JC",
+          "trump": "C",
           "talon_count": 26,
           "trick": {
             "leader": 0,
             "cards": [
               {
                 "player": 0,
-                "card": "5C"
+                "card": "2C"
               }
             ]
           },
@@ -774,33 +782,33 @@
         },
         "expected_view_of_other": {
           "hand": [
-            "AS",
+            "KS",
             "QS",
             "6S",
-            "AH",
-            "2H",
-            "AD",
-            "QD",
+            "5S",
+            "3S",
+            "2S",
+            "KH",
+            "JH",
+            "10H",
+            "5H",
             "JD",
-            "9D",
-            "4D",
-            "10C",
-            "4C",
-            "3C"
+            "7D",
+            "10C"
           ],
           "hand_counts": [
             12,
             13
           ],
-          "upcard": "6D",
-          "trump": "D",
+          "upcard": "JC",
+          "trump": "C",
           "talon_count": 26,
           "trick": {
             "leader": 0,
             "cards": [
               {
                 "player": 0,
-                "card": "5C"
+                "card": "2C"
               }
             ]
           },
@@ -815,12 +823,6 @@
           "options": [
             {
               "card": "10C"
-            },
-            {
-              "card": "4C"
-            },
-            {
-              "card": "3C"
             }
           ]
         },
@@ -1034,7 +1036,8 @@
                 "card": "10C"
               }
             ],
-            "winner": 1
+            "winner": 1,
+            "prize": "JS"
           },
           "tricks": [
             0,
@@ -1206,7 +1209,8 @@
                 "card": "10C"
               }
             ],
-            "winner": 1
+            "winner": 1,
+            "prize": "JS"
           },
           "tricks": [
             0,
@@ -1296,7 +1300,8 @@
                 "card": "10C"
               }
             ],
-            "winner": 1
+            "winner": 1,
+            "prize": "JS"
           },
           "tricks": [
             0,
@@ -2032,7 +2037,13 @@
             "caption": "After: spectator",
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"24\" font-family=\"sans-serif\">German Whist</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"24\" font-family=\"sans-serif\">Trump: D   Talon: 0</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"24\" font-family=\"sans-serif\">Stage 2   Tricks: 4-9</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"24\" font-family=\"sans-serif\">Hand: hidden</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"24\" font-family=\"sans-serif\">Last trick: AD KC</text></svg>"
           }
-        ]
+        ],
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u2"
+          ]
+        }
       },
       {
         "name": "Final trick with a pot",
@@ -2322,7 +2333,13 @@
             "caption": "After: spectator",
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"24\" font-family=\"sans-serif\">German Whist</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"24\" font-family=\"sans-serif\">Trump: S   Talon: 0</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"24\" font-family=\"sans-serif\">Stage 2   Tricks: 7-6</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"24\" font-family=\"sans-serif\">Hand: hidden</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"24\" font-family=\"sans-serif\">Last trick: QS 7S</text></svg>"
           }
-        ]
+        ],
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
       },
       {
         "name": "Must follow suit",
@@ -2580,86 +2597,98 @@
       }
     ]
   },
-  "server_code": "\"use strict\";\n\n// German Whist server code (v2 Game API).\n// 2 players, standard 52-card deck, A high to 2 low.\n// Deal: 13 cards each (alternating, seat 0 first), 27th card face-up as the\n// upcard; its suit is trump for the whole hand. The remaining 25 cards are\n// the face-down talon.\n// Stage 1 (first 13 tricks): the trick winner takes the upcard, the loser\n// takes the next face-down talon card unseen, and the next talon card is\n// turned face-up. Hands stay at 13 cards until the talon is exhausted.\n// Stage 2 (remaining 13 tricks): no replenishment; hands shrink to zero.\n// Winner: most tricks in STAGE 2 only (13 tricks, so no tie is possible).\n// The opening shuffle is derived deterministically from the player ids and\n// the pot (FNV-1a hash + splitmix-style PRNG), never from ctx.random(),\n// so newMatch is fully verifiable and identical for identical contexts.\n\nconst RANKS = [\"A\", \"K\", \"Q\", \"J\", \"10\", \"9\", \"8\", \"7\", \"6\", \"5\", \"4\", \"3\", \"2\"];\nconst RANK_VALUE = { A: 14, K: 13, Q: 12, J: 11, \"10\": 10, \"9\": 9, \"8\": 8, \"7\": 7, \"6\": 6, \"5\": 5, \"4\": 4, \"3\": 3, \"2\": 2 };\nconst SUITS = [\"S\", \"H\", \"D\", \"C\"];\nconst SUIT_ORDER = { S: 0, H: 1, D: 2, C: 3 };\n\nfunction rankOf(card) {\n  return card.length === 3 ? card.slice(0, 2) : card[0];\n}\nfunction suitOf(card) {\n  return card[card.length - 1];\n}\nfunction isCard(card) {\n  return typeof card === \"string\" && card.length >= 2 && card.length <= 3 &&\n    Object.prototype.hasOwnProperty.call(RANK_VALUE, rankOf(card)) &&\n    Object.prototype.hasOwnProperty.call(SUIT_ORDER, suitOf(card)) &&\n    (card.length === 2 || rankOf(card) === \"10\");\n}\nfunction sortHand(hand) {\n  return hand.slice().sort(function (a, b) {\n    const s = SUIT_ORDER[suitOf(a)] - SUIT_ORDER[suitOf(b)];\n    if (s !== 0) return s;\n    return RANK_VALUE[rankOf(b)] - RANK_VALUE[rankOf(a)];\n  });\n}\nfunction hashIds(ids, pot) {\n  let h = 2166136261 >>> 0;\n  const s = ids.join(\"|\") + \"|\" + String(pot);\n  for (let i = 0; i < s.length; i++) {\n    h ^= s.charCodeAt(i);\n    h = Math.imul(h, 16777619);\n  }\n  return h >>> 0;\n}\nfunction rngFromSeed(seed) {\n  let a = seed >>> 0;\n  return function () {\n    a |= 0;\n    a = (a + 0x6d2b79f5) | 0;\n    let t = Math.imul(a ^ (a >>> 15), 1 | a);\n    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n}\nfunction shuffledDeck(rng) {\n  const deck = [];\n  for (const suit of SUITS) {\n    for (const rank of RANKS) deck.push(rank + suit);\n  }\n  for (let i = deck.length - 1; i > 0; i--) {\n    const j = Math.floor(rng() * (i + 1));\n    const tmp = deck[i];\n    deck[i] = deck[j];\n    deck[j] = tmp;\n  }\n  return deck;\n}\nfunction legalCards(state, seat) {\n  const hand = state.hands[seat];\n  const trick = state.trick.cards;\n  if (trick.length === 0) return hand.slice();\n  const ledSuit = suitOf(trick[0].card);\n  const follow = hand.filter(function (c) { return suitOf(c) === ledSuit; });\n  return follow.length > 0 ? follow : hand.slice();\n}\nfunction trickWinner(state) {\n  const led = state.trick.cards[0];\n  const fol = state.trick.cards[1];\n  if (suitOf(fol.card) === state.trump && suitOf(led.card) !== state.trump) return fol.player;\n  if (suitOf(fol.card) === suitOf(led.card) && RANK_VALUE[rankOf(fol.card)] > RANK_VALUE[rankOf(led.card)]) return fol.player;\n  return led.player;\n}\nfunction lowestCard(cards) {\n  return cards.slice().sort(function (a, b) {\n    const r = RANK_VALUE[rankOf(a)] - RANK_VALUE[rankOf(b)];\n    if (r !== 0) return r;\n    return SUIT_ORDER[suitOf(a)] - SUIT_ORDER[suitOf(b)];\n  })[0];\n}\nfunction endPayouts(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  const payouts = {};\n  payouts[humans[0].id] = ctx.pot;\n  return payouts;\n}\nfunction copyState(state) {\n  return {\n    hands: [state.hands[0].slice(), state.hands[1].slice()],\n    talon: state.talon.slice(),\n    upcard: state.upcard,\n    trump: state.trump,\n    trick: { leader: state.trick.leader, cards: state.trick.cards.map(function (c) { return { player: c.player, card: c.card }; }) },\n    last_trick: state.last_trick === null ? null : { leader: state.last_trick.leader, cards: state.last_trick.cards.map(function (c) { return { player: c.player, card: c.card }; }), winner: state.last_trick.winner },\n    tricks: [state.tricks[0], state.tricks[1]],\n    stage: state.stage,\n    tricks_played: state.tricks_played,\n    winner: state.winner,\n    to_move: state.to_move\n  };\n}\n\nconst game = {\n  newMatch(ctx) {\n    const rng = rngFromSeed(hashIds(ctx.players.map(function (p) { return p.id; }), ctx.pot));\n    const deck = shuffledDeck(rng);\n    const hand0 = sortHand(deck.filter(function (_c, i) { return i < 26 && i % 2 === 0; }));\n    const hand1 = sortHand(deck.filter(function (_c, i) { return i < 26 && i % 2 === 1; }));\n    const upcard = deck[26];\n    const state = {\n      hands: [hand0, hand1],\n      talon: deck.slice(27),\n      upcard: upcard,\n      trump: suitOf(upcard),\n      trick: { leader: 0, cards: [] },\n      last_trick: null,\n      tricks: [0, 0],\n      stage: 1,\n      tricks_played: 0,\n      winner: null,\n      to_move: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a card like AS\");\n    }\n    if (typeof move.card !== \"string\" || !isCard(move.card)) {\n      throw new InvalidMove(\"that is not a valid card\");\n    }\n    if (state.winner !== null) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    const hand = state.hands[seat];\n    if (hand.indexOf(move.card) < 0) {\n      throw new InvalidMove(\"that card is not in your hand\");\n    }\n    const legal = legalCards(state, seat);\n    if (legal.indexOf(move.card) < 0) {\n      throw new InvalidMove(\"you must follow suit\");\n    }\n    const next = copyState(state);\n    next.hands[seat] = next.hands[seat].filter(function (c) { return c !== move.card; });\n    next.trick.cards.push({ player: seat, card: move.card });\n    if (next.trick.cards.length === 1) {\n      next.to_move = 1 - seat;\n      return { state: next, turn: [ctx.players[1 - seat].id] };\n    }\n    const winner = trickWinner(next);\n    const loser = 1 - winner;\n    next.last_trick = { leader: next.trick.leader, cards: next.trick.cards.slice(), winner: winner };\n    next.trick = { leader: winner, cards: [] };\n    next.tricks_played += 1;\n    if (next.stage === 1) {\n      if (next.upcard !== null) {\n        next.hands[winner].push(next.upcard);\n      }\n      if (next.talon.length > 0) {\n        next.hands[loser].push(next.talon[0]);\n        next.talon = next.talon.slice(1);\n      }\n      next.upcard = next.talon.length > 0 ? next.talon[0] : null;\n      if (next.upcard !== null) {\n        next.talon = next.talon.slice(1);\n      }\n      next.hands[0] = sortHand(next.hands[0]);\n      next.hands[1] = sortHand(next.hands[1]);\n      if (next.tricks_played === 13) {\n        next.stage = 2;\n        next.upcard = null;\n        next.talon = [];\n      }\n    } else {\n      next.tricks[winner] += 1;\n    }\n    next.to_move = winner;\n    if (next.tricks_played === 26) {\n      next.winner = next.tricks[0] > next.tricks[1] ? 0 : 1;\n      return { state: next, turn: null, payouts: endPayouts(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[winner].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalCards(state, seat);\n    if (state.trick.cards.length === 0) {\n      const nonTrump = legal.filter(function (c) { return suitOf(c) !== state.trump; });\n      const pool = nonTrump.length > 0 ? nonTrump : legal;\n      return { card: lowestCard(pool) };\n    }\n    const led = state.trick.cards[0];\n    const winning = legal.filter(function (c) {\n      if (suitOf(c) === state.trump && suitOf(led.card) !== state.trump) return true;\n      return suitOf(c) === suitOf(led.card) && RANK_VALUE[rankOf(c)] > RANK_VALUE[rankOf(led.card)];\n    });\n    if (winning.length > 0) {\n      const sameSuit = winning.filter(function (c) { return suitOf(c) === suitOf(led.card); });\n      const pool = sameSuit.length > 0 ? sameSuit : winning;\n      return { card: lowestCard(pool) };\n    }\n    return { card: lowestCard(legal) };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalCards(state, seat);\n    return { card: legal[Math.floor(ctx.random() * legal.length)] };\n  },\n\n  viewFor(state, playerId, ctx) {\n    const seat = playerId === null ? -1 : ctx.players.findIndex(function (p) { return p.id === playerId; });\n    return {\n      hand: seat >= 0 ? state.hands[seat].slice() : [],\n      hand_counts: [state.hands[0].length, state.hands[1].length],\n      upcard: state.upcard,\n      trump: state.trump,\n      talon_count: state.talon.length + (state.upcard !== null ? 1 : 0),\n      trick: { leader: state.trick.leader, cards: state.trick.cards.map(function (c) { return { player: c.player, card: c.card }; }) },\n      last_trick: state.last_trick === null ? null : { leader: state.last_trick.leader, cards: state.last_trick.cards.map(function (c) { return { player: c.player, card: c.card }; }), winner: state.last_trick.winner },\n      tricks: [state.tricks[0], state.tricks[1]],\n      stage: state.stage,\n      tricks_played: state.tricks_played,\n      winner: state.winner\n    };\n  }\n};\n\n// Offer only the active viewer's legal choices.\n{\n  const originalViewFor = game.viewFor;\n  game.viewFor = (state, playerId, ctx) => {\n    const view = originalViewFor.call(game, state, playerId, ctx);\n    const seat = ctx.players.findIndex(player => player.id === playerId);\n    const active = seat >= 0 && seat === state.to_move && state.winner == null && state.phase !== 'over';\n    return {...view, options: active ? legalCards(state, seat).map(card => ({card})) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// German Whist server code (v2 Game API).\n// 2 players, standard 52-card deck, A high to 2 low.\n// Deal: 13 cards each (alternating, seat 0 first), 27th card face-up as the\n// upcard; its suit is trump for the whole hand. The remaining 25 cards are\n// the face-down talon.\n// Stage 1 (first 13 tricks): the trick winner takes the upcard, the loser\n// takes the next face-down talon card unseen, and the next talon card is\n// turned face-up. Hands stay at 13 cards until the talon is exhausted.\n// Stage 2 (remaining 13 tricks): no replenishment; hands shrink to zero.\n// Winner: most tricks in STAGE 2 only (13 tricks, so no tie is possible).\n// The platform supplies a deterministic, match-specific random stream.\n\nconst RANKS = [\"A\", \"K\", \"Q\", \"J\", \"10\", \"9\", \"8\", \"7\", \"6\", \"5\", \"4\", \"3\", \"2\"];\nconst RANK_VALUE = { A: 14, K: 13, Q: 12, J: 11, \"10\": 10, \"9\": 9, \"8\": 8, \"7\": 7, \"6\": 6, \"5\": 5, \"4\": 4, \"3\": 3, \"2\": 2 };\nconst SUITS = [\"S\", \"H\", \"D\", \"C\"];\nconst SUIT_ORDER = { S: 0, H: 1, D: 2, C: 3 };\n\nfunction rankOf(card) {\n  return card.length === 3 ? card.slice(0, 2) : card[0];\n}\nfunction suitOf(card) {\n  return card[card.length - 1];\n}\nfunction isCard(card) {\n  return typeof card === \"string\" && card.length >= 2 && card.length <= 3 &&\n    Object.prototype.hasOwnProperty.call(RANK_VALUE, rankOf(card)) &&\n    Object.prototype.hasOwnProperty.call(SUIT_ORDER, suitOf(card)) &&\n    (card.length === 2 || rankOf(card) === \"10\");\n}\nfunction sortHand(hand) {\n  return hand.slice().sort(function (a, b) {\n    const s = SUIT_ORDER[suitOf(a)] - SUIT_ORDER[suitOf(b)];\n    if (s !== 0) return s;\n    return RANK_VALUE[rankOf(b)] - RANK_VALUE[rankOf(a)];\n  });\n}\nfunction shuffledDeck(rng) {\n  const deck = [];\n  for (const suit of SUITS) {\n    for (const rank of RANKS) deck.push(rank + suit);\n  }\n  for (let i = deck.length - 1; i > 0; i--) {\n    const j = Math.floor(rng() * (i + 1));\n    const tmp = deck[i];\n    deck[i] = deck[j];\n    deck[j] = tmp;\n  }\n  return deck;\n}\nfunction legalCards(state, seat) {\n  const hand = state.hands[seat];\n  const trick = state.trick.cards;\n  if (trick.length === 0) return hand.slice();\n  const ledSuit = suitOf(trick[0].card);\n  const follow = hand.filter(function (c) { return suitOf(c) === ledSuit; });\n  return follow.length > 0 ? follow : hand.slice();\n}\nfunction trickWinner(state) {\n  const led = state.trick.cards[0];\n  const fol = state.trick.cards[1];\n  if (suitOf(fol.card) === state.trump && suitOf(led.card) !== state.trump) return fol.player;\n  if (suitOf(fol.card) === suitOf(led.card) && RANK_VALUE[rankOf(fol.card)] > RANK_VALUE[rankOf(led.card)]) return fol.player;\n  return led.player;\n}\nfunction lowestCard(cards) {\n  return cards.slice().sort(function (a, b) {\n    const r = RANK_VALUE[rankOf(a)] - RANK_VALUE[rankOf(b)];\n    if (r !== 0) return r;\n    return SUIT_ORDER[suitOf(a)] - SUIT_ORDER[suitOf(b)];\n  })[0];\n}\nfunction endPayouts(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  const payouts = {};\n  payouts[humans[0].id] = ctx.pot;\n  return payouts;\n}\nfunction copyState(state) {\n  return {\n    hands: [state.hands[0].slice(), state.hands[1].slice()],\n    talon: state.talon.slice(),\n    upcard: state.upcard,\n    trump: state.trump,\n    trick: { leader: state.trick.leader, cards: state.trick.cards.map(function (c) { return { player: c.player, card: c.card }; }) },\n    last_trick: state.last_trick === null ? null : { leader: state.last_trick.leader, cards: state.last_trick.cards.map(function (c) { return { player: c.player, card: c.card }; }), winner: state.last_trick.winner, ...(state.last_trick.prize ? {prize: state.last_trick.prize} : {}) },\n    tricks: [state.tricks[0], state.tricks[1]],\n    stage: state.stage,\n    tricks_played: state.tricks_played,\n    winner: state.winner,\n    to_move: state.to_move\n  };\n}\n\nconst game = {\n  newMatch(ctx) {\n    const deck = shuffledDeck(() => ctx.random());\n    const hand0 = sortHand(deck.filter(function (_c, i) { return i < 26 && i % 2 === 0; }));\n    const hand1 = sortHand(deck.filter(function (_c, i) { return i < 26 && i % 2 === 1; }));\n    const upcard = deck[26];\n    const state = {\n      hands: [hand0, hand1],\n      talon: deck.slice(27),\n      upcard: upcard,\n      trump: suitOf(upcard),\n      trick: { leader: 0, cards: [] },\n      last_trick: null,\n      tricks: [0, 0],\n      stage: 1,\n      tricks_played: 0,\n      winner: null,\n      to_move: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a card like AS\");\n    }\n    if (typeof move.card !== \"string\" || !isCard(move.card)) {\n      throw new InvalidMove(\"that is not a valid card\");\n    }\n    if (state.winner !== null) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    const hand = state.hands[seat];\n    if (hand.indexOf(move.card) < 0) {\n      throw new InvalidMove(\"that card is not in your hand\");\n    }\n    const legal = legalCards(state, seat);\n    if (legal.indexOf(move.card) < 0) {\n      throw new InvalidMove(\"you must follow suit\");\n    }\n    const next = copyState(state);\n    next.hands[seat] = next.hands[seat].filter(function (c) { return c !== move.card; });\n    next.trick.cards.push({ player: seat, card: move.card });\n    if (next.trick.cards.length === 1) {\n      next.to_move = 1 - seat;\n      return { state: next, turn: [ctx.players[1 - seat].id] };\n    }\n    const winner = trickWinner(next);\n    const loser = 1 - winner;\n    next.last_trick = { leader: next.trick.leader, cards: next.trick.cards.slice(), winner: winner };\n    next.trick = { leader: winner, cards: [] };\n    next.tricks_played += 1;\n    if (next.stage === 1) {\n      if (next.upcard !== null) {\n        next.last_trick.prize = next.upcard;\n        next.hands[winner].push(next.upcard);\n      }\n      if (next.talon.length > 0) {\n        next.hands[loser].push(next.talon[0]);\n        next.talon = next.talon.slice(1);\n      }\n      next.upcard = next.talon.length > 0 ? next.talon[0] : null;\n      if (next.upcard !== null) {\n        next.talon = next.talon.slice(1);\n      }\n      next.hands[0] = sortHand(next.hands[0]);\n      next.hands[1] = sortHand(next.hands[1]);\n      if (next.tricks_played === 13) {\n        next.stage = 2;\n        next.upcard = null;\n        next.talon = [];\n      }\n    } else {\n      next.tricks[winner] += 1;\n    }\n    next.to_move = winner;\n    if (next.tricks_played === 26) {\n      next.winner = next.tricks[0] > next.tricks[1] ? 0 : 1;\n      return { state: next, turn: null, payouts: endPayouts(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[winner].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalCards(state, seat);\n    if (state.trick.cards.length === 0) {\n      const nonTrump = legal.filter(function (c) { return suitOf(c) !== state.trump; });\n      const pool = nonTrump.length > 0 ? nonTrump : legal;\n      return { card: lowestCard(pool) };\n    }\n    const led = state.trick.cards[0];\n    const winning = legal.filter(function (c) {\n      if (suitOf(c) === state.trump && suitOf(led.card) !== state.trump) return true;\n      return suitOf(c) === suitOf(led.card) && RANK_VALUE[rankOf(c)] > RANK_VALUE[rankOf(led.card)];\n    });\n    if (winning.length > 0) {\n      const sameSuit = winning.filter(function (c) { return suitOf(c) === suitOf(led.card); });\n      const pool = sameSuit.length > 0 ? sameSuit : winning;\n      return { card: lowestCard(pool) };\n    }\n    return { card: lowestCard(legal) };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalCards(state, seat);\n    return { card: legal[Math.floor(ctx.random() * legal.length)] };\n  },\n\n  viewFor(state, playerId, ctx) {\n    const seat = playerId === null ? -1 : ctx.players.findIndex(function (p) { return p.id === playerId; });\n    return {\n      hand: seat >= 0 ? state.hands[seat].slice() : [],\n      hand_counts: [state.hands[0].length, state.hands[1].length],\n      upcard: state.upcard,\n      trump: state.trump,\n      talon_count: state.talon.length + (state.upcard !== null ? 1 : 0),\n      trick: { leader: state.trick.leader, cards: state.trick.cards.map(function (c) { return { player: c.player, card: c.card }; }) },\n      last_trick: state.last_trick === null ? null : { leader: state.last_trick.leader, cards: state.last_trick.cards.map(function (c) { return { player: c.player, card: c.card }; }), winner: state.last_trick.winner, ...(state.last_trick.prize ? {prize: state.last_trick.prize} : {}) },\n      tricks: [state.tricks[0], state.tricks[1]],\n      stage: state.stage,\n      tricks_played: state.tricks_played,\n      winner: state.winner\n    };\n  }\n};\n\n// Offer only the active viewer's legal choices.\n{\n  const originalViewFor = game.viewFor;\n  game.viewFor = (state, playerId, ctx) => {\n    const view = originalViewFor.call(game, state, playerId, ctx);\n    const seat = ctx.players.findIndex(player => player.id === playerId);\n    const active = seat >= 0 && seat === state.to_move && state.winner == null && state.phase !== 'over';\n    return {...view, options: active ? legalCards(state, seat).map(card => ({card})) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 620,
-      "height": 590
-    },
     "boards": [
       {
+        "color": "#162f2e",
+        "height": 654,
         "id": "table",
         "kind": "free",
+        "line_color": "#162f2e",
+        "width": 460,
         "x": 0,
-        "y": 0,
-        "width": 620,
-        "height": 590,
-        "color": "#162f2e",
-        "line_color": "#162f2e"
+        "y": 0
       },
       {
+        "color": "#29473d",
+        "height": 150,
         "id": "felt",
         "kind": "zone",
-        "x": 18,
-        "y": 208,
-        "width": 584,
-        "height": 124,
-        "color": "#29473d",
-        "line_color": "#8d7650"
+        "line_color": "#8d7650",
+        "width": 432,
+        "x": 14,
+        "y": 210
       }
     ],
+    "format": "buildplay-ui",
+    "motion": {
+      "move_ms": 260,
+      "turn_pause_ms": 0
+    },
     "piece_types": {
-      "red_card": {
-        "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
-        "color": "#fff5df",
-        "text_color": "#902934"
-      },
       "black_card": {
-        "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
         "color": "#fff5df",
-        "text_color": "#233137"
+        "font_size": 30,
+        "height": 74,
+        "shape": "card",
+        "text_color": "#233137",
+        "width": 74
       },
       "halo": {
+        "color": "#e7b75d",
+        "height": 84,
         "shape": "rect",
-        "width": 76,
-        "height": 91,
-        "color": "#c9a962"
+        "width": 84
+      },
+      "red_card": {
+        "color": "#fff5df",
+        "font_size": 30,
+        "height": 74,
+        "shape": "card",
+        "text_color": "#902934",
+        "width": 74
       }
     },
     "strings": {
+      "board_finished": "Game over",
+      "board_wins": "{name} wins",
       "server_it_is_not_your_turn": "it is not your turn",
       "server_send_a_card_like_as": "send a card like AS",
       "server_that_card_is_not_in_your_hand": "that card is not in your hand",
       "server_that_is_not_a_valid_card": "that is not a valid card",
       "server_the_game_is_over": "the game is over",
       "server_you_must_follow_suit": "you must follow suit",
-      "title": "German Whist",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "board_finished": "Game over",
-      "table_player": "Player {n}",
-      "table_play": "Play {card}",
       "table_hand": "Your hand",
+      "table_play": "Play {card}",
+      "table_player": "Player {n}",
       "table_trump": "Trump {suit}",
-      "table_trick": "Trick {n}",
-      "table_bid": "Bid {n}",
-      "table_accept": "Accept trump",
-      "table_pass": "Pass"
+      "title": "German Whist",
+      "whist_draw_stage": "1 · Draw · {n}/13",
+      "whist_score_stage": "2 · Score · {n}/13",
+      "whist_final": "Final score",
+      "whist_draw_goal": "Win the face-up card",
+      "whist_you_lead": "Your turn to lead",
+      "whist_you_reply": "Your turn to reply",
+      "whist_leads": "{name} leads",
+      "whist_replies": "{name} replies",
+      "whist_score": "{n} tricks",
+      "whist_last": "Last trick: {name} won",
+      "whist_took": "Drew {card}",
+      "whist_current": "Current trick",
+      "whist_played": "{name} played {card}",
+      "whist_prize": "Winner draws",
+      "whist_prize_card": "Trick winner draws {card}",
+      "whist_stock": "Stock: {n} cards",
+      "whist_tap": "Tap a highlighted card",
+      "whist_follow": "Follow suit: {suit}",
+      "whist_void": "No {suit} in hand. Play any card."
     },
-    "ui_code": "const TABLE = {\"suits\": \"SHDC\", \"deck\": [], \"team\": false};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_card_like_as\": \"send a card like AS\", \"server_that_card_is_not_in_your_hand\": \"that card is not in your hand\", \"server_that_is_not_a_valid_card\": \"that is not a valid card\", \"server_the_game_is_over\": \"the game is over\", \"server_you_must_follow_suit\": \"you must follow suit\", \"title\": \"German Whist\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"table_trump\": \"Trump {suit}\", \"table_trick\": \"Trick {n}\", \"table_bid\": \"Bid {n}\", \"table_accept\": \"Accept trump\", \"table_pass\": \"Pass\"};\n\n// The reducer only sees the viewer's hand and server-authorized actions.\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const options = active ? (view.options || view.playable?.map(card => ({card})) ||\n      view.legal?.map(card => ({card})) || []) : [];\n    const cards = view.hand || view.your_hand || [];\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣'};\n    const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];\n    const cardFace = card => {\n      if (typeof card === 'string') {\n        return [card.slice(0, -1).toUpperCase(), suit(card.slice(-1))];\n      }\n      const [symbol, rank] = TABLE.deck[card] || [];\n      return [({11: 'J', 12: 'Q', 13: 'K', 14: 'A'})[rank] || rank, suit(symbol)];\n    };\n    const shortName = seat => {\n      const value = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      return Array.from(value).length > 16 ? Array.from(value).slice(0, 15).join('') + '…' : value;\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const permitted = new Map(options.filter(move => move.card !== undefined).map(move => [move.card, move]));\n    const playable = new Map();\n    const card = (id, value, position, selectable = false) => {\n      const [rank, symbol] = cardFace(value);\n      if (!symbol || rank === undefined) return;\n      const face = `${rank}${symbol}`;\n      const type = symbol === '♥' || symbol === '♦' ? 'red_card' : 'black_card';\n      scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face});\n      if (selectable) {\n        const target = 'play_' + id;\n        scene.targets.push({id: target, board: 'table', position,\n          hit_area: {x: -38, y: -45.5, width: 76, height: 91}, color: '#00000000',\n          aria_label: text('table_play', {card: face})});\n        playable.set(target, permitted.get(value));\n      }\n    };\n    const control = (id, content, move) => {\n      scene.controls.push({id, label: content, kind: 'button'});\n      playable.set(id, move);\n    };\n\n    label('title', text('title'), 23, 16, 31);\n    const acting = state.turn_of_player_indices?.[0];\n    const winners = view.winners || (view.winner >= 0 && view.winner !== null ? [view.winner] : []);\n    if (state.status === 'over') {\n      const winning = TABLE.team ? [] : winners;\n      const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})\n        : view.draw || view.winner === -1 || (Array.isArray(view.winners) && winners.length > 1) ? text('board_draw') : text('board_finished');\n      label('status', outcome, 24, 55);\n    } else if (active || Number.isInteger(acting)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: shortName(acting)}), 24, 55);\n    }\n\n    const score = view.scores || view.points || view.tricks || view.deal_points || [];\n    (state.players || []).forEach((_, i) => {\n      if (typeof score[i] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[i]}`,\n        24 + (i % 3) * 202, 92 + Math.floor(i / 3) * 25, 16);\n    });\n    const currentTrump = suit(view.trump ?? view.trump_suit ??\n      (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));\n    const trumpCard = view.trump_card ?? view.upcard;\n    if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');\n    if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});\n    if (view.bid > 0) label('bid', text('table_bid', {n: view.bid}), 244, 146, 18, '#f3d183');\n    if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),\n      24, 190, 18);\n\n    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || [];\n    const lastTrick = view.last_trick || view.lastTrick || [];\n    const trick = current.length ? current : (lastTrick.cards || lastTrick);\n    if (Array.isArray(trick)) trick.forEach((entry, i) => {\n      const position = {x: 310 + (i - (trick.length - 1) / 2) * 90, y: 263};\n      card('trick_' + i, entry.card ?? entry.c, position);\n      const player = entry.player ?? entry.seat ?? entry.p;\n      if (Number.isInteger(player)) label(`played_${i}`, shortName(player), position.x - 34, 314, 14);\n    });\n    if (cards.length) label('hand', text('table_hand'), 24, 351, 20, '#c7e3d6');\n    cards.forEach((value, i) => {\n      const row = Math.floor(i / 7);\n      const count = Math.min(7, cards.length - row * 7);\n      const position = {x: 310 + ((i % 7) - (count - 1) / 2) * 84, y: 422 + row * 100};\n      if (permitted.has(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});\n      card('hand_' + i, value, position, permitted.has(value));\n    });\n    for (const [index, move] of options.entries()) {\n      if (move.card !== undefined) continue;\n      const label = move.trump !== undefined ? text('table_trump', {suit: suit(move.trump)}) :\n        move.accept === true ? text('table_accept') :\n        move.bid > 0 ? text('table_bid', {n: move.bid}) : text('table_pass');\n      control('option_' + index, label, move);\n    }\n    const move = active && message.event?.type === 'tap' ? playable.get(message.event.id) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n",
-    "motion": {
-      "move_ms": 260,
-      "turn_pause_ms": 0
+    "ui_code": "const WORDS = {\"board_finished\": \"Game over\", \"board_wins\": \"{name} wins\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_card_like_as\": \"send a card like AS\", \"server_that_card_is_not_in_your_hand\": \"that card is not in your hand\", \"server_that_is_not_a_valid_card\": \"that is not a valid card\", \"server_the_game_is_over\": \"the game is over\", \"server_you_must_follow_suit\": \"you must follow suit\", \"table_hand\": \"Your hand\", \"table_play\": \"Play {card}\", \"table_player\": \"Player {n}\", \"table_trump\": \"Trump {suit}\", \"title\": \"German Whist\", \"whist_current\": \"Current trick\", \"whist_draw_goal\": \"Win the face-up card\", \"whist_draw_stage\": \"1 · Draw · {n}/13\", \"whist_final\": \"Final score\", \"whist_follow\": \"Follow suit: {suit}\", \"whist_last\": \"Last trick: {name} won\", \"whist_leads\": \"{name} leads\", \"whist_played\": \"{name} played {card}\", \"whist_prize\": \"Winner draws\", \"whist_prize_card\": \"Trick winner draws {card}\", \"whist_replies\": \"{name} replies\", \"whist_score\": \"{n} tricks\", \"whist_score_stage\": \"2 · Score · {n}/13\", \"whist_stock\": \"Stock: {n} cards\", \"whist_tap\": \"Tap a highlighted card\", \"whist_took\": \"Drew {card}\", \"whist_void\": \"No {suit} in hand. Play any card.\", \"whist_you_lead\": \"Your turn to lead\", \"whist_you_reply\": \"Your turn to reply\"};\n\nconst SUITS = {S: '♠', H: '♥', D: '♦', C: '♣'};\nconst GOLD = '#f6d187';\nconst PLAIN = '#f8f1e0';\nconst MUTED = '#c7e3d6';\nconst cardText = card => card.slice(0, -1) + SUITS[card.slice(-1)];\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const acting = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay &&\n      Number.isInteger(acting) && acting === state.acting_for_player_index;\n    const hand = view.hand || [];\n    const current = view.trick?.cards || [];\n    const last = view.last_trick;\n    const drawing = view.stage === 1;\n    const over = state.status === 'over' || Number.isInteger(view.winner);\n    const legal = new Map((active && !over ? view.options || [] : []).map(move => ['play_' + move.card, move]));\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name]);\n    const name = seat => {\n      const points = Array.from(state.players?.[seat]?.name || text('table_player', {n: seat + 1}));\n      return points.length > 14 ? points.slice(0, 13).join('') + '…' : points.join('');\n    };\n\n    const scene = {labels: [], pieces: [], targets: []};\n    const label = (id, content, x, y, font_size = 21, color = PLAIN) =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const piece = (id, type, position, extra = {}) =>\n      scene.pieces.push({id, type, board: 'table', position, ...extra});\n    const card = (value, x, y, {playable = false, dimmed = false, aria_label} = {}) => {\n      const position = {x, y};\n      const face = cardText(value);\n      const red = /[HD]$/.test(value);\n      if (playable) piece('halo_' + value, 'halo', position);\n      piece('card_' + value, red ? 'red_card' : 'black_card', position,\n        {text: face, opacity: dimmed ? 0.62 : 1, ...(aria_label ? {aria_label} : {})});\n      if (playable) scene.targets.push({\n        id: 'play_' + value, board: 'table', position, color: '#00000000',\n        hit_area: {x: -42, y: -42, width: 84, height: 84},\n        aria_label: text('table_play', {card: face})\n      });\n    };\n\n    const number = Math.min(13, (view.tricks_played || 0) + (drawing ? 1 : -12));\n    if (view.stage) label('stage', text(over ? 'whist_final' : drawing ? 'whist_draw_stage' : 'whist_score_stage',\n      {n: number}), 18, 14, 23);\n    if (view.trump) label('trump', text('table_trump', {suit: SUITS[view.trump]}), 332, 16, 21, GOLD);\n    if (over) {\n      const winner = view.winner ?? state.outcome?.winner_indices?.[0];\n      label('status', Number.isInteger(winner) ? text('board_wins', {name: name(winner)}) :\n        text('board_finished'), 18, 47, 27, GOLD);\n    } else if (Number.isInteger(acting)) {\n      const lead = !current.length;\n      const key = active ? (lead ? 'whist_you_lead' : 'whist_you_reply') :\n        (lead ? 'whist_leads' : 'whist_replies');\n      label('status', text(key, {name: name(acting)}), 18, 47, 27, GOLD);\n    }\n    if (drawing) {\n      label('goal', text('whist_draw_goal'), 18, 85);\n    } else if (view.tricks) {\n      view.tricks.forEach((n, seat) => {\n        const x = 18 + seat * 221;\n        label('score_name_' + seat, name(seat), x, 85, 20, MUTED);\n        label('score_' + seat, text('whist_score', {n}), x, 109, 22, seat === view.winner ? GOLD : PLAIN);\n      });\n    }\n\n    if (last) {\n      label('last_trick', text('whist_last', {name: name(last.winner)}), 18, 148, 21, GOLD);\n      const cards = last.cards.map(entry => cardText(entry.card));\n      label('last_cards', cards.join('  ·  '), 18, 177, 24);\n      if (last.prize) label('last_prize', text('whist_took', {card: cardText(last.prize)}), 178, 179, 20, MUTED);\n    }\n\n    if (!over) {\n      label('trick', text('whist_current'), 25, 220, 22);\n      current.forEach((entry, index) => {\n        const player = name(entry.player);\n        card(entry.card, 71 + index * 122, 292, {aria_label: text('whist_played', {name: player, card: cardText(entry.card)})});\n        label('played_' + index, player, 27 + index * 122, 331, 18, MUTED);\n      });\n      if (view.upcard) {\n        label('prize', text('whist_prize'), 277, 220, 22, GOLD);\n        card(view.upcard, 337, 292, {aria_label: text('whist_prize_card', {card: cardText(view.upcard)})});\n        label('stock', text('whist_stock', {n: view.talon_count}), 277, 331, 18, MUTED);\n      }\n    }\n    if (hand.length) {\n      const led = current[0]?.card.slice(-1);\n      const mustFollow = led && hand.some(value => value.endsWith(led));\n      const key = !active ? 'table_hand' : !led ? 'whist_tap' : mustFollow ? 'whist_follow' : 'whist_void';\n      label('hand', text(key, {suit: SUITS[led]}), 18, 374, 23, active ? GOLD : MUTED);\n    }\n    hand.forEach((value, index) => {\n      const row = Math.floor(index / 5);\n      const count = Math.min(5, hand.length - row * 5);\n      const playable = legal.has('play_' + value);\n      card(value, 230 + (index % 5 - (count - 1) / 2) * 88, 432 + row * 88,\n        {playable, dimmed: active && !playable});\n    });\n    const move = !over && message.event?.type === 'tap' && legal.get(message.event.id);\n    return move ? {scene, make_move: move} : {scene};\n  }\n};\n",
+    "version": 1,
+    "viewport": {
+      "height": 654,
+      "width": 460
     }
   },
   "translations": {
@@ -2667,7 +2696,7 @@
       "display_name": "German Whist",
       "short_description": "Un juego de bazas para dos jugadores: roba cartas del talón en la fase 1 y gana más bazas en la fase 2.",
       "game_logic_rules": "El whist alemán es un juego de bazas para dos jugadores, con una baraja estándar de 52 cartas. Los rangos van del as, el más alto, al 2, el más bajo. Este paquete usa una sola variante: el ganador se decide por las bazas ganadas en la segunda fase de la mano, no por las 26 bazas. Preparación: reparte 13 cartas a cada jugador, alternando, empezando por el asiento 0 (el que no reparte). Da la vuelta a la carta 27; su palo es el triunfo durante toda la mano. Las 25 cartas restantes forman el talón boca abajo. Juego: el asiento 0 abre la primera baza. Quien abre juega cualquier carta; quien sigue debe seguir el palo si puede. La carta más alta del palo abierto gana la baza, salvo que quien sigue juegue un triunfo, en cuyo caso gana el triunfo más alto. Una carta de otro palo nunca gana. Quien gana la baza abre la siguiente. Fase 1 (las 13 primeras bazas): tras cada baza, el ganador toma la carta boca arriba, el perdedor toma la siguiente carta del talón sin verla, y se da la vuelta a la siguiente carta del talón. Cada jugador mantiene 13 cartas en la mano hasta que el talón se agota. Fase 2 (las 13 últimas bazas): no se roban cartas; las manos se reducen a medida que se juegan las bazas, hasta quedar vacías. Final: tras 26 bazas, gana la mano quien ganó más bazas en la fase 2. La fase 2 tiene 13 bazas, así que no puede haber empate. En una partida en solitario, el ordenador abre con su carta más baja que no sea triunfo, sigue ganando barato cuando puede, y si no, juega su carta legal más baja.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla.",
+      "game_ui_rules": "Toca una carta resaltada. Sigue el palo de salida si lo tienes. En la fase 1, quien gana la baza roba la carta boca arriba. Solo cuentan las bazas de la fase 2.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Deal 13 cards each. The upcard's suit is trump.": "Reparte 13 cartas a cada jugador. El palo de la carta boca arriba es el triunfo.",
@@ -2683,26 +2712,38 @@
         "server_the_game_is_over": "la partida ha terminado",
         "server_you_must_follow_suit": "debes seguir el palo",
         "title": "German Whist",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
         "board_wins": "Gana {name}",
-        "board_draw": "Empate",
         "board_finished": "Partida terminada",
         "table_player": "Jugador {n}",
         "table_play": "Jugar {card}",
         "table_hand": "Tu mano",
         "table_trump": "Triunfo {suit}",
-        "table_trick": "Baza {n}",
-        "table_bid": "Pujar {n}",
-        "table_accept": "Aceptar triunfo",
-        "table_pass": "Pasar"
+        "whist_draw_stage": "1 · Robar · {n}/13",
+        "whist_score_stage": "2 · Puntuar · {n}/13",
+        "whist_final": "Resultado final",
+        "whist_draw_goal": "Gana la carta boca arriba",
+        "whist_you_lead": "Te toca abrir",
+        "whist_you_reply": "Te toca responder",
+        "whist_leads": "{name} abre",
+        "whist_replies": "{name} responde",
+        "whist_score": "{n} bazas",
+        "whist_last": "Última baza: ganó {name}",
+        "whist_took": "Robó {card}",
+        "whist_current": "Baza actual",
+        "whist_played": "{name} jugó {card}",
+        "whist_prize": "Premio",
+        "whist_prize_card": "El ganador roba {card}",
+        "whist_stock": "Mazo: {n} cartas",
+        "whist_tap": "Toca una carta resaltada",
+        "whist_follow": "Sigue el palo: {suit}",
+        "whist_void": "Sin {suit}, juega cualquier carta"
       }
     },
     "fr": {
       "display_name": "German Whist",
       "short_description": "Un jeu de plis pour deux joueurs : piochez dans le talon à la phase 1, puis gagnez le plus de plis à la phase 2.",
       "game_logic_rules": "Le whist allemand est un jeu de plis pour deux joueurs, avec un jeu standard de 52 cartes. Les rangs vont de l'as, le plus fort, au 2, le plus faible. Ce paquet utilise une seule variante : le gagnant est décidé par les plis gagnés dans la deuxième phase de la donne, et non par les 26 plis. Préparation : distribuez 13 cartes à chaque joueur, en alternant, en commençant par le siège 0 (celui qui ne distribue pas). Retournez la 27e carte ; sa couleur est l'atout pour toute la donne. Les 25 cartes restantes forment le talon face cachée. Jeu : le siège 0 entame le premier pli. Celui qui entame joue n'importe quelle carte ; celui qui suit doit suivre la couleur s'il le peut. La carte la plus forte de la couleur entamée gagne le pli, sauf si celui qui suit joue un atout, auquel cas l'atout le plus fort gagne. Une carte d'une autre couleur ne gagne jamais. Le gagnant du pli entame le suivant. Phase 1 (les 13 premiers plis) : après chaque pli, le gagnant prend la carte retournée, le perdant prend la carte suivante du talon sans la voir, et la carte suivante du talon est retournée. Chaque joueur garde 13 cartes en main jusqu'à ce que le talon soit vide. Phase 2 (les 13 derniers plis) : aucune carte n'est piochée ; les mains diminuent au fur et à mesure des plis, jusqu'à être vides. Fin : après 26 plis, le joueur qui a gagné le plus de plis à la phase 2 gagne la donne. La phase 2 compte 13 plis, donc il ne peut pas y avoir d'égalité. En partie solo, l'ordinateur entame avec sa carte la plus faible qui n'est pas un atout, suit en gagnant à moindre coût quand il le peut, et sinon joue sa carte légale la plus faible.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
+      "game_ui_rules": "Touchez une carte surlignée. Fournissez la couleur demandée si possible. En phase 1, le gagnant du pli pioche la carte visible. Seuls les plis de la phase 2 comptent pour le résultat.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Deal 13 cards each. The upcard's suit is trump.": "Distribuez 13 cartes à chaque joueur. La couleur de la carte retournée est l'atout.",
@@ -2718,26 +2759,38 @@
         "server_the_game_is_over": "la partie est terminée",
         "server_you_must_follow_suit": "vous devez suivre la couleur",
         "title": "German Whist",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
         "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
         "board_finished": "Partie terminée",
         "table_player": "Joueur {n}",
         "table_play": "Jouer {card}",
         "table_hand": "Votre main",
         "table_trump": "Atout {suit}",
-        "table_trick": "Pli {n}",
-        "table_bid": "Enchère {n}",
-        "table_accept": "Accepter l’atout",
-        "table_pass": "Passer"
+        "whist_draw_stage": "1 · Piocher · {n}/13",
+        "whist_score_stage": "2 · Marquer · {n}/13",
+        "whist_final": "Score final",
+        "whist_draw_goal": "Gagnez la carte visible",
+        "whist_you_lead": "À vous d’entamer",
+        "whist_you_reply": "À vous de répondre",
+        "whist_leads": "{name} entame",
+        "whist_replies": "{name} répond",
+        "whist_score": "{n} plis",
+        "whist_last": "Dernier pli : {name} gagne",
+        "whist_took": "A pioché {card}",
+        "whist_current": "Pli en cours",
+        "whist_played": "{name} a joué {card}",
+        "whist_prize": "Carte à gagner",
+        "whist_prize_card": "Le gagnant pioche {card}",
+        "whist_stock": "Talon : {n} cartes",
+        "whist_tap": "Touchez une carte surlignée",
+        "whist_follow": "Suivez la couleur : {suit}",
+        "whist_void": "Sans {suit}, jouez la carte de votre choix"
       }
     },
     "de": {
       "display_name": "German Whist",
       "short_description": "Ein Stichspiel für zwei Spieler: In Phase 1 Karten vom Talon ziehen, in Phase 2 die meisten Stiche gewinnen.",
       "game_logic_rules": "German Whist ist ein Stichspiel für zwei Spieler mit einem Standardkartenspiel mit 52 Karten. Die Ränge laufen vom Ass, dem höchsten, bis zur 2, der niedrigsten. Dieses Paket verwendet nur eine Variante: Der Gewinner wird durch die Stiche entschieden, die in der zweiten Phase des Spiels gewonnen wurden, nicht durch alle 26 Stiche. Aufbau: Geben Sie jedem Spieler abwechselnd 13 Karten, beginnend mit Platz 0 (dem Nicht-Geber). Decken Sie die 27. Karte auf; ihre Farbe ist für das ganze Spiel Trumpf. Die übrigen 25 Karten bilden den verdeckten Talon. Spiel: Platz 0 spielt den ersten Stich an. Wer anspielt, spielt eine beliebige Karte; wer folgt, muss die Farbe bedienen, wenn er kann. Die höchste Karte der angespielten Farbe gewinnt den Stich, es sei denn, der Folgende spielt einen Trumpf; dann gewinnt der höchste Trumpf. Eine Karte einer anderen Farbe gewinnt nie. Der Stichgewinner spielt den nächsten Stich an. Phase 1 (die ersten 13 Stiche): Nach jedem Stich nimmt der Gewinner die aufgedeckte Karte, der Verlierer nimmt die nächste verdeckte Talonkarte ungesehen, und die nächste Talonkarte wird aufgedeckt. Jeder Spieler behält 13 Karten auf der Hand, bis der Talon leer ist. Phase 2 (die letzten 13 Stiche): Es werden keine Karten gezogen; die Hände schrumpfen mit jedem Stich, bis beide Hände leer sind. Ende: Nach 26 Stichen gewinnt der Spieler, der in Phase 2 die meisten Stiche gewonnen hat. Phase 2 hat 13 Stiche, also gibt es kein Unentschieden. In einer Einzelpartie spielt der Computer seine niedrigste Karte, die kein Trumpf ist, an, folgt, indem er günstig gewinnt, wenn er kann, und spielt sonst seine niedrigste legale Karte.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
+      "game_ui_rules": "Tippe auf eine markierte Karte. Bediene die ausgespielte Farbe, wenn du kannst. In Phase 1 zieht der Stichgewinner die offene Karte. Nur Stiche der zweiten Phase zählen für das Ergebnis.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Deal 13 cards each. The upcard's suit is trump.": "Geben Sie jedem Spieler 13 Karten. Die Farbe der aufgedeckten Karte ist Trumpf.",
@@ -2753,26 +2806,38 @@
         "server_the_game_is_over": "das Spiel ist vorbei",
         "server_you_must_follow_suit": "du musst die Farbe bedienen",
         "title": "German Whist",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
         "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
         "table_player": "Spieler {n}",
         "table_play": "{card} spielen",
         "table_hand": "Deine Hand",
         "table_trump": "Trumpf {suit}",
-        "table_trick": "Stich {n}",
-        "table_bid": "{n} bieten",
-        "table_accept": "Trumpf annehmen",
-        "table_pass": "Passen"
+        "whist_draw_stage": "1 · Ziehen · {n}/13",
+        "whist_score_stage": "2 · Werten · {n}/13",
+        "whist_final": "Endstand",
+        "whist_draw_goal": "Gewinne die offene Karte",
+        "whist_you_lead": "Du spielst aus",
+        "whist_you_reply": "Du bist an der Reihe",
+        "whist_leads": "{name} spielt aus",
+        "whist_replies": "{name} ist am Zug",
+        "whist_score": "{n} Stiche",
+        "whist_last": "Letzter Stich: {name} gewinnt",
+        "whist_took": "Zog {card}",
+        "whist_current": "Aktueller Stich",
+        "whist_played": "{name} spielte {card}",
+        "whist_prize": "Zu gewinnen",
+        "whist_prize_card": "Der Gewinner zieht {card}",
+        "whist_stock": "Stapel: {n} Karten",
+        "whist_tap": "Tippe auf eine markierte Karte",
+        "whist_follow": "Farbe bedienen: {suit}",
+        "whist_void": "Kein {suit} auf der Hand. Spiele beliebig."
       }
     },
     "pt": {
       "display_name": "German Whist",
       "short_description": "Um jogo de vazas para dois jogadores: compre cartas do talão na fase 1 e ganhe mais vazas na fase 2.",
       "game_logic_rules": "O whist alemão é um jogo de vazas para dois jogadores, com um baralho padrão de 52 cartas. As ordens vão do ás, o mais alto, ao 2, o mais baixo. Este pacote usa uma só variante: o vencedor é decidido pelas vazas ganhas na segunda fase da mão, não por todas as 26 vazas. Preparação: distribua 13 cartas a cada jogador, alternando, começando pelo lugar 0 (o que não distribui). Vire a 27ª carta para cima; o seu naipe é o trunfo durante toda a mão. As 25 cartas restantes formam o talão virado para baixo. Jogo: o lugar 0 abre a primeira vaza. Quem abre joga qualquer carta; quem segue deve seguir o naipe se puder. A carta mais alta do naipe aberto ganha a vaza, salvo se quem segue jogar um trunfo, caso em que ganha o trunfo mais alto. Uma carta de outro naipe nunca ganha. Quem ganha a vaza abre a seguinte. Fase 1 (as 13 primeiras vazas): após cada vaza, o vencedor toma a carta virada para cima, o perdedor toma a próxima carta do talão sem a ver, e a próxima carta do talão é virada para cima. Cada jogador mantém 13 cartas na mão até o talão acabar. Fase 2 (as 13 últimas vazas): não se compram cartas; as mãos diminuem à medida que as vazas são jogadas, até ficarem vazias. Fim: após 26 vazas, ganha a mão quem ganhou mais vazas na fase 2. A fase 2 tem 13 vazas, por isso não pode haver empate. Numa partida a solo, o computador abre com a sua carta mais baixa que não seja trunfo, segue ganhando barato quando pode, e caso contrário joga a sua carta legal mais baixa.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
+      "game_ui_rules": "Toque numa carta destacada. Siga o naipe da primeira carta se puder. Na fase 1, quem ganha a vaza compra a carta aberta. Só as vazas da fase 2 contam para o resultado.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Deal 13 cards each. The upcard's suit is trump.": "Distribua 13 cartas a cada jogador. O naipe da carta virada para cima é o trunfo.",
@@ -2788,26 +2853,38 @@
         "server_the_game_is_over": "a partida terminou",
         "server_you_must_follow_suit": "tens de seguir o naipe",
         "title": "German Whist",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
         "board_wins": "{name} venceu",
-        "board_draw": "Empate",
         "board_finished": "Fim da partida",
         "table_player": "Jogador {n}",
         "table_play": "Jogar {card}",
         "table_hand": "Sua mão",
         "table_trump": "Trunfo {suit}",
-        "table_trick": "Vaza {n}",
-        "table_bid": "Licitar {n}",
-        "table_accept": "Aceitar trunfo",
-        "table_pass": "Passar"
+        "whist_draw_stage": "1 · Comprar · {n}/13",
+        "whist_score_stage": "2 · Pontuar · {n}/13",
+        "whist_final": "Pontuação final",
+        "whist_draw_goal": "Ganhe a carta aberta",
+        "whist_you_lead": "Sua vez de abrir",
+        "whist_you_reply": "Sua vez de responder",
+        "whist_leads": "{name} abre",
+        "whist_replies": "{name} responde",
+        "whist_score": "{n} vazas",
+        "whist_last": "Última vaza: {name} ganhou",
+        "whist_took": "Comprou {card}",
+        "whist_current": "Vaza atual",
+        "whist_played": "{name} jogou {card}",
+        "whist_prize": "Carta em jogo",
+        "whist_prize_card": "Quem vencer compra {card}",
+        "whist_stock": "Monte: {n} cartas",
+        "whist_tap": "Toque numa carta destacada",
+        "whist_follow": "Siga o naipe: {suit}",
+        "whist_void": "Sem {suit}, jogue qualquer carta"
       }
     },
     "zh": {
       "display_name": "德国惠斯特",
       "short_description": "双人墩牌游戏：第一阶段从牌堆抽牌，第二阶段赢得最多墩者获胜。",
       "game_logic_rules": "德国惠斯特是一种双人墩牌游戏，使用一副标准的52张扑克牌。牌面大小从A最大到2最小。本包只使用一种变体：胜负由第二阶段赢得的墩数决定，而不是全部26墩。 准备：轮流发牌，从0号位（非发牌者）开始，每人发13张。翻开第27张牌作为明牌，其花色为整局的王牌。其余25张牌组成面朝下的牌堆。 玩法：0号位打出第一墩。领出者可以出任意牌；跟牌者如果有该花色必须跟牌。领出花色中最大的牌赢得该墩，除非跟牌者出了王牌，此时最大的王牌获胜。其他花色的牌永远不能赢墩。赢墩者领出下一墩。 第一阶段（前13墩）：每墩结束后，赢墩者拿走明牌，输墩者从牌堆顶暗抽一张牌，然后翻开牌堆的下一张牌。每位玩家在牌堆抽完之前手牌保持13张。 第二阶段（后13墩）：不再抽牌；随着墩牌进行，手牌逐渐减少，直至两手都出完。 结束：26墩打完后，第二阶段赢墩较多者赢得这一局。第二阶段共13墩，因此不会出现平局。单人对局中，电脑领出其最小的非王牌，跟牌时如能便宜获胜就获胜，否则出最小的合法牌。",
-      "game_ui_rules": "点击高亮的手牌出牌。",
+      "game_ui_rules": "点击高亮手牌。有领出花色时必须跟出。第一阶段，赢墩者摸走明牌。只有第二阶段的墩数计入结果。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Deal 13 cards each. The upcard's suit is trump.": "每人发13张牌。明牌的花色为王牌。",
@@ -2823,26 +2900,38 @@
         "server_the_game_is_over": "对局已结束",
         "server_you_must_follow_suit": "你必须跟牌",
         "title": "German Whist",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
         "board_wins": "{name} 获胜",
-        "board_draw": "平局",
         "board_finished": "游戏结束",
         "table_player": "玩家 {n}",
         "table_play": "打出 {card}",
         "table_hand": "你的手牌",
         "table_trump": "主牌 {suit}",
-        "table_trick": "第 {n} 墩",
-        "table_bid": "叫牌 {n}",
-        "table_accept": "接受主牌",
-        "table_pass": "跳过"
+        "whist_draw_stage": "1 · 摸牌 · {n}/13",
+        "whist_score_stage": "2 · 计分 · {n}/13",
+        "whist_final": "最终比分",
+        "whist_draw_goal": "争夺明牌",
+        "whist_you_lead": "轮到你领出",
+        "whist_you_reply": "轮到你跟牌",
+        "whist_leads": "{name} 领出",
+        "whist_replies": "{name} 跟牌",
+        "whist_score": "{n} 墩",
+        "whist_last": "上一墩由 {name} 获胜",
+        "whist_took": "摸到 {card}",
+        "whist_current": "当前一墩",
+        "whist_played": "{name} 打出了 {card}",
+        "whist_prize": "赢墩可得",
+        "whist_prize_card": "赢墩者摸 {card}",
+        "whist_stock": "牌堆：{n} 张",
+        "whist_tap": "点击高亮手牌",
+        "whist_follow": "请跟出 {suit}",
+        "whist_void": "没有 {suit}，可出任意牌"
       }
     },
     "hi": {
       "display_name": "जर्मन व्हिस्ट",
       "short_description": "दो खिलाड़ियों का ट्रिक-टेकिंग कार्ड गेम: चरण 1 में टैलन से कार्ड लें, फिर चरण 2 में सबसे अधिक ट्रिक्स जीतें।",
       "game_logic_rules": "जर्मन व्हिस्ट दो खिलाड़ियों का ट्रिक-टेकिंग कार्ड गेम है, जो 52 पत्तों की मानक ताश की गड्डी से खेला जाता है। रैंक सबसे ऊँचे इक्के से सबसे नीचे के 2 तक चलते हैं। यह पैकेज केवल एक प्रकार का उपयोग करता है: विजेता का फैसला हाथ के दूसरे चरण में जीती गई ट्रिक्स से होता है, सभी 26 ट्रिक्स से नहीं। सेटअप: प्रत्येक खिलाड़ी को बारी-बारी से 13 पत्ते दें, सीट 0 (गैर-डीलर) से शुरू करके। 27वाँ पत्ता पलटकर रखें; उसका सूट पूरे हाथ के लिए ट्रम्प होता है। बाकी 25 पत्ते नीचे मुँह करके टैलन बनाते हैं। खेल: सीट 0 पहली ट्रिक शुरू करता है। शुरू करने वाला कोई भी पत्ता खेल सकता है; अनुसरण करने वाले को सूट होने पर उसी सूट का पत्ता खेलना चाहिए। खेले गए सूट का सबसे ऊँचा पत्ता ट्रिक जीतता है, जब तक कि अनुसरण करने वाला ट्रम्प न खेले, तब सबसे ऊँचा ट्रम्प जीतता है। किसी अन्य सूट का पत्ता कभी नहीं जीतता। ट्रिक जीतने वाला अगली ट्रिक शुरू करता है। चरण 1 (पहली 13 ट्रिक्स): प्रत्येक ट्रिक के बाद, विजेता खुला पत्ता लेता है, हारने वाला बिना देखे टैलन का अगला पत्ता लेता है, और टैलन का अगला पत्ता पलट दिया जाता है। प्रत्येक खिलाड़ी के हाथ में टैलन खत्म होने तक 13 पत्ते रहते हैं। चरण 2 (आखिरी 13 ट्रिक्स): कोई पत्ता नहीं लिया जाता; ट्रिक्स खेले जाने पर हाथ छोटे होते जाते हैं, जब तक कि दोनों हाथ खाली न हो जाएँ। अंत: 26 ट्रिक्स के बाद, जिस खिलाड़ी ने चरण 2 में अधिक ट्रिक्स जीतीं, वह हाथ जीतता है। चरण 2 में 13 ट्रिक्स होती हैं, इसलिए बराबरी संभव नहीं है। एकल-खिलाड़ी मैच में कंप्यूटर अपना सबसे छोटा गैर-ट्रम्प पत्ता खेलकर शुरू करता है, जब हो सके तो सस्ते में जीतकर अनुसरण करता है, और नहीं तो अपना सबसे छोटा वैध पत्ता खेलता है।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
+      "game_ui_rules": "चमकते पत्ते पर टैप करें। उसी सूट का पत्ता हो तो उसे खेलें। पहले चरण में चाल जीतने वाला खुला पत्ता लेता है। नतीजे में केवल दूसरे चरण की जीती चालें गिनी जाती हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Deal 13 cards each. The upcard's suit is trump.": "प्रत्येक खिलाड़ी को 13 पत्ते दें। खुले पत्ते का सूट ट्रम्प है।",
@@ -2858,26 +2947,38 @@
         "server_the_game_is_over": "खेल समाप्त हो गया है",
         "server_you_must_follow_suit": "आपको सूट का अनुसरण करना चाहिए",
         "title": "German Whist",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
         "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
         "table_player": "खिलाड़ी {n}",
         "table_play": "{card} खेलें",
         "table_hand": "आपके पत्ते",
         "table_trump": "तुरुप {suit}",
-        "table_trick": "चाल {n}",
-        "table_bid": "{n} की बोली",
-        "table_accept": "तुरुप स्वीकारें",
-        "table_pass": "पास"
+        "whist_draw_stage": "1 · पत्ते लें · {n}/13",
+        "whist_score_stage": "2 · अंक · {n}/13",
+        "whist_final": "अंतिम स्कोर",
+        "whist_draw_goal": "खुला पत्ता जीतें",
+        "whist_you_lead": "पहला पत्ता आप खेलें",
+        "whist_you_reply": "अब आप जवाब दें",
+        "whist_leads": "{name} पहले खेलेंगे",
+        "whist_replies": "{name} जवाब देंगे",
+        "whist_score": "{n} चालें जीतीं",
+        "whist_last": "पिछली चाल {name} ने जीती",
+        "whist_took": "{card} लिया",
+        "whist_current": "मौजूदा चाल",
+        "whist_played": "{name} ने {card} खेला",
+        "whist_prize": "जीत का पत्ता",
+        "whist_prize_card": "चाल जीतने वाला {card} लेगा",
+        "whist_stock": "ढेर में {n} पत्ते",
+        "whist_tap": "चमकता पत्ता टैप करें",
+        "whist_follow": "इसी सूट का पत्ता दें: {suit}",
+        "whist_void": "{suit} नहीं है। कोई भी पत्ता खेलें।"
       }
     },
     "ar": {
       "display_name": "ويست الألمانية",
       "short_description": "لعبة حيل ورقية للاعبين: اسحب الأوراق من الكومة في المرحلة 1، ثم احرز أكبر عدد من الحيل في المرحلة 2.",
       "game_logic_rules": "الويست الألمانية لعبة حيل ورقية للاعبين اثنين، تُلعب بمجموعة ورق قياسية من 52 ورقة. تتراوح الرتب من الآس، الأعلى، إلى 2، الأدنى. تستخدم هذه الحزمة متغيرًا واحدًا فقط: يُحسم الفائز بالحيل التي يفوز بها في المرحلة الثانية من الجولة، وليس بجميع الحيل الـ26. الإعداد: وزّع 13 ورقة على كل لاعب، بالتناوب، بدءًا من المقعد 0 (غير الموزّع). اقلب الورقة السابعة والعشرين؛ يكون لونها هو الرابح طوال الجولة. وتشكّل الأوراق الـ25 المتبقية الكومة مقلوبة الوجه. اللعب: يبدأ المقعد 0 الحيلة الأولى. يلعب البادئ أي ورقة؛ ويجب على التابع أن يتبع اللون إذا استطاع. أعلى ورقة من اللون المبدوء به تفوز بالحيلة، ما لم يلعب التابع ورقة رابحة، فتفوز حينها أعلى ورقة رابحة. ولا تفوز ورقة من لون آخر أبدًا. والفائز بالحيلة يبدأ الحيلة التالية. المرحلة 1 (الحيل الـ13 الأولى): بعد كل حيلة، يأخذ الفائز الورقة المكشوفة، ويأخذ الخاسر الورقة التالية من الكومة دون رؤيتها، وتُقلب الورقة التالية من الكومة. ويحتفظ كل لاعب بـ13 ورقة في يده حتى تنفد الكومة. المرحلة 2 (الحيل الـ13 الأخيرة): لا تُسحب أوراق؛ وتتقلص الأيدي مع لعب الحيل حتى تفرغ كلتا اليدين. النهاية: بعد 26 حيلة، يفوز بالجولة اللاعب الذي فاز بأكبر عدد من الحيل في المرحلة 2. وتضم المرحلة 2 13 حيلة، لذلك لا يمكن أن يكون هناك تعادل. وفي مباراة اللاعب الواحد، يبدأ الحاسوب بأدنى ورقة غير رابحة لديه، ويتبع بالفوز بأرخص تكلفة عندما يستطيع، وإلا يلعب أدنى ورقة قانونية لديه.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
+      "game_ui_rules": "اضغط على ورقة مميزة. اتبع نوع الورقة الأولى إن استطعت. في المرحلة الأولى يسحب الفائز بالأكلة الورقة المكشوفة. تُحتسب في النتيجة أكلات المرحلة الثانية فقط.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Deal 13 cards each. The upcard's suit is trump.": "وزّع 13 ورقة على كل لاعب. لون الورقة المكشوفة هو الرابح.",
@@ -2893,19 +2994,31 @@
         "server_the_game_is_over": "انتهت اللعبة",
         "server_you_must_follow_suit": "يجب أن تتبع اللون",
         "title": "German Whist",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
         "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
         "table_player": "اللاعب {n}",
         "table_play": "العب {card}",
         "table_hand": "أوراقك",
         "table_trump": "الحكم {suit}",
-        "table_trick": "الأكلة {n}",
-        "table_bid": "زايد بـ {n}",
-        "table_accept": "اقبل الحكم",
-        "table_pass": "مرّر"
+        "whist_draw_stage": "١ · السحب · {n}/13",
+        "whist_score_stage": "٢ · التسجيل · {n}/13",
+        "whist_final": "النتيجة النهائية",
+        "whist_draw_goal": "اربح الورقة المكشوفة",
+        "whist_you_lead": "دورك لتبدأ",
+        "whist_you_reply": "دورك للرد",
+        "whist_leads": "{name} يبدأ",
+        "whist_replies": "{name} يرد",
+        "whist_score": "{n} أكلات",
+        "whist_last": "آخر أكلة: فاز {name}",
+        "whist_took": "سحب {card}",
+        "whist_current": "الأكلة الحالية",
+        "whist_played": "لعب {name} ورقة {card}",
+        "whist_prize": "جائزة الفائز",
+        "whist_prize_card": "يسحب الفائز {card}",
+        "whist_stock": "الرزمة: {n} أوراق",
+        "whist_tap": "اضغط على ورقة مميزة",
+        "whist_follow": "اتبع النوع: {suit}",
+        "whist_void": "لا توجد {suit} في يدك. العب أي ورقة."
       }
     }
   },
