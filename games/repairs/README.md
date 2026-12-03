@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Ataxx v8, export the authoring package pinned at [v7][ataxx-v7].
+Write the server code, UI code and instructions to `server.js`, `ui.js`
+and `ui_instructions.txt`. Serialize the declarative UI without `ui_code` as
+`presentation.json`, the seven authored translations as `translations.json`,
+and the existing approved examples and schemas as `unit_tests.json`.
+Use sorted, two-space UTF-8 JSON and a trailing newline in each file.
+Apply `ataxx-v7.patch` with `patch -p1`.
+
+The compact board outlines playable pieces and distinguishes clone and jump
+destinations. It shows both piece counts, the active player, the last move,
+conversions, automatic passes, and the final result. BuildPlay uses the
+two-player, unblocked 7×7 board with opposite-corner starts and settles by
+piece count after a full board, elimination, no legal moves, or 300 moves.
+[Leland owner's manual][ataxx-leland] · [Ribeiro et al.][ataxx-ribeiro]
+
+[ataxx-v7]: https://buildplay.fun/games/0bd0b8dc-9aeb-4081-9e3c-5da7ae9554e4/versions/7
+[ataxx-leland]: https://pixelsarcadegames.com/wp-content/uploads/2025/07/Ataxx_-_1990_-_Leland_Corp.pdf#page=5
+[ataxx-ribeiro]: https://www3.dcc.fc.up.pt/~pribeiro/pubs/pdf/ribeiro-infedu2009.pdf#page=3
+
 For Domineering v7, start with the [pinned v6 package][domineering-v6].
 Extract `server.js`, `ui.js` and `ui_instructions.txt`. Serialize the
 declarative UI without `ui_code` as `presentation.json`, the seven authored
