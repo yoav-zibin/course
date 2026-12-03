@@ -132,8 +132,9 @@ export function GameDetail() {
   },[]);
   if(!game)return <Empty>{copyText("Loading game…")}</Empty>;
   const counts=game.allowed_player_counts;
-  const chosenCount=selectedPlayers!==null&&counts.includes(selectedPlayers)?selectedPlayers:null;
-  const players=counts.length===1?counts[0]:chosenCount;
+  const multiplayerCounts=counts.filter(count=>count>1);
+  const defaultPlayers=multiplayerCounts.length?Math.min(...multiplayerCounts):counts[0];
+  const players=selectedPlayers!==null&&counts.includes(selectedPlayers)?selectedPlayers:defaultPlayers;
   const solo=players===1;
   const computerTitle=copyText('Play against the computer');
   const multiplayerTitle=copyText('Multiplayer');
@@ -141,7 +142,7 @@ export function GameDetail() {
   const inviteLabel=copyText('Invite your friends to play');
   const start=async(mode:PlayMode)=>{
     if(!p.account){openAccount();return;}
-    if(creating.current||players===null||(solo&&mode!=='pass'))return;
+    if(creating.current||(solo&&mode!=='pass'))return;
     const online=mode==='online',computer=mode==='computer';
     creating.current=true;
     if(online){setStarting(true);setSetupError('');}
@@ -171,23 +172,21 @@ export function GameDetail() {
         ? <Choices label={t('ui.match.players','Players')} value={players} options={counts.map(value=>({value,label:String(value)}))} onChange={setSelectedPlayers}/>
         : <Copy small style={{color:colors.blue}}>{counts[0]} {copyText("players")}</Copy>}
     </Card>
-    {players!==null&&<>
-      <Title small>{t('ui.portal.choose_play_mode','How would you like to play?')}</Title>
-      <View style={s.columns}>
-        {!solo&&<Card testID="play-computer" style={s.column}><Title small>{computerTitle}</Title><Copy muted>{copyText('A private match against computers, saved to your account. Your seat is chosen randomly.')}</Copy>
-          <Button onPress={()=>chooseMode('computer')}>{computerTitle}</Button>
-          {!p.network&&!game.server_code&&<Copy small muted>{copyText('Connect once to download this game before playing offline.')}</Copy>}
-        </Card>}
-        {!solo&&<Card testID="play-online" style={s.column}><Title small>{multiplayerTitle}</Title><Copy muted>{copyText('Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.')}</Copy>
-          <Button onPress={()=>chooseMode('online')}>{inviteLabel}</Button>
-        </Card>}
-        <Card testID="play-pass" style={s.column}><Title small>{solo?copyText('Single player'):passTitle}</Title><Copy muted>{solo?copyText('A private game saved to your account.'):copyText('Take turns with friends on one device. Only your account sees this match.')}</Copy>
-          <Button onPress={()=>chooseMode('pass')}>{solo?copyText('Start game'):passTitle}</Button>
-          {!p.network&&!game.server_code&&<Copy small muted>{copyText("Connect once to download this game before playing offline.")}</Copy>}
-        </Card>
-      </View>
-    </>}
-    {onlineSetup&&players!==null&&!solo&&<Dialog visible title={multiplayerTitle} onClose={()=>{if(!creating.current)setOnlineSetup(false);}}>
+    <Title small>{t('ui.portal.choose_play_mode','How would you like to play?')}</Title>
+    <View style={s.columns}>
+      {!solo&&<Card testID="play-computer" style={s.column}><Title small>{computerTitle}</Title><Copy muted>{copyText('A private match against computers, saved to your account. Your seat is chosen randomly.')}</Copy>
+        <Button onPress={()=>chooseMode('computer')}>{computerTitle}</Button>
+        {!p.network&&!game.server_code&&<Copy small muted>{copyText('Connect once to download this game before playing offline.')}</Copy>}
+      </Card>}
+      {!solo&&<Card testID="play-online" style={s.column}><Title small>{multiplayerTitle}</Title><Copy muted>{copyText('Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.')}</Copy>
+        <Button onPress={()=>chooseMode('online')}>{inviteLabel}</Button>
+      </Card>}
+      <Card testID="play-pass" style={s.column}><Title small>{solo?copyText('Single player'):passTitle}</Title><Copy muted>{solo?copyText('A private game saved to your account.'):copyText('Take turns with friends on one device. Only your account sees this match.')}</Copy>
+        <Button onPress={()=>chooseMode('pass')}>{solo?copyText('Start game'):passTitle}</Button>
+        {!p.network&&!game.server_code&&<Copy small muted>{copyText("Connect once to download this game before playing offline.")}</Copy>}
+      </Card>
+    </View>
+    {onlineSetup&&!solo&&<Dialog visible title={multiplayerTitle} onClose={()=>{if(!creating.current)setOnlineSetup(false);}}>
       <Choices label={t('ui.stakes.entry_per_player','Tokens per person')} value={stake} options={[0,1,5,10,50,100].map(value=>({value,label:value?`${value} ✦`:t('ui.stakes.free','Free')}))} onChange={setStake}/>
       <Choices label={t('ui.speed.clock','Time per move')} value={speed} options={[{value:0,label:t('ui.speed.none','No clock')},...[60,180,300,600].map(value=>({value,label:`${value/60} min`}))]} onChange={setSpeed}/>
       {stake>0&&<Copy small muted>{copyText("Paid matches use your existing wallet and human players. Tokens are collected when the match starts.")}</Copy>}

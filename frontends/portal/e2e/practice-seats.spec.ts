@@ -57,16 +57,16 @@ async function randomSeat(page:Page,value:number){
   await page.addInitScript(value=>{if(window===window.top)Math.random=()=>value;},value);
 }
 
-test('game details ask for a player count before showing the three play cards',async({page})=>{
-  await page.route(url=>/^\/games\/practice-seat-fixture(?:\/versions\/1)?$/.test(url.pathname),route=>route.fulfill({json:fixture}));
+test('game details show a shared player count above the three play cards',async({page})=>{
+  await page.route(url=>/^\/games\/practice-seat-fixture(?:\/versions\/1)?$/.test(url.pathname),route=>route.fulfill({json:{...fixture,allowed_player_counts:[4,2]}}));
   await page.goto('/portal#game=practice-seat-fixture');
   const cards=page.locator('[data-testid="play-computer"], [data-testid="play-online"], [data-testid="play-pass"]');
   const fourPlayers=page.getByRole('button',{name:'Players: 4',exact:true});
-  await expect(fourPlayers).toBeVisible();
-  await expect(cards).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Players: 2',exact:true})).toHaveAttribute('aria-pressed','true');
+  await expect(cards).toHaveCount(3);
+  expect(await fourPlayers.evaluate(button=>Boolean(button.compareDocumentPosition(document.querySelector('[data-testid="play-computer"]')!)&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await fourPlayers.click();
   await expect(fourPlayers).toHaveAttribute('aria-pressed','true');
-  await expect(cards).toHaveCount(3);
   expect(await cards.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-testid')))).toEqual(['play-computer','play-online','play-pass']);
   for(const [id,title] of [['play-computer','Play against the computer'],['play-online','Multiplayer'],['play-pass','Pass and play']]){
     await expect(page.getByTestId(id).getByRole('heading',{name:title,exact:true})).toBeVisible();
@@ -82,8 +82,8 @@ test('game details ask for a player count before showing the three play cards',a
   expect((await request).postDataJSON()).toMatchObject({game_id:fixture.id,match_kind:'multiplayer',target_player_count:4});
 });
 
-test('fixed-count and solo details hide player selectors and solo omits computer play',async({page})=>{
-  const countsByGame:Record<string,number[]>={'practice-fixed':[2],'practice-mixed':[1,2],'practice-solo':[1]};
+test('fixed-count and solo games skip the selector and mixed games default above one',async({page})=>{
+  const countsByGame:Record<string,number[]>={'practice-fixed':[2],'practice-mixed':[1,4,3],'practice-solo':[1]};
   await page.route(url=>/^\/games\/practice-(?:fixed|mixed|solo)(?:\/versions\/1)?$/.test(url.pathname),route=>{
     const id=new URL(route.request().url()).pathname.split('/')[2];
     return route.fulfill({json:{...fixture,id,allowed_player_counts:countsByGame[id]}});
@@ -92,11 +92,12 @@ test('fixed-count and solo details hide player selectors and solo omits computer
   await expect(page.getByTestId('play-computer')).toBeVisible();await expect(page.getByTestId('play-pass')).toBeVisible();
   await expect(page.getByRole('button',{name:/^Players: /})).toHaveCount(0);
   await page.goto('/portal#game=practice-mixed');
+  await expect(page.getByRole('button',{name:'Players: 3',exact:true})).toHaveAttribute('aria-pressed','true');
   await page.getByRole('button',{name:'Players: 1',exact:true}).click();
   await expect(page.getByRole('button',{name:'Start game',exact:true})).toBeVisible();
   await expect(page.getByTestId('play-computer')).toHaveCount(0);
   await expect(page.getByTestId('play-online')).toHaveCount(0);
-  await page.getByRole('button',{name:'Players: 2',exact:true}).click();
+  await page.getByRole('button',{name:'Players: 4',exact:true}).click();
   await expect(page.getByTestId('play-computer')).toBeVisible();
   await expect(page.getByTestId('play-online')).toBeVisible();
   await page.goto('/portal#game=practice-solo');
