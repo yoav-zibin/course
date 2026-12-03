@@ -176,6 +176,15 @@ See the [British Go Association rules comparison][go-bga] and the
 [go-bga]: https://www.britgo.org/rules/compare.html
 [go-superko]: https://tromp.github.io/go/gostate.pdf#page=3
 
+### Go 13×13 v5
+
+Export the [pinned v4][go-13-v4] reducer as `ui.js` and apply
+[go-13-13-v4.patch](go-13-13-v4.patch) with `patch -p1`. The legal
+intersection targets handle taps directly, including taps on stones in
+score review. Board artwork stays read-only.
+
+[go-13-v4]: https://buildplay.fun/games/ffa5bba8-5996-48ca-87af-27d26919ef04/versions/4
+
 ### Agram v2
 
 Export [pinned v1][agram-v1] as `server.js`, `ui.js`,

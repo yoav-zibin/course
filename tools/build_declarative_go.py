@@ -121,6 +121,8 @@ def presentation(size, strings):
             black_area_square={'shape': 'rect', 'width': 17, 'height': 17, 'color': '#231d19'},
             white_area_square={'shape': 'rect', 'width': 17, 'height': 17, 'color': '#fff6e7'},
         )
+    if size == 13:
+        spec['ui_code'] += '\n' + (PACKAGES / 'go_13.ui.js').read_text()
     return spec
 
 
