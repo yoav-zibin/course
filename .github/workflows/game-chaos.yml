@@ -5,13 +5,17 @@ on:
       game:
         description: Optional exact game ID to replay
         type: string
+      candidate:
+        description: Use the Bagels candidate package
+        type: boolean
+        default: true
       seed:
         description: Unsigned 32-bit seed
         type: string
         default: '271828'
 
 concurrency:
-  group: workflow-game-chaos:${{ github.ref }}
+  group: workflow-game-chaos:${{ github.ref }}:${{ inputs.candidate }}
   cancel-in-progress: false
 
 permissions:
@@ -31,6 +35,15 @@ jobs:
       - run: python3 audit/fetch-game-catalog.py game-catalog.json --game "$CHAOS_GAME"
         env:
           CHAOS_GAME: ${{ inputs.game }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: pip install -r requirements.txt
+      - run: |
+          ln -s "$PWD" "$RUNNER_TEMP/game_platform"
+          PYTHONPATH="$RUNNER_TEMP" python audit/browser-candidate.py
+        env:
+          BAGELS_CANDIDATE: ${{ inputs.candidate }}
       - run: npm --prefix frontends/portal ci
       - run: npm run build:portal
       - run: tar -czf chaos-input.tar.gz game-catalog.json static/app
@@ -40,6 +53,26 @@ jobs:
           path: chaos-input.tar.gz
           retention-days: 14
 
+  traces:
+    if: inputs.candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: game_platform
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: game_platform
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: pip install -r requirements.txt
+      - run: PYTHONPATH=.. python audit/trace-candidate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: publication-traces
+          path: game_platform/publication-traces.json
   audit:
     needs: prepare
     runs-on: ubuntu-24.04
