@@ -1,0 +1,19 @@
+--- a/ui.js
++++ b/ui.js
+@@ -56,7 +56,7 @@
+       const winner = view.over && winners.includes(index);
+       const highlighted = winner || (!view.over && turn === index);
+       scene.pieces.push({id: 'lane_' + index, type: highlighted ? 'highlighted' : 'lane',
+-        board: 'table', position: {x: 210, y: y + 23}, z: 0});
++        board: 'table', position: {x: 210, y: y + 23}, z: 0, actions: []});
+       const role = index === banker ? 'banker' : index === seat ? 'you' : null;
+       const handName = role ? t(role, {name: name(index)}) : name(index);
+       label('player_' + index, handName, 18, y - 4, 18);
+@@ -72,6 +72,6 @@
+         const type = card === null ? 'back' : /[♦♥]/.test(face) ? 'red' : 'dark';
+         scene.pieces.push({id: 'card_' + index + '_' + offset, type, board: 'table',
+           position: {x: 36 + offset * spacing, y: y + 35}, z: 1 + offset,
+-          face: card === null ? 'back' : 'front', text: face, aria_label: face || t('hidden_card')});
++          face: card === null ? 'back' : 'front', actions: [], text: face, aria_label: face || t('hidden_card')});
+       });
+     });
