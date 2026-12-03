@@ -32,10 +32,30 @@ INSTRUCTIONS = ("Tap one of your highlighted pits to sow its seeds. Each pit sho
                 "बीज बोने के लिए अपने किसी चमकते गड्ढे पर टैप करें। हर गड्ढा बीजों की मौजूदा गिनती दिखाता है।",
                 "اضغط على إحدى حفرك المميزة لزرع بذورها. تعرض كل حفرة عدد البذور فيها.")
 
+LAMLAMETA_STRINGS = {
+    "pit_turn": ("{name} to move", "Turno de {name}", "Au tour de {name}", "{name} ist am Zug",
+                 "Vez de {name}", "轮到{name}", "{name} की बारी", "دور {name}"),
+    "pit_choose": ("Tap a gold-rimmed pit to sow", "Toca un hoyo con borde dorado para sembrar",
+                   "Touchez une case au bord doré pour semer", "Tippe zum Säen auf eine goldumrandete Mulde",
+                   "Toque numa casa com borda dourada para semear", "点击金边坑播种",
+                   "बोने के लिए सुनहरे किनारे वाला गड्ढा चुनें", "اضغط على حفرة بإطار ذهبي للبذر"),
+    "pit_read": ("{name}, pit {n}, {count} seeds", "{name}, hoyo {n}, {count} semillas",
+                 "{name}, case {n}, {count} graines", "{name}, Mulde {n}, {count} Samen",
+                 "{name}, casa {n}, {count} sementes", "{name}，第 {n} 坑，{count} 粒种子",
+                 "{name}, गड्ढा {n}, {count} बीज", "{name}، الحفرة {n}، {count} بذرة"),
+    "pit_last": ("Last sowing · blue start, white finish", "Última siembra · inicio azul, final blanco",
+                 "Dernier semis · départ bleu, arrivée blanche", "Letzte Aussaat · Start blau, Ziel weiß",
+                 "Última semeadura · início azul, fim branco", "上次播种 · 蓝点起始，白点落子",
+                 "पिछली बुवाई · नीला आरंभ, सफ़ेद अंत", "آخر بذر · البداية بالأزرق والنهاية بالأبيض"),
+}
+
 
 def rebuild(kind, package, source):
     columns, rows, unit, background, frame = GAMES[kind]
     width, height = max(460, columns * unit + 42), round(182 + (2 * rows - 0.5) * unit)
+    if kind == "lamlameta":
+        height = 324
+        source = (PACKAGES / "lamlameta_ui.js").read_text()
     settings = {"columns": columns, "rowsPerSeat": rows, "unit": unit, "width": width, "height": height}
     selector = package["declarative_ui"]["strings"]
     retained = sorted(key for key in selector if key.startswith("server_") or key == "title")
@@ -43,6 +63,9 @@ def rebuild(kind, package, source):
         previous = selector if loc == "en" else package["translations"][loc]["client_strings"]
         strings = {key: previous[key] for key in retained}
         strings.update({key: variants[i] for key, variants in STRINGS.items()})
+        if kind == "lamlameta":
+            strings.update({key: variants[i] for key, variants in LAMLAMETA_STRINGS.items()})
+            strings["pit_score_gain"] = strings["pit_score"] + " (+{gain})"
         if loc == "en":
             source_strings = strings
         else:
@@ -71,6 +94,13 @@ def rebuild(kind, package, source):
                    f"const WORDS = {json.dumps(source_strings, ensure_ascii=False)};\n\n" + source,
         "motion": {"move_ms": 220, "turn_pause_ms": 0},
     }
+    if kind == "lamlameta":
+        spec = package["declarative_ui"]
+        spec["boards"][1].update(y=116, height=136)
+        spec["piece_types"].update(start=piece("circle", 10, "#8edcff"),
+                                   landing=piece("circle", 10, "#ffffff"))
+        spec["piece_types"]["pit"].update(font_size=25)
+        spec["piece_types"]["empty"].update(font_size=23)
 
 
 def main():

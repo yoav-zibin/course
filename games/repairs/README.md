@@ -5523,3 +5523,19 @@ has 36 cards. BuildPlay retains its simplified three- or four-seat game,
 with a 32-card deck, random trump, eight tricks, and shared first place on
 a tie. The new table keeps the full hand and latest completed trick visible,
 shows the led suit and turn, and marks legal cards for direct taps.
+
+### Lamlameta v2
+
+Export [pinned v1](https://buildplay.fun/games/1aae4e31-7962-4211-ab02-082390a310b4/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `unit-tests.json` from
+the authoring package. Use LF endings, sorted two-space UTF-8 JSON, and one
+trailing newline per file. Apply [lamlameta-v1.patch](lamlameta-v1.patch) with
+`patch -p1`. Regenerate the presentation with
+`python3 tools/build_archived_mancala_games.py lamlameta`.
+
+BuildPlay uses the single-round rules described by [Mancala World](https://mancala.fandom.com/wiki/Lamlameta).
+The [Digital Ludeme Project reconstruction](https://ludii.games/details.php?keyword=Lamlameta)
+records a prescribed opening and subsequent rounds. The repair centers taps
+on the visible pits, names the active player, and shows the last start and
+landing pits and each seat's scoring gain, including the end-of-game sweep.
