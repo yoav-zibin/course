@@ -4522,3 +4522,24 @@ player's finished pieces, and the winner.
 [mensch-v1]: https://buildplay.fun/games/55c54db2-3baa-4da4-8879-3d065169571c/versions/1
 [mensch-original]: https://github.com/yoav-zibin/course/blob/c7a5827363ab85ad26d929e333b6c0b5d4575ab5/games/declarative/mensch_argere_dich_nicht.json
 [mensch-rules]: https://www.schmidtspiele.de/files/Produkte/5/51204%20-%20Mensch%20%C3%84rgere%20Dich%20nicht%C2%AE/51204_Maedn_DE.pdf
+
+### Faro v2
+
+Export [pinned v1][faro-v1] as `server.js`, `ui.js`, `presentation.json`
+without `ui_code`, `rules.txt`, `ui_instructions.txt`, and
+`translations.json` without English. Take `unit_tests.json` from the
+[original package][faro-original]. Write sorted two-space UTF-8 JSON and end
+each file with a newline. Apply [faro-v1.patch](faro-v1.patch) with `patch -p1`.
+Rebuild the [authored package](../declarative/faro.json) presentation with
+`python3 tools/build_archived_card_tables.py faro`.
+
+BuildPlay uses a 13-round rank-guessing variant for two to four players.
+Everyone starts with 10 chips. One player bets on one card per round, then
+gains or loses one chip. The table shows who acts, the count remaining for
+each rank, the last bet and chip change, every revealed card and the result.
+[The American Hoyle][faro-hoyle] documents historical two-card Banker and
+Player turns, copper bets, splits and calling the final turn.
+
+[faro-v1]: https://buildplay.fun/games/000b2730-cd05-44c0-932a-8be6ce28b907/versions/1
+[faro-original]: https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/faro.json
+[faro-hoyle]: https://upload.wikimedia.org/wikipedia/commons/b/bc/The_American_Hoyle%2C_or%2C_Gentleman%27s_hand-book_of_games_%28Brisbane%2C_1864%29_%28americanhoyleorg00dick%29.pdf#page=214
