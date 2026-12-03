@@ -215,12 +215,27 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
       else setLaunchLink({url,attributed:false});
     });
     const resume = AppState.addEventListener('change', state => {
-      if(state==='active')void run(()=>p.actions.refresh());
+      if(state==='active'){
+        if(Platform.OS==='web')void p.actions.refreshLocalMatchFromStorage().catch(()=>{});
+        void run(()=>p.actions.refresh());
+      }
       if(state==='background')void p.actions.flushDeviceTurns().catch(()=>{});
     });
     const pop = () => {void run(()=>receiveLink(window.location.href));};
-    if (Platform.OS === 'web') {window.addEventListener('popstate',pop);window.addEventListener('hashchange',pop);}
-    return () => {subscription.remove(); resume.remove(); if (Platform.OS === 'web') {window.removeEventListener('popstate',pop);window.removeEventListener('hashchange',pop);}};
+    const savedInAnotherTab=(event:StorageEvent)=>{void p.actions.refreshLocalMatchFromStorage(event.key).catch(()=>{});};
+    if (Platform.OS === 'web') {
+      window.addEventListener('popstate',pop);
+      window.addEventListener('hashchange',pop);
+      window.addEventListener('storage',savedInAnotherTab);
+    }
+    return () => {
+      subscription.remove(); resume.remove();
+      if (Platform.OS === 'web') {
+        window.removeEventListener('popstate',pop);
+        window.removeEventListener('hashchange',pop);
+        window.removeEventListener('storage',savedInAnotherTab);
+      }
+    };
   }, []);
   useEffect(()=>{
     if(!p.ready||!p.account||!pendingInvite||!invitePreview)return;

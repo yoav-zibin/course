@@ -138,6 +138,13 @@ test('a stale browser tab loads the shared board without applying its old move',
     assert.equal(updated.state.board[0], 0);
     assert.equal(updated.state.board[1], -1);
     assert.equal(second.getSnapshot().error, null);
+
+    await second.actions.submitMove({cell: 1});
+    await first.actions.refreshLocalMatchFromStorage('unrelated-storage-key');
+    assert.equal(first.getSnapshot().selectedMatch!.move_count, 1);
+    await first.actions.refreshLocalMatchFromStorage(new AccountRepository('https://local.test').key('visitor'));
+    assert.equal(first.getSnapshot().selectedMatch!.move_count, 2);
+    assert.equal(first.getSnapshot().selectedMatch!.state.board[1], 1);
   } finally {restore();}
 });
 

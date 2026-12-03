@@ -711,6 +711,18 @@ export class PortalStore {
     this.clearMatch();
     return false;
   }
+  async refreshLocalMatchFromStorage(changedKey?:string|null) {
+    const match=this.state.selectedMatch;
+    const owner=this.identity(),repository=this.repository;
+    if(!match?.localMode||repository.deviceTurns(owner))return;
+    if(changedKey!==undefined&&changedKey!==null&&changedKey!==repository.key(owner))return;
+    const guard=this.capture(),token=this.selection;
+    const data=await repository.read(owner);
+    guard();if(token!==this.selection||this.state.selectedMatch?.id!==match.id)return;
+    const current=this.data.local[match.id],saved=data.local[match.id];
+    if(saved&&(!current||localRevision(saved)>localRevision(current)||
+      (localRevision(saved)===localRevision(current)&&saved.move_count>current.move_count)))this.publishData(data);
+  }
   async refreshMatch() {
     await this.flushDeviceTurns();
     const selected = this.state.selectedMatch; if (!selected) return;
@@ -1529,6 +1541,7 @@ export class PortalStore {
     flushDeviceTurns: () => this.flushDeviceTurns(),
     refreshNotifications: (more = false) => this.refreshNotifications(more), readNotification: (id: string) => this.perform(() => this.readNotification(id), false), claimNotificationPrompt: () => this.claimNotificationPrompt(), dismissNotificationPrompt: () => this.patch({notificationPrompt: false, notificationPromptReady: false}),
     bootstrap: (baseUrl?: string, localOnly = false,initialUrl?:string) => this.bootstrap(baseUrl, localOnly,initialUrl), refresh: () => this.refresh(), refreshMatch: () => this.refreshMatch(),
+    refreshLocalMatchFromStorage: (key?:string|null) => this.refreshLocalMatchFromStorage(key),
     rememberAttribution:(url:string)=>this.rememberAttribution(url),
     watchInvite:()=>{if(this.requestedLink?.kind==='invite')this.requestedLink=this.state.selectedMatch?{kind:'match',id:this.state.selectedMatch.id}:null;},
     request: (method: string, path: string, body?: any) => this.perform(() => this.request(method, path, body), false),
