@@ -1577,3 +1577,21 @@ scoring point in each goal and a 120-kick draw limit.
 [Published v7](https://buildplay.fun/games/27fa7868-caea-492e-a387-006d70d02eb9/versions/7)
 · [Paper Football app rules](https://www.paper-football.com/home)
 · [Paper Soccer app rules](https://paper.soccer/rules/)
+
+For Blackjack Table v2 (`1f89dbe5-4ea8-4248-9637-c8afcdb43097`), export the
+pinned v1 authoring package. Write its server code, UI code, rules and UI
+instructions to `server.js`, `ui.js`, `rules.txt` and `ui_instructions.txt`.
+Serialize the rest of `declarative_ui` as `presentation.json` and the seven
+authored translations as `translations.json`. Use sorted two-space UTF-8 JSON
+and a single trailing newline in every file. Apply `blackjack-table-v1.patch`
+with `patch -p1` and restore the changed fields.
+
+The table shows the current phase, acting seat, active hand and legal controls.
+Round review shows the wager, cards, total and localized result for each hand.
+The dealer settles natural blackjack before player actions and draws only when
+a hand still needs comparison. Hitting or splitting to 21 closes that hand.
+BuildPlay uses virtual chips, a one- or six-deck shuffle each round, same-rank
+splits up to four hands, dealer stands on soft 17 and up to ten rounds.
+[Published v1](https://buildplay.fun/games/1f89dbe5-4ea8-4248-9637-c8afcdb43097/versions/1)
+· [Bicycle blackjack rules](https://bicyclecards.com/how-to-play/blackjack/)
+· [Massachusetts Gaming Commission blackjack rules](https://massgaming.com/wp-content/uploads/RULES-Blackjack-4-9-26.pdf)
