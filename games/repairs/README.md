@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Sic Bo v2
+
+Export [pinned v1][sic-bo-v1]. Write `declarative_ui.ui_code` to `ui.js`, the
+remaining presentation to `presentation.json`, the seven authored locales to
+`translations.json`, and the English interface instructions to
+`ui_instructions.txt`. Use sorted two-space UTF-8 JSON and one trailing
+newline per file. Apply [sic-bo-v1.patch](sic-bo-v1.patch) with `patch -p1`.
+The authored package is [sic_bo.json](../declarative/sic_bo.json).
+
+Choose a bet family, check the payout, set the stake, and confirm the roll.
+The board names the player to act and records the previous wager, dice total,
+and points won or lost. It shows the result at the end of round eight and
+identifies platform timeouts. BuildPlay uses two players, alternating individual
+rolls, virtual points, and its own paytable. [GRA-approved Marina Bay Sands
+rules][sic-bo-mbs] and [Resorts World Sentosa rules][sic-bo-rws] document the
+three-die wager families and triple exceptions.
+
+[sic-bo-v1]: https://buildplay.fun/games/efd5fa65-d8b6-4bea-b650-f94788ef0498/versions/1
+[sic-bo-mbs]: https://www.gra.gov.sg/docs/default-source/game-rules/mbs/dice-games/mbs-sic-bo-game-rules---ver.-6.pdf#page=3
+[sic-bo-rws]: https://www.gra.gov.sg/docs/default-source/game-rules/rws/semi-automated-etg-games/rws-game-rules---sic-bo-%28open-cover%29-%28electronic-table-game%29.pdf#page=5
+
 ### Jeson Mor v2
 
 Export [pinned v1][jeson-mor-v1] and apply [jeson-mor-v1.patch](jeson-mor-v1.patch)
