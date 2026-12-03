@@ -4140,3 +4140,25 @@ the final result. The [Burley Games edition][take-it-easy-publisher] and
 [take-it-easy-v1]: https://buildplay.fun/games/bae5dd85-d038-40d8-a189-b9565ee500e2/versions/1
 [take-it-easy-publisher]: https://www.burleygames.com/product-page/copy-of-take-it-easy-the-european-edition
 [take-it-easy-rules]: https://www.ggnf.de/spielanleitungen/takeiteasy/takeiteasy.pdf#page=1
+
+### Dark Souls: The Board Game v2
+
+Export the [pinned v1 package][dark-souls-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `translations.json` without the
+synthesized English entry, `unit_tests.json`, `rules.txt` and
+`ui_instructions.txt`. Use sorted keys, two-space indentation and UTF-8 for JSON.
+Preserve the server source's internal line endings and finish each file with
+one newline. Apply [dark_souls_the_board_game-v1.patch](dark_souls_the_board_game-v1.patch)
+with `patch -p1`. The [maintained package](../declarative/dark_souls_the_board_game.json)
+embeds the [reducer](../declarative/dark_souls_the_board_game_ui.js) with its English strings.
+
+BuildPlay's two- or three-player encounter uses a shared health pool, round-based
+enemy strikes, and a progress goal. The board shows the acting player, legal
+actions, resources, the last action and its immediate consequences, and the
+team result. Lethal strikes stop health at zero. Attack odds, shield and repair
+values, and the ten-round limit come from the published BuildPlay variant. The
+publisher's tabletop rules cover individual characters, alternating
+activations and a campaign. [Steamforged core rulebook][dark-souls-rulebook]
+
+[dark-souls-v1]: https://buildplay.fun/games/19b40101-6402-4513-b65f-3679ba652f07/versions/1
+[dark-souls-rulebook]: https://cdn.1j1ju.com/medias/dc/56/ec-dark-souls-the-board-game-rulebook.pdf
