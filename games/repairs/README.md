@@ -2832,3 +2832,29 @@ leads, no exposure or trumps, and lowest penalty total winning. The
 
 [gong-zhu-v2]: https://buildplay.fun/games/847c6738-cc21-4459-8adc-67297ff8cc4f/versions/2
 [gong-zhu-pagat]: https://www.pagat.com/reverse/gongzhu.html
+
+### Patrol chess v2
+
+Export the [pinned v1 game][patrol-chess-v1] and use the original approved
+examples from `games/declarative/patrol_chess.json`. Write the rules engine,
+presentation reducer and English interface instructions to `server.js`,
+`ui.js` and `ui_instructions.txt`. Save the rest of the declarative UI,
+the seven authored translations, and the approved examples and schemas as
+`presentation.json`, `translations.json` and `unit_tests.json`.
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply
+[patrol-chess-v1.patch](patrol-chess-v1.patch) with `patch -p1`.
+The authored package is [patrol_chess.json](../declarative/patrol_chess.json).
+
+The board names the side to move, marks playable pieces and legal
+destinations, and shows whether the selected piece is guarded. It marks
+check and the last move, names promotion pieces, and explains the result.
+Repetition counts en passant rights only when a legal capture is available.
+The two-player BuildPlay variant retains standard chess movement and the
+Patrol restriction on capture and check, along with automatic repetition,
+fifty-move, bare-kings and 160-turn draws. The federation documents the
+[Patrol restriction]. The [FIDE Laws of Chess] define the en passant
+exception for repetition.
+
+[patrol-chess-v1]: https://buildplay.fun/games/5973b9f7-68c1-49f0-aaca-6800992ab856/versions/1
+[Patrol restriction]: https://www.wfcc.ch/wp-content/uploads/Agenda-Batumi-WCCC-2023.pdf#page=37
+[FIDE Laws of Chess]: https://handbook.fide.com/chapter/E012023

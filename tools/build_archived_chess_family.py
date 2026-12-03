@@ -26,7 +26,7 @@ LETTER_CHESS = {
 NUMERIC_CHESS = {
     "chancellor_chess": (9, 9), "circe_chess": (8, 8), "dunsanys_chess": (8, 8),
     "gothic_chess": (10, 8), "madrasi_chess": (8, 8), "minichess": (5, 5),
-    "patrol_chess": (8, 8), "maharajah_and_the_sepoys": (8, 8), "seirawan_chess": (8, 8),
+    "maharajah_and_the_sepoys": (8, 8), "seirawan_chess": (8, 8),
 }
 OTHER_BOARDS = {
     "bashni": (8, 8), "halma": (10, 10), "game_of_the_amazons": (10, 10),
