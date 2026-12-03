@@ -54,11 +54,15 @@ def rebuild(package, mode, source):
     settings = {"mode": mode}
     if mode == "paper":
         settings["edges"] = paper_edges()
-        height = 690
-        types = {"dot": piece("circle", 5, "#718879"), "ball": piece("circle", 36, "#fff4ce")}
-        for i, color in enumerate(("#e8be73", "#a1d9f2")):
-            for direction, length in (("horizontal", 59), ("vertical", 44), ("diagonal", math.hypot(59, 44))):
-                types[f"{direction}_{i}"] = {**piece("rect", 5, color), "width": length}
+        source = (PACKAGES / "paper_soccer_first_to_three_ui.js").read_text(encoding="utf-8")
+        height = 708
+        types = {
+            "dot": piece("circle", 5, "#8fab9e"),
+            "ball": {**piece("circle", 25, "#fff4ce"), "border_color": "#182d29"},
+        }
+        for i, color in enumerate(("#ffcf86", "#9cddff")):
+            for orientation, length in (("straight", 42), ("diagonal", math.hypot(42, 42))):
+                types[f"{orientation}_{i}"] = {**piece("rect", 4, color), "width": length}
     elif mode == "hackenbush":
         settings["edges"] = json.loads(re.search(r"const EDGES = (\[.*?\]);", package["server_code"], re.S)[1])
         settings["points"] = [(x, y + 102) for x, y in (
@@ -83,11 +87,12 @@ def rebuild(package, mode, source):
         strings["board_draw"] = STRINGS["board_draw"][i]
         if mode == "brussels":
             strings.update(region=REGION[i], arm=ARM[i])
+    width = 424 if mode == "paper" else 650
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
-        "viewport": {"width": 650, "height": height},
+        "viewport": {"width": width, "height": height},
         "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0,
-                    "width": 650, "height": height, "color": "#254641" if mode == "paper" else "#263a37",
+                    "width": width, "height": height, "color": "#254641" if mode == "paper" else "#263a37",
                     "line_color": "#526f63"}],
         "piece_types": types, "strings": english,
         "ui_code": f"const BOARD = {json.dumps(settings)};\n"

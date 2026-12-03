@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Two players race to three points. Each point uses a fresh 8×10-square pitch with a 2×1-square goal at each end. Seat 1 attacks north and seat 2 south. The ball starts at the centre. A reproducible coin toss chooses the first kickoff. After any point, the player who lost that point starts the next pitch.\n\nDraw one segment from the ball to any of its eight neighbouring dots. Stay inside the outline. Never use a segment twice or draw along the perimeter. Diagonals may cross; their crossing is not a new dot or a rebound. If the destination already touched a line before this kick, including a wall or goalpost, you must kick again. Rebounds may chain without limit. At a previously untouched dot, the turn passes.\n\nReaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.",
-  "ui_instructions": "Tap a highlighted destination next to the ball or choose a direction on the compass. After a point, select Start next pitch to clear the lines and return the ball to the centre.",
+  "ui_instructions": "Tap a highlighted dot beside the ball. A rebound keeps the same player on turn. After a point, the player who lost it selects Start next pitch to kick off from the centre.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{max-width:760px;margin:auto;padding:22px;background:#fff8e6;color:#193f53;font:18px/1.65 system-ui}h1{font-family:Georgia,serif}</style><h1>How to play</h1><p>Two players race to three points. Each point uses a fresh 8×10-square pitch with a 2×1-square goal at each end. Seat 1 attacks north and seat 2 south. The ball starts at the centre. A reproducible coin toss chooses the first kickoff. After any point, the player who lost that point starts the next pitch.</p><p>Draw one segment from the ball to any of its eight neighbouring dots. Stay inside the outline. Never use a segment twice or draw along the perimeter. Diagonals may cross; their crossing is not a new dot or a rebound. If the destination already touched a line before this kick, including a wall or goalpost, you must kick again. Rebounds may chain without limit. At a previously untouched dot, the turn passes.</p><p>Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.</p>",
     "text": "A complete first-to-three paper football match: chain rebounds, cross diagonals and aim for the far net."
@@ -3022,7 +3022,7 @@
       "display_name": "كرة القدم الورقية (حتى ثلاث نقاط)",
       "short_description": "مباراة كاملة من كرة القدم الورقية إلى ثلاث نقاط: تابع الارتدادات وقاطع الأقطار وصوّب نحو مرمى الخصم.",
       "game_logic_rules": "يتسابق لاعبان لإحراز ثلاث نقاط. لكل نقطة ملعب جديد من 8×10 مربعات ومرمى 2×1 عند كل طرف. يهاجم المقعد 1 شمالاً والمقعد 2 جنوباً. تبدأ الكرة في الوسط، وتحدد قرعة قابلة للتكرار أول من يبدأ. بعد كل نقطة يبدأ خاسرها على الملعب التالي.\n\nارسم خطاً من الكرة إلى إحدى النقاط الثماني المجاورة، داخل الحدود. لا تكرر خطاً ولا تتحرك على المحيط. يمكن للخطوط القطرية التقاطع؛ التقاطع ليس نقطة جديدة ولا ارتداداً. إذا كانت نقطة الوصول متصلة بخط قبل الركلة، بما في ذلك الجدار أو القائم، فيجب أن تركل مرة أخرى. يمكن تتابع الارتدادات بلا حد. عند نقطة جديدة ينتقل الدور.\n\nالوصول إلى الصف الخلفي للمرمى يمنح نقطة فوراً للاعب الذي يهاجم ذلك المرمى، حتى في الهدف العكسي. الوصول إلى فتحة المرمى وحدها لا يكفي. إذا لم يبق مخرج غير مستخدم بعد الركلة، يخسر اللاعب المحاصر النقطة. بعدها تمحى الخطوط المرسومة وتعود الكرة للوسط. يفوز فوراً أول من يحرز ثلاث نقاط، بلا حد للوقت أو النقلات.",
-      "game_ui_rules": "اضغط على نقطة مضيئة بجانب الكرة أو اختر اتجاهًا من البوصلة. بعد تسجيل نقطة، اختر بدء الملعب التالي لمسح الخطوط وإعادة الكرة إلى الوسط.",
+      "game_ui_rules": "اضغط على نقطة مميزة بجوار الكرة. بعد الارتداد يسدد اللاعب نفسه مرة أخرى. بعد كل نقطة يختار من خسرها ابدأ الملعب التالي لتنفيذ ضربة البداية من المنتصف.",
       "tutorial_strings": {
         "Draw one segment from the ball to any of its eight neighbouring dots. Stay inside the outline. Never use a segment twice or draw along the perimeter. Diagonals may cross; their crossing is not a new dot or a rebound. If the destination already touched a line before this kick, including a wall or goalpost, you must kick again. Rebounds may chain without limit. At a previously untouched dot, the turn passes.": "ارسم خطاً من الكرة إلى إحدى النقاط الثماني المجاورة، داخل الحدود. لا تكرر خطاً ولا تتحرك على المحيط. يمكن للخطوط القطرية التقاطع؛ التقاطع ليس نقطة جديدة ولا ارتداداً. إذا كانت نقطة الوصول متصلة بخط قبل الركلة، بما في ذلك الجدار أو القائم، فيجب أن تركل مرة أخرى. يمكن تتابع الارتدادات بلا حد. عند نقطة جديدة ينتقل الدور.",
         "How to play": "طريقة اللعب",
@@ -3071,14 +3071,23 @@
         "west": "الغرب",
         "winner": "يفوز {name} بالمباراة!",
         "your_turn": "دورك للركل يا {name}.",
-        "board_draw": "تعادل"
+        "board_draw": "تعادل",
+        "turn_of": "دور {name} للتسديد",
+        "tap_dot": "اضغط على نقطة مميزة.",
+        "rebound": "ارتداد! سدّد مرة أخرى.",
+        "fresh_dot": "نقطة جديدة. انتقل الدور.",
+        "point_goal": "تم تسجيل هدف.",
+        "point_own_goal": "هدف عكسي.",
+        "point_block": "الكرة محاصرة. لا مسار متاح.",
+        "next_kickoff": "ضربة البداية التالية: {name}",
+        "match_ended": "انتهت المباراة"
       }
     },
     "de": {
       "display_name": "Papierfußball (Bis drei Punkte)",
       "short_description": "Ein vollständiges Papierfußballspiel bis drei Punkte: Nutze Abpraller, kreuze Diagonalen und triff das Tor.",
       "game_logic_rules": "Zwei Spieler spielen bis drei Punkte. Für jeden Punkt beginnt ein neues Feld mit 8×10 Kästchen und 2×1 großen Toren an beiden Enden. Sitz 1 greift nach Norden an, Sitz 2 nach Süden. Der Ball beginnt in der Mitte. Ein reproduzierbarer Münzwurf bestimmt den ersten Anstoß. Danach beginnt jeweils der Verlierer des Punkts auf dem nächsten Feld.\n\nZeichne einen Abschnitt zu einem der acht benachbarten Punkte innerhalb der Umrisse. Benutze keine Linie zweimal und zeichne nicht entlang des Randes. Diagonalen dürfen sich kreuzen; die Kreuzung ist kein Punkt und kein Abpraller. Berührte der Zielpunkt schon vor dem Schuss eine Linie, auch Rand oder Torpfosten, musst du erneut schießen. Abpraller können beliebig lange folgen. An einem neuen Punkt wechselt der Zug.\n\nDie hintere Torreihe gibt sofort einen Punkt an den Spieler, der dieses Tor angreift, auch bei einem Eigentor. Die Toröffnung allein zählt nicht. Bleibt nach dem Schuss kein freier Ausgang, verliert der eingeschlossene Schütze den Punkt. Lösche danach alle gezeichneten Linien und setze den Ball in die Mitte. Wer zuerst drei Punkte hat, gewinnt sofort. Es gibt keine Zeit- oder Zuggrenze.",
-      "game_ui_rules": "Tippe auf einen markierten Zielpunkt neben dem Ball oder wähle eine Richtung auf dem Kompass. Wähle nach einem Punkt „Nächstes Spielfeld starten“, um die Linien zu löschen und den Ball in die Mitte zu setzen.",
+      "game_ui_rules": "Tippe auf einen markierten Punkt neben dem Ball. Nach einem Abpraller bleibt dieselbe Person am Zug. Wer den Punkt verloren hat, wählt Nächstes Spielfeld beginnen und stößt in der Mitte an.",
       "tutorial_strings": {
         "Draw one segment from the ball to any of its eight neighbouring dots. Stay inside the outline. Never use a segment twice or draw along the perimeter. Diagonals may cross; their crossing is not a new dot or a rebound. If the destination already touched a line before this kick, including a wall or goalpost, you must kick again. Rebounds may chain without limit. At a previously untouched dot, the turn passes.": "Zeichne einen Abschnitt zu einem der acht benachbarten Punkte innerhalb der Umrisse. Benutze keine Linie zweimal und zeichne nicht entlang des Randes. Diagonalen dürfen sich kreuzen; die Kreuzung ist kein Punkt und kein Abpraller. Berührte der Zielpunkt schon vor dem Schuss eine Linie, auch Rand oder Torpfosten, musst du erneut schießen. Abpraller können beliebig lange folgen. An einem neuen Punkt wechselt der Zug.",
         "How to play": "Spielanleitung",
@@ -3127,14 +3136,23 @@
         "west": "Westen",
         "winner": "{name} gewinnt das Spiel!",
         "your_turn": "Dein Schuss, {name}.",
-        "board_draw": "Unentschieden"
+        "board_draw": "Unentschieden",
+        "turn_of": "{name} ist am Zug",
+        "tap_dot": "Tippe auf einen markierten Punkt.",
+        "rebound": "Abpraller! Schieß noch einmal.",
+        "fresh_dot": "Neuer Punkt. Zugwechsel.",
+        "point_goal": "Tor erzielt.",
+        "point_own_goal": "Eigentor.",
+        "point_block": "Ball blockiert. Kein freier Weg.",
+        "next_kickoff": "Nächster Anstoß: {name}",
+        "match_ended": "Spiel beendet"
       }
     },
     "es": {
       "display_name": "Fútbol de papel (A tres goles)",
       "short_description": "Partida completa de fútbol de papel a tres puntos: encadena rebotes, cruza diagonales y busca la portería.",
       "game_logic_rules": "Dos jugadores intentan llegar a tres puntos. Cada punto usa un campo nuevo de 8×10 cuadrados con porterías de 2×1 en cada extremo. El asiento 1 ataca al norte y el 2 al sur. El balón empieza en el centro. Un sorteo reproducible elige el primer saque. Tras cada punto, saca quien lo perdió.\n\nDibuja un segmento desde el balón a cualquiera de los ocho puntos vecinos, dentro del contorno. No repitas un segmento ni recorras el perímetro. Las diagonales pueden cruzarse; el cruce no crea un punto ni un rebote. Si el destino ya tocaba una línea antes del tiro, incluidos pared y poste, debes volver a chutar. Puedes encadenar rebotes sin límite. Al llegar a un punto nuevo, pasa el turno.\n\nLlegar a la fila del fondo de una portería da inmediatamente un punto a quien la ataca, incluso en propia puerta. La boca de la portería no basta. Si tras un tiro no queda salida sin usar, el jugador atrapado pierde el punto. Después se borran todas las líneas y vuelve el balón al centro. El primero con tres puntos gana de inmediato; no hay límite de tiempo ni de jugadas.",
-      "game_ui_rules": "Toca un punto resaltado junto al balón o elige una dirección en la brújula. Después de un punto, selecciona Empezar el siguiente campo para borrar las líneas y devolver el balón al centro.",
+      "game_ui_rules": "Toca un punto resaltado junto al balón. Si rebota, vuelve a patear el mismo jugador. Tras un punto, quien lo perdió elige Empezar el siguiente campo para sacar desde el centro.",
       "tutorial_strings": {
         "Draw one segment from the ball to any of its eight neighbouring dots. Stay inside the outline. Never use a segment twice or draw along the perimeter. Diagonals may cross; their crossing is not a new dot or a rebound. If the destination already touched a line before this kick, including a wall or goalpost, you must kick again. Rebounds may chain without limit. At a previously untouched dot, the turn passes.": "Dibuja un segmento desde el balón a cualquiera de los ocho puntos vecinos, dentro del contorno. No repitas un segmento ni recorras el perímetro. Las diagonales pueden cruzarse; el cruce no crea un punto ni un rebote. Si el destino ya tocaba una línea antes del tiro, incluidos pared y poste, debes volver a chutar. Puedes encadenar rebotes sin límite. Al llegar a un punto nuevo, pasa el turno.",
         "How to play": "Cómo jugar",
@@ -3183,14 +3201,23 @@
         "west": "Oeste",
         "winner": "¡{name} gana la partida!",
         "your_turn": "Te toca chutar, {name}.",
-        "board_draw": "Empate"
+        "board_draw": "Empate",
+        "turn_of": "Patea {name}",
+        "tap_dot": "Toca un punto resaltado.",
+        "rebound": "¡Rebote! Patea de nuevo.",
+        "fresh_dot": "Punto nuevo. Cambia el turno.",
+        "point_goal": "Gol.",
+        "point_own_goal": "Gol en propia puerta.",
+        "point_block": "Balón atrapado. Sin salida.",
+        "next_kickoff": "Próximo saque: {name}",
+        "match_ended": "Partido terminado"
       }
     },
     "fr": {
       "display_name": "Football sur papier (En trois points)",
       "short_description": "Un match complet de football sur papier en trois points : enchaînez les rebonds et visez le but adverse.",
       "game_logic_rules": "Deux joueurs visent trois points. Chaque point utilise un nouveau terrain de 8×10 cases, avec des buts de 2×1 à chaque extrémité. Le siège 1 attaque au nord, le 2 au sud. Le ballon part du centre. Un tirage reproductible choisit le premier engagement. Après chaque point, le perdant engage sur le terrain suivant.\n\nTracez un segment vers un des huit points voisins, dans les limites. Ne réutilisez aucun segment et ne longez pas le périmètre. Les diagonales peuvent se croiser ; leur croisement ne forme ni point ni rebond. Si le point atteint touchait déjà une ligne avant le tir, y compris un mur ou un poteau, vous devez rejouer. Les rebonds peuvent se suivre sans limite. Sur un point neuf, passez le tour.\n\nAtteindre la rangée du fond du but donne immédiatement un point au joueur qui attaque ce but, même sur un but contre son camp. Atteindre son entrée ne suffit pas. Si aucun segment de sortie libre ne reste après le tir, le joueur bloqué perd le point. Effacez alors les traits et remettez le ballon au centre. Le premier à trois points gagne immédiatement, sans limite de temps ou de coups.",
-      "game_ui_rules": "Touchez un point en surbrillance près du ballon ou choisissez une direction sur la boussole. Après un point, lancez le terrain suivant pour effacer les lignes et remettre le ballon au centre.",
+      "game_ui_rules": "Touchez un point surligné près du ballon. Après un rebond, la même personne rejoue. Après un point, la personne qui l’a perdu sélectionne Commencer le terrain suivant pour engager au centre.",
       "tutorial_strings": {
         "Draw one segment from the ball to any of its eight neighbouring dots. Stay inside the outline. Never use a segment twice or draw along the perimeter. Diagonals may cross; their crossing is not a new dot or a rebound. If the destination already touched a line before this kick, including a wall or goalpost, you must kick again. Rebounds may chain without limit. At a previously untouched dot, the turn passes.": "Tracez un segment vers un des huit points voisins, dans les limites. Ne réutilisez aucun segment et ne longez pas le périmètre. Les diagonales peuvent se croiser ; leur croisement ne forme ni point ni rebond. Si le point atteint touchait déjà une ligne avant le tir, y compris un mur ou un poteau, vous devez rejouer. Les rebonds peuvent se suivre sans limite. Sur un point neuf, passez le tour.",
         "How to play": "Comment jouer",
@@ -3239,14 +3266,23 @@
         "west": "Ouest",
         "winner": "{name} remporte le match !",
         "your_turn": "À vous de tirer, {name}.",
-        "board_draw": "Match nul"
+        "board_draw": "Match nul",
+        "turn_of": "{name} va tirer",
+        "tap_dot": "Touchez un point surligné.",
+        "rebound": "Rebond ! Tirez à nouveau.",
+        "fresh_dot": "Point neuf. Le tour passe.",
+        "point_goal": "But marqué.",
+        "point_own_goal": "But contre son camp.",
+        "point_block": "Ballon bloqué. Aucune sortie.",
+        "next_kickoff": "Prochain engagement : {name}",
+        "match_ended": "Match terminé"
       }
     },
     "hi": {
       "display_name": "पेपर सॉकर (पहले तीन अंक)",
       "short_description": "तीन अंकों तक पूरा कागज़ी फ़ुटबॉल मैच: लगातार उछाल लें, तिरछी रेखाएँ काटें और सामने के गोल को निशाना बनाएँ।",
       "game_logic_rules": "दो खिलाड़ी पहले तीन अंक पाने के लिए खेलते हैं। हर अंक के लिए नया 8×10 खाने का मैदान और दोनों सिरों पर 2×1 खाने के गोल हैं। सीट 1 उत्तर की ओर और सीट 2 दक्षिण की ओर आक्रमण करती है। गेंद बीच से शुरू होती है। दोहराए जा सकने वाले सिक्का-उछाल से पहला खिलाड़ी चुना जाता है। हर अंक के बाद उस अंक को हारने वाला नए मैदान पर शुरू करता है।\n\nगेंद से आठ पड़ोसी बिंदुओं में से किसी एक तक रेखा खींचें और सीमा के अंदर रहें। कोई रेखा दोबारा न खींचें और सीमा पर न चलें। तिरछी रेखाएँ कट सकती हैं; उनका कटाव नया बिंदु या उछाल नहीं है। यदि गंतव्य किक से पहले किसी रेखा, दीवार या गोलपोस्ट से जुड़ा था, तो आपको फिर किक करनी होगी। लगातार उछाल की कोई सीमा नहीं। नए बिंदु पर बारी दूसरे खिलाड़ी को जाती है।\n\nगोल की पिछली पंक्ति पर पहुँचने से तुरंत उस गोल की ओर आक्रमण करने वाले को एक अंक मिलता है, अपने गोल में डालने पर भी। केवल गोल के मुँह तक पहुँचना पर्याप्त नहीं। किक के बाद कोई अनखिंचा निकास न बचे तो फँसा हुआ खिलाड़ी अंक हारता है। हर अंक के बाद सभी खींची रेखाएँ मिटती हैं और गेंद बीच में लौटती है। पहले तीन अंक पाने वाला तुरंत जीतता है; समय या चालों की सीमा नहीं है।",
-      "game_ui_rules": "गेंद के पास चमकते बिंदु को टैप करें या दिशा-सूचक पर दिशा चुनें। अंक मिलने के बाद रेखाएँ मिटाने और गेंद को बीच में रखने के लिए अगला मैदान शुरू करें।",
+      "game_ui_rules": "गेंद के पास हाइलाइट किए गए बिंदु पर टैप करें। रिबाउंड होने पर वही खिलाड़ी फिर किक करता है। अंक गंवाने वाला खिलाड़ी अगला मैदान शुरू करें चुनकर केंद्र से किकऑफ़ करता है।",
       "tutorial_strings": {
         "Draw one segment from the ball to any of its eight neighbouring dots. Stay inside the outline. Never use a segment twice or draw along the perimeter. Diagonals may cross; their crossing is not a new dot or a rebound. If the destination already touched a line before this kick, including a wall or goalpost, you must kick again. Rebounds may chain without limit. At a previously untouched dot, the turn passes.": "गेंद से आठ पड़ोसी बिंदुओं में से किसी एक तक रेखा खींचें और सीमा के अंदर रहें। कोई रेखा दोबारा न खींचें और सीमा पर न चलें। तिरछी रेखाएँ कट सकती हैं; उनका कटाव नया बिंदु या उछाल नहीं है। यदि गंतव्य किक से पहले किसी रेखा, दीवार या गोलपोस्ट से जुड़ा था, तो आपको फिर किक करनी होगी। लगातार उछाल की कोई सीमा नहीं। नए बिंदु पर बारी दूसरे खिलाड़ी को जाती है।",
         "How to play": "कैसे खेलें",
@@ -3295,14 +3331,23 @@
         "west": "पश्चिम",
         "winner": "{name} मैच जीत गए!",
         "your_turn": "{name}, आपकी किक।",
-        "board_draw": "बराबरी"
+        "board_draw": "बराबरी",
+        "turn_of": "{name} की किक",
+        "tap_dot": "हाइलाइट किए गए बिंदु पर टैप करें।",
+        "rebound": "रिबाउंड! फिर किक करें।",
+        "fresh_dot": "नया बिंदु। बारी बदल गई।",
+        "point_goal": "गोल हुआ।",
+        "point_own_goal": "आत्मघाती गोल।",
+        "point_block": "गेंद फँस गई। कोई चाल नहीं बची।",
+        "next_kickoff": "अगला किकऑफ़: {name}",
+        "match_ended": "मैच समाप्त"
       }
     },
     "pt": {
       "display_name": "Futebol de papel (Até três pontos)",
       "short_description": "Uma partida completa de futebol no papel a três pontos: encadeia ressaltos e aponta à baliza adversária.",
       "game_logic_rules": "Dois jogadores tentam chegar a três pontos. Cada ponto usa um novo campo de 8×10 quadrados com balizas de 2×1 em cada extremo. O lugar 1 ataca a norte e o 2 a sul. A bola começa no centro. Um sorteio reproduzível decide o primeiro pontapé de saída. Depois de cada ponto, começa no campo seguinte quem perdeu esse ponto.\n\nTraça um segmento da bola para um dos oito pontos vizinhos, dentro do contorno. Não repitas segmentos nem percorres o perímetro. As diagonais podem cruzar-se; o cruzamento não cria ponto nem ressalto. Se o destino já tocava numa linha antes do remate, incluindo parede ou poste, tens de rematar novamente. Os ressaltos podem encadear-se sem limite. Num ponto novo, a vez passa.\n\nChegar à fila do fundo de uma baliza dá imediatamente um ponto a quem a ataca, mesmo num autogolo. A entrada da baliza não basta. Se após o remate não restar saída livre, o jogador bloqueado perde o ponto. Apagam-se todas as linhas e a bola volta ao centro. O primeiro com três pontos vence imediatamente; não há limite de tempo nem de jogadas.",
-      "game_ui_rules": "Toque num ponto destacado ao lado da bola ou escolha uma direção na bússola. Depois de um ponto, inicie o próximo campo para apagar as linhas e recolocar a bola no centro.",
+      "game_ui_rules": "Toque num ponto destacado junto à bola. Num rebate, o mesmo jogador chuta de novo. Após um ponto, quem o perdeu seleciona Começar o campo seguinte para sair do centro.",
       "tutorial_strings": {
         "Draw one segment from the ball to any of its eight neighbouring dots. Stay inside the outline. Never use a segment twice or draw along the perimeter. Diagonals may cross; their crossing is not a new dot or a rebound. If the destination already touched a line before this kick, including a wall or goalpost, you must kick again. Rebounds may chain without limit. At a previously untouched dot, the turn passes.": "Traça um segmento da bola para um dos oito pontos vizinhos, dentro do contorno. Não repitas segmentos nem percorres o perímetro. As diagonais podem cruzar-se; o cruzamento não cria ponto nem ressalto. Se o destino já tocava numa linha antes do remate, incluindo parede ou poste, tens de rematar novamente. Os ressaltos podem encadear-se sem limite. Num ponto novo, a vez passa.",
         "How to play": "Como jogar",
@@ -3351,14 +3396,23 @@
         "west": "Oeste",
         "winner": "{name} ganha a partida!",
         "your_turn": "É a tua vez de rematar, {name}.",
-        "board_draw": "Empate"
+        "board_draw": "Empate",
+        "turn_of": "{name} chuta",
+        "tap_dot": "Toque num ponto destacado.",
+        "rebound": "Rebate! Chute de novo.",
+        "fresh_dot": "Ponto novo. A vez passa.",
+        "point_goal": "Gol marcado.",
+        "point_own_goal": "Gol contra.",
+        "point_block": "Bola presa. Sem saída.",
+        "next_kickoff": "Próxima saída: {name}",
+        "match_ended": "Partida encerrada"
       }
     },
     "zh": {
       "display_name": "纸上足球（三分制）",
       "short_description": "完整的三分制纸上足球：连续反弹，交叉对角线，把球送入对方球门。",
       "game_logic_rules": "两名玩家争取先得三分。每分使用一块新的8×10格球场，两端各有2×1格球门。座位1向北进攻，座位2向南进攻。球从中心开始。可复现的抛硬币结果决定第一次开球者。之后每分由输掉该分的玩家在新球场开球。\n\n从球所在的点向八个相邻点之一画一条线段，必须留在轮廓内。不得重复线段，也不得沿边界画线。对角线可以交叉；交叉处不是新的点，也不会反弹。如果目标点在本次踢球前已连接其他线段，包括边界或门柱，你必须继续踢球。反弹次数不限。到达从未接触线段的点后换人。\n\n到达任一球门的后排点，立即给进攻该球门的玩家一分，乌龙球也一样。只到门口不算进球。如果踢球后没有未用的出口，被困住的踢球者输掉该分。每分后清除全部绘制线段，把球放回中心。先得三分者立即获胜，没有时间或步数限制。",
-      "game_ui_rules": "点击球旁高亮的落点，或在方向盘上选择方向。每得一分后，点击开始下一局，清除连线并将球放回中央。",
+      "game_ui_rules": "点击球旁高亮的点。反弹后由同一位玩家继续踢球。每轮结束后，失分方选择开始下一块球场，从中点开球。",
       "tutorial_strings": {
         "Draw one segment from the ball to any of its eight neighbouring dots. Stay inside the outline. Never use a segment twice or draw along the perimeter. Diagonals may cross; their crossing is not a new dot or a rebound. If the destination already touched a line before this kick, including a wall or goalpost, you must kick again. Rebounds may chain without limit. At a previously untouched dot, the turn passes.": "从球所在的点向八个相邻点之一画一条线段，必须留在轮廓内。不得重复线段，也不得沿边界画线。对角线可以交叉；交叉处不是新的点，也不会反弹。如果目标点在本次踢球前已连接其他线段，包括边界或门柱，你必须继续踢球。反弹次数不限。到达从未接触线段的点后换人。",
         "How to play": "玩法",
@@ -3407,7 +3461,16 @@
         "west": "西",
         "winner": "{name}赢得比赛！",
         "your_turn": "{name}，轮到你踢球。",
-        "board_draw": "平局"
+        "board_draw": "平局",
+        "turn_of": "轮到{name}踢球",
+        "tap_dot": "点击高亮的点。",
+        "rebound": "反弹！再踢一次。",
+        "fresh_dot": "到达新点，交换回合。",
+        "point_goal": "进球得分。",
+        "point_own_goal": "乌龙球。",
+        "point_block": "球被困住，没有合法出路。",
+        "next_kickoff": "下轮开球：{name}",
+        "match_ended": "比赛已结束"
       }
     }
   },
@@ -3416,8 +3479,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 650,
-      "height": 690
+      "width": 424,
+      "height": 708
     },
     "boards": [
       {
@@ -3425,8 +3488,8 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 650,
-        "height": 690,
+        "width": 424,
+        "height": 708,
         "color": "#254641",
         "line_color": "#526f63"
       }
@@ -3436,64 +3499,49 @@
         "shape": "circle",
         "width": 5,
         "height": 5,
-        "color": "#718879",
+        "color": "#8fab9e",
         "font_size": 3,
         "text_color": "#231f27"
       },
       "ball": {
         "shape": "circle",
-        "width": 36,
-        "height": 36,
+        "width": 25,
+        "height": 25,
         "color": "#fff4ce",
-        "font_size": 21,
-        "text_color": "#231f27"
+        "font_size": 15,
+        "text_color": "#231f27",
+        "border_color": "#182d29"
       },
-      "horizontal_0": {
+      "straight_0": {
         "shape": "rect",
-        "width": 59,
-        "height": 5,
-        "color": "#e8be73",
-        "font_size": 3,
-        "text_color": "#231f27"
-      },
-      "vertical_0": {
-        "shape": "rect",
-        "width": 44,
-        "height": 5,
-        "color": "#e8be73",
-        "font_size": 3,
+        "width": 42,
+        "height": 4,
+        "color": "#ffcf86",
+        "font_size": 2,
         "text_color": "#231f27"
       },
       "diagonal_0": {
         "shape": "rect",
-        "width": 73.60027173862879,
-        "height": 5,
-        "color": "#e8be73",
-        "font_size": 3,
+        "width": 59.39696961966999,
+        "height": 4,
+        "color": "#ffcf86",
+        "font_size": 2,
         "text_color": "#231f27"
       },
-      "horizontal_1": {
+      "straight_1": {
         "shape": "rect",
-        "width": 59,
-        "height": 5,
-        "color": "#a1d9f2",
-        "font_size": 3,
-        "text_color": "#231f27"
-      },
-      "vertical_1": {
-        "shape": "rect",
-        "width": 44,
-        "height": 5,
-        "color": "#a1d9f2",
-        "font_size": 3,
+        "width": 42,
+        "height": 4,
+        "color": "#9cddff",
+        "font_size": 2,
         "text_color": "#231f27"
       },
       "diagonal_1": {
         "shape": "rect",
-        "width": 73.60027173862879,
-        "height": 5,
-        "color": "#a1d9f2",
-        "font_size": 3,
+        "width": 59.39696961966999,
+        "height": 4,
+        "color": "#9cddff",
+        "font_size": 2,
         "text_color": "#231f27"
       }
     },
@@ -3539,8 +3587,17 @@
       "rule_0": "Two players race to three points. Each point uses a fresh 8×10-square pitch with a 2×1-square goal at each end. Seat 1 attacks north and seat 2 south. The ball starts at the centre. A reproducible coin toss chooses the first kickoff. After any point, the player who lost that point starts the next pitch.",
       "rule_1": "Draw one segment from the ball to any of its eight neighbouring dots. Stay inside the outline. Never use a segment twice or draw along the perimeter. Diagonals may cross; their crossing is not a new dot or a rebound. If the destination already touched a line before this kick, including a wall or goalpost, you must kick again. Rebounds may chain without limit. At a previously untouched dot, the turn passes.",
       "rule_2": "Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.",
-      "board_draw": "Draw"
+      "board_draw": "Draw",
+      "turn_of": "{name} to kick",
+      "tap_dot": "Tap a highlighted dot.",
+      "rebound": "Rebound! Kick again.",
+      "fresh_dot": "New dot. Turn passes.",
+      "point_goal": "Goal scored.",
+      "point_own_goal": "Own goal.",
+      "point_block": "Ball trapped. No legal exit.",
+      "next_kickoff": "Next kickoff: {name}",
+      "match_ended": "Match ended"
     },
-    "ui_code": "const BOARD = {\"mode\": \"paper\", \"edges\": [[3, 13], [4, 12], [4, 13], [4, 14], [5, 13], [9, 19], [10, 18], [10, 19], [10, 20], [11, 19], [11, 20], [11, 21], [12, 13], [12, 20], [12, 21], [12, 22], [13, 14], [13, 21], [13, 22], [13, 23], [14, 22], [14, 23], [14, 24], [15, 23], [15, 24], [15, 25], [16, 24], [16, 25], [16, 26], [17, 25], [18, 19], [18, 28], [19, 20], [19, 27], [19, 28], [19, 29], [20, 21], [20, 28], [20, 29], [20, 30], [21, 22], [21, 29], [21, 30], [21, 31], [22, 23], [22, 30], [22, 31], [22, 32], [23, 24], [23, 31], [23, 32], [23, 33], [24, 25], [24, 32], [24, 33], [24, 34], [25, 26], [25, 33], [25, 34], [25, 35], [26, 34], [27, 28], [27, 37], [28, 29], [28, 36], [28, 37], [28, 38], [29, 30], [29, 37], [29, 38], [29, 39], [30, 31], [30, 38], [30, 39], [30, 40], [31, 32], [31, 39], [31, 40], [31, 41], [32, 33], [32, 40], [32, 41], [32, 42], [33, 34], [33, 41], [33, 42], [33, 43], [34, 35], [34, 42], [34, 43], [34, 44], [35, 43], [36, 37], [36, 46], [37, 38], [37, 45], [37, 46], [37, 47], [38, 39], [38, 46], [38, 47], [38, 48], [39, 40], [39, 47], [39, 48], [39, 49], [40, 41], [40, 48], [40, 49], [40, 50], [41, 42], [41, 49], [41, 50], [41, 51], [42, 43], [42, 50], [42, 51], [42, 52], [43, 44], [43, 51], [43, 52], [43, 53], [44, 52], [45, 46], [45, 55], [46, 47], [46, 54], [46, 55], [46, 56], [47, 48], [47, 55], [47, 56], [47, 57], [48, 49], [48, 56], [48, 57], [48, 58], [49, 50], [49, 57], [49, 58], [49, 59], [50, 51], [50, 58], [50, 59], [50, 60], [51, 52], [51, 59], [51, 60], [51, 61], [52, 53], [52, 60], [52, 61], [52, 62], [53, 61], [54, 55], [54, 64], [55, 56], [55, 63], [55, 64], [55, 65], [56, 57], [56, 64], [56, 65], [56, 66], [57, 58], [57, 65], [57, 66], [57, 67], [58, 59], [58, 66], [58, 67], [58, 68], [59, 60], [59, 67], [59, 68], [59, 69], [60, 61], [60, 68], [60, 69], [60, 70], [61, 62], [61, 69], [61, 70], [61, 71], [62, 70], [63, 64], [63, 73], [64, 65], [64, 72], [64, 73], [64, 74], [65, 66], [65, 73], [65, 74], [65, 75], [66, 67], [66, 74], [66, 75], [66, 76], [67, 68], [67, 75], [67, 76], [67, 77], [68, 69], [68, 76], [68, 77], [68, 78], [69, 70], [69, 77], [69, 78], [69, 79], [70, 71], [70, 78], [70, 79], [70, 80], [71, 79], [72, 73], [72, 82], [73, 74], [73, 81], [73, 82], [73, 83], [74, 75], [74, 82], [74, 83], [74, 84], [75, 76], [75, 83], [75, 84], [75, 85], [76, 77], [76, 84], [76, 85], [76, 86], [77, 78], [77, 85], [77, 86], [77, 87], [78, 79], [78, 86], [78, 87], [78, 88], [79, 80], [79, 87], [79, 88], [79, 89], [80, 88], [81, 82], [81, 91], [82, 83], [82, 90], [82, 91], [82, 92], [83, 84], [83, 91], [83, 92], [83, 93], [84, 85], [84, 92], [84, 93], [84, 94], [85, 86], [85, 93], [85, 94], [85, 95], [86, 87], [86, 94], [86, 95], [86, 96], [87, 88], [87, 95], [87, 96], [87, 97], [88, 89], [88, 96], [88, 97], [88, 98], [89, 97], [90, 91], [90, 100], [91, 92], [91, 99], [91, 100], [91, 101], [92, 93], [92, 100], [92, 101], [92, 102], [93, 94], [93, 101], [93, 102], [93, 103], [94, 95], [94, 102], [94, 103], [94, 104], [95, 96], [95, 103], [95, 104], [95, 105], [96, 97], [96, 104], [96, 105], [96, 106], [97, 98], [97, 105], [97, 106], [97, 107], [98, 106], [102, 103], [102, 112], [103, 104], [103, 111], [103, 112], [103, 113], [104, 112]]};\nconst WORDS = {\"title\": \"Paper Soccer (First to Three)\", \"tagline\": \"Draw the route. Find the rebound.\", \"target\": \"First to 3 points\", \"pitch\": \"Pitch {round}\", \"north_goal\": \"North goal\", \"south_goal\": \"South goal\", \"your_turn\": \"Your kick, {name}.\", \"waiting\": \"Waiting for {name}.\", \"waiting_platform\": \"Waiting for the table…\", \"replay\": \"Move {index} of {total} · read only\", \"spectator\": \"Watching · read only\", \"winner\": \"{name} wins the match!\", \"point_winner\": \"{name} wins the point.\", \"goal_event\": \"Goal! The back of the net decides the scorer.\", \"block_event\": \"No exit: the trapped player loses this point.\", \"bounce_event\": \"Rebound! The same player kicks again.\", \"new_event\": \"A fresh dot ends your turn.\", \"kick\": \"Kick {direction}\", \"suggested\": \"Suggested kick\", \"next\": \"Start next pitch\", \"directions\": \"Choose a direction\", \"north\": \"North\", \"northeast\": \"Northeast\", \"east\": \"East\", \"southeast\": \"Southeast\", \"south\": \"South\", \"southwest\": \"Southwest\", \"west\": \"West\", \"northwest\": \"Northwest\", \"how\": \"How to play\", \"score\": \"{name}: {score} / 3\", \"attacks_north\": \"Attacks north\", \"attacks_south\": \"Attacks south\", \"server_over\": \"The match is over.\", \"server_wait\": \"Wait for your turn.\", \"server_action\": \"Choose a legal action.\", \"server_next\": \"Start the next pitch.\", \"server_line\": \"Choose an unused line inside the pitch.\", \"rule_0\": \"Two players race to three points. Each point uses a fresh 8×10-square pitch with a 2×1-square goal at each end. Seat 1 attacks north and seat 2 south. The ball starts at the centre. A reproducible coin toss chooses the first kickoff. After any point, the player who lost that point starts the next pitch.\", \"rule_1\": \"Draw one segment from the ball to any of its eight neighbouring dots. Stay inside the outline. Never use a segment twice or draw along the perimeter. Diagonals may cross; their crossing is not a new dot or a rebound. If the destination already touched a line before this kick, including a wall or goalpost, you must kick again. Rebounds may chain without limit. At a previously untouched dot, the turn passes.\", \"rule_2\": \"Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.\", \"board_draw\": \"Draw\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const paper = BOARD.mode === 'paper';\n    const hacking = BOARD.mode === 'hackenbush';\n    const brussels = BOARD.mode === 'brussels';\n    const seat = paper ? view.active : brussels ? view.seat : view.to_move;\n    const over = state.status === 'over' || view.phase === 'over' || view.winners?.length > 0;\n    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index === seat;\n    const key = state.move_count + ':' + seat;\n    let from = active && key === previous?.key ? previous.from : null;\n    const first = /^start_(\\d+)$/.exec(event);\n    if (active && first) {\n      const cell = Number(first[1]);\n      from = from === cell ? null : cell;\n    }\n    const w = {...WORDS, ...state.strings};\n    const t = (key, params = {}) => w[key].replace(/\\{(\\w+)\\}/g, (_, name) => params[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const scene = {labels: [], pieces: [], targets: [], paths: [], controls: []};\n    const moves = new Map();\n    const point = ([x, y]) => ({x, y});\n    const ink = '#f3e9d8';\n    const muted = '#b3cec1';\n    const label = (id, text, x, y, font_size, color = ink) =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const line = (id, points, color, width) =>\n      scene.paths.push({id, points: points.map(point), color, width});\n    const piece = (id, position, type, extra) =>\n      scene.pieces.push({id, board: 'main', position: point(position), type, ...extra});\n    const target = (id, position, aria_label, move, size = 35) => {\n      scene.targets.push({id, board: 'main', position: point(position), aria_label, color: '#ffe49b',\n        hit_area: {x: -size / 2, y: -size / 2, width: size, height: size}});\n      if (move) moves.set(id, move);\n    };\n    const control = (id, name, move) => {\n      scene.controls.push({id, kind: 'button', label: name});\n      moves.set(id, move);\n    };\n    const winner = brussels ? view.winners[0] : view.winner;\n    label('title', t('title'), 25, 15, 30);\n    if (paper) {\n      const colors = ['#e8be73', '#a1d9f2'];\n      const keys = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];\n      const pos = cell => [91 + (cell % 9) * 59, 123 + Math.floor(cell / 9) * 44];\n      const status = over ? t('winner', {name:names[winner]}) :\n        view.phase === 'between' ? t('point_winner', {name:names[view.pointWinner]}) :\n          view.bounce ? t('bounce_event', {name:names[seat]}) :\n            active ? t('your_turn', {name:names[seat]}) : t('waiting', {name:names[seat]});\n      label('status', status, 25, 51, 18, muted);\n      view.scores.forEach((score, i) => label('score_' + i, t('score', {name:names[i], score, n:score}),\n        26 + i * 315, 80, 17, colors[i]));\n      const outline = [[0,0],[3,0],[3,-1],[5,-1],[5,0],[8,0],[8,10],[5,10],\n        [5,11],[3,11],[3,10],[0,10],[0,0]];\n      line('rim', outline.map(([x,y]) => pos((y + 1) * 9 + x)), '#aabfaf', 3);\n      line('center', [pos(54), pos(62)], '#65887b', 2);\n      for (let r = 0; r <= 10; r++) for (let c = 0; c < 9; c++) piece('dot_' + r + '_' + c, pos((r+1)*9+c), 'dot');\n      for (const [i, value] of Array.from(view.lines).entries()) {\n        if (value === '.') continue;\n        const [a, b] = BOARD.edges[i].map(pos);\n        const dx = b[0] - a[0], dy = b[1] - a[1];\n        const length = dx && dy ? 'diagonal' : dx ? 'horizontal' : 'vertical';\n        piece('trail_' + i, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], length + '_' + value,\n          {rotation: Math.atan2(dy, dx) * 180 / Math.PI});\n      }\n      piece('ball', pos(view.ball), 'ball', {text:'⚽', z:5});\n      if (active && view.phase === 'between') control('next_pitch', t('next'), {type:'next'});\n      if (active && view.phase === 'play') for (const direction of view.legal) {\n        target('kick_' + direction, pos(view.destinations[direction]), t(keys[direction]), {type:'kick',direction}, 39);\n      }\n    } else if (hacking) {\n      const status = over ? (winner == null ? t('draw') : t('wins', {name:names[winner]})) :\n        active ? t('your_turn') : t('turn_of', {name:names[seat]});\n      label('status', status, 25, 53, 18, muted);\n      label('cut_hint', t('cut_hint'), 25, 79, 16, muted);\n      label('branches', t('branches_left', {count:view.edges.filter(Boolean).length}), 25, 499, 17, muted);\n      line('ground', [[16,462],[630,462]], '#c39467', 7);\n      BOARD.points.forEach((position, i) => {\n        if (position[1] === 462) piece('root_' + i, position, 'root');\n      });\n      for (const [i, alive] of view.edges.entries()) {\n        if (!alive) continue;\n        const [a, b] = BOARD.edges[i].map(node => BOARD.points[node]);\n        line('branch_' + i, [a, b], '#8bd39e', 6);\n        if (!active) continue;\n        const dx = b[0] - a[0], dy = b[1] - a[1];\n        const trim = .33;\n        const id = 'cut_' + i;\n        scene.targets.push({id, board:'main', position:point([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]),\n          aria_label:t('cut_branch', {branch:i+1}), color:'#d1ffbf58',\n          hit_shape:{kind:'line',from:point([-dx*trim,-dy*trim]),to:point([dx*trim,dy*trim]),width:18}});\n        moves.set(id,{edge:i});\n      }\n    } else {\n      const options = active ? (brussels ? view.choices : view.options) : [];\n      const status = over ? (winner == null ? t('board_draw') : t(brussels ? 'winners' : 'wins',\n        {names:names[winner],name:names[winner]})) :\n        brussels ? t('turn', {name:names[seat]}) :\n          active ? t('your_move',{name:names[seat]}) : t('waiting_for',{names:names[seat]});\n      const origins = new Set(options.flatMap(move => [move.a, move.b]));\n      const viable = origins.has(from) ? from : null;\n      const other = new Map(options.filter(move => move.a === viable || move.b === viable)\n        .map(move => [move.a === viable ? move.b : move.a,move]));\n      label('status', status, 25, 55, 18, muted);\n      if (!brussels) {\n        if (active) label('hint', t(viable === null ? 'select_first' : 'select_second'), 25, 84, 16, muted);\n        const links = new Map();\n        for (const [a,b] of view.halves) {\n          const id = Math.min(a,b) + '_' + Math.max(a,b);\n          const seen = links.get(id);\n          links.set(id,{a,b,loop:!!seen});\n        }\n        for (const [id, edge] of links) {\n          const a = BOARD.points[view.spots[edge.a]], b = BOARD.points[view.spots[edge.b]];\n          if (!edge.loop) line('curve_' + id, [a,b], '#bbdec2', 3);\n          else {\n            const dx = b[0]-a[0], dy = b[1]-a[1], x = (a[0]+b[0])/2, y = (a[1]+b[1])/2;\n            line('loop_' + id, [a,[x-dy*.26,y+dx*.26],b,[x+dy*.26,y-dx*.26],a], '#bbdec2', 3);\n          }\n        }\n        for (const [i, cell] of view.spots.entries()) {\n          const position = BOARD.points[cell];\n          const lives = 3 - view.deg[i];\n          const name = t(lives ? 'spot_aria' : 'spot_dead', {point:i+1,count:lives});\n          piece('spot_' + cell, position, lives ? 'sprout' : 'dead', {text:String(lives),selected:viable===cell,aria_label:name});\n          if (other.has(cell) && viable !== cell) target('join_' + cell, position, name, other.get(cell));\n          else if (origins.has(cell)) target('start_' + cell, position, name, null);\n        }\n        if (other.has(viable)) control('loop', t('loop_button'), other.get(viable));\n      } else {\n        const heights = [];\n        view.regions.forEach((region, r) => {\n          const row = Math.floor(r/2);\n          heights[row] = Math.max(heights[row] ?? 0, 55 + region.length * 38);\n        });\n        for (const [r, region] of view.regions.entries()) {\n          const y = 116 + heights.slice(0,Math.floor(r/2)).reduce((a,b) => a+b,0);\n          const left = 26 + (r % 2) * 315;\n          label('region_' + r, t('region', {n:r+1}), left, y, 17, muted);\n          for (const [row, cycle] of region.entries()) {\n            const space = Math.min(35, 260 / Math.max(1, cycle.length - 1));\n            for (const [i, arm] of cycle.entries()) {\n              const position = [left + 13 + space*i, y+47+row*38];\n              piece('arm_' + arm, position, 'arm', {text:String(arm+1),selected:viable===arm});\n              const name = t('arm', {n:arm+1});\n              if (other.has(arm)) target('join_' + arm, position, name, other.get(arm), 32);\n              else if (origins.has(arm)) target('start_' + arm, position, name, null, 32);\n            }\n          }\n        }\n      }\n    }\n    const move = active ? moves.get(event) : null;\n    return {scene, local_state:{key,from}, ...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const BOARD = {\"mode\": \"paper\", \"edges\": [[3, 13], [4, 12], [4, 13], [4, 14], [5, 13], [9, 19], [10, 18], [10, 19], [10, 20], [11, 19], [11, 20], [11, 21], [12, 13], [12, 20], [12, 21], [12, 22], [13, 14], [13, 21], [13, 22], [13, 23], [14, 22], [14, 23], [14, 24], [15, 23], [15, 24], [15, 25], [16, 24], [16, 25], [16, 26], [17, 25], [18, 19], [18, 28], [19, 20], [19, 27], [19, 28], [19, 29], [20, 21], [20, 28], [20, 29], [20, 30], [21, 22], [21, 29], [21, 30], [21, 31], [22, 23], [22, 30], [22, 31], [22, 32], [23, 24], [23, 31], [23, 32], [23, 33], [24, 25], [24, 32], [24, 33], [24, 34], [25, 26], [25, 33], [25, 34], [25, 35], [26, 34], [27, 28], [27, 37], [28, 29], [28, 36], [28, 37], [28, 38], [29, 30], [29, 37], [29, 38], [29, 39], [30, 31], [30, 38], [30, 39], [30, 40], [31, 32], [31, 39], [31, 40], [31, 41], [32, 33], [32, 40], [32, 41], [32, 42], [33, 34], [33, 41], [33, 42], [33, 43], [34, 35], [34, 42], [34, 43], [34, 44], [35, 43], [36, 37], [36, 46], [37, 38], [37, 45], [37, 46], [37, 47], [38, 39], [38, 46], [38, 47], [38, 48], [39, 40], [39, 47], [39, 48], [39, 49], [40, 41], [40, 48], [40, 49], [40, 50], [41, 42], [41, 49], [41, 50], [41, 51], [42, 43], [42, 50], [42, 51], [42, 52], [43, 44], [43, 51], [43, 52], [43, 53], [44, 52], [45, 46], [45, 55], [46, 47], [46, 54], [46, 55], [46, 56], [47, 48], [47, 55], [47, 56], [47, 57], [48, 49], [48, 56], [48, 57], [48, 58], [49, 50], [49, 57], [49, 58], [49, 59], [50, 51], [50, 58], [50, 59], [50, 60], [51, 52], [51, 59], [51, 60], [51, 61], [52, 53], [52, 60], [52, 61], [52, 62], [53, 61], [54, 55], [54, 64], [55, 56], [55, 63], [55, 64], [55, 65], [56, 57], [56, 64], [56, 65], [56, 66], [57, 58], [57, 65], [57, 66], [57, 67], [58, 59], [58, 66], [58, 67], [58, 68], [59, 60], [59, 67], [59, 68], [59, 69], [60, 61], [60, 68], [60, 69], [60, 70], [61, 62], [61, 69], [61, 70], [61, 71], [62, 70], [63, 64], [63, 73], [64, 65], [64, 72], [64, 73], [64, 74], [65, 66], [65, 73], [65, 74], [65, 75], [66, 67], [66, 74], [66, 75], [66, 76], [67, 68], [67, 75], [67, 76], [67, 77], [68, 69], [68, 76], [68, 77], [68, 78], [69, 70], [69, 77], [69, 78], [69, 79], [70, 71], [70, 78], [70, 79], [70, 80], [71, 79], [72, 73], [72, 82], [73, 74], [73, 81], [73, 82], [73, 83], [74, 75], [74, 82], [74, 83], [74, 84], [75, 76], [75, 83], [75, 84], [75, 85], [76, 77], [76, 84], [76, 85], [76, 86], [77, 78], [77, 85], [77, 86], [77, 87], [78, 79], [78, 86], [78, 87], [78, 88], [79, 80], [79, 87], [79, 88], [79, 89], [80, 88], [81, 82], [81, 91], [82, 83], [82, 90], [82, 91], [82, 92], [83, 84], [83, 91], [83, 92], [83, 93], [84, 85], [84, 92], [84, 93], [84, 94], [85, 86], [85, 93], [85, 94], [85, 95], [86, 87], [86, 94], [86, 95], [86, 96], [87, 88], [87, 95], [87, 96], [87, 97], [88, 89], [88, 96], [88, 97], [88, 98], [89, 97], [90, 91], [90, 100], [91, 92], [91, 99], [91, 100], [91, 101], [92, 93], [92, 100], [92, 101], [92, 102], [93, 94], [93, 101], [93, 102], [93, 103], [94, 95], [94, 102], [94, 103], [94, 104], [95, 96], [95, 103], [95, 104], [95, 105], [96, 97], [96, 104], [96, 105], [96, 106], [97, 98], [97, 105], [97, 106], [97, 107], [98, 106], [102, 103], [102, 112], [103, 104], [103, 111], [103, 112], [103, 113], [104, 112]]};\nconst WORDS = {\"title\": \"Paper Soccer (First to Three)\", \"tagline\": \"Draw the route. Find the rebound.\", \"target\": \"First to 3 points\", \"pitch\": \"Pitch {round}\", \"north_goal\": \"North goal\", \"south_goal\": \"South goal\", \"your_turn\": \"Your kick, {name}.\", \"waiting\": \"Waiting for {name}.\", \"waiting_platform\": \"Waiting for the table…\", \"replay\": \"Move {index} of {total} · read only\", \"spectator\": \"Watching · read only\", \"winner\": \"{name} wins the match!\", \"point_winner\": \"{name} wins the point.\", \"goal_event\": \"Goal! The back of the net decides the scorer.\", \"block_event\": \"No exit: the trapped player loses this point.\", \"bounce_event\": \"Rebound! The same player kicks again.\", \"new_event\": \"A fresh dot ends your turn.\", \"kick\": \"Kick {direction}\", \"suggested\": \"Suggested kick\", \"next\": \"Start next pitch\", \"directions\": \"Choose a direction\", \"north\": \"North\", \"northeast\": \"Northeast\", \"east\": \"East\", \"southeast\": \"Southeast\", \"south\": \"South\", \"southwest\": \"Southwest\", \"west\": \"West\", \"northwest\": \"Northwest\", \"how\": \"How to play\", \"score\": \"{name}: {score} / 3\", \"attacks_north\": \"Attacks north\", \"attacks_south\": \"Attacks south\", \"server_over\": \"The match is over.\", \"server_wait\": \"Wait for your turn.\", \"server_action\": \"Choose a legal action.\", \"server_next\": \"Start the next pitch.\", \"server_line\": \"Choose an unused line inside the pitch.\", \"rule_0\": \"Two players race to three points. Each point uses a fresh 8×10-square pitch with a 2×1-square goal at each end. Seat 1 attacks north and seat 2 south. The ball starts at the centre. A reproducible coin toss chooses the first kickoff. After any point, the player who lost that point starts the next pitch.\", \"rule_1\": \"Draw one segment from the ball to any of its eight neighbouring dots. Stay inside the outline. Never use a segment twice or draw along the perimeter. Diagonals may cross; their crossing is not a new dot or a rebound. If the destination already touched a line before this kick, including a wall or goalpost, you must kick again. Rebounds may chain without limit. At a previously untouched dot, the turn passes.\", \"rule_2\": \"Reaching the back row of a goal immediately awards one point to the player attacking that goal, even after an own goal. Reaching only the goal mouth does not score. If no unused exit remains after a kick, the trapped mover loses the point. After each point, clear all drawn lines and restore the centre ball. The first player with three points wins immediately; there is no time or move limit.\", \"board_draw\": \"Draw\", \"turn_of\": \"{name} to kick\", \"tap_dot\": \"Tap a highlighted dot.\", \"rebound\": \"Rebound! Kick again.\", \"fresh_dot\": \"New dot. Turn passes.\", \"point_goal\": \"Goal scored.\", \"point_own_goal\": \"Own goal.\", \"point_block\": \"Ball trapped. No legal exit.\", \"next_kickoff\": \"Next kickoff: {name}\", \"match_ended\": \"Match ended\"};\n\nconst PITCH_COLORS = ['#ffcf86', '#9cddff'];\nconst DIRECTIONS = ['north', 'northeast', 'east', 'southeast',\n  'south', 'southwest', 'west', 'northwest'];\n\nfunction pitchPosition(node) {\n  return {x: 44 + (node % 9) * 42, y: 177 + Math.floor(node / 9) * 42};\n}\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const scene = {labels: [], pieces: [], targets: [], paths: [], controls: []};\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => values[name] ?? '');\n    const label = (id, text, x, y, font_size, color = '#fff4e2') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const path = (id, nodes, color, width) =>\n      scene.paths.push({id, points: nodes.map(pitchPosition), color, width});\n    const piece = (id, node, type) =>\n      scene.pieces.push({id, board: 'main', position: pitchPosition(node), type,\n        actions: []});\n\n    if (!view) {\n      label('status', text('waiting_platform'), 20, 24, 24);\n      return {scene};\n    }\n\n    const shorten = (name, limit) => {\n      const letters = Array.from(name);\n      return letters.length > limit ? letters.slice(0, limit - 1).join('') + '…' : name;\n    };\n    const names = state.players.map(player => shorten(player.name, 12));\n    const seat = view.active;\n    const ended = state.status === 'over' || view.phase === 'over';\n    const canAct = !ended && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === seat;\n    const between = view.phase === 'between';\n    const status = ended ? view.winner < 0 ? text('match_ended') :\n      text('winner', {name: names[view.winner]}) :\n      between ? text('point_winner', {name: names[view.pointWinner]}) :\n      text('turn_of', {name: names[seat]});\n    const statusColor = ended ? PITCH_COLORS[view.winner] :\n      PITCH_COLORS[between ? view.pointWinner : seat];\n    label('status', status, 20, 73, 26, statusColor);\n\n    view.scores.forEach((score, i) => {\n      const x = 20 + i * 202;\n      const scoreName = shorten(names[i], /[^\\u0000-\\u024f]|[MW]/u.test(names[i]) ? 7 : 12);\n      label('score_' + i, text('score', {name: scoreName, score, n: score}), x, 12, 19, PITCH_COLORS[i]);\n      label('attack_' + i, text(i === 0 ? 'attacks_north' : 'attacks_south'), x, 38, 19);\n    });\n    scene.paths.push({id: 'score_divider', points: [{x: 20, y: 64}, {x: 404, y: 64}],\n      color: '#5a7c70', width: 2});\n\n    let feedback;\n    if (view.reason === 'goal') {\n      feedback = view.last[2] === view.pointWinner ? 'point_goal' : 'point_own_goal';\n    } else if (view.reason === 'block') {\n      feedback = 'point_block';\n    } else if (!ended) {\n      feedback = view.bounce ? 'rebound' : canAct ? 'tap_dot' :\n        view.last.length ? 'fresh_dot' : null;\n    }\n    if (feedback) label('feedback', text(feedback), 20, 105, 21);\n\n    if (state.replay) {\n      label('phase', text('replay', state.replay), 20, 135, 18);\n    } else if (between && !ended) {\n      label('phase', text('next_kickoff', {name: names[seat]}), 20, 135, 20, PITCH_COLORS[seat]);\n    } else {\n      label('phase', text('pitch', {round: view.round}), 20, 135, 18);\n    }\n\n    path('rim', [12, 9, 99, 102], '#9cbbae', 3);\n    path('rim_far', [14, 17, 107, 104], '#9cbbae', 3);\n    path('north_net', [12, 3, 5, 14], PITCH_COLORS[0], 4);\n    path('south_net', [102, 111, 113, 104], PITCH_COLORS[1], 4);\n    path('center', [54, 62], '#648c7f', 2);\n    for (let row = 1; row <= 11; row++) {\n      for (let col = 0; col < 9; col++) {\n        const node = row * 9 + col;\n        piece('dot_' + node, node, 'dot');\n      }\n    }\n    for (const node of [3, 4, 5, 111, 112, 113]) piece('dot_' + node, node, 'dot');\n\n    for (let i = 0; i < view.lines.length; i++) {\n      const value = view.lines[i];\n      if (value === '.') continue;\n      const [a, b] = BOARD.edges[i].map(pitchPosition);\n      const dx = b.x - a.x;\n      const dy = b.y - a.y;\n      const orientation = dx && dy ? 'diagonal' : 'straight';\n      scene.pieces.push({id: 'trail_' + i, board: 'main', type: orientation + '_' + value,\n        position: {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2},\n        rotation: Math.atan2(dy, dx) * 180 / Math.PI, actions: []});\n    }\n    if (view.last.length === 3) {\n      const [from, to, kicker] = view.last;\n      path('last_kick_outline', [from, to], '#fff4e2', 9);\n      path('last_kick', [from, to], PITCH_COLORS[kicker], 5);\n    }\n    piece('ball', view.ball, 'ball');\n\n    const event = message.event?.type === 'tap' ? message.event.id : null;\n    if (canAct && between) {\n      scene.controls.push({id: 'next_pitch', kind: 'button', label: text('next')});\n      if (event === 'next_pitch') return {scene, make_move: {type: 'next'}};\n    } else if (canAct) {\n      for (const direction of view.legal) {\n        scene.targets.push({id: 'kick_' + direction, board: 'main',\n          position: pitchPosition(view.destinations[direction]),\n          aria_label: text('kick', {direction: text(DIRECTIONS[direction])}),\n          color: '#ffe49b', hit_area: {x: -20, y: -20, width: 40, height: 40}});\n      }\n      const direction = view.legal.find(index => event === 'kick_' + index);\n      if (direction !== undefined) return {scene, make_move: {type: 'kick', direction}};\n    }\n    return {scene};\n  },\n};\n"
   }
 }
