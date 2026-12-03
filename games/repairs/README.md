@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Craps v9, Through the Ages v2, and Quarriors! v9
+
+- Export [Craps v8][craps-v8-instructions] as `ui.js`, `boards.json`, and
+  `viewport.json`. Apply [craps-v8-instructions.patch](craps-v8-instructions.patch)
+  to put the complete hint and goal on wrapped lines outside the table.
+- Export the [Through the Ages v1][through-the-ages-v1-stars] reducer as
+  `ui.js`. Apply [through-the-ages-v1-stars.patch](through-the-ages-v1-stars.patch)
+  to show earned stars during play and include the leftover-resource bonus
+  in the final score.
+- Export the [Quarriors! v8][quarriors-v8-summoned-attack] rules as
+  `server.js`. Apply [quarriors-v8-summoned-attack.patch](quarriors-v8-summoned-attack.patch)
+  to count summoned creature dice when calculating attack strength.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply
+each patch with `patch -p1` in its own export directory.
+
+[craps-v8-instructions]: https://buildplay.fun/games/cb76dfc6-a1a9-4a2a-9d0c-b978d9bad2d8/versions/8
+[through-the-ages-v1-stars]: https://buildplay.fun/games/8b93b110-651c-4aea-bf7d-0c69f9480ec2/versions/1
+[quarriors-v8-summoned-attack]: https://buildplay.fun/games/466f4538-0022-4296-b006-b4a1002b559a/versions/8
+
 ### Tombola v2
 
 Export [pinned v1][tombola-v1] as `ui.js`, `presentation.json` without
