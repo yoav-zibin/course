@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Bura v2
+
+Export the [pinned v1 authoring package](https://buildplay.fun/games/7af5b0e5-4ffb-4686-b73f-c3890a1568ff/versions/1).
+Write its rules engine and UI reducer to `server.js` and `ui.js`. Serialize
+the rest of `declarative_ui` and the seven authored translations as
+`presentation.json` and `translations.json` in sorted two-space UTF-8 JSON.
+End each file with one newline and apply `bura-v1.patch` with `patch -p1`.
+
+The compact table shows the active seat, captured points, the current lead,
+the previous trick winner and the last deal result. Highlights restrict lead
+selections to one suit and responses to the required count. Special hands
+have a single play button. Claims below 31 points require confirmation, and
+the computer sheds weaker cards first when discarding cards of equal value
+and trump status. BuildPlay retains two seats, open play, three-card hands,
+a race to three points, two points for a false claim, and a seven-deal cap.
+[Pagat’s Bura rules](https://www.pagat.com/aceten/bura.html)
+
 For Mystery of the Abbey v2, export the [pinned v1 authoring package][abbey-v1].
 Write the rules engine, board reducer and UI instructions to `server.js`, `ui.js`
 and `ui_instructions.txt`. Serialize the declarative UI without `ui_code`, the
