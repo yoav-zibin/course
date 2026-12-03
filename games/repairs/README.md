@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Incan Gold v2
+
+Export [pinned v1](https://buildplay.fun/games/5177643d-116d-44a2-bca7-bf8cdf88d994/versions/1)
+as `server.js`, `ui.js`, `ui_instructions.txt`, `presentation.json`,
+`translations.json`, and `unit_tests.json`. Use the approved examples and
+schemas from the authored package. Exclude `ui_code` from the presentation
+and the synthesized English entry from the translations. Use sorted,
+two-space UTF-8 JSON and one trailing newline per file. Apply
+[incan-gold-v1.patch](incan-gold-v1.patch) with `patch -p1`. The maintained
+package is [Incan Gold](../declarative/incan_gold.json).
+
+BuildPlay's 2–4 player version uses three expeditions, sequential choices,
+three hazard types, and shared wins for tied scores. The rules now retain
+the cause and cost of a bust and clear forfeited loot at the final result.
+The compact board shows the current explorer, both legal choices, revealed
+hazards, and banked and at-risk treasure. The
+[Gryphon rulebook](https://themindcafe.sg/wp-content/uploads/2018/02/Incan-Gold.pdf)
+describes the shared treasure-splitting and repeated-hazard mechanics.
+
 ### Cabo v2
 
 Export the rules and reducer from [pinned v1][cabo-v1] as `server.js`
