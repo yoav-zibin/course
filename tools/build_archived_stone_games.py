@@ -3,23 +3,25 @@ import argparse
 import json
 
 from build_archived_abstract_games import PACKAGES, piece
+from build_y_presentation import rebuild_y
 
 GAMES = ("gonnect", "boku", "twixt", "y")
 
 
 def rebuild(kind, package, source):
+    if kind == "y":
+        rebuild_y(package)
+        return
+
     boku = kind == "boku"
     gonnect = kind == "gonnect"
-    unit, columns = {"boku": (48, 10), "gonnect": (42, 13), "twixt": (46, 12), "y": (84, 6)}[kind]
-    surface = {"boku": "#745359", "gonnect": "#b79063", "twixt": "#4b564f", "y": "#69565c"}[kind]
+    unit, columns = {"boku": (48, 10), "gonnect": (42, 13), "twixt": (46, 12)}[kind]
+    surface = {"boku": "#745359", "gonnect": "#b79063", "twixt": "#4b564f"}[kind]
     left, top = 22, 126
     if boku:
         # Canonical hole order is row-major over the archived axial coordinates.
         cells = [{"x": 270 + unit * (q + r / 2), "y": 260 + unit * .86 * r}
                  for r in range(-5, 6) for q in range(-5, 5) if -4 <= -q-r <= 5]
-    elif kind == "y":
-        cells = [{"x": 278.5 + unit * (i - row / 2), "y": 79 + unit * .84 * row}
-                 for row in range(6) for i in range(row + 1)]
     else:
         padding = (557 - columns * unit) / 2
         cells = [{"x": padding + (i % columns + .5) * unit, "y": padding + (i // columns + .5) * unit}

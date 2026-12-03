@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "The board is a triangle of 21 hexagonal cells, six to a side. Players take turns placing one stone of their colour on any empty cell; stones never move again. The first player whose stones form a single connected group touching all three sides of the triangle wins — a chain may wander anywhere, and corners count for both of their sides. A full board always produces a winner.",
-  "ui_instructions": "The triangular board is drawn in rows; filled dots are the first player's stones, rings the second player's. On your turn, tap an empty highlighted cell to place a stone there.",
+  "ui_instructions": "Gold plays first, then Blue. Tap a highlighted hex to place a stone. A dot marks the latest move. Connect all three gold edges with one group of your stones. Each corner touches two edges. The winning group is outlined.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>One chain, three sides — sprawl early, connect late.</p>",
     "text": "One chain, three sides — sprawl early, connect late."
@@ -86,7 +86,8 @@
           "over": false,
           "plies": 1,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last": 12
         },
         "expected_turn": [
           "u2"
@@ -183,7 +184,9 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last": 12,
+          "connection": []
         },
         "expected_view_of_other": {
           "cells": [
@@ -277,7 +280,9 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last": 12,
+          "connection": []
         },
         "images": [
           {
@@ -332,7 +337,8 @@
           "over": false,
           "plies": 0,
           "seat": 0,
-          "winner": null
+          "winner": null,
+          "last": null
         },
         "view_of_mover": {
           "cells": [
@@ -429,7 +435,9 @@
           "seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last": null,
+          "connection": []
         },
         "view_of_other": {
           "cells": [
@@ -526,7 +534,9 @@
           "seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last": null,
+          "connection": []
         }
       },
       {
@@ -584,7 +594,8 @@
           "over": true,
           "plies": 11,
           "seat": 1,
-          "winner": 0
+          "winner": 0,
+          "last": 20
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -618,7 +629,20 @@
           "seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 0
+          "your_seat": 0,
+          "last": 20,
+          "connection": [
+            1,
+            3,
+            6,
+            10,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
         },
         "expected_view_of_other": {
           "cells": [
@@ -651,7 +675,20 @@
           "seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 1
+          "your_seat": 1,
+          "last": 20,
+          "connection": [
+            1,
+            3,
+            6,
+            10,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
         },
         "images": [
           {
@@ -776,7 +813,9 @@
           "seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last": null,
+          "connection": []
         },
         "view_of_other": {
           "cells": [
@@ -846,7 +885,9 @@
           "seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last": null,
+          "connection": []
         },
         "expected_outcome": {
           "kind": "win",
@@ -906,7 +947,8 @@
           "over": false,
           "plies": 3,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last": 8
         },
         "expected_turn": [
           "u2"
@@ -997,7 +1039,9 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last": 8,
+          "connection": []
         },
         "expected_view_of_other": {
           "cells": [
@@ -1085,7 +1129,9 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last": 8,
+          "connection": []
         },
         "images": [
           {
@@ -1231,7 +1277,9 @@
           "seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last": null,
+          "connection": []
         },
         "view_of_other": {
           "cells": [
@@ -1322,7 +1370,9 @@
           "seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last": null,
+          "connection": []
         }
       }
     ],
@@ -1376,6 +1426,14 @@
             "integer",
             "null"
           ]
+        },
+        "last": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 20
         }
       },
       "required": [
@@ -1453,6 +1511,23 @@
           "maximum": 1,
           "minimum": -1,
           "type": "integer"
+        },
+        "last": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 20
+        },
+        "connection": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "maxItems": 21
         }
       },
       "required": [
@@ -1464,18 +1539,20 @@
         "over",
         "draw",
         "plies_left",
-        "options"
+        "options",
+        "last",
+        "connection"
       ],
       "type": "object"
     }
   },
-  "server_code": "\nconst CELLS = [[0, 0], [0, 1], [1, 0], [0, 2], [1, 1], [2, 0], [0, 3], [1, 2], [2, 1], [3, 0], [0, 4], [1, 3], [2, 2], [3, 1], [4, 0], [0, 5], [1, 4], [2, 3], [3, 2], [4, 1], [5, 0]];\nconst N = CELLS.length, BUDGET = N;\nconst IDX = {};\nCELLS.forEach((c, k) => { IDX[c[0] + \",\" + c[1]] = k; });\nconst DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]];\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction neighbors(idx) {\n  const [i, j] = CELLS[idx];\n  const out = [];\n  for (const [di, dj] of DIRS) {\n    const k = IDX[(i + di) + \",\" + (j + dj)];\n    if (k !== undefined) out.push(k);\n  }\n  return out;\n}\nfunction winnerOf(cells) {\n  for (const seat of [0, 1]) {\n    const mine = seat + 1;\n    const seen = new Set();\n    for (let start = 0; start < N; start++) {\n      if (cells[start] !== mine || seen.has(start)) continue;\n      const stack = [start];\n      const comp = [];\n      seen.add(start);\n      while (stack.length) {\n        const cur = stack.pop();\n        comp.push(cur);\n        for (const nb of neighbors(cur)) {\n          if (cells[nb] === mine && !seen.has(nb)) { seen.add(nb); stack.push(nb); }\n        }\n      }\n      const sides = new Set();\n      for (const idx of comp) {\n        const [i, j] = CELLS[idx];\n        if (i === 0) sides.add(\"a\");\n        if (j === 0) sides.add(\"b\");\n        if (i + j === 5) sides.add(\"c\");\n      }\n      if (sides.size === 3) return seat;\n    }\n  }\n  return null;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const moves = [];\n  state.cells.forEach((v, i) => { if (v === 0) moves.push({ cell: i }); });\n  return moves;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { cells: Array(N).fill(0), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      cells: state.cells, seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies, options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => m.cell === move.cell)) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    st.cells[move.cell] = seat + 1;\n    st.seat = 1 - seat;\n    const w = winnerOf(st.cells);\n    if (w !== null) {\n      st.winner = w;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[w].id, ctx) };\n    }\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    for (const o of opts) {\n      const cells = state.cells.slice();\n      cells[o.cell] = state.seat + 1;\n      if (winnerOf(cells) === state.seat) return o;\n    }\n    return opts[Math.floor(opts.length / 2)];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\nconst CELLS = [[0, 0], [0, 1], [1, 0], [0, 2], [1, 1], [2, 0], [0, 3], [1, 2], [2, 1], [3, 0], [0, 4], [1, 3], [2, 2], [3, 1], [4, 0], [0, 5], [1, 4], [2, 3], [3, 2], [4, 1], [5, 0]];\nconst N = CELLS.length, BUDGET = N;\nconst IDX = {};\nCELLS.forEach((c, k) => { IDX[c[0] + \",\" + c[1]] = k; });\nconst DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]];\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction neighbors(idx) {\n  const [i, j] = CELLS[idx];\n  const out = [];\n  for (const [di, dj] of DIRS) {\n    const k = IDX[(i + di) + \",\" + (j + dj)];\n    if (k !== undefined) out.push(k);\n  }\n  return out;\n}\nfunction connectionOf(cells, seat) {\n  const mine = seat + 1;\n  const seen = new Set();\n  for (let start = 0; start < N; start++) {\n    if (cells[start] !== mine || seen.has(start)) continue;\n    const stack = [start];\n    const component = [];\n    const sides = new Set();\n    seen.add(start);\n    while (stack.length) {\n      const cur = stack.pop();\n      component.push(cur);\n      const [i, j] = CELLS[cur];\n      if (i === 0) sides.add(\"a\");\n      if (j === 0) sides.add(\"b\");\n      if (i + j === 5) sides.add(\"c\");\n      for (const nb of neighbors(cur)) {\n        if (cells[nb] === mine && !seen.has(nb)) {\n          seen.add(nb);\n          stack.push(nb);\n        }\n      }\n    }\n    if (sides.size === 3) return component.sort((a, b) => a - b);\n  }\n  return [];\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const moves = [];\n  state.cells.forEach((v, i) => { if (v === 0) moves.push({ cell: i }); });\n  return moves;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { cells: Array(N).fill(0), seat: 0, last: null, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      cells: state.cells, seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      last: state.last ?? null,\n      connection: state.winner === null ? [] : connectionOf(state.cells, state.winner),\n      plies_left: BUDGET - state.plies, options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => m.cell === move.cell)) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    st.last = move.cell;\n    st.cells[move.cell] = seat + 1;\n    st.seat = 1 - seat;\n    if (connectionOf(st.cells, seat).length) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    for (const o of opts) {\n      const cells = state.cells.slice();\n      cells[o.cell] = state.seat + 1;\n      if (connectionOf(cells, state.seat).length) return o;\n    }\n    return opts[Math.floor(opts.length / 2)];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "واي",
       "short_description": "واي: املأ مثلثاً من السداسيات بأحجارك وصِل الجوانب الثلاثة في سلسلة واحدة.",
       "game_logic_rules": "اللوحة مثلث من 21 خلية سداسية، ست في كل جانب. يتناوب اللاعبان على وضع حجر من لونهما في أي خلية فارغة؛ والأحجار لا تتحرك بعدها أبداً. وأول لاعب تشكل أحجاره مجموعة واحدة متصلة تلامس جوانب المثلث الثلاثة يفوز — يمكن للسلسلة أن تتجول في أي مكان، والزوايا تُحسب لجانبيها معاً. واللوحة الممتلئة تُنتج فائزاً دائماً.",
-      "game_ui_rules": "تُرسم اللوحة المثلثة في صفوف؛ النقاط المملوءة أحجار اللاعب الأول، والحلقات أحجار الثاني. في دورك، المس خلية فارغة مميزة لتضع حجرًا فيها.",
+      "game_ui_rules": "يبدأ الذهبي ثم يلعب الأزرق. اضغط على خانة سداسية مميزة لوضع حجر. تحدد نقطة آخر نقلة. صِل الحواف الذهبية الثلاث بمجموعة واحدة من أحجارك. تلامس كل زاوية حافتين. تُرسم حدود حول المجموعة الفائزة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "One chain, three sides — sprawl early, connect late.": "سلسلة واحدة وثلاثة جوانب — انتشر مبكراً، وصِل متأخراً."
@@ -1489,14 +1566,22 @@
         "title": "واي",
         "waiting_for": "في انتظار {name}.",
         "wins": "{name} يفوز!",
-        "your_move": "دورك."
+        "your_move": "دورك.",
+        "gold": "الذهبي",
+        "blue": "الأزرق",
+        "place": "ضع حجرًا باللون {color}",
+        "goal": "صِل الحواف الذهبية الثلاث.",
+        "placed": "آخر نقلة · {color}، الخانة {n}",
+        "connected": "تم وصل الحواف الثلاث.",
+        "ended": "انتهت المباراة.",
+        "replay": "سجل النقلات"
       }
     },
     "de": {
       "display_name": "Y",
       "short_description": "Y: Fülle ein Dreieck aus Sechsecken mit deinen Steinen und verbinde alle drei Seiten in einer Kette.",
       "game_logic_rules": "Das Brett ist ein Dreieck aus 21 Sechseckfeldern, sechs pro Seite. Die Spieler setzen abwechselnd einen Stein ihrer Farbe auf ein beliebiges leeres Feld; Steine bewegen sich nie wieder. Der erste Spieler, dessen Steine eine einzige verbundene Gruppe bilden, die alle drei Seiten des Dreiecks berührt, gewinnt — die Kette darf überall wandern, und Ecken zählen für beide ihrer Seiten. Ein volles Brett bringt immer einen Sieger hervor.",
-      "game_ui_rules": "Das dreieckige Brett ist in Reihen gezeichnet; gefüllte Punkte sind die Steine des ersten Spielers, Ringe die des zweiten. Tippe in deinem Zug auf ein leeres markiertes Feld, um dort einen Stein zu setzen.",
+      "game_ui_rules": "Gold beginnt, dann ist Blau dran. Tippe auf ein markiertes Sechseck, um einen Stein zu setzen. Ein Punkt markiert den letzten Zug. Verbinde alle drei goldenen Seiten mit einer Gruppe deiner Steine. Jede Ecke berührt zwei Seiten. Die Siegergruppe ist umrandet.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "One chain, three sides — sprawl early, connect late.": "Eine Kette, drei Seiten — breite dich früh aus, verbinde spät."
@@ -1510,14 +1595,22 @@
         "title": "Y",
         "waiting_for": "Warten auf {name}.",
         "wins": "{name} gewinnt!",
-        "your_move": "Du bist dran."
+        "your_move": "Du bist dran.",
+        "gold": "Gold",
+        "blue": "Blau",
+        "place": "Setze einen Stein in {color}",
+        "goal": "Verbinde alle drei goldenen Seiten.",
+        "placed": "Letzter Zug · {color}, Feld {n}",
+        "connected": "Alle drei Seiten sind verbunden.",
+        "ended": "Partie beendet.",
+        "replay": "Zugverlauf"
       }
     },
     "es": {
       "display_name": "Y",
       "short_description": "Y: llena un triángulo de hexágonos con tus piedras y une los tres lados en una sola cadena.",
       "game_logic_rules": "El tablero es un triángulo de 21 celdas hexagonales, seis por lado. Los jugadores se turnan colocando una piedra de su color en cualquier celda vacía; las piedras nunca se mueven. El primer jugador cuyas piedras formen un solo grupo conectado que toque los tres lados del triángulo gana — la cadena puede vagar por donde quiera, y las esquinas cuentan para sus dos lados. Un tablero lleno siempre produce un ganador.",
-      "game_ui_rules": "El tablero triangular se dibuja en filas; los puntos llenos son las piedras del primer jugador, los anillos las del segundo. En tu turno, toca una casilla vacía resaltada para colocar una piedra allí.",
+      "game_ui_rules": "Empieza Dorado y sigue Azul. Toca un hexágono resaltado para colocar una ficha. Un punto marca la última jugada. Une los tres bordes dorados con un solo grupo de tus fichas. Cada esquina toca dos bordes. Se perfila el grupo ganador.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "One chain, three sides — sprawl early, connect late.": "Una cadena, tres lados — extiéndete pronto, conecta tarde."
@@ -1531,14 +1624,22 @@
         "title": "Y",
         "waiting_for": "Esperando a {name}.",
         "wins": "¡{name} gana!",
-        "your_move": "Tu turno."
+        "your_move": "Tu turno.",
+        "gold": "Dorado",
+        "blue": "Azul",
+        "place": "Coloca una ficha de color {color}",
+        "goal": "Une los tres bordes dorados.",
+        "placed": "Última jugada · {color}, casilla {n}",
+        "connected": "Los tres bordes están unidos.",
+        "ended": "Partida terminada.",
+        "replay": "Historial de jugadas"
       }
     },
     "fr": {
       "display_name": "Y",
       "short_description": "Y : remplissez un triangle d'hexagones avec vos pierres et reliez les trois côtés en une seule chaîne.",
       "game_logic_rules": "Le plateau est un triangle de 21 cases hexagonales, six par côté. Les joueurs placent à tour de rôle une pierre de leur couleur sur une case vide ; les pierres ne bougent plus ensuite. Le premier joueur dont les pierres forment un seul groupe connecté touchant les trois côtés du triangle gagne — la chaîne peut errer n'importe où, et les coins comptent pour leurs deux côtés. Un plateau plein produit toujours un vainqueur.",
-      "game_ui_rules": "Le plateau triangulaire est dessiné en rangées ; les points pleins sont les pierres du premier joueur, les anneaux celles du second. À votre tour, touchez une case vide en surbrillance pour y placer une pierre.",
+      "game_ui_rules": "Doré commence, puis Bleu joue. Touchez un hexagone en surbrillance pour poser une pierre. Un point marque le dernier coup. Reliez les trois bords dorés avec un seul groupe de vos pierres. Chaque coin touche deux bords. Le groupe gagnant est entouré.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "One chain, three sides — sprawl early, connect late.": "Une chaîne, trois côtés — étendez-vous tôt, connectez tard."
@@ -1552,14 +1653,22 @@
         "title": "Y",
         "waiting_for": "En attente de {name}.",
         "wins": "{name} gagne !",
-        "your_move": "À vous de jouer."
+        "your_move": "À vous de jouer.",
+        "gold": "Doré",
+        "blue": "Bleu",
+        "place": "Posez une pierre de couleur {color}",
+        "goal": "Reliez les trois bords dorés.",
+        "placed": "Dernier coup · {color}, case {n}",
+        "connected": "Les trois bords sont reliés.",
+        "ended": "Partie terminée.",
+        "replay": "Historique des coups"
       }
     },
     "hi": {
       "display_name": "वाई",
       "short_description": "वाई: षट्भुजों के त्रिभुज को अपने पत्थरों से भरें और तीनों भुजाओं को एक शृंखला में जोड़ें।",
       "game_logic_rules": "बोर्ड 21 षट्भुज खानों का त्रिभुज है, प्रति भुजा छह। खिलाड़ी बारी-बारी से किसी खाली खाने में अपने रंग का एक पत्थर रखते हैं; पत्थर फिर कभी नहीं हिलते। जिसका पत्थर-समूह सबसे पहले एक जुड़ा हुआ समूह बनाकर त्रिभुज की तीनों भुजाओं को छुए, वह जीतता है — शृंखला कहीं भी घूम सकती है, और कोने अपनी दोनों भुजाओं के लिए गिने जाते हैं। भरा हुआ बोर्ड हमेशा एक विजेता देता है।",
-      "game_ui_rules": "त्रिकोण बोर्ड पंक्तियों में बना है; भरे हुए बिंदु पहले खिलाड़ी के पत्थर हैं, छल्ले दूसरे खिलाड़ी के। अपनी बारी में, किसी खाली हाइलाइट किए गए घर को छूकर वहाँ पत्थर रखें।",
+      "game_ui_rules": "पहले सुनहरी और फिर नीली गोटी की बारी है। गोटी रखने के लिए उभरा हुआ षट्कोण छुएँ। बिंदु पिछली चाल दिखाता है। अपनी गोटियों के एक जुड़े समूह से तीनों सुनहरे किनारे जोड़ें। हर कोना दो किनारों को छूता है। विजेता समूह की बाहरी रेखा दिखाई जाती है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "One chain, three sides — sprawl early, connect late.": "एक शृंखला, तीन भुजाएँ — पहले फैलें, बाद में जोड़ें।"
@@ -1573,14 +1682,22 @@
         "title": "वाई",
         "waiting_for": "{name} की प्रतीक्षा है।",
         "wins": "{name} जीता!",
-        "your_move": "आपकी बारी।"
+        "your_move": "आपकी बारी।",
+        "gold": "सुनहरी",
+        "blue": "नीली",
+        "place": "{color} गोटी रखें",
+        "goal": "तीनों सुनहरे किनारे जोड़ें।",
+        "placed": "पिछली चाल · {color}, खाना {n}",
+        "connected": "तीनों किनारे जुड़ गए।",
+        "ended": "मैच समाप्त हुआ।",
+        "replay": "चालों का इतिहास"
       }
     },
     "pt": {
       "display_name": "Y",
       "short_description": "Y: preencha um triângulo de hexágonos com as suas pedras e ligue os três lados numa só cadeia.",
       "game_logic_rules": "O tabuleiro é um triângulo de 21 casas hexagonais, seis por lado. Os jogadores alternam colocando uma pedra da sua cor em qualquer casa vazia; as pedras nunca mais se movem. O primeiro jogador cujas pedras formem um único grupo ligado tocando os três lados do triângulo vence — a cadeia pode vaguear por onde quiser, e os cantos contam para os seus dois lados. Um tabuleiro cheio produz sempre um vencedor.",
-      "game_ui_rules": "O tabuleiro triangular é desenhado em filas; os pontos cheios são as pedras do primeiro jogador, os anéis as do segundo. Na sua vez, toque numa casa vazia destacada para colocar uma pedra ali.",
+      "game_ui_rules": "Dourado começa, depois joga Azul. Toque num hexágono destacado para colocar uma peça. Um ponto marca a última jogada. Ligue os três lados dourados com um único grupo das suas peças. Cada canto toca dois lados. O grupo vencedor fica contornado.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "One chain, three sides — sprawl early, connect late.": "Uma cadeia, três lados — espalhe-se cedo, ligue tarde."
@@ -1594,14 +1711,22 @@
         "title": "Y",
         "waiting_for": "Aguardando {name}.",
         "wins": "{name} vence!",
-        "your_move": "Sua vez."
+        "your_move": "Sua vez.",
+        "gold": "Dourado",
+        "blue": "Azul",
+        "place": "Coloque uma peça de cor {color}",
+        "goal": "Ligue os três lados dourados.",
+        "placed": "Última jogada · {color}, casa {n}",
+        "connected": "Os três lados estão ligados.",
+        "ended": "Partida encerrada.",
+        "replay": "Histórico de jogadas"
       }
     },
     "zh": {
       "display_name": "Y 棋",
       "short_description": "Y 棋：在六角格组成的三角形上落子，把三条边连成一条链。",
       "game_logic_rules": "棋盘是由 21 个六角格组成的三角形，每边六格。玩家轮流在任意空格放一枚己方棋子，落子后不再移动。谁的棋子先形成一个连通群并同时接触三角形的三条边，谁就获胜——链条可以任意蜿蜒，角格同时算作其两条边。棋盘填满时必然产生胜者。",
-      "game_ui_rules": "三角棋盘以行列绘制;实心点是第一位玩家的棋子,圆环是第二位玩家的。轮到你时,点击一个高亮的空格即可在那里放置一枚棋子。",
+      "game_ui_rules": "金方先下，然后轮到蓝方。点按高亮的六边格落子。圆点标出最近一次落子。用一组相连的己方棋子连通三条金色边。每个角格接触两条边。获胜的棋子组会以轮廓标出。",
       "tutorial_strings": {
         "How to play": "玩法",
         "One chain, three sides — sprawl early, connect late.": "一条链，三条边——先铺开，后连接。"
@@ -1615,7 +1740,15 @@
         "title": "Y 棋",
         "waiting_for": "等待{name}。",
         "wins": "{name}获胜！",
-        "your_move": "轮到你了。"
+        "your_move": "轮到你了。",
+        "gold": "金色",
+        "blue": "蓝色",
+        "place": "放一枚{color}棋子",
+        "goal": "连通三条金色边。",
+        "placed": "上一步 · {color}，第 {n} 格",
+        "connected": "三条边已连通。",
+        "ended": "对局已结束。",
+        "replay": "落子记录"
       }
     }
   },
@@ -1623,88 +1756,64 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 601,
-      "height": 704,
+      "width": 588,
+      "height": 621,
       "camera_controls": true
     },
     "boards": [
       {
-        "id": "backdrop",
+        "id": "play",
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 601,
-        "height": 704,
-        "color": "#282d33",
-        "line_color": "#333042"
-      },
-      {
-        "id": "play",
-        "kind": "free",
-        "x": 22,
-        "y": 126,
-        "width": 557,
-        "height": 557,
-        "color": "#69565c",
-        "line_color": "#d7bd8f"
+        "width": 588,
+        "height": 621,
+        "color": "#172830",
+        "line_color": "#172830"
       }
     ],
     "piece_types": {
       "tile": {
         "shape": "hex",
-        "width": 84,
-        "height": 84,
-        "color": "#836c79",
-        "font_size": 50,
-        "text_color": "#b18c8c"
+        "width": 102,
+        "height": 102,
+        "color": "#294148",
+        "border_color": "#6d858e"
       },
-      "blocked": {
+      "legal": {
         "shape": "hex",
-        "width": 84,
-        "height": 84,
-        "color": "#493b50",
-        "font_size": 50,
-        "text_color": "#e6aa9b"
+        "width": 102,
+        "height": 102,
+        "color": "#3b6566",
+        "border_color": "#a6d5c4"
       },
-      "first": {
+      "gold_stone": {
         "shape": "circle",
-        "width": 68.88,
-        "height": 68.88,
-        "color": "#f6d796",
-        "font_size": 41,
-        "text_color": "#50404a"
+        "width": 66,
+        "height": 66,
+        "color": "#f1b958",
+        "border_color": "#211b12"
       },
-      "second": {
+      "blue_stone": {
         "shape": "circle",
-        "width": 68.88,
-        "height": 68.88,
-        "color": "#c66c66",
-        "font_size": 41,
-        "text_color": "#704952"
-      },
-      "hole": {
-        "shape": "circle",
-        "width": 21.84,
-        "height": 21.84,
-        "color": "#65736c",
-        "font_size": 13,
-        "text_color": "#a0a691"
+        "width": 66,
+        "height": 66,
+        "color": "#71bdf5",
+        "border_color": "#122639"
       },
       "last": {
         "shape": "circle",
-        "width": 21.0,
-        "height": 21.0,
-        "color": "#cb934b",
-        "font_size": 12,
-        "text_color": "#231f27"
+        "width": 16,
+        "height": 16,
+        "color": "#152530",
+        "border_color": "#edf7ff"
       },
-      "remove": {
+      "connection": {
         "shape": "circle",
-        "width": 75.60000000000001,
-        "height": 75.60000000000001,
-        "color": "#00000000",
-        "font_size": 45,
-        "text_color": "#ffe5a3"
+        "width": 80,
+        "height": 80,
+        "color": "#9ff2bd",
+        "border_color": "#9ff2bd"
       }
     },
     "strings": {
@@ -1716,12 +1825,17 @@
       "draw": "It's a draw.",
       "server_the_game_is_over": "the game is over",
       "server_it_is_not_your_turn": "it is not your turn",
-      "server_that_move_is_not_allowed": "that move is not allowed"
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "gold": "Gold",
+      "blue": "Blue",
+      "place": "Place a {color} stone",
+      "goal": "Connect all three gold edges.",
+      "placed": "Last move · {color}, cell {n}",
+      "connected": "All three edges connected.",
+      "ended": "Match ended.",
+      "replay": "Move history"
     },
-    "ui_code": "const BOARD = {\"kind\": \"y\", \"unit\": 84, \"columns\": 6, \"cells\": [{\"x\": 278.5, \"y\": 79.0}, {\"x\": 236.5, \"y\": 149.56}, {\"x\": 320.5, \"y\": 149.56}, {\"x\": 194.5, \"y\": 220.12}, {\"x\": 278.5, \"y\": 220.12}, {\"x\": 362.5, \"y\": 220.12}, {\"x\": 152.5, \"y\": 290.68}, {\"x\": 236.5, \"y\": 290.68}, {\"x\": 320.5, \"y\": 290.68}, {\"x\": 404.5, \"y\": 290.68}, {\"x\": 110.5, \"y\": 361.24}, {\"x\": 194.5, \"y\": 361.24}, {\"x\": 278.5, \"y\": 361.24}, {\"x\": 362.5, \"y\": 361.24}, {\"x\": 446.5, \"y\": 361.24}, {\"x\": 68.5, \"y\": 431.8}, {\"x\": 152.5, \"y\": 431.8}, {\"x\": 236.5, \"y\": 431.8}, {\"x\": 320.5, \"y\": 431.8}, {\"x\": 404.5, \"y\": 431.8}, {\"x\": 488.5, \"y\": 431.8}], \"left\": 22, \"top\": 126};\nconst WORDS = {\"title\": \"Y\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"cell_label\": \"Cell {n}\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const label = (id, value, x, y, font_size, color = '#fbebd0') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, position) => scene.pieces.push({id, type, board: 'play', position});\n    const options = new Map((active ? view.options || [] : []).map(move => [move.at ?? move.remove ?? move.cell, move]));\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    const winner = state.players?.[view.winner]?.name;\n    const boku = BOARD.kind === 'boku';\n    const board = view.board || view.cells || [];\n    const gonnect = BOARD.kind === 'gonnect';\n    const twixt = BOARD.kind === 'twixt';\n    const triangular = BOARD.kind === 'y';\n    const point = index => ({x: BOARD.cells[index].x + BOARD.left, y: BOARD.cells[index].y + BOARD.top});\n    const path = (id, from, to, color, width) =>\n      scene.paths.push({id, points: [point(from), point(to)], color, width});\n    label('title', text('title'), 24, 16, 31);\n    const status = state.status === 'over' ? winner ? text('wins', {name: winner}) : text('draw')\n      : active && boku ? text(view.phase === 'remove' ? 'phase_remove' : 'phase_place')\n      : active ? text('your_move', {name}) : name ? text('waiting_for', {names: name, name}) : '';\n    if (status) label('status', status, 25, 58, 22);\n\n    if (boku) {\n      const supply = [1, 2].map(color => 36 - board.filter(value => color === value).length);\n      for (const [i, player] of (state.players || []).entries()) {\n        label('supply_' + i, text('player_marbles', {name: player.name, count: supply[i]}),\n          25 + 282 * i, 93, 16, i ? '#eaa68b' : '#f9dea2');\n      }\n    } else if (gonnect) {\n      label('captures', text('captures_count', {black: view.cap_b || 0, white: view.cap_w || 0}),\n        25, 93, 17, '#f2ce89');\n      const n = BOARD.columns;\n      for (let i = 0; i < n; i++) {\n        const color = i === 0 || i === n - 1 ? '#fbe39d' : '#60493d';\n        const width = i === 0 || i === n - 1 ? 3 : 1;\n        path('rank_' + i, i * n, i * n + n - 1, color, width);\n        path('file_' + i, i, (n - 1) * n + i, color, width);\n      }\n    }\n    if (twixt) {\n      const n = BOARD.columns;\n      path('north', 1, n - 2, '#e7ae99', 4);\n      path('south', n * (n - 1) + 1, n * n - 2, '#e7ae99', 4);\n      path('west', n, n * (n - 2), '#e9d291', 4);\n      path('east', 2 * n - 1, n * (n - 1) - 1, '#e9d291', 4);\n      for (const [from, to] of view.links || []) path(`link_${from}_${to}`, from, to,\n        board[from] === 1 ? '#e9d291' : '#e7ae99', 5);\n    }\n    if (triangular) {\n      path('left', 0, 15, '#e9d291', 5);\n      path('right', 0, 20, '#e9d291', 5);\n      path('base', 15, 20, '#e9d291', 5);\n    }\n    let makeMove;\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    for (const [index, position] of BOARD.cells.entries()) {\n      const value = Number(board[index] || 0);\n      const move = options.get(index);\n      if (triangular || boku) piece('tile_' + index, index === view.blocked ? 'blocked' : 'tile', position);\n      if (twixt && !value) {\n        const n = BOARD.columns;\n        const row = Math.floor(index / n), col = index % n;\n        const corner = (row === 0 || row === n - 1) && (col === 0 || col === n - 1);\n        if (!corner) piece('peg_hole_' + index, 'hole', position);\n      }\n      if (value) piece('stone_' + index, value === 1 ? 'first' : 'second', position);\n      if (index === view.last && value) piece('last_' + index, 'last', position);\n      if (move) {\n        if (move.remove !== undefined) piece('take_hint_' + index, 'remove', position);\n        const id = `at_${index}`;\n        const aria = boku ? text(move.remove === undefined ? 'place_on_hole' : 'remove_marble', {hole: index + 1})\n          : gonnect ? text('place_on_point', {point: String.fromCharCode(65 + index % BOARD.columns) +\n            (BOARD.columns - Math.floor(index / BOARD.columns))}) : text('cell_label', {n: index + 1});\n        scene.targets.push({id, board: 'play', position, color: '#00000000', aria_label: aria,\n          hit_area: {x: 0, y: 0, width: BOARD.unit - 2, height: BOARD.unit - 2}});\n        if (event === id) makeMove = move;\n      }\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
-    "motion": {
-      "move_ms": 180
-    }
+    "ui_code": "const CELLS = [{\"x\": 294.0, \"y\": 153}, {\"x\": 249.0, \"y\": 231}, {\"x\": 339.0, \"y\": 231}, {\"x\": 204.0, \"y\": 309}, {\"x\": 294.0, \"y\": 309}, {\"x\": 384.0, \"y\": 309}, {\"x\": 159.0, \"y\": 387}, {\"x\": 249.0, \"y\": 387}, {\"x\": 339.0, \"y\": 387}, {\"x\": 429.0, \"y\": 387}, {\"x\": 114.0, \"y\": 465}, {\"x\": 204.0, \"y\": 465}, {\"x\": 294.0, \"y\": 465}, {\"x\": 384.0, \"y\": 465}, {\"x\": 474.0, \"y\": 465}, {\"x\": 69.0, \"y\": 543}, {\"x\": 159.0, \"y\": 543}, {\"x\": 249.0, \"y\": 543}, {\"x\": 339.0, \"y\": 543}, {\"x\": 429.0, \"y\": 543}, {\"x\": 519.0, \"y\": 543}];\nconst HIT_HEX = [{\"x\": 43.30127018922194, \"y\": 24.999999999999996}, {\"x\": 3.061616997868383e-15, \"y\": 50.0}, {\"x\": -43.30127018922194, \"y\": 24.999999999999996}, {\"x\": -43.30127018922193, \"y\": -25.000000000000007}, {\"x\": -9.184850993605149e-15, \"y\": -50.0}, {\"x\": 43.30127018922192, \"y\": -25.00000000000002}];\nconst WORDS = {\"title\": \"Y\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"cell_label\": \"Cell {n}\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"gold\": \"Gold\", \"blue\": \"Blue\", \"place\": \"Place a {color} stone\", \"goal\": \"Connect all three gold edges.\", \"placed\": \"Last move · {color}, cell {n}\", \"connected\": \"All three edges connected.\", \"ended\": \"Match ended.\", \"replay\": \"Move history\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const names = state.players || [];\n    const color = seat => text(seat === 0 ? 'gold' : 'blue');\n    const name = seat => names[seat]?.name || color(seat);\n    const turn = state.turn_of_player_indices?.[0] ?? view.seat ?? 0;\n    const active = state.status === 'ongoing' && !state.replay && !view.over && state.acting_for_player_index === turn;\n    const options = new Map((active ? view.options || [] : []).map(move => [move.cell, move]));\n    const winning = new Set(view.connection || []);\n    const scene = {\n      labels: [], pieces: [], targets: [],\n      paths: [\n        {id: 'left_edge', points: [{x: 241, y: 153}, {x: 16, y: 543}], color: '#e8ba62', width: 5},\n        {id: 'right_edge', points: [{x: 347, y: 153}, {x: 572, y: 543}], color: '#e8ba62', width: 5},\n        {id: 'base_edge', points: [{x: 26, y: 605}, {x: 562, y: 605}], color: '#e8ba62', width: 5},\n      ],\n    };\n    const label = (id, value, y, font_size, ink = '#f2f6fa') =>\n      scene.labels.push({id, text: value, x: 20, y, font_size, color: ink});\n    const piece = (id, type, position) => scene.pieces.push({id, type, board: 'play', position});\n\n    const won = Number.isInteger(view.winner) && view.winner >= 0;\n    const finished = view.over || state.status === 'over';\n    const status = won ? text('wins', {name: name(view.winner)})\n      : finished ? text(view.draw ? 'draw' : 'ended')\n      : state.replay ? text('replay')\n      : active ? text('place', {color: color(turn)}) : text('waiting_for', {name: name(turn)});\n    label('status', status, 14, 30);\n    const latest = view.cells?.[view.last];\n    if (won) label('goal', text('connected'), 53, 26, '#f4cd84');\n    else if (!finished) label('goal', text('goal'), 53, 26, '#f4cd84');\n    if (latest) label('last_move', text('placed', {color: color(latest - 1), n: view.last + 1}), 88, 24, '#cbd9e1');\n\n    let makeMove;\n    for (const [index, position] of CELLS.entries()) {\n      const stone = view.cells?.[index];\n      const move = options.get(index);\n      piece('tile_' + index, move ? 'legal' : 'tile', position);\n      if (winning.has(index)) piece('connected_' + index, 'connection', position);\n      if (stone) piece('stone_' + index, stone === 1 ? 'gold_stone' : 'blue_stone', position);\n      if (stone && index === view.last) piece('last_' + index, 'last', position);\n      if (!move) continue;\n      const id = 'at_' + index;\n      scene.targets.push({id, board: 'play', position, color: '#00000000',\n        aria_label: text('cell_label', {n: index + 1}), hit_shape: {kind: 'polygon', points: HIT_HEX}});\n      if (message.event?.type === 'tap' && message.event.id === id) makeMove = move;\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-y"
 }

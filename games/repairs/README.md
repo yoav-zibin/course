@@ -3,6 +3,29 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Y v2
+
+Export [pinned v1][y-v1] as `server.js`, `ui.js`, `presentation.json`,
+`translations.json` and `ui_instructions.txt`. Exclude the reducer from
+`presentation.json` and the synthesized English locale from
+`translations.json`. Copy `unit_tests.json` from the
+[original authored package][y-original]. Use sorted two-space UTF-8 JSON
+and a final newline in each file. Apply [y-v1.patch](y-v1.patch) with
+`patch -p1`. Rebuild the [maintained package](../declarative/y.json) with
+`python3 tools/build_archived_stone_games.py y`.
+
+BuildPlay uses the six-cell-side regular triangle with fixed colors.
+Gold moves first. A connected group wins when it touches all three sides,
+and each corner counts for two sides. The board shows the three edges,
+legal placements, the latest placement, and the winning group. The
+[Kadon edition][y-rules] describes the objective and the optional pie
+rule. [Sangwin's rules][y-triangular] show the regular triangular board.
+
+[y-v1]: https://buildplay.fun/games/0654cacd-1e4e-43ad-93a0-e94ee5d26248/versions/1
+[y-original]: https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/y.json
+[y-rules]: https://www.gamepuzzles.com/gameofy.htm
+[y-triangular]: https://webhomes.maths.ed.ac.uk/~csangwin/hex/HexCrossBoard.pdf#page=3
+
 ### Incan Gold v2
 
 Export [pinned v1](https://buildplay.fun/games/5177643d-116d-44a2-bca7-bf8cdf88d994/versions/1)
