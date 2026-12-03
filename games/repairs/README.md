@@ -5920,3 +5920,25 @@ seats, uses same-rank stacking for 2s and 5s, skips on a 10, and ends after an
 empty hand or 200 turns. The board makes legal card faces directly tappable,
 shows the active seat and draw penalty, guides suit selection, displays
 public last-turn feedback, and identifies why the round ended.
+
+### Armenian Draughts v2
+
+Export [pinned v1](https://buildplay.fun/games/9d23beb9-2fb7-485c-b624-844148f72402/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and the public description,
+rules and UI instructions as `description.txt`, `rules.txt` and
+`ui_instructions.txt`. Take `unit_tests.json` from the
+[v1 source package](https://github.com/yoav-zibin/course/blob/17f624ee8a87cc2f877b06091b86d81721fe4df5/games/declarative/armenian_draughts.json).
+Write sorted two-space UTF-8 JSON and end each file with a newline. Apply
+[armenian-draughts-v1.patch](armenian-draughts-v1.patch) with `patch -p1`.
+Rebuild the [authored package](../declarative/armenian_draughts.json) with
+`python3 tools/build_archived_chess_family.py armenian_draughts`.
+
+The repair follows the [MindSports playable Tama rules](https://www.mindsports.nl/index.php/on-the-evolution-of-draughts-variants/draughts-variants/503-tama-armenian-draughts).
+[The Digital Ludeme Project](https://ludii.games/variantDetails.php?keyword=Tama&variant=1517)
+independently documents forward diagonal steps, straight-only captures and
+majority capture, with a historical mid-turn promotion variant. In BuildPlay
+a man finishes its route before promotion. The 200-turn draw cap applies
+after checking for a win by capture or blockade. The board marks legal
+pieces and landing squares, previews the capture route, shows whose turn it
+is, and displays the last accepted move and outcome.
