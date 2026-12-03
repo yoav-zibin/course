@@ -3280,3 +3280,12 @@ underlying auction, payment, and artist valuation rules.
 
 [modern-art-open-v1]: https://buildplay.fun/games/35499733-cba5-46a2-9357-ff040a455f37/versions/1
 [modern-art-cmon]: https://www.cmon.com/wp-content/uploads/2023/06/MA_Rulebbok_Artbook_v18-low.pdf
+
+### Modern Art (Open Auction) v3
+
+Export `declarative_ui.ui_code` from [pinned v2][modern-art-open-v2] as
+`ui.js` and apply [modern-art-open-auction-v2.patch](modern-art-open-auction-v2.patch)
+with `patch -p1`. Painting artwork is passive so the portal routes taps to
+the legal auction targets.
+
+[modern-art-open-v2]: https://buildplay.fun/games/35499733-cba5-46a2-9357-ff040a455f37/versions/2
