@@ -106,6 +106,21 @@ PHALANX_SIZE = ("Move {count} stones", "Mover {count} fichas", "Déplacer {count
                 "Mover {count} peças", "移动 {count} 枚棋子", "{count} गोटियाँ चलाएँ", "حرّك {count} قطع")
 TERRACE_PALETTE = ("#606b65", "#75857c", "#8a9a85", "#a4a889", "#bbba94", "#c6bd9a", "#d6c9a4", "#e2d4ae")
 RESIGN = ("Confirm resignation", "Confirmar abandono", "Confirmer l’abandon", "Aufgabe bestätigen", "Confirmar desistência", "确认认输", "हार मानने की पुष्टि करें", "أكّد الاستسلام")
+THREE_CHECK_TEXT = {
+    "white_turn": ("White to move", "Juegan las blancas", "Trait aux blancs", "Weiß am Zug", "Brancas jogam", "白方走棋", "सफ़ेद की चाल", "دور الأبيض"),
+    "black_turn": ("Black to move", "Juegan las negras", "Trait aux noirs", "Schwarz am Zug", "Pretas jogam", "黑方走棋", "काले की चाल", "دور الأسود"),
+    "white_wins": ("White wins", "Ganan las blancas", "Les blancs gagnent", "Weiß gewinnt", "Brancas vencem", "白方获胜", "सफ़ेद जीता", "فاز الأبيض"),
+    "black_wins": ("Black wins", "Ganan las negras", "Les noirs gagnent", "Schwarz gewinnt", "Pretas vencem", "黑方获胜", "काला जीता", "فاز الأسود"),
+    "pick_piece": ("Select a marked piece", "Elige una pieza marcada", "Choisissez une pièce marquée", "Wähle eine markierte Figur", "Escolha uma peça marcada", "选择标记的棋子", "निशान लगी गोटी चुनें", "اختر قطعة عليها علامة"),
+    "pick_square": ("Select a marked square", "Elige una casilla marcada", "Choisissez une case marquée", "Wähle ein markiertes Feld", "Escolha uma casa marcada", "选择标记的格子", "निशान लगा खाना चुनें", "اختر مربعًا عليه علامة"),
+    "pick_promotion": ("Choose a promotion piece", "Elige la pieza de promoción", "Choisissez la pièce de promotion", "Wähle die Umwandlungsfigur", "Escolha a peça da promoção", "选择升变棋子", "पदोन्नति की गोटी चुनें", "اختر قطعة الترقية"),
+    "cancel_draw_offer": ("Cancel draw offer", "Cancelar oferta de tablas", "Annuler l’offre de nulle", "Remisangebot zurücknehmen", "Cancelar oferta de empate", "取消和棋提议", "ड्रॉ का प्रस्ताव रद्द करें", "ألغِ عرض التعادل"),
+    "cancel_resign": ("Keep playing", "Seguir jugando", "Continuer à jouer", "Weiterspielen", "Continuar a jogar", "继续下棋", "खेलते रहें", "تابع اللعب"),
+    "promote_q": ("Queen", "Dama", "Dame", "Dame", "Dama", "后", "रानी", "وزير"),
+    "promote_r": ("Rook", "Torre", "Tour", "Turm", "Torre", "车", "हाथी", "رخ"),
+    "promote_b": ("Bishop", "Alfil", "Fou", "Läufer", "Bispo", "象", "ऊँट", "فيل"),
+    "promote_n": ("Knight", "Caballo", "Cavalier", "Springer", "Cavalo", "马", "घोड़ा", "حصان"),
+}
 CHESS_INSTRUCTIONS = (
     "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
     "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
@@ -210,6 +225,8 @@ def rebuild(kind, package, source, assets):
     board_height = 552 if geometry == "ring" else rows * unit
     width = board_width + 48
     tables = [{"x": 25, "y": 95}]
+    if kind == "three_check_chess":
+        tables[0]["y"] = 118
     if kind == "alice_chess":
         tables.append({"x": 25, "y": 95 + rows * unit + 57})
     height = tables[-1]["y"] + board_height + (80 if kind in {"seirawan_chess", "focus", "yote", "agon", "kamisado", "bagh_bandi", "fox_and_geese", "fox_and_geese_orthogonal", "bizingo", "khet"} else 56)
@@ -241,6 +258,14 @@ def rebuild(kind, package, source, assets):
         "black_fairy": piece("circle", unit * 0.72, "#2d3042", "#f8e3b2"),
         "chess_piece": {"shape": "image", "width": unit * 0.92, "height": unit * 0.92},
     }
+    if kind == "three_check_chess":
+        types.update({
+            "recent_square": piece("rect", unit - 2, "#dbbb69"),
+            "checked_square": piece("rect", unit - 2, "#fa9087"),
+            "source_dot": piece("circle", unit * .21, "#11323e"),
+            "target_dot": piece("circle", unit * .24, "#fdf8df"),
+            "target_outline": piece("circle", unit * .36, "#11323e"),
+        })
     if mode == "khet":
         types.update({
             "silver_edge": piece("rect", unit, "#98b3b5"), "red_edge": piece("rect", unit, "#a47471"),
@@ -292,6 +317,8 @@ def rebuild(kind, package, source, assets):
             strings.update({key: variants[i] for key, variants in KRIEGSPIEL_TEXT.items()})
         if kind in DRAW_CONTROLS:
             strings["chess_resign_confirm"] = RESIGN[i]
+        if kind == "three_check_chess":
+            strings.update({key: variants[i] for key, variants in THREE_CHECK_TEXT.items()})
         if mode == "amazons":
             strings.update(arrow_target=ARROW_LABEL[i], arrow_prompt=ARROW_PROMPT[i])
         if mode == "ploy":

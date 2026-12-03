@@ -8,6 +8,8 @@ const gameUI = {
     const seat = state.acting_for_player_index;
     const active = state.status === 'ongoing' && !state.replay &&
       state.turn_of_player_indices?.includes(seat);
+    const threeCheck = BOARD.drawControls === 'three';
+    const canOffer = !threeCheck || view.plies_left < 300;
     const strings = {...WORDS, ...state.strings};
     const text = (key, args = {}) => strings[key].replace(/\{(\w+)\}/g, (token, name) => args[name] ?? token);
     const moves = active ? (view.options || view.legal || view.moves || []) : [];
@@ -60,7 +62,7 @@ const gameUI = {
       }
     } else if (event === 'reset') {
       local.path = [];
-    } else if (BOARD.drawControls && event === 'offer_draw') {
+    } else if (BOARD.drawControls && canOffer && event === 'offer_draw') {
       local.offer = !local.offer;
     } else if (BOARD.drawControls && event === 'confirm_resign') {
       local.resign = !local.resign;
@@ -103,11 +105,30 @@ const gameUI = {
     const winnerName = state.players?.[winner]?.name;
     const turn = state.turn_of_player_indices?.[0];
     const name = state.players?.[turn]?.name;
-    label('title', text('title'), 22, 15, 30);
-    if (state.status === 'over') {
+    if (threeCheck) {
+      const finished = state.status === 'over' || view.over;
+      const status = finished
+        ? (winner === 0 ? 'white_wins' : winner === 1 ? 'black_wins' : view.draw ? 'board_draw' : 'board_finished')
+        : (view.seat === 0 ? 'white_turn' : 'black_turn');
+      const detail = finished ? (view.reason ? 'reason_' + view.reason : null)
+        : view.in_check ? 'in_check'
+          : active ? (local.path.length > 1 ? 'pick_promotion' : local.path.length ? 'pick_square' : 'pick_piece') : null;
+      if (view.checks) label('checks', text('checks_label', {a: view.checks[0], b: view.checks[1]}), 25, 15, 26);
+      label('status', text(status), 25, 51, 25);
+      if (detail && strings[detail]) label('detail', text(detail), 25, 85, 19, '#ffe2a0');
+      if (view.last_move) {
+        label('last_move', text('move_label', {
+          from: coordinate(view.last_move.from), to: coordinate(view.last_move.to),
+          eq: view.last_move.promo ? '=' : '', promo: view.last_move.promo || '',
+        }), 25, height - 27, 19);
+      }
+    } else {
+      label('title', text('title'), 22, 15, 30);
+    }
+    if (!threeCheck && state.status === 'over') {
       label('status', winnerName ? text('board_wins', {name: winnerName}) :
         text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 54);
-    } else if (active || name) {
+    } else if (!threeCheck && (active || name)) {
       const status = !active ? text('board_wait', {name}) : view.referee_refused ?
         text('referee_refused') : BOARD.referee && view.in_check ? text('referee_check') : text('board_turn');
       label('status', status, 22, 54);
@@ -301,8 +322,19 @@ const gameUI = {
         const placeTarget = placeByCell.has(point);
         const destination = selectedBoard && destinationCells.has(point);
         const source = !local.placing && sourceCells[boardIndex].has(point) && local.path.length < 2;
+        if (threeCheck) {
+          if (point === view.last_move?.from || point === view.last_move?.to)
+            piece(`recent_${point}`, 'recent_square', board, pos, {z: -2});
+          if (view.in_check && value === (view.seat === 0 ? 'K' : 'k'))
+            piece(`checked_${point}`, 'checked_square', board, pos, {z: -1});
+          if (destination || source && !local.path.includes(point)) {
+            const corner = {x: pos.x + unit * .30, y: pos.y - unit * .30};
+            piece(`marker_outline_${point}`, 'target_outline', board, corner, {z: 2});
+            piece(`marker_${point}`, destination ? 'target_dot' : 'source_dot', board, corner, {z: 3});
+          }
+        }
         if (selectedBoard && local.path.includes(point)) piece(`selected_${boardIndex}_${point}`, 'selected', board, pos);
-        if (destination || placeTarget) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);
+        if ((!threeCheck && destination) || placeTarget) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);
         if (value === '#' && mode !== 'gess') {
           piece(`void_${point}`, 'void', board, pos);
         } else if (value && value !== '#' && value !== '.' && value !== '_') {
@@ -387,7 +419,7 @@ const gameUI = {
           rotation && BOARD.rotations ? text(move.rot ? 'ploy_move_turn' : 'ploy_turn',
           {degrees: rotation <= 4 ? rotation * 45 : (rotation - 8) * 45}) :
           move.gate ? text('chess_gate', {piece: reserveName(move.gate)}) :
-          code ? text('chess_promote', {piece: code}) :
+          code ? text('chess_promote', {piece: threeCheck ? text('promote_' + code.toLowerCase()) : code}) :
             mode === 'phalanx' ? text('phalanx_size', {count: move.count}) : text('chess_play');
         control(`choose_${i}`, choice);
       }
@@ -426,9 +458,10 @@ const gameUI = {
       }
       if (local.resign) {
         drawActions.push([text('chess_resign_confirm'), type('resign', 'resign')]);
-        control('confirm_resign', text('chess_reset'));
+        control('confirm_resign', text(threeCheck ? 'cancel_resign' : 'chess_reset'));
       } else control('confirm_resign', text('resign'));
-      control('offer_draw', (local.offer ? '✓ ' : '') + text(variant === 'los' ? 'offer' : 'offer_draw'));
+      if (canOffer) control('offer_draw', threeCheck && local.offer ? text('cancel_draw_offer') :
+        (local.offer ? '✓ ' : '') + text(variant === 'los' ? 'offer' : 'offer_draw'));
       drawActions.forEach(([label, move], index) => {
         const id = 'draw_action_' + index;
         control(id, label);
