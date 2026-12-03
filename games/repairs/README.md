@@ -2925,3 +2925,26 @@ marker sits above the card face so it remains visible without covering the
 card's tap area.
 
 [chinchon-v2]: https://buildplay.fun/games/37e94b59-e53e-43dd-9aa5-1b85a7d88fee/versions/2
+
+### The Godfather: Corleone's Empire v2
+
+Export the [pinned v1 game][godfather-v1] as `server.js`, `ui.js`,
+`rules.txt` and `ui_instructions.txt`. Keep the original line endings and
+final newlines in the JavaScript. Save the rest of the declarative UI and
+the seven authored locales as `presentation.json` and `translations.json`.
+Save the v1 approved examples from the authored package as `unit_tests.json`.
+Use sorted two-space UTF-8 JSON and one trailing newline for the JSON files
+and the rules and instructions. Apply [the v1 repair
+patch](the-godfather-corleones-empire-v1.patch) with `patch -p1` and set
+`all_state_public` to `true`. The complete source is
+[the game package](../declarative/the_godfather_corleones_empire.json).
+
+BuildPlay uses six regions, dice attacks and eight rounds for 2–4 players.
+Map routes show adjacency, gold regions show available actions, and the board
+names the active seat and reports the latest action and combat totals. The
+rules describe the existing outcomes for both winning and losing attacks.
+The [CMON rulebook][godfather-cmon] documents the tabletop game's four-Act
+worker-placement rules.
+
+[godfather-v1]: https://buildplay.fun/games/9550f664-5fe8-48c3-b584-719ce9c9540d/versions/1
+[godfather-cmon]: https://cmon-files.s3.amazonaws.com/pdf/assets_item/resource/65/GDF001-Rulebook.pdf
