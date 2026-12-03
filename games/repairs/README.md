@@ -3820,3 +3820,22 @@ rules use simultaneous claims and a penalty for an incorrect claim.
 [set-v1]: https://buildplay.fun/games/a7cd9ff0-f8d3-44d6-9f2b-1eea772486f2/versions/1
 [set-original]: https://github.com/yoav-zibin/course/blob/808d9beee1029164ad5327883b4645b1d9a7c60d/games/declarative/set_game.json
 [set-rules]: https://www.playmonster.com/wp-content/uploads/2020/01/SETRules.pdf
+
+### Star v2
+
+Export [pinned v1][star-v1] as `server.js`, `ui.js`, `presentation.json`
+without `ui_code`, `translations.json` with the seven authored locales, and
+`ui_instructions.txt`. Use sorted two-space UTF-8 JSON and a final newline
+for each export, then apply [star-v1.patch](star-v1.patch) with `patch -p1`.
+Rebuild the [package](../declarative/star.json) with
+`python3 tools/build_archived_positions.py star`.
+
+The two-player 5×6 variant uses 75 playable hexes, 33 scoring cells, the
+opening swap, and a full-board or two-pass finish. The compact board shows
+the scoring perimeter, legal hexes, active colour, latest action and final
+scores. The rules view offers the swap only on White’s opening reply.
+[Silverman’s rules and board][star-rules] and [Kadon’s publication history][star-history].
+
+[star-v1]: https://buildplay.fun/games/ea216726-5b23-4014-9a35-8d81e1a378ad/versions/1
+[star-rules]: https://drericsilverman.com/2020/02/22/connection-games-ii-y-poly-y-star-and-star/#star
+[star-history]: https://www.gamepuzzles.com/starbook-final.pdf#page=19

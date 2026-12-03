@@ -3,6 +3,7 @@ import argparse
 import json
 
 from build_archived_abstract_games import LOCALES, PACKAGES, piece
+from build_star_presentation import rebuild_star
 
 GAMES = {"star": "star", "duell": "duell"}
 TEXT = {
@@ -15,28 +16,16 @@ TEXT = {
 
 def rebuild(package, mode, source):
     if mode == "star":
-        coordinates = [(q,r) for r in range(10) for q in range(10) if max(0,q-5)<=r<=min(9,q+4)]
-        lattice = set(coordinates)
-        steps = ((1,1),(1,0),(0,-1),(-1,0),(-1,-1),(0,1))
-        gap, row_gap = 49, 42
-        center = sum((min(q-r/2 for q,r in coordinates),max(q-r/2 for q,r in coordinates)))/2
-        cells = [{"id":str(i),"x":324+gap*(q-r/2-center),"y":34+r*row_gap,
-                  "color":"#8b795a" if any((q+dq,r+dr) not in lattice for dq,dr in steps) else "#486563"}
-                 for i,(q,r) in enumerate(coordinates)]
-        names = [chr(65+q)+str(r+1) for q,r in coordinates]
-        top, height = 124, 457
-        board = {"kind":"hex","columns":11,"rows":10,"cells":cells}
-        types = {"stone_1":{**piece("circle",37,"#243747"),"border_color":"#b6ced3"},
-                 "stone_2":{**piece("circle",37,"#f4eacd"),"border_color":"#6c6c60"}}
-    else:
-        cells = [{"id":str(i),"x":52+(i%9)*68,"y":30.5+(7-i//9)*61} for i in range(72)]
-        names = [chr(65+i%9)+str(i//9+1) for i in range(72)]
-        top, height = 150, 488
-        board = {"kind":"grid","rows":8,"columns":9,"alternate_color":"#46625d","x":18,"width":612}
-        types = {"goal":{**piece("rect",51,"#9b855a"),"border_color":"#d3ba77"}}
-        for i,color in enumerate(("#f7dec3","#a9cbd6")):
-            types[f"die_{i}"] = {**piece("dice",46,color,"#263741"),"border_color":"#617a7d"}
-            types[f"key_{i}"] = {**piece("dice",46,color,"#634a32"),"border_color":"#d8a759"}
+        rebuild_star(package)
+        return
+    cells = [{"id":str(i),"x":52+(i%9)*68,"y":30.5+(7-i//9)*61} for i in range(72)]
+    names = [chr(65+i%9)+str(i//9+1) for i in range(72)]
+    top, height = 150, 488
+    board = {"kind":"grid","rows":8,"columns":9,"alternate_color":"#46625d","x":18,"width":612}
+    types = {"goal":{**piece("rect",51,"#9b855a"),"border_color":"#d3ba77"}}
+    for i,color in enumerate(("#f7dec3","#a9cbd6")):
+        types[f"die_{i}"] = {**piece("dice",46,color,"#263741"),"border_color":"#617a7d"}
+        types[f"key_{i}"] = {**piece("dice",46,color,"#634a32"),"border_color":"#d8a759"}
     english = package["declarative_ui"]["strings"]
     for i,locale in enumerate(LOCALES):
         strings = english if i == 0 else package["translations"][locale]["client_strings"]
