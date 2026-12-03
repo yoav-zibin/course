@@ -128,13 +128,18 @@ def specification(geometry):
         'tray_b': art(320, 400, tray(COLORS[1])),
         'gate': art(160, 26, gate('#a89bb6')),
         'gate_open': art(160, 26, gate('#ffca82')),
-        'target': art(68, 68, '<circle cx="34" cy="34" r="19" fill="#22192f" stroke="#fff8d9" stroke-width="3"/>'
-                              '<circle cx="34" cy="34" r="6" fill="#fff8d9"/>'),
     }
+    for direction, rotation in [('up', 0), ('right', 90), ('down', 180), ('left', 270)]:
+        assets[direction] = art(68, 68, '<circle cx="34" cy="34" r="24" fill="#22192f" stroke="#fff8d9" stroke-width="3"/>'
+                               f'<path d="M24 34l10-10 10 10m-10-10v20" transform="rotate({rotation} 34 34)" '
+                               'fill="none" stroke="#fff8d9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
     types = {'gate': {'shape': 'image', 'width': 160, 'height': 26, 'asset': 'gate'}}
     for kind, width, height in [('core', 2, 2), ('wide', 2, 1), ('tall', 1, 2), ('chip', 1, 1)]:
         w, h = width * CELL - 6, height * CELL - 6
         assets[kind] = art(w, h, block(kind, w, h))
+        assets[f'{kind}_last'] = art(w, h, block(kind, w, h) +
+                                     f'<rect x="5" y="5" width="{w-10}" height="{h-10}" rx="9" '
+                                     'fill="none" stroke="#fff5cb" stroke-width="4" stroke-dasharray="10 5"/>')
         types[kind] = {'shape': 'image', 'width': w, 'height': h, 'asset': kind}
     return {
         'format': 'buildplay-ui', 'version': 1, 'viewport': {'width': 700, 'height': 570, 'camera_controls': True},
@@ -232,6 +237,7 @@ def approved_cases(code, game_schemas):
                            for snapshot, caption in ((before, 'Mover before'), (before, 'Opponent before'),
                                                      (result['state'], 'Mover after'), (result['state'], 'Opponent after'))],
                 **({'expected_payouts': result['payouts']} if 'payouts' in result else {}),
+                **({'expected_outcome': result['outcome']} if 'outcome' in result else {}),
                 **({'expected_error': 'InvalidMove', 'turn': result['turn']} if error else {})}
 
     position = logic.call('newMatch', ctx=ctx, seed=seed)
