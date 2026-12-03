@@ -8,7 +8,7 @@ from build_archived_abstract_games import LOCALES, PACKAGES, piece
 GAMES = {
     "hey_thats_my_fish": "fish",
     "battle_sheep": "sheep",
-    "havannah_ring": "havannah",
+    # Havannah keeps its rules-specific presentation in its game package.
 }
 STYLES = {
     "fish": ("#153443", "#203e51", "#42687d", "#e3f4f6", "#a9dced", "#e8ffff"),
