@@ -2108,6 +2108,12 @@ each side on the safe central rosette, and the 150-move safeguard.
 · [Irving Finkel at the British Museum](https://www.youtube.com/watch?v=2ti53r9WzYw)
 · [RoyalUr rules](https://royalur.net/rules)
 
+For Royal Game of Ur v11, extract `ui.js`, `presentation.json` and
+`translations.json` from the [pinned v10 authoring package](https://buildplay.fun/games/c147e88e-6922-4044-8d99-90d48709022b/versions/10)
+using the same format. Apply `royal-game-of-ur-v10.patch` with `patch -p1`.
+Reserve pieces with the same roll share one destination marker. The
+last-move message identifies a rosette landing even when it ends the match.
+
 ### Score-sheet and detective-note spacing
 
 Kismet v11 moves both score-section headings clear of the first category in
