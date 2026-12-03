@@ -5195,3 +5195,23 @@ Equivalent bid objects are accepted in either property order.
 Export `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/06213cd5-06bd-4603-b407-fc22ec78e2c5/versions/2)
 as `ui.js`. Apply [courier-chess-v2.patch](courier-chess-v2.patch) with
 `patch -p1`. The board's artwork delegates all taps to the square targets.
+
+### Geography v2
+
+Export [pinned v1](https://buildplay.fun/games/33377d4e-683c-46cc-b824-413fd27d3f65/versions/1)
+as `ui.js` from `declarative_ui.ui_code`, `presentation.json` from the other
+presentation fields, and `translations.json` without synthesized English.
+Write sorted two-space UTF-8 JSON with unescaped Unicode and a final newline
+in each file. Apply [geography-v1.patch](geography-v1.patch) with `patch -p1`.
+Rebuild the [authored package](../declarative/geography.json) from its
+[presentation reducer](../declarative/geography_ui.js) with
+`python3 tools/build_archived_word_games.py geography`.
+
+BuildPlay uses an offered list of cities and seats 2–10. Players extend the
+chain with an unused city that starts with the previous city's last letter.
+Passing eliminates that player and the last player still in wins. See the
+last-letter and no-repeat rules in [MIT's Geography game notes](https://people.csail.mit.edu/rrw/6.1400-2025/lec23-before-class.pdf#page=5)
+and the [Geography Travel Game activity](https://www.education.com/activity/article/alphabet_country_game/).
+The presentation distinguishes a filter with no matches from a turn with no
+legal city, shows the current letter and seat status, and labels a pass with
+its elimination consequence.
