@@ -55,18 +55,21 @@ def test_every_api_call_is_logged_with_its_route_template(api: Api, caplog):
     assert call["request_id"]
 
 
-def test_request_and_response_bodies_are_logged_redacted(api: Api, caplog):
-    user_id = api.new_user("Bob")
+def test_user_logs_omit_signup_credentials_and_private_profile_fields(api: Api, caplog):
+    user_id = api.new_user("Bob", tokens=47)
+    profile = api.ok("GET", f"/users/{user_id}", as_user=user_id)
+    assert profile["token_balance"] == 47
+    api.ok("GET", "/users", as_user=user_id, params={"ids": user_id})
 
     calls = _api_calls(caplog)
-    created = [call for call in calls if (call["method"], call["route"]) == ("POST", "/users")][
-        -1
+    assert [(call["method"], call["route"], call["status"]) for call in calls] == [
+        ("POST", "/users", 201),
+        ("GET", "/users/<user_id>", 200),
+        ("GET", "/users", 200),
     ]
-    assert created["request_body"]["display_name"] == "Bob"
-    # The created user's password comes back in the response: it must not
-    # land in the log in the clear.
-    assert created["response_body"]["password"] == "<redacted>"
-    assert created["response_body"]["id"] == user_id
+    assert all(call["response_bytes"] > 0 for call in calls)
+    assert all("request_body" not in call and "response_body" not in call for call in calls)
+    assert api.passwords_by_user_id[user_id] not in caplog.text
 
 
 def test_failed_call_logs_error_status_and_route_template(api: Api, caplog):

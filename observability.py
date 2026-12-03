@@ -1260,7 +1260,7 @@ def _omit_request_bodies(scope: Scope) -> bool:
         path = path[len(root):]
     protected = (
         "/game-test", "/game-server-bugs", "/bug-reports", "/admin", "/v2/admin",
-        "/auth", "/matches", "/v2/matches", "/invites", "/batch",
+        "/auth", "/users", "/matches", "/v2/matches", "/invites", "/batch",
     )
     return any(path == prefix or path.startswith(prefix + "/") for prefix in protected)
 
