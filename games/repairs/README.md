@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Continental Rummy v2
+
+Export [pinned v1](https://buildplay.fun/games/afe65585-b7ec-4943-bce8-607fe6505a4a/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `unit-tests.json`
+from the authoring package. Use LF endings, sorted two-space UTF-8 JSON,
+and final newlines. Apply [continental-rummy-v1.patch](continental-rummy-v1.patch)
+with `patch -p1` and reassemble with the remaining import fields.
+Regenerate the checked-in presentation with
+`python3 tools/build_archived_rummy_games.py continental_rummy`.
+
+[Continental Online](https://www.continental.org.es/docs/rules.pdf) documents
+the opening two-trio contract, and [Pagat](https://www.pagat.com/rummy/ctrummy.html)
+describes waiting until a later turn to lay off. BuildPlay keeps its one-hand,
+3–5-player variant with eleven starting cards, a two-set opening, and the
+first player to empty their hand winning. The repair enforces the waiting
+turn, centers card taps, and shows the available draws, opening progress,
+active seat, and result.
+
 ### King v3
 
 Export [pinned v2](https://buildplay.fun/games/0c3d86cf-230b-49fc-990e-682faf68448c/versions/2)

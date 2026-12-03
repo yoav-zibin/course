@@ -43,6 +43,14 @@ def rebuild(kind, package, source):
         "ui_code": f'const TABLE = {json.dumps({"jokers": GAMES[kind]})};\n'
                    f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
     }
+    if kind == "continental_rummy":
+        presentation = package["declarative_ui"]
+        presentation["piece_types"]["stock_back"] = {
+            "shape": "card", "width": 68, "height": 82, "color": "#263d54",
+            "text_color": "#fff2d7", "font_size": 25,
+        }
+        continental_source = (PACKAGES / "continental_rummy_ui.js").read_text(encoding="utf-8")
+        presentation["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + continental_source
 
 
 def main():
