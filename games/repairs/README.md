@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Old Maid (Blind Draw) v2
+
+Export [pinned v1](https://buildplay.fun/games/29e386f9-7abe-46a7-a2c4-6ddeaf0a4110/versions/1)
+as `server.js`, `ui.js`, `presentation.json`, `ui_instructions.txt` and
+`translations.json`. Exclude `ui_code` from the presentation and the synthesized
+English entry from the translations. Sort the JSON keys and use two-space
+indentation and one trailing newline per file. Apply
+[old-maid-blind-draw-v1.patch](old-maid-blind-draw-v1.patch) with `patch -p1`.
+The maintained package is [Old Maid (Blind Draw)](../declarative/old_maid_blind_draw.json).
+
+The two-player 49-card version now settles a round when the opening pairs leave
+only the queen. The table highlights available draws, reports the last draw,
+and shows the winner and the queen after a normal finish.
+[Bicycle's rules](https://bicyclecards.com/how-to-play/old-maid/) and
+[PlayMonster's rules](https://www.playmonster.com/wp-content/uploads/2018/06/OldMaid_Rules.pdf)
+describe the shared blind-draw and pairing mechanics.
+
 ### Watten v2
 
 Export [pinned v1][watten-v1] as `server.js`, `ui.js`, `presentation.json`,
@@ -1151,6 +1168,7 @@ translations as sorted JSON. The current package is [War](../declarative/card-ta
 For Old Maid v4, extract server and UI JavaScript and plain-text UI instructions.
 Serialize the named presentation fields, unit tests and seven authored
 translations as sorted JSON. The current package is [Old Maid](../declarative/card-table/old-maid.json).
+
 For Banqi v5, extract the server and UI JavaScript and plain-text UI
 instructions. Serialize the named presentation fields, unit tests and seven
 authored translations as sorted JSON. For Banqi v6, extract the UI JavaScript,
