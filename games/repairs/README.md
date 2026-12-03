@@ -6046,3 +6046,23 @@ as sorted two-space UTF-8 JSON with a final newline. Apply
 [arimaa-v5.patch](arimaa-v5.patch) to `boards.json` with `patch -p1`.
 The darker board makes the Portal's legal-piece and selected-piece outlines
 visible against both square colors.
+
+### Torres v2
+
+Export [pinned v1](https://buildplay.fun/games/73e79881-6c81-40d8-a245-73ce31980fd5/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt`,
+`ui-instructions.txt`, and `unit-tests.json` from its authoring package. Keep
+the JavaScript line endings and use sorted two-space UTF-8 JSON with a final
+newline. Apply [torres-v1.patch](torres-v1.patch) with `patch -p1` and retain
+the other import fields. The checked-in reducer is
+[torres_ui.js](../declarative/torres_ui.js).
+
+The [HUCH! rulebook](https://www.spielezar.ch/modules/genzo_zar/views/pdf/spielregeln-torres.pdf#page=13)
+describes three phases of castle building and knight movement. BuildPlay's
+simplified area-control variant uses seven linked regions, dice combat,
+two to four seats and eight rounds. The repair displays the links, legal
+placements and attack steps, reserves, points, dice and battle totals,
+and final standings. The computer considers every legal placement before
+falling back to Pass. The written rules explain the existing defender tie
+advantage and troop losses.
