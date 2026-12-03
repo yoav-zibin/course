@@ -3772,3 +3772,25 @@ at a paid showdown goes to the player who was seen.
 [three-card-brag-v1]: https://buildplay.fun/games/9f7bc1e7-25bf-4858-ac9e-040c7117f102/versions/1
 [three-card-brag-pagat]: https://www.pagat.com/vying/brag.html
 [three-card-brag-parlett]: https://rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=784
+
+### Domaine v2
+
+Export [pinned v1][domaine-v1] as `ui.js`, `presentation.json` without
+`ui_code`, `translations.json` with the seven authored locales, and
+`ui_instructions.txt`. Use sorted two-space UTF-8 JSON and a final newline
+for each export, then apply [domaine-v1.patch](domaine-v1.patch) with
+`patch -p1`. The maintained [package](../declarative/domaine.json) embeds the
+[reducer](../declarative/domaine_ui.js) after its card data and English strings.
+
+Setup highlights legal castle squares, then the adjacent knight squares.
+The map shows coordinate labels, territory owners, distinct mines, legal
+border sites and the latest accepted action. Cards show their actions and
+prices, including the forest surcharge in legal knight actions. The board
+names the active player and keeps the scores and any ducat bonuses visible
+at the end. The Mayfair/Kosmos 2003 rules and FAQ rulings govern the two- to
+four-player implementation. Two-player games include the neutral faction.
+[Rulebook][domaine-rules] and [CATAN FAQ][domaine-faq].
+
+[domaine-v1]: https://buildplay.fun/games/668f5666-1edb-4796-a6f2-981ae43001dd/versions/1
+[domaine-rules]: https://www.catan.com/sites/default/files/2021-08/domaine_rules.pdf
+[domaine-faq]: https://www.catan.com/faq/domaine

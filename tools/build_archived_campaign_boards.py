@@ -6,7 +6,6 @@ from build_archived_abstract_games import PACKAGES
 from build_archived_tactical_cards import tile
 
 GAMES = {
-    "domaine": ("#38443a", 775),
     "commands_and_colors_ancients": ("#443b36", 752),
     "back_to_the_future_back_in_time": ("#3b364b", 777),
     "burgle_bros": ("#34434b", 710),
