@@ -119,7 +119,7 @@ HIDDEN_FIXTURES.update({
     # The market reserve and tile racks carry private state.
     "junction_words", "spectrum_ladder",
     # Original mobile replacements serve a player-specific view.
-    "alibi_archive", "barnyard_relay", "card_foundry", "crossroads_journal",
+    "alibi_archive", "barnyard_relay", "crossroads_journal",
     "era_weavers", "four_seasons_commons", "impossible_postcards",
     "lantern_labyrinth", "relay_nine", "signal_lexicon", "straight_face_studio",
     "thread_and_tale", "trouble_ledger",
