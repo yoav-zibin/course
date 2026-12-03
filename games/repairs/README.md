@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Clue Jr. v2, Texas 42 v9, and Game of the Amazons v2
+
+- Export [Clue Jr. v1][clue-jr-v1-notebook] as `ui.js` and `piece_types.json`.
+  Apply [clue-jr-v1-notebook.patch](clue-jr-v1-notebook.patch) to fit names
+  inside the notebook cards.
+- Export the [Texas 42 v8][texas-42-v8-spacing] reducer as `ui.js`.
+  Apply [texas-42-v8-spacing.patch](texas-42-v8-spacing.patch) to clear the
+  hand and tile areas of scores, bids, and hints.
+- Export [Game of the Amazons v1][amazons-v1-input] as `ui.js`, `strings.json`,
+  and `translations.json`. Apply [amazons-v1-input.patch](amazons-v1-input.patch)
+  to orient the board to the player and offer centered tap targets and legal
+  drags for the selected amazon.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
+patch with `patch -p1` in its own export directory.
+
+[clue-jr-v1-notebook]: https://buildplay.fun/games/9e450462-0dff-4a1e-b8e2-287957c79fed/versions/1
+[texas-42-v8-spacing]: https://buildplay.fun/games/7b3a7298-e909-4dde-af22-6a57551ab9b9/versions/8
+[amazons-v1-input]: https://buildplay.fun/games/5251f8a9-0461-40aa-b263-f389cbd9af63/versions/1
+
 ### Polignac v2
 
 Export [pinned v1][polignac-v1] as `server.js`, `ui.js`,
