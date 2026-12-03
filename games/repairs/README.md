@@ -3456,3 +3456,24 @@ five banners. [GMT rulebook][ancients-rules] · [GMT scenario book][ancients-sce
 [ancients-v1]: https://buildplay.fun/games/484e286d-a6d9-4e1e-8fa4-c178559feb8c/versions/1
 [ancients-rules]: https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/living_rules/CC_Rules_2009.pdf
 [ancients-scenario]: https://www.gmtgames.com/living_rules/CC%20Scenario2ndEd-201.pdf#page=2
+
+### YINSH v5
+
+Export the [pinned v4 game][yinsh-v4] rules and reducer to `server.js` and
+`ui.js`. Save the remaining presentation, seven authored translations and
+approved example contract as `presentation.json`, `translations.json` and
+`unit_tests.json`. Use sorted two-space UTF-8 JSON with a final newline.
+Save the English interface instructions as `ui_instructions.txt`. Apply
+[yinsh-v4.patch](yinsh-v4.patch) with `patch -p1`.
+
+The board shows legal rings and landings, previews scoring slides and ring
+removals, and records the last move and result. Row detection now finds a
+qualifying run even when a shorter group precedes it on the same axis.
+BuildPlay uses its fixed 61-point setup, full runs of five or more of the
+moving side's markers, and a 150-move or blocked-position score comparison.
+See the [GIPF Project rules][yinsh-gipf] and [Rio Grande rulebook][yinsh-rio]
+for the physical edition.
+
+[yinsh-v4]: https://buildplay.fun/games/8343f669-f3bd-4c02-a3e9-cbd86d8da2ec/versions/4
+[yinsh-gipf]: https://www.gipf.com/yinsh/rules/rules.html
+[yinsh-rio]: https://www.riograndegames.com/wp-content/uploads/2013/02/Yinsh-Rules.pdf
