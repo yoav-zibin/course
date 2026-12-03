@@ -37,7 +37,6 @@ export type GameRendererProps = {
     visibleBoard?: (board: Board) => boolean;
     presentScene: (scene: Scene, message: StateMessage, previousScene?: Scene, previousMessage?: StateMessage | null) => Scene;
     pieceTypeOverrides?: Record<string, Partial<PieceType>>;
-    showSelectionFooter?: boolean;
     controlsBelowBoard?: boolean;
     animateOwnPaths?: boolean;
     motion?: Partial<Motion>;
@@ -94,7 +93,6 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
   const [camera, setCamera] = useState<Camera>({zoom: 1, x: 0, y: 0});
   const [width, setWidth] = useState(400);
   const [canvasHeight, setCanvasHeight] = useState(300);
-  const [selectionHeight,setSelectionHeight]=useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [paintTick,setPaintTick]=useState(0);
   const [,setGestureTick]=useState(0);
@@ -124,11 +122,6 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
   // the player can intentionally zoom in for larger pieces and destinations.
   const framed=frameHeight!==undefined&&frameHeight>0;
   const fill=framed&&fillFrame;
-  const showSelectionFooter=boardPresentation?.showSelectionFooter!==false;
-  // In portrait a fitted board often has enough empty space beneath the art to
-  // show the selection tools without moving the board out from under the finger.
-  const floatSelection=showSelectionFooter&&Platform.OS!=='web'&&framed&&!fill&&!showToolbar&&showDestinationsAfterSelection&&
-    !display.scene.controls?.length&&(frameHeight-widthFittedHeight)/2>=Math.max(90*dimensions.fontScale,selectionHeight);
   const height=framed?canvasHeight:Math.max(1,Math.min(widthFittedHeight,dimensions.height));
   const limits = cameraLimits(bounds,camera.zoom);
   const view = {x: bounds.x + (bounds.width-limits.width)/2 + camera.x,
@@ -435,7 +428,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     const pieceInputs=pieceActions(piece);
     if(!canMove(latest.current,sent.current)||!pieceInputs.length)return;
     const taps=pieceInputs.includes('tap');
-    select(!showSelectionFooter&&!taps&&piece.id===previousSelection?null:piece.id);
+    select(!taps&&piece.id===previousSelection?null:piece.id);
     showPreview(null);
     if(taps)dispatch({type:'tap',id:piece.id});
   }
@@ -587,11 +580,6 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
   const selectedPiece=display.scene.pieces?.find(piece=>piece.id===selected);
   const selectedActions=selectedPiece?pieceActions(selectedPiece):[];
   const previewTarget=display.scene.targets?.find(target=>target.id===preview);
-  // Selecting a drag source must not introduce a footer and resize the canvas
-  // underneath the pointer. Keep the pre-gesture controls until release.
-  const toolsPiece=gesture.current?display.scene.pieces?.find(piece=>piece.id===gesture.current!.toolbarPiece):selectedPiece;
-  const toolsActions=toolsPiece?pieceActions(toolsPiece):[];
-  const toolsPreview=gesture.current?display.scene.targets?.find(target=>target.id===gesture.current!.toolbarPreview):previewTarget;
   const painting=useMemo(()=>{
     const now=Date.now();
     const replayEffects=display.replay?historyChanges(display.previous,display.scene).effects:new Map<string,'enter'|'change'>();
@@ -789,17 +777,6 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     {!boardPresentation?.controlsBelowBoard&&controls}
     {boardInput.wrapCanvas?boardInput.wrapCanvas(boardCanvas):boardCanvas}
     {boardPresentation?.controlsBelowBoard&&controls}
-    {showSelectionFooter&&Boolean(toolsPiece||toolsPreview?.preview?.length)&&<View style={[styles.tools,floatSelection&&styles.floatingTools]}
-      onLayout={Platform.OS!=='web'&&showDestinationsAfterSelection?event=>setSelectionHeight(event.nativeEvent.layout.height):undefined}>
-      {toolsPiece&&<Text style={styles.selectedLabel} accessibilityLiveRegion="polite">{playerText(pieceName(toolsPiece))}{toolsPiece.move_targets?.length?copyText(" · choose a highlighted destination"):''}</Text>}
-      <View style={styles.row}>
-        {toolsActions.includes('rotate')&&<><Tool label={copyText("Rotate counterclockwise")} text="↺" disabled={!active} onPress={()=>transform({type:'rotate',id:'',delta:-90})}/><Tool label={copyText("Rotate clockwise")} text="↻" disabled={!active} onPress={()=>transform({type:'rotate',id:'',delta:90})}/></>}
-        {toolsActions.includes('flip')&&<Tool label={copyText("Flip piece")} text="⇋" disabled={!active} onPress={()=>transform({type:'flip',id:''})}/>}
-        {toolsActions.includes('scale')&&<><Tool label={copyText("Make piece smaller")} text="↙" disabled={!active} onPress={()=>transform({type:'scale',id:'',factor:1/1.1})}/><Tool label={copyText("Make piece larger")} text="↗" disabled={!active} onPress={()=>transform({type:'scale',id:'',factor:1.1})}/></>}
-        {toolsPiece&&<Tool label={copyText("Cancel selection")} text={copyText("Cancel")} onPress={()=>{select(null);showPreview(null);setDrag(null);}}/>}
-      </View>
-      {toolsPreview?.preview?.length? <Text accessibilityLiveRegion="polite" style={styles.preview}>{copyText("Preview:")} {playerText(toolsPreview.aria_label||toolsPreview.label||copyText('placement'))}{copyText(". Tap the destination again to confirm.")}</Text>:null}
-    </View>}
   </View>;
 }
 
@@ -1006,7 +983,7 @@ const styles=StyleSheet.create({
   loading:{padding:20},error:{color:'#ffc8b9',backgroundColor:'#4a2527',padding:12,borderRadius:8},
   tool:{minWidth:44,minHeight:44,maxWidth:'100%',flexShrink:1,paddingHorizontal:12,paddingVertical:11,borderRadius:10,borderWidth:1,borderColor:'#355469',backgroundColor:'#172f40',alignItems:'center',justifyContent:'center'},
   toolText:{color:'#eff8fc',fontSize:14,fontWeight:'600',flexShrink:1,minWidth:0,maxWidth:'100%'},disabled:{opacity:.4},pressed:{backgroundColor:'#2a5365'},chosen:{borderColor:'#a7e6ba',backgroundColor:'#225247'},
-  floatingTools:{position:'absolute',bottom:0,left:0,right:0},tools:{gap:7},selectedLabel:{color:'#b9e4ce',fontSize:13},preview:{color:'#d0eab2',fontSize:13,minHeight:20},controls:{flexDirection:'row',flexWrap:'wrap',justifyContent:'center',alignItems:'center',gap:10,minWidth:0,maxWidth:'100%'},
+  controls:{flexDirection:'row',flexWrap:'wrap',justifyContent:'center',alignItems:'center',gap:10,minWidth:0,maxWidth:'100%'},
   inputError:{color:'#ffc8b9',fontSize:13},
   field:{gap:5,minWidth:130,maxWidth:'100%',flexGrow:1},fieldLabel:{color:'#cbdce5',fontSize:13},input:{borderWidth:1,borderColor:'#365165',backgroundColor:'#102635',borderRadius:9,minHeight:44,color:'#ffffff',paddingHorizontal:12},
 });
