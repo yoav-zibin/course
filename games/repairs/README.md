@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For XCOM: The Board Game v2, export the [pinned v1 package][xcom-v1].
+Write the server and presentation code verbatim to `server.js` and `ui.js`.
+Serialize the remainder of `declarative_ui`, the seven authored translations,
+the original approved examples and schemas, and the visibility flag to
+`presentation.json`, `translations.json`, `unit_tests.json`, and
+`all_state_public.json`. Use sorted two-space UTF-8 JSON with one trailing
+newline. Apply `xcom-the-board-game-v1.patch` with `patch -p1`.
+
+The compact team board names the active player, previews action effects,
+reports the last action and round-end strike, and distinguishes victory,
+health depletion, and the round limit. The cooperative position is public
+so pass-and-play can advance directly. Lethal strikes stop health at zero.
+BuildPlay uses an untimed two- or three-seat variant with shared health,
+one action per seat per round, and a goal of 10 progress within eight
+rounds. The [Fantasy Flight Games rules][xcom-rules] describe the tabletop game.
+
+[xcom-v1]: https://buildplay.fun/games/e38da431-07be-4e7a-9611-362d4df34475/versions/1
+[xcom-rules]: https://images-cdn.fantasyflightgames.com/filer_public/54/ec/54ec74ce-1584-4354-9677-7fe1b1085b08/xcom_rules_reference.pdf
+
 For Janggi v10, export [pinned v9][janggi-v9] and write its presentation
 code to `ui.js` with one trailing newline. Apply `janggi-v9.patch` with
 `patch -p1`. Pass-and-play shows the active player's name and keeps the
