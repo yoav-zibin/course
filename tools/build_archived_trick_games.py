@@ -74,7 +74,7 @@ INSTRUCTIONS = (
 
 
 def rebuild(kind, package, source):
-    if kind in {"agram", "brandeln", "german_whist", "kille_varmland", "mouche", "rook", "tute"}:
+    if kind in {"agram", "brandeln", "german_whist", "kille_varmland", "mouche", "polignac", "rook", "tute"}:
         ui = package["declarative_ui"]
         authored_ui = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=kind != "mouche")

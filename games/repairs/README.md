@@ -3,6 +3,29 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Polignac v2
+
+Export [pinned v1][polignac-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `rules.txt` from
+`game_logic_rules`, `ui_instructions.txt` from `game_ui_rules`, and
+`translations.json` without synthesized English. Take `unit_tests.json`
+from the [v1 source package][polignac-v1-source]. Use sorted two-space
+UTF-8 JSON and one trailing newline in each file. Apply
+[polignac-v1.patch](polignac-v1.patch) with `patch -p1`. Rebuild the
+[authored presentation](../declarative/polignac.json) with
+`python3 tools/build_archived_trick_games.py polignac`.
+
+BuildPlay plays one eight-trick deal for four players, without trumps.
+It uses [Foster’s documented ace-high ranking][polignac-foster] and the
+[jack penalties documented by Ducale][polignac-ducale]. The revised table
+shows the led suit, legal cards, the previous trick taker and points, and
+the final result. The deal uses the platform’s seeded match RNG.
+
+[polignac-v1]: https://buildplay.fun/games/6e5642a6-c735-43d0-8e6a-3dfcf04e42e2/versions/1
+[polignac-v1-source]: https://github.com/yoav-zibin/course/blob/195b62ddbccb5ba0d5d7d1c05dfcf6d4af4fe0a0/games/declarative/polignac.json
+[polignac-foster]: https://www.gutenberg.org/files/53881/53881-h/53881-h.htm
+[polignac-ducale]: https://bk.jeux-ducale.fr/app/uploads/2022/06/Ducale-200-jeux-RDJ.pdf#page=34
+
 ### Craps v9, Through the Ages v2, and Quarriors! v9
 
 - Export [Craps v8][craps-v8-instructions] as `ui.js`, `boards.json`, and
