@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Agram v2
+
+Export [pinned v1][agram-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `ui_instructions.txt` from
+`game_ui_rules`, and `translations.json` without synthesized English.
+Take `unit_tests.json` from the [v1 source package][agram-original].
+Use sorted two-space UTF-8 JSON and a single trailing newline per file.
+Apply [agram-v1.patch](agram-v1.patch) with `patch -p1`. Rebuild the
+[authored package](../declarative/agram.json) presentation with
+`python3 tools/build_archived_trick_games.py agram`.
+
+The two players use the 35-card Niger deck and the sixth trick decides the
+match. BuildPlay uses a single deal with seat one leading. The shuffle uses
+the platform's seeded match RNG. The compact table shows the led suit,
+legal cards, and the previous trick winner without a running score.
+
+[agram-v1]: https://buildplay.fun/games/64d0ebb3-cd88-44cc-a6f0-eec2274b8fbe/versions/1
+[agram-original]: https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/agram.json
+
 ### Cheat (BS) v2
 
 Export [pinned v1][cheat-bs-v1] as `server.js`, `ui.js`,

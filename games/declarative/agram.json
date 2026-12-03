@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Agram is a two-player form of the popular trick-taking game from Niger, played here as a single round of six tricks. It uses a 35-card pack: the kings, queens, jacks and twos are removed from a standard pack, and so is the ace of spades, called the Chief. The remaining cards rank, from high to low, ace, 10, 9, 8, 7, 6, 5, 4, 3 in each suit; because the Chief is gone, the 10 is the highest spade. Setup: the pack is shuffled and six cards are dealt to each player, in two batches of three; seat 0 leads the first trick. Play: the leader plays any card; the other player must follow suit if able, and if they cannot, they may play any card, but a card that is not of the led suit can never win the trick. There is no trump. The highest card of the led suit wins the trick, and the winner of the trick leads the next one. End: the first five tricks count for nothing; whoever wins the sixth and last trick wins the round and the match. Against the computer, it sheds its lowest cards in the early tricks and saves its strength for the last trick, where it leads its highest card and beats the led card as cheaply as it can.",
-  "ui_instructions": "Tap a highlighted card to play it.",
+  "ui_instructions": "Tap a highlighted card to play it. Follow the led suit if you have it. The winner of the sixth trick wins the match.",
   "tutorial": {
     "text": "Six cards each, no trump, follow suit if you can — and only the last of the six tricks counts.",
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.</p><p>The leader plays any card. You must follow suit if you can; a card of another suit can never win the trick. There is no trump.</p><p>The highest card of the led suit wins the trick, and the winner leads the next trick.</p><p>The first five tricks count for nothing. Win the sixth and last trick to win the game.</p>"
@@ -384,7 +384,7 @@
     "cases": [
       {
         "name": "Opening lead",
-        "description": "From the opening deal, seat 0 leads the four of spades; seat 1 is to move next.",
+        "description": "Seat 0 opens the seeded deal by leading the first card in hand. Seat 1 plays next.",
         "kind": "initial",
         "ctx": {
           "players": [
@@ -410,19 +410,19 @@
         "state": {
           "hands": [
             [
-              "4S",
-              "5H",
+              "9H",
+              "9D",
               "8D",
-              "5D",
-              "10C",
-              "5C"
+              "4D",
+              "AC",
+              "3C"
             ],
             [
-              "10S",
-              "7H",
-              "AD",
-              "3D",
+              "9S",
+              "AH",
+              "7D",
               "9C",
+              "7C",
               "6C"
             ]
           ],
@@ -443,16 +443,16 @@
         "player_id": "u1",
         "other_player_id": "u2",
         "move": {
-          "card": "4S"
+          "card": "9H"
         },
         "view_of_mover": {
           "hand": [
-            "4S",
-            "5H",
+            "9H",
+            "9D",
             "8D",
-            "5D",
-            "10C",
-            "5C"
+            "4D",
+            "AC",
+            "3C"
           ],
           "hand_counts": [
             6,
@@ -473,32 +473,32 @@
           "to_move": 0,
           "options": [
             {
-              "card": "4S"
+              "card": "9H"
             },
             {
-              "card": "5H"
+              "card": "9D"
             },
             {
               "card": "8D"
             },
             {
-              "card": "5D"
+              "card": "4D"
             },
             {
-              "card": "10C"
+              "card": "AC"
             },
             {
-              "card": "5C"
+              "card": "3C"
             }
           ]
         },
         "view_of_other": {
           "hand": [
-            "10S",
-            "7H",
-            "AD",
-            "3D",
+            "9S",
+            "AH",
+            "7D",
             "9C",
+            "7C",
             "6C"
           ],
           "hand_counts": [
@@ -523,18 +523,18 @@
         "expected_state": {
           "hands": [
             [
-              "5H",
+              "9D",
               "8D",
-              "5D",
-              "10C",
-              "5C"
+              "4D",
+              "AC",
+              "3C"
             ],
             [
-              "10S",
-              "7H",
-              "AD",
-              "3D",
+              "9S",
+              "AH",
+              "7D",
               "9C",
+              "7C",
               "6C"
             ]
           ],
@@ -549,7 +549,7 @@
             "cards": [
               {
                 "player": 0,
-                "card": "4S"
+                "card": "9H"
               }
             ]
           },
@@ -562,11 +562,11 @@
         ],
         "expected_view_of_mover": {
           "hand": [
-            "5H",
+            "9D",
             "8D",
-            "5D",
-            "10C",
-            "5C"
+            "4D",
+            "AC",
+            "3C"
           ],
           "hand_counts": [
             5,
@@ -583,7 +583,7 @@
             "cards": [
               {
                 "player": 0,
-                "card": "4S"
+                "card": "9H"
               }
             ]
           },
@@ -594,11 +594,11 @@
         },
         "expected_view_of_other": {
           "hand": [
-            "10S",
-            "7H",
-            "AD",
-            "3D",
+            "9S",
+            "AH",
+            "7D",
             "9C",
+            "7C",
             "6C"
           ],
           "hand_counts": [
@@ -616,7 +616,7 @@
             "cards": [
               {
                 "player": 0,
-                "card": "4S"
+                "card": "9H"
               }
             ]
           },
@@ -625,7 +625,7 @@
           "to_move": 1,
           "options": [
             {
-              "card": "10S"
+              "card": "AH"
             }
           ]
         },
@@ -2118,7 +2118,13 @@
             "caption": "After: Alice",
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Agram</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: over   Trick 6 of 6</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Tricks won: 5-1</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 0 cards (—)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><text x=\"30\" y=\"230\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Winner: seat 1</text></svg>"
           }
-        ]
+        ],
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u2"
+          ]
+        }
       },
       {
         "name": "Holding on in the last trick",
@@ -2392,17 +2398,23 @@
             "caption": "After: Alice",
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Agram</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: over   Trick 6 of 6</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Tricks won: 3-3</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 0 cards (—)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><text x=\"30\" y=\"230\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Winner: seat 0</text></svg>"
           }
-        ]
+        ],
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        }
       }
     ]
   },
-  "server_code": "\"use strict\";\n\n// Agram server code (v2 Game API).\n// Two-player form of Agram, the last-trick game from Niger, after\n// pagat.com (\"Agram in Niger\", described by players from Niger, Mali and\n// Cameroon). Fixed variant implemented here:\n//   * 35-card pack: from a standard pack remove the kings, queens, jacks\n//     and twos of every suit, and the ace of spades (the \"Chief\"). The\n//     remaining cards rank, high to low: A, 10, 9, 8, 7, 6, 5, 4, 3 in\n//     each suit; with the Chief gone, the 10 is the highest spade.\n//   * Deal six cards to each player, in two batches of three. Seat 0\n//     leads the first trick.\n//   * No trump. The follower must follow suit if able; a card that is\n//     not of the led suit can never win the trick. The highest card of\n//     the led suit wins the trick, and the winner leads the next trick.\n//   * Six tricks. The first five count for nothing: whoever wins the\n//     sixth and last trick wins the round (and the match).\n// Settling follows the portal convention: the winner, if human, takes\n// the pot; if the winner is a computer, the only human gets the pot\n// back; pot 0 pays {}. No draw is possible.\n// The opening shuffle is derived deterministically from the player ids\n// and the pot (FNV-1a hash + splitmix-style PRNG), never from\n// ctx.random(), so newMatch is fully verifiable.\n// (Wikipedia's setup paragraph lists the pack with 2s and without 3s;\n// pagat, Denexa and the RECYCLE analysis all give A,10,9,8,7,6,5,4,3\n// with no 2s, and this package follows them.)\n\nconst RANKS = [\"A\", \"10\", \"9\", \"8\", \"7\", \"6\", \"5\", \"4\", \"3\"];\nconst RANK_VALUE = { A: 11, \"10\": 10, \"9\": 9, \"8\": 8, \"7\": 7, \"6\": 6, \"5\": 5, \"4\": 4, \"3\": 3 };\nconst SUITS = [\"S\", \"H\", \"D\", \"C\"];\nconst SUIT_ORDER = { S: 0, H: 1, D: 2, C: 3 };\nconst HAND_SIZE = 6;\nconst TRICKS = 6;\n\nfunction rankOf(card) {\n  return card.length === 3 ? card.slice(0, 2) : card[0];\n}\nfunction suitOf(card) {\n  return card[card.length - 1];\n}\nfunction isCard(card) {\n  return typeof card === \"string\" && card.length >= 2 && card.length <= 3 &&\n    Object.prototype.hasOwnProperty.call(RANK_VALUE, rankOf(card)) &&\n    Object.prototype.hasOwnProperty.call(SUIT_ORDER, suitOf(card)) &&\n    (card.length === 2 || rankOf(card) === \"10\");\n}\nfunction sortHand(hand) {\n  return hand.slice().sort(function (a, b) {\n    const s = SUIT_ORDER[suitOf(a)] - SUIT_ORDER[suitOf(b)];\n    if (s !== 0) return s;\n    return RANK_VALUE[rankOf(b)] - RANK_VALUE[rankOf(a)];\n  });\n}\nfunction hashIds(ids, pot) {\n  let h = 2166136261 >>> 0;\n  const s = ids.join(\"|\") + \"|\" + String(pot);\n  for (let i = 0; i < s.length; i++) {\n    h ^= s.charCodeAt(i);\n    h = Math.imul(h, 16777619);\n  }\n  return h >>> 0;\n}\nfunction rngFromSeed(seed) {\n  let a = seed >>> 0;\n  return function () {\n    a |= 0;\n    a = (a + 0x6d2b79f5) | 0;\n    let t = Math.imul(a ^ (a >>> 15), 1 | a);\n    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n}\nfunction buildDeck() {\n  const deck = [];\n  for (const suit of SUITS) {\n    for (const rank of RANKS) {\n      if (rank === \"A\" && suit === \"S\") continue; // the Chief is removed\n      deck.push(rank + suit);\n    }\n  }\n  return deck;\n}\nfunction shuffledDeck(rng) {\n  const deck = buildDeck();\n  for (let i = deck.length - 1; i > 0; i--) {\n    const j = Math.floor(rng() * (i + 1));\n    const tmp = deck[i];\n    deck[i] = deck[j];\n    deck[j] = tmp;\n  }\n  return deck;\n}\nfunction legalCards(state, seat) {\n  const hand = state.hands[seat];\n  const trick = state.trick.cards;\n  if (trick.length === 0) return hand.slice();\n  const ledSuit = suitOf(trick[0].card);\n  const follow = hand.filter(function (c) { return suitOf(c) === ledSuit; });\n  return follow.length > 0 ? follow : hand.slice();\n}\nfunction trickWinner(state) {\n  const led = state.trick.cards[0];\n  const fol = state.trick.cards[1];\n  if (suitOf(fol.card) === suitOf(led.card) && RANK_VALUE[rankOf(fol.card)] > RANK_VALUE[rankOf(led.card)]) {\n    return fol.player;\n  }\n  return led.player;\n}\nfunction lowestCard(cards) {\n  return cards.slice().sort(function (a, b) {\n    const r = RANK_VALUE[rankOf(a)] - RANK_VALUE[rankOf(b)];\n    if (r !== 0) return r;\n    return SUIT_ORDER[suitOf(a)] - SUIT_ORDER[suitOf(b)];\n  })[0];\n}\nfunction highestCard(cards) {\n  return cards.slice().sort(function (a, b) {\n    const r = RANK_VALUE[rankOf(b)] - RANK_VALUE[rankOf(a)];\n    if (r !== 0) return r;\n    return SUIT_ORDER[suitOf(a)] - SUIT_ORDER[suitOf(b)];\n  })[0];\n}\nfunction copyState(state) {\n  return {\n    hands: [state.hands[0].slice(), state.hands[1].slice()],\n    phase: state.phase,\n    tricks: [state.tricks[0], state.tricks[1]],\n    trick_number: state.trick_number,\n    trick: { leader: state.trick.leader, cards: state.trick.cards.map(function (c) { return { player: c.player, card: c.card }; }) },\n    last_trick: state.last_trick === null ? null : { leader: state.last_trick.leader, cards: state.last_trick.cards.map(function (c) { return { player: c.player, card: c.card }; }), winner: state.last_trick.winner },\n    winner: state.winner,\n    to_move: state.to_move\n  };\n}\nfunction settle(state, ctx) {\n  // state.winner is the seat that won the last trick. No draw exists.\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  const payouts = {};\n  payouts[humans[0].id] = ctx.pot;\n  return payouts;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const rng = rngFromSeed(hashIds(ctx.players.map(function (p) { return p.id; }), ctx.pot));\n    const deck = shuffledDeck(rng);\n    // Six cards each, in two batches of three.\n    const hand0 = sortHand([deck[0], deck[1], deck[2], deck[6], deck[7], deck[8]]);\n    const hand1 = sortHand([deck[3], deck[4], deck[5], deck[9], deck[10], deck[11]]);\n    const state = {\n      hands: [hand0, hand1],\n      phase: \"play\",\n      tricks: [0, 0],\n      trick_number: 0,\n      trick: { leader: 0, cards: [] },\n      last_trick: null,\n      winner: null,\n      to_move: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a card like AH\");\n    }\n    if (state.phase === \"over\") {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (typeof move.card !== \"string\" || !isCard(move.card)) {\n      throw new InvalidMove(\"that is not a valid card\");\n    }\n    const hand = state.hands[seat];\n    if (hand.indexOf(move.card) < 0) {\n      throw new InvalidMove(\"that card is not in your hand\");\n    }\n    const legal = legalCards(state, seat);\n    if (legal.indexOf(move.card) < 0) {\n      throw new InvalidMove(\"you must follow suit\");\n    }\n    const next = copyState(state);\n    next.hands[seat] = next.hands[seat].filter(function (c) { return c !== move.card; });\n    next.trick.cards.push({ player: seat, card: move.card });\n    if (next.trick.cards.length === 1) {\n      next.to_move = 1 - seat;\n      return { state: next, turn: [ctx.players[1 - seat].id] };\n    }\n    const winner = trickWinner(next);\n    next.last_trick = { leader: next.trick.leader, cards: next.trick.cards.slice(), winner: winner };\n    next.trick = { leader: winner, cards: [] };\n    next.tricks[winner] += 1;\n    next.trick_number += 1;\n    next.to_move = winner;\n    if (next.trick_number === TRICKS) {\n      next.phase = \"over\";\n      next.winner = winner; // only the last trick counts\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[winner].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalCards(state, seat);\n    const lastTrick = state.trick_number === TRICKS - 1;\n    if (!lastTrick) {\n      // Early tricks count for nothing: shed the lowest legal card.\n      return { card: lowestCard(legal) };\n    }\n    if (state.trick.cards.length === 0) {\n      // Lead the strongest card (an ace can never be beaten).\n      return { card: highestCard(legal) };\n    }\n    const led = state.trick.cards[0];\n    const winning = legal.filter(function (c) {\n      return suitOf(c) === suitOf(led.card) && RANK_VALUE[rankOf(c)] > RANK_VALUE[rankOf(led.card)];\n    });\n    if (winning.length > 0) return { card: lowestCard(winning) };\n    return { card: lowestCard(legal) };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalCards(state, seat);\n    return { card: legal[Math.floor(ctx.random() * legal.length)] };\n  },\n\n  viewFor(state, playerId, ctx) {\n    const seat = playerId === null ? -1 : ctx.players.findIndex(function (p) { return p.id === playerId; });\n    return {\n      hand: seat >= 0 ? state.hands[seat].slice() : [],\n      hand_counts: [state.hands[0].length, state.hands[1].length],\n      phase: state.phase,\n      tricks: [state.tricks[0], state.tricks[1]],\n      trick_number: state.trick_number,\n      trick: { leader: state.trick.leader, cards: state.trick.cards.map(function (c) { return { player: c.player, card: c.card }; }) },\n      last_trick: state.last_trick === null ? null : { leader: state.last_trick.leader, cards: state.last_trick.cards.map(function (c) { return { player: c.player, card: c.card }; }), winner: state.last_trick.winner },\n      winner: state.winner,\n      to_move: state.to_move\n    };\n  }\n};\n\n// Offer only the active viewer's legal choices.\n{\n  const originalViewFor = game.viewFor;\n  game.viewFor = (state, playerId, ctx) => {\n    const view = originalViewFor.call(game, state, playerId, ctx);\n    const seat = ctx.players.findIndex(player => player.id === playerId);\n    const active = seat >= 0 && seat === state.to_move && state.winner == null && state.phase !== 'over';\n    return {...view, options: active ? legalCards(state, seat).map(card => ({card})) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Agram server code (v2 Game API).\n// Two-player form of Agram, the last-trick game from Niger, after\n// pagat.com (\"Agram in Niger\", described by players from Niger, Mali and\n// Cameroon). Fixed variant implemented here:\n//   * 35-card pack: from a standard pack remove the kings, queens, jacks\n//     and twos of every suit, and the ace of spades (the \"Chief\"). The\n//     remaining cards rank, high to low: A, 10, 9, 8, 7, 6, 5, 4, 3 in\n//     each suit; with the Chief gone, the 10 is the highest spade.\n//   * Deal six cards to each player, in two batches of three. Seat 0\n//     leads the first trick.\n//   * No trump. The follower must follow suit if able; a card that is\n//     not of the led suit can never win the trick. The highest card of\n//     the led suit wins the trick, and the winner leads the next trick.\n//   * Six tricks. The first five count for nothing: whoever wins the\n//     sixth and last trick wins the round (and the match).\n// Settling follows the portal convention: the winner, if human, takes\n// the pot; if the winner is a computer, the only human gets the pot\n// back; pot 0 pays {}. No draw is possible.\n// Shuffle with the platform’s seeded match RNG to keep deals private and replayable.\n// (Wikipedia's setup paragraph lists the pack with 2s and without 3s;\n// pagat, Denexa and the RECYCLE analysis all give A,10,9,8,7,6,5,4,3\n// with no 2s, and this package follows them.)\n\nconst RANKS = [\"A\", \"10\", \"9\", \"8\", \"7\", \"6\", \"5\", \"4\", \"3\"];\nconst RANK_VALUE = { A: 11, \"10\": 10, \"9\": 9, \"8\": 8, \"7\": 7, \"6\": 6, \"5\": 5, \"4\": 4, \"3\": 3 };\nconst SUITS = [\"S\", \"H\", \"D\", \"C\"];\nconst SUIT_ORDER = { S: 0, H: 1, D: 2, C: 3 };\nconst HAND_SIZE = 6;\nconst TRICKS = 6;\n\nfunction rankOf(card) {\n  return card.length === 3 ? card.slice(0, 2) : card[0];\n}\nfunction suitOf(card) {\n  return card[card.length - 1];\n}\nfunction isCard(card) {\n  return typeof card === \"string\" && card.length >= 2 && card.length <= 3 &&\n    Object.prototype.hasOwnProperty.call(RANK_VALUE, rankOf(card)) &&\n    Object.prototype.hasOwnProperty.call(SUIT_ORDER, suitOf(card)) &&\n    (card.length === 2 || rankOf(card) === \"10\");\n}\nfunction sortHand(hand) {\n  return hand.slice().sort(function (a, b) {\n    const s = SUIT_ORDER[suitOf(a)] - SUIT_ORDER[suitOf(b)];\n    if (s !== 0) return s;\n    return RANK_VALUE[rankOf(b)] - RANK_VALUE[rankOf(a)];\n  });\n}\nfunction buildDeck() {\n  const deck = [];\n  for (const suit of SUITS) {\n    for (const rank of RANKS) {\n      if (rank === \"A\" && suit === \"S\") continue; // the Chief is removed\n      deck.push(rank + suit);\n    }\n  }\n  return deck;\n}\nfunction shuffledDeck(rng) {\n  const deck = buildDeck();\n  for (let i = deck.length - 1; i > 0; i--) {\n    const j = Math.floor(rng() * (i + 1));\n    const tmp = deck[i];\n    deck[i] = deck[j];\n    deck[j] = tmp;\n  }\n  return deck;\n}\nfunction legalCards(state, seat) {\n  const hand = state.hands[seat];\n  const trick = state.trick.cards;\n  if (trick.length === 0) return hand.slice();\n  const ledSuit = suitOf(trick[0].card);\n  const follow = hand.filter(function (c) { return suitOf(c) === ledSuit; });\n  return follow.length > 0 ? follow : hand.slice();\n}\nfunction trickWinner(state) {\n  const led = state.trick.cards[0];\n  const fol = state.trick.cards[1];\n  if (suitOf(fol.card) === suitOf(led.card) && RANK_VALUE[rankOf(fol.card)] > RANK_VALUE[rankOf(led.card)]) {\n    return fol.player;\n  }\n  return led.player;\n}\nfunction lowestCard(cards) {\n  return cards.slice().sort(function (a, b) {\n    const r = RANK_VALUE[rankOf(a)] - RANK_VALUE[rankOf(b)];\n    if (r !== 0) return r;\n    return SUIT_ORDER[suitOf(a)] - SUIT_ORDER[suitOf(b)];\n  })[0];\n}\nfunction highestCard(cards) {\n  return cards.slice().sort(function (a, b) {\n    const r = RANK_VALUE[rankOf(b)] - RANK_VALUE[rankOf(a)];\n    if (r !== 0) return r;\n    return SUIT_ORDER[suitOf(a)] - SUIT_ORDER[suitOf(b)];\n  })[0];\n}\nfunction copyState(state) {\n  return {\n    hands: [state.hands[0].slice(), state.hands[1].slice()],\n    phase: state.phase,\n    tricks: [state.tricks[0], state.tricks[1]],\n    trick_number: state.trick_number,\n    trick: { leader: state.trick.leader, cards: state.trick.cards.map(function (c) { return { player: c.player, card: c.card }; }) },\n    last_trick: state.last_trick === null ? null : { leader: state.last_trick.leader, cards: state.last_trick.cards.map(function (c) { return { player: c.player, card: c.card }; }), winner: state.last_trick.winner },\n    winner: state.winner,\n    to_move: state.to_move\n  };\n}\nfunction settle(state, ctx) {\n  // state.winner is the seat that won the last trick. No draw exists.\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  const payouts = {};\n  payouts[humans[0].id] = ctx.pot;\n  return payouts;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const deck = shuffledDeck(ctx.random);\n    // Six cards each, in two batches of three.\n    const hand0 = sortHand([deck[0], deck[1], deck[2], deck[6], deck[7], deck[8]]);\n    const hand1 = sortHand([deck[3], deck[4], deck[5], deck[9], deck[10], deck[11]]);\n    const state = {\n      hands: [hand0, hand1],\n      phase: \"play\",\n      tricks: [0, 0],\n      trick_number: 0,\n      trick: { leader: 0, cards: [] },\n      last_trick: null,\n      winner: null,\n      to_move: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a card like AH\");\n    }\n    if (state.phase === \"over\") {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (typeof move.card !== \"string\" || !isCard(move.card)) {\n      throw new InvalidMove(\"that is not a valid card\");\n    }\n    const hand = state.hands[seat];\n    if (hand.indexOf(move.card) < 0) {\n      throw new InvalidMove(\"that card is not in your hand\");\n    }\n    const legal = legalCards(state, seat);\n    if (legal.indexOf(move.card) < 0) {\n      throw new InvalidMove(\"you must follow suit\");\n    }\n    const next = copyState(state);\n    next.hands[seat] = next.hands[seat].filter(function (c) { return c !== move.card; });\n    next.trick.cards.push({ player: seat, card: move.card });\n    if (next.trick.cards.length === 1) {\n      next.to_move = 1 - seat;\n      return { state: next, turn: [ctx.players[1 - seat].id] };\n    }\n    const winner = trickWinner(next);\n    next.last_trick = { leader: next.trick.leader, cards: next.trick.cards.slice(), winner: winner };\n    next.trick = { leader: winner, cards: [] };\n    next.tricks[winner] += 1;\n    next.trick_number += 1;\n    next.to_move = winner;\n    if (next.trick_number === TRICKS) {\n      next.phase = \"over\";\n      next.winner = winner; // only the last trick counts\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[winner].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalCards(state, seat);\n    const lastTrick = state.trick_number === TRICKS - 1;\n    if (!lastTrick) {\n      // Early tricks count for nothing: shed the lowest legal card.\n      return { card: lowestCard(legal) };\n    }\n    if (state.trick.cards.length === 0) {\n      // Lead the strongest card (an ace can never be beaten).\n      return { card: highestCard(legal) };\n    }\n    const led = state.trick.cards[0];\n    const winning = legal.filter(function (c) {\n      return suitOf(c) === suitOf(led.card) && RANK_VALUE[rankOf(c)] > RANK_VALUE[rankOf(led.card)];\n    });\n    if (winning.length > 0) return { card: lowestCard(winning) };\n    return { card: lowestCard(legal) };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalCards(state, seat);\n    return { card: legal[Math.floor(ctx.random() * legal.length)] };\n  },\n\n  viewFor(state, playerId, ctx) {\n    const seat = playerId === null ? -1 : ctx.players.findIndex(function (p) { return p.id === playerId; });\n    return {\n      hand: seat >= 0 ? state.hands[seat].slice() : [],\n      hand_counts: [state.hands[0].length, state.hands[1].length],\n      phase: state.phase,\n      tricks: [state.tricks[0], state.tricks[1]],\n      trick_number: state.trick_number,\n      trick: { leader: state.trick.leader, cards: state.trick.cards.map(function (c) { return { player: c.player, card: c.card }; }) },\n      last_trick: state.last_trick === null ? null : { leader: state.last_trick.leader, cards: state.last_trick.cards.map(function (c) { return { player: c.player, card: c.card }; }), winner: state.last_trick.winner },\n      winner: state.winner,\n      to_move: state.to_move\n    };\n  }\n};\n\n// Offer only the active viewer's legal choices.\n{\n  const originalViewFor = game.viewFor;\n  game.viewFor = (state, playerId, ctx) => {\n    const view = originalViewFor.call(game, state, playerId, ctx);\n    const seat = ctx.players.findIndex(player => player.id === playerId);\n    const active = seat >= 0 && seat === state.to_move && state.winner == null && state.phase !== 'over';\n    return {...view, options: active ? legalCards(state, seat).map(card => ({card})) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 590
+      "width": 384,
+      "height": 449
     },
     "boards": [
       {
@@ -2410,69 +2422,73 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 590,
-        "color": "#162f2e",
-        "line_color": "#162f2e"
+        "width": 384,
+        "height": 449,
+        "color": "#172d2a",
+        "line_color": "#172d2a"
       },
       {
         "id": "felt",
         "kind": "zone",
-        "x": 18,
-        "y": 208,
-        "width": 584,
-        "height": 124,
-        "color": "#29473d",
-        "line_color": "#8d7650"
+        "x": 12,
+        "y": 128,
+        "width": 360,
+        "height": 123,
+        "color": "#27473e",
+        "line_color": "#627568"
       }
     ],
     "piece_types": {
       "red_card": {
         "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
+        "width": 102,
+        "height": 60,
+        "font_size": 28,
         "color": "#fff5df",
         "text_color": "#902934"
       },
       "black_card": {
         "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
+        "width": 102,
+        "height": 60,
+        "font_size": 28,
         "color": "#fff5df",
         "text_color": "#233137"
       },
       "halo": {
         "shape": "rect",
-        "width": 76,
-        "height": 91,
-        "color": "#c9a962"
+        "width": 108,
+        "height": 66,
+        "color": "#f4cc70"
       }
     },
     "strings": {
+      "agram_empty": "No cards played",
+      "agram_final": "Final trick",
+      "agram_follow": "Follow suit {suit}",
+      "agram_goal": "Win the sixth trick",
+      "agram_lead": "Lead with any card",
+      "agram_led_suit": "Led suit {suit}",
+      "agram_previous": "Previous trick",
+      "agram_progress": "Trick {n} of 6",
+      "agram_replay": "Replay",
+      "agram_result": "{name} won with {card}",
+      "agram_void": "No {suit} in hand. Play any card.",
+      "board_finished": "Game over",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
       "server_it_is_not_your_turn": "it is not your turn",
       "server_send_a_card_like_ah": "send a card like AH",
       "server_that_card_is_not_in_your_hand": "that card is not in your hand",
       "server_that_is_not_a_valid_card": "that is not a valid card",
       "server_the_game_is_over": "the game is over",
       "server_you_must_follow_suit": "you must follow suit",
-      "title": "Agram",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "board_finished": "Game over",
-      "table_player": "Player {n}",
-      "table_play": "Play {card}",
       "table_hand": "Your hand",
-      "table_trump": "Trump {suit}",
-      "table_trick": "Trick {n}",
-      "table_bid": "Bid {n}",
-      "table_accept": "Accept trump",
-      "table_pass": "Pass"
+      "table_play": "Play {card}",
+      "table_player": "Player {n}"
     },
-    "ui_code": "const TABLE = {\"suits\": \"SHDC\", \"deck\": [], \"team\": false};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_card_like_ah\": \"send a card like AH\", \"server_that_card_is_not_in_your_hand\": \"that card is not in your hand\", \"server_that_is_not_a_valid_card\": \"that is not a valid card\", \"server_the_game_is_over\": \"the game is over\", \"server_you_must_follow_suit\": \"you must follow suit\", \"title\": \"Agram\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"table_trump\": \"Trump {suit}\", \"table_trick\": \"Trick {n}\", \"table_bid\": \"Bid {n}\", \"table_accept\": \"Accept trump\", \"table_pass\": \"Pass\"};\n\n// The reducer only sees the viewer's hand and server-authorized actions.\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const options = active ? (view.options || view.playable?.map(card => ({card})) ||\n      view.legal?.map(card => ({card})) || []) : [];\n    const cards = view.hand || view.your_hand || [];\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣'};\n    const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];\n    const cardFace = card => {\n      if (typeof card === 'string') {\n        return [card.slice(0, -1).toUpperCase(), suit(card.slice(-1))];\n      }\n      const [symbol, rank] = TABLE.deck[card] || [];\n      return [({11: 'J', 12: 'Q', 13: 'K', 14: 'A'})[rank] || rank, suit(symbol)];\n    };\n    const shortName = seat => {\n      const value = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      return Array.from(value).length > 16 ? Array.from(value).slice(0, 15).join('') + '…' : value;\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const permitted = new Map(options.filter(move => move.card !== undefined).map(move => [move.card, move]));\n    const playable = new Map();\n    const card = (id, value, position, selectable = false) => {\n      const [rank, symbol] = cardFace(value);\n      if (!symbol || rank === undefined) return;\n      const face = `${rank}${symbol}`;\n      const type = symbol === '♥' || symbol === '♦' ? 'red_card' : 'black_card';\n      scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face});\n      if (selectable) {\n        const target = 'play_' + id;\n        scene.targets.push({id: target, board: 'table', position,\n          hit_area: {x: -38, y: -45.5, width: 76, height: 91}, color: '#00000000',\n          aria_label: text('table_play', {card: face})});\n        playable.set(target, permitted.get(value));\n      }\n    };\n    const control = (id, content, move) => {\n      scene.controls.push({id, label: content, kind: 'button'});\n      playable.set(id, move);\n    };\n\n    label('title', text('title'), 23, 16, 31);\n    const acting = state.turn_of_player_indices?.[0];\n    const winners = view.winners || (view.winner >= 0 && view.winner !== null ? [view.winner] : []);\n    if (state.status === 'over') {\n      const winning = TABLE.team ? [] : winners;\n      const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})\n        : view.draw || view.winner === -1 || (Array.isArray(view.winners) && winners.length > 1) ? text('board_draw') : text('board_finished');\n      label('status', outcome, 24, 55);\n    } else if (active || Number.isInteger(acting)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: shortName(acting)}), 24, 55);\n    }\n\n    const score = view.scores || view.points || view.tricks || view.deal_points || [];\n    (state.players || []).forEach((_, i) => {\n      if (typeof score[i] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[i]}`,\n        24 + (i % 3) * 202, 92 + Math.floor(i / 3) * 25, 16);\n    });\n    const currentTrump = suit(view.trump ?? view.trump_suit ??\n      (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));\n    const trumpCard = view.trump_card ?? view.upcard;\n    if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');\n    if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});\n    if (view.bid > 0) label('bid', text('table_bid', {n: view.bid}), 244, 146, 18, '#f3d183');\n    if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),\n      24, 190, 18);\n\n    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || [];\n    const lastTrick = view.last_trick || view.lastTrick || [];\n    const trick = current.length ? current : (lastTrick.cards || lastTrick);\n    if (Array.isArray(trick)) trick.forEach((entry, i) => {\n      const position = {x: 310 + (i - (trick.length - 1) / 2) * 90, y: 263};\n      card('trick_' + i, entry.card ?? entry.c, position);\n      const player = entry.player ?? entry.seat ?? entry.p;\n      if (Number.isInteger(player)) label(`played_${i}`, shortName(player), position.x - 34, 314, 14);\n    });\n    if (cards.length) label('hand', text('table_hand'), 24, 351, 20, '#c7e3d6');\n    cards.forEach((value, i) => {\n      const row = Math.floor(i / 7);\n      const count = Math.min(7, cards.length - row * 7);\n      const position = {x: 310 + ((i % 7) - (count - 1) / 2) * 84, y: 422 + row * 100};\n      if (permitted.has(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});\n      card('hand_' + i, value, position, permitted.has(value));\n    });\n    for (const [index, move] of options.entries()) {\n      if (move.card !== undefined) continue;\n      const label = move.trump !== undefined ? text('table_trump', {suit: suit(move.trump)}) :\n        move.accept === true ? text('table_accept') :\n        move.bid > 0 ? text('table_bid', {n: move.bid}) : text('table_pass');\n      control('option_' + index, label, move);\n    }\n    const move = active && message.event?.type === 'tap' ? playable.get(message.event.id) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"agram_empty\": \"No cards played\", \"agram_final\": \"Final trick\", \"agram_follow\": \"Follow suit {suit}\", \"agram_goal\": \"Win the sixth trick\", \"agram_lead\": \"Lead with any card\", \"agram_led_suit\": \"Led suit {suit}\", \"agram_previous\": \"Previous trick\", \"agram_progress\": \"Trick {n} of 6\", \"agram_replay\": \"Replay\", \"agram_result\": \"{name} won with {card}\", \"agram_void\": \"No {suit} in hand. Play any card.\", \"board_finished\": \"Game over\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_card_like_ah\": \"send a card like AH\", \"server_that_card_is_not_in_your_hand\": \"that card is not in your hand\", \"server_that_is_not_a_valid_card\": \"that is not a valid card\", \"server_the_game_is_over\": \"the game is over\", \"server_you_must_follow_suit\": \"you must follow suit\", \"table_hand\": \"Your hand\", \"table_play\": \"Play {card}\", \"table_player\": \"Player {n}\"};\n\n// The table shows public plays and the viewer's hand. Only rules-supplied options are interactive.\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const acting = state.turn_of_player_indices?.[0];\n    const finished = state.status === 'over' || view.phase === 'over';\n    const active = !finished && state.status === 'ongoing' && !state.replay &&\n      Number.isInteger(seat) && seat === acting;\n    const legal = new Map((active ? view.options || [] : []).map(move => [move.card, move]));\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const name = index => {\n      const full = state.players?.[index]?.name || text('table_player', {n: index + 1});\n      const letters = Array.from(full);\n      return letters.length > 13 ? letters.slice(0, 12).join('') + '…' : full;\n    };\n    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣'};\n    const suitOf = card => card.slice(-1);\n    const face = card => card.slice(0, -1) + glyphs[suitOf(card)];\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const label = (id, content, x, y, font_size = 18, color = '#f8f1df') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const card = (id, value, position, marked = false, muted = false) => {\n      if (marked) scene.pieces.push({id: 'halo_' + id, board: 'table', type: 'halo', position, actions: []});\n      const red = ['H', 'D'].includes(suitOf(value));\n      scene.pieces.push({id: 'card_' + id, board: 'table', type: red ? 'red_card' : 'black_card',\n        position, text: face(value), opacity: muted ? 0.62 : 1, actions: []});\n    };\n\n    const current = view.trick?.cards || [];\n    const previous = view.last_trick;\n    const showingPrevious = !current.length && !!previous;\n    const played = showingPrevious ? previous.cards : current;\n    const ledSuit = current.length ? suitOf(current[0].card) : null;\n    const trick = Math.min((view.trick_number ?? 0) + 1, 6);\n    const hasWinner = Number.isInteger(view.winner);\n\n    label('trick', text('agram_progress', {n: trick}), 16, 14, 20, '#dfebdf');\n    label('goal', text('agram_goal'), 16, 40, 18, '#f2d693');\n    if (finished) {\n      label('status', hasWinner ? text('board_wins', {name: name(view.winner)}) : text('board_finished'), 16, 72, 24);\n    } else if (state.replay) {\n      label('status', text('agram_replay'), 16, 72, 24);\n    } else if (active) {\n      label('status', text('board_turn'), 16, 72, 24);\n      const key = !ledSuit ? 'agram_lead' :\n        [...legal.keys()].some(value => suitOf(value) === ledSuit) ? 'agram_follow' : 'agram_void';\n      label('hint', text(key, {suit: glyphs[ledSuit]}), 16, 102, 18);\n    } else if (Number.isInteger(acting)) {\n      label('status', text('board_wait', {name: name(acting)}), 16, 72, 24);\n    }\n\n    const tableKey = showingPrevious ? (hasWinner ? 'agram_final' : 'agram_previous') :\n      ledSuit ? 'agram_led_suit' : 'agram_empty';\n    label('table', text(tableKey, {suit: glyphs[ledSuit]}), 24, 137, 16, '#dfebdf');\n    played.forEach((play, index) => {\n      const position = {x: 104 + index * 172, y: 188};\n      card('table_' + play.card, play.card, position, showingPrevious && play.player === previous.winner);\n      label('played_' + index, name(play.player), position.x - 50, 224, 16);\n    });\n    if (previous && !hasWinner) {\n      const winningCard = previous.cards.find(play => play.player === previous.winner).card;\n      label('previous_result', text('agram_result', {name: name(previous.winner), card: face(winningCard)}),\n        16, 260, 16, '#f2d693');\n    }\n\n    const hand = view.hand || [];\n    if (hand.length) label('hand', text('table_hand'), 16, 290, 18, '#dfebdf');\n    hand.forEach((value, index) => {\n      const position = {x: 69 + (index % 3) * 123, y: 339 + Math.floor(index / 3) * 72};\n      const playable = legal.has(value);\n      card('hand_' + value, value, position, playable, active && !playable);\n      if (playable) scene.targets.push({\n        id: 'play_' + value, board: 'table', position, color: '#00000000',\n        hit_area: {x: -54, y: -33, width: 108, height: 66},\n        aria_label: text('table_play', {card: face(value)})\n      });\n    });\n\n    const event = message.event;\n    const move = event?.type === 'tap' && event.id.startsWith('play_') ? legal.get(event.id.slice(5)) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n",
     "motion": {
       "move_ms": 260,
       "turn_pause_ms": 0
@@ -2483,7 +2499,7 @@
       "display_name": "Agram",
       "short_description": "Un juego de bazas para dos jugadores de Níger donde solo cuenta la última baza: deshazte de tus cartas débiles al principio y gana la sexta baza para llevarte la ronda.",
       "game_logic_rules": "Agram es una forma para dos jugadores del popular juego de bazas de Níger, que aquí se juega como una única ronda de seis bazas. Usa un mazo de 35 cartas: se retiran los reyes, las reinas, las jotas y los doses de un mazo estándar, y también el as de picas, llamado el Jefe. Las cartas restantes se ordenan, de mayor a menor, as, 10, 9, 8, 7, 6, 5, 4, 3 en cada palo; como el Jefe ya no está, el 10 es la carta de picas más alta. Preparación: el mazo se baraja y se reparten seis cartas a cada jugador, en dos grupos de tres; el asiento 0 abre la primera baza. Juego: quien abre juega cualquier carta; el otro jugador debe seguir el palo si puede, y si no puede, puede jugar cualquier carta, pero una carta que no sea del palo de salida nunca puede ganar la baza. No hay triunfo. La carta más alta del palo de salida gana la baza, y quien la gana abre la siguiente. Final: las primeras cinco bazas no cuentan para nada; quien gana la sexta y última baza gana la ronda y la partida. Contra el ordenador, este se deshace de sus cartas más bajas en las primeras bazas y guarda su fuerza para la última baza, en la que abre con su carta más alta y supera la carta de salida lo más barato posible.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla. Sigue el palo de salida si puedes. Quien gana la sexta baza gana la partida.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.": "Seis cartas para cada uno de un mazo de 35 cartas: sin reyes, reinas, jotas ni doses, y se retira el as de picas — el Jefe —, así que el 10 es la carta de picas más alta.",
@@ -2492,33 +2508,37 @@
         "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "Las primeras cinco bazas no cuentan para nada. Gana la sexta y última baza para ganar la partida."
       },
       "client_strings": {
+        "agram_empty": "Sin cartas en la mesa",
+        "agram_final": "Última baza",
+        "agram_follow": "Sigue el palo {suit}",
+        "agram_goal": "Gana la sexta baza",
+        "agram_lead": "Abre con cualquier carta",
+        "agram_led_suit": "Palo de salida {suit}",
+        "agram_previous": "Baza anterior",
+        "agram_progress": "Baza {n} de 6",
+        "agram_replay": "Repetición",
+        "agram_result": "{name} ganó con {card}",
+        "agram_void": "Sin {suit} en mano. Juega cualquier carta.",
+        "board_finished": "Partida terminada",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
         "server_it_is_not_your_turn": "no es tu turno",
         "server_send_a_card_like_ah": "envía una carta como AH",
         "server_that_card_is_not_in_your_hand": "esa carta no está en tu mano",
         "server_that_is_not_a_valid_card": "esa no es una carta válida",
         "server_the_game_is_over": "la partida ha terminado",
         "server_you_must_follow_suit": "debes seguir el palo",
-        "title": "Agram",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
-        "board_draw": "Empate",
-        "board_finished": "Partida terminada",
-        "table_player": "Jugador {n}",
-        "table_play": "Jugar {card}",
         "table_hand": "Tu mano",
-        "table_trump": "Triunfo {suit}",
-        "table_trick": "Baza {n}",
-        "table_bid": "Pujar {n}",
-        "table_accept": "Aceptar triunfo",
-        "table_pass": "Pasar"
+        "table_play": "Jugar {card}",
+        "table_player": "Jugador {n}"
       }
     },
     "fr": {
       "display_name": "Agram",
       "short_description": "Un jeu de plis pour deux joueurs venu du Niger où seul le dernier pli compte : débarrassez-vous de vos cartes faibles au début et remportez le sixième pli pour gagner la manche.",
       "game_logic_rules": "Agram est une forme pour deux joueurs du populaire jeu de plis du Niger, jouée ici comme une seule manche de six plis. On utilise un jeu de 35 cartes : on retire les rois, les dames, les valets et les deux d'un jeu standard, ainsi que l'as de pique, appelé le Chef. Les cartes restantes se classent, de la plus forte à la plus faible : as, 10, 9, 8, 7, 6, 5, 4, 3 dans chaque couleur ; le Chef étant absent, le 10 est la plus forte carte de pique. Mise en place : le jeu est mélangé et six cartes sont distribuées à chaque joueur, en deux paquets de trois ; le siège 0 entame le premier pli. Jeu : le joueur qui entame joue n'importe quelle carte ; l'autre joueur doit fournir la couleur s'il le peut, et sinon il peut jouer n'importe quelle carte, mais une carte qui n'est pas de la couleur entamée ne peut jamais remporter le pli. Il n'y a pas d'atout. La carte la plus forte de la couleur entamée remporte le pli, et le gagnant entame le pli suivant. Fin : les cinq premiers plis ne comptent pour rien ; celui qui remporte le sixième et dernier pli gagne la manche et la partie. Contre l'ordinateur, il se débarrasse de ses cartes les plus faibles dans les premiers plis et garde sa force pour le dernier pli, où il entame avec sa carte la plus forte et bat la carte entamée au moindre coût.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
+      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Suivez la couleur demandée si vous le pouvez. Le sixième pli décide de la partie.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.": "Six cartes chacun, tirées d'un jeu de 35 cartes : pas de rois, de dames, de valets ni de deux, et l'as de pique — le Chef — est retiré, donc le 10 est la plus forte carte de pique.",
@@ -2527,33 +2547,37 @@
         "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "Les cinq premiers plis ne comptent pour rien. Remportez le sixième et dernier pli pour gagner la partie."
       },
       "client_strings": {
+        "agram_empty": "Aucune carte jouée",
+        "agram_final": "Dernier pli",
+        "agram_follow": "Fournissez à la couleur {suit}",
+        "agram_goal": "Remportez le sixième pli",
+        "agram_lead": "Entamez avec la carte de votre choix",
+        "agram_led_suit": "Couleur demandée {suit}",
+        "agram_previous": "Pli précédent",
+        "agram_progress": "Pli {n} sur 6",
+        "agram_replay": "Relecture",
+        "agram_result": "{name} a remporté le pli avec {card}",
+        "agram_void": "Pas de {suit} en main. Jouez librement.",
+        "board_finished": "Partie terminée",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_send_a_card_like_ah": "envoyez une carte comme AH",
         "server_that_card_is_not_in_your_hand": "cette carte n'est pas dans votre main",
         "server_that_is_not_a_valid_card": "ce n'est pas une carte valide",
         "server_the_game_is_over": "la partie est terminée",
         "server_you_must_follow_suit": "vous devez fournir la couleur demandée",
-        "title": "Agram",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
-        "board_finished": "Partie terminée",
-        "table_player": "Joueur {n}",
-        "table_play": "Jouer {card}",
         "table_hand": "Votre main",
-        "table_trump": "Atout {suit}",
-        "table_trick": "Pli {n}",
-        "table_bid": "Enchère {n}",
-        "table_accept": "Accepter l’atout",
-        "table_pass": "Passer"
+        "table_play": "Jouer {card}",
+        "table_player": "Joueur {n}"
       }
     },
     "de": {
       "display_name": "Agram",
       "short_description": "Ein Stichspiel für zwei Spieler aus Niger, bei dem nur der letzte Stich zählt: Werde deine schwachen Karten früh los und gewinne den sechsten Stich, um die Runde zu holen.",
       "game_logic_rules": "Agram ist eine Form des beliebten Stichspiels aus Niger für zwei Spieler, die hier als eine einzige Runde mit sechs Stichen gespielt wird. Es wird ein Blatt mit 35 Karten verwendet: Könige, Damen, Buben und Zweien werden aus einem Standardblatt entfernt, ebenso das Pik-Ass, der sogenannte Häuptling. Die übrigen Karten rangieren von hoch nach niedrig: Ass, 10, 9, 8, 7, 6, 5, 4, 3 in jeder Farbe; da der Häuptling fehlt, ist die 10 die höchste Pik-Karte. Vorbereitung: Das Blatt wird gemischt, und jeder Spieler erhält sechs Karten in zwei Paketen zu drei; Sitz 0 spielt zum ersten Stich an. Spiel: Wer anspielt, spielt eine beliebige Karte; der andere Spieler muss die Farbe bedienen, wenn er kann, und wenn er nicht kann, darf er eine beliebige Karte spielen, aber eine Karte einer anderen Farbe kann den Stich nie gewinnen. Es gibt keinen Trumpf. Die höchste Karte der angespielten Farbe gewinnt den Stich, und der Gewinner spielt zum nächsten Stich an. Ende: Die ersten fünf Stiche zählen nichts; wer den sechsten und letzten Stich gewinnt, gewinnt die Runde und das Spiel. Gegen den Computer wirft dieser in den frühen Stichen seine niedrigsten Karten ab und spart seine Stärke für den letzten Stich, wo er mit seiner höchsten Karte anspielt und die angespielte Karte so billig wie möglich schlägt.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Bediene die angespielte Farbe, wenn du kannst. Der sechste Stich entscheidet die Partie.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.": "Jeder erhält sechs Karten aus einem Blatt mit 35 Karten: keine Könige, Damen, Buben und Zweien, und das Pik-Ass — der Häuptling — wird entfernt, also ist die 10 die höchste Pik-Karte.",
@@ -2562,33 +2586,37 @@
         "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "Die ersten fünf Stiche zählen nichts. Gewinne den sechsten und letzten Stich, um das Spiel zu gewinnen."
       },
       "client_strings": {
+        "agram_empty": "Noch keine Karte gespielt",
+        "agram_final": "Letzter Stich",
+        "agram_follow": "Bediene mit {suit}",
+        "agram_goal": "Gewinne den sechsten Stich",
+        "agram_lead": "Spiele eine beliebige Karte aus",
+        "agram_led_suit": "Angespielte Farbe {suit}",
+        "agram_previous": "Voriger Stich",
+        "agram_progress": "Stich {n} von 6",
+        "agram_replay": "Wiedergabe",
+        "agram_result": "{name} gewann mit {card}",
+        "agram_void": "Kein {suit} auf der Hand. Spiele frei.",
+        "board_finished": "Spiel beendet",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
         "server_it_is_not_your_turn": "du bist nicht dran",
         "server_send_a_card_like_ah": "sende eine Karte wie AH",
         "server_that_card_is_not_in_your_hand": "diese Karte ist nicht auf deiner Hand",
         "server_that_is_not_a_valid_card": "das ist keine gültige Karte",
         "server_the_game_is_over": "das Spiel ist vorbei",
         "server_you_must_follow_suit": "du musst die Farbe bedienen",
-        "title": "Agram",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
-        "board_finished": "Spiel beendet",
-        "table_player": "Spieler {n}",
-        "table_play": "{card} spielen",
         "table_hand": "Deine Hand",
-        "table_trump": "Trumpf {suit}",
-        "table_trick": "Stich {n}",
-        "table_bid": "{n} bieten",
-        "table_accept": "Trumpf annehmen",
-        "table_pass": "Passen"
+        "table_play": "{card} spielen",
+        "table_player": "Spieler {n}"
       }
     },
     "pt": {
       "display_name": "Agram",
       "short_description": "Um jogo de vazas para dois jogadores do Níger em que só a última vaza conta: livre-se das cartas fracas no início e ganhe a sexta vaza para levar a rodada.",
       "game_logic_rules": "Agram é uma forma para dois jogadores do popular jogo de vazas do Níger, jogado aqui como uma única rodada de seis vazas. Usa um baralho de 35 cartas: os reis, as damas, os valetes e os dois são retirados de um baralho padrão, e também o ás de espadas, chamado o Chefe. As cartas restantes classificam-se, da maior para a menor, ás, 10, 9, 8, 7, 6, 5, 4, 3 em cada naipe; como o Chefe se foi, o 10 é a carta de espadas mais alta. Preparação: o baralho é embaralhado e seis cartas são dadas a cada jogador, em dois grupos de três; o assento 0 sai para a primeira vaza. Jogo: quem sai joga qualquer carta; o outro jogador deve seguir o naipe se puder, e se não puder, pode jogar qualquer carta, mas uma carta que não seja do naipe de saída nunca pode ganhar a vaza. Não há trunfo. A carta mais alta do naipe de saída ganha a vaza, e o vencedor sai para a próxima. Fim: as primeiras cinco vazas não contam para nada; quem ganha a sexta e última vaza ganha a rodada e a partida. Contra o computador, ele se livra das suas cartas mais baixas nas primeiras vazas e guarda a sua força para a última vaza, em que sai com a sua carta mais alta e vence a carta de saída o mais barato possível.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la. Siga o naipe de saída se puder. Quem ganha a sexta vaza vence a partida.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.": "Seis cartas para cada um de um baralho de 35 cartas: sem reis, damas, valetes nem dois, e o ás de espadas — o Chefe — é removido, então o 10 é a carta de espadas mais alta.",
@@ -2597,33 +2625,37 @@
         "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "As primeiras cinco vazas não contam para nada. Ganhe a sexta e última vaza para vencer o jogo."
       },
       "client_strings": {
+        "agram_empty": "Nenhuma carta na mesa",
+        "agram_final": "Última vaza",
+        "agram_follow": "Siga o naipe {suit}",
+        "agram_goal": "Ganhe a sexta vaza",
+        "agram_lead": "Abra com qualquer carta",
+        "agram_led_suit": "Naipe de saída {suit}",
+        "agram_previous": "Vaza anterior",
+        "agram_progress": "Vaza {n} de 6",
+        "agram_replay": "Repetição",
+        "agram_result": "{name} ganhou com {card}",
+        "agram_void": "Sem {suit} na mão. Jogue qualquer carta.",
+        "board_finished": "Fim da partida",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_send_a_card_like_ah": "envie uma carta como AH",
         "server_that_card_is_not_in_your_hand": "essa carta não está na sua mão",
         "server_that_is_not_a_valid_card": "essa não é uma carta válida",
         "server_the_game_is_over": "a partida terminou",
         "server_you_must_follow_suit": "você deve seguir o naipe",
-        "title": "Agram",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
-        "board_draw": "Empate",
-        "board_finished": "Fim da partida",
-        "table_player": "Jogador {n}",
-        "table_play": "Jogar {card}",
         "table_hand": "Sua mão",
-        "table_trump": "Trunfo {suit}",
-        "table_trick": "Vaza {n}",
-        "table_bid": "Licitar {n}",
-        "table_accept": "Aceitar trunfo",
-        "table_pass": "Passar"
+        "table_play": "Jogar {card}",
+        "table_player": "Jogador {n}"
       }
     },
     "zh": {
       "display_name": "Agram",
       "short_description": "一款来自尼日尔的双人吃墩游戏，只有最后一墩才算数：先甩掉弱牌，赢下第六墩即可赢得本轮。",
       "game_logic_rules": "Agram 是尼日尔流行的吃墩游戏的双人形式，这里作为一轮共六墩来玩。它使用一副 35 张的牌：从标准牌中移除所有 K、Q、J 和 2，还移除黑桃 A，即所谓的“酋长”。其余牌的大小顺序从高到低为：每个花色的 A、10、9、8、7、6、5、4、3；由于酋长不在，10 是最大的黑桃。准备：洗牌后，每位玩家分两批、每批三张共发六张牌；0 号座位领出第一墩。出牌：领出者可任意出一张牌；另一位玩家有该花色就必须跟花色，没有时可任意出牌，但非领出花色的牌永远赢不了这一墩。没有主牌。领出花色中最大的牌赢得这一墩，赢家领出下一墩。结束：前五墩完全不算数；赢下第六墩、也是最后一墩的人赢得本轮和整场比赛。对阵电脑时，它会在前几墩甩掉最小的牌，把实力留到最后一墩：领出时出最大的牌，跟牌时以最便宜的方式压过领出的牌。",
-      "game_ui_rules": "点击高亮的手牌出牌。",
+      "game_ui_rules": "点按高亮的牌出牌。有领牌花色时必须跟牌。赢下第六墩即获胜。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.": "每人从一副 35 张的牌中发 6 张：没有 K、Q、J 和 2，黑桃 A——“酋长”——也被移除，因此 10 是最大的黑桃。",
@@ -2632,33 +2664,37 @@
         "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "前五墩完全不算数。赢下第六墩、也是最后一墩，即可赢得比赛。"
       },
       "client_strings": {
+        "agram_empty": "尚未出牌",
+        "agram_final": "最后一墩",
+        "agram_follow": "跟出 {suit} 花色",
+        "agram_goal": "赢下第六墩",
+        "agram_lead": "打出任意一张牌领牌",
+        "agram_led_suit": "领牌花色 {suit}",
+        "agram_previous": "上一墩",
+        "agram_progress": "第 {n} 墩，共 6 墩",
+        "agram_replay": "回放",
+        "agram_result": "{name} 用 {card} 赢下上一墩",
+        "agram_void": "手中没有 {suit}，可出任意牌。",
+        "board_finished": "游戏结束",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
         "server_it_is_not_your_turn": "还没轮到你",
         "server_send_a_card_like_ah": "请发送一张牌，例如 AH",
         "server_that_card_is_not_in_your_hand": "这张牌不在你的手里",
         "server_that_is_not_a_valid_card": "这不是一张有效的牌",
         "server_the_game_is_over": "对局已经结束",
         "server_you_must_follow_suit": "你必须跟花色",
-        "title": "Agram",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
-        "board_draw": "平局",
-        "board_finished": "游戏结束",
-        "table_player": "玩家 {n}",
-        "table_play": "打出 {card}",
         "table_hand": "你的手牌",
-        "table_trump": "主牌 {suit}",
-        "table_trick": "第 {n} 墩",
-        "table_bid": "叫牌 {n}",
-        "table_accept": "接受主牌",
-        "table_pass": "跳过"
+        "table_play": "打出 {card}",
+        "table_player": "玩家 {n}"
       }
     },
     "hi": {
       "display_name": "Agram",
       "short_description": "नाइजर का दो खिलाड़ियों वाला बाज़ी का खेल, जिसमें केवल अंतिम बाज़ी मायने रखती है: शुरुआत में अपने कमज़ोर पत्ते निकाल दें और छठी बाज़ी जीतकर राउंड अपने नाम करें।",
       "game_logic_rules": "Agram नाइजर के लोकप्रिय बाज़ी वाले खेल का दो खिलाड़ियों वाला रूप है, जिसे यहाँ छह बाज़ियों के एक ही राउंड के रूप में खेला जाता है। इसमें 35 पत्तों का समूह होता है: एक मानक समूह से बादशाह, बेगम, गुलाम और दुक्कियाँ हटा दी जाती हैं, और हुकुम का इक्का भी, जिसे सरदार कहा जाता है। बचे हुए पत्ते हर रंग में ऊँचे से नीचे इस क्रम में होते हैं: इक्का, 10, 9, 8, 7, 6, 5, 4, 3; चूँकि सरदार नहीं है, इसलिए 10 हुकुम का सबसे बड़ा पत्ता है। तैयारी: समूह को फेंटकर हर खिलाड़ी को तीन-तीन के दो समूहों में छह पत्ते दिए जाते हैं; सीट 0 पहली बाज़ी की शुरुआत करती है। खेल: शुरुआत करने वाला कोई भी पत्ता खेलता है; दूसरे खिलाड़ी को हो सके तो उसी रंग का पत्ता खेलना होगा, और यदि न हो सके तो वह कोई भी पत्ता खेल सकता है, लेकिन जो पत्ता खेले गए रंग का नहीं है वह बाज़ी कभी नहीं जीत सकता। कोई तुरुप नहीं है। खेले गए रंग का सबसे बड़ा पत्ता बाज़ी जीतता है, और विजेता अगली बाज़ी की शुरुआत करता है। अंत: पहली पाँच बाज़ियाँ किसी काम की नहीं हैं; जो छठी और अंतिम बाज़ी जीतता है वही राउंड और मैच जीतता है। कंप्यूटर के विरुद्ध, वह शुरुआती बाज़ियों में अपने सबसे छोटे पत्ते निकाल देता है और अपनी ताकत अंतिम बाज़ी के लिए बचाता है, जहाँ वह अपने सबसे बड़े पत्ते से शुरुआत करता है और खेले गए पत्ते को सबसे सस्ते में हराता है।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
+      "game_ui_rules": "खेलने के लिए हाइलाइट किया गया पत्ता टैप करें। वही सूट खेलें जिससे चाल शुरू हुई, अगर आपके पास है। छठी चाल जीतने वाला मैच जीतता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.": "35 पत्तों के समूह से हर खिलाड़ी को छह पत्ते: कोई बादशाह, बेगम, गुलाम और दुक्की नहीं, और हुकुम का इक्का — सरदार — हटा दिया जाता है, इसलिए 10 हुकुम का सबसे बड़ा पत्ता है।",
@@ -2667,33 +2703,37 @@
         "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "पहली पाँच बाज़ियाँ किसी काम की नहीं हैं। छठी और अंतिम बाज़ी जीतकर खेल जीतें।"
       },
       "client_strings": {
+        "agram_empty": "अभी कोई पत्ता नहीं खेला गया",
+        "agram_final": "आखिरी चाल",
+        "agram_follow": "{suit} सूट का पत्ता खेलें",
+        "agram_goal": "छठी चाल जीतें",
+        "agram_lead": "किसी भी पत्ते से चाल शुरू करें",
+        "agram_led_suit": "पहले पत्ते का सूट {suit}",
+        "agram_previous": "पिछली चाल",
+        "agram_progress": "6 में से चाल {n}",
+        "agram_replay": "फिर से देखें",
+        "agram_result": "{name} ने {card} से चाल जीती",
+        "agram_void": "हाथ में {suit} नहीं। कोई भी पत्ता खेलें।",
+        "board_finished": "खेल समाप्त",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
         "server_send_a_card_like_ah": "AH जैसा कोई पत्ता भेजें",
         "server_that_card_is_not_in_your_hand": "यह पत्ता आपके हाथ में नहीं है",
         "server_that_is_not_a_valid_card": "यह कोई मान्य पत्ता नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
         "server_you_must_follow_suit": "आपको उसी रंग का पत्ता खेलना होगा",
-        "title": "Agram",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
-        "board_finished": "खेल समाप्त",
-        "table_player": "खिलाड़ी {n}",
-        "table_play": "{card} खेलें",
         "table_hand": "आपके पत्ते",
-        "table_trump": "तुरुप {suit}",
-        "table_trick": "चाल {n}",
-        "table_bid": "{n} की बोली",
-        "table_accept": "तुरुप स्वीकारें",
-        "table_pass": "पास"
+        "table_play": "{card} खेलें",
+        "table_player": "खिलाड़ी {n}"
       }
     },
     "ar": {
       "display_name": "Agram",
       "short_description": "لعبة جولات لاعبين من النيجر لا تُحتسب فيها إلا الجولة الأخيرة: تخلّص من بطاقاتك الضعيفة مبكرًا واربح الجولة السادسة لتفوز بالدور.",
       "game_logic_rules": "أغرام هي صيغة لاعبين من لعبة الجولات الشهيرة في النيجر، وتُلعب هنا كدور واحد من ست جولات. تستخدم مجموعة من 35 بطاقة: تُزال الملوك والملكات والأولاد والاثنينات من مجموعة قياسية، وكذلك آس البستوني المسمى الزعيم. وترتيب البطاقات المتبقية من الأعلى إلى الأدنى هو: الآس، 10، 9، 8، 7، 6، 5، 4، 3 في كل نوع؛ وبما أن الزعيم غائب، فإن 10 هي أعلى بطاقة بستوني. الإعداد: تُخلط المجموعة وتوزَّع ست بطاقات على كل لاعب، على دفعتين من ثلاث؛ ويبدأ المقعد 0 الجولة الأولى. اللعب: يلعب القائد أي بطاقة؛ ويجب على اللاعب الآخر أن يتبع نفس النوع إن استطاع، وإن لم يستطع جاز له أن يلعب أي بطاقة، لكن البطاقة التي ليست من النوع الذي بدأت به الجولة لا يمكنها أبدًا أن تربح الجولة. لا يوجد ورق رابح. أعلى بطاقة من النوع الذي بدأت به الجولة تربحها، والفائز يبدأ الجولة التالية. النهاية: الجولات الخمس الأولى لا قيمة لها؛ ومن يربح الجولة السادسة والأخيرة يربح الدور والمباراة. ضد الحاسوب، يتخلص من أضعف بطاقاته في الجولات الأولى ويحتفظ بقوته للجولة الأخيرة، حيث يبدأ بأعلى بطاقة لديه ويهزم البطاقة القائدة بأرخص طريقة ممكنة.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها. اتبع نوع الورقة الأولى إن أمكن. يفوز بالمباراة من يكسب الأكلة السادسة.",
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
         "Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.": "ست بطاقات لكل لاعب من مجموعة من 35 بطاقة: بدون ملوك أو ملكات أو أولاد أو اثنينات، وتُزال آس البستوني — الزعيم —، لذا فإن 10 هي أعلى بطاقة بستوني.",
@@ -2702,26 +2742,30 @@
         "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "الجولات الخمس الأولى لا قيمة لها. اربح الجولة السادسة والأخيرة لتفوز باللعبة."
       },
       "client_strings": {
+        "agram_empty": "لم تُلعب أي ورقة",
+        "agram_final": "الأكلة الأخيرة",
+        "agram_follow": "العب من النوع {suit}",
+        "agram_goal": "فُز بالأكلة السادسة",
+        "agram_lead": "ابدأ بأي ورقة",
+        "agram_led_suit": "نوع الورقة الأولى {suit}",
+        "agram_previous": "الأكلة السابقة",
+        "agram_progress": "الأكلة {n} من 6",
+        "agram_replay": "إعادة العرض",
+        "agram_result": "فاز {name} بالورقة {card}",
+        "agram_void": "لا توجد {suit} في يدك. العب أي ورقة.",
+        "board_finished": "انتهت اللعبة",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
         "server_it_is_not_your_turn": "ليس دورك",
         "server_send_a_card_like_ah": "أرسل بطاقة مثل AH",
         "server_that_card_is_not_in_your_hand": "هذه البطاقة ليست في يدك",
         "server_that_is_not_a_valid_card": "هذه ليست بطاقة صالحة",
         "server_the_game_is_over": "انتهت اللعبة",
         "server_you_must_follow_suit": "يجب أن تتبع نفس النوع",
-        "title": "Agram",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
-        "board_finished": "انتهت اللعبة",
-        "table_player": "اللاعب {n}",
-        "table_play": "العب {card}",
         "table_hand": "أوراقك",
-        "table_trump": "الحكم {suit}",
-        "table_trick": "الأكلة {n}",
-        "table_bid": "زايد بـ {n}",
-        "table_accept": "اقبل الحكم",
-        "table_pass": "مرّر"
+        "table_play": "العب {card}",
+        "table_player": "اللاعب {n}"
       }
     }
   },
