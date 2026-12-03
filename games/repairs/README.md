@@ -3390,3 +3390,25 @@ the cutoff and no-swap rules.
 [chopsticks-v1]: https://buildplay.fun/games/63c89732-624a-40e8-a716-de4e091c21cf/versions/1
 [chopsticks-base]: https://github.com/yoav-zibin/course/blob/64a3064e142b4cbd4ba6e9a82677de41583bf346/games/declarative/chopsticks.json
 [chopsticks-rules]: https://earlyfamilymath.org/activities/chopsticks-hand-game/
+
+### Minichess v2
+
+Export the [pinned v1 game][minichess-v1] to `server.js` and `ui.js`.
+Save its remaining declarative UI as `presentation.json`, the seven authored
+locales as `translations.json`, English rules as `rules.txt`, and the original
+approved examples and schemas from the authored package as `unit_tests.json`.
+Use sorted two-space UTF-8 JSON and one final newline per file. Apply
+[minichess-v1.patch](minichess-v1.patch) with `patch -p1`. The maintained files
+are [the authored package](../declarative/minichess.json) and
+[the reducer source](../declarative/minichess_ui.js).
+
+The Gardner opening places like pieces on the same files. Pawns advance one
+square and the variant omits castling and en passant. The board centers the
+tap zones, marks legal sources and destinations, identifies check and recent
+moves, and explains each rules-generated ending. BuildPlay treats its threefold
+repetition and fifty-move draws as automatic.
+[Gardner study][minichess-study] · [FIDE laws][minichess-fide]
+
+[minichess-v1]: https://buildplay.fun/games/0566c500-7ac6-46ac-8d94-d4e80e19f3e7/versions/1
+[minichess-study]: https://arxiv.org/abs/1307.7118
+[minichess-fide]: https://handbook.fide.com/chapter/e012023
