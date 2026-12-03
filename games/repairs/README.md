@@ -3,6 +3,15 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Duell v3
+
+Export the reducer from [pinned v2][duell-v2] as `ui.js` and apply
+[duell-v2.patch](duell-v2.patch) with `patch -p1`. The board's visible
+dice and previews explicitly declare that they are artwork, so they do
+not intercept the origin, landing, or bend targets beneath them.
+
+[duell-v2]: https://buildplay.fun/games/fcc286f2-55a0-411f-86bc-91f4363673a3/versions/2
+
 ### Duell v2
 
 Export [pinned v1][duell-v1] as `server.js`, `ui.js`, `presentation.json`,

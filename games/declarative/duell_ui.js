@@ -104,8 +104,10 @@ const gameUI = {
     const scene = {labels: [], pieces: [], targets: [], paths: [], controls: []};
     const label = (id, value, x, y, font_size, color = '#fbf5e9') =>
       scene.labels.push({id, text: value, x, y, font_size, color});
+    // Artwork shares cells with the buttons below. Disable the renderer's
+    // legacy default tap action so only the announced target handles input.
     const piece = (id, type, square, extra = {}) =>
-      scene.pieces.push({id, type, ...waypoint(square), ...extra});
+      scene.pieces.push({id, type, ...waypoint(square), actions: [], ...extra});
     const path = (id, move, color, width) =>
       scene.paths.push({id, points: route(move).map(center), color, width});
     const target = (id, square, aria_label) => {
@@ -162,7 +164,7 @@ const gameUI = {
       piece('die_' + die.sq, (die.king ? 'key_' : 'die_') + die.seat, die.sq,
         {die_value: die.top, aria_label: aria, selected: die.sq === from});
       if (die.king) scene.pieces.push({id: 'crown_' + die.sq, type: 'crown', board: 'main',
-        parent: 'die_' + die.sq, position: {x: 15, y: -15}, text: '♛', z: 1});
+        parent: 'die_' + die.sq, position: {x: 15, y: -15}, actions: [], text: '♛', z: 1});
     }
     if (to === null) {
       for (const [square, options] of routes) {
