@@ -1447,3 +1447,22 @@ each winning crew. BuildPlay keeps its short and long lines for two to four
 crews, the shelter-assisted finishes and shared victories.
 [Published v3](https://buildplay.fun/games/7ce0ab88-dd8c-42bc-992d-6859e1efebd0/versions/3)
 · [Zoch’s Spinderella rules](https://cdn.simba-dickie-group.de/downloads/601105077/601105077_Spinderella_Regel-online_DE-EN-FR-IT.pdf)
+
+For Thirty-one v9 (`0b35477f-4419-409d-b20e-328ecd839b02`), export the v8
+authoring package. Write its server code, UI code and UI instructions to
+`server.js`, `ui.js` and `ui_instructions.txt`. Serialize the boards, piece
+types, strings, viewport, approved examples and schemas (`unit_tests.json`),
+and seven authored translations as sorted two-space UTF-8 JSON. End each
+file with a newline, apply `thirty-one-v8.patch` with `patch -p1` and restore
+the fields to the package.
+
+The compact table identifies the active player, labels legal draw sources,
+marks the drawn card, distinguishes the best possible four-card score from
+the three-card hand score, and reveals both scores at showdown. New deals
+use the platform's seeded randomness and report a winner for an opening
+blitz. BuildPlay plays one two-player Scat round with 30.5 for three of a
+kind, a stand option after a knock, a showdown on stock exhaustion and a
+draw on equal scores.
+[Published v8](https://buildplay.fun/games/0b35477f-4419-409d-b20e-328ecd839b02/versions/8)
+· [Pagat's draw-and-discard Scat rules](https://www.pagat.com/draw/scat.html)
+· [Bicycle's widow variant](https://bicyclecards.com/how-to-play/thirty-one/)
