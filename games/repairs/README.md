@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Phutball v2
+
+Export [pinned v1][phutball-v1] as `server.js`, `ui.js`, `presentation.json`
+without `ui_code`, `ui_instructions.txt`, and `translations.json` without
+English. Write sorted two-space UTF-8 JSON and end each file with a newline.
+Apply [phutball-v1.patch](phutball-v1.patch) with `patch -p1`. Rebuild the
+[authored package](../declarative/phutball.json) with
+`python3 tools/build_phutball.py`.
+
+The 19×15 pitch uses shared men and chained jumps. BuildPlay ends the match
+after one goal or draws at the 400-action limit. The board shows whose turn it
+is, offers kick aiming when a jump is legal, and shows the consequence of
+ending a kick on a goal line. The computer takes a winning jump available
+during a chain. [Phutball Endgames are Hard][phutball-endgames] ·
+[Phutball Draws][phutball-draws]
+
+[phutball-v1]: https://buildplay.fun/games/d46dc80f-cb6a-4026-8d44-779eb6de5e87/versions/1
+[phutball-endgames]: https://library.slmath.org/books/Book42/files/dephut.pdf
+[phutball-draws]: https://www.math.ucla.edu/~sucharit/phutball.pdf
+
 ### Tabula v2
 
 Export [pinned v1][tabula-v1] as `server.js`, `ui.js`, `presentation.json`
