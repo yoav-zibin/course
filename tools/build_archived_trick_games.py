@@ -74,7 +74,7 @@ INSTRUCTIONS = (
 
 
 def rebuild(kind, package, source):
-    if kind in {"agram", "bid_euchre", "black_maria", "brandeln", "forty_five", "fox_in_the_forest", "german_whist", "julepe", "kille_varmland", "mouche", "oh_hell", "poch", "polignac", "preference", "rook", "ruff_and_honours", "tarneeb", "tute"}:
+    if kind in {"agram", "bid_euchre", "bierkopf", "black_maria", "brandeln", "forty_five", "fox_in_the_forest", "german_whist", "julepe", "kille_varmland", "mouche", "oh_hell", "poch", "polignac", "preference", "rook", "ruff_and_honours", "tarneeb", "tute"}:
         if kind == "black_maria":
             package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
         ui = package["declarative_ui"]
@@ -90,9 +90,6 @@ def rebuild(kind, package, source):
     if kind == "bisca":
         suits = "CDHS"
         deck = [(suit, rank) for suit in range(4) for rank in ("2", "3", "4", "5", "6", "Q", "J", "K", "7", "A")]
-    elif kind == "bierkopf":
-        suits = "ALHB"
-        deck = [(suit, rank) for suit in range(4) for rank in ("A", "10", "K", "O", "U", "9")]
     elif kind == "kille_varmland":
         suits = "X"
         deck = [(0, str(card//2+1)) for card in range(42)]

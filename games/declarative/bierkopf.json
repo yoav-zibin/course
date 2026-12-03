@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "This is the published Rackoon 24-card Bierkopf game for exactly four players. Opposite seats are permanent partners. Each hand has six tricks; the first partnership to at least21 match points wins. There is no hand limit. The digital dealer is initially drawn, then rotates clockwise. Six cards are dealt to each player in two packets of three; the player left of dealer leads.\n\nEach suit has Ace, Ten, King, Ober, Unter, Nine, worth11,10,4,3,2,0 card points. Trumps, strongest first: Acorn/Leaf/Heart/Bell Obers, then those four Unters, then Heart Ace, Ten, King, Nine. Other suits rank Ace, Ten, King, Nine. An Ober or Unter belongs to trumps, not its printed suit.\n\nPlay clockwise and follow the led plain suit or trumps if held. If void, choose any card. You never have to trump or beat a card. The highest trump wins; without trumps, the highest card in the led suit wins. The trick winner leads next. Played cards and the most recently completed trick remain visible; all other hands stay private.\n\nAfter all six tricks,61+ card points wins1 match point,90+ wins2 for Schneider, and all six tricks wins4 for Schwarz. A zero-point trick still prevents Schwarz. A60–60 draw carries1 point to the next won hand. This edition resolves the publisher’s overlapping90-point rows in favour of Schneider. No auction, solos or called partner apply.\n\nEither team may call Kontra during the first trick, doubling its value. Only the opposite team may reply Re during the second trick before playing its own second card, quadrupling the value. No further doubling. Serial call/pass windows before cards preserve these opportunities. Passing does not waive a later timely call. Current draw credits are multiplied; credits already carried from earlier hands are added after multiplying the next winner’s hand value. The source leaves that interaction unspecified; this convention is explicit.\n\nThis implements Rackoon’s21-point preset, including all legal card plays and Kontra/Re decisions. The final winning partnership shares any pot among its active human members; if both winners are computers, the pot is returned equally to active humans. Source: rackoon.de/app.php?site=app_bierkopf. Allucan and regional91-point Schneider/three-point Schwarz rules describe different editions.",
-  "ui_instructions": "Original oak-and-linen card table with team scorecards, public trick history, every hand card, suggested legal play and explicit call/pass buttons. Actions are at least44px.",
+  "ui_instructions": "On your turn, tap a highlighted card. When a call is offered, choose Kontra, Re or Pass. The scoreboards show your partnerships and points toward 21. The table marks the last trick winner and credits from drawn deals.",
   "unit_tests": {
     "cases": [
       {
@@ -3880,7 +3880,7 @@
       "display_name": "بيركوبف",
       "short_description": "بيركوبف كاملة لأربعة: شريكان ثابتان وست لمات وكونترا وري وهدف21 المنشور.",
       "game_logic_rules": "هذه نسخة راكون المنشورة من بيركوبف ذات24 ورقة لأربعة لاعبين بالضبط. المتقابلان شريكان ثابتان. لكل يد ست لمات، وأول فريق يبلغ21 نقطة مباراة على الأقل يفوز، بلا حد لعدد الأيدي. يختار الموزع الأول بالقرعة ثم يدور التوزيع مع عقارب الساعة. يأخذ كل لاعب دفعتين من ثلاث أوراق، ويبدأ من يسار الموزع.\n\nلكل نوع آس وعشرة وملك وأوبر وأونتر وتسعة، بقيم11 و10 و4 و3 و2 و0. الحكم تنازلياً: أوبر البلوط/الأوراق/القلوب/الأجراس، ثم الأونتر الأربعة بنفس الترتيب، ثم آس القلوب وعشرتها وملكها وتسعتها. الأنواع العادية: آس ثم عشرة ثم ملك ثم تسعة. الأوبر والأونتر حكم وليس من نوعهما المطبوع.\n\nاللعب مع عقارب الساعة. يجب اتباع النوع المفتتح أو الحكم إن وجد في اليد؛ وإلا فأي ورقة مسموحة دون إلزام بالحكم أو التغلب. أكبر حكم يفوز، وإلا أكبر ورقة من النوع المفتتح. الفائز يبدأ اللمة التالية. تظهر الأوراق الملعوبة وآخر لمة مكتملة، وتبقى الأيدي الأخرى خاصة.\n\nبعد ست لمات،61 نقطة أوراق فأكثر تعطي نقطة مباراة، و90 فأكثر تعطي نقطتي شنايدر، وجمع اللمات الست يعطي أربع نقاط شفارتس. حتى لمة خصم بلا نقاط تمنع شفارتس. التعادل60–60 يرحل نقطة لليد التالية الفائزة. تعالج هذه النسخة تداخل صفي90 في المصدر بأولوية شنايدر. لا مزاد ولا لعب منفرد ولا شريك منادى.\n\nيمكن لأي فريق إعلان كونترا خلال اللمة الأولى لمضاعفة القيمة. وحده الفريق المقابل يرد بري خلال اللمة الثانية قبل لعب ورقته الثانية، فتصبح أربعة أضعاف، دون مضاعفات أخرى. فرص إعلان/تمرير متتابعة قبل الأوراق تحفظ هذه الحقوق؛ التمرير لا يلغي فرصة لاحقة ما زالت ضمن المهلة. رصيد التعادل الحالي يضرب بالمعامل، أما الرصيد السابق فيضاف بعد ضرب قيمة اليد الفائزة التالية. المصدر لا يحدد هذا التفاعل، لذا تصرح النسخة بهذا الاتفاق.\n\nهدف21 المنشور وجميع اختيارات الأوراق وكونترا وري القانونية. يتقاسم البشر النشطون من الفريق الفائز الرصيد؛ وإن كان الفائزان حاسوبيين يعاد للبشر النشطين. المصدر: rackoon.de/app.php?site=app_bierkopf. ألوكَن ونسخ شنايدر91 وشفارتس3 نسخ مختلفة.",
-      "game_ui_rules": "طاولة أصلية من خشب وكتان، نتائج الفريقين وتاريخ اللمات وكل أوراق اليد واقتراح قانوني وأزرار إعلان وتمرير. عناصر44بكسل على الأقل وتمرير داخلي للهاتف واللوحي.",
+      "game_ui_rules": "عندما يحين دورك، اضغط على ورقة مميزة. عند إتاحة الإعلان، اختر كونترا أو ري أو مرّر. تعرض اللوحتان الفريقين والتقدم نحو 21 نقطة. تُظهر الطاولة الفائز باللمة الأخيرة والرصيد المرحّل من التعادلات.",
       "tutorial_strings": {
         "After all six tricks,61+ card points wins1 match point,90+ wins2 for Schneider, and all six tricks wins4 for Schwarz. A zero-point trick still prevents Schwarz. A60–60 draw carries1 point to the next won hand. This edition resolves the publisher’s overlapping90-point rows in favour of Schneider. No auction, solos or called partner apply.": "بعد ست لمات،61 نقطة أوراق فأكثر تعطي نقطة مباراة، و90 فأكثر تعطي نقطتي شنايدر، وجمع اللمات الست يعطي أربع نقاط شفارتس. حتى لمة خصم بلا نقاط تمنع شفارتس. التعادل60–60 يرحل نقطة لليد التالية الفائزة. تعالج هذه النسخة تداخل صفي90 في المصدر بأولوية شنايدر. لا مزاد ولا لعب منفرد ولا شريك منادى.",
         "Each suit has Ace, Ten, King, Ober, Unter, Nine, worth11,10,4,3,2,0 card points. Trumps, strongest first: Acorn/Leaf/Heart/Bell Obers, then those four Unters, then Heart Ace, Ten, King, Nine. Other suits rank Ace, Ten, King, Nine. An Ober or Unter belongs to trumps, not its printed suit.": "لكل نوع آس وعشرة وملك وأوبر وأونتر وتسعة، بقيم11 و10 و4 و3 و2 و0. الحكم تنازلياً: أوبر البلوط/الأوراق/القلوب/الأجراس، ثم الأونتر الأربعة بنفس الترتيب، ثم آس القلوب وعشرتها وملكها وتسعتها. الأنواع العادية: آس ثم عشرة ثم ملك ثم تسعة. الأوبر والأونتر حكم وليس من نوعهما المطبوع.",
@@ -3926,7 +3926,7 @@
         "private": "أوراق الآخرين خاصة.",
         "re": "رد بري ×4",
         "replay": "الإعادة {index} / {total}",
-        "result_draw": "تعادل 60–60. ينتقل الرصيد لليد التالية الفائزة.",
+        "result_draw": "تعادل 60–60 · يُرحّل الرصيد",
         "result_plain": "فوز عادي",
         "result_schneider": "شنايدر · 90 نقطة أوراق فأكثر",
         "result_schwarz": "شفارتس · اللمات الست كلها",
@@ -3972,14 +3972,23 @@
         "table_cards_before": "الأوراق السابقة",
         "table_cards_after": "أوراق أخرى",
         "table_swap": "بدّل {card}",
-        "table_team_wins": "فاز {names}"
+        "table_team_wins": "فاز {names}",
+        "team_score": "الفريق {team} · {score}/21",
+        "trump_card": "{card} (حكم)",
+        "played_card": "لعب {name} ورقة {card}",
+        "last_winner": "فاز {name} باللمة الأخيرة · {points} نقاط",
+        "trump_guide": "الحكم: أوبِر وأونتِر والقلوب",
+        "kontra_hint": "ضاعف قيمة التوزيعة بكونترا أو مرّر.",
+        "re_hint": "ردّ بري لتصبح القيمة أربعة أضعاف أو مرّر.",
+        "follow": "العب ورقة مميزة من {suit}.",
+        "tap_card": "العب أي ورقة مميزة."
       }
     },
     "de": {
       "display_name": "Bierkopf",
       "short_description": "Vollständiger Bierkopf zu viert: feste Teams, sechs Stiche, Kontra/Re und veröffentlichte21 Punkte.",
       "game_logic_rules": "Die veröffentlichte Rackoon-Fassung mit24 Karten für genau vier Personen. Gegenüberliegende Plätze sind feste Partner. Jedes Blatt hat sechs Stiche; das erste Team mit mindestens21 Spielpunkten gewinnt. Keine Blattgrenze. Erster Geber ausgelost, danach im Uhrzeigersinn. Jeder erhält zweimal drei Karten; links vom Geber wird ausgespielt.\n\nJede Farbe enthält Ass, Zehn, König, Ober, Unter, Neun mit11,10,4,3,2,0 Augen. Trumpfreihenfolge: Eichel-, Gras-, Herz-, Schellen-Ober, dann die vier Unter genauso, dann Herz Ass, Zehn, König, Neun. Andere Farben: Ass, Zehn, König, Neun. Ober und Unter gehören zu Trumpf, nicht zur aufgedruckten Farbe.\n\nIm Uhrzeigersinn spielen und die angespielte Farbe beziehungsweise Trumpf bedienen, wenn vorhanden. Wer frei ist, darf jede Karte spielen. Kein Stechzwang oder Überstechzwang. Höchster Trumpf gewinnt, sonst höchste Karte der angespielten Farbe. Gewinner spielt aus. Gespielte Karten und letzter Stich bleiben sichtbar; fremde Hände bleiben geheim.\n\nNach sechs Stichen: ab61 Augen1 Spielpunkt, ab90 Schneider2, alle sechs Stiche Schwarz4. Auch ein Null-Augen-Stich verhindert Schwarz. Bei60–60 wandert1 Punkt ins nächste gewonnene Blatt. Die überlappenden90-Augen-Zeilen der Quelle werden ausdrücklich zugunsten Schneider aufgelöst. Keine Reizung, Soli oder gerufenen Partner.\n\nEin Team darf im ersten Stich Kontra geben und verdoppeln. Nur das Gegenteam darf im zweiten Stich Re geben, solange seine eigene zweite Karte noch nicht gespielt ist; dann vierfach. Keine weiteren Verdopplungen. Ansage-/Passfenster vor den Karten erhalten diese Möglichkeiten. Passen verzichtet nicht auf spätere rechtzeitige Ansagen. Aktuelle Unentschieden werden multipliziert; ältere Überträge erst nach Multiplikation des nächsten gewonnenen Blatts addiert. Diese Wechselwirkung lässt die Quelle offen; die Konvention wird offengelegt.\n\nVeröffentlichte21-Punkte-Vorgabe mit allen erlaubten Karten und Ansagen. Aktive menschliche Gewinner teilen den Topf; gewinnen nur Computer, erhalten aktive Menschen ihren Topfanteil zurück. Quelle: rackoon.de/app.php?site=app_bierkopf. Allucan sowie Schneider91/Schwarz3 sind andere Fassungen.",
-      "game_ui_rules": "Eigener Eichen-/Leinentisch, Teamwertungen, Stichverlauf, alle Handkarten, erlaubter Vorschlag und Ansage-/Passknöpfe. Mindestens44px große Bedienung; internes Scrollen auf Telefon/Tablet.",
+      "game_ui_rules": "Tippe am Zug auf eine markierte Karte. Wenn eine Ansage möglich ist, wähle Kontra, Re oder Passen. Die Anzeigen zeigen die Teams und ihre Punkte bis 21. Auf dem Tisch siehst du, wer den letzten Stich gewonnen hat und welche Punkte aus unentschiedenen Spielen übertragen werden.",
       "tutorial_strings": {
         "After all six tricks,61+ card points wins1 match point,90+ wins2 for Schneider, and all six tricks wins4 for Schwarz. A zero-point trick still prevents Schwarz. A60–60 draw carries1 point to the next won hand. This edition resolves the publisher’s overlapping90-point rows in favour of Schneider. No auction, solos or called partner apply.": "Nach sechs Stichen: ab61 Augen1 Spielpunkt, ab90 Schneider2, alle sechs Stiche Schwarz4. Auch ein Null-Augen-Stich verhindert Schwarz. Bei60–60 wandert1 Punkt ins nächste gewonnene Blatt. Die überlappenden90-Augen-Zeilen der Quelle werden ausdrücklich zugunsten Schneider aufgelöst. Keine Reizung, Soli oder gerufenen Partner.",
         "Each suit has Ace, Ten, King, Ober, Unter, Nine, worth11,10,4,3,2,0 card points. Trumps, strongest first: Acorn/Leaf/Heart/Bell Obers, then those four Unters, then Heart Ace, Ten, King, Nine. Other suits rank Ace, Ten, King, Nine. An Ober or Unter belongs to trumps, not its printed suit.": "Jede Farbe enthält Ass, Zehn, König, Ober, Unter, Neun mit11,10,4,3,2,0 Augen. Trumpfreihenfolge: Eichel-, Gras-, Herz-, Schellen-Ober, dann die vier Unter genauso, dann Herz Ass, Zehn, König, Neun. Andere Farben: Ass, Zehn, König, Neun. Ober und Unter gehören zu Trumpf, nicht zur aufgedruckten Farbe.",
@@ -4025,7 +4034,7 @@
         "private": "Andere Hände bleiben geheim.",
         "re": "Re ×4 erwidern",
         "replay": "Wiedergabe {index} / {total}",
-        "result_draw": "60–60 unentschieden. Der Übertrag geht ins nächste gewonnene Blatt.",
+        "result_draw": "60:60 unentschieden · Punktübertrag",
         "result_plain": "Einfach gewonnen",
         "result_schneider": "Schneider · mindestens 90 Augen",
         "result_schwarz": "Schwarz · alle sechs Stiche",
@@ -4071,14 +4080,23 @@
         "table_cards_before": "Vorherige Karten",
         "table_cards_after": "Weitere Karten",
         "table_swap": "{card} tauschen",
-        "table_team_wins": "{names} gewinnen"
+        "table_team_wins": "{names} gewinnen",
+        "team_score": "Team {team} · {score}/21",
+        "trump_card": "{card} (Trumpf)",
+        "played_card": "{name} hat {card} gespielt",
+        "last_winner": "{name} holt den letzten Stich · {points} Augen",
+        "trump_guide": "Trumpf: Ober, Unter und Herz",
+        "kontra_hint": "Mit Kontra verdoppeln oder passen.",
+        "re_hint": "Mit Re vervierfachen oder passen.",
+        "follow": "{suit} bedienen · markierte Karte spielen.",
+        "tap_card": "Spiele eine beliebige markierte Karte."
       }
     },
     "es": {
       "display_name": "Bierkopf",
       "short_description": "Bierkopf completo para cuatro: parejas fijas, seis bazas, Kontra/Re y objetivo publicado de21.",
       "game_logic_rules": "Versión publicada Rackoon de Bierkopf con24 cartas para cuatro jugadores. Los asientos opuestos son pareja fija. Cada mano tiene seis bazas; gana la primera pareja con al menos21 puntos de partida. Sin límite de manos. El primer repartidor se sortea y luego gira en sentido horario. Se dan seis cartas por persona en dos grupos de tres; sale quien está a la izquierda.\n\nCada palo tiene As, Diez, Rey, Ober, Unter y Nueve, que valen11,10,4,3,2,0 tantos. Triunfos de mayor a menor: Ober de bellotas/hojas/corazones/campanas; luego los cuatro Unter en ese orden; después As, Diez, Rey y Nueve de corazones. Los otros palos ordenan As, Diez, Rey, Nueve. Ober y Unter pertenecen al triunfo, no a su palo impreso.\n\nJuega en sentido horario. Sigue el palo de salida o los triunfos si tienes. Si no tienes, juega cualquier carta; nunca es obligatorio triunfar ni superar. Gana el triunfo mayor o, sin triunfos, la mayor del palo de salida. El ganador sale después. Se ven las cartas jugadas y la última baza; las otras manos permanecen privadas.\n\nTras seis bazas,61+ tantos dan1 punto;90+ dan2 por Schneider; las seis bazas dan4 por Schwarz. Una baza de cero tantos impide Schwarz. El empate60–60 acumula1 para la siguiente mano ganada. Esta edición resuelve las filas solapadas de90 a favor de Schneider. Sin subasta, solos ni pareja llamada.\n\nCualquier equipo puede decir Kontra en la primera baza y doblar. Solo el contrario puede responder Re durante la segunda baza, antes de jugar su segunda carta, y cuadruplicar. Sin más dobles. Las oportunidades sucesivas de llamar/pasar conservan esos derechos; pasar no renuncia a una llamada posterior válida. Los créditos del empate actual se multiplican; los acumulados se suman después de multiplicar la siguiente mano ganada. La fuente no precisa esta interacción; se declara esta convención.\n\nIncluye el objetivo publicado de21 y todas las cartas y llamadas legales. Los humanos activos de la pareja ganadora comparten el bote; si ambos ganadores son ordenadores, se devuelve a los humanos activos. Fuente: rackoon.de/app.php?site=app_bierkopf. Las variantes Allucan y regionales con Schneider91 o Schwarz3 son otras ediciones.",
-      "game_ui_rules": "Mesa original de roble y lino, marcadores por pareja, historial de bazas, todas las cartas, sugerencia legal y botones de llamada/paso. Controles de44px como mínimo; desplazamiento interno en móvil/tableta.",
+      "game_ui_rules": "En tu turno, toca una carta resaltada. Cuando puedas anunciar, elige Kontra, Re o Pasar. Los marcadores muestran las parejas y los puntos hacia 21. La mesa indica quién ganó la última baza y los puntos acumulados por empates.",
       "tutorial_strings": {
         "After all six tricks,61+ card points wins1 match point,90+ wins2 for Schneider, and all six tricks wins4 for Schwarz. A zero-point trick still prevents Schwarz. A60–60 draw carries1 point to the next won hand. This edition resolves the publisher’s overlapping90-point rows in favour of Schneider. No auction, solos or called partner apply.": "Tras seis bazas,61+ tantos dan1 punto;90+ dan2 por Schneider; las seis bazas dan4 por Schwarz. Una baza de cero tantos impide Schwarz. El empate60–60 acumula1 para la siguiente mano ganada. Esta edición resuelve las filas solapadas de90 a favor de Schneider. Sin subasta, solos ni pareja llamada.",
         "Each suit has Ace, Ten, King, Ober, Unter, Nine, worth11,10,4,3,2,0 card points. Trumps, strongest first: Acorn/Leaf/Heart/Bell Obers, then those four Unters, then Heart Ace, Ten, King, Nine. Other suits rank Ace, Ten, King, Nine. An Ober or Unter belongs to trumps, not its printed suit.": "Cada palo tiene As, Diez, Rey, Ober, Unter y Nueve, que valen11,10,4,3,2,0 tantos. Triunfos de mayor a menor: Ober de bellotas/hojas/corazones/campanas; luego los cuatro Unter en ese orden; después As, Diez, Rey y Nueve de corazones. Los otros palos ordenan As, Diez, Rey, Nueve. Ober y Unter pertenecen al triunfo, no a su palo impreso.",
@@ -4124,7 +4142,7 @@
         "private": "Las otras manos son privadas.",
         "re": "Responder Re ×4",
         "replay": "Repetición {index} / {total}",
-        "result_draw": "Empate 60–60. Se acumula para la próxima mano ganada.",
+        "result_draw": "Empate 60–60 · los puntos se acumulan",
         "result_plain": "Victoria normal",
         "result_schneider": "Schneider · 90 tantos o más",
         "result_schwarz": "Schwarz · las seis bazas",
@@ -4170,14 +4188,23 @@
         "table_cards_before": "Cartas anteriores",
         "table_cards_after": "Más cartas",
         "table_swap": "Cambiar {card}",
-        "table_team_wins": "Ganan {names}"
+        "table_team_wins": "Ganan {names}",
+        "team_score": "Equipo {team} · {score}/21",
+        "trump_card": "{card} (triunfo)",
+        "played_card": "{name} jugó {card}",
+        "last_winner": "{name} ganó la última baza · {points} tantos",
+        "trump_guide": "Triunfos: Ober, Unter y corazones",
+        "kontra_hint": "Duplica el reparto con Kontra o pasa.",
+        "re_hint": "Responde Re para multiplicar por 4, o pasa.",
+        "follow": "Sigue {suit} · juega una carta resaltada.",
+        "tap_card": "Juega cualquier carta resaltada."
       }
     },
     "fr": {
       "display_name": "Bierkopf",
       "short_description": "Bierkopf complet à quatre : équipes fixes, six plis, Kontra/Re et objectif publié de21.",
       "game_logic_rules": "Bierkopf Rackoon publié :24 cartes et exactement quatre joueurs. Les places opposées sont partenaires fixes. Six plis par donne; la première équipe à au moins21 points de partie gagne, sans limite de donnes. Premier donneur tiré au sort, puis rotation horaire. Six cartes chacun en deux paquets de trois; le joueur à gauche du donneur entame.\n\nChaque couleur comprend As, Dix, Roi, Ober, Unter, Neuf, valant11,10,4,3,2,0 points. Atouts décroissants : les Ober de glands/feuilles/cœurs/grelots, puis les quatre Unter dans cet ordre, puis As, Dix, Roi, Neuf de cœur. Les couleurs simples suivent As, Dix, Roi, Neuf. Ober et Unter sont des atouts, jamais leur couleur imprimée.\n\nJouez dans le sens horaire. Fournissez couleur demandée ou atout si possible; sinon, choisissez toute carte. Aucune obligation de couper ni de monter. Le plus fort atout gagne; sinon la plus forte carte de la couleur demandée. Le gagnant entame. Les cartes jouées et le dernier pli restent visibles; les mains adverses restent privées.\n\nAprès six plis,61+ points de cartes rapportent1 point de partie,90+ rapportent2 pour Schneider, et les six plis rapportent4 pour Schwarz. Un pli sans points empêche Schwarz. Une égalité60–60 reporte1 point sur la prochaine donne gagnée. Le chevauchement des lignes à90 est résolu en faveur de Schneider. Sans enchères, solos ni partenaire appelé.\n\nUne équipe peut annoncer Kontra au premier pli pour doubler. Seule l’autre peut répondre Re au deuxième pli avant sa propre deuxième carte, pour quadrupler. Aucun autre double. Les fenêtres successives annonce/passe préservent ces occasions; passer ne renonce pas à une annonce ultérieure encore valide. Le crédit d’une égalité est multiplié; les reports déjà accumulés s’ajoutent après multiplication de la prochaine donne gagnée. Cette convention précise une interaction non définie par la source.\n\nObjectif publié de21, toutes les cartes et annonces légales. Les humains actifs de l’équipe gagnante partagent la cagnotte; si les deux gagnants sont des ordinateurs, elle revient aux humains actifs. Source : rackoon.de/app.php?site=app_bierkopf. Les variantes Allucan, Schneider91 ou Schwarz3 sont d’autres éditions.",
-      "game_ui_rules": "Table originale chêne et lin, scores par équipe, historique des plis, toutes les cartes, conseil légal et boutons annonce/passe. Commandes44px minimum, défilement interne sur téléphone/tablette.",
+      "game_ui_rules": "À votre tour, touchez une carte surlignée. Lors d’une annonce, choisissez Kontra, Re ou Passer. Les scores présentent les équipes et leur progression vers 21. La table indique qui a gagné le dernier pli et les crédits reportés après une égalité.",
       "tutorial_strings": {
         "After all six tricks,61+ card points wins1 match point,90+ wins2 for Schneider, and all six tricks wins4 for Schwarz. A zero-point trick still prevents Schwarz. A60–60 draw carries1 point to the next won hand. This edition resolves the publisher’s overlapping90-point rows in favour of Schneider. No auction, solos or called partner apply.": "Après six plis,61+ points de cartes rapportent1 point de partie,90+ rapportent2 pour Schneider, et les six plis rapportent4 pour Schwarz. Un pli sans points empêche Schwarz. Une égalité60–60 reporte1 point sur la prochaine donne gagnée. Le chevauchement des lignes à90 est résolu en faveur de Schneider. Sans enchères, solos ni partenaire appelé.",
         "Each suit has Ace, Ten, King, Ober, Unter, Nine, worth11,10,4,3,2,0 card points. Trumps, strongest first: Acorn/Leaf/Heart/Bell Obers, then those four Unters, then Heart Ace, Ten, King, Nine. Other suits rank Ace, Ten, King, Nine. An Ober or Unter belongs to trumps, not its printed suit.": "Chaque couleur comprend As, Dix, Roi, Ober, Unter, Neuf, valant11,10,4,3,2,0 points. Atouts décroissants : les Ober de glands/feuilles/cœurs/grelots, puis les quatre Unter dans cet ordre, puis As, Dix, Roi, Neuf de cœur. Les couleurs simples suivent As, Dix, Roi, Neuf. Ober et Unter sont des atouts, jamais leur couleur imprimée.",
@@ -4223,7 +4250,7 @@
         "private": "Les autres mains sont privées.",
         "re": "Répondre Re ×4",
         "replay": "Relecture {index} / {total}",
-        "result_draw": "Égalité 60–60. Le crédit va à la prochaine donne gagnée.",
+        "result_draw": "Égalité 60–60 · crédit reporté",
         "result_plain": "Victoire simple",
         "result_schneider": "Schneider · au moins 90 points de cartes",
         "result_schwarz": "Schwarz · les six plis",
@@ -4269,14 +4296,23 @@
         "table_cards_before": "Cartes précédentes",
         "table_cards_after": "Plus de cartes",
         "table_swap": "Échanger {card}",
-        "table_team_wins": "{names} gagnent"
+        "table_team_wins": "{names} gagnent",
+        "team_score": "Équipe {team} · {score}/21",
+        "trump_card": "{card} (atout)",
+        "played_card": "{name} a joué {card}",
+        "last_winner": "{name} a gagné le dernier pli · {points} points",
+        "trump_guide": "Atouts : Ober, Unter et cœurs",
+        "kontra_hint": "Doublez la donne avec Kontra ou passez.",
+        "re_hint": "Répondez Re pour multiplier par 4 ou passez.",
+        "follow": "Suivez {suit} · jouez une carte surlignée.",
+        "tap_card": "Jouez une carte surlignée au choix."
       }
     },
     "hi": {
       "display_name": "बियरकोप्फ़",
       "short_description": "चार खिलाड़ियों का पूरा बियरकोप्फ़: स्थायी साथी, छह बाज़ियाँ, Kontra/Re और प्रकाशित21-अंक लक्ष्य।",
       "game_logic_rules": "यह Rackoon का प्रकाशित24-पत्ता बियरकोप्फ़ है, ठीक चार खिलाड़ियों के लिए। सामने बैठे खिलाड़ी स्थायी साथी हैं। हर हाथ में छह बाज़ियाँ; पहले कम से कम21 मैच अंक पाने वाली जोड़ी जीतती है। हाथों की सीमा नहीं। पहला बाँटने वाला चुना जाता है, फिर दक्षिणावर्त बदलता है। हर खिलाड़ी को तीन-तीन के दो समूह; बाँटने वाले के बाएँ बैठा खिलाड़ी शुरू करता है।\n\nहर रंग में इक्का, दस, राजा, ओबर, उन्टर, नौ हैं; अंक11,10,4,3,2,0। तुरुप बड़े से छोटे: बलूत/पत्ती/दिल/घंटी के ओबर, उसी क्रम के चार उन्टर, फिर दिल के इक्का, दस, राजा, नौ। अन्य रंग: इक्का, दस, राजा, नौ। ओबर और उन्टर तुरुप हैं, छपे रंग के साधारण पत्ते नहीं।\n\nदक्षिणावर्त खेलें। चला हुआ रंग या तुरुप हो तो वही देना होगा। न हो तो कोई भी पत्ता; तुरुप या बड़ा पत्ता देना ज़रूरी नहीं। सबसे बड़ा तुरुप जीतता है, वरना चले रंग का बड़ा पत्ता। विजेता अगली बाज़ी शुरू करता है। खेले पत्ते और पिछली पूरी बाज़ी दिखते हैं; दूसरों के हाथ गुप्त हैं।\n\nछह बाज़ियों बाद61+ पत्ता अंक पर1 मैच अंक,90+ पर Schneider के2, सभी छह बाज़ियों पर Schwarz के4। शून्य अंक वाली विरोधी बाज़ी भी Schwarz रोकती है।60–60 पर1 अंक अगले जीते हाथ के लिए जमा होता है। स्रोत की90 वाली अतिव्यापी पंक्तियों में यह संस्करण Schneider को प्राथमिकता देता है। नीलामी, सोलो या बुलाया साथी नहीं।\n\nपहली बाज़ी में कोई टीम Kontra कहकर दोगुना कर सकती है। दूसरी बाज़ी में केवल दूसरी टीम अपना दूसरा पत्ता खेलने से पहले Re कहकर चौगुना करती है। और गुणक नहीं। हर पत्ते से पहले क्रमशः घोषणा/पास अवसर दिए जाते हैं; पास करने से बाद का वैध अवसर नहीं छिनता। मौजूदा बराबरी का अंक गुणा होता है; पुराने जमा अंक अगले विजेता के हाथ का गुणा करने के बाद जुड़ते हैं। स्रोत इस मेल को नहीं बताता; यह स्पष्ट घोषित परंपरा है।\n\nपूरे21-अंक प्रकाशित लक्ष्य और सभी वैध पत्ते तथा Kontra/Re विकल्प हैं। विजेता जोड़ी के सक्रिय मानव पुरस्कार बाँटते हैं; दोनों विजेता कंप्यूटर हों तो सक्रिय मानवों को वापस मिलता है। स्रोत: rackoon.de/app.php?site=app_bierkopf। Allucan और Schneider91/Schwarz3 अन्य संस्करण हैं।",
-      "game_ui_rules": "मौलिक लकड़ी और लिनन की मेज़, टीम स्कोर, सार्वजनिक बाज़ी इतिहास, सभी पत्ते, वैध सुझाव तथा घोषणा/पास बटन। कम से कम44px नियंत्रण, फ़ोन/टैबलेट पर अंदर स्क्रोल।",
+      "game_ui_rules": "अपनी बारी पर किसी चमकते पत्ते को टैप करें। घोषणा के समय Kontra, Re या पास चुनें। स्कोरबोर्ड में टीमें और 21 तक के अंक दिखते हैं। मेज़ पर पिछली बाज़ी का विजेता और बराबरी से जुड़े अंक दिखते हैं।",
       "tutorial_strings": {
         "After all six tricks,61+ card points wins1 match point,90+ wins2 for Schneider, and all six tricks wins4 for Schwarz. A zero-point trick still prevents Schwarz. A60–60 draw carries1 point to the next won hand. This edition resolves the publisher’s overlapping90-point rows in favour of Schneider. No auction, solos or called partner apply.": "छह बाज़ियों बाद61+ पत्ता अंक पर1 मैच अंक,90+ पर Schneider के2, सभी छह बाज़ियों पर Schwarz के4। शून्य अंक वाली विरोधी बाज़ी भी Schwarz रोकती है।60–60 पर1 अंक अगले जीते हाथ के लिए जमा होता है। स्रोत की90 वाली अतिव्यापी पंक्तियों में यह संस्करण Schneider को प्राथमिकता देता है। नीलामी, सोलो या बुलाया साथी नहीं।",
         "Each suit has Ace, Ten, King, Ober, Unter, Nine, worth11,10,4,3,2,0 card points. Trumps, strongest first: Acorn/Leaf/Heart/Bell Obers, then those four Unters, then Heart Ace, Ten, King, Nine. Other suits rank Ace, Ten, King, Nine. An Ober or Unter belongs to trumps, not its printed suit.": "हर रंग में इक्का, दस, राजा, ओबर, उन्टर, नौ हैं; अंक11,10,4,3,2,0। तुरुप बड़े से छोटे: बलूत/पत्ती/दिल/घंटी के ओबर, उसी क्रम के चार उन्टर, फिर दिल के इक्का, दस, राजा, नौ। अन्य रंग: इक्का, दस, राजा, नौ। ओबर और उन्टर तुरुप हैं, छपे रंग के साधारण पत्ते नहीं।",
@@ -4322,7 +4358,7 @@
         "private": "दूसरों के पत्ते गुप्त हैं।",
         "re": "Re ×4 का जवाब दें",
         "replay": "रीप्ले {index} / {total}",
-        "result_draw": "60–60 बराबरी। अंक अगले जीते हाथ में जुड़ेंगे।",
+        "result_draw": "60–60 बराबरी · अंक आगे जुड़ेंगे",
         "result_plain": "सामान्य जीत",
         "result_schneider": "Schneider · कम से कम 90 पत्ता अंक",
         "result_schwarz": "Schwarz · सभी छह बाज़ियाँ",
@@ -4368,14 +4404,23 @@
         "table_cards_before": "पिछले पत्ते",
         "table_cards_after": "और पत्ते",
         "table_swap": "{card} बदलें",
-        "table_team_wins": "{names} जीतते हैं"
+        "table_team_wins": "{names} जीतते हैं",
+        "team_score": "टीम {team} · {score}/21",
+        "trump_card": "{card} (तुरुप)",
+        "played_card": "{name} ने {card} खेला",
+        "last_winner": "पिछली बाज़ी {name} ने जीती · {points} अंक",
+        "trump_guide": "तुरुप: ओबर, उंटर और दिल",
+        "kontra_hint": "हाथ का मूल्य दोगुना करने के लिए Kontra कहें या छोड़ें।",
+        "re_hint": "चार गुना करने के लिए Re कहें या छोड़ें।",
+        "follow": "{suit} का चमकता पत्ता खेलें।",
+        "tap_card": "कोई भी चमकता पत्ता खेलें।"
       }
     },
     "pt": {
       "display_name": "Bierkopf",
       "short_description": "Bierkopf completo a quatro: duplas fixas, seis vazas, Kontra/Re e objetivo publicado de21.",
       "game_logic_rules": "Bierkopf publicado pela Rackoon,24 cartas e exatamente quatro jogadores. Lugares opostos formam duplas fixas. Cada mão tem seis vazas; vence a primeira dupla com pelo menos21 pontos de partida. Sem limite de mãos. Primeiro dador sorteado, depois roda no sentido horário. Cada um recebe dois grupos de três; sai quem está à esquerda do dador.\n\nCada naipe tem Ás, Dez, Rei, Ober, Unter e Nove, com11,10,4,3,2,0 pontos. Trunfos decrescentes: Ober de bolotas/folhas/copas/sinos, depois os quatro Unter na mesma ordem, depois Ás, Dez, Rei e Nove de copas. Os outros naipes seguem Ás, Dez, Rei, Nove. Ober e Unter são trunfos, não o naipe impresso.\n\nJoga no sentido horário e assiste ao naipe ou trunfo de saída se tiveres. Se não tiveres, podes jogar qualquer carta, sem obrigação de cortar ou superar. Ganha o maior trunfo ou, sem trunfos, a maior carta do naipe de saída. Quem ganha sai depois. Cartas jogadas e última vaza ficam visíveis; as outras mãos são privadas.\n\nApós seis vazas,61+ pontos dão1 ponto de partida,90+ dão2 por Schneider e todas as seis vazas dão4 por Schwarz. Uma vaza sem pontos impede Schwarz. Um empate60–60 acumula1 para a próxima mão ganha. Esta edição resolve a sobreposição dos90 a favor de Schneider. Sem leilão, solos ou parceiro chamado.\n\nQualquer equipa pode dizer Kontra na primeira vaza e duplicar. Só a outra pode responder Re na segunda vaza antes de jogar a própria segunda carta, quadruplicando. Sem mais duplicações. Janelas sucessivas de anunciar/passar preservam as oportunidades; passar não impede anúncio posterior válido. Créditos do empate atual são multiplicados; créditos antigos somam-se após multiplicar a próxima mão ganha. A fonte não define a interação; esta convenção é explícita.\n\nObjetivo publicado de21, com todas as cartas e anúncios legais. Humanos ativos da dupla vencedora dividem o pote; se ambos forem computadores, devolve-se aos humanos ativos. Fonte: rackoon.de/app.php?site=app_bierkopf. Allucan e variantes Schneider91/Schwarz3 são outras edições.",
-      "game_ui_rules": "Mesa original de carvalho e linho, marcadores por dupla, histórico de vazas, todas as cartas, sugestão legal e botões de anúncio/passe. Controlos de pelo menos44px; deslocamento interno em telemóvel/tablet.",
+      "game_ui_rules": "Na tua vez, toca numa carta destacada. Quando houver um anúncio, escolhe Kontra, Re ou Passar. Os marcadores mostram as equipas e os pontos até 21. A mesa indica quem ganhou a última vaza e os créditos acumulados por empates.",
       "tutorial_strings": {
         "After all six tricks,61+ card points wins1 match point,90+ wins2 for Schneider, and all six tricks wins4 for Schwarz. A zero-point trick still prevents Schwarz. A60–60 draw carries1 point to the next won hand. This edition resolves the publisher’s overlapping90-point rows in favour of Schneider. No auction, solos or called partner apply.": "Após seis vazas,61+ pontos dão1 ponto de partida,90+ dão2 por Schneider e todas as seis vazas dão4 por Schwarz. Uma vaza sem pontos impede Schwarz. Um empate60–60 acumula1 para a próxima mão ganha. Esta edição resolve a sobreposição dos90 a favor de Schneider. Sem leilão, solos ou parceiro chamado.",
         "Each suit has Ace, Ten, King, Ober, Unter, Nine, worth11,10,4,3,2,0 card points. Trumps, strongest first: Acorn/Leaf/Heart/Bell Obers, then those four Unters, then Heart Ace, Ten, King, Nine. Other suits rank Ace, Ten, King, Nine. An Ober or Unter belongs to trumps, not its printed suit.": "Cada naipe tem Ás, Dez, Rei, Ober, Unter e Nove, com11,10,4,3,2,0 pontos. Trunfos decrescentes: Ober de bolotas/folhas/copas/sinos, depois os quatro Unter na mesma ordem, depois Ás, Dez, Rei e Nove de copas. Os outros naipes seguem Ás, Dez, Rei, Nove. Ober e Unter são trunfos, não o naipe impresso.",
@@ -4421,7 +4466,7 @@
         "private": "As outras mãos são privadas.",
         "re": "Responder Re ×4",
         "replay": "Repetição {index} / {total}",
-        "result_draw": "Empate 60–60. O crédito passa à próxima mão ganha.",
+        "result_draw": "Empate 60–60 · crédito acumulado",
         "result_plain": "Vitória simples",
         "result_schneider": "Schneider · 90 ou mais pontos",
         "result_schwarz": "Schwarz · as seis vazas",
@@ -4467,14 +4512,23 @@
         "table_cards_before": "Cartas anteriores",
         "table_cards_after": "Mais cartas",
         "table_swap": "Trocar {card}",
-        "table_team_wins": "{names} vencem"
+        "table_team_wins": "{names} vencem",
+        "team_score": "Equipa {team} · {score}/21",
+        "trump_card": "{card} (trunfo)",
+        "played_card": "{name} jogou {card}",
+        "last_winner": "{name} ganhou a última vaza · {points} pontos",
+        "trump_guide": "Trunfos: Ober, Unter e copas",
+        "kontra_hint": "Duplica a mão com Kontra ou passa.",
+        "re_hint": "Responde Re para quadruplicar, ou passa.",
+        "follow": "Segue {suit} · joga uma carta destacada.",
+        "tap_card": "Joga qualquer carta destacada."
       }
     },
     "zh": {
       "display_name": "比尔科普夫",
       "short_description": "完整四人比尔科普夫：固定搭档、每手六墩、Kontra/Re及公开21分目标。",
       "game_logic_rules": "本作采用Rackoon发表的24张牌比尔科普夫规则，恰好四名玩家，对坐者为固定搭档。每手六墩，任一队率先达到至少21比赛分获胜，手数不限。首次庄家由抽签决定，随后顺时针轮换。每人分两批各三张发六张牌，庄家左侧玩家首引。\n\n每花色有A、10、王、上侍、下侍、9，牌点依次为11、10、4、3、2、0。将牌从大到小：橡果/树叶/红心/铃铛的四张上侍，同顺序的四张下侍，再是红心A、10、王、9。其他花色为A>10>王>9。上侍和下侍属于将牌，不属于牌面花色。\n\n顺时针出牌。有首引普通花色或将牌时必须跟出；缺门可出任意牌，无须出将或压大。最大将牌赢墩；无将时首引花色最大牌赢，赢家首引下一墩。已出牌及上一完整墩可查看，其他玩家手牌保密。\n\n六墩结束后，至少61牌点得1比赛分，至少90得Schneider的2分，包揽六墩得Schwarz的4分。对手即使赢零牌点一墩也阻止Schwarz。60比60平局将1分累积给下一手赢家。本版将原文90点表格的重叠明确裁定为Schneider。无叫价、独打或叫搭档。\n\n任一队可在第一墩叫Kontra翻倍；仅另一队能在第二墩、自己的第二张牌打出前叫Re回应为四倍，不可再加倍。每张牌前依次提供叫牌或不叫窗口，不叫不放弃之后仍及时的机会。本手平局分乘当前倍数，之前累积的平局分在下次赢家本手分乘倍后再加。原文未说明此交互，本版明确公开该约定。\n\n完整采用公开的21分目标及全部合法出牌、Kontra/Re选择。获胜队中的活跃真人平分奖池；若赢家均为电脑则返还给活跃真人。来源：rackoon.de/app.php?site=app_bierkopf。Allucan及Schneider91、Schwarz3属于其他版本。",
-      "game_ui_rules": "原创橡木与亚麻牌桌、队伍记分、公开墩历史、全部手牌、合法建议及叫牌/不叫按钮。",
+      "game_ui_rules": "轮到你时，点击高亮手牌。可以叫牌时，选择 Kontra、Re 或跳过。计分牌显示搭档和距离21分的进度。牌桌标出上一墩的赢家，以及平局累积的分数。",
       "tutorial_strings": {
         "After all six tricks,61+ card points wins1 match point,90+ wins2 for Schneider, and all six tricks wins4 for Schwarz. A zero-point trick still prevents Schwarz. A60–60 draw carries1 point to the next won hand. This edition resolves the publisher’s overlapping90-point rows in favour of Schneider. No auction, solos or called partner apply.": "六墩结束后，至少61牌点得1比赛分，至少90得Schneider的2分，包揽六墩得Schwarz的4分。对手即使赢零牌点一墩也阻止Schwarz。60比60平局将1分累积给下一手赢家。本版将原文90点表格的重叠明确裁定为Schneider。无叫价、独打或叫搭档。",
         "Each suit has Ace, Ten, King, Ober, Unter, Nine, worth11,10,4,3,2,0 card points. Trumps, strongest first: Acorn/Leaf/Heart/Bell Obers, then those four Unters, then Heart Ace, Ten, King, Nine. Other suits rank Ace, Ten, King, Nine. An Ober or Unter belongs to trumps, not its printed suit.": "每花色有A、10、王、上侍、下侍、9，牌点依次为11、10、4、3、2、0。将牌从大到小：橡果/树叶/红心/铃铛的四张上侍，同顺序的四张下侍，再是红心A、10、王、9。其他花色为A>10>王>9。上侍和下侍属于将牌，不属于牌面花色。",
@@ -4520,7 +4574,7 @@
         "private": "其他玩家的手牌保密。",
         "re": "回应Re ×4",
         "replay": "回放{index}/{total}",
-        "result_draw": "60比60平局，分数累积给下一手赢家。",
+        "result_draw": "60比60平局 · 分数累积到下一手",
         "result_plain": "普通获胜",
         "result_schneider": "Schneider · 至少90牌点",
         "result_schwarz": "Schwarz · 全部六墩",
@@ -4566,7 +4620,16 @@
         "table_cards_before": "前一组牌",
         "table_cards_after": "更多手牌",
         "table_swap": "交换 {card}",
-        "table_team_wins": "{names} 获胜"
+        "table_team_wins": "{names} 获胜",
+        "team_score": "队伍{team} · {score}/21",
+        "trump_card": "{card}（将牌）",
+        "played_card": "{name}打出{card}",
+        "last_winner": "{name}赢得上一墩 · {points}牌点",
+        "trump_guide": "将牌：所有 Ober、Unter 和红心",
+        "kontra_hint": "叫 Kontra 让本手翻倍，或跳过。",
+        "re_hint": "回应 Re 让本手变为四倍，或跳过。",
+        "follow": "跟出{suit} · 点击高亮牌。",
+        "tap_card": "可打出任意高亮牌。"
       }
     }
   },
@@ -4575,8 +4638,9 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 590
+      "width": 480,
+      "height": 643,
+      "camera_controls": true
     },
     "boards": [
       {
@@ -4584,44 +4648,68 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 590,
+        "width": 480,
+        "height": 643,
         "color": "#162f2e",
         "line_color": "#162f2e"
       },
       {
         "id": "felt",
         "kind": "zone",
-        "x": 18,
-        "y": 208,
-        "width": 584,
-        "height": 124,
+        "x": 7,
+        "y": 173,
+        "width": 466,
+        "height": 132,
         "color": "#29473d",
         "line_color": "#8d7650"
       }
     ],
     "piece_types": {
-      "red_card": {
+      "table_plain": {
         "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
-        "color": "#fff5df",
-        "text_color": "#902934"
+        "width": 78,
+        "height": 56,
+        "font_size": 29,
+        "color": "#f6eddb",
+        "text_color": "#24333b"
       },
-      "black_card": {
+      "table_trump": {
         "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
-        "color": "#fff5df",
-        "text_color": "#233137"
+        "width": 78,
+        "height": 56,
+        "font_size": 29,
+        "color": "#ffe3a1",
+        "text_color": "#742f28"
       },
-      "halo": {
+      "hand_plain": {
+        "shape": "card",
+        "width": 116,
+        "height": 75,
+        "font_size": 39,
+        "color": "#f6eddb",
+        "text_color": "#24333b"
+      },
+      "hand_trump": {
+        "shape": "card",
+        "width": 116,
+        "height": 75,
+        "font_size": 39,
+        "color": "#ffe3a1",
+        "text_color": "#742f28"
+      },
+      "muted": {
+        "shape": "card",
+        "width": 116,
+        "height": 75,
+        "font_size": 39,
+        "color": "#70847b",
+        "text_color": "#142d26"
+      },
+      "highlight": {
         "shape": "rect",
-        "width": 76,
-        "height": 91,
-        "color": "#c9a962"
+        "width": 126,
+        "height": 86,
+        "color": "#6dd8a6"
       }
     },
     "strings": {
@@ -4660,7 +4748,7 @@
       "private": "Other hands stay private.",
       "re": "Reply Re ×4",
       "replay": "Replay {index} / {total}",
-      "result_draw": "60–60 draw. Credit carries to the next won hand.",
+      "result_draw": "60–60 draw · credit carries forward",
       "result_plain": "Ordinary win",
       "result_schneider": "Schneider · 90 or more card points",
       "result_schwarz": "Schwarz · all six tricks",
@@ -4706,9 +4794,18 @@
       "table_cards_before": "Previous cards",
       "table_cards_after": "More cards",
       "table_swap": "Exchange {card}",
-      "table_team_wins": "{names} win"
+      "table_team_wins": "{names} win",
+      "team_score": "Team {team} · {score}/21",
+      "trump_card": "{card} (trump)",
+      "played_card": "{name} played {card}",
+      "last_winner": "{name} won the last trick · {points} points",
+      "trump_guide": "Trumps: Obers, Unters and Hearts",
+      "kontra_hint": "Double the deal with Kontra, or pass.",
+      "re_hint": "Reply with Re for ×4, or pass.",
+      "follow": "Follow {suit} · play a highlighted card.",
+      "tap_card": "Play any highlighted card."
     },
-    "ui_code": "const TABLE = {\"suits\": \"ALHB\", \"deck\": [[0, \"A\"], [0, \"10\"], [0, \"K\"], [0, \"O\"], [0, \"U\"], [0, \"9\"], [1, \"A\"], [1, \"10\"], [1, \"K\"], [1, \"O\"], [1, \"U\"], [1, \"9\"], [2, \"A\"], [2, \"10\"], [2, \"K\"], [2, \"O\"], [2, \"U\"], [2, \"9\"], [3, \"A\"], [3, \"10\"], [3, \"K\"], [3, \"O\"], [3, \"U\"], [3, \"9\"]], \"team\": true, \"choice_table\": true, \"action_table\": true, \"team_scores\": true, \"archived_table\": \"bierkopf\"};\nconst WORDS = {\"ace\": \"Ace\", \"acorn\": \"Acorns\", \"award\": \"Team {team} gains {points} match points.\", \"bell\": \"Bells\", \"call_first\": \"First trick: Kontra may double this deal.\", \"call_second\": \"Second trick: reply with Re before your card.\", \"card_name\": \"{rank} of {suit}\", \"card_points\": \"{value} card points\", \"carry\": \"Draw credit: {points}\", \"contra\": \"Call Kontra ×2\", \"current\": \"Current trick\", \"deal\": \"Deal {hand} · Trick {trick} / 6\", \"dealer\": \"Dealer: {name}\", \"edition\": \"FRANCONIAN TABLE · 24 CARDS\", \"empty_hand\": \"Your hand is empty.\", \"eyes\": \"{eyes} card points · {tricks} tricks\", \"hand\": \"Your six-card hand\", \"heart\": \"Hearts\", \"how\": \"Full rules & edition notes\", \"king\": \"King\", \"last\": \"Last completed trick\", \"leaf\": \"Leaves\", \"loading\": \"Waiting for the table…\", \"multiplier\": \"Deal value ×{value}\", \"next\": \"Deal the next hand\", \"nine\": \"Nine\", \"no_cards\": \"Waiting for the lead.\", \"ober\": \"Ober\", \"pass\": \"Pass this call window\", \"play\": \"Play {card}\", \"play_hint\": \"Follow the led suit or trumps when you can.\", \"players\": \"Seats {a} + {b}\", \"private\": \"Other hands stay private.\", \"re\": \"Reply Re ×4\", \"replay\": \"Replay {index} / {total}\", \"result_draw\": \"60–60 draw. Credit carries to the next won hand.\", \"result_plain\": \"Ordinary win\", \"result_schneider\": \"Schneider · 90 or more card points\", \"result_schwarz\": \"Schwarz · all six tricks\", \"rule_0\": \"This is the published Rackoon 24-card Bierkopf game for exactly four players. Opposite seats are permanent partners. Each hand has six tricks; the first partnership to at least21 match points wins. There is no hand limit. The digital dealer is initially drawn, then rotates clockwise. Six cards are dealt to each player in two packets of three; the player left of dealer leads.\", \"rule_1\": \"Each suit has Ace, Ten, King, Ober, Unter, Nine, worth11,10,4,3,2,0 card points. Trumps, strongest first: Acorn/Leaf/Heart/Bell Obers, then those four Unters, then Heart Ace, Ten, King, Nine. Other suits rank Ace, Ten, King, Nine. An Ober or Unter belongs to trumps, not its printed suit.\", \"rule_2\": \"Play clockwise and follow the led plain suit or trumps if held. If void, choose any card. You never have to trump or beat a card. The highest trump wins; without trumps, the highest card in the led suit wins. The trick winner leads next. Played cards and the most recently completed trick remain visible; all other hands stay private.\", \"rule_3\": \"After all six tricks,61+ card points wins1 match point,90+ wins2 for Schneider, and all six tricks wins4 for Schwarz. A zero-point trick still prevents Schwarz. A60–60 draw carries1 point to the next won hand. This edition resolves the publisher’s overlapping90-point rows in favour of Schneider. No auction, solos or called partner apply.\", \"rule_4\": \"Either team may call Kontra during the first trick, doubling its value. Only the opposite team may reply Re during the second trick before playing its own second card, quadrupling the value. No further doubling. Serial call/pass windows before cards preserve these opportunities. Passing does not waive a later timely call. Current draw credits are multiplied; credits already carried from earlier hands are added after multiplying the next winner’s hand value. The source leaves that interaction unspecified; this convention is explicit.\", \"rule_5\": \"This implements Rackoon’s21-point preset, including all legal card plays and Kontra/Re decisions. The final winning partnership shares any pot among its active human members; if both winners are computers, the pot is returned equally to active humans. Source: rackoon.de/app.php?site=app_bierkopf. Allucan and regional91-point Schneider/three-point Schwarz rules describe different editions.\", \"score\": \"{score} / 21\", \"seat\": \"Seat {seat} · {count} cards\", \"server_action\": \"Choose a legal action.\", \"server_call\": \"Pass or make the available announcement.\", \"server_card\": \"Follow suit when possible and play a card from your hand.\", \"server_next\": \"Start the next deal.\", \"server_over\": \"The match is over.\", \"server_wait\": \"Wait for your turn.\", \"spectator\": \"Watching the table\", \"suggested\": \"Suggested: {action}\", \"target\": \"First partnership to 21\", \"team\": \"Team {team}\", \"ten\": \"Ten\", \"title\": \"Bierkopf\", \"trump\": \"Trump\", \"unter\": \"Unter\", \"waiting\": \"Waiting for {name}\", \"winner\": \"Team {team} wins the match\", \"your_turn\": \"Your decision, {name}\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"table_trump\": \"Trump {suit}\", \"table_trick\": \"Trick {n}\", \"table_bid\": \"Bid {n}\", \"table_accept\": \"Accept trump\", \"table_pass\": \"Pass\", \"table_reveal_play\": \"Reveal trump and play {card}\", \"table_cards_before\": \"Previous cards\", \"table_cards_after\": \"More cards\", \"table_swap\": \"Exchange {card}\", \"table_team_wins\": \"{names} win\"};\n\n// The reducer only sees the viewer's hand and server-authorized actions.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const options = active ? (TABLE.choice_table ? view.choices : view.options || view.playable?.map(card => ({card})) ||\n      view.legal?.map(card => ({card})) || []) : [];\n    const cards = Array.isArray(view.hand) ? view.hand : view.handCards || view.your_hand || [];\n    const strings = {...WORDS, ...state.strings};\n    const exchange = TABLE.exchange && view.phase === 0;\n    const selecting = active && (TABLE.multi_discard && view.phase < 3 ||\n      exchange && (TABLE.exchange !== 'rams' || view.canSwap));\n    const key = state.move_count + ':' + seat + ':' + view.phase;\n    let picked = selecting && previous?.key === key ? previous.picked : [];\n    let page = TABLE.action_table && previous?.key === key ? previous.page : 0;\n    const uiTap = message.event?.type === 'tap' ? message.event.id : '';\n    const pages = Math.max(1, Math.ceil(cards.length / 14));\n    if (uiTap === 'earlier') page = Math.max(0, page - 1);\n    if (uiTap === 'later') page = Math.min(pages - 1, page + 1);\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★', A: '⚜', L: '❧', B: '♢'};\n    const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];\n    const cardFace = card => {\n      if (typeof card === 'string') {\n        return [card.slice(0, -1).toUpperCase(), suit(card.slice(-1))];\n      }\n      const [symbol, rank] = TABLE.deck[card] || [];\n      return [({11: 'J', 12: 'Q', 13: 'K', 14: 'A'})[rank] || rank, suit(symbol)];\n    };\n    const shortName = seat => {\n      const value = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      return Array.from(value).length > 16 ? Array.from(value).slice(0, 15).join('') + '…' : value;\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const handCard = move => move.card ?? move.discard ?? move.rob ?? (TABLE.contract ? move.swap : undefined);\n    const permitted = new Map();\n    for (const move of options) {\n      const value = handCard(move);\n      if (value !== undefined && (!TABLE.action_table || !permitted.has(value))) permitted.set(value, move);\n    }\n    const describeAction = move => {\n      const [rank, symbol] = cardFace(move.card);\n      const face = rank === undefined ? '' : String(rank) + symbol;\n      if (TABLE.archived_table) {\n        if (move.type === 'ready') return text('ready');\n        if (move.type === 'next') return text(TABLE.archived_table === 'bisca' ? 'next_deal' : 'next');\n        if (move.type === 'contra' || move.type === 're') return text(move.type);\n        if (move.action === 'schlag') return (strings.schlag_rank || 'Schlag') + ' · ' + move.rank;\n        if (move.action === 'suit') return text('table_trump', {suit:suit(move.suit)});\n        if (['bet','see','fold','put'].includes(move.action)) return text(move.action+'_button');\n        if (move.call) return text('call_button') + ' · ' + face;\n        if (move.king !== undefined) return text('call_button',{suit:suit(move.king)});\n        if (Object.prototype.hasOwnProperty.call(move,'rob')) {\n          if (move.rob === null) return text('rob_keep');\n          const [robRank,robSuit] = cardFace(move.rob);\n          return text('rob_swap',{card:robRank+robSuit});\n        }\n        if (move.exchange || move.close || move.marry) {\n          const details = [move.exchange ? text('exchange_seven') : '',\n            move.close ? text('close_stock') : '',\n            move.marry ? text('declare_marriage',{suit:suit(move.marry)}) : ''];\n          return [...details.filter(Boolean),face].join(' · ');\n        }\n      }\n      if (move.ask) return text('table_reveal_play', {card: face});\n      if (move.declare === true || move.meld !== undefined) {\n        const declaration = move.meld === 'amour' ? text('declare_amour') :\n          text('declare_marriage', {suit:suit(move.meld ?? move.card.slice(-1))});\n        return declaration + ' · ' + face;\n      }\n      if (typeof move.pair === 'boolean') return text(move.pair ? 'pair_button' : 'no_pair_button');\n      if (move.type === 'rob') return text('rob_button');\n      if (move.action === 'exchange' || move.action === 'keep') return text(move.action + '_button');\n      if (typeof move.declare === 'string') return text('declare_' + move.declare);\n      if (move.sing === 'tute') return text('sing_tute');\n      if (move.sing === 'cuarenta') return text('sing_forty');\n      if (move.sing === 'veinte') return text('sing_twenty', {suit:suit(move.suit)});\n      if (move.exchange) return text('exchange_button', {card:'7' + suit(view.trump)});\n      if (move.done) return text('no_declare');\n      if (move.stock) return text('stock_button');\n      if (move.pickup) return text('pickup_button');\n      return null;\n    };\n    const playable = new Map();\n    const card = (id, value, position, selectable = false) => {\n      const [rank, symbol] = cardFace(value);\n      if (!symbol || rank === undefined) return;\n      const face = `${rank}${symbol}`;\n      const type = symbol === '♥' || symbol === '♦' ? 'red_card' : 'black_card';\n      scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face});\n      if (selectable) {\n        const target = 'play_' + id;\n        const option = permitted.get(value);\n        const action = option?.swap !== undefined ? 'table_swap' :\n          selecting || option?.discard !== undefined ? 'table_discard' : 'table_play';\n        scene.targets.push({id: target, board: 'table', position,\n          hit_area: {x: -38, y: -45.5, width: 76, height: 91}, color: '#00000000',\n          aria_label: (TABLE.action_table && option && describeAction(option)) || text(action, {card: face})});\n        playable.set(target, selecting ? {select: value} : permitted.get(value));\n      }\n    };\n    const control = (id, content, move) => {\n      scene.controls.push({id, label: content, kind: 'button'});\n      playable.set(id, move);\n    };\n\n    label('title', text('title'), 23, 16, 31);\n    const acting = state.turn_of_player_indices?.[0];\n    const winner = view.winner_team ?? view.winner;\n    const winners = view.winners || (Number.isInteger(winner) && winner >= 0 ? [winner] : []);\n    if (state.status === 'over') {\n      const winning = (TABLE.choice_table && TABLE.team) && winners.length === 1 ?\n        state.players.flatMap((_, i) => i % 2 === winners[0] ? [i] : []) :\n        TABLE.team && !TABLE.contract ? [] : winners;\n      const tied = TABLE.shared_outcome || TABLE.auction || TABLE.contract ? winners.length === state.players.length : winners.length > 1;\n      const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})\n        : view.draw || view.winner === -1 || tied ? text('board_draw')\n          : (TABLE.contract || TABLE.choice_table) && winning.length ? text('table_team_wins', {names: winning.map(shortName).join(' · ')})\n            : text('board_finished');\n      label('status', outcome, 24, 55);\n    } else if (active || Number.isInteger(acting)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: shortName(acting)}), 24, 55);\n    }\n\n    const score = TABLE.auction && !TABLE.uses_points ? view.tricks :\n      (TABLE.contract === 'rook' || TABLE.action_table && view.totals ? view.totals : view.scores) || view.points || view.tricks || view.tricks_won || view.deal_points || [];\n    (state.players || []).forEach((_, i) => {\n      const j = TABLE.team_scores ? i % 2 : i;\n      if (typeof score[j] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[j]}`,\n        24 + (i % 3) * 202, 92 + Math.floor(i / 3) * 25, 16);\n    });\n    const currentTrump = suit(view.trump ?? view.trump_suit ??\n      (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));\n    const trumpCard = view.trump_card ?? view.trumpCard ?? view.upcard ?? view.up;\n    if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');\n    if (TABLE.archived_table === 'koenigrufen' && view.called >= 0) {\n      label('called', text('called_label',{suit:suit(view.called)}), 24, 146, 19, '#f3d183');\n    }\n    if (TABLE.archived_table === 'watten' && view.schlag) {\n      label('schlag', text('schlag_only_info',{schlag:view.schlag}).split(' · ')[0], 232, 147, 17, '#f3d183');\n    }\n    if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});\n    const bidLabel = bid => TABLE.bid_names?.[bid] || text('table_bid', {n: bid});\n    const currentBid = view.high_bid ?? view.bid ?? view.contract?.bid;\n    if (currentBid > 0) label('bid', bidLabel(currentBid), 244, 146, 18, '#f3d183');\n    if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),\n      24, 190, 18);\n    if (Array.isArray(view.shown)) view.shown.forEach((value, index) => {\n      const [rank, symbol] = cardFace(value);\n      label('shown_' + index, String(rank) + symbol, 336 + index * 64, 146, 21, '#f3d183');\n    });\n\n    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || view.table || [];\n    const lastTrick = view.last_trick || view.lastTrick || [];\n    const trick = current.length ? current : (lastTrick.cards || lastTrick);\n    if (Array.isArray(trick)) trick.forEach((entry, i) => {\n      const position = {x: 310 + (i - (trick.length - 1) / 2) * 90, y: 263};\n      card('trick_' + i, entry.card ?? entry.c, position);\n      const player = entry.player ?? entry.seat ?? entry.p;\n      if (Number.isInteger(player)) label(`played_${i}`, shortName(player), position.x - 34, 314, 14);\n    });\n    if (cards.length) label('hand', text('table_hand'), 24, 351, 20, '#c7e3d6');\n    const selectionId = selecting && message.event?.type === 'tap' ? /^play_hand_(\\d+)$/.exec(message.event.id) : null;\n    if (selectionId) {\n      const value = cards[Number(selectionId[1])];\n      if (value !== undefined) picked = picked.includes(value) ? picked.filter(card => card !== value) : [...picked, value];\n    }\n    const visibleCards = TABLE.action_table ? cards.slice(page*14, page*14+14) : cards;\n    visibleCards.forEach((value, i) => {\n      const row = Math.floor(i / 7);\n      const count = Math.min(7, visibleCards.length - row * 7);\n      const position = {x: 310 + ((i % 7) - (count - 1) / 2) * 84, y: 422 + row * 100};\n      if (permitted.has(value) || picked.includes(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});\n      card('hand_' + (i + page*14), value, position, selecting || permitted.has(value));\n    });\n    if ((selecting || active && exchange) &&\n        (TABLE.exchange !== 'rams' || picked.length === 0 || picked.length === cards.length)) {\n      control('discard_selection', text('table_discard_selection', {n: picked.length}),\n        {discard: cards.filter(value => picked.includes(value))});\n    }\n    if (active && exchange && view.canFold) control('fold', text('table_fold'), {fold: true});\n    if (page > 0) control('earlier', text('table_cards_before'));\n    if (page + 1 < pages && TABLE.action_table) control('later', text('table_cards_after'));\n    for (const [index, move] of options.entries()) {\n      const value = handCard(move);\n      if (value !== undefined && (!TABLE.action_table || permitted.get(value) === move)) {\n        if (!TABLE.archived_table || cards.includes(value)) continue;\n      }\n      const label = (TABLE.action_table && describeAction(move)) || (move.trump !== undefined ? move.trump === 4 && TABLE.auction ? text('table_no_trump') :\n        text('table_trump', {suit: suit(move.trump)}) :\n        move.accept === true ? text('table_accept') : move.dark ? text('table_dark') :\n        typeof move.bid === 'number' ? bidLabel(move.bid) :\n          TABLE.contract === 'swedish_whist' && typeof move.bid === 'string' ? text(move.bid) : text('table_pass'));\n      control('option_' + index, label, move);\n    }\n    const move = active && message.event?.type === 'tap' ? playable.get(message.event.id) : null;\n    return {scene, ...(TABLE.multi_discard || TABLE.exchange || TABLE.action_table ? {local_state: {key, picked, page}} : {}),\n      ...(move && move.select === undefined ? {make_move: move} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"ace\": \"Ace\", \"acorn\": \"Acorns\", \"award\": \"Team {team} gains {points} match points.\", \"bell\": \"Bells\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"call_first\": \"First trick: Kontra may double this deal.\", \"call_second\": \"Second trick: reply with Re before your card.\", \"card_name\": \"{rank} of {suit}\", \"card_points\": \"{value} card points\", \"carry\": \"Draw credit: {points}\", \"contra\": \"Call Kontra ×2\", \"current\": \"Current trick\", \"deal\": \"Deal {hand} · Trick {trick} / 6\", \"dealer\": \"Dealer: {name}\", \"edition\": \"FRANCONIAN TABLE · 24 CARDS\", \"empty_hand\": \"Your hand is empty.\", \"eyes\": \"{eyes} card points · {tricks} tricks\", \"follow\": \"Follow {suit} · play a highlighted card.\", \"hand\": \"Your six-card hand\", \"heart\": \"Hearts\", \"how\": \"Full rules & edition notes\", \"king\": \"King\", \"kontra_hint\": \"Double the deal with Kontra, or pass.\", \"last\": \"Last completed trick\", \"last_winner\": \"{name} won the last trick · {points} points\", \"leaf\": \"Leaves\", \"loading\": \"Waiting for the table…\", \"multiplier\": \"Deal value ×{value}\", \"next\": \"Deal the next hand\", \"nine\": \"Nine\", \"no_cards\": \"Waiting for the lead.\", \"ober\": \"Ober\", \"pass\": \"Pass this call window\", \"play\": \"Play {card}\", \"play_hint\": \"Follow the led suit or trumps when you can.\", \"played_card\": \"{name} played {card}\", \"players\": \"Seats {a} + {b}\", \"private\": \"Other hands stay private.\", \"re\": \"Reply Re ×4\", \"re_hint\": \"Reply with Re for ×4, or pass.\", \"replay\": \"Replay {index} / {total}\", \"result_draw\": \"60–60 draw · credit carries forward\", \"result_plain\": \"Ordinary win\", \"result_schneider\": \"Schneider · 90 or more card points\", \"result_schwarz\": \"Schwarz · all six tricks\", \"rule_0\": \"This is the published Rackoon 24-card Bierkopf game for exactly four players. Opposite seats are permanent partners. Each hand has six tricks; the first partnership to at least21 match points wins. There is no hand limit. The digital dealer is initially drawn, then rotates clockwise. Six cards are dealt to each player in two packets of three; the player left of dealer leads.\", \"rule_1\": \"Each suit has Ace, Ten, King, Ober, Unter, Nine, worth11,10,4,3,2,0 card points. Trumps, strongest first: Acorn/Leaf/Heart/Bell Obers, then those four Unters, then Heart Ace, Ten, King, Nine. Other suits rank Ace, Ten, King, Nine. An Ober or Unter belongs to trumps, not its printed suit.\", \"rule_2\": \"Play clockwise and follow the led plain suit or trumps if held. If void, choose any card. You never have to trump or beat a card. The highest trump wins; without trumps, the highest card in the led suit wins. The trick winner leads next. Played cards and the most recently completed trick remain visible; all other hands stay private.\", \"rule_3\": \"After all six tricks,61+ card points wins1 match point,90+ wins2 for Schneider, and all six tricks wins4 for Schwarz. A zero-point trick still prevents Schwarz. A60–60 draw carries1 point to the next won hand. This edition resolves the publisher’s overlapping90-point rows in favour of Schneider. No auction, solos or called partner apply.\", \"rule_4\": \"Either team may call Kontra during the first trick, doubling its value. Only the opposite team may reply Re during the second trick before playing its own second card, quadrupling the value. No further doubling. Serial call/pass windows before cards preserve these opportunities. Passing does not waive a later timely call. Current draw credits are multiplied; credits already carried from earlier hands are added after multiplying the next winner’s hand value. The source leaves that interaction unspecified; this convention is explicit.\", \"rule_5\": \"This implements Rackoon’s21-point preset, including all legal card plays and Kontra/Re decisions. The final winning partnership shares any pot among its active human members; if both winners are computers, the pot is returned equally to active humans. Source: rackoon.de/app.php?site=app_bierkopf. Allucan and regional91-point Schneider/three-point Schwarz rules describe different editions.\", \"score\": \"{score} / 21\", \"seat\": \"Seat {seat} · {count} cards\", \"server_action\": \"Choose a legal action.\", \"server_call\": \"Pass or make the available announcement.\", \"server_card\": \"Follow suit when possible and play a card from your hand.\", \"server_next\": \"Start the next deal.\", \"server_over\": \"The match is over.\", \"server_wait\": \"Wait for your turn.\", \"spectator\": \"Watching the table\", \"suggested\": \"Suggested: {action}\", \"table_accept\": \"Accept trump\", \"table_bid\": \"Bid {n}\", \"table_cards_after\": \"More cards\", \"table_cards_before\": \"Previous cards\", \"table_hand\": \"Your hand\", \"table_pass\": \"Pass\", \"table_play\": \"Play {card}\", \"table_player\": \"Player {n}\", \"table_reveal_play\": \"Reveal trump and play {card}\", \"table_swap\": \"Exchange {card}\", \"table_team_wins\": \"{names} win\", \"table_trick\": \"Trick {n}\", \"table_trump\": \"Trump {suit}\", \"tap_card\": \"Play any highlighted card.\", \"target\": \"First partnership to 21\", \"team\": \"Team {team}\", \"team_score\": \"Team {team} · {score}/21\", \"ten\": \"Ten\", \"title\": \"Bierkopf\", \"trump\": \"Trump\", \"trump_card\": \"{card} (trump)\", \"trump_guide\": \"Trumps: Obers, Unters and Hearts\", \"unter\": \"Unter\", \"waiting\": \"Waiting for {name}\", \"winner\": \"Team {team} wins the match\", \"your_turn\": \"Your decision, {name}\"};\n\nconst RANKS = ['A', '10', 'K', 'O', 'U', '9'];\nconst RANK_NAMES = ['ace', 'ten', 'king', 'ober', 'unter', 'nine'];\nconst SUITS = ['⚜', '❧', '♥', '♢'];\nconst SUIT_NAMES = ['acorn', 'leaf', 'heart', 'bell'];\nconst POINTS = [11, 10, 4, 3, 2, 0];\n\nconst rank = card => card % 6;\nconst suit = card => Math.floor(card / 6);\nconst trump = card => suit(card) === 2 || rank(card) === 3 || rank(card) === 4;\nconst strength = card => rank(card) === 3 ? 24 - suit(card)\n  : rank(card) === 4 ? 20 - suit(card) : 6 - rank(card);\nconst face = card => RANKS[rank(card)] + SUITS[suit(card)];\n\n// Resolve public feedback from completed cards. The rules engine decides payouts and legality.\nfunction trickWinner(cards) {\n  const lead = cards[0].card;\n  const order = card => trump(card) ? 30 + strength(card)\n    : !trump(lead) && suit(card) === suit(lead) ? strength(card) : 0;\n  return cards.reduce((best, play) => order(play.card) > order(best.card) ? play : best);\n}\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const acting = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay &&\n      Number.isInteger(seat) && seat === acting && seat === view.seat;\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const actions = new Map();\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, key) => args[key]);\n    const name = i => state.players?.[i]?.name || text('table_player', {n: i + 1});\n    const trimmedName = (i, limit = 9) => {\n      const chars = Array.from(name(i));\n      return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : name(i);\n    };\n    const gold = '#ffdc91';\n    const mint = '#bde8d6';\n    const label = (id, content, x, y, font_size, color = '#fff6de') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const cardName = card => text('card_name', {\n      rank: text(RANK_NAMES[rank(card)]), suit: text(SUIT_NAMES[suit(card)]),\n    });\n    const cardLabel = card => trump(card) ? text('trump_card', {card: cardName(card)}) : cardName(card);\n    const piece = (id, type, position, extra = {}) =>\n      scene.pieces.push({id, board: 'table', type, position, ...extra});\n\n    if (!view.scores) {\n      label('status', text('loading'), 16, 14, 24);\n      return {scene};\n    }\n\n    const over = state.status === 'over' || view.stage === 'over';\n    const winner = view.winner_team ?? view.winner;\n    const scored = view.stage === 'between' || view.stage === 'over';\n    const multiplier = view.re ? 4 : view.contra >= 0 ? 2 : 1;\n\n    label('deal', text('deal', {hand: view.hand, trick: Math.min(view.trick + 1, 6)}), 16, 12, 22);\n    label('multiplier', '×' + multiplier, 316, 13, 18, gold);\n    const status = over ? (winner >= 0 ? text('winner', {team: winner + 1}) : text('board_finished'))\n      : Number.isInteger(acting) ? (active ? text('board_turn') : text('board_wait', {name: trimmedName(acting, 18)}))\n      : text('spectator');\n    label('status', status, 16, 43, 28, gold);\n\n    for (let team = 0; team < 2; team++) {\n      const x = 16 + team * 234;\n      const accent = team === 0 ? mint : gold;\n      label('team_' + team, text('team_score', {team: team + 1, score: view.scores[team]}), x, 91, 23, accent);\n      label('members_' + team, [team, team + 2].map(i => {\n        const mark = !over && i === acting ? '▸ ' : '';\n        return mark + trimmedName(i, 8);\n      }).join(' · '), x, 120, 19);\n      label('eyes_' + team, text('eyes', {eyes: view.eyes[team], tricks: view.wonCounts[team] / 4}), x, 145, 17);\n    }\n\n    const current = view.table || [];\n    const last = view.lastTrick || [];\n    const showingLast = !current.length && last.length > 0;\n    const trick = showingLast ? last : current;\n    label('trick_heading', text(showingLast ? 'last' : 'current'), 16, 181, 20, mint);\n    if (view.carry) label('carry', text('carry', {points: view.carry}), 312, 182, 16, gold);\n    if (!trick.length) label('lead', text('no_cards'), 16, 225, 21);\n    for (const [i, entry] of trick.entries()) {\n      const x = 65 + i * 116;\n      piece('table_card_' + entry.card, trump(entry.card) ? 'table_trump' : 'table_plain', {x, y: 246}, {\n        text: face(entry.card),\n        aria_label: text('played_card', {name: name(entry.seat), card: cardLabel(entry.card)}),\n      });\n      label('played_' + i, trimmedName(entry.seat), x - 42, 282, 17);\n    }\n\n    if (last.length) {\n      const lastWinner = trickWinner(last);\n      const points = last.reduce((sum, entry) => sum + POINTS[rank(entry.card)], 0);\n      label('last_winner', text('last_winner', {name: trimmedName(lastWinner.seat, 12), points}), 16, 312, 20, mint);\n      if (!showingLast) {\n        label('last_cards', last.map(({card}) => face(card)).join('   '), 16, 337, 21);\n      }\n    }\n\n    if (scored) {\n      label('deal_result', text('result_' + view.outcome), 16, 383, 21, gold);\n      const award = view.delta.findIndex(points => points > 0);\n      if (award >= 0) label('award', text('award', {team: award + 1, points: view.delta[award]}), 16, 418, 20);\n    } else {\n      label('trumps', text('trump_guide'), 16, 367, 20, gold);\n      const moves = active ? view.choices || [] : [];\n      const legal = new Map(moves.filter(move => move.type === 'play').map(move => [move.card, move]));\n      const hand = view.handCards || [];\n      if (hand.length) label('hand', text('table_hand'), 16, 400, 22, mint);\n      if (active && view.stage === 'call') {\n        label('hint', text(view.trick === 0 ? 'kontra_hint' : 're_hint'), 16, 427, 19);\n      } else if (active && legal.size) {\n        const lead = current[0]?.card;\n        const restricted = legal.size < hand.length && lead !== undefined;\n        const led = lead === undefined ? null : trump(lead) ? 'trump' : SUIT_NAMES[suit(lead)];\n        label('hint', restricted ? text('follow', {suit: text(led)}) : text('tap_card'), 16, 427, 19);\n      }\n\n      const sorted = hand.slice().sort((a, b) => Number(trump(b)) - Number(trump(a))\n        || (trump(a) ? strength(b) - strength(a) : a - b));\n      for (const [i, value] of sorted.entries()) {\n        const position = {x: 82 + (i % 3) * 158, y: 500 + Math.floor(i / 3) * 93};\n        const available = legal.has(value);\n        const type = trump(value) ? 'hand_trump' : 'hand_plain';\n        if (available) piece('legal_' + value, 'highlight', position);\n        piece('hand_card_' + value, legal.size && !available ? 'muted' : type, position, {\n          text: face(value), aria_label: cardLabel(value),\n        });\n        if (available) {\n          const id = 'play_hand_' + value;\n          scene.targets.push({id, board: 'table', position, color: '#00000000',\n            hit_area: {x: -63, y: -43, width: 126, height: 86},\n            aria_label: text('play', {card: cardLabel(value)})});\n          actions.set(id, legal.get(value));\n        }\n      }\n    }\n\n    if (active && !over) {\n      for (const move of view.choices || []) {\n        if (!['pass', 'contra', 're', 'next'].includes(move.type)) continue;\n        scene.controls.push({id: move.type, kind: 'button', label: text(move.type)});\n        actions.set(move.type, move);\n      }\n    }\n    const move = message.event?.type === 'tap' && actions.get(message.event.id);\n    return move ? {scene, make_move: move} : {scene};\n  },\n};\n",
     "motion": {
       "move_ms": 260,
       "turn_pause_ms": 0
