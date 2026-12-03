@@ -112,6 +112,7 @@ test('clicking a scene action submits edits made in browser text fields',async({
   await page.getByTestId('play-pass').getByRole('button').click();
   await expect(page).toHaveURL(/#match=local-/);
   const id=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
+  await page.getByRole('button',{name:'I’m ready',exact:true}).click();
   await page.getByRole('textbox',{name:'First answer'}).fill('alpha');
   await page.getByRole('textbox',{name:'Second answer'}).fill('beta');
   await page.getByRole('button',{name:'Send answers'}).click();
