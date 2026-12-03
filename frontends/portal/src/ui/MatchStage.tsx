@@ -17,6 +17,7 @@ import {isSinglePlayerMatch, matchKind} from './match-kind';
 import {RemoveSavedMatch} from './RemoveSavedMatch';
 import type {MatchHistoryController} from './matchHistory';
 import {matchGameName,matchHandoffNotice} from './match-game';
+import {PreviousOpponents} from './PreviousOpponents';
 
 function TurnClock({deadline,serverTime}:{deadline?:string|null;serverTime?:string|null}) {
   const [clock,setClock]=useState('');
@@ -122,15 +123,18 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     {singlePlayer&&<RemoveSavedMatch match={match} onRemoved={()=>navigate('matches')}/>}
     {!singlePlayer&&pending>0&&<Notice>{copyText("Your move is saved and waiting for server confirmation. The board stays paused so another action cannot conflict with it.")}</Notice>}
     {!singlePlayer&&<Card style={{padding:16}}><Row><Copy style={{fontWeight:'700'}}>{match.bet_per_player?copyText("{v0} tokens per person",{v0:match.bet_per_player}):copyText("Free match")}</Copy><View style={{flex:1}}/><Copy muted>{match.token_pot||0} {copyText("tokens in the pot")}</Copy></Row>{over&&match.token_payouts&&seat&&<Copy style={{color:colors.accent}}>{copyText("Your payout:")} {match.token_payouts[String(seat.player_index)]||0} {copyText("tokens")}</Copy>}
+      {waiting&&match.turn_seconds>0&&<Copy small muted>{copyText('{v0} seconds per turn',{v0:match.turn_seconds})}</Copy>}
       <Row>{availableSeat&&!seat&&(p.account||!invitePrompt)&&<Button disabled={p.loading||Boolean(match.cloud_pending)||!p.network} onPress={()=>p.account?run(()=>p.actions.matchAction('join')):openAccount()}>
-        {awaitingRematch?copyText('Accept rematch'):p.account?t('ui.match.join','Join match'):copyText('Log in to join')}</Button>}
+        {awaitingRematch?copyText('Accept rematch'):match.can_accept_opponent_invite?copyText('Accept invitation'):p.account?t('ui.match.join','Join match'):copyText('Log in to join')}</Button>}
         {awaitingRematch&&match.can_respond_to_rematch&&<Button secondary disabled={p.loading||!p.network} onPress={()=>run(async()=>{await p.actions.matchAction('decline-rematch');navigate('matches');})}>{copyText('Decline rematch')}</Button>}
         {waiting&&owner&&!awaitingRematch&&<Button disabled={Boolean(match.cloud_pending)||!p.network||activePlayers<2||!game?.allowed_player_counts.includes(activePlayers)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}
         {(participant||canLeave)&&<Button danger disabled={!canLeave||Boolean(match.cloud_pending)||!p.network} onPress={()=>setConfirm('leave')}>{t('ui.match.leave','Leave match')}</Button>}
         {playAgainButton}
       </Row>
     </Card>}
-    {inviteUrl&&<Card><Title small>{copyText('Invite friends')}</Title><Copy selectable style={{direction:'ltr'}}>{inviteUrl}</Copy><Row><Button onPress={shareMatch}>{copyText('Share link')}</Button></Row><Copy small muted>{copyText('Friends who open this link join an available seat or watch the match.')}</Copy></Card>}
+    {inviteUrl&&<Card><Title small>{copyText('Invite friends')}</Title><Copy selectable style={{direction:'ltr'}}>{inviteUrl}</Copy><Row><Button onPress={shareMatch}>{copyText('Share link')}</Button></Row><Copy small muted>{copyText('Friends who open this link join an available seat or watch the match.')}</Copy>
+      {owner&&<PreviousOpponents key={sharingScope} match={match}/>}
+    </Card>}
     {hasInstructions&&<Row><View style={{flex:1}}/><Button compact secondary onPress={()=>setHelp(true)}>{t('ui.game.rules','How to play')}</Button></Row>}
     </View>;
   if(declined)return <Card><Title>{gameTitle}</Title><Notice>{copyText('Rematch declined. Any stakes were returned.')}</Notice>

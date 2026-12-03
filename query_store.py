@@ -559,6 +559,10 @@ class QueryStore:
         return self._cache.get_or_fetch(("query", "game_popularity", "page", limit, after), fetch)
 
     def iter_played_game_activity(self, user_id):
+        for row in self.iter_started_match_headers(user_id):
+            yield row["game_id"], dt.datetime.fromisoformat(row["updated_at"])
+
+    def iter_started_match_headers(self, user_id):
         """Read one account's legacy match headers in bounded batches."""
         for field in ("participants", "historical_participants"):
             after = None
@@ -579,7 +583,7 @@ class QueryStore:
                             or row.get("end_reason") == "finished"
                         )
                     ):
-                        yield row["game_id"], dt.datetime.fromisoformat(row["updated_at"])
+                        yield row
                 if len(docs) < 100:
                     break
                 after = docs[-1].id

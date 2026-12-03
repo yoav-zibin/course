@@ -59,6 +59,8 @@ from game_platform.schemas import (
     HealthOut,
     InviteCreate,
     MatchShare,
+    OpponentInvite,
+    PreviousOpponentOut,
     InviteOut,
     InviteViewOut,
     MatchCreate,
@@ -509,6 +511,7 @@ def _match_out(
         match.awaiting_rematch_confirmation and caller_id != match.owner_user_id
         and caller_id in match.reserved_for_user_ids
     )
+    result.can_accept_opponent_invite = platform.has_match_opponent_invite(match, caller_id)
     return result
 
 
@@ -1278,6 +1281,25 @@ def join_match(platform: Platform, caller_id: CallerId, match_id: str,
         platform, platform.join_match(caller_id=caller_id, match_id=match_id, visitor_id=x_visitor_id),
         caller_id=caller_id,
     )
+
+
+@router.get("/matches/{match_id}/previous-opponents")
+def list_match_opponents(platform: Platform, caller_id: CallerId, match_id: str,
+                         response: Response) -> list[PreviousOpponentOut]:
+    response.headers["Cache-Control"] = "private, no-store"
+    return [
+        PreviousOpponentOut(user_id=user.id, display_name=user.display_name, picture_url=user.picture_url,
+                            rating=rating, invited=invited)
+        for user, rating, invited in platform.list_match_opponents(caller_id=caller_id, match_id=match_id)
+    ]
+
+
+@router.post("/matches/{match_id}/invite-opponent")
+def invite_previous_opponent(
+    platform: Platform, caller_id: CallerId, match_id: str, body: OpponentInvite,
+) -> MatchOut:
+    match = platform.invite_previous_opponent(caller_id=caller_id, match_id=match_id, user_id=body.user_id)
+    return _match_out(platform, match, caller_id=caller_id)
 
 
 @router.post("/matches/{match_id}/rematch")

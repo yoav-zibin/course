@@ -78,8 +78,11 @@ has no usable invitation until the server acknowledges it and returns its code.
 The host chooses a supported `target_player_count` of at least two. When it is
 omitted, the lobby uses the pinned game's maximum. The join that fills the
 target starts the match and returns its initial position. The final joiner takes
-seat zero, and the remaining players keep their relative order. The game's
-`newMatch` still determines the opening turn. The host can start early once
+seat zero when joining on their own, and the remaining players keep their
+relative order. Adding a previous opponent to an untimed, zero-token lobby
+seats them immediately and keeps the host in seat zero. Direct invitations to
+timed or staked matches only add a seat once the recipient explicitly joins.
+The game's `newMatch` determines the opening turn. The host can start early once
 the current roster is a size the game supports. If the game permits joins
 after start, they can fill seats up to the chosen limit.
 

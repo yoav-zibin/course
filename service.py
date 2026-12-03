@@ -1767,6 +1767,11 @@ class GamePlatform:
             linked_accounts=(*into.linked_accounts, *moved),
             token_balance=into.token_balance + source.token_balance,
             game_ratings=ratings.merge_ratings(into.game_ratings, source.game_ratings),
+            previous_opponent_ids=(into.previous_opponent_ids | source.previous_opponent_ids)
+            - {into.id, *replaced_ids},
+            previous_opponents_backfilled=(
+                into.previous_opponents_backfilled and source.previous_opponents_backfilled
+            ),
             verified_login_bonus_granted=(
                 into.verified_login_bonus_granted or source.verified_login_bonus_granted
             ),
@@ -1814,6 +1819,7 @@ class GamePlatform:
                     replaced_by_user_id=into_user_id,
                     token_balance=0,
                     game_ratings={},
+                    previous_opponent_ids=frozenset(),
                     notifications=(),
                     linked_accounts=(),
                     replaced_user_ids=(),
@@ -2570,6 +2576,29 @@ class GamePlatform:
             recorder(match.game_id, len(match.seats))
         for user_id in match.human_user_ids:
             self._record_recent_game_for_user(user_id, match.game_id, occurred_at=match.updated_at)
+        if match.effective_match_kind == "multiplayer":
+            self._record_previous_opponents(match.active_human_user_ids)
+
+    def _opponent_account(self, user_id: str) -> User | None:
+        user = self._store.get_user(user_id)
+        try:
+            return self._resolve_replaced(user) if user is not None else None
+        except (NotFoundError, AccountDeletionInProgressError):
+            return None
+
+    def _record_previous_opponents(
+        self, user_ids: Iterable[str], *, joining_user_id: str | None = None,
+    ) -> None:
+        users = {}
+        for user_id in user_ids:
+            if (user := self._opponent_account(user_id)) is not None:
+                users[user.id] = user
+        for user in users.values():
+            opponents = users.keys() - {user.id}
+            if joining_user_id is not None and user.id != joining_user_id:
+                opponents &= {joining_user_id}
+            if not opponents.issubset(user.previous_opponent_ids):
+                self._store.put_user(replace(user, previous_opponent_ids=user.previous_opponent_ids | opponents))
 
     def _record_recent_game_for_user(
         self, user_id: str, game_id: str, *, occurred_at: dt.datetime | None = None
@@ -3032,7 +3061,10 @@ class GamePlatform:
             match = self._get_match(match_id)
             return self._join(match, caller_id=caller_id, visitor_id=visitor_id)
 
-    def _join(self, match: Match, *, caller_id: str, visitor_id: str | None = None) -> Match:
+    def _join(
+        self, match: Match, *, caller_id: str, visitor_id: str | None = None,
+        added_by_owner: bool = False,
+    ) -> Match:
         """Seats [caller_id] in [match]. The caller holds the lock."""
         if not self._match_is_declarative(match):
             raise NotFoundError("match not found")
@@ -3076,7 +3108,7 @@ class GamePlatform:
             auto_start = len(match.seats) + 1 == target_count
             human_user_ids = match.human_user_ids
             seats = _waiting_seats(
-                human_user_ids=([caller_id, *human_user_ids] if auto_start
+                human_user_ids=([caller_id, *human_user_ids] if auto_start and not added_by_owner
                                 else [*human_user_ids, caller_id]),
                 num_computer_opponents=0,
             )
@@ -3092,6 +3124,7 @@ class GamePlatform:
         joined_match = replace(
             match,
             seats=seats,
+            invited_opponent_ids=match.invited_opponent_ids - self._opponent_invites_for(match, caller_id),
             turn_started_at=clock_restart or match.turn_started_at,
             # A join invalidates any pending leave preview.
             pending_leave=None,
@@ -3134,6 +3167,7 @@ class GamePlatform:
                     )
                 )
             self._record_recent_game_for_user(caller_id, saved.game_id, occurred_at=saved.updated_at)
+            self._record_previous_opponents(joined_match.active_human_user_ids, joining_user_id=caller_id)
         joiner = self._store.get_user(caller_id)
         self._notify_match_event(
             "notify.player_joined",
@@ -3149,6 +3183,79 @@ class GamePlatform:
             owner_user_id=match.owner_user_id, user_id=caller_id, visitor_id=visitor_id,
             invite_allocation_id=invite_allocation_id)
         return saved
+
+    def _opponent_invites_for(self, match: Match, user_id: str | None) -> frozenset[str]:
+        if user_id is None or not match.invited_opponent_ids:
+            return frozenset()
+        user = self._opponent_account(user_id)
+        if user is None:
+            return frozenset()
+        return match.invited_opponent_ids & {user.id, *user.replaced_user_ids}
+
+    def has_match_opponent_invite(self, match: Match, user_id: str | None) -> bool:
+        return match.status == "waiting_for_players" and bool(self._opponent_invites_for(match, user_id))
+
+    def _opponent_invite_lobby(self, caller_id: str, match_id: str) -> Match:
+        match = self._get_owned_match(caller_id=caller_id, match_id=match_id)
+        if (match.effective_match_kind != "multiplayer" or match.awaiting_rematch_confirmation
+                or match.status != "waiting_for_players" or not match.seat_of(caller_id)):
+            raise ConflictError("previous opponents can only be invited to an open multiplayer lobby")
+        return match
+
+    def list_match_opponents(
+        self, *, caller_id: str, match_id: str,
+    ) -> list[tuple[User, int, bool]]:
+        self._plain_read(lambda: self._opponent_invite_lobby(caller_id, match_id))
+        self._backfill_previous_opponents(caller_id)
+
+        def read():
+            match = self._opponent_invite_lobby(caller_id, match_id)
+            owner = self._require_user(caller_id)
+            excluded = {caller_id, *match.human_user_ids, *match.removed_user_ids}
+            users = {}
+            for user_id in sorted(owner.previous_opponent_ids):
+                user = self._opponent_account(user_id)
+                if user is None or excluded.intersection((user.id, *user.replaced_user_ids)):
+                    continue
+                users[user.id] = user
+            return [
+                (user, user.game_ratings.get(match.game_id, ratings.INITIAL_RATING),
+                 bool(match.invited_opponent_ids.intersection((user.id, *user.replaced_user_ids))))
+                for user in sorted(users.values(), key=lambda user: (user.display_name.casefold(), user.id))
+            ]
+
+        return self._plain_read(read)
+
+    def invite_previous_opponent(self, *, caller_id: str, match_id: str, user_id: str) -> Match:
+        self._plain_read(lambda: self._get_owned_match(caller_id=caller_id, match_id=match_id))
+        self._backfill_previous_opponents(caller_id)
+        with self._lock:
+            match = self._get_owned_match(caller_id=caller_id, match_id=match_id)
+            owner = self._require_user(caller_id)
+            player = self._opponent_account(user_id)
+            if (player is None or player.id == caller_id
+                    or owner.previous_opponent_ids.isdisjoint((player.id, *player.replaced_user_ids))
+                    and not any(self._opponent_account(uid) == player for uid in owner.previous_opponent_ids)):
+                raise NotFoundError("previous opponent not found")
+            player_ids = {player.id, *player.replaced_user_ids}
+            if not player_ids.isdisjoint(match.human_user_ids):
+                return match
+            match = self._opponent_invite_lobby(caller_id, match_id)
+            if not player_ids.isdisjoint(match.removed_user_ids):
+                raise ForbiddenError("this opponent was removed from this match")
+            if not player_ids.isdisjoint(match.invited_opponent_ids):
+                return match
+            if len(match.seats) >= self._match_capacity(match):
+                raise ConflictError("the match is full")
+            if match.bet_per_player == 0 and match.turn_seconds is None:
+                match = self._join(match, caller_id=player.id, added_by_owner=True)
+                event = "notify.opponent_added"
+            else:
+                match = self._save(replace(match, invited_opponent_ids=match.invited_opponent_ids | {player.id}))
+                event = "notify.opponent_invited"
+            self._notify_match_event(event, match=match, recipient_ids=[player.id],
+                                     actor_name=owner.display_name, tag_suffix="opponent-invite")
+            return match
 
     def request_rematch(self, *, caller_id: str, match_id: str) -> Match:
         with self._lock:
@@ -3860,6 +3967,7 @@ class GamePlatform:
             replace(
                 match,
                 status="ongoing" if turn_indices is not None else "over",
+                invited_opponent_ids=frozenset(),
                 end_reason=None if turn_indices is not None else "finished",
                 outcome=self._logic_outcome(match, result),
                 state=result.get("state"),
@@ -4731,7 +4839,7 @@ class GamePlatform:
             self._attribute_recruitment(self._resolve_replaced(self._require_user(caller_id)), match=match, visitor_id=visitor_id)
             if match.seat_of(caller_id) is not None:
                 return match
-            if (match.awaiting_rematch_confirmation
+            if (match.awaiting_rematch_confirmation or self.has_match_opponent_invite(match, caller_id)
                     or match.invite_code == token and match.status != "waiting_for_players"):
                 return match
             # A valid but full lobby remains viewable, including rematches
@@ -4990,6 +5098,54 @@ class GamePlatform:
                                   recent_game_ids=_dedupe((*current.recent_game_ids, *historical_ids)))
                 store.put_user(updated)
                 return updated
+
+    def _backfill_previous_opponents(self, caller_id: str) -> None:
+        store = self._store
+
+        def load_user():
+            return self._resolve_replaced(self._require_user(caller_id))
+
+        def previous_opponents(user_ids: tuple[str, ...]) -> set[str]:
+            opponents = set()
+            for user_id in user_ids:
+                if getattr(store, "scalable", False):
+                    for row in store.iter_started_match_headers(user_id):
+                        seats = row["seats"]
+                        if (row.get("match_kind") not in (None, "multiplayer")
+                                or any(seat["kind"] == "computer" for seat in seats)):
+                            continue
+                        players = {seat["user_id"] for seat in seats if seat.get("user_id")}
+                        if user_id in players:
+                            opponents.update(players)
+                else:
+                    for match in store.list_matches_involving(user_id):
+                        if (match.effective_match_kind == "multiplayer"
+                                and user_id in match.human_user_ids
+                                and (match.status == "ongoing" or match.status == "over" and (
+                                    match.moves or match.initial_state is not None
+                                    or match.initial_turn_player_indices is not None
+                                    or match.end_reason == "finished"
+                                ))):
+                            opponents.update(match.human_user_ids)
+            return opponents.difference(user_ids)
+
+        while True:
+            user = self._plain_read(load_user)
+            if user.previous_opponents_backfilled:
+                return
+            accounts = (user.id, *user.replaced_user_ids)
+            historical_ids = self._plain_read(lambda: previous_opponents(accounts))
+            with self._lock:
+                current = load_user()
+                if current.previous_opponents_backfilled:
+                    return
+                if accounts != (current.id, *current.replaced_user_ids):
+                    continue
+                store.put_user(replace(
+                    current, previous_opponents_backfilled=True,
+                    previous_opponent_ids=current.previous_opponent_ids | historical_ids,
+                ))
+                return
 
     def _saved_games(self, user: User) -> list[Game]:
         """The user's saved games that can still be played, most recently saved

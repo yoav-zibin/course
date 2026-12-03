@@ -750,6 +750,7 @@ class MatchOut(BaseModel):
     rematch_match_id: str | None
     awaiting_rematch_confirmation: bool = False
     can_respond_to_rematch: bool = False
+    can_accept_opponent_invite: bool = False
     created_at: dt.datetime
     updated_at: dt.datetime
     # Speed matches: seconds per move (None for a regular match); when the human
@@ -1039,6 +1040,18 @@ class InviteCreate(_Request):
 class MatchShare(_Request):
     # A device share/copy action, without recipient or message content.
     channel: Literal["copy_code", "share_link"]
+
+
+class OpponentInvite(_Request):
+    user_id: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+
+
+class PreviousOpponentOut(BaseModel):
+    user_id: str
+    display_name: str
+    picture_url: str
+    rating: int
+    invited: bool
 
 
 class InviteAcceptanceOut(BaseModel):

@@ -138,6 +138,8 @@ class User:
     # Defaults to empty so older account records load unchanged.
     recent_game_ids: tuple[str, ...] = ()
     recent_games_backfilled: bool = False
+    previous_opponent_ids: frozenset[str] = frozenset()
+    previous_opponents_backfilled: bool = False
     token_balance: int = 0
     game_ratings: dict[str, int] = field(default_factory=dict)
     # Awarded only after a successful Google, phone or email login. Persisted
@@ -496,6 +498,8 @@ class Match:
     # A rematch: the original match's players. While it waits, a seat is held for
     # each of them who hasn't joined yet, so a stranger can't take it.
     reserved_for_user_ids: frozenset[str] = frozenset()
+    # Direct invitations awaiting a player's acceptance.
+    invited_opponent_ids: frozenset[str] = frozenset()
     # None is accepted only for pre-migration records. All newly written matches
     # declare their kind; computer records remain private even before migration.
     match_kind: MatchKind | None = None
