@@ -2811,3 +2811,24 @@ tabletop game's combat and influence rules.
 [fury-dracula-v1]: https://buildplay.fun/games/c10ee62f-095a-479b-896b-9e6cd3e1b333/versions/1
 [fury-dracula-wizkids]: https://wizkids.com/2019/01/02/hunt-the-worlds-most-notorious-vampire-in-fury-of-dracula-4th-edition-available-now/
 [fury-dracula-reference]: https://assets.nmds.co.uk/furyofdracula/development/1.0.0/documents/rules-reference.pdf
+
+### Gong Zhu v3
+
+Export the server code, UI reducer, English rules and interface instructions
+from [pinned v2][gong-zhu-v2] as `server.js`, `ui.js`, `rules.txt` and
+`ui_instructions.txt`. Save the rest of the presentation, seven authored
+translations, tutorial and approved examples with schemas as
+`presentation.json`, `translations.json`, `tutorial.json` and `unit_tests.json`.
+Use sorted two-space UTF-8 JSON, LF line endings and one trailing newline
+per file. Apply [gong-zhu-v2.patch](gong-zhu-v2.patch) with `patch -p1`.
+
+The table highlights playable cards, names the active seat, shows the current
+trick alongside the previous winner and cards, and keeps that last trick
+through a new deal. The scores show each seat's total and last deal's change.
+The server reports the winner or draw, including in free matches. The rules
+describe the existing four-seat, four-deal variant with rotating opening
+leads, no exposure or trumps, and lowest penalty total winning. The
+[Pagat rules][gong-zhu-pagat] explain the traditional version and variants.
+
+[gong-zhu-v2]: https://buildplay.fun/games/847c6738-cc21-4459-8adc-67297ff8cc4f/versions/2
+[gong-zhu-pagat]: https://www.pagat.com/reverse/gongzhu.html
