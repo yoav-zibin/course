@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Dala is a two-player abstract strategy game from Sudan, played especially by the Baggara tribes and also known as Herding the Cows (or Herding the Bulls). It is an alignment game with captures, of the same family as the West African game Dara. Traditionally it was played on a raised platform of soft earth, with the board's lines etched into it and holes, called nugar, for the players' sharpened sticks — one set with the bark left on, the other set peeled.\n\nThe board is a 6×6 grid of 36 squares, numbered here 1 to 36 in reading order. Each player has 12 pieces. The first player uses the black pieces and moves first; the second player uses the white pieces.\n\nDrop phase: the board starts empty and the players take turns placing one of their pieces on an empty square, until all twelve pieces of each player are on the board. The four centre squares are special: they must be filled first, so during the opening — the first four placements of the game — a piece may only be placed on a centre square. This implementation treats that as an opening rule only: once the centre has been filled, a centre square emptied later by a capture is an ordinary square.\n\nMovement phase: once all the pieces are down, a turn consists of sliding one of your pieces to an empty square directly above, below, left or right of it. Pieces never jump, and there is no sandwich capture.\n\nRows and captures: a row is exactly three of your pieces in an unbroken horizontal or vertical line. Diagonal rows do not count, and a line of four or more pieces is not a row. Whenever a placement or a slide creates a row that was not there before your move — by landing beside two of your pieces, or by stepping out of a line of four and leaving exactly three behind — you have made a ta'na and you must capture any one enemy piece, wherever it stands on the board; the capture is made as a separate step, and only then does the turn pass. A move that creates two new rows at once still earns only one capture. A row that already stood before your move earns nothing — but a row may be broken and formed again on a later turn to capture again, which is exactly the shuttling manoeuvre the traditional game calls a bull.\n\nWinning: you win by capturing ten enemy pieces, which leaves the enemy with only two pieces in total, on the board and still in hand, so that they can never form a row again. You also win if your opponent begins a movement-phase turn with no legal slide. One safety rule is added by this implementation and is not traditional: if 300 moves are played with no winner, the game is a draw; a capture earned on the 300th move is still made before the draw is declared.",
-  "ui_instructions": "You are the Black player if your name is shown with the dark pieces, and the White player if it is shown with the pale pieces. The board shows the 36 squares; the four tinted squares in the middle are the centre squares, which must be filled first.\n\nAt first you place your pieces: on your turn, tap any empty square to drop a piece there. While the centre is still being filled, only the centre squares are offered. If your placement completes a new row of exactly three of your pieces, the turn stays with you: tap any enemy piece to capture it, and only then does the turn pass.\n\nOnce all twelve pieces of each player are on the board, the moving begins: tap one of your pieces to select it, then tap a highlighted square beside it to slide the piece there. Making a new row of three — including by stepping out of a line of four and leaving exactly three behind — again lets you capture any one enemy piece.\n\nCapture ten enemy pieces, or leave your opponent with no legal slide, to win. The counters above the board show how many moves have been played and how many pieces each player has on the board; the game is drawn if 300 moves pass with no winner.",
+  "ui_instructions": "You are the Black player if your name is shown with the dark pieces, and the White player if it is shown with the pale pieces. The board shows the 36 squares; the four tinted squares in the middle are the centre squares, which must be filled first.\n\nAt first you place your pieces: on your turn, tap any empty square to drop a piece there. While the centre is still being filled, only the centre squares are offered. If your placement completes a new row of exactly three of your pieces, the turn stays with you: tap any enemy piece to capture it, and only then does the turn pass.\n\nOnce all twelve pieces of each player are on the board, the moving begins: tap one of your pieces to select it, then tap a highlighted square beside it to slide the piece there. Making a new row of three — including by stepping out of a line of four and leaving exactly three behind — again lets you capture any one enemy piece.\n\nThe board names the player to act. Each player’s row below the board shows how many pieces are still in reserve and how many that player has captured. Capture ten enemy pieces or block every opposing slide to win. The game draws at the 300-move limit after any pending capture is resolved.",
   "tutorial": {
     "text": "How to play\n\nThe board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty square — but the four centre squares must be filled before any other square may be used. New rows of three can already be formed, and already capture, while pieces are being dropped.\n\nOnce all twelve pieces of each player are down, pieces move: on your turn, slide one of your pieces to an empty square directly beside it. Whenever your placement or slide makes a new row of exactly three of your pieces — including by stepping out of a row of four and leaving three behind — you must capture any one enemy piece.\n\nCapture ten enemy pieces to win, or leave your opponent with no legal slide. If 300 moves pass with no winner, the game is a draw.",
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty square — but the four centre squares must be filled before any other square may be used. New rows of three can already be formed, and already capture, while pieces are being dropped.</p><p>Once all twelve pieces of each player are down, pieces move: on your turn, slide one of your pieces to an empty square directly beside it. Whenever your placement or slide makes a new row of exactly three of your pieces — including by stepping out of a row of four and leaving three behind — you must capture any one enemy piece.</p><p>Capture ten enemy pieces to win, or leave your opponent with no legal slide. If 300 moves pass with no winner, the game is a draw.</p>"
@@ -4153,7 +4153,7 @@
       "display_name": "Dala",
       "short_description": "Dala, el juego sudanés de alineación de las tribus baggara — «arreo de vacas» —: en un tablero de 6×6, dos jugadores colocan doce piezas cada uno (primero las cuatro casillas centrales) y luego las deslizan hacia arriba, abajo, izquierda o derecha; cada fila nueva de exactamente tres otorga la captura de cualquier pieza enemiga, y gana quien capture antes diez piezas enemigas.",
       "game_logic_rules": "Dala es un juego de estrategia abstracto para dos jugadores procedente de Sudán, jugado sobre todo por las tribus baggara y conocido también como Arreo de Vacas (o Arreo de Toros). Es un juego de alineación con capturas, de la misma familia que el juego de África occidental Dara. Tradicionalmente se jugaba sobre una plataforma elevada de tierra blanda, con las líneas del tablero grabadas en ella y agujeros, llamados nugar, para los palos afilados de los jugadores: unos con la corteza puesta y otros pelados.\n\nEl tablero es una cuadrícula de 6×6 con 36 casillas, numeradas aquí del 1 al 36 en orden de lectura. Cada jugador tiene 12 piezas. El primer jugador usa las piezas negras y mueve primero; el segundo jugador usa las piezas blancas.\n\nFase de colocación: el tablero empieza vacío y los jugadores colocan por turnos una de sus piezas en una casilla vacía, hasta que las doce piezas de cada jugador están en el tablero. Las cuatro casillas centrales son especiales: deben ocuparse primero, de modo que durante la apertura — las cuatro primeras colocaciones de la partida — una pieza solo puede colocarse en una casilla central. Esta implementación lo trata como una regla solo de apertura: una vez que el centro se ha llenado, una casilla central vaciada después por una captura es una casilla ordinaria.\n\nFase de movimiento: una vez que todas las piezas están colocadas, un turno consiste en deslizar una de tus piezas a una casilla vacía directamente arriba, abajo, a la izquierda o a la derecha. Las piezas nunca saltan y no hay captura por sándwich.\n\nFilas y capturas: una fila es exactamente tres de tus piezas en una línea horizontal o vertical ininterrumpida. Las filas diagonales no cuentan, y una línea de cuatro o más piezas no es una fila. Siempre que una colocación o un deslizamiento crea una fila que no estaba antes de tu jugada — al caer junto a dos de tus piezas, o al salir de una línea de cuatro dejando exactamente tres detrás — has hecho un ta'na y debes capturar cualquier pieza enemiga, esté donde esté en el tablero; la captura se hace como un paso separado, y solo entonces pasa el turno. Una jugada que crea dos filas nuevas a la vez otorga igualmente una sola captura. Una fila que ya estaba antes de tu jugada no da nada, pero una fila puede romperse y formarse de nuevo en un turno posterior para capturar otra vez, que es exactamente la maniobra de vaivén que el juego tradicional llama un toro.\n\nVictoria: ganas capturando diez piezas enemigas, lo que deja al enemigo con solo dos piezas en total, en el tablero y aún en la mano, de modo que nunca podrá formar una fila de nuevo. También ganas si tu oponente comienza un turno de la fase de movimiento sin ningún deslizamiento legal. Esta implementación añade una regla de seguridad que no es tradicional: si se juegan 300 jugadas sin ganador, la partida es tablas; una captura ganada en la jugada 300 sigue realizándose antes de declarar las tablas.",
-      "game_ui_rules": "Eres el jugador Negro si tu nombre aparece junto a las piezas oscuras, y el jugador Blanco si aparece junto a las piezas claras. El tablero muestra las 36 casillas; las cuatro casillas tintadas del centro son las casillas centrales, que deben ocuparse primero.\n\nAl principio colocas tus piezas: en tu turno, toca cualquier casilla vacía para dejar una pieza allí. Mientras el centro se está llenando, solo se ofrecen las casillas centrales. Si tu colocación completa una fila nueva de exactamente tres de tus piezas, el turno sigue siendo tuyo: toca cualquier pieza enemiga para capturarla, y solo entonces pasa el turno.\n\nUna vez que las doce piezas de cada jugador están en el tablero, empieza el movimiento: toca una de tus piezas para seleccionarla y luego toca una casilla resaltada junto a ella para deslizar la pieza hasta allí. Formar una fila nueva de tres — también saliendo de una línea de cuatro y dejando exactamente tres detrás — te permite de nuevo capturar cualquier pieza enemiga.\n\nCaptura diez piezas enemigas, o deja a tu oponente sin ningún deslizamiento legal, para ganar. Los contadores sobre el tablero muestran cuántas jugadas se han hecho y cuántas piezas tiene cada jugador en el tablero; la partida es tablas si pasan 300 jugadas sin ganador.",
+      "game_ui_rules": "Eres el jugador Negro si tu nombre aparece junto a las piezas oscuras, y el jugador Blanco si aparece junto a las piezas claras. El tablero muestra las 36 casillas; las cuatro casillas tintadas del centro son las casillas centrales, que deben ocuparse primero.\n\nAl principio colocas tus piezas: en tu turno, toca cualquier casilla vacía para dejar una pieza allí. Mientras el centro se está llenando, solo se ofrecen las casillas centrales. Si tu colocación completa una fila nueva de exactamente tres de tus piezas, el turno sigue siendo tuyo: toca cualquier pieza enemiga para capturarla, y solo entonces pasa el turno.\n\nUna vez que las doce piezas de cada jugador están en el tablero, empieza el movimiento: toca una de tus piezas para seleccionarla y luego toca una casilla resaltada junto a ella para deslizar la pieza hasta allí. Formar una fila nueva de tres — también saliendo de una línea de cuatro y dejando exactamente tres detrás — te permite de nuevo capturar cualquier pieza enemiga.\n\nEl tablero indica a quién le toca jugar. Debajo se muestra cuántas fichas le quedan a cada jugador en la reserva y cuántas ha capturado. Gana si capturas diez fichas rivales o bloqueas todos sus movimientos. La partida acaba en tablas al llegar a 300 jugadas, tras resolver cualquier captura pendiente.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty square — but the four centre squares must be filled before any other square may be used. New rows of three can already be formed, and already capture, while pieces are being dropped.": "El tablero empieza vacío. Las negras colocan primero, y los jugadores se turnan para dejar una pieza a la vez en una casilla vacía, pero las cuatro casillas centrales deben ocuparse antes de que pueda usarse cualquier otra casilla. Las filas nuevas de tres ya pueden formarse, y ya capturan, mientras las piezas se están colocando.",
@@ -4176,7 +4176,7 @@
         "pieces": "En el tablero: Negras {black} · Blancas {white}",
         "drop_hint": "Toca una casilla vacía para colocar una pieza.",
         "centre_hint": "Las cuatro casillas centrales deben ocuparse primero.",
-        "capture_hint": "¡Has formado una fila de tres! Toca una pieza enemiga para capturarla.",
+        "capture_hint": "¡Tres en línea! Toca una ficha resaltada para capturarla.",
         "select_hint": "Toca una de tus piezas para seleccionarla.",
         "move_hint": "Toca una casilla resaltada para mover, o toca la pieza otra vez para anular la selección.",
         "square_empty": "Casilla {square}, vacía",
@@ -4209,14 +4209,24 @@
         "morris_move_prompt": "Elige un destino resaltado",
         "morris_clear": "Borrar selección",
         "morris_reserve": "{name} · {n} en reserva",
-        "morris_free": "Haz un movimiento que libere a tu rival"
+        "morris_free": "Haz un movimiento que libere a tu rival",
+        "dala_centre_place": "Coloca una ficha en un punto central resaltado.",
+        "dala_place": "Coloca una ficha en un punto vacío resaltado.",
+        "dala_select": "Elige una de tus fichas resaltadas para moverla.",
+        "dala_phase_capture": "Fase de captura",
+        "dala_phase_place": "Fase de colocación",
+        "dala_phase_slide": "Fase de movimiento",
+        "dala_win_capture": "Diez fichas capturadas.",
+        "dala_win_blocked": "El rival no tiene ningún movimiento legal.",
+        "dala_draw_cap": "Se alcanzó el límite de 300 jugadas.",
+        "dala_counts": "Reserva {reserve} · Capturas {taken}"
       }
     },
     "fr": {
       "display_name": "Dala",
       "short_description": "Dala, le jeu d'alignement soudanais des tribus baggara — « la conduite des vaches » — : sur un plateau de 6×6, deux joueurs posent douze pièces chacun (les quatre cases centrales d'abord), puis les font glisser vers le haut, le bas, la gauche ou la droite ; chaque ligne nouvelle d'exactement trois pièces donne droit à la capture de n'importe quelle pièce adverse, et le premier à en capturer dix gagne.",
       "game_logic_rules": "Dala est un jeu de stratégie abstrait pour deux joueurs venu du Soudan, joué surtout par les tribus baggara et connu aussi sous le nom de « Conduite des vaches » (ou « Conduite des taureaux »). C'est un jeu d'alignement avec captures, de la même famille que le jeu d'Afrique de l'Ouest Dara. On y jouait traditionnellement sur une plateforme surélevée de terre molle, avec les lignes du plateau gravées dedans et des trous, appelés nugar, pour les bâtons aiguisés des joueurs — une série avec l'écorce, l'autre pelée.\n\nLe plateau est une grille de 6×6 de 36 cases, numérotées ici de 1 à 36 dans l'ordre de lecture. Chaque joueur a 12 pièces. Le premier joueur utilise les pièces noires et joue en premier ; le second joueur utilise les pièces blanches.\n\nPhase de pose : le plateau commence vide et les joueurs posent à tour de rôle une de leurs pièces sur une case vide, jusqu'à ce que les douze pièces de chaque joueur soient sur le plateau. Les quatre cases centrales sont spéciales : elles doivent être remplies en premier, de sorte que pendant l'ouverture — les quatre premières poses de la partie — une pièce ne peut être posée que sur une case centrale. Cette implémentation en fait une règle d'ouverture seulement : une fois le centre rempli, une case centrale vidée plus tard par une capture redevient une case ordinaire.\n\nPhase de déplacement : une fois toutes les pièces posées, un tour consiste à faire glisser l'une de vos pièces sur une case vide directement au-dessus, au-dessous, à gauche ou à droite. Les pièces ne sautent jamais, et il n'y a pas de capture par sandwich.\n\nLignes et captures : une ligne est exactement trois de vos pièces dans une ligne horizontale ou verticale ininterrompue. Les lignes diagonales ne comptent pas, et une ligne de quatre pièces ou plus n'est pas une ligne. Chaque fois qu'une pose ou un glissement crée une ligne qui n'existait pas avant votre coup — en arrivant à côté de deux de vos pièces, ou en sortant d'une ligne de quatre en laissant exactement trois derrière — vous avez fait un ta'na et vous devez capturer n'importe quelle pièce adverse, où qu'elle se trouve sur le plateau ; la capture se fait en une étape séparée, et le tour ne passe qu'ensuite. Un coup qui crée deux lignes nouvelles à la fois ne donne toujours qu'une seule capture. Une ligne qui existait déjà avant votre coup ne donne rien — mais une ligne peut être rompue puis formée à nouveau à un tour ultérieur pour capturer encore, ce qui est exactement la manœuvre de va-et-vient que le jeu traditionnel appelle un taureau.\n\nVictoire : vous gagnez en capturant dix pièces adverses, ce qui laisse l'adversaire avec seulement deux pièces au total, sur le plateau et encore en main, de sorte qu'il ne pourra plus jamais former une ligne. Vous gagnez aussi si votre adversaire commence un tour de la phase de déplacement sans aucun glissement légal. Cette implémentation ajoute une règle de sécurité qui n'est pas traditionnelle : si 300 coups sont joués sans vainqueur, la partie est nulle ; une capture gagnée au 300e coup est tout de même effectuée avant que la nullité soit déclarée.",
-      "game_ui_rules": "Vous êtes le joueur Noir si votre nom est affiché avec les pièces sombres, et le joueur Blanc s'il est affiché avec les pièces claires. Le plateau montre les 36 cases ; les quatre cases teintées au milieu sont les cases centrales, qui doivent être remplies en premier.\n\nAu début, vous posez vos pièces : à votre tour, touchez n'importe quelle case vide pour y déposer une pièce. Tant que le centre se remplit, seules les cases centrales sont proposées. Si votre pose complète une nouvelle ligne d'exactement trois de vos pièces, le tour reste à vous : touchez n'importe quelle pièce adverse pour la capturer, et le tour ne passe qu'ensuite.\n\nUne fois les douze pièces de chaque joueur sur le plateau, le déplacement commence : touchez l'une de vos pièces pour la sélectionner, puis touchez une case en surbrillance à côté d'elle pour y faire glisser la pièce. Former une nouvelle ligne de trois — y compris en sortant d'une ligne de quatre en laissant exactement trois derrière — vous permet à nouveau de capturer n'importe quelle pièce adverse.\n\nCapturez dix pièces adverses, ou laissez votre adversaire sans aucun glissement légal, pour gagner. Les compteurs au-dessus du plateau montrent combien de coups ont été joués et combien de pièces chaque joueur a sur le plateau ; la partie est nulle si 300 coups passent sans vainqueur.",
+      "game_ui_rules": "Vous êtes le joueur Noir si votre nom est affiché avec les pièces sombres, et le joueur Blanc s'il est affiché avec les pièces claires. Le plateau montre les 36 cases ; les quatre cases teintées au milieu sont les cases centrales, qui doivent être remplies en premier.\n\nAu début, vous posez vos pièces : à votre tour, touchez n'importe quelle case vide pour y déposer une pièce. Tant que le centre se remplit, seules les cases centrales sont proposées. Si votre pose complète une nouvelle ligne d'exactement trois de vos pièces, le tour reste à vous : touchez n'importe quelle pièce adverse pour la capturer, et le tour ne passe qu'ensuite.\n\nUne fois les douze pièces de chaque joueur sur le plateau, le déplacement commence : touchez l'une de vos pièces pour la sélectionner, puis touchez une case en surbrillance à côté d'elle pour y faire glisser la pièce. Former une nouvelle ligne de trois — y compris en sortant d'une ligne de quatre en laissant exactement trois derrière — vous permet à nouveau de capturer n'importe quelle pièce adverse.\n\nLe plateau indique qui doit jouer. Sous le plateau figurent la réserve et le nombre de prises de chaque joueur. Capturez dix pions adverses ou bloquez tous leurs déplacements pour gagner. La partie est nulle à la limite de 300 coups, après toute prise en attente.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty square — but the four centre squares must be filled before any other square may be used. New rows of three can already be formed, and already capture, while pieces are being dropped.": "Le plateau commence vide. Les Noirs posent en premier, et les joueurs posent à tour de rôle une pièce à la fois sur une case vide — mais les quatre cases centrales doivent être remplies avant qu'aucune autre case puisse être utilisée. De nouvelles lignes de trois peuvent déjà se former, et déjà capturer, pendant que les pièces sont posées.",
@@ -4239,7 +4249,7 @@
         "pieces": "Sur le plateau : Noirs {black} · Blancs {white}",
         "drop_hint": "Touchez une case vide pour poser une pièce.",
         "centre_hint": "Les quatre cases centrales doivent être remplies en premier.",
-        "capture_hint": "Vous avez formé une ligne de trois ! Touchez une pièce adverse pour la capturer.",
+        "capture_hint": "Trois alignés ! Touchez un pion en surbrillance pour le prendre.",
         "select_hint": "Touchez l'une de vos pièces pour la sélectionner.",
         "move_hint": "Touchez une case en surbrillance pour déplacer, ou touchez à nouveau la pièce pour la désélectionner.",
         "square_empty": "Case {square}, vide",
@@ -4272,14 +4282,24 @@
         "morris_move_prompt": "Choisissez une destination en surbrillance",
         "morris_clear": "Effacer la sélection",
         "morris_reserve": "{name} · {n} en réserve",
-        "morris_free": "Jouez un coup qui libère votre adversaire"
+        "morris_free": "Jouez un coup qui libère votre adversaire",
+        "dala_centre_place": "Placez un pion sur un point central en surbrillance.",
+        "dala_place": "Placez un pion sur un point libre en surbrillance.",
+        "dala_select": "Sélectionnez un de vos pions en surbrillance.",
+        "dala_phase_capture": "Phase de prise",
+        "dala_phase_place": "Phase de placement",
+        "dala_phase_slide": "Phase de déplacement",
+        "dala_win_capture": "Dix pions capturés.",
+        "dala_win_blocked": "L’adversaire ne peut déplacer aucun pion.",
+        "dala_draw_cap": "La limite de 300 coups est atteinte.",
+        "dala_counts": "Réserve {reserve} · Prises {taken}"
       }
     },
     "de": {
       "display_name": "Dala",
       "short_description": "Dala, das sudanesische Ausrichtungsspiel der Baggara-Stämme — „das Hüten der Kühe“: Auf einem 6×6-Brett legen zwei Spieler je zwölf Steine ab (zuerst die vier mittleren Felder) und ziehen sie dann aufwärts, abwärts, links oder rechts; jede neue Reihe aus genau drei Steinen erlaubt das Schlagen eines beliebigen gegnerischen Steins, und wer zuerst zehn gegnerische Steine schlägt, gewinnt.",
       "game_logic_rules": "Dala ist ein abstraktes Strategiespiel für zwei Spieler aus dem Sudan, das vor allem von den Baggara-Stämmen gespielt wird und auch als „Hüten der Kühe“ (oder „Hüten der Stiere“) bekannt ist. Es ist ein Ausrichtungsspiel mit Schlagen, aus derselben Familie wie das westafrikanische Spiel Dara. Traditionell wurde es auf einer erhöhten Plattform aus weicher Erde gespielt, mit den Linien des Brettes darin eingeritzt und Löchern, nugar genannt, für die angespitzten Stöcke der Spieler — die einen mit Rinde, die anderen geschält.\n\nDas Brett ist ein 6×6-Raster mit 36 Feldern, hier in Leserichtung von 1 bis 36 nummeriert. Jeder Spieler hat 12 Steine. Der erste Spieler benutzt die schwarzen Steine und zieht zuerst; der zweite Spieler benutzt die weißen Steine.\n\nAblegephase: Das Brett beginnt leer, und die Spieler legen abwechselnd einen ihrer Steine auf ein leeres Feld, bis alle zwölf Steine jedes Spielers auf dem Brett liegen. Die vier mittleren Felder sind besonders: Sie müssen zuerst gefüllt werden, sodass während der Eröffnung — den ersten vier Ablagen der Partie — ein Stein nur auf ein mittleres Feld gelegt werden darf. Diese Umsetzung behandelt das als reine Eröffnungsregel: Ist die Mitte einmal gefüllt, ist ein später durch ein Schlagen geleertes Mittelfeld ein gewöhnliches Feld.\n\nZugphase: Sind alle Steine abgelegt, besteht ein Zug darin, einen eigenen Stein auf ein leeres Feld unmittelbar darüber, darunter, links oder rechts davon zu ziehen. Steine springen niemals, und es gibt kein Einschluss-Schlagen.\n\nReihen und Schlagen: Eine Reihe ist genau drei eigene Steine in einer ununterbrochenen waagerechten oder senkrechten Linie. Diagonale Reihen zählen nicht, und eine Linie aus vier oder mehr Steinen ist keine Reihe. Immer wenn eine Ablage oder ein Zug eine Reihe schafft, die vor Ihrem Zug nicht da war — indem Sie neben zwei eigene Steine gelangen oder aus einer Viererlinie heraustreten und genau drei zurücklassen —, haben Sie ein Ta'na gemacht und müssen einen beliebigen gegnerischen Stein schlagen, wo immer er auf dem Brett steht; das Schlagen erfolgt als eigener Schritt, und erst danach geht der Zug weiter. Ein Zug, der zwei neue Reihen auf einmal schafft, erlaubt trotzdem nur ein Schlagen. Eine Reihe, die vor Ihrem Zug schon bestand, bringt nichts — aber eine Reihe kann in einem späteren Zug aufgelöst und neu gebildet werden, um erneut zu schlagen, genau das Pendelmanöver, das das traditionelle Spiel einen Stier nennt.\n\nSieg: Sie gewinnen, indem Sie zehn gegnerische Steine schlagen, was dem Gegner nur zwei Steine insgesamt lässt, auf dem Brett und noch in der Hand, sodass er nie wieder eine Reihe bilden kann. Sie gewinnen auch, wenn Ihr Gegner einen Zug der Zugphase ohne jeden legalen Zug beginnt. Diese Umsetzung fügt eine Sicherheitsregel hinzu, die nicht traditionell ist: Werden 300 Züge ohne Sieger gespielt, ist die Partie unentschieden; ein mit dem 300. Zug verdientes Schlagen wird noch ausgeführt, bevor das Unentschieden erklärt wird.",
-      "game_ui_rules": "Sie sind der schwarze Spieler, wenn Ihr Name bei den dunklen Steinen steht, und der weiße Spieler, wenn er bei den hellen Steinen steht. Das Brett zeigt die 36 Felder; die vier getönten Felder in der Mitte sind die Mittelfelder, die zuerst gefüllt werden müssen.\n\nZuerst legen Sie Ihre Steine ab: Tippen Sie in Ihrem Zug auf ein beliebiges leeres Feld, um dort einen Stein abzulegen. Solange die Mitte gefüllt wird, werden nur die Mittelfelder angeboten. Vervollständigt Ihre Ablage eine neue Reihe aus genau drei eigenen Steinen, bleibt der Zug bei Ihnen: Tippen Sie auf einen beliebigen gegnerischen Stein, um ihn zu schlagen, und erst danach geht der Zug weiter.\n\nSobald alle zwölf Steine jedes Spielers auf dem Brett liegen, beginnt das Ziehen: Tippen Sie auf einen eigenen Stein, um ihn auszuwählen, und dann auf ein markiertes Feld daneben, um den Stein dorthin zu ziehen. Eine neue Dreierreihe zu bilden — auch indem Sie aus einer Viererlinie heraustreten und genau drei zurücklassen — erlaubt Ihnen erneut, einen beliebigen gegnerischen Stein zu schlagen.\n\nSchlagen Sie zehn gegnerische Steine oder lassen Sie Ihren Gegner ohne legalen Zug zurück, um zu gewinnen. Die Zähler über dem Brett zeigen, wie viele Züge gespielt wurden und wie viele Steine jeder Spieler auf dem Brett hat; die Partie ist unentschieden, wenn 300 Züge ohne Sieger vergehen.",
+      "game_ui_rules": "Sie sind der schwarze Spieler, wenn Ihr Name bei den dunklen Steinen steht, und der weiße Spieler, wenn er bei den hellen Steinen steht. Das Brett zeigt die 36 Felder; die vier getönten Felder in der Mitte sind die Mittelfelder, die zuerst gefüllt werden müssen.\n\nZuerst legen Sie Ihre Steine ab: Tippen Sie in Ihrem Zug auf ein beliebiges leeres Feld, um dort einen Stein abzulegen. Solange die Mitte gefüllt wird, werden nur die Mittelfelder angeboten. Vervollständigt Ihre Ablage eine neue Reihe aus genau drei eigenen Steinen, bleibt der Zug bei Ihnen: Tippen Sie auf einen beliebigen gegnerischen Stein, um ihn zu schlagen, und erst danach geht der Zug weiter.\n\nSobald alle zwölf Steine jedes Spielers auf dem Brett liegen, beginnt das Ziehen: Tippen Sie auf einen eigenen Stein, um ihn auszuwählen, und dann auf ein markiertes Feld daneben, um den Stein dorthin zu ziehen. Eine neue Dreierreihe zu bilden — auch indem Sie aus einer Viererlinie heraustreten und genau drei zurücklassen — erlaubt Ihnen erneut, einen beliebigen gegnerischen Stein zu schlagen.\n\nÜber dem Brett steht, wer am Zug ist. Unter dem Brett stehen der Vorrat und die Anzahl der geschlagenen Steine pro Spieler. Wer zehn gegnerische Steine schlägt oder alle gegnerischen Züge blockiert, gewinnt. Nach 300 Zügen endet die Partie unentschieden, sobald ein noch ausstehender Schlag ausgeführt wurde.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty square — but the four centre squares must be filled before any other square may be used. New rows of three can already be formed, and already capture, while pieces are being dropped.": "Das Brett beginnt leer. Schwarz legt zuerst, und die Spieler legen abwechselnd einen Stein nach dem anderen auf ein leeres Feld — aber die vier Mittelfelder müssen gefüllt sein, bevor irgendein anderes Feld benutzt werden darf. Neue Dreierreihen können schon entstehen und schon schlagen, während die Steine abgelegt werden.",
@@ -4302,7 +4322,7 @@
         "pieces": "Auf dem Brett: Schwarz {black} · Weiß {white}",
         "drop_hint": "Tippen Sie auf ein leeres Feld, um einen Stein abzulegen.",
         "centre_hint": "Die vier mittleren Felder müssen zuerst gefüllt werden.",
-        "capture_hint": "Sie haben eine Dreierreihe gebildet! Tippen Sie auf einen gegnerischen Stein, um ihn zu schlagen.",
+        "capture_hint": "Drei in einer Reihe! Tippe auf einen markierten Stein.",
         "select_hint": "Tippen Sie auf einen eigenen Stein, um ihn auszuwählen.",
         "move_hint": "Tippen Sie auf ein markiertes Feld zum Ziehen, oder tippen Sie den Stein erneut an, um die Auswahl aufzuheben.",
         "square_empty": "Feld {square}, leer",
@@ -4335,14 +4355,24 @@
         "morris_move_prompt": "Wähle ein markiertes Zielfeld",
         "morris_clear": "Auswahl aufheben",
         "morris_reserve": "{name} · {n} in Reserve",
-        "morris_free": "Mache einen Zug, der deinen Gegner befreit"
+        "morris_free": "Mache einen Zug, der deinen Gegner befreit",
+        "dala_centre_place": "Setze einen Stein auf ein markiertes Mittelfeld.",
+        "dala_place": "Setze einen Stein auf ein markiertes freies Feld.",
+        "dala_select": "Wähle einen deiner markierten Steine zum Ziehen.",
+        "dala_phase_capture": "Schlagphase",
+        "dala_phase_place": "Setzphase",
+        "dala_phase_slide": "Zugphase",
+        "dala_win_capture": "Zehn Steine geschlagen.",
+        "dala_win_blocked": "Der Gegner kann keinen Stein ziehen.",
+        "dala_draw_cap": "Das Limit von 300 Zügen ist erreicht.",
+        "dala_counts": "Vorrat {reserve} · Geschlagen {taken}"
       }
     },
     "pt": {
       "display_name": "Dala",
       "short_description": "Dala, o jogo sudanês de alinhamento das tribos baggara — «pastoreio das vacas» —: num tabuleiro de 6×6, dois jogadores colocam doze peças cada (primeiro as quatro casas centrais) e depois deslizam-nas para cima, para baixo, para a esquerda ou para a direita; cada fila nova de exatamente três peças concede a captura de qualquer peça inimiga, e o primeiro a capturar dez peças inimigas vence.",
       "game_logic_rules": "Dala é um jogo de estratégia abstrato para dois jogadores do Sudão, jogado sobretudo pelas tribos baggara e também conhecido como Pastoreio das Vacas (ou Pastoreio dos Touros). É um jogo de alinhamento com capturas, da mesma família do jogo da África Ocidental Dara. Tradicionalmente, jogava-se numa plataforma elevada de terra mole, com as linhas do tabuleiro gravadas nela e buracos, chamados nugar, para os paus afiados dos jogadores — uns com a casca posta, outros descascados.\n\nO tabuleiro é uma grelha de 6×6 com 36 casas, numeradas aqui de 1 a 36 por ordem de leitura. Cada jogador tem 12 peças. O primeiro jogador usa as peças pretas e joga primeiro; o segundo jogador usa as peças brancas.\n\nFase de colocação: o tabuleiro começa vazio e os jogadores colocam à vez uma das suas peças numa casa vazia, até que as doze peças de cada jogador estejam no tabuleiro. As quatro casas centrais são especiais: devem ser preenchidas primeiro, de modo que durante a abertura — as quatro primeiras colocações da partida — uma peça só pode ser colocada numa casa central. Esta implementação trata isso como uma regra apenas de abertura: uma vez preenchido o centro, uma casa central esvaziada depois por uma captura é uma casa comum.\n\nFase de movimento: depois de todas as peças colocadas, um turno consiste em deslizar uma das suas peças para uma casa vazia diretamente acima, abaixo, à esquerda ou à direita. As peças nunca saltam e não há captura por sanduíche.\n\nFilas e capturas: uma fila é exatamente três das suas peças numa linha horizontal ou vertical ininterrupta. As filas diagonais não contam, e uma linha de quatro ou mais peças não é uma fila. Sempre que uma colocação ou um deslizamento cria uma fila que não existia antes da sua jogada — ao pousar ao lado de duas das suas peças, ou ao sair de uma linha de quatro deixando exatamente três atrás — você fez um ta'na e deve capturar qualquer peça inimiga, onde quer que ela esteja no tabuleiro; a captura é feita como um passo separado, e só então o turno passa. Uma jogada que cria duas filas novas ao mesmo tempo concede mesmo assim apenas uma captura. Uma fila que já existia antes da sua jogada não dá nada — mas uma fila pode ser desfeita e formada outra vez num turno posterior para capturar de novo, que é exatamente a manobra de vaivém que o jogo tradicional chama de touro.\n\nVitória: você vence capturando dez peças inimigas, o que deixa o inimigo com apenas duas peças no total, no tabuleiro e ainda na mão, de modo que ele nunca poderá formar uma fila de novo. Você também vence se o seu oponente começar um turno da fase de movimento sem nenhum deslizamento legal. Esta implementação adiciona uma regra de segurança que não é tradicional: se forem jogadas 300 jogadas sem vencedor, a partida é um empate; uma captura conquistada na 300.ª jogada é realizada antes de o empate ser declarado.",
-      "game_ui_rules": "Você é o jogador das Pretas se o seu nome for mostrado com as peças escuras, e o jogador das Brancas se for mostrado com as peças claras. O tabuleiro mostra as 36 casas; as quatro casas tingidas no meio são as casas centrais, que devem ser preenchidas primeiro.\n\nNo início, você coloca as suas peças: no seu turno, toque em qualquer casa vazia para deixar uma peça lá. Enquanto o centro está a ser preenchido, só são oferecidas as casas centrais. Se a sua colocação completar uma fila nova de exatamente três das suas peças, o turno continua seu: toque em qualquer peça inimiga para capturá-la, e só então o turno passa.\n\nDepois de as doze peças de cada jogador estarem no tabuleiro, começa o movimento: toque numa das suas peças para selecioná-la e depois toque numa casa destacada ao lado dela para deslizar a peça até lá. Formar uma fila nova de três — também saindo de uma linha de quatro e deixando exatamente três atrás — permite-lhe de novo capturar qualquer peça inimiga.\n\nCapture dez peças inimigas, ou deixe o seu oponente sem nenhum deslizamento legal, para vencer. Os contadores acima do tabuleiro mostram quantas jogadas foram feitas e quantas peças cada jogador tem no tabuleiro; a partida é um empate se passarem 300 jogadas sem vencedor.",
+      "game_ui_rules": "Você é o jogador das Pretas se o seu nome for mostrado com as peças escuras, e o jogador das Brancas se for mostrado com as peças claras. O tabuleiro mostra as 36 casas; as quatro casas tingidas no meio são as casas centrais, que devem ser preenchidas primeiro.\n\nNo início, você coloca as suas peças: no seu turno, toque em qualquer casa vazia para deixar uma peça lá. Enquanto o centro está a ser preenchido, só são oferecidas as casas centrais. Se a sua colocação completar uma fila nova de exatamente três das suas peças, o turno continua seu: toque em qualquer peça inimiga para capturá-la, e só então o turno passa.\n\nDepois de as doze peças de cada jogador estarem no tabuleiro, começa o movimento: toque numa das suas peças para selecioná-la e depois toque numa casa destacada ao lado dela para deslizar a peça até lá. Formar uma fila nova de três — também saindo de uma linha de quatro e deixando exatamente três atrás — permite-lhe de novo capturar qualquer peça inimiga.\n\nO tabuleiro indica de quem é a vez. Abaixo, cada jogador vê quantas peças ainda tem na reserva e quantas capturou. Capture dez peças do adversário ou bloqueie todos os seus movimentos para vencer. A partida termina empatada ao atingir 300 jogadas, depois de qualquer captura pendente.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty square — but the four centre squares must be filled before any other square may be used. New rows of three can already be formed, and already capture, while pieces are being dropped.": "O tabuleiro começa vazio. As pretas colocam primeiro, e os jogadores colocam à vez uma peça de cada vez numa casa vazia — mas as quatro casas centrais devem ser preenchidas antes de qualquer outra casa poder ser usada. Filas novas de três já podem formar-se, e já capturam, enquanto as peças estão a ser colocadas.",
@@ -4365,7 +4395,7 @@
         "pieces": "No tabuleiro: Pretas {black} · Brancas {white}",
         "drop_hint": "Toque numa casa vazia para colocar uma peça.",
         "centre_hint": "As quatro casas centrais devem ser preenchidas primeiro.",
-        "capture_hint": "Você formou uma fila de três! Toque numa peça inimiga para capturá-la.",
+        "capture_hint": "Três em linha! Toque numa peça destacada para capturá-la.",
         "select_hint": "Toque numa das suas peças para selecioná-la.",
         "move_hint": "Toque numa casa destacada para mover, ou toque na peça outra vez para anular a seleção.",
         "square_empty": "Casa {square}, vazia",
@@ -4398,14 +4428,24 @@
         "morris_move_prompt": "Escolha um destino destacado",
         "morris_clear": "Limpar seleção",
         "morris_reserve": "{name} · {n} na reserva",
-        "morris_free": "Faça uma jogada que libere seu oponente"
+        "morris_free": "Faça uma jogada que libere seu oponente",
+        "dala_centre_place": "Coloque uma peça num ponto central destacado.",
+        "dala_place": "Coloque uma peça num ponto vazio destacado.",
+        "dala_select": "Selecione uma das suas peças destacadas para mover.",
+        "dala_phase_capture": "Fase de captura",
+        "dala_phase_place": "Fase de colocação",
+        "dala_phase_slide": "Fase de movimento",
+        "dala_win_capture": "Dez peças capturadas.",
+        "dala_win_blocked": "O adversário não tem movimentos legais.",
+        "dala_draw_cap": "O limite de 300 jogadas foi atingido.",
+        "dala_counts": "Reserva {reserve} · Capturas {taken}"
       }
     },
     "zh": {
       "display_name": "达拉",
       "short_description": "达拉是苏丹巴加拉部落的对齐棋类游戏，又名“放牛”：在6×6的棋盘上，两名玩家各放下十二枚棋子（先放中间的四个格子），然后向上、下、左、右滑动棋子；每当新组成恰好三子一线，即可吃掉任意一枚敌子，率先吃掉十枚敌子者获胜。",
       "game_logic_rules": "达拉是来自苏丹的双人抽象策略棋类游戏，尤其流行于巴加拉部落，又名“放牛”（或“放公牛”）。它是一种带吃子的对齐类游戏，与西非的达拉棋同属一族。传统上，人们在一块隆起的软土台上玩这种游戏：棋盘的线条刻在土里，称为努加尔的小洞用来插玩家的削尖木棍——一方的木棍留着树皮，另一方的则剥去树皮。\n\n棋盘是6×6的网格，共36个格子，这里按阅读顺序编号为1到36。每位玩家有12枚棋子。先手玩家使用黑子并先行，后手玩家使用白子。\n\n放子阶段：棋盘起初是空的，两位玩家轮流将自己的一枚棋子放在一个空格上，直到每位玩家的十二枚棋子全部放到棋盘上。中间的四个格子很特殊：必须先填满它们，因此在开局——即全盘的前四次放子——中，棋子只能放在中间的格子上。本实现将此仅视为开局规则：一旦中间被填满，之后因吃子而空出的中间格子就是普通格子。\n\n行棋阶段：所有棋子都放下后，一回合就是将自己的一枚棋子滑到紧邻其上、下、左、右的一个空格。棋子从不跳跃，也没有夹吃。\n\n成行与吃子：一行是恰好三枚自己的棋子连成一条不断的横线或竖线。斜线不算，四枚或更多棋子连成的线也不是一行。每当一次放子或滑动形成一条在你行动之前不存在的新行时——无论是落在两枚自己的棋子旁边，还是从四子一线中走出、在身后留下恰好三子——你就完成了一次“塔纳”，必须吃掉任意一枚敌子，无论它在棋盘上的什么位置；吃子作为单独的一步进行，之后才轮到对方。一次行动同时形成两条新行，也仍然只吃一子。一条在你行动之前就已存在的行不会带来任何好处——但一条行可以在之后的回合中先拆开再重新组成，从而再次吃子，这正是传统游戏称为“公牛”的往返机动。\n\n获胜：吃掉十枚敌子即可获胜，此时对手总共只剩两枚棋子（棋盘上加上手中未放的），永远无法再组成一行。如果对手在行棋阶段开始一回合时没有任何合法的滑动，你也获胜。本实现另加了一条并非传统的保险规则：如果打满300步仍无胜者，则本局为和棋；在第300步赢得的吃子仍会先执行，然后才宣布和棋。",
-      "game_ui_rules": "如果您的名字与深色棋子一起显示，您就是黑方；如果与浅色棋子一起显示，您就是白方。棋盘显示36个格子；中间四个带底色的格子是中央格，必须先填满。\n\n起初您要放置棋子：在您的回合，点击任意空格即可在那里放下一枚棋子。在中央尚未填满时，只会提供中央格。如果您的放置新组成恰好三枚自己棋子的一行，回合仍归您：点击任意一枚敌子即可将其吃掉，之后才轮到对方。\n\n当每位玩家的十二枚棋子都放到棋盘上后，行棋开始：点击自己的一枚棋子将其选中，再点击它旁边高亮的格子，即可把棋子滑到那里。新组成三子一线——包括从四子一线中走出、在身后留下恰好三子——同样可以让您吃掉任意一枚敌子。\n\n吃掉十枚敌子，或让对手没有任何合法的滑动，即可获胜。棋盘上方的计数器显示已走的步数以及每位玩家在棋盘上的棋子数；如果300步过后仍无胜者，则为和棋。",
+      "game_ui_rules": "如果您的名字与深色棋子一起显示，您就是黑方；如果与浅色棋子一起显示，您就是白方。棋盘显示36个格子；中间四个带底色的格子是中央格，必须先填满。\n\n起初您要放置棋子：在您的回合，点击任意空格即可在那里放下一枚棋子。在中央尚未填满时，只会提供中央格。如果您的放置新组成恰好三枚自己棋子的一行，回合仍归您：点击任意一枚敌子即可将其吃掉，之后才轮到对方。\n\n当每位玩家的十二枚棋子都放到棋盘上后，行棋开始：点击自己的一枚棋子将其选中，再点击它旁边高亮的格子，即可把棋子滑到那里。新组成三子一线——包括从四子一线中走出、在身后留下恰好三子——同样可以让您吃掉任意一枚敌子。\n\n棋盘上方显示轮到谁，下方显示双方的待落棋子数和已吃棋子数。吃掉对手十枚棋子，或使对手无棋可走，即可获胜。达到 300 步上限后，完成尚未进行的吃子即判和。",
       "tutorial_strings": {
         "How to play": "玩法",
         "The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty square — but the four centre squares must be filled before any other square may be used. New rows of three can already be formed, and already capture, while pieces are being dropped.": "棋盘起初是空的。黑方先放，两位玩家轮流一次将一枚棋子放在一个空格上——但必须先填满中间的四个格子，才能使用其他任何格子。在放子过程中，就已经可以组成新的三子一线，并且已经可以吃子。",
@@ -4428,7 +4468,7 @@
         "pieces": "棋盘上：黑方 {black} · 白方 {white}",
         "drop_hint": "点击一个空格来放置一枚棋子。",
         "centre_hint": "必须先填满中间的四个格子。",
-        "capture_hint": "您组成了三子一线！点击一枚敌子将其吃掉。",
+        "capture_hint": "三子连线！点击高亮的棋子将其吃掉。",
         "select_hint": "点击自己的一枚棋子将其选中。",
         "move_hint": "点击高亮的格子进行移动，或再次点击该棋子取消选择。",
         "square_empty": "第{square}格，空",
@@ -4461,14 +4501,24 @@
         "morris_move_prompt": "选择高亮的目标格",
         "morris_clear": "清除选择",
         "morris_reserve": "{name} · 备用 {n}",
-        "morris_free": "走一步，让对手能移动"
+        "morris_free": "走一步，让对手能移动",
+        "dala_centre_place": "将棋子放在高亮的中心点上。",
+        "dala_place": "将棋子放在高亮的空点上。",
+        "dala_select": "选中一枚高亮的己方棋子以移动。",
+        "dala_phase_capture": "吃子阶段",
+        "dala_phase_place": "落子阶段",
+        "dala_phase_slide": "移动阶段",
+        "dala_win_capture": "已吃掉十枚棋子。",
+        "dala_win_blocked": "对手无棋可走。",
+        "dala_draw_cap": "已达到 300 步上限。",
+        "dala_counts": "待落 {reserve} · 已吃 {taken}"
       }
     },
     "hi": {
       "display_name": "डाला",
       "short_description": "डाला, बग्गारा जनजातियों का सूडानी संरेखण खेल — «गायों को हांकना» —: 6×6 के बोर्ड पर दो खिलाड़ी बारह-बारह मोहरे रखते हैं (पहले बीच के चार खाने) और फिर उन्हें ऊपर, नीचे, बाएँ या दाएँ सरकाते हैं; ठीक तीन मोहरों की हर नई पंक्ति किसी भी शत्रु मोहरे को मारने का अधिकार देती है, और जो पहले दस शत्रु मोहरे मारता है, वह जीतता है।",
       "game_logic_rules": "डाला सूडान का दो खिलाड़ियों वाला अमूर्त रणनीति खेल है, जिसे विशेष रूप से बग्गारा जनजातियाँ खेलती हैं और जिसे गायों को हांकना (या बैलों को हांकना) भी कहते हैं। यह मारने की सुविधा वाला संरेखण खेल है, उसी परिवार का जिसका पश्चिमी अफ़्रीकी खेल डारा है। पारंपरिक रूप से यह नरम मिट्टी के उठे हुए चबूतरे पर खेला जाता था, जिस पर बोर्ड की रेखाएँ खोदी जाती थीं और खिलाड़ियों की नुकीली लकड़ियों के लिए नुगर नाम के गड्ढे होते थे — एक समूह की लकड़ियों पर छाल लगी रहती थी, दूसरे की छिली हुई।\n\nबोर्ड 6×6 का जाल है जिसमें 36 खाने हैं, यहाँ पढ़ने के क्रम में 1 से 36 तक क्रमांकित। प्रत्येक खिलाड़ी के पास 12 मोहरे हैं। पहला खिलाड़ी काले मोहरे इस्तेमाल करता है और पहले चलता है; दूसरा खिलाड़ी सफ़ेद मोहरे इस्तेमाल करता है।\n\nरखने का चरण: बोर्ड खाली शुरू होता है और खिलाड़ी बारी-बारी से अपना एक मोहरा किसी खाली खाने में रखते हैं, जब तक कि प्रत्येक खिलाड़ी के बारहों मोहरे बोर्ड पर न आ जाएँ। बीच के चार खाने विशेष हैं: उन्हें सबसे पहले भरना होता है, इसलिए शुरुआत में — खेल की पहली चार चालों में — मोहरा केवल बीच के खाने में ही रखा जा सकता है। यह कार्यान्वयन इसे केवल शुरुआत का नियम मानता है: एक बार बीच भर जाने के बाद, बाद में किसी मार से खाली हुआ बीच का खाना सामान्य खाना होता है।\n\nचलने का चरण: सभी मोहरे रखे जाने के बाद, एक बारी में अपने किसी मोहरे को उसके ठीक ऊपर, नीचे, बाएँ या दाएँ के खाली खाने में सरकाया जाता है। मोहरे कभी कूदते नहीं हैं, और सैंडविच मार नहीं होती।\n\nपंक्तियाँ और मार: पंक्ति आपकी ठीक तीन मोहरों की अटूट क्षैतिज या ऊर्ध्वाधर रेखा होती है। तिरछी पंक्तियाँ नहीं गिनी जातीं, और चार या अधिक मोहरों की रेखा पंक्ति नहीं होती। जब भी कोई रखना या सरकाना ऐसी पंक्ति बनाता है जो आपकी चाल से पहले नहीं थी — अपने दो मोहरों के बगल में उतरकर, या चार की रेखा से बाहर निकलकर पीछे ठीक तीन छोड़कर — तो आपने ता'ना बनाया है और आपको कोई भी शत्रु मोहरा मारना होगा, वह बोर्ड पर कहीं भी हो; मार एक अलग कदम के रूप में होती है, और तभी बारी आगे बढ़ती है। एक चाल जो एक साथ दो नई पंक्तियाँ बनाती है, फिर भी केवल एक ही मार देती है। जो पंक्ति आपकी चाल से पहले से खड़ी थी, वह कुछ नहीं देती — लेकिन किसी पंक्ति को बाद की बारी में तोड़कर फिर बनाया जा सकता है ताकि फिर मारा जा सके, जो ठीक वही आने-जाने वाली युक्ति है जिसे पारंपरिक खेल बैल कहता है।\n\nजीत: आप दस शत्रु मोहरे मारकर जीतते हैं, जिससे शत्रु के पास कुल केवल दो मोहरे रह जाते हैं, बोर्ड पर और हाथ में मिलाकर, ताकि वह फिर कभी पंक्ति न बना सके। आप तब भी जीतते हैं जब आपका प्रतिद्वंद्वी चलने के चरण की बारी बिना किसी वैध सरकाने के शुरू करता है। यह कार्यान्वयन एक सुरक्षा नियम जोड़ता है जो पारंपरिक नहीं है: यदि बिना विजेता के 300 चालें खेली जाएँ, तो खेल बराबर होता है; 300वीं चाल पर अर्जित मार बराबरी घोषित होने से पहले फिर भी होती है।",
-      "game_ui_rules": "यदि आपका नाम गहरे मोहरों के साथ दिखाया गया है तो आप काले खिलाड़ी हैं, और यदि हल्के मोहरों के साथ दिखाया गया है तो आप सफ़ेद खिलाड़ी हैं। बोर्ड 36 खाने दिखाता है; बीच के चार रंगीन खाने बीच के खाने हैं, जिन्हें सबसे पहले भरना होता है।\n\nशुरुआत में आप अपने मोहरे रखते हैं: अपनी बारी में, किसी भी खाली खाने को छूकर वहाँ मोहरा रख दें। जब तक बीच भरा जा रहा है, केवल बीच के खाने ही पेश किए जाते हैं। यदि आपका रखना आपके ठीक तीन मोहरों की नई पंक्ति पूरी करता है, तो बारी आपकी ही रहती है: किसी भी शत्रु मोहरे को छूकर उसे मार दें, और तभी बारी आगे बढ़ती है।\n\nजब प्रत्येक खिलाड़ी के बारहों मोहरे बोर्ड पर आ जाएँ, तो चलना शुरू होता है: अपने किसी मोहरे को चुनने के लिए उसे छूएँ, फिर उसके बगल के उभरे हुए खाने को छूकर मोहरे को वहाँ सरका दें। तीन की नई पंक्ति बनाना — चार की रेखा से बाहर निकलकर पीछे ठीक तीन छोड़कर भी — आपको फिर किसी भी शत्रु मोहरे को मारने देता है।\n\nजीतने के लिए दस शत्रु मोहरे मारें, या अपने प्रतिद्वंद्वी को बिना किसी वैध सरकाने के छोड़ दें। बोर्ड के ऊपर के काउंटर दिखाते हैं कि कितनी चालें चली गई हैं और प्रत्येक खिलाड़ी के बोर्ड पर कितने मोहरे हैं; यदि बिना विजेता के 300 चालें बीत जाएँ तो खेल बराबर होता है।",
+      "game_ui_rules": "यदि आपका नाम गहरे मोहरों के साथ दिखाया गया है तो आप काले खिलाड़ी हैं, और यदि हल्के मोहरों के साथ दिखाया गया है तो आप सफ़ेद खिलाड़ी हैं। बोर्ड 36 खाने दिखाता है; बीच के चार रंगीन खाने बीच के खाने हैं, जिन्हें सबसे पहले भरना होता है।\n\nशुरुआत में आप अपने मोहरे रखते हैं: अपनी बारी में, किसी भी खाली खाने को छूकर वहाँ मोहरा रख दें। जब तक बीच भरा जा रहा है, केवल बीच के खाने ही पेश किए जाते हैं। यदि आपका रखना आपके ठीक तीन मोहरों की नई पंक्ति पूरी करता है, तो बारी आपकी ही रहती है: किसी भी शत्रु मोहरे को छूकर उसे मार दें, और तभी बारी आगे बढ़ती है।\n\nजब प्रत्येक खिलाड़ी के बारहों मोहरे बोर्ड पर आ जाएँ, तो चलना शुरू होता है: अपने किसी मोहरे को चुनने के लिए उसे छूएँ, फिर उसके बगल के उभरे हुए खाने को छूकर मोहरे को वहाँ सरका दें। तीन की नई पंक्ति बनाना — चार की रेखा से बाहर निकलकर पीछे ठीक तीन छोड़कर भी — आपको फिर किसी भी शत्रु मोहरे को मारने देता है।\n\nबोर्ड पर दिखता है कि किसकी बारी है। नीचे हर खिलाड़ी की बची हुई और ली गई गोटियों की संख्या दिखती है। विरोधी की दस गोटियाँ लें या उसकी सभी चालें रोकें। 300 चालों की सीमा पर, यदि कोई गोटी लेना बाकी है तो उसे लेने के बाद खेल बराबरी पर समाप्त होता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty square — but the four centre squares must be filled before any other square may be used. New rows of three can already be formed, and already capture, while pieces are being dropped.": "बोर्ड खाली शुरू होता है। काला पहले रखता है, और खिलाड़ी बारी-बारी से एक-एक मोहरा किसी खाली खाने में रखते हैं — लेकिन बीच के चार खाने पहले भरे जाने चाहिए, तभी कोई और खाना उपयोग हो सकता है। रखते समय ही तीन की नई पंक्तियाँ बन सकती हैं, और मार भी सकती हैं।",
@@ -4491,7 +4541,7 @@
         "pieces": "बोर्ड पर: काला {black} · सफ़ेद {white}",
         "drop_hint": "मोहरा रखने के लिए किसी खाली खाने को छूएँ।",
         "centre_hint": "बीच के चार खाने सबसे पहले भरे जाने चाहिए।",
-        "capture_hint": "आपने तीन की पंक्ति बना ली! मारने के लिए किसी शत्रु मोहरे को छूएँ।",
+        "capture_hint": "एक कतार में तीन! किसी चिह्नित गोटी को छूकर लें।",
         "select_hint": "चुनने के लिए अपने किसी मोहरे को छूएँ।",
         "move_hint": "चलने के लिए उभरे हुए खाने को छूएँ, या चयन हटाने के लिए मोहरे को फिर छूएँ।",
         "square_empty": "खाना {square}, खाली",
@@ -4524,14 +4574,24 @@
         "morris_move_prompt": "चमकता हुआ लक्ष्य चुनें",
         "morris_clear": "चयन हटाएँ",
         "morris_reserve": "{name} · भंडार में {n}",
-        "morris_free": "ऐसी चाल चलें जिससे विरोधी चल सके"
+        "morris_free": "ऐसी चाल चलें जिससे विरोधी चल सके",
+        "dala_centre_place": "बीच के किसी चिह्नित बिंदु पर गोटी रखें।",
+        "dala_place": "किसी चिह्नित खाली बिंदु पर गोटी रखें।",
+        "dala_select": "चलने के लिए अपनी कोई चिह्नित गोटी चुनें।",
+        "dala_phase_capture": "गोटी लेने का चरण",
+        "dala_phase_place": "गोटी रखने का चरण",
+        "dala_phase_slide": "गोटी चलने का चरण",
+        "dala_win_capture": "दस गोटियाँ ले ली गईं।",
+        "dala_win_blocked": "प्रतिद्वंद्वी की कोई वैध चाल नहीं बची।",
+        "dala_draw_cap": "300 चालों की सीमा पूरी हुई।",
+        "dala_counts": "बाकी {reserve} · ली गईं {taken}"
       }
     },
     "ar": {
       "display_name": "دالا",
       "short_description": "دالا هي لعبة المحاذاة السودانية لقبائل البقّارة — «رعي الأبقار» —: على لوحة 6×6 يضع لاعبان اثنتي عشرة قطعة لكل منهما (المربعات الأربعة الوسطى أولاً)، ثم يحرّكانها لأعلى أو لأسفل أو لليمين أو لليسار؛ وكل صف جديد من ثلاث قطع بالضبط يمنح أسر أي قطعة عدو، وأول من يأسر عشر قطع عدو يفوز.",
       "game_logic_rules": "دالا هي لعبة استراتيجية مجردة للاعبين من السودان، تُلعب خصوصاً لدى قبائل البقّارة وتُعرف أيضاً باسم «رعي الأبقار» (أو «رعي الثيران»). وهي لعبة محاذاة مع أسر، من عائلة لعبة دارا في غرب أفريقيا نفسها. وكانت تُلعب تقليدياً على منصة مرتفعة من تراب لين، تُحفر فيها خطوط اللوحة وتُحفر حفر تُسمى نُقَر لعصيّ اللاعبين المدببة — مجموعة بلحائها ومجموعة مقشّرة.\n\nاللوحة شبكة 6×6 فيها 36 مربعاً، مرقّمة هنا من 1 إلى 36 بترتيب القراءة. لكل لاعب 12 قطعة. يستخدم اللاعب الأول القطع السوداء ويتحرك أولاً؛ ويستخدم اللاعب الثاني القطع البيضاء.\n\nمرحلة الوضع: تبدأ اللوحة فارغة ويتناوب اللاعبان على وضع قطعة من قطعهما في مربع فارغ، حتى تصبح قطع كل لاعب الاثنتا عشرة على اللوحة. المربعات الأربعة الوسطى خاصة: يجب ملؤها أولاً، بحيث لا يجوز أثناء الافتتاح — أول أربع وضعات في اللعبة — وضع قطعة إلا في مربع وسطي. ويعامل هذا التنفيذ ذلك كقاعدة افتتاح فقط: فمتى امتلأ الوسط، صار أي مربع وسطي يُفرَّغ لاحقاً بأسرٍ مربعاً عادياً.\n\nمرحلة الحركة: متى وُضعت جميع القطع، تتكون الحركة من إزاحة إحدى قطعك إلى مربع فارغ يقع مباشرة فوقها أو تحتها أو يسارها أو يمينها. لا تقفز القطع أبداً، ولا يوجد أسر بالحصار.\n\nالصفوف والأسر: الصف هو ثلاث قطع لك بالضبط في خط أفقي أو عمودي متصل. لا تُحسب الصفوف القطرية، وخط من أربع قطع أو أكثر ليس صفاً. وكلما أنشأ وضعٌ أو إزاحةٌ صفاً لم يكن موجوداً قبل حركتك — بالهبوط بجانب قطعتين لك، أو بالخروج من خط من أربع وترك ثلاث بالضبط خلفك — فقد صنعت طعنة ويجب أن تأسر أي قطعة عدو، أينما وقفت على اللوحة؛ ويتم الأسر كخطوة منفصلة، وعندها فقط ينتقل الدور. والحركة التي تنشئ صفّين جديدين في آن واحد تمنح أسراً واحداً فقط. والصف الذي كان قائماً قبل حركتك لا يمنح شيئاً — لكن صفاً يمكن كسره وإعادة تشكيله في دور لاحق للأسر من جديد، وهي بالضبط مناورة الذهاب والإياب التي يسميها اللعب التقليدي ثوراً.\n\nالفوز: تفوز بأسر عشر قطع عدو، مما يترك للعدو قطعتين فقط في المجموع، على اللوحة وفي اليد معاً، بحيث لا يستطيع أبداً تشكيل صف من جديد. وتفوز أيضاً إذا بدأ خصمك دوراً في مرحلة الحركة دون أي إزاحة قانونية. ويضيف هذا التنفيذ قاعدة أمان ليست تقليدية: إذا لُعبت 300 حركة دون فائز، تنتهي اللعبة بالتعادل؛ والأسر المكتسب في الحركة رقم 300 يتم قبل إعلان التعادل.",
-      "game_ui_rules": "أنت اللاعب الأسود إذا ظهر اسمك مع القطع الداكنة، واللاعب الأبيض إذا ظهر مع القطع الفاتحة. تُظهر اللوحة المربعات الستة والثلاثين؛ والمربعات الأربعة الملوّنة في الوسط هي المربعات الوسطى، التي يجب ملؤها أولاً.\n\nفي البداية تضع قطعك: في دورك، المس أي مربع فارغ لتضع فيه قطعة. وبينما يُملأ الوسط، لا تُعرض إلا المربعات الوسطى. وإذا أكمل وضعك صفاً جديداً من ثلاث قطع لك بالضبط، يبقى الدور لك: المس أي قطعة عدو لأسرها، وعندها فقط ينتقل الدور.\n\nمتى أصبحت قطع كل لاعب الاثنتا عشرة على اللوحة، تبدأ الحركة: المس إحدى قطعك لتحديدها، ثم المس مربعاً مميزاً بجانبها لإزاحة القطعة إليه. وتشكيل صف جديد من ثلاث — بما في ذلك الخروج من خط من أربع وترك ثلاث بالضبط خلفك — يتيح لك مجدداً أسر أي قطعة عدو.\n\nأسر عشر قطع عدو، أو اترك خصمك دون أي إزاحة قانونية، لتفوز. تُظهر العدّادات فوق اللوحة عدد الحركات التي لُعبت وعدد قطع كل لاعب على اللوحة؛ وتنتهي اللعبة بالتعادل إذا مرت 300 حركة دون فائز.",
+      "game_ui_rules": "أنت اللاعب الأسود إذا ظهر اسمك مع القطع الداكنة، واللاعب الأبيض إذا ظهر مع القطع الفاتحة. تُظهر اللوحة المربعات الستة والثلاثين؛ والمربعات الأربعة الملوّنة في الوسط هي المربعات الوسطى، التي يجب ملؤها أولاً.\n\nفي البداية تضع قطعك: في دورك، المس أي مربع فارغ لتضع فيه قطعة. وبينما يُملأ الوسط، لا تُعرض إلا المربعات الوسطى. وإذا أكمل وضعك صفاً جديداً من ثلاث قطع لك بالضبط، يبقى الدور لك: المس أي قطعة عدو لأسرها، وعندها فقط ينتقل الدور.\n\nمتى أصبحت قطع كل لاعب الاثنتا عشرة على اللوحة، تبدأ الحركة: المس إحدى قطعك لتحديدها، ثم المس مربعاً مميزاً بجانبها لإزاحة القطعة إليه. وتشكيل صف جديد من ثلاث — بما في ذلك الخروج من خط من أربع وترك ثلاث بالضبط خلفك — يتيح لك مجدداً أسر أي قطعة عدو.\n\nتبيّن اللوحة من عليه اللعب. ويظهر أسفلها لكل لاعب عدد القطع المتبقية في المخزون وعدد القطع التي أسرها. تفوز بأسر عشر قطع للخصم أو بمنعه من تحريك أي قطعة. تنتهي المباراة بالتعادل عند بلوغ 300 حركة بعد إتمام أي أسر معلق.",
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
         "The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty square — but the four centre squares must be filled before any other square may be used. New rows of three can already be formed, and already capture, while pieces are being dropped.": "تبدأ اللوحة فارغة. يضع الأسود أولاً، ويتناوب اللاعبان على وضع قطعة واحدة في كل مرة في مربع فارغ — لكن المربعات الأربعة الوسطى يجب أن تُملأ قبل أن يُستخدم أي مربع آخر. ويمكن أن تتشكل صفوف جديدة من ثلاث، وأن تأسر بالفعل، أثناء وضع القطع.",
@@ -4554,7 +4614,7 @@
         "pieces": "على اللوحة: الأسود {black} · الأبيض {white}",
         "drop_hint": "المس مربعاً فارغاً لوضع قطعة.",
         "centre_hint": "يجب ملء المربعات الأربعة الوسطى أولاً.",
-        "capture_hint": "لقد شكّلت صفاً من ثلاث! المس قطعة عدو لأسرها.",
+        "capture_hint": "ثلاث قطع على صف واحد! اضغط على قطعة مميزة لأسرها.",
         "select_hint": "المس إحدى قطعك لتحديدها.",
         "move_hint": "المس مربعاً مميزاً للتحرك، أو المس القطعة مجدداً لإلغاء التحديد.",
         "square_empty": "المربع {square}، فارغ",
@@ -4587,7 +4647,17 @@
         "morris_move_prompt": "اختر وجهة مميزة",
         "morris_clear": "امسح التحديد",
         "morris_reserve": "{name} · {n} في الاحتياط",
-        "morris_free": "العب نقلة تتيح لخصمك الحركة"
+        "morris_free": "العب نقلة تتيح لخصمك الحركة",
+        "dala_centre_place": "ضع قطعة على إحدى النقاط الوسطى المميزة.",
+        "dala_place": "ضع قطعة على إحدى النقاط الفارغة المميزة.",
+        "dala_select": "اختر إحدى قطعك المميزة لتحريكها.",
+        "dala_phase_capture": "مرحلة الأسر",
+        "dala_phase_place": "مرحلة وضع القطع",
+        "dala_phase_slide": "مرحلة التحريك",
+        "dala_win_capture": "تم أسر عشر قطع.",
+        "dala_win_blocked": "لا يملك الخصم أي حركة قانونية.",
+        "dala_draw_cap": "تم بلوغ حد 300 حركة.",
+        "dala_counts": "المخزون {reserve} · الأسر {taken}"
       }
     }
   },
@@ -4595,29 +4665,29 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 661
+      "width": 576,
+      "height": 740
     },
     "boards": [
       {
+        "color": "#272529",
+        "height": 740,
         "id": "frame",
         "kind": "free",
+        "line_color": "#272529",
+        "width": 576,
         "x": 0,
-        "y": 0,
-        "width": 620,
-        "height": 661,
-        "color": "#2f3037",
-        "line_color": "#2f3037"
+        "y": 0
       },
       {
+        "color": "#493932",
+        "height": 540,
         "id": "board",
         "kind": "free",
-        "x": 54,
-        "y": 111,
-        "width": 512,
-        "height": 504,
-        "color": "#493a35",
-        "line_color": "#82705f"
+        "line_color": "#82705f",
+        "width": 540,
+        "x": 18,
+        "y": 108
       }
     ],
     "piece_types": {
@@ -4631,36 +4701,39 @@
       },
       "first": {
         "shape": "circle",
-        "width": 51,
-        "height": 51,
-        "color": "#edcc90",
+        "width": 61,
+        "height": 61,
+        "color": "#201e23",
         "font_size": 30,
-        "text_color": "#49352b"
+        "text_color": "#49352b",
+        "border_color": "#edcb88"
       },
       "second": {
         "shape": "circle",
-        "width": 51,
-        "height": 51,
-        "color": "#72aa9e",
+        "width": 61,
+        "height": 61,
+        "color": "#f5f2e8",
         "font_size": 30,
-        "text_color": "#223e39"
+        "text_color": "#223e39",
+        "border_color": "#bcb6a7"
       },
       "selected": {
         "shape": "circle",
-        "width": 58,
-        "height": 58,
+        "width": 72,
+        "height": 72,
         "color": "#ffffff00",
         "font_size": 34,
         "text_color": "#231f27",
         "border_color": "#f5da8a"
       },
       "center": {
-        "shape": "circle",
-        "width": 31,
-        "height": 31,
-        "color": "#806755",
+        "shape": "rect",
+        "width": 72,
+        "height": 72,
+        "color": "#866852",
         "font_size": 18,
-        "text_color": "#231f27"
+        "text_color": "#231f27",
+        "border_color": "#ac886a"
       }
     },
     "strings": {
@@ -4679,7 +4752,7 @@
       "pieces": "On board: Black {black} · White {white}",
       "drop_hint": "Tap an empty square to place a piece.",
       "centre_hint": "The four centre squares must be filled first.",
-      "capture_hint": "You made a row of three! Tap an enemy piece to capture it.",
+      "capture_hint": "Three in a row! Tap a highlighted piece to capture it.",
       "select_hint": "Tap one of your pieces to select it.",
       "move_hint": "Tap a highlighted square to move, or tap the piece again to deselect.",
       "square_empty": "Square {square}, empty",
@@ -4712,9 +4785,19 @@
       "morris_move_prompt": "Choose a highlighted destination",
       "morris_clear": "Clear selection",
       "morris_reserve": "{name} · {n} in reserve",
-      "morris_free": "Make a move that frees your opponent"
+      "morris_free": "Make a move that frees your opponent",
+      "dala_centre_place": "Place a piece on a highlighted centre point.",
+      "dala_place": "Place a piece on a highlighted empty point.",
+      "dala_select": "Select one of your highlighted pieces to slide.",
+      "dala_phase_capture": "Capture phase",
+      "dala_phase_place": "Placement phase",
+      "dala_phase_slide": "Sliding phase",
+      "dala_win_capture": "Ten pieces captured.",
+      "dala_win_blocked": "The other player has no legal slide.",
+      "dala_draw_cap": "The 300-move limit was reached.",
+      "dala_counts": "Reserve {reserve} · Taken {taken}"
     },
-    "ui_code": "const BOARD = {\"points\": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [5, 5]], \"links\": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [12, 13], [13, 14], [14, 15], [15, 16], [16, 17], [18, 19], [19, 20], [20, 21], [21, 22], [22, 23], [24, 25], [25, 26], [26, 27], [27, 28], [28, 29], [30, 31], [31, 32], [32, 33], [33, 34], [34, 35], [0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11], [6, 12], [7, 13], [8, 14], [9, 15], [10, 16], [11, 17], [12, 18], [13, 19], [14, 20], [15, 21], [16, 22], [17, 23], [18, 24], [19, 25], [20, 26], [21, 27], [22, 28], [23, 29], [24, 30], [25, 31], [26, 32], [27, 33], [28, 34], [29, 35]], \"grid\": true, \"x\": 54, \"y\": 111, \"margin\": 30, \"unit\": 90};\nconst WORDS = {\"title\": \"Dala\", \"your_turn\": \"Your turn\", \"waiting\": \"Waiting…\", \"turn_of\": \"{name} to move\", \"you_win\": \"You win!\", \"you_lose\": \"You lose.\", \"wins\": \"{name} wins!\", \"draw\": \"The game is a draw.\", \"spectating\": \"Spectating\", \"black_player\": \"{name} · Black\", \"white_player\": \"{name} · White\", \"moves\": \"Moves: {count}\", \"pieces\": \"On board: Black {black} · White {white}\", \"drop_hint\": \"Tap an empty square to place a piece.\", \"centre_hint\": \"The four centre squares must be filled first.\", \"capture_hint\": \"You made a row of three! Tap an enemy piece to capture it.\", \"select_hint\": \"Tap one of your pieces to select it.\", \"move_hint\": \"Tap a highlighted square to move, or tap the piece again to deselect.\", \"square_empty\": \"Square {square}, empty\", \"square_black\": \"Square {square}, black piece\", \"square_white\": \"Square {square}, white piece\", \"server_send_a_move\": \"send a move\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_you_must_capture_a_piece_first\": \"you must capture a piece first\", \"server_there_is_nothing_to_capture\": \"there is nothing to capture\", \"server_that_square_is_not_on_the_board\": \"that square is not on the board\", \"server_there_is_no_piece_on_that_square\": \"there is no piece on that square\", \"server_you_can_only_capture_an_enemy_piece\": \"you can only capture an enemy piece\", \"server_that_square_is_not_empty\": \"that square is not empty\", \"server_the_centre_squares_must_be_filled_first\": \"the centre squares must be filled first\", \"server_pieces_cannot_move_yet\": \"pieces cannot move yet\", \"server_all_of_your_pieces_are_already_placed\": \"all of your pieces are already placed\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_pieces_move_one_square_at_a_time\": \"pieces move one square at a time\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"morris_from\": \"Select the stone on {square}\", \"morris_to\": \"Move to {square}\", \"morris_place\": \"Place on {square}\", \"morris_take\": \"Capture the stone on {square}\", \"morris_take_prompt\": \"Choose a highlighted opposing stone to capture\", \"morris_move_prompt\": \"Choose a highlighted destination\", \"morris_clear\": \"Clear selection\", \"morris_reserve\": \"{name} · {n} in reserve\", \"morris_free\": \"Make a move that frees your opponent\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(args[name] ?? ''));\n    const over = state.status === 'over' || view.winner !== null || view.draw;\n    const active = !over && state.status === 'ongoing' && state.acting_for_player_index === view.to_move && !state.replay;\n    const options = active ? view.options : [];\n    const moving = options.filter(move => move.from !== undefined);\n    const sources = new Set(moving.map(move => move.from));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    const key = (state.move_count ?? view.moves) + ':' + view.to_move;\n    let origin = active && previous?.key === key && sources.has(previous.origin) ? previous.origin : null;\n    if (active && event?.type === 'tap') {\n      const from = /^from_0_(\\d+)$/.exec(event.id);\n      if (from && sources.has(Number(from[1]))) origin = origin === Number(from[1]) ? null : Number(from[1]);\n      if (event.id === 'release') origin = null;\n    }\n    const scene = {pieces: [], labels: [], targets: [], controls: [], paths: []};\n    const commands = new Map();\n    const label = (id, text, x, y, font_size, color = '#f5ead3') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const at = point => {\n      const [x, y] = BOARD.points[point];\n      return {x: BOARD.margin + x * BOARD.unit, y: BOARD.margin + y * BOARD.unit};\n    };\n    const coord = point => {\n      const [x, y] = BOARD.points[point];\n      return String.fromCharCode(65 + x) + (y + 1);\n    };\n    const piece = (id, type, point) =>\n      scene.pieces.push({id, type, board: 'board', position: at(point), actions: []});\n    const addTarget = (id, point, key, tint, move) => {\n      scene.targets.push({id, board: 'board', position: at(point), color: tint, aria_label: t(key, {square: coord(point)}),\n        hit_area: {x: 0, y: 0, width: 57, height: 57}});\n      if (move) commands.set(id, move);\n    };\n    label('title', t('title'), 23, 15, 27);\n    const taking = options.some(move => move.take !== undefined);\n    const status = over ? view.winner == null ? t(view.draw ? 'board_draw' : 'board_finished') :\n      t('board_wins', {name: names[view.winner]}) : active && taking ? t('morris_take_prompt') :\n      active && origin !== null ? t('morris_move_prompt') : active ? t('board_turn') :\n      t('board_wait', {name: names[view.to_move]});\n    label('status', status, 23, 56, 18, '#c5ddcf');\n    if (view.freeing && active) label('rule', t('morris_free'), 23, 83, 15, '#efca86');\n    const reserves = view.reserve || view.in_hand || view.hand ||\n      (view.placed ? view.placed.map(count => Math.max(0, 12 - count)) : null);\n    if (reserves) names.forEach((name, seat) => label('reserve_' + seat,\n      t('morris_reserve', {name, n: reserves[seat]}), 28 + seat * 282, 622, 17,\n      seat ? '#a6d9ca' : '#f1ce8e'));\n    BOARD.links.forEach(([from, to], i) => scene.paths.push({id: 'line_' + i,\n      points: [from, to].map(point => {\n        const p = at(point);\n        return {x: p.x + BOARD.x, y: p.y + BOARD.y};\n      }), color: '#9f8066', width: 4}));\n    view.board.forEach((value, point) => {\n      if (BOARD.grid && [14, 15, 20, 21].includes(point)) piece('center_' + point, 'center', point);\n      piece('mark_' + point, 'mark', point);\n      if (value) piece('man_' + point, value === 1 ? 'first' : 'second', point);\n      if (point === origin) piece('focus_' + point, 'selected', point);\n      if (sources.has(point)) addTarget('from_0_' + point, point, 'morris_from', '#74cfb555');\n    });\n    for (const move of options) {\n      if (move.take !== undefined) addTarget('take_' + move.take, move.take, 'morris_take', '#e79078', move);\n      else if (origin === null && move.from === undefined) addTarget('place_' + move.to, move.to, 'morris_place', '#f5d395', move);\n      else if (origin !== null && move.from === origin) addTarget('to_0_' + move.to, move.to, 'morris_to', '#f5d395', move);\n    }\n    if (origin !== null) scene.controls.push({id: 'release', kind: 'button', label: t('morris_clear')});\n    const move = active && event?.type === 'tap' ? commands.get(event.id) : null;\n    return {scene, local_state: {key, origin}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+    "ui_code": "const FALLBACK = {\"black_player\": \"{name} · Black\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_wins\": \"{name} wins\", \"capture_hint\": \"Three in a row! Tap a highlighted piece to capture it.\", \"dala_centre_place\": \"Place a piece on a highlighted centre point.\", \"dala_counts\": \"Reserve {reserve} · Taken {taken}\", \"dala_draw_cap\": \"The 300-move limit was reached.\", \"dala_phase_capture\": \"Capture phase\", \"dala_phase_place\": \"Placement phase\", \"dala_phase_slide\": \"Sliding phase\", \"dala_place\": \"Place a piece on a highlighted empty point.\", \"dala_select\": \"Select one of your highlighted pieces to slide.\", \"dala_win_blocked\": \"The other player has no legal slide.\", \"dala_win_capture\": \"Ten pieces captured.\", \"morris_clear\": \"Clear selection\", \"morris_from\": \"Select the stone on {square}\", \"morris_move_prompt\": \"Choose a highlighted destination\", \"morris_place\": \"Place on {square}\", \"morris_take\": \"Capture the stone on {square}\", \"morris_to\": \"Move to {square}\", \"square_black\": \"Square {square}, black piece\", \"square_white\": \"Square {square}, white piece\", \"turn_of\": \"{name} to move\", \"white_player\": \"{name} · White\"};\nconst CENTRE = [14, 15, 20, 21];\nconst STEP = 90;\nconst MARGIN = 45;\nconst BOARD_X = 18;\nconst BOARD_Y = 108;\nconst SEAT_COLOR = ['#f2cd87', '#f5f2e8'];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const t = (key, args = {}) => (state.strings?.[key] ?? FALLBACK[key]).replace(/\\{(\\w+)\\}/g, (_, name) => String(args[name] ?? ''));\n    const over = state.status === 'over' || view.winner !== null || view.draw;\n    const active = !over && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.to_move && !state.replay;\n    const options = active ? view.options : [];\n    const slides = options.filter(move => move.from !== undefined);\n    const sources = new Set(slides.map(move => move.from));\n    const seat = view.to_move;\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const player = index => t(index === 0 ? 'black_player' : 'white_player', {name: names[index]});\n    const key = (state.move_count ?? view.moves) + ':' + seat;\n    let origin = active && previous?.key === key && sources.has(previous.origin) ? previous.origin : null;\n    if (active && event?.type === 'tap') {\n      const from = /^from_0_(\\d+)$/.exec(event.id);\n      if (from && sources.has(Number(from[1]))) origin = origin === Number(from[1]) ? null : Number(from[1]);\n      if (event.id === 'release') origin = null;\n    }\n\n    const scene = {pieces: [], labels: [], targets: [], controls: [], paths: []};\n    const commands = new Map();\n    const label = (id, text, x, y, font_size, color = '#f5ead3') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const at = point => ({x: MARGIN + point % 6 * STEP, y: MARGIN + Math.floor(point / 6) * STEP});\n    const coord = point => 'ABCDEF'[point % 6] + (Math.floor(point / 6) + 1);\n    const piece = (id, type, position, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board', position, actions: [], ...extra});\n    const addTarget = (id, point, textKey, tint, move) => {\n      scene.targets.push({id, board: 'board', position: at(point), color: tint,\n        aria_label: t(textKey, {square: coord(point)}),\n        hit_area: {x: -42, y: -42, width: 84, height: 84}});\n      if (move) commands.set(id, move);\n    };\n\n    const captured = view.captured.slice().reverse();\n    const opening = view.in_hand[0] + view.in_hand[1] > 20;\n    const placing = view.in_hand[seat] > 0;\n    const status = over\n      ? view.winner === null ? t(view.draw ? 'board_draw' : 'board_finished')\n        : t('board_wins', {name: player(view.winner)})\n      : t('turn_of', {name: player(seat)});\n    label('status', status, 22, 13, 25, over && view.winner === null ? '#f5ead3' : SEAT_COLOR[view.winner ?? seat]);\n\n    let hint;\n    if (over) {\n      if (view.draw) hint = 'dala_draw_cap';\n      else if (view.winner !== null) hint = captured[view.winner] === 10 ? 'dala_win_capture' : 'dala_win_blocked';\n    } else if (active) {\n      if (view.awaiting_capture) hint = 'capture_hint';\n      else if (placing) hint = opening ? 'dala_centre_place' : 'dala_place';\n      else hint = origin === null ? 'dala_select' : 'morris_move_prompt';\n    } else {\n      hint = view.awaiting_capture ? 'dala_phase_capture' : placing ? 'dala_phase_place' : 'dala_phase_slide';\n    }\n    if (hint) label('instruction', t(hint), 22, 52, 21, '#dfd6c6');\n\n    const line = (id, x1, y1, x2, y2) => scene.paths.push({\n      id, points: [{x: x1, y: y1}, {x: x2, y: y2}], color: '#8d7564', width: 3\n    });\n    const gridLeft = BOARD_X + MARGIN;\n    const gridTop = BOARD_Y + MARGIN;\n    for (let i = 0; i < 6; i++) {\n      const x = gridLeft + i * STEP;\n      const y = gridTop + i * STEP;\n      line('row_' + i, gridLeft, y, gridLeft + 5 * STEP, y);\n      line('col_' + i, x, gridTop, x, gridTop + 5 * STEP);\n      label('file_' + i, 'ABCDEF'[i], x - 5, BOARD_Y + 4, 14, '#d1b9a7');\n      label('rank_' + i, String(i + 1), BOARD_X + 5, y - 8, 14, '#d1b9a7');\n    }\n\n    view.board.forEach((value, point) => {\n      if (opening && CENTRE.includes(point)) piece('centre_' + point, 'center', at(point));\n      else piece('mark_' + point, 'mark', at(point));\n      if (value) piece('man_' + point, value === 1 ? 'first' : 'second', at(point), {\n        aria_label: t(value === 1 ? 'square_black' : 'square_white', {square: coord(point)})\n      });\n      if (point === origin) piece('focus_' + point, 'selected', at(point));\n      if (sources.has(point)) addTarget('from_0_' + point, point, 'morris_from', '#ffffff18');\n    });\n    for (const move of options) {\n      if (move.take !== undefined) addTarget('take_' + move.take, move.take, 'morris_take', '#ff73593b', move);\n      else if (origin === null && move.from === undefined) addTarget('place_' + move.to, move.to, 'morris_place', '#f5d3954d', move);\n      else if (origin !== null && move.from === origin) addTarget('to_0_' + move.to, move.to, 'morris_to', '#f5d3954d', move);\n    }\n    if (origin !== null) scene.controls.push({id: 'release', kind: 'button', label: t('morris_clear')});\n\n    names.forEach((name, index) => {\n      const y = 658 + index * 37;\n      const color = SEAT_COLOR[index];\n      label('player_' + index, player(index), 22, y, 19, color);\n      label('counts_' + index, t('dala_counts', {reserve: view.in_hand[index], taken: captured[index]}), 330, y, 16, color);\n    });\n\n    const move = active && event?.type === 'tap' ? commands.get(event.id) : null;\n    return {scene, local_state: {key, origin}, ...(move ? {make_move: move} : {})};\n  }\n};\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-dala"
 }
