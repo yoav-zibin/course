@@ -44,7 +44,7 @@ export function Field({label, hint, ...props}: TextInputProps & {label: string; 
   </View>;
 }
 
-export function Choices<T extends string | number>({label, value, options, onChange}: {label: string; value: T; options: {value: T; label: string}[]; onChange: (value: T) => void}) {
+export function Choices<T extends string | number>({label, value, options, onChange}: {label: string; value: T | null; options: {value: T; label: string}[]; onChange: (value: T) => void}) {
   return <View style={styles.fieldGroup}><Copy small style={{fontWeight: '600'}}>{label}</Copy><Row>{options.map(option => <Button key={option.value} compact secondary selected={value === option.value} onPress={() => onChange(option.value)} label={`${label}: ${option.label}`}>{option.label}</Button>)}</Row></View>;
 }
 
