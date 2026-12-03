@@ -2618,3 +2618,27 @@ scenario][heroscape-annihilation] document the tabletop version.
 [heroscape-v1]: https://buildplay.fun/games/6e9dceb3-a2d2-4774-a482-a79d5916255b/versions/1
 [heroscape-guide]: https://heroscape.renegadegamestudios.com/pages.php?pageid=19054
 [heroscape-annihilation]: https://renegadegamestudios.com/content/File%20Storage%20for%20site/Heroscape/Heroscape_SKU2_Scenario-Book_Print2_v2_WEB.pdf#page=12
+
+### Gul Bara v3
+
+Export [pinned v2][gul-bara-v2]. Write the rules engine and presentation reducer
+to `server.js` and `ui.js`, and the English interface instructions to
+`ui_instructions.txt`. Save the rest of `declarative_ui`, the seven authored
+translations, and the approved examples with their schemas as
+`presentation.json`, `translations.json`, and `unit_tests.json`.
+Use sorted two-space UTF-8 JSON, LF endings and one trailing newline per file.
+Apply [gul-bara-v2.patch](gul-bara-v2.patch) with `patch -p1`. The authored
+package is [gul_bara.json](../declarative/gul_bara.json).
+
+The board identifies the current player, separates legal checkers from
+destinations, labels the bear-off tray, and shows remaining dice, upcoming
+doubles, the last move, and the result. The rules use the maximum playable dice
+in a doubles group and allow an immediate final bear-off when another die
+remains. BuildPlay keeps two players with fifteen checkers each, same-direction
+movement, single-checker blocks, the opening runner restriction, and cascades
+from each player's fourth turn. A blocked group ends that turn.
+[Novel Games rules][gul-bara-novel] · [Backgammon Galore rules][gul-bara-galore]
+
+[gul-bara-v2]: https://buildplay.fun/games/94efc481-08f8-4e35-82f8-b6a499849c04/versions/2
+[gul-bara-novel]: https://www.novelgames.com/en/mpgulbara/
+[gul-bara-galore]: https://www.bkgm.com/variants/GulBara.html
