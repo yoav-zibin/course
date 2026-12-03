@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Casino Hold’em v3
+
+Export [pinned v2](https://buildplay.fun/games/d3112588-d856-4862-ac1b-59502af7bddc/versions/2)
+and its authoring package as `server.js` and `ui.js` with LF endings,
+`presentation.json` without `ui_code` or `assets`, `translations.json`
+without synthesized English, `examples.json` from `unit_tests`, and
+`text.json` with `rules`, `ui_instructions` and `tutorial`. Use sorted,
+two-space UTF-8 JSON and final newlines. Apply
+[casino-holdem-v2.patch](casino-holdem-v2.patch) with `patch -p1`.
+Reassemble with the original card assets and import fields.
+
+The [Nevada Gaming Control Board rules](https://www.gaming.nv.gov/siteassets/content/divisions/enforcement/rules-of-play/Casino_Hold_em_Rules_of_Play.pdf)
+and [BGaming rules](https://bgaming.com/wp-content/uploads/2025/06/63ea4c361e23db5a48cd0d90_Rules-Casino-Holdem-1.pdf)
+describe the flop decision, reveal and dealer qualification. BuildPlay
+keeps its two-to-six-seat, five-hand chip match, automatic 5-chip ante,
+10-chip call and 20:1 straight-flush payout including a royal flush.
+The repair shows Call and Fold costs, the active seat, the previous
+decision, chip changes and the dealer result. When all seats fold, the
+flop remains the only shared cards revealed. The server reports the
+winner or draw from the chip standings, including in free play.
+
 ### Gwyddbwyll v2
 
 Export [pinned v1][gwyddbwyll-v1] as `ui.js`, `presentation.json` without
