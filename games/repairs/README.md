@@ -5651,3 +5651,24 @@ as `ui.js` with LF endings and one final newline. Apply
 [ultimate-tic-tac-toe-v2.patch](ultimate-tic-tac-toe-v2.patch) with `patch -p1`.
 Regenerate using the v2 command above. The decorative tiles declare no
 actions so the renderer sends taps to the centered legal targets.
+
+### Brandubh v2
+
+Export [pinned v1](https://buildplay.fun/games/1becec3e-be31-4c5f-9427-53a8e7a5f8fd/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `unit-tests.json` from the
+authoring `unit_tests`, and `ui-instructions.txt` from `game_ui_rules`.
+Use LF endings, sorted two-space UTF-8 JSON, and a trailing newline. Apply
+[brandubh-v1.patch](brandubh-v1.patch) with `patch -p1`, then reassemble
+with the retained authoring fields. Regenerate the authored presentation with
+`python3 tools/build_archived_tafl_games.py brandubh`.
+
+The [World Tafl Federation rules](https://aagenielsen.dk/brandubh2_rules_en.pdf)
+describe the two sides, rook-like movement, sandwich captures, corner escape,
+and defeat when a side cannot move. [LUDOS rules](https://c.tabletopia.com/games/ludos-europe/rules/brandubh-rules/en)
+also describe stronger king capture on the edge. BuildPlay retains its
+existing attacker setup, four-sided king capture (including hostile squares
+and the edge), and 160-move draw cap. A blockade takes precedence over the cap,
+and a corner escape resolves ordinary captures on the winning move. The board
+shows playable pieces, centered destinations, the last slide and captures,
+and the reason the game ended.

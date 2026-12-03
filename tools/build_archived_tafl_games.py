@@ -181,6 +181,30 @@ GWYDDBWYLL_TEXT = {
     ),
 }
 
+BRANDUBH_TEXT = {
+    **{key: GWYDDBWYLL_TEXT[key] for key in (
+        "attack_turn", "guard_turn", "attack_goal", "guard_goal", "pick_piece",
+        "pick_square", "attack_win", "guard_win", "king_caught", "king_escaped",
+        "review", "last_slide",
+    )},
+    "draw_limit": (
+        "{n} moves reached", "Se alcanzaron {n} jugadas", "{n} coups joués",
+        "{n} Züge gespielt", "{n} jogadas disputadas", "已走满 {n} 步",
+        "{n} चालें पूरी हुईं", "بُلِغ حدّ {n} نقلة",
+    ),
+    "blocked_loss": (
+        "The other side has no legal move", "El otro bando no puede mover",
+        "Le camp adverse ne peut plus jouer", "Die Gegenseite kann nicht ziehen",
+        "O outro lado não pode jogar", "另一方无棋可走",
+        "दूसरे पक्ष के पास कोई वैध चाल नहीं है", "لا توجد نقلة قانونية للطرف الآخر",
+    ),
+    "captured": (
+        "Captured on {squares}", "Capturas en {squares}", "Prises en {squares}",
+        "Geschlagen auf {squares}", "Capturas em {squares}", "吃子位置：{squares}",
+        "{squares} पर मोहरे पकड़े गए", "أُسرت قطع في ⁦{squares}⁩",
+    ),
+}
+
 
 def escapes(size, mode):
     if mode in {"dux", "knights"}:
@@ -200,11 +224,13 @@ def build(kind, package, source):
     settings = {"size": size, "unit": unit, "marked": escapes(size, mode),
                 "throne": None if mode == "dux" else size * size // 2}
     gwyddbwyll = kind == "gwyddbwyll"
+    brandubh = kind == "brandubh"
+    custom = gwyddbwyll or brandubh
     text = TEXT
-    if gwyddbwyll:
-        source = (PACKAGES / "gwyddbwyll_ui.js").read_text(encoding="utf-8")
+    if custom:
+        source = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         text = {**{key: TEXT[key] for key in ("board_draw", "board_finished", "tafl_from", "tafl_to")},
-                **GWYDDBWYLL_TEXT}
+                **(BRANDUBH_TEXT if brandubh else GWYDDBWYLL_TEXT)}
         width, height = size * unit + 56, size * unit + 174
     if mode in {"dux", "knights"}:
         settings["preset"] = mode
@@ -218,17 +244,18 @@ def build(kind, package, source):
             english = strings
         else:
             package["translations"][loc]["client_strings"] = strings
-            if not gwyddbwyll and mode not in {"dux", "knights"}:
+            if not custom and mode not in {"dux", "knights"}:
                 package["translations"][loc]["game_ui_rules"] = INSTRUCTIONS[i]
-    if not gwyddbwyll and mode not in {"dux", "knights"}:
+    if not custom and mode not in {"dux", "knights"}:
         package["ui_instructions"] = INSTRUCTIONS[0]
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
-        "viewport": {"width": width, "height": height, "camera_controls": size >= 11},
+        "viewport": {"width": width, "height": height, "camera_controls": brandubh or size >= 11},
         "boards": [
             {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
              "color": "#332e32", "line_color": "#332e32"},
-            {"id": "board", "kind": "grid", "x": 28 if gwyddbwyll else 22, "y": 109 if gwyddbwyll else 95, "width": size * unit, "height": size * unit,
+            {"id": "board", "kind": "grid", "x": 28 if custom else 22,
+             "y": 105 if brandubh else 109 if gwyddbwyll else 95, "width": size * unit, "height": size * unit,
              "rows": size, "columns": size, "color": "#d3ab80", "alternate_color": "#af805f",
              "line_color": "#845c4b"},
         ],
@@ -246,7 +273,7 @@ def build(kind, package, source):
                    f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
         "motion": {"move_ms": 230, "turn_pause_ms": 0},
     }
-    if gwyddbwyll:
+    if custom:
         types = package["declarative_ui"]["piece_types"]
         types.update({
             "last": {**piece("rect", unit - 4, "#a9d8e680"), "border_color": "#244d64"},
@@ -254,6 +281,8 @@ def build(kind, package, source):
             "focus": piece("circle", unit * 0.92, "#b4f1da"),
             "hint": {**piece("circle", unit * 0.27, "#124438"), "border_color": "#d8ffea"},
         })
+    if brandubh:
+        types["captured"] = piece("circle", unit * 0.44, "#813e40", "#ffffff")
 
 
 def main():
