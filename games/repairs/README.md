@@ -3099,3 +3099,26 @@ what it scored, the current turn and legal cards.
 
 [funfzehnern-v1]: https://buildplay.fun/games/2a3a12a0-d0ec-42a3-90c8-3cec09464cdd/versions/1
 [funfzehnern-denexa]: https://www.denexa.com/blog/funfzehnern-fifteens/
+
+### Racetrack v2
+
+Export [pinned v1][racetrack-v1]. Write its rules engine and reducer to
+`server.js` and `ui.js`, and its English interface instructions to
+`ui_instructions.txt`. Save the remaining declarative UI as
+`presentation.json` and use the authored translations and approved examples
+from the [v1 source package][racetrack-v1-source] for `translations.json` and
+`unit_tests.json`. Use sorted two-space UTF-8 JSON and one trailing newline
+in every file. Apply [racetrack-v1.patch](racetrack-v1.patch) with `patch -p1`.
+The maintained package is [racetrack.json](../declarative/racetrack.json).
+
+Check the whole driving segment against the road, stopping the check at the
+finish line. The board identifies the current driver, legal landings, both
+velocity components, the last move and the reason the race ended. BuildPlay
+keeps its fixed 37-column course, shared squares, forward and sideways
+velocity caps, recovery move and 120-turn distance fallback.
+[Gardner’s original column][racetrack-gardner] · [FUN 2016 rules][racetrack-fun]
+
+[racetrack-v1]: https://buildplay.fun/games/5667a0bf-ceaf-4d31-9bba-e39437b207dd/versions/1
+[racetrack-v1-source]: https://github.com/yoav-zibin/course/blob/c0c3a591a7b10f4f0794d5273e7223d1b95593a6/games/declarative/racetrack.json
+[racetrack-gardner]: https://www.scientificamerican.com/article/mathematical-games-1973-01/
+[racetrack-fun]: https://doi.org/10.4230/LIPIcs.FUN.2016.6
