@@ -240,7 +240,7 @@ def install(app, *, debug_tools):
         )
         return {
             "items": [
-                _match_out(platform, x, caller_id) for x in result.items
+                _match_out(platform, x, caller_id, include_ratings=False) for x in result.items
                 if (game := store.get_game_version_without_code(x.game_id, x.game_version))
                 and game.is_declarative
                 and (x.effective_match_kind == "multiplayer" or x.owner_user_id == caller_id)
@@ -365,7 +365,7 @@ def install(app, *, debug_tools):
                 prefetch = getattr(store_of(platform), "prefetch_game_versions", None)
                 if prefetch is not None:
                     prefetch((x.game_id, x.game_version) for x in result.items if x.state is not None)
-                items = [_match_out(platform, x) for x in result.items]
+                items = [_match_out(platform, x, include_ratings=False) for x in result.items]
             elif kind in ("games", "game_versions"):
                 items = [GameSummaryOut.of(x) for x in result.items]
             else:

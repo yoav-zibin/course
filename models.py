@@ -139,6 +139,7 @@ class User:
     recent_game_ids: tuple[str, ...] = ()
     recent_games_backfilled: bool = False
     token_balance: int = 0
+    game_ratings: dict[str, int] = field(default_factory=dict)
     # Awarded only after a successful Google, phone or email login. Persisted
     # separately from the balance so spending tokens cannot reset eligibility.
     # Older accounts receive the bonus on their next verified login.

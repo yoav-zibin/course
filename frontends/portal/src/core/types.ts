@@ -1,7 +1,7 @@
 export type JSONValue = null | boolean | number | string | JSONValue[] | { [key: string]: JSONValue };
 // Backend records evolve independently; named fields below are the shared client contract.
 export interface Account { id: string; password: string; display_name: string; picture_url?: string; locale?: string; linked?: any[]; is_verified?: boolean; free_tokens_granted?: number; last_token_grant_day?: string | null; canonical_user_id?: string; deletion_requested_at?: string | null; deletion_scheduled_at?: string | null; deletion_started_at?: string | null; [key: string]: any }
-export interface Player { player_index: number; kind: 'human' | 'computer'; user_id: string | null; id: string; active?: boolean; name?: string }
+export interface Player { player_index: number; kind: 'human' | 'computer'; user_id: string | null; id: string; active?: boolean; name?: string; rating?: number | null }
 export interface Game { id: string; version: number; name: string; alternative_names?: string[]; hidden_alternative_names?: string[]; category?: string; description: string; allowed_player_counts: number[]; all_state_public?: boolean; renderer_type?: string; declarative_ui?: any; server_code?: string; game_schemas?: any; [key: string]: any }
 export type MatchKind = 'computer' | 'pass_and_play' | 'multiplayer';
 export type ReportedOutcome = {kind: 'win'; winner_indices: number[]} | {kind: 'draw' | 'loss' | 'finished'};

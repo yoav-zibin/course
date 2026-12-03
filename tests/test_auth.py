@@ -2,6 +2,7 @@
 from game_platform.tests.helpers import TEST_DECLARATIVE_UI
 
 import datetime as dt
+from dataclasses import replace
 
 import pytest
 
@@ -556,6 +557,8 @@ def test_merge_works_through_the_file_backed_store(tmp_path: Path) -> None:
             game_schemas=TEST_GAME_SCHEMAS,
             import_package={"declarative_ui": TEST_DECLARATIVE_UI},
         )
+        store.put_user(replace(ann, game_ratings={game.id: 1600, "source-only": 1450}))
+        store.put_user(replace(bob, game_ratings={game.id: 1400, "target-only": 1480}))
         merged = platform.merge_users(
             caller_id=ann.id, from_user_id=ann.id, into_user_id=bob.id,
         into_password=bob.password
@@ -567,9 +570,11 @@ def test_merge_works_through_the_file_backed_store(tmp_path: Path) -> None:
         assert raw_ann.replaced_by_user_id == bob.id
         assert raw_ann.replaced_user_ids == ()
         assert raw_ann.linked_accounts == ()
+        assert raw_ann.game_ratings == {}
         raw_bob = store.get_user(bob.id)
         assert raw_bob is not None
         assert raw_bob.replaced_user_ids == (ann.id,)
+        assert raw_bob.game_ratings == {game.id: 1600, "source-only": 1450, "target-only": 1480}
     finally:
         store.close()
 

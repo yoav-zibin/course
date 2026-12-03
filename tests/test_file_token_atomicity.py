@@ -102,11 +102,14 @@ def test_payout_and_pot_cannot_be_saved_separately_then_credited_again(tmp_path,
     try:
         platform = GamePlatform(store=restarted)
         assert [restarted.get_user(uid).token_balance for uid in (alice, bob)] == [15, 5]
-        assert restarted.get_match(match_id).token_pot == 0
+        match = restarted.get_match(match_id)
+        assert match.token_pot == 0
+        assert [restarted.get_user(uid).game_ratings[match.game_id] for uid in (alice, bob)] == [1516, 1484]
         with pytest.raises(ConflictError):
             platform.make_move(caller_id=alice, match_id=match_id,
                                expected_move_count=0, move=move)
         assert [restarted.get_user(uid).token_balance for uid in (alice, bob)] == [15, 5]
+        assert [restarted.get_user(uid).game_ratings[match.game_id] for uid in (alice, bob)] == [1516, 1484]
     finally:
         restarted.close()
 
