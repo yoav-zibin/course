@@ -1269,3 +1269,15 @@ the opener, allows either player to swap with the other, and declares a
 draw if both lose their last life on the same round.
 [Published Chase the Ace v3](https://buildplay.fun/games/bcac053c-a452-49e7-8736-899302470e31/versions/3) ·
 [Pagat's Cuckoo rules and tie variants](https://www.pagat.com/cuckoo/cuckoo.html)
+
+For Laser Reflection v2, apply `laser-reflection-v1.patch` to the authoring
+package pinned at v1 (`98088c5e-94f1-4509-b591-e49ab5811b2b`). Extract the UI
+code as `ui.js` and the instructions as `ui_instructions.txt`. Serialize the
+boards, piece types, strings, viewport and seven authored translations as
+sorted, two-space UTF-8 JSON. The board highlights legal edits, marks matching
+clues with checks, and traces beams through to their exits. Players can review
+their own locked puzzle. The published two-player, fixed-stock rules and
+200-edit cutoff are preserved. See [Board Game Arena's Reflection guide] for
+the underlying optics and clue meanings.
+
+[Board Game Arena's Reflection guide]: https://en.doc.boardgamearena.com/Gamehelplaserreflection
