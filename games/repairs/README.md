@@ -1284,3 +1284,17 @@ their own locked puzzle. The published two-player, fixed-stock rules and
 the underlying optics and clue meanings.
 
 [Board Game Arena's Reflection guide]: https://en.doc.boardgamearena.com/Gamehelplaserreflection
+
+For Casino War v5, use the [current Casino War source](../declarative/card-table/casino-war.json)
+or apply `casino-war-v4.patch` with `patch -p1` to the v4 authoring package.
+Extract `server.js`, `ui.js` and `ui_instructions.txt` as text. Serialize
+the boards, viewport, piece types, strings, existing approved examples and
+schemas (`unit_tests.json`), and seven authored translations as sorted, two-space
+UTF-8 JSON. End each file with a newline.
+
+The solo game shows whose turn it is, labels the deal action, and keeps both
+cards, the hand result and the scoreboard visible through match end and replay.
+The server reports a win, loss or draw at hand ten. BuildPlay uses a fresh
+52-card deck per hand and counts equal ranks as tied hands.
+[Published BuildPlay variant](https://buildplay.fun/games/31cf7a90-88fd-4ace-94f5-099337eea572/versions/4)
+· [New York State Gaming Commission Casino War rules](https://gaming.ny.gov/subchapter-b-casino-gaming-parts-5300-5330#page=352)
