@@ -20,6 +20,12 @@ first-trick calling, and alternating raises limited to the bettor’s own turn.
 [Pagat’s two-player rules][watten-pagat] and [trumpfstich’s Bavarian rules][watten-trumpfstich]
 describe these conventions and related local variations.
 
+### Watten v3
+
+Apply [watten-v2.patch](watten-v2.patch) to the v2 reducer, presentation,
+and translations using the same export format. Shorter prompts, seat names,
+and card labels fit the compact board.
+
 [watten-v1]: https://buildplay.fun/games/125a8e58-97de-4520-a942-ed6b34f991d8/versions/1
 [watten-pagat]: https://www.pagat.com/trumps/watten.html#two-three
 [watten-trumpfstich]: https://www.trumpfstich.de/rules.html
