@@ -2954,3 +2954,25 @@ worker-placement rules.
 
 [godfather-v1]: https://buildplay.fun/games/9550f664-5fe8-48c3-b584-719ce9c9540d/versions/1
 [godfather-cmon]: https://cmon-files.s3.amazonaws.com/pdf/assets_item/resource/65/GDF001-Rulebook.pdf
+
+### Treblecross v2
+
+Export the [pinned v1 game][treblecross-v1] as `server.js`, `ui.js`,
+`rules.txt` and `ui_instructions.txt`. Keep the original JavaScript line
+endings and final newlines. Save the other declarative UI fields, seven
+authored locales, and tutorial text and HTML as `presentation.json`,
+`translations.json` and `tutorial.json`. Save the original approved
+examples with schemas as `unit_tests.json`. Use sorted two-space UTF-8
+JSON with a trailing newline and end both text files with a newline. Apply
+[treblecross-v1.patch](treblecross-v1.patch) with `patch -p1`. The
+[complete game package](../declarative/treblecross.json) includes these changes.
+
+The two-player game uses the shared X and first completed run of three
+described in [Winning Ways][treblecross-winning-ways]. BuildPlay folds its
+20-cell strip into four connected rows. The board names the active player,
+highlights legal cells, marks the last placement, and traces the winning
+run across bends. The rules and tutorial explain shared marks and
+consecutive cells throughout the strip.
+
+[treblecross-v1]: https://buildplay.fun/games/47221f15-f8ec-42c3-97da-8980626cac97/versions/1
+[treblecross-winning-ways]: https://bobson.ludost.net/copycrime/Winning%20Ways%202nd%20Edition/Winning.Ways.for.Your.Mathematical.Plays.V1--1568811306.pdf#page=114
