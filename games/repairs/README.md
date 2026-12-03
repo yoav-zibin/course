@@ -6039,3 +6039,10 @@ steps, pushes and pulls, names the active side, and reports the last action,
 trap captures, and result. Blockade is checked before the draw cap and
 simultaneous rabbit elimination favors the mover. The computer scores
 resulting positions for advancement and trap losses.
+
+For v6, export the `boards` array from
+[pinned v5](https://buildplay.fun/games/3b2be137-e8dc-4226-aa2b-205e7a83ed9e/versions/5)
+as sorted two-space UTF-8 JSON with a final newline. Apply
+[arimaa-v5.patch](arimaa-v5.patch) to `boards.json` with `patch -p1`.
+The darker board makes the Portal's legal-piece and selected-piece outlines
+visible against both square colors.
