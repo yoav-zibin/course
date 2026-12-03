@@ -23,7 +23,7 @@ const gameUI = {
     const label = (id, value, x, y, font_size, color = '#f9f0dc') =>
       scene.labels.push({id, text: value, x, y, font_size, color});
     const piece = (id, type, x, y, value, aria) => scene.pieces.push({
-      id, type, board: 'table', position: {x, y},
+      id, type, board: 'table', position: {x, y}, actions: [],
       ...(value === undefined ? {} : {text: String(value)}),
       ...(aria ? {aria_label: aria} : {}),
     });

@@ -23,12 +23,13 @@ each patch with `patch -p1` in its own export directory.
 [through-the-ages-v1-stars]: https://buildplay.fun/games/8b93b110-651c-4aea-bf7d-0c69f9480ec2/versions/1
 [quarriors-v8-summoned-attack]: https://buildplay.fun/games/466f4538-0022-4296-b006-b4a1002b559a/versions/8
 
-### Tombola v2
+### Tombola v2 and v3
 
 Export [pinned v1][tombola-v1] as `ui.js`, `presentation.json` without
 `ui_code`, and `translations.json` without synthesized English. Use sorted,
 two-space UTF-8 JSON and one trailing newline per file. Apply
-[tombola-v1.patch](tombola-v1.patch) with `patch -p1`. Rebuild the
+[tombola-v1.patch](tombola-v1.patch) with `patch -p1` for v2, then
+[tombola-v2.patch](tombola-v2.patch) for v3. Rebuild the
 [authored package](../declarative/tombola.json) with
 `python3 tools/build_archived_party_games.py tombola`.
 
@@ -38,7 +39,9 @@ completed on the same draw. [Treccani][tombola-treccani] and the
 [Ritorno al Futuro Italia rules][tombola-raf] describe cinquina as a row of
 five within the traditional set of prizes. The board now shows the next
 drawer, latest ball, row counts and every ticket's best row. The final scene
-opens a winning ticket and identifies every winner in the overview.
+opens a winning ticket and identifies every winner in the overview. v3
+marks tickets, numbers and counters as read-only so the host offers no
+selection gesture on them.
 
 [tombola-v1]: https://buildplay.fun/games/822793d5-1d94-4721-b170-ba31da15fc00/versions/1
 [tombola-treccani]: https://www.treccani.it/enciclopedia/tombola/
