@@ -1745,3 +1745,26 @@ For Onitama v7, extract `ui.js` and `presentation.json` in the same way
 from the [pinned v6 package](https://buildplay.fun/games/d7967539-2c46-45fe-a12a-0687bc055681/versions/6)
 and apply `onitama-v6.patch`. Card diagrams use noninteractive labels so
 the renderer exposes a single selection control per playable card.
+
+For Konane v7 (`0c1abcbd-4c84-4925-a796-322ef22ea593`), export the
+pinned v6 authoring package. Write the server and UI source, description,
+rules and UI instructions to `server.js`, `ui.js`, `description.txt`,
+`rules.txt` and `ui_instructions.txt`. Serialize the rest of
+`declarative_ui` as `presentation.json`, the tutorial as `tutorial.json`,
+the approved examples and schemas as `unit_tests.json`, and the seven
+authored translations as `translations.json`. Use sorted two-space UTF-8
+JSON and a trailing newline in every file. Apply `konane-v6.patch` with
+`patch -p1` and restore the changed fields.
+
+The wider checkerboard names the active player and stone color. Highlighted
+stones open the two gaps. Players tap or drag a movable stone to a landing.
+Farther landings play the complete straight jump path, with its capture count
+shown after selecting the stone. The board marks the last move and captured squares,
+animates accepted jump paths in replay, and shows who won and why. The rules
+report the winner even when no tokens are at stake. The two-player 8×8 variant
+uses Black's center-or-corner opening, White's adjacent removal, optional
+straight multi-jumps, and a loss for the first side without a jump.
+[Published v6](https://buildplay.fun/games/0c1abcbd-4c84-4925-a796-322ef22ea593/versions/6)
+· [UC Berkeley GamesCrafters](https://gamescrafters.berkeley.edu/games.php?game=konane)
+· [Ludii 8×8 rules](https://ludii.games/variantDetails.php?keyword=Konane&variant=1630)
+· [Bishop Museum](https://news.bishopmuseum.org/releases/bishop-museum-hosts-first-statewide-konane-tournament-in-modern-history)
