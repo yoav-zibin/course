@@ -48,7 +48,8 @@ function renderDragon({v,t,names,active,tap,local,label,piece,hit,button,choice}
     const round=v.firedCountdown?t('final_round'):t('round',{n:v.round});
     label('round',round+' · '+t('countdown',{n:Math.min(v.totalCountdown,v.n),max:v.n}),22,83,15);
   }
-  const hint=v.phase==='second'?face(v.held)+' · '+t('help_second'):
+  const window=v.phase==='shrine'?dshrineWindow(v.event):{cells:'',limit:0,minimum:0};
+  const hint=window.minimum?t('faith_shrines',{n:window.minimum}):v.phase==='second'?face(v.held)+' · '+t('help_second'):
     v.phase==='place'?[...v.held].map(face).join(' / ')+' · '+t('help_place'):t('help_'+v.phase);
   wrapped('hint',hint,22,110,15,56);
   label('castle_head',t('castle_title'),22,151,20);
@@ -75,8 +76,7 @@ function renderDragon({v,t,names,active,tap,local,label,piece,hit,button,choice}
     +choice('dragon_held',t('held'),[...v.held].map((c,i)=>[i,face(c)]),0):0;
   const realmSelect=/^dragon_realm_(\d+)$/.exec(tap);
   if(realmSelect)local.fields.spirit_realm=realmSelect[1];
-  const [shrineSet,limit]=v.phase==='shrine'?v.event.split(':'):['',0];
-  const shrineLimit=Math.min(Number(limit),p.pool);
+  const shrineSet=window.cells,shrineLimit=Math.min(window.limit,p.pool);
   if(!local.shrines)local.shrines='';
   if(realmSelect&&active&&shrineSet.includes(DA[+realmSelect[1]])){
     const c=DA[+realmSelect[1]];

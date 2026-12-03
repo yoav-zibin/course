@@ -6260,7 +6260,9 @@ describe tile availability, consolidation, Shrines, equal turns and Dragon
 objectives. This edition uses 116 tiles, the existing castle layout per player
 count, and a random Spirit and Dragon for two to four players. Harmony checks
 tile-stack symmetry and Shrine symmetry independently for each axis. Mirrored
-Shrines must still be at matching heights. The table distinguishes Special
+Shrines must still be at matching heights. Faith requires enough reserve
+Shrines after payment and places the additional Shrine in the same set. The
+table distinguishes Special
 tile faces, highlights legal picks and placements, and shows draft, round and
 scoring feedback in a narrow layout with zoom controls.
 
