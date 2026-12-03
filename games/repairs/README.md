@@ -3178,3 +3178,30 @@ how challenges resolve bluffs.
 [ghost-v1]: https://buildplay.fun/games/1327b91b-4d8d-4b16-9648-4b399fb60da8/versions/1
 [ghost-berkeley]: https://gamescrafters.berkeley.edu/games/puzzles/software.php?game=ghost
 [ghost-stanford]: https://web.stanford.edu/class/cs64/0928.pdf#page=40
+
+### Thread & Tale v3
+
+Export the server and reducer from [pinned v2][thread-tale-v2] to
+`server.js` and `ui.js`. Save the remaining presentation and seven
+authored translations to `presentation.json` and `translations.json`.
+Use the original package's approved examples and schemas as
+`unit_tests.json` and its English interface instructions as
+`ui_instructions.txt`. Use sorted two-space UTF-8 JSON and a final newline.
+Apply [thread-and-tale-v2.patch](thread-and-tale-v2.patch) with `patch -p1`.
+The authored rules, reducer and translations live in
+[the mobile rewrites](../mobile_rewrites). Regenerate
+[the game package](../declarative/thread_and_tale.json) with
+`python games/mobile_rewrites/build.py thread_and_tale` in the configured
+Python environment.
+
+BuildPlay's two- to four-player relay wins when the team passes all six
+icons, and loses when repeats spend all three threads. The compact board
+shows the next storyteller, the prompt, the cost of repeating an icon and
+the latest complete line. The game retains every accepted line, and
+computer storytellers supply a line inspired by the prompt.
+[Atlas Games' rules][thread-tale-atlas] document the historical title alias.
+[Zygomatic's Epic Stories][thread-tale-epic] uses a related picture-prompt relay.
+
+[thread-tale-v2]: https://buildplay.fun/games/96ef7b10-924f-4b78-a512-1f450bfdfa04/versions/2
+[thread-tale-atlas]: https://www.atlas-games.com/pdf_storage/OUAT3RulesWEB.pdf
+[thread-tale-epic]: https://cdn.svc.asmodee.net/production-zygomatic/uploads/2025/04/ASMRSC02EN_ACTIONS_RULES_2024.pdf#page=2

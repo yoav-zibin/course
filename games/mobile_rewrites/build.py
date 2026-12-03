@@ -126,6 +126,15 @@ def build(record, motif):
     design = designs[start:] if next_design == -1 else designs[start:next_design]
     code = (HERE / "rules.js").read_text() + "\n" + design.strip() + f"\nconst SPEC = {key};\n"
     game_schemas = schemas()
+    if key == "thread_and_tale":
+        for scope in ("state", "view"):
+            game_schemas[scope]["properties"]["history"] = array(string(72), 8)
+        view_schema = game_schemas["view"]
+        view_schema["properties"]["relay"] = obj(
+            icon=integer(0, 5), used=array(integer(0, 5), 6), threads=integer(0, 3),
+            repeated={"type": "boolean"}, lastSeat={"type": ["integer", "null"], "minimum": 0, "maximum": 3},
+        )
+        view_schema["required"].append("relay")
     cases = examples(code, game_schemas, player_counts, colors, motif)
     case_images = [case["images"][2] for case in cases[:3]]
     bg, accent = colors
@@ -138,7 +147,7 @@ def build(record, motif):
         translations[lang] = dict(display_name=name, short_description=translated, game_logic_rules=translated,
                                   game_ui_rules=instructions(lang), tutorial_strings={rules: translated},
                                   client_strings=words[lang])
-    return dict(
+    package = dict(
         name=name, description=rules, rules=rules, ui_instructions=instructions("en"),
         language="en", allowed_player_counts=player_counts, all_state_public=False,
         allows_join_mid_match=False, allows_leave_mid_match=False,
@@ -157,6 +166,27 @@ def build(record, motif):
         unit_tests={**{f"{key}_schema": value for key, value in game_schemas.items()}, "cases": cases},
         game_addition_request_id_and_secret=f"example-package-{key}",
     )
+    if key == "thread_and_tale":
+        labels = json.loads((HERE / "thread_and_tale_strings.json").read_text())
+        for lang in LOCALES:
+            words[lang] = {"server_choose_an_available_action": words[lang]["server_choose_an_available_action"],
+                           **labels[lang]}
+        for lang, entry in translations.items():
+            entry.update(game_ui_rules=words[lang]["instructions"], client_strings=words[lang])
+        package["ui_instructions"] = words["en"]["instructions"]
+        package["declarative_ui"].update(
+            viewport={"width": 380, "height": 296, "camera_enabled": False},
+            boards=[{"id": "table", "kind": "free", "x": 0, "y": 0, "width": 380, "height": 296,
+                     "color": bg, "line_color": bg}],
+            piece_types={
+                "fresh": {**card, "width": 48, "height": 38, "color": "#64505e", "text_color": "#ffffff", "font_size": 22},
+                "used": {**card, "width": 48, "height": 38, "font_size": 22},
+            },
+            strings=words["en"],
+            ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False) + ";\n"
+                    + (HERE / "thread_and_tale_ui.js").read_text(),
+        )
+    return package
 
 
 if __name__ == "__main__":

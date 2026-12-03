@@ -129,13 +129,26 @@ const thread_and_tale = {
   cooperative:true, limit:24,
   setup:(n,R) => ({link:Math.floor(R()*6), used:[], thread:3}),
   options:s => ICONS.map((icon,i)=>textChoice(ICONS[s.data.link]+" → "+icon,i)).filter(o=>o.index!==s.data.link),
-  example:(_,o) => o.label,
-  board:s => ({board:["◆ "+s.data.thread, ...s.data.used.map(i=>ICONS[i]), "→ "+ICONS[s.data.link]],hint:"write"}),
+  example:s => [
+    "Moonlight revealed a path through the mist.",
+    "A spark lit a lantern beside the path.",
+    "A wave carried a message to shore.",
+    "A vine curled around the garden gate.",
+    "A rusty gear turned and the door swung open.",
+    "A star showed the travelers the way home.",
+  ][s.data.link],
+  board:s => ({
+    board:["◆ "+s.data.thread, ...s.data.used.map(i=>ICONS[i]), "→ "+ICONS[s.data.link]],
+    hint:"write",
+    relay:{icon:s.data.link, used:s.data.used, threads:s.data.thread,
+      repeated:s.data.repeated === true, lastSeat:s.last?.seat ?? null},
+  }),
   move(s,i,text) {
     const d=s.data;
-    if (d.used.includes(i)) d.thread--;
+    d.repeated=d.used.includes(i);
+    if (d.repeated) d.thread--;
     else { d.used.push(i); s.scores[s.seat]++; }
-    record(s,ICONS[d.link]+" → "+ICONS[i]+" "+text);
+    s.history.push(text);
     d.link=i;
     if (d.used.length===6) return {finish:true,winners:range(s.scores.length)};
     if (!d.thread) return {finish:true,winners:null};
