@@ -98,29 +98,65 @@ const trouble_ledger = {
 
 const alibi_archive = {
   limit:25,
+  fileSymbols:[0, 1, 2, 0, 1],
   setup:(n,R) => ({answer:Math.floor(R()*8), hints:[], accused:[], checks:range(5).map(()=>0)}),
   options(s) {
-    const d=s.data;
-    const inspect=d.checks.flatMap((shown,i)=>shown?[]:[choice("🔎 "+(i+1),i)]);
-    return [...inspect,...range(8).filter(i=>!d.accused.includes(i)).map(i=>choice("⚑ "+(i+1),i+5))];
+    const d = s.data;
+    const inspect = d.checks.flatMap((shown, i) => shown ? [] : [choice("🔎 " + (i+1), i)]);
+    const accuse = range(8).filter(i => !d.accused.includes(i)).map(i => choice("⚑ " + (i+1), i+5));
+    return [...inspect, ...accuse];
   },
-  board:s => ({board:range(8).map(i=>String(i+1)+" "+[0,1,2].map(bit=>(i&(1<<bit))?ICONS[bit]:"·").join(" ") + (s.data.accused.includes(i)?" ×":"")),hint:"guess"}),
-  move(s,i) {
-    const d=s.data;
-    if (i>=5) {
-      const suspect=i-5;
-      if (suspect===d.answer) { s.scores[s.seat]+=3; return {finish:true,winners:[s.seat]}; }
-      d.accused.push(suspect); record(s,"⚑ "+(suspect+1)+" ×"); return;
+  hasSymbol(suspect, bit) {
+    return Boolean(suspect & (1 << bit));
+  },
+  board(s) {
+    const d = s.data;
+    const clues = new Map(d.hints);
+    return {
+      board:range(8).map(i => String(i+1) + " " +
+        range(3).map(bit => this.hasSymbol(i, bit) ? ICONS[bit] : "·").join(" ") +
+        (d.accused.includes(i) ? " ×" : "")),
+      hint:"guess",
+      archive:{
+        files:this.fileSymbols.map((bit, i) => ({bit, result:d.checks[i] ? clues.get(bit) : null})),
+        cleared:d.accused,
+        culprit:s.over && s.winners.length === 1 ? d.answer : null,
+        latest:d.lastAction ?? null,
+      },
+    };
+  },
+  move(s, i) {
+    const d = s.data;
+    d.lastAction = i;
+    if (i < this.fileSymbols.length) {
+      const bit = this.fileSymbols[i];
+      const present = this.hasSymbol(d.answer, bit);
+      d.checks[i] = 1;
+      d.hints.push([bit, present]);
+      record(s, "🔎 " + ICONS[bit] + (present ? " ✓" : " ×"));
+      return;
     }
-    const bit=i%3, present=Boolean(d.answer&(1<<bit));
-    d.checks[i]=1;
-    d.hints.push([bit,present]);
-    record(s,"🔎 "+ICONS[bit]+(present?" ✓":" ×"));
+    const suspect = i - this.fileSymbols.length;
+    if (suspect === d.answer) {
+      s.scores[s.seat] += 3;
+      return {finish:true, winners:[s.seat]};
+    }
+    d.accused.push(suspect);
+    record(s, "⚑ " + (suspect+1) + " ×");
   },
-  ai(s,options) {
-    const d=s.data;
-    if (d.hints.length<3) return options.find(o=>o.index<5);
-    return options.find(o=>o.index>=5&&d.hints.every(([bit,present])=>Boolean((o.index-5)&(1<<bit))===present))||options[0];
+  ai(s, options) {
+    const {hints, accused} = s.data;
+    const candidates = range(8).filter(i => !accused.includes(i) &&
+      hints.every(([bit, present]) => this.hasSymbol(i, bit) === present));
+    if (candidates.length > 1) {
+      const usefulFile = options.find(o => {
+        const bit = this.fileSymbols[o.index];
+        return bit !== undefined && candidates.some(i => this.hasSymbol(i, bit)) &&
+          candidates.some(i => !this.hasSymbol(i, bit));
+      });
+      if (usefulFile) return usefulFile;
+    }
+    return options.find(o => o.index === candidates[0] + this.fileSymbols.length);
   },
 };
 

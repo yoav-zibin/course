@@ -151,6 +151,15 @@ def build(record, motif):
             "anyOf": [obj(chosen=string(4), answer=string(4)), {"type": "null"}],
         }
         view_schema["required"].append("last_guess")
+    if key == "alibi_archive":
+        view_schema = game_schemas["view"]
+        view_schema["properties"]["archive"] = obj(
+            files=array(obj(bit=integer(0, 2), result={"type": ["boolean", "null"]}), 5),
+            cleared=array(integer(0, 7), 7),
+            culprit={"type": ["integer", "null"], "minimum": 0, "maximum": 7},
+            latest={"type": ["integer", "null"], "minimum": 0, "maximum": 12},
+        )
+        view_schema["required"].append("archive")
     cases = examples(code, game_schemas, player_counts, colors, motif)
     case_images = [case["images"][2] for case in cases[:3]]
     bg, accent = colors
@@ -200,6 +209,35 @@ def build(record, motif):
             strings=words["en"],
             ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False, indent=2) + ";\n\n"
                     + (HERE / "signal_lexicon_ui.js").read_text(),
+        )
+    if key == "alibi_archive":
+        localized = json.loads((HERE / "alibi_archive_strings.json").read_text())
+        instructions_by_locale = {lang: localized[lang].pop("instructions") for lang in LOCALES}
+        words = {lang: {"server_choose_an_available_action": words[lang]["server_choose_an_available_action"],
+                        **localized[lang]} for lang in LOCALES}
+        for lang, entry in translations.items():
+            entry.update(game_ui_rules=instructions_by_locale[lang], client_strings=words[lang])
+        package["ui_instructions"] = instructions_by_locale["en"]
+        tile = {**card, "height": 42, "text_color": "#f4e5d4", "font_size": 17}
+        package["declarative_ui"].update(
+            viewport={"width": 360, "height": 332, "camera_enabled": False},
+            boards=[{"id": "table", "kind": "free", "x": 0, "y": 0, "width": 360, "height": 332,
+                     "color": "#25202e", "line_color": "#25202e"}],
+            piece_types={
+                "file": {**tile, "width": 64, "color": "#3f354c"},
+                "file_action": {**tile, "width": 64, "color": "#906440", "text_color": "#ffffff"},
+                "evidence": {**tile, "width": 64, "color": "#274b4a"},
+                "suspect": {**tile, "width": 81, "color": "#3f354c"},
+                "suspect_action": {**tile, "width": 81, "color": "#63496e"},
+                "cleared": {**tile, "width": 81, "color": "#403640", "text_color": "#d0b9c6"},
+                "selected": {**tile, "width": 81, "color": "#f8ca86", "text_color": "#25202e"},
+                "culprit": {**tile, "width": 81, "color": "#acd8b8", "text_color": "#25202e"},
+                "confirm": {**tile, "width": 156, "color": "#f8ca86", "text_color": "#25202e"},
+                "cancel": {**tile, "width": 156, "color": "#63496e"},
+            },
+            strings=words["en"],
+            ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False, indent=2) + ";\n\n"
+                    + (HERE / "alibi_archive_ui.js").read_text(),
         )
     if key == "thread_and_tale":
         labels = json.loads((HERE / "thread_and_tale_strings.json").read_text())

@@ -2,7 +2,7 @@
   "name": "Alibi Archive",
   "description": "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.",
   "rules": "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.",
-  "ui_instructions": "Choose an action",
+  "ui_instructions": "On your turn, open one file or select a suspect and confirm the accusation. Each file tests its shown symbol. A check mark means the culprit has the symbol, a minus means it is absent, and a question mark means the file is unopened. Files 4 and 5 repeat the symbols in files 1 and 2. An × marks a suspect cleared by a wrong accusation. The first correct accusation wins.",
   "language": "en",
   "allowed_player_counts": [
     2,
@@ -42,8 +42,9 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 480,
-      "height": 540
+      "width": 360,
+      "height": 332,
+      "camera_enabled": false
     },
     "boards": [
       {
@@ -51,159 +52,343 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 480,
-        "height": 540,
-        "color": "#273045",
-        "line_color": "#273045"
+        "width": 360,
+        "height": 332,
+        "color": "#25202e",
+        "line_color": "#25202e"
       }
     ],
     "piece_types": {
-      "tile": {
+      "file": {
         "shape": "rect",
-        "width": 140,
-        "height": 45,
-        "color": "#e1ac7d",
-        "text_color": "#273045",
-        "font_size": 16
+        "width": 64,
+        "height": 42,
+        "color": "#3f354c",
+        "text_color": "#f4e5d4",
+        "font_size": 17
       },
-      "wide": {
+      "file_action": {
         "shape": "rect",
-        "width": 439,
-        "height": 26,
-        "color": "#e1ac7d",
-        "text_color": "#273045",
-        "font_size": 16
+        "width": 64,
+        "height": 42,
+        "color": "#906440",
+        "text_color": "#ffffff",
+        "font_size": 17
+      },
+      "evidence": {
+        "shape": "rect",
+        "width": 64,
+        "height": 42,
+        "color": "#274b4a",
+        "text_color": "#f4e5d4",
+        "font_size": 17
+      },
+      "suspect": {
+        "shape": "rect",
+        "width": 81,
+        "height": 42,
+        "color": "#3f354c",
+        "text_color": "#f4e5d4",
+        "font_size": 17
+      },
+      "suspect_action": {
+        "shape": "rect",
+        "width": 81,
+        "height": 42,
+        "color": "#63496e",
+        "text_color": "#f4e5d4",
+        "font_size": 17
+      },
+      "cleared": {
+        "shape": "rect",
+        "width": 81,
+        "height": 42,
+        "color": "#403640",
+        "text_color": "#d0b9c6",
+        "font_size": 17
+      },
+      "selected": {
+        "shape": "rect",
+        "width": 81,
+        "height": 42,
+        "color": "#f8ca86",
+        "text_color": "#25202e",
+        "font_size": 17
+      },
+      "culprit": {
+        "shape": "rect",
+        "width": 81,
+        "height": 42,
+        "color": "#acd8b8",
+        "text_color": "#25202e",
+        "font_size": 17
+      },
+      "confirm": {
+        "shape": "rect",
+        "width": 156,
+        "height": 42,
+        "color": "#f8ca86",
+        "text_color": "#25202e",
+        "font_size": 17
+      },
+      "cancel": {
+        "shape": "rect",
+        "width": 156,
+        "height": 42,
+        "color": "#63496e",
+        "text_color": "#f4e5d4",
+        "font_size": 17
       }
     },
     "strings": {
-      "choose": "Choose an action",
-      "write": "Write, then choose",
-      "guess": "Make a guess",
-      "remember": "Remember the trail",
-      "entry": "Your text",
-      "server_choose_an_available_action": "Choose an available action."
+      "server_choose_an_available_action": "Choose an available action.",
+      "your_turn": "Your turn",
+      "turn": "{name}’s turn",
+      "player": "Player {number}",
+      "winner": "{name} solved the case",
+      "ended": "Case closed",
+      "goal": "Find the culprit among eight suspects.",
+      "solution": "The culprit was suspect {number}.",
+      "files": "Clue files",
+      "suspects": "Suspects",
+      "prompt": "Open a file or choose a suspect.",
+      "inspect": "Inspect file {number}, symbol {symbol}",
+      "present": "File {number}: {symbol} is present.",
+      "absent": "File {number}: {symbol} is absent.",
+      "wrong": "Suspect {number} is cleared.",
+      "suspect": "Suspect {number}, symbols: {symbols}",
+      "culprit": "Culprit: suspect {number}, symbols: {symbols}",
+      "none": "none",
+      "confirm_prompt": "Accuse suspect {number}?",
+      "accuse": "Accuse",
+      "cancel": "Cancel"
     },
-    "ui_code": "const WORDS = {\"choose\": \"Choose an action\", \"write\": \"Write, then choose\", \"guess\": \"Make a guess\", \"remember\": \"Remember the trail\", \"entry\": \"Your text\", \"server_choose_an_available_action\": \"Choose an available action.\"};\nconst WIDTH = 480;\nconst PALETTE = [\"#ffe0a1\", \"#92ded3\", \"#e8a5b5\", \"#bdb9ff\"];\nconst short = (s, n) => {\n  const chars = Array.from(String(s));\n  return chars.length > n ? chars.slice(0, n-1).join(\"\")+\"…\" : chars.join(\"\");\n};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === \"ui_event\" ? message.event : null;\n    const input = event ? message.state_changed : message;\n    const view = input.view || input.state || {};\n    const t = key => (input.strings || {})[key] || WORDS[key];\n    const active = input.status === \"ongoing\" && !input.replay && input.acting_for_player_index != null;\n    const options = active ? view.options || [] : [];\n    const text = options.some(o => o.text);\n    let draft = previous?.step === view.step ? previous.draft : \"\";\n    if (text && event?.type === \"change\" && event.id === \"entry\" && typeof event.value === \"string\") {\n      draft = Array.from(event.value).slice(0, 72).join(\"\");\n    }\n\n    const labels = [];\n    const pieces = [];\n    const controls = [];\n    const label = (id,text,x,y,font_size,color=\"#fdf2d5\") =>\n      labels.push({id,text,x,y,font_size,color});\n    if (active) label(\"phase\",t(view.hint || \"choose\"),24,23,21);\n    for (const [seat,player] of (input.players || []).entries()) {\n      label(\"score_\"+seat,short(player.name,10)+\" · \"+String(view.scores?.[seat] ?? 0),\n        24+235*(seat%2),61+25*Math.floor(seat/2),16,PALETTE[seat]);\n    }\n    for (const [i,value] of (view.board || []).entries()) {\n      if (i >= 12) break;\n      const columns = view.wide ? 1 : 3;\n      const x = view.wide ? WIDTH/2 : 84+156*(i%3);\n      const y = 131+Math.floor(i/columns)*(view.wide ? 30 : 53);\n      pieces.push({\n        id:\"board_\"+i, board:\"table\", type:view.wide ? \"wide\" : \"tile\",\n        position:{x,y}, text:short(value,view.wide ? 46 : 13),\n      });\n    }\n    let y = view.wide ? 442 : 362;\n    for (const [i,line] of (view.history || []).slice(-3).entries()) {\n      label(\"event_\"+i,short(line,42),24,y,17,\"#eee1d3\");\n      y+=27;\n    }\n    if (text) controls.push({id:\"entry\",kind:\"text\",label:t(\"entry\"),value:draft});\n    for (const option of options) {\n      controls.push({id:\"index_\"+option.index,kind:\"button\",label:option.label,\n        disabled:Boolean(option.text && !draft.trim())});\n    }\n    const result = {scene:{labels,pieces,controls},local_state:{step:view.step ?? 0,draft}};\n    if (event?.type === \"tap\") {\n      const option = options.find(o => event.id === \"index_\"+o.index);\n      if (option && (!option.text || draft.trim())) {\n        result.make_move = option.text ? {index:option.index,entry:draft.trim()} : {index:option.index};\n      }\n    }\n    return result;\n  },\n};\n"
+    "ui_code": "const WORDS = {\n  \"server_choose_an_available_action\": \"Choose an available action.\",\n  \"your_turn\": \"Your turn\",\n  \"turn\": \"{name}’s turn\",\n  \"player\": \"Player {number}\",\n  \"winner\": \"{name} solved the case\",\n  \"ended\": \"Case closed\",\n  \"goal\": \"Find the culprit among eight suspects.\",\n  \"solution\": \"The culprit was suspect {number}.\",\n  \"files\": \"Clue files\",\n  \"suspects\": \"Suspects\",\n  \"prompt\": \"Open a file or choose a suspect.\",\n  \"inspect\": \"Inspect file {number}, symbol {symbol}\",\n  \"present\": \"File {number}: {symbol} is present.\",\n  \"absent\": \"File {number}: {symbol} is absent.\",\n  \"wrong\": \"Suspect {number} is cleared.\",\n  \"suspect\": \"Suspect {number}, symbols: {symbols}\",\n  \"culprit\": \"Culprit: suspect {number}, symbols: {symbols}\",\n  \"none\": \"none\",\n  \"confirm_prompt\": \"Accuse suspect {number}?\",\n  \"accuse\": \"Accuse\",\n  \"cancel\": \"Cancel\"\n};\n\nconst SYMBOLS = [\"🌙\", \"🔥\", \"🌊\"];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === \"ui_event\" ? message.event : null;\n    const input = event ? message.state_changed : message;\n    const view = input.view || input.state;\n    if (!view?.archive) return {scene:{labels:[], pieces:[]}};\n    const {files, cleared, culprit, latest} = view.archive;\n    const t = (key, fields = {}) => ((input.strings || {})[key] || WORDS[key])\n      .replace(/\\{(\\w+)\\}/g, (_, field) => fields[field]);\n    const playerName = seat => {\n      const name = (input.players || []).find(player => player.player_index === seat)?.name;\n      if (!name) return t(\"player\", {number:seat + 1});\n      const characters = Array.from(name);\n      return characters.length > 16 ? characters.slice(0, 15).join(\"\") + \"…\" : name;\n    };\n    const active = input.status === \"ongoing\" && !input.replay &&\n      input.acting_for_player_index === view.seat;\n    const legal = new Set(active ? view.options.map(option => option.index) : []);\n    let suspect = previous?.step === view.step && legal.has(previous.suspect + files.length)\n      ? previous.suspect : null;\n    let move;\n    if (event?.type === \"tap\") {\n      const option = view.options.find(item => event.id === \"action_\" + item.index && legal.has(item.index));\n      if (option && option.index < files.length) move = {index:option.index};\n      if (option && option.index >= files.length) suspect = option.index - files.length;\n      if (event.id === \"cancel\") suspect = null;\n      if (event.id === \"confirm\" && suspect !== null) move = {index:suspect + files.length};\n    }\n\n    const labels = [];\n    const pieces = [];\n    const label = (id, text, y, size = 16, color = \"#f4e5d4\") =>\n      labels.push({id, text, x:12, y, font_size:size, color});\n    const piece = (id, type, x, y, text, aria_label, enabled = false) =>\n      pieces.push({id, board:\"table\", type, position:{x, y}, text, aria_label, actions:enabled ? [\"tap\"] : []});\n    const resultKey = value => value ? \"present\" : \"absent\";\n    const resultMark = value => value === null ? \"?\" : value ? \"✓\" : \"−\";\n    const solved = culprit !== null;\n\n    if (solved) {\n      label(\"turn\", t(\"winner\", {name:playerName(view.winners[0])}), 23, 20, \"#f8ca86\");\n      label(\"feedback\", t(\"solution\", {number:culprit + 1}), 47);\n    } else {\n      const turn = input.turn_of_player_indices?.[0] ?? view.seat;\n      label(\"turn\", view.over || input.status === \"over\" ? t(\"ended\") :\n        active ? t(\"your_turn\") : t(\"turn\", {name:playerName(turn)}), 23, 20, \"#f8ca86\");\n      if (latest === null) {\n        label(\"feedback\", t(\"goal\"), 47);\n      } else if (latest < files.length) {\n        const {bit, result} = files[latest];\n        label(\"feedback\", t(resultKey(result), {number:latest + 1, symbol:SYMBOLS[bit]}), 47);\n      } else {\n        label(\"feedback\", t(\"wrong\", {number:latest - files.length + 1}), 47);\n      }\n    }\n\n    label(\"files\", t(\"files\"), 79, 17);\n    for (const [index, {bit, result: value}] of files.entries()) {\n      const symbol = SYMBOLS[bit];\n      const text = (index + 1) + \" \" + symbol + \" \" + resultMark(value);\n      const key = value === null ? \"inspect\" : resultKey(value);\n      const type = value === null ? (legal.has(index) ? \"file_action\" : \"file\") : \"evidence\";\n      piece(\"action_\" + index, type, 40 + 70 * index, 107, text,\n        t(key, {number:index + 1, symbol}), legal.has(index));\n    }\n\n    label(\"suspects\", t(\"suspects\"), 151, 17);\n    for (let index = 0; index < 8; index++) {\n      const option = index + files.length;\n      const symbols = SYMBOLS.filter((_, bit) => index & (1 << bit)).join(\" \");\n      const out = cleared.includes(index);\n      const type = index === culprit ? \"culprit\" : index === suspect ? \"selected\" :\n        out ? \"cleared\" : legal.has(option) ? \"suspect_action\" : \"suspect\";\n      const key = index === culprit ? \"culprit\" : out ? \"wrong\" : \"suspect\";\n      piece(\"action_\" + option, type, 48 + 88 * (index % 4), 181 + 49 * Math.floor(index / 4),\n        (out ? \"× \" : index === culprit ? \"✓ \" : \"\") + (index + 1) + \" \" + (symbols || \"—\"),\n        t(key, {number:index + 1, symbols: symbols || t(\"none\")}), legal.has(option));\n    }\n\n    if (suspect !== null) {\n      label(\"prompt\", t(\"confirm_prompt\", {number:suspect + 1}), 271, 17);\n      piece(\"confirm\", \"confirm\", 96, 303, t(\"accuse\"), t(\"confirm_prompt\", {number:suspect + 1}), true);\n      piece(\"cancel\", \"cancel\", 264, 303, t(\"cancel\"), t(\"cancel\"), true);\n    } else if (active) {\n      label(\"prompt\", t(\"prompt\"), 271, 16);\n    }\n\n    const result = {scene:{labels,pieces}, local_state:{step:view.step,suspect}};\n    if (move) result.make_move = move;\n    return result;\n  },\n};\n"
   },
-  "server_code": "const ICONS = [\"🌙\", \"🔥\", \"🌊\", \"🌿\", \"⚙\", \"⭐\"];\nconst range = n => Array.from({length:n}, (_, i) => i);\nconst option = (label, index, text = false) => ({label, index, text});\nconst take = (items, random) => items[Math.floor(random() * items.length)];\nconst rank = scores => {\n  const high = Math.max(...scores);\n  return scores.flatMap((score, i) => score === high ? [i] : []);\n};\nconst choice = (label, index, text) => option(label, index, text);\nconst picks = list => list.map((label, index) => option(label, index));\nconst record = (state, word) => {\n  state.history.push(word);\n  if (state.history.length > 6) state.history.shift();\n};\nconst textChoice = (label, index = 0) => option(label, index, true);\n\nfunction end(state, ctx, winners) {\n  state.over = true;\n  state.winners = winners || [];\n  const humans = ctx.players.filter(p => p.kind === \"human\" && p.active !== false);\n  const winningHumans = humans.filter(p => state.winners.includes(ctx.players.indexOf(p)));\n  const paid = winningHumans.length ? winningHumans : humans;\n  const payouts = Object.fromEntries(paid.map((p, i) =>\n    [p.id, Math.floor(ctx.pot / paid.length) + Number(i < ctx.pot % paid.length)]));\n  const outcome = winners === null ? {kind:\"loss\"} :\n    winners.length === 1 || winners.length === state.scores.length && SPEC.cooperative\n      ? {kind:\"win\", winner_ids:winners.map(i => ctx.players[i].id)}\n      : {kind:\"draw\"};\n  return {state, turn:null, payouts, outcome};\n}\n\nconst game = {\n  newMatch(ctx) {\n    const state = {seat:SPEC.startSeat || 0, step:0, scores:ctx.players.map(() => 0), history:[],\n      over:false, winners:[], data:SPEC.setup(ctx.players.length, ctx.random), last:null};\n    return {state, turn:[ctx.players[state.seat].id]};\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = state.seat;\n    const selected = SPEC.options(state).find(o => o.index === move.index);\n    if (state.over || ctx.players[seat].id !== playerId || !selected ||\n        (selected.text ? typeof move.entry !== \"string\" || !move.entry.trim() : move.entry !== undefined)) {\n      throw new InvalidMove(\"Choose an available action.\");\n    }\n    const next = JSON.parse(JSON.stringify(state));\n    next.step++;\n    const entry = selected.text ? move.entry.trim() : \"\";\n    next.last = {seat, label:selected.label, entry};\n    const change = SPEC.move(next, selected.index, entry, ctx.random);\n    if (change?.finish) return end(next, ctx, change.winners);\n    if (next.step >= SPEC.limit) return end(next, ctx,\n      SPEC.cooperative ? null : rank(next.scores));\n    next.seat = change?.seat ?? (seat + 1) % next.scores.length;\n    return {state:next, turn:[ctx.players[next.seat].id]};\n  },\n  viewFor(state, playerId, ctx) {\n    return {\n      seat:state.seat, step:state.step, over:state.over, winners:state.winners,\n      scores:state.scores, history:state.history,\n      ...SPEC.board(state),\n      options:!state.over && ctx.players[state.seat].id === playerId ? SPEC.options(state) : [],\n    };\n  },\n  computerMove(state) {\n    const options = SPEC.options(state);\n    const o = SPEC.ai ? SPEC.ai(state, options) : options[0];\n    return o.text ? {index:o.index, entry:SPEC.example(state, o)} : {index:o.index};\n  },\n  randomMove(state, playerId, ctx) {\n    const o = take(SPEC.options(state), ctx.random);\n    return o.text ? {index:o.index, entry:SPEC.example(state, o)} : {index:o.index};\n  },\n};\n\nconst alibi_archive = {\n  limit:25,\n  setup:(n,R) => ({answer:Math.floor(R()*8), hints:[], accused:[], checks:range(5).map(()=>0)}),\n  options(s) {\n    const d=s.data;\n    const inspect=d.checks.flatMap((shown,i)=>shown?[]:[choice(\"🔎 \"+(i+1),i)]);\n    return [...inspect,...range(8).filter(i=>!d.accused.includes(i)).map(i=>choice(\"⚑ \"+(i+1),i+5))];\n  },\n  board:s => ({board:range(8).map(i=>String(i+1)+\" \"+[0,1,2].map(bit=>(i&(1<<bit))?ICONS[bit]:\"·\").join(\" \") + (s.data.accused.includes(i)?\" ×\":\"\")),hint:\"guess\"}),\n  move(s,i) {\n    const d=s.data;\n    if (i>=5) {\n      const suspect=i-5;\n      if (suspect===d.answer) { s.scores[s.seat]+=3; return {finish:true,winners:[s.seat]}; }\n      d.accused.push(suspect); record(s,\"⚑ \"+(suspect+1)+\" ×\"); return;\n    }\n    const bit=i%3, present=Boolean(d.answer&(1<<bit));\n    d.checks[i]=1;\n    d.hints.push([bit,present]);\n    record(s,\"🔎 \"+ICONS[bit]+(present?\" ✓\":\" ×\"));\n  },\n  ai(s,options) {\n    const d=s.data;\n    if (d.hints.length<3) return options.find(o=>o.index<5);\n    return options.find(o=>o.index>=5&&d.hints.every(([bit,present])=>Boolean((o.index-5)&(1<<bit))===present))||options[0];\n  },\n};\nconst SPEC = alibi_archive;\n",
+  "server_code": "const ICONS = [\"🌙\", \"🔥\", \"🌊\", \"🌿\", \"⚙\", \"⭐\"];\nconst range = n => Array.from({length:n}, (_, i) => i);\nconst option = (label, index, text = false) => ({label, index, text});\nconst take = (items, random) => items[Math.floor(random() * items.length)];\nconst rank = scores => {\n  const high = Math.max(...scores);\n  return scores.flatMap((score, i) => score === high ? [i] : []);\n};\nconst choice = (label, index, text) => option(label, index, text);\nconst picks = list => list.map((label, index) => option(label, index));\nconst record = (state, word) => {\n  state.history.push(word);\n  if (state.history.length > 6) state.history.shift();\n};\nconst textChoice = (label, index = 0) => option(label, index, true);\n\nfunction end(state, ctx, winners) {\n  state.over = true;\n  state.winners = winners || [];\n  const humans = ctx.players.filter(p => p.kind === \"human\" && p.active !== false);\n  const winningHumans = humans.filter(p => state.winners.includes(ctx.players.indexOf(p)));\n  const paid = winningHumans.length ? winningHumans : humans;\n  const payouts = Object.fromEntries(paid.map((p, i) =>\n    [p.id, Math.floor(ctx.pot / paid.length) + Number(i < ctx.pot % paid.length)]));\n  const outcome = winners === null ? {kind:\"loss\"} :\n    winners.length === 1 || winners.length === state.scores.length && SPEC.cooperative\n      ? {kind:\"win\", winner_ids:winners.map(i => ctx.players[i].id)}\n      : {kind:\"draw\"};\n  return {state, turn:null, payouts, outcome};\n}\n\nconst game = {\n  newMatch(ctx) {\n    const state = {seat:SPEC.startSeat || 0, step:0, scores:ctx.players.map(() => 0), history:[],\n      over:false, winners:[], data:SPEC.setup(ctx.players.length, ctx.random), last:null};\n    return {state, turn:[ctx.players[state.seat].id]};\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = state.seat;\n    const selected = SPEC.options(state).find(o => o.index === move.index);\n    if (state.over || ctx.players[seat].id !== playerId || !selected ||\n        (selected.text ? typeof move.entry !== \"string\" || !move.entry.trim() : move.entry !== undefined)) {\n      throw new InvalidMove(\"Choose an available action.\");\n    }\n    const next = JSON.parse(JSON.stringify(state));\n    next.step++;\n    const entry = selected.text ? move.entry.trim() : \"\";\n    next.last = {seat, label:selected.label, entry};\n    const change = SPEC.move(next, selected.index, entry, ctx.random);\n    if (change?.finish) return end(next, ctx, change.winners);\n    if (next.step >= SPEC.limit) return end(next, ctx,\n      SPEC.cooperative ? null : rank(next.scores));\n    next.seat = change?.seat ?? (seat + 1) % next.scores.length;\n    return {state:next, turn:[ctx.players[next.seat].id]};\n  },\n  viewFor(state, playerId, ctx) {\n    return {\n      seat:state.seat, step:state.step, over:state.over, winners:state.winners,\n      scores:state.scores, history:state.history,\n      ...SPEC.board(state),\n      options:!state.over && ctx.players[state.seat].id === playerId ? SPEC.options(state) : [],\n    };\n  },\n  computerMove(state) {\n    const options = SPEC.options(state);\n    const o = SPEC.ai ? SPEC.ai(state, options) : options[0];\n    return o.text ? {index:o.index, entry:SPEC.example(state, o)} : {index:o.index};\n  },\n  randomMove(state, playerId, ctx) {\n    const o = take(SPEC.options(state), ctx.random);\n    return o.text ? {index:o.index, entry:SPEC.example(state, o)} : {index:o.index};\n  },\n};\n\nconst alibi_archive = {\n  limit:25,\n  fileSymbols:[0, 1, 2, 0, 1],\n  setup:(n,R) => ({answer:Math.floor(R()*8), hints:[], accused:[], checks:range(5).map(()=>0)}),\n  options(s) {\n    const d = s.data;\n    const inspect = d.checks.flatMap((shown, i) => shown ? [] : [choice(\"🔎 \" + (i+1), i)]);\n    const accuse = range(8).filter(i => !d.accused.includes(i)).map(i => choice(\"⚑ \" + (i+1), i+5));\n    return [...inspect, ...accuse];\n  },\n  hasSymbol(suspect, bit) {\n    return Boolean(suspect & (1 << bit));\n  },\n  board(s) {\n    const d = s.data;\n    const clues = new Map(d.hints);\n    return {\n      board:range(8).map(i => String(i+1) + \" \" +\n        range(3).map(bit => this.hasSymbol(i, bit) ? ICONS[bit] : \"·\").join(\" \") +\n        (d.accused.includes(i) ? \" ×\" : \"\")),\n      hint:\"guess\",\n      archive:{\n        files:this.fileSymbols.map((bit, i) => ({bit, result:d.checks[i] ? clues.get(bit) : null})),\n        cleared:d.accused,\n        culprit:s.over && s.winners.length === 1 ? d.answer : null,\n        latest:d.lastAction ?? null,\n      },\n    };\n  },\n  move(s, i) {\n    const d = s.data;\n    d.lastAction = i;\n    if (i < this.fileSymbols.length) {\n      const bit = this.fileSymbols[i];\n      const present = this.hasSymbol(d.answer, bit);\n      d.checks[i] = 1;\n      d.hints.push([bit, present]);\n      record(s, \"🔎 \" + ICONS[bit] + (present ? \" ✓\" : \" ×\"));\n      return;\n    }\n    const suspect = i - this.fileSymbols.length;\n    if (suspect === d.answer) {\n      s.scores[s.seat] += 3;\n      return {finish:true, winners:[s.seat]};\n    }\n    d.accused.push(suspect);\n    record(s, \"⚑ \" + (suspect+1) + \" ×\");\n  },\n  ai(s, options) {\n    const {hints, accused} = s.data;\n    const candidates = range(8).filter(i => !accused.includes(i) &&\n      hints.every(([bit, present]) => this.hasSymbol(i, bit) === present));\n    if (candidates.length > 1) {\n      const usefulFile = options.find(o => {\n        const bit = this.fileSymbols[o.index];\n        return bit !== undefined && candidates.some(i => this.hasSymbol(i, bit)) &&\n          candidates.some(i => !this.hasSymbol(i, bit));\n      });\n      if (usefulFile) return usefulFile;\n    }\n    return options.find(o => o.index === candidates[0] + this.fileSymbols.length);\n  },\n};\nconst SPEC = alibi_archive;\n",
   "translations": {
     "es": {
       "display_name": "Alibi Archive",
       "short_description": "Ocho sospechosos tienen distintos símbolos. Examina un expediente para saber si el culpable tiene ese símbolo o acusa a alguien. Una acusación errónea descarta al sospechoso. Gana la primera acusación correcta.",
       "game_logic_rules": "Ocho sospechosos tienen distintos símbolos. Examina un expediente para saber si el culpable tiene ese símbolo o acusa a alguien. Una acusación errónea descarta al sospechoso. Gana la primera acusación correcta.",
-      "game_ui_rules": "Elige una acción",
+      "game_ui_rules": "En tu turno, abre un expediente o elige a un sospechoso y confirma la acusación. Cada expediente comprueba el símbolo que muestra. Una marca indica que el culpable tiene el símbolo, un signo menos que no lo tiene y un interrogante que el expediente está cerrado. Los expedientes 4 y 5 repiten los símbolos de los expedientes 1 y 2. Una × marca a un sospechoso descartado por una acusación errónea. Gana la primera acusación correcta.",
       "tutorial_strings": {
         "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "Ocho sospechosos tienen distintos símbolos. Examina un expediente para saber si el culpable tiene ese símbolo o acusa a alguien. Una acusación errónea descarta al sospechoso. Gana la primera acusación correcta."
       },
       "client_strings": {
-        "choose": "Elige una acción",
-        "write": "Escribe y elige",
-        "guess": "Haz una suposición",
-        "remember": "Recuerda el camino",
-        "entry": "Tu texto",
-        "server_choose_an_available_action": "Elige una acción disponible."
+        "server_choose_an_available_action": "Elige una acción disponible.",
+        "your_turn": "Tu turno",
+        "turn": "Turno de {name}",
+        "player": "Jugador {number}",
+        "winner": "{name} resolvió el caso",
+        "ended": "Caso cerrado",
+        "goal": "Encuentra al culpable entre ocho sospechosos.",
+        "solution": "El culpable era el sospechoso {number}.",
+        "files": "Expedientes",
+        "suspects": "Sospechosos",
+        "prompt": "Abre un expediente o elige a un sospechoso.",
+        "inspect": "Examinar expediente {number}, símbolo {symbol}",
+        "present": "Expediente {number}: tiene {symbol}.",
+        "absent": "Expediente {number}: sin {symbol}.",
+        "wrong": "Sospechoso {number} descartado.",
+        "suspect": "Sospechoso {number}, símbolos: {symbols}",
+        "culprit": "Culpable: sospechoso {number}, símbolos: {symbols}",
+        "none": "ninguno",
+        "confirm_prompt": "¿Acusar al sospechoso {number}?",
+        "accuse": "Acusar",
+        "cancel": "Cancelar"
       }
     },
     "fr": {
       "display_name": "Alibi Archive",
       "short_description": "Huit suspects portent des symboles différents. Consultez un dossier pour savoir si le coupable possède ce symbole, ou accusez un suspect. Une accusation erronée élimine publiquement ce suspect. La première bonne accusation gagne.",
       "game_logic_rules": "Huit suspects portent des symboles différents. Consultez un dossier pour savoir si le coupable possède ce symbole, ou accusez un suspect. Une accusation erronée élimine publiquement ce suspect. La première bonne accusation gagne.",
-      "game_ui_rules": "Choisissez une action",
+      "game_ui_rules": "À votre tour, ouvrez un dossier ou sélectionnez un suspect et confirmez l’accusation. Chaque dossier vérifie le symbole affiché. Une coche indique que le coupable a le symbole, un signe moins qu’il ne l’a pas et un point d’interrogation que le dossier reste fermé. Les dossiers 4 et 5 reprennent les symboles des dossiers 1 et 2. Une × marque un suspect innocenté par une accusation erronée. La première accusation correcte l’emporte.",
       "tutorial_strings": {
         "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "Huit suspects portent des symboles différents. Consultez un dossier pour savoir si le coupable possède ce symbole, ou accusez un suspect. Une accusation erronée élimine publiquement ce suspect. La première bonne accusation gagne."
       },
       "client_strings": {
-        "choose": "Choisissez une action",
-        "write": "Écrivez puis choisissez",
-        "guess": "Faites un choix",
-        "remember": "Mémorisez le parcours",
-        "entry": "Votre texte",
-        "server_choose_an_available_action": "Choisissez une action disponible."
+        "server_choose_an_available_action": "Choisissez une action disponible.",
+        "your_turn": "À vous de jouer",
+        "turn": "Au tour de {name}",
+        "player": "Joueur {number}",
+        "winner": "{name} a résolu l’affaire",
+        "ended": "Affaire classée",
+        "goal": "Trouvez le coupable parmi huit suspects.",
+        "solution": "Le coupable était le suspect {number}.",
+        "files": "Dossiers",
+        "suspects": "Suspects",
+        "prompt": "Ouvrez un dossier ou choisissez un suspect.",
+        "inspect": "Examiner le dossier {number}, symbole {symbol}",
+        "present": "Dossier {number} : {symbol} présent.",
+        "absent": "Dossier {number} : {symbol} absent.",
+        "wrong": "Le suspect {number} est innocenté.",
+        "suspect": "Suspect {number}, symboles : {symbols}",
+        "culprit": "Coupable : suspect {number}, symboles : {symbols}",
+        "none": "aucun",
+        "confirm_prompt": "Accuser le suspect {number} ?",
+        "accuse": "Accuser",
+        "cancel": "Annuler"
       }
     },
     "de": {
       "display_name": "Alibi Archive",
       "short_description": "Acht Verdächtige tragen verschiedene Symbole. Prüfe eine Akte, um zu erfahren, ob der Täter das Symbol hat, oder beschuldige jemanden. Ein falscher Verdacht schließt die Person für alle aus. Die erste richtige Beschuldigung gewinnt.",
       "game_logic_rules": "Acht Verdächtige tragen verschiedene Symbole. Prüfe eine Akte, um zu erfahren, ob der Täter das Symbol hat, oder beschuldige jemanden. Ein falscher Verdacht schließt die Person für alle aus. Die erste richtige Beschuldigung gewinnt.",
-      "game_ui_rules": "Wähle eine Aktion",
+      "game_ui_rules": "Öffne in deinem Zug eine Akte oder wähle einen Verdächtigen und bestätige die Beschuldigung. Jede Akte prüft das abgebildete Symbol. Ein Häkchen bedeutet, dass der Täter das Symbol hat, ein Minus, dass es fehlt, und ein Fragezeichen, dass die Akte noch geschlossen ist. Die Akten 4 und 5 wiederholen die Symbole der Akten 1 und 2. Ein × markiert einen durch eine falsche Beschuldigung entlasteten Verdächtigen. Die erste richtige Beschuldigung gewinnt.",
       "tutorial_strings": {
         "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "Acht Verdächtige tragen verschiedene Symbole. Prüfe eine Akte, um zu erfahren, ob der Täter das Symbol hat, oder beschuldige jemanden. Ein falscher Verdacht schließt die Person für alle aus. Die erste richtige Beschuldigung gewinnt."
       },
       "client_strings": {
-        "choose": "Wähle eine Aktion",
-        "write": "Schreibe und wähle",
-        "guess": "Gib einen Tipp ab",
-        "remember": "Merke dir den Weg",
-        "entry": "Dein Text",
-        "server_choose_an_available_action": "Wähle eine verfügbare Aktion."
+        "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
+        "your_turn": "Du bist am Zug",
+        "turn": "{name} ist am Zug",
+        "player": "Spieler {number}",
+        "winner": "{name} hat den Fall gelöst",
+        "ended": "Fall geschlossen",
+        "goal": "Finde den Täter unter acht Verdächtigen.",
+        "solution": "Verdächtiger {number} war der Täter.",
+        "files": "Akten",
+        "suspects": "Verdächtige",
+        "prompt": "Öffne eine Akte oder wähle einen Verdächtigen.",
+        "inspect": "Akte {number} prüfen, Symbol {symbol}",
+        "present": "Akte {number}: {symbol} vorhanden.",
+        "absent": "Akte {number}: {symbol} fehlt.",
+        "wrong": "Verdächtiger {number} ist entlastet.",
+        "suspect": "Verdächtiger {number}, Symbole: {symbols}",
+        "culprit": "Täter: Verdächtiger {number}, Symbole: {symbols}",
+        "none": "keine",
+        "confirm_prompt": "Verdächtigen {number} beschuldigen?",
+        "accuse": "Beschuldigen",
+        "cancel": "Abbrechen"
       }
     },
     "pt": {
       "display_name": "Alibi Archive",
       "short_description": "Oito suspeitos têm símbolos diferentes. Consulte um dossiê para saber se o culpado tem o símbolo ou acuse alguém. Uma acusação errada elimina o suspeito. A primeira acusação certa vence.",
       "game_logic_rules": "Oito suspeitos têm símbolos diferentes. Consulte um dossiê para saber se o culpado tem o símbolo ou acuse alguém. Uma acusação errada elimina o suspeito. A primeira acusação certa vence.",
-      "game_ui_rules": "Escolha uma ação",
+      "game_ui_rules": "No seu turno, abra um dossiê ou selecione um suspeito e confirme a acusação. Cada dossiê verifica o símbolo exibido. Um visto indica que o culpado tem o símbolo, um sinal de menos indica que ele não o tem e uma interrogação indica que o dossiê está fechado. Os dossiês 4 e 5 repetem os símbolos dos dossiês 1 e 2. Um × marca um suspeito descartado por uma acusação errada. A primeira acusação correta vence.",
       "tutorial_strings": {
         "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "Oito suspeitos têm símbolos diferentes. Consulte um dossiê para saber se o culpado tem o símbolo ou acuse alguém. Uma acusação errada elimina o suspeito. A primeira acusação certa vence."
       },
       "client_strings": {
-        "choose": "Escolha uma ação",
-        "write": "Escreva e escolha",
-        "guess": "Dê o seu palpite",
-        "remember": "Memorize o percurso",
-        "entry": "O seu texto",
-        "server_choose_an_available_action": "Escolha uma ação disponível."
+        "server_choose_an_available_action": "Escolha uma ação disponível.",
+        "your_turn": "Sua vez",
+        "turn": "Vez de {name}",
+        "player": "Jogador {number}",
+        "winner": "{name} resolveu o caso",
+        "ended": "Caso encerrado",
+        "goal": "Encontre o culpado entre oito suspeitos.",
+        "solution": "O culpado era o suspeito {number}.",
+        "files": "Dossiês",
+        "suspects": "Suspeitos",
+        "prompt": "Abra um dossiê ou escolha um suspeito.",
+        "inspect": "Consultar dossiê {number}, símbolo {symbol}",
+        "present": "Dossiê {number}: tem {symbol}.",
+        "absent": "Dossiê {number}: sem {symbol}.",
+        "wrong": "Suspeito {number} descartado.",
+        "suspect": "Suspeito {number}, símbolos: {symbols}",
+        "culprit": "Culpado: suspeito {number}, símbolos: {symbols}",
+        "none": "nenhum",
+        "confirm_prompt": "Acusar o suspeito {number}?",
+        "accuse": "Acusar",
+        "cancel": "Cancelar"
       }
     },
     "zh": {
       "display_name": "Alibi Archive",
       "short_description": "八名嫌疑人拥有不同符号。查看档案可得知犯人是否有该符号，也可直接指认嫌疑人。指认错误会公开排除该人。首个正确指认者获胜。",
       "game_logic_rules": "八名嫌疑人拥有不同符号。查看档案可得知犯人是否有该符号，也可直接指认嫌疑人。指认错误会公开排除该人。首个正确指认者获胜。",
-      "game_ui_rules": "选择行动",
+      "game_ui_rules": "轮到你时，可以打开一份档案，或选择一名嫌疑人并确认指认。每份档案都核对显示的符号。对勾表示犯人有该符号，减号表示没有，问号表示档案尚未打开。4 号和 5 号档案分别重复 1 号和 2 号档案的符号。× 表示该嫌疑人因错误指认而被排除。第一个正确指认的人获胜。",
       "tutorial_strings": {
         "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "八名嫌疑人拥有不同符号。查看档案可得知犯人是否有该符号，也可直接指认嫌疑人。指认错误会公开排除该人。首个正确指认者获胜。"
       },
       "client_strings": {
-        "choose": "选择行动",
-        "write": "写完再选择",
-        "guess": "做出猜测",
-        "remember": "记住路径",
-        "entry": "输入文字",
-        "server_choose_an_available_action": "请选择可用行动。"
+        "server_choose_an_available_action": "请选择可用行动。",
+        "your_turn": "轮到你了",
+        "turn": "轮到 {name}",
+        "player": "玩家 {number}",
+        "winner": "{name} 破案了",
+        "ended": "案件结束",
+        "goal": "从八名嫌疑人中找出犯人。",
+        "solution": "犯人是 {number} 号嫌疑人。",
+        "files": "线索档案",
+        "suspects": "嫌疑人",
+        "prompt": "打开一份档案或选择一名嫌疑人。",
+        "inspect": "查看 {number} 号档案，符号 {symbol}",
+        "present": "{number} 号档案：有 {symbol}。",
+        "absent": "{number} 号档案：无 {symbol}。",
+        "wrong": "{number} 号嫌疑人已排除。",
+        "suspect": "{number} 号嫌疑人，符号：{symbols}",
+        "culprit": "犯人是 {number} 号嫌疑人，符号：{symbols}",
+        "none": "无",
+        "confirm_prompt": "指认 {number} 号嫌疑人？",
+        "accuse": "指认",
+        "cancel": "取消"
       }
     },
     "hi": {
       "display_name": "Alibi Archive",
       "short_description": "आठ संदिग्धों के चिह्न अलग हैं। फ़ाइल देखकर जानें कि अपराधी के पास वह चिह्न है या किसी पर आरोप लगाएँ। गलत आरोप उस संदिग्ध को हटा देता है। पहला सही आरोप जीतता है।",
       "game_logic_rules": "आठ संदिग्धों के चिह्न अलग हैं। फ़ाइल देखकर जानें कि अपराधी के पास वह चिह्न है या किसी पर आरोप लगाएँ। गलत आरोप उस संदिग्ध को हटा देता है। पहला सही आरोप जीतता है।",
-      "game_ui_rules": "एक चाल चुनें",
+      "game_ui_rules": "अपनी बारी पर एक फ़ाइल खोलें या संदिग्ध चुनकर आरोप की पुष्टि करें। हर फ़ाइल में दिखाए गए चिह्न की जाँच होती है। सही का निशान बताता है कि अपराधी के पास चिह्न है, माइनस बताता है कि वह नहीं है और प्रश्न चिह्न बताता है कि फ़ाइल अभी बंद है। फ़ाइल 4 और 5 में फ़ाइल 1 और 2 के चिह्न दोहराए गए हैं। × उस संदिग्ध को दिखाता है जिसे गलत आरोप के बाद निर्दोष पाया गया। पहला सही आरोप जीतता है।",
       "tutorial_strings": {
         "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "आठ संदिग्धों के चिह्न अलग हैं। फ़ाइल देखकर जानें कि अपराधी के पास वह चिह्न है या किसी पर आरोप लगाएँ। गलत आरोप उस संदिग्ध को हटा देता है। पहला सही आरोप जीतता है।"
       },
       "client_strings": {
-        "choose": "एक चाल चुनें",
-        "write": "लिखें, फिर चुनें",
-        "guess": "अपना अनुमान लगाएँ",
-        "remember": "रास्ता याद रखें",
-        "entry": "अपना पाठ",
-        "server_choose_an_available_action": "उपलब्ध चाल चुनें।"
+        "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
+        "your_turn": "आपकी बारी",
+        "turn": "{name} की बारी",
+        "player": "खिलाड़ी {number}",
+        "winner": "{name} ने मामला सुलझाया",
+        "ended": "मामला बंद",
+        "goal": "आठ संदिग्धों में से अपराधी खोजें।",
+        "solution": "संदिग्ध {number} अपराधी था।",
+        "files": "सुराग की फ़ाइलें",
+        "suspects": "संदिग्ध",
+        "prompt": "फ़ाइल खोलें या संदिग्ध चुनें।",
+        "inspect": "फ़ाइल {number} देखें, चिह्न {symbol}",
+        "present": "फ़ाइल {number}: {symbol} मौजूद है।",
+        "absent": "फ़ाइल {number}: {symbol} नहीं है।",
+        "wrong": "संदिग्ध {number} निर्दोष है।",
+        "suspect": "संदिग्ध {number}, चिह्न: {symbols}",
+        "culprit": "अपराधी: संदिग्ध {number}, चिह्न: {symbols}",
+        "none": "कोई नहीं",
+        "confirm_prompt": "संदिग्ध {number} पर आरोप लगाएँ?",
+        "accuse": "आरोप लगाएँ",
+        "cancel": "रद्द करें"
       }
     },
     "ar": {
       "display_name": "Alibi Archive",
       "short_description": "لثمانية مشتبه بهم رموز مختلفة. افحص ملفًا لمعرفة ما إذا كان الجاني يحمل رمزه، أو اتهم مشتبهًا به. يستبعد الاتهام الخاطئ ذلك المشتبه أمام الجميع. يفوز أول اتهام صحيح.",
       "game_logic_rules": "لثمانية مشتبه بهم رموز مختلفة. افحص ملفًا لمعرفة ما إذا كان الجاني يحمل رمزه، أو اتهم مشتبهًا به. يستبعد الاتهام الخاطئ ذلك المشتبه أمام الجميع. يفوز أول اتهام صحيح.",
-      "game_ui_rules": "اختر إجراءً",
+      "game_ui_rules": "في دورك، افتح ملفًا أو اختر مشتبهًا به وأكّد الاتهام. يتحقق كل ملف من الرمز الظاهر عليه. تعني علامة الصح أن الجاني يحمل الرمز، وتعني علامة الناقص أنه لا يحمله، وتشير علامة الاستفهام إلى أن الملف لم يُفتح. يكرر الملفان 4 و5 رمزي الملفين 1 و2. تشير علامة × إلى مشتبه به استُبعد بعد اتهام خاطئ. يفوز أول اتهام صحيح.",
       "tutorial_strings": {
         "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "لثمانية مشتبه بهم رموز مختلفة. افحص ملفًا لمعرفة ما إذا كان الجاني يحمل رمزه، أو اتهم مشتبهًا به. يستبعد الاتهام الخاطئ ذلك المشتبه أمام الجميع. يفوز أول اتهام صحيح."
       },
       "client_strings": {
-        "choose": "اختر إجراءً",
-        "write": "اكتب ثم اختر",
-        "guess": "اختر تخمينك",
-        "remember": "تذكّر المسار",
-        "entry": "نصك",
-        "server_choose_an_available_action": "اختر إجراءً متاحًا."
+        "server_choose_an_available_action": "اختر إجراءً متاحًا.",
+        "your_turn": "دورك",
+        "turn": "دور {name}",
+        "player": "اللاعب {number}",
+        "winner": "حلّ {name} القضية",
+        "ended": "أُغلقت القضية",
+        "goal": "اعثر على الجاني بين ثمانية مشتبه بهم.",
+        "solution": "الجاني هو المشتبه به رقم {number}.",
+        "files": "ملفات الأدلة",
+        "suspects": "المشتبه بهم",
+        "prompt": "افتح ملفًا أو اختر مشتبهًا به.",
+        "inspect": "افحص الملف {number}، الرمز {symbol}",
+        "present": "الملف {number}: الرمز {symbol} موجود.",
+        "absent": "الملف {number}: الرمز {symbol} غائب.",
+        "wrong": "تم استبعاد المشتبه به رقم {number}.",
+        "suspect": "المشتبه به رقم {number}، الرموز: {symbols}",
+        "culprit": "الجاني: المشتبه به رقم {number}، الرموز: {symbols}",
+        "none": "لا توجد",
+        "confirm_prompt": "هل تتهم المشتبه به رقم {number}؟",
+        "accuse": "اتهام",
+        "cancel": "إلغاء"
       }
     }
   },
@@ -385,6 +570,68 @@
         },
         "wide": {
           "type": "boolean"
+        },
+        "archive": {
+          "type": "object",
+          "properties": {
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "bit": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2
+                  },
+                  "result": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "bit",
+                  "result"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 5
+            },
+            "cleared": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "maxItems": 7
+            },
+            "culprit": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 7
+            },
+            "latest": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 12
+            }
+          },
+          "required": [
+            "files",
+            "cleared",
+            "culprit",
+            "latest"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -396,7 +643,8 @@
         "winners",
         "board",
         "hint",
-        "options"
+        "options",
+        "archive"
       ],
       "additionalProperties": false
     },
@@ -501,7 +749,8 @@
               0,
               0,
               0
-            ]
+            ],
+            "lastAction": 0
           },
           "last": {
             "seat": 0,
@@ -533,6 +782,33 @@
             "8 🌙 🔥 🌊"
           ],
           "hint": "guess",
+          "archive": {
+            "files": [
+              {
+                "bit": 0,
+                "result": null
+              },
+              {
+                "bit": 1,
+                "result": null
+              },
+              {
+                "bit": 2,
+                "result": null
+              },
+              {
+                "bit": 0,
+                "result": null
+              },
+              {
+                "bit": 1,
+                "result": null
+              }
+            ],
+            "cleared": [],
+            "culprit": null,
+            "latest": null
+          },
           "options": [
             {
               "label": "🔎 1",
@@ -622,6 +898,33 @@
             "8 🌙 🔥 🌊"
           ],
           "hint": "guess",
+          "archive": {
+            "files": [
+              {
+                "bit": 0,
+                "result": null
+              },
+              {
+                "bit": 1,
+                "result": null
+              },
+              {
+                "bit": 2,
+                "result": null
+              },
+              {
+                "bit": 0,
+                "result": null
+              },
+              {
+                "bit": 1,
+                "result": null
+              }
+            ],
+            "cleared": [],
+            "culprit": null,
+            "latest": null
+          },
           "options": []
         },
         "expected_view_of_mover": {
@@ -647,6 +950,33 @@
             "8 🌙 🔥 🌊"
           ],
           "hint": "guess",
+          "archive": {
+            "files": [
+              {
+                "bit": 0,
+                "result": true
+              },
+              {
+                "bit": 1,
+                "result": null
+              },
+              {
+                "bit": 2,
+                "result": null
+              },
+              {
+                "bit": 0,
+                "result": null
+              },
+              {
+                "bit": 1,
+                "result": null
+              }
+            ],
+            "cleared": [],
+            "culprit": null,
+            "latest": 0
+          },
           "options": []
         },
         "expected_view_of_other": {
@@ -672,6 +1002,33 @@
             "8 🌙 🔥 🌊"
           ],
           "hint": "guess",
+          "archive": {
+            "files": [
+              {
+                "bit": 0,
+                "result": true
+              },
+              {
+                "bit": 1,
+                "result": null
+              },
+              {
+                "bit": 2,
+                "result": null
+              },
+              {
+                "bit": 0,
+                "result": null
+              },
+              {
+                "bit": 1,
+                "result": null
+              }
+            ],
+            "cleared": [],
+            "culprit": null,
+            "latest": 0
+          },
           "options": []
         },
         "images": [
@@ -745,7 +1102,8 @@
               0,
               0,
               0
-            ]
+            ],
+            "lastAction": 0
           },
           "last": {
             "seat": 0,
@@ -790,7 +1148,8 @@
               0,
               0,
               0
-            ]
+            ],
+            "lastAction": 1
           },
           "last": {
             "seat": 1,
@@ -824,6 +1183,33 @@
             "8 🌙 🔥 🌊"
           ],
           "hint": "guess",
+          "archive": {
+            "files": [
+              {
+                "bit": 0,
+                "result": true
+              },
+              {
+                "bit": 1,
+                "result": null
+              },
+              {
+                "bit": 2,
+                "result": null
+              },
+              {
+                "bit": 0,
+                "result": null
+              },
+              {
+                "bit": 1,
+                "result": null
+              }
+            ],
+            "cleared": [],
+            "culprit": null,
+            "latest": 0
+          },
           "options": [
             {
               "label": "🔎 2",
@@ -910,6 +1296,33 @@
             "8 🌙 🔥 🌊"
           ],
           "hint": "guess",
+          "archive": {
+            "files": [
+              {
+                "bit": 0,
+                "result": true
+              },
+              {
+                "bit": 1,
+                "result": null
+              },
+              {
+                "bit": 2,
+                "result": null
+              },
+              {
+                "bit": 0,
+                "result": null
+              },
+              {
+                "bit": 1,
+                "result": null
+              }
+            ],
+            "cleared": [],
+            "culprit": null,
+            "latest": 0
+          },
           "options": []
         },
         "expected_view_of_mover": {
@@ -936,6 +1349,33 @@
             "8 🌙 🔥 🌊"
           ],
           "hint": "guess",
+          "archive": {
+            "files": [
+              {
+                "bit": 0,
+                "result": true
+              },
+              {
+                "bit": 1,
+                "result": false
+              },
+              {
+                "bit": 2,
+                "result": null
+              },
+              {
+                "bit": 0,
+                "result": null
+              },
+              {
+                "bit": 1,
+                "result": null
+              }
+            ],
+            "cleared": [],
+            "culprit": null,
+            "latest": 1
+          },
           "options": []
         },
         "expected_view_of_other": {
@@ -962,6 +1402,33 @@
             "8 🌙 🔥 🌊"
           ],
           "hint": "guess",
+          "archive": {
+            "files": [
+              {
+                "bit": 0,
+                "result": true
+              },
+              {
+                "bit": 1,
+                "result": false
+              },
+              {
+                "bit": 2,
+                "result": null
+              },
+              {
+                "bit": 0,
+                "result": null
+              },
+              {
+                "bit": 1,
+                "result": null
+              }
+            ],
+            "cleared": [],
+            "culprit": null,
+            "latest": 1
+          },
           "options": []
         },
         "images": [
@@ -1045,7 +1512,8 @@
               1,
               0,
               0
-            ]
+            ],
+            "lastAction": 2
           },
           "last": {
             "seat": 0,
@@ -1097,7 +1565,8 @@
               1,
               0,
               0
-            ]
+            ],
+            "lastAction": 10
           },
           "last": {
             "seat": 1,
@@ -1131,6 +1600,33 @@
             "8 🌙 🔥 🌊"
           ],
           "hint": "guess",
+          "archive": {
+            "files": [
+              {
+                "bit": 0,
+                "result": true
+              },
+              {
+                "bit": 1,
+                "result": false
+              },
+              {
+                "bit": 2,
+                "result": true
+              },
+              {
+                "bit": 0,
+                "result": null
+              },
+              {
+                "bit": 1,
+                "result": null
+              }
+            ],
+            "cleared": [],
+            "culprit": null,
+            "latest": 2
+          },
           "options": [
             {
               "label": "🔎 4",
@@ -1209,6 +1705,33 @@
             "8 🌙 🔥 🌊"
           ],
           "hint": "guess",
+          "archive": {
+            "files": [
+              {
+                "bit": 0,
+                "result": true
+              },
+              {
+                "bit": 1,
+                "result": false
+              },
+              {
+                "bit": 2,
+                "result": true
+              },
+              {
+                "bit": 0,
+                "result": null
+              },
+              {
+                "bit": 1,
+                "result": null
+              }
+            ],
+            "cleared": [],
+            "culprit": null,
+            "latest": 2
+          },
           "options": []
         },
         "expected_view_of_mover": {
@@ -1238,6 +1761,33 @@
             "8 🌙 🔥 🌊"
           ],
           "hint": "guess",
+          "archive": {
+            "files": [
+              {
+                "bit": 0,
+                "result": true
+              },
+              {
+                "bit": 1,
+                "result": false
+              },
+              {
+                "bit": 2,
+                "result": true
+              },
+              {
+                "bit": 0,
+                "result": null
+              },
+              {
+                "bit": 1,
+                "result": null
+              }
+            ],
+            "cleared": [],
+            "culprit": 5,
+            "latest": 10
+          },
           "options": []
         },
         "expected_view_of_other": {
@@ -1267,6 +1817,33 @@
             "8 🌙 🔥 🌊"
           ],
           "hint": "guess",
+          "archive": {
+            "files": [
+              {
+                "bit": 0,
+                "result": true
+              },
+              {
+                "bit": 1,
+                "result": false
+              },
+              {
+                "bit": 2,
+                "result": true
+              },
+              {
+                "bit": 0,
+                "result": null
+              },
+              {
+                "bit": 1,
+                "result": null
+              }
+            ],
+            "cleared": [],
+            "culprit": 5,
+            "latest": 10
+          },
           "options": []
         },
         "images": [
