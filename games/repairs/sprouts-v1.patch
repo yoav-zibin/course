@@ -212,7 +212,7 @@ diff -ruN --suppress-blank-empty old/server.js new/server.js
 
 diff -ruN --suppress-blank-empty old/translations.json new/translations.json
 --- old/translations.json	2026-12-03 09:19:29.877881077 +0000
-+++ new/translations.json	2026-12-03 09:19:29.883034744 +0000
++++ new/translations.json	2026-12-03 09:25:22.949767633 +0000
 @@ -3,7 +3,7 @@
      "display_name": "Sprouts",
      "short_description": "El clásico juego de topología con lápiz y papel de Conway y Paterson, jugado sobre una retícula: une dos puntos con una curva, haz brotar un punto nuevo sobre ella y sé el último en poder mover.",
@@ -351,7 +351,7 @@ diff -ruN --suppress-blank-empty old/translations.json new/translations.json
        "server_the_curve_would_cross_another_curve": "the curve would cross another curve",
 -      "board_draw": "Unentschieden"
 +      "board_draw": "Unentschieden",
-+      "join_only": "Tippe zum Verbinden auf einen umrandeten Punkt.",
++      "join_only": "Tippe auf ein umrandetes Ziel.",
 +      "loop_only": "Zeichne die angezeigte Schleife.",
 +      "join_or_loop": "Verbinde einen Punkt oder zeichne die Schleife.",
 +      "clear_spot": "Auswahl aufheben",
@@ -401,7 +401,7 @@ diff -ruN --suppress-blank-empty old/translations.json new/translations.json
        "server_the_curve_would_cross_another_curve": "the curve would cross another curve",
 -      "board_draw": "Empate"
 +      "board_draw": "Empate",
-+      "join_only": "Toque num ponto com contorno para o ligar.",
++      "join_only": "Toque num destino com contorno.",
 +      "loop_only": "Desenhe o laço apresentado.",
 +      "join_or_loop": "Ligue um ponto ou desenhe o laço.",
 +      "clear_spot": "Limpar seleção",
@@ -491,7 +491,7 @@ diff -ruN --suppress-blank-empty old/translations.json new/translations.json
 -      "moves_count": "चाल {count}",
 -      "select_first": "वक्र शुरू करने के लिए एक बिंदु चुनें।",
 -      "select_second": "जोड़ने के लिए एक बिंदु चुनें, या फंदा खींचें।",
-+      "select_first": "शुरू करने के लिए घेरे वाला बिंदु छुएँ।",
++      "select_first": "घेरे वाला बिंदु छुएँ।",
        "loop_button": "फंदा खींचें",
        "spot_aria": "बिंदु {point}, {count} जीवन बचे",
        "spot_dead": "बिंदु {point} मृत है",
@@ -501,7 +501,7 @@ diff -ruN --suppress-blank-empty old/translations.json new/translations.json
        "server_the_curve_would_cross_another_curve": "the curve would cross another curve",
 -      "board_draw": "बराबरी"
 +      "board_draw": "बराबरी",
-+      "join_only": "जोड़ने के लिए घेरे वाला बिंदु छुएँ।",
++      "join_only": "घेरे वाली मंज़िल छुएँ।",
 +      "loop_only": "दिखाया गया फंदा बनाएँ।",
 +      "join_or_loop": "बिंदु जोड़ें या फंदा बनाएँ।",
 +      "clear_spot": "चयन हटाएँ",
