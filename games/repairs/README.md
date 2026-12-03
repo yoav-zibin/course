@@ -3521,6 +3521,15 @@ the original four dates and the matching-set objective.
 [mystery-date-v1]: https://buildplay.fun/games/72b4ee31-7f7a-44a9-8537-304ec046b0de/versions/1
 [mystery-date-rules]: https://winning-moves.com/images/MysteryDate_rules.pdf
 
+### Mystery Date v3
+
+Export `ui_code` from [pinned v2][mystery-date-v2] to `ui.js` and apply
+[mystery-date-v2.patch](mystery-date-v2.patch) with `patch -p1`. The set
+markers are explicitly passive so keyboard, touch, and assistive technology
+offer the turn's game actions without decorative selection targets.
+
+[mystery-date-v2]: https://buildplay.fun/games/72b4ee31-7f7a-44a9-8537-304ec046b0de/versions/2
+
 ### Bagh-Chal v2
 
 Export [pinned v1][bagh-chal-v1] to `server.js`, `ui.js`, and
