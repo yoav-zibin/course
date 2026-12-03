@@ -1,6 +1,7 @@
 """Rebuild portable shogi boards with reserve drops and promotion choices."""
 import argparse
 import json
+import re
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 from build_archived_chess_family import TEXT as CHESS_TEXT
@@ -34,7 +35,24 @@ INSTRUCTIONS = (
 )
 
 
+def build_dai_shogi(package):
+    server = (PACKAGES / "dai_shogi_server.js").read_text(encoding="utf-8")
+    source = (PACKAGES / "dai_shogi_ui.js").read_text(encoding="utf-8")
+    promotions = json.loads(re.search(r"^const PROMOTE = (.+);$", server, re.MULTILINE)[1])
+    presentation = package["declarative_ui"]
+    words = json.dumps(presentation["strings"], ensure_ascii=False)
+    presentation["ui_code"] = (
+        f"const WORDS = {words};\n"
+        f"const PROMOTIONS = {json.dumps(promotions)};\n\n"
+        + source
+    )
+    package["server_code"] = server
+
+
 def build(kind, package, source):
+    if kind == "dai_shogi":
+        build_dai_shogi(package)
+        return
     columns, rows, names = GAMES[kind]
     unit = min(80, 570 // columns)
     width = max(460, columns * unit + 50)

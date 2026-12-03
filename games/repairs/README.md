@@ -5859,3 +5859,24 @@ placements and attacks, standings, reserves, and battle results. The written
 rules now specify the defender's bonus, ties, and casualties. When the
 computer has no preferred attack, it considers every legal placement
 before passing, even if all placements have negative heuristic scores.
+
+### Dai Shogi v2
+
+Export [pinned v1](https://buildplay.fun/games/feb7e6e8-6c87-4a3e-9494-38f4b1065f73/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `rules.txt` from
+`game_logic_rules`. Use the v1 authoring package's `unit_tests` for
+`examples.json`. Use LF endings, sorted two-space UTF-8 JSON and final
+newlines. Apply [dai-shogi-v1.patch](dai-shogi-v1.patch) with `patch -p1`.
+The authored server and UI sources are in `games/declarative`. Regenerate
+the checked-in package with `python3 tools/build_archived_shogi_games.py dai_shogi`.
+
+The [Shogizu reconstruction](https://www.jstage.jst.go.jp/article/jiiars/1/1/1_117/_article/-char/en)
+and [Eric Silverman's rules guide](https://drericsilverman.com/2020/04/13/dai-shogi-part-i-how-to-play/)
+document historical and modern reconstructions of the 15×15 game.
+BuildPlay keeps its 54 pieces per side, reserve drops, three-rank
+promotion zone, single-jump Lion and 40-ply cap. The repair centers taps
+and shows legal sources, capture squares, the acting seat, last move and
+result. Captured promotions return to their base type, promoted pieces
+cannot promote again, and the Drunk Elephant can step backward diagonally.
+A decisive result takes precedence over the move cap.
