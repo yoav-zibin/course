@@ -6184,3 +6184,24 @@ the first seat on all passes, compulsory suit and trump rules, and shared
 defender win when the contract fails. The updated table makes legal cards
 directly playable and shows contract progress, the last completed trick,
 and the winning side.
+
+### Maharajah and the Sepoys v2
+
+Export [pinned v1](https://buildplay.fun/games/46b4c2a9-da65-4f03-8aff-6e73bc395a9b/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`unit-tests.json` from the authoring package, `translations.json` without
+synthesized English, and `rules.txt` for the English rules. Keep JavaScript line
+endings and use sorted two-space UTF-8 JSON with final newlines. Apply
+[maharajah-and-the-sepoys-v1.patch](maharajah-and-the-sepoys-v1.patch) with
+`patch -p1` and retain the other import fields. Regenerate the checked-in
+package with `python3 tools/build_archived_chess_family.py maharajah_and_the_sepoys`.
+
+[BrainKing](https://brainking.com/en/GameRules?tp=21) and
+[Falkener's 1892 account](https://www.rarebooksocietyofindia.org/book_archive/196174216674_10152096483196675.pdf#page=247)
+describe the queen-or-knight Maharajah, checkmate, and pawns staying pawns.
+BuildPlay starts White's Maharajah on h1, allows Black to castle, and uses
+automatic draws. Repetition counts the position immediately after a double
+pawn move because White has no pawn that could capture en passant
+([FIDE article 9.2.3](https://handbook.fide.com/chapter/E012023)). The
+board shows legal actions, the active side, check, the previous move and
+the reason the match ended.
