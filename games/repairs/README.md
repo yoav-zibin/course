@@ -1344,3 +1344,19 @@ or the 400-move limit is reached.
 [Published v8](https://buildplay.fun/games/e7cb30e7-649f-4ea8-be24-5e45e1d71ecd/versions/8)
 · [Digital Ludeme Project's historical record](https://ludii.games/data.php?keyword=Turkey)
 · [Turkish Traditional Sports Federation tournament rules](https://shgm.gsb.gov.tr/Public/images/SGM/Federasyon/22116mangala.pdf#page=6)
+
+For Tidepool Atlas v4, use the [current source](../declarative/tidepool_atlas.json)
+or export the v3 authoring package pinned at
+`2b51928a-f21c-44eb-b47e-9faef2016dca`. Extract `ui.js` and
+`ui_instructions.txt` as text. Serialize the UI assets, boards, piece types,
+strings and viewport, plus the seven authored translations, as sorted
+two-space UTF-8 JSON using the field names as filenames. End each file with
+a newline and apply `tidepool-atlas-v3.patch` with `patch -p1`.
+
+The chart shows the current surveyor, flag, points and blank samples.
+Tile placement previews cover both habitats, and marked rings show how many
+edges match. Deep Vents keeps inspected faces private and marks the selected
+sample before drawing the second. The seven-survey, 2–4 player reef variant
+retains its scoring and optional Deep Vents rules.
+[Published v3](https://buildplay.fun/games/2b51928a-f21c-44eb-b47e-9faef2016dca/versions/3)
+· [Blue Orange's Dragomino rulebook](https://blueorangegames.eu/wp-content/uploads/2020/04/Dragomino-Rules-EN.pdf)
