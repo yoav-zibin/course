@@ -304,11 +304,11 @@
 +  "legal": {
 +    "action_outline": "ellipse",
 +    "color": "#ffffff06",
-+    "height": 54,
++    "height": 47,
      "shape": "rect",
 -    "text_color": "#203c34",
 -    "width": 24
-+    "width": 54
++    "width": 47
    }
  }
 --- a/rules.txt
@@ -658,7 +658,7 @@
 -    if(viewer===s.turn)status+=' (you)';
 +
 +function winningCells(view) {
-+  const cells = new Set();
++  const cells = new Uint8Array(view.cells.length);
 +  const last = view.lastCell;
 +  if (!view.over || view.winner < 0 || view.cells[last] !== view.winner) return cells;
 +  const row = Math.floor(last / SIZE);
@@ -674,7 +674,7 @@
 +        c += dc * sign;
 +      }
 +    }
-+    if (line.length >= 5) line.forEach(cell => cells.add(cell));
++    if (line.length >= 5) line.forEach(cell => { cells[cell] = 1; });
    }
 -  uiText(ctx.scene,'status',status,690,18,20,PALETTE.pale);
 -  if(viewer>=0)uiText(ctx.scene,'you_are','You are Player '+(viewer+1),690,44,16,PALETTE.gold);
@@ -748,8 +748,8 @@
 +        piece.type = 'legal';
 +        piece.aria_label = t('place', {cell: coordinate(cell)});
 +      } else {
-+        piece.type = (seat === 0 ? 'coral' : 'aqua') + (winners.has(cell) ? 'Win' : '');
-+        piece.aria_label = t(cell === last ? 'last_stone' : winners.has(cell) ? 'winning_stone' : 'stone',
++        piece.type = (seat === 0 ? 'coral' : 'aqua') + (winners[cell] ? 'Win' : '');
++        piece.aria_label = t(cell === last ? 'last_stone' : winners[cell] ? 'winning_stone' : 'stone',
 +          {side: side(seat), cell: coordinate(cell)});
 +      }
 +      scene.pieces.push(piece);
