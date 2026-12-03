@@ -74,7 +74,7 @@ INSTRUCTIONS = (
 
 
 def rebuild(kind, package, source):
-    if kind in {"agram", "brandeln", "german_whist", "kille_varmland", "mouche", "oh_hell", "polignac", "preference", "rook", "tute"}:
+    if kind in {"agram", "bid_euchre", "brandeln", "german_whist", "kille_varmland", "mouche", "oh_hell", "polignac", "preference", "rook", "tute"}:
         ui = package["declarative_ui"]
         authored_ui = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=kind != "mouche")
@@ -111,8 +111,6 @@ def rebuild(kind, package, source):
     elif kind in TAROT_GAMES:
         deck = [(suit, rank) for suit in range(4) for rank in ("7", "8", "9", "10", "J", "C", "Q", "K")]
         deck.extend((4, str(rank)) for rank in range(1, 23))
-    elif kind == "bid_euchre":
-        deck = [(suit, rank) for suit in range(4) for rank in range(9, 15)]
     elif kind == "pinochle":
         deck = [(suit, rank) for suit in range(4) for rank in ("9", "J", "Q", "K", "10", "A")]
     elif kind in STANDARD_INDEX | AUCTION_GAMES | CONTRACT_GAMES | CHOICE_GAMES | EXCHANGE_GAMES:

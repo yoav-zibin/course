@@ -5160,3 +5160,23 @@ describe the historical Alfil leap, compulsory opening moves, and stalemate
 as a loss. The patch keeps BuildPlay's published movement and starting
 position, rejects royal-king captures, centers square targets, and displays
 side to move, legal actions, checks, the last move, and the result.
+
+### Bid Euchre v2
+
+Export [pinned v1](https://buildplay.fun/games/991a0540-4850-4a21-a0af-f2b822cc7663/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Use sorted two-space UTF-8
+JSON with unescaped Unicode and a final newline on each file. Apply
+[bid-euchre-v1.patch](bid-euchre-v1.patch) with `patch -p1`.
+Rebuild the [authored package](../declarative/bid_euchre.json) from its
+[reducer](../declarative/bid_euchre_ui.js) with
+`python3 tools/build_archived_trick_games.py bid_euchre`.
+
+The single-deck partnership rules use the same bowers and follow-suit
+conventions as [Trickster Cards](https://www.trickstercards.com/home/help/bideuchre-basics.html)
+and [Pagat](https://www.pagat.com/euchre/bideuch.html). BuildPlay plays a
+single six-trick deal with suit-ranked bids, a forced final bid after three
+passes, and the opening lead to the high bidder's left. The board shows the
+standing bid, partnerships, legal cards, contract progress and the result.
+Computer players pass when their estimated bid cannot beat the standing bid.
+Equivalent bid objects are accepted in either property order.
