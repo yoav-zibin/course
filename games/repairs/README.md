@@ -24,6 +24,30 @@ staying, a showdown win, a tie for best hand and an all-fold draw.
 [guts-original]: https://github.com/yoav-zibin/course/blob/108b126/games/declarative/guts.json
 [guts-rules]: https://www.pagat.com/poker/variants/guts.html#three
 
+### Speed v3
+
+Export [pinned v2][speed-v2] as `server.js`, `ui.js`, `presentation.json`
+without `ui_code`, `rules.txt`, `ui_instructions.txt`, `tutorial.json` with
+`html` and `text`, and `translations.json` without English. Take
+`unit_tests.json` from the [original authored package][speed-original].
+Write sorted two-space UTF-8 JSON with final newlines. Apply
+[speed-v2.patch](speed-v2.patch) with `patch -p1`. Rebuild the
+[authored package](../declarative/speed.json) from the
+[reducer](../declarative/speed_ui.js) with
+`python3 tools/build_archived_fast_cards.py speed`.
+
+The [Ducale rules][speed-ducale] and [Pagat][speed-pagat] describe rank
+adjacency, five-card hands, face-down reserves and replenishing a blocked
+center. BuildPlay uses turns with up to three cards, automated draws and
+a 120-action limit. The table shows legal cards and piles, turn progress,
+passes and refreshes, and results. Exhausted side reserves are replenished
+by shuffling the buried center cards together while keeping both tops.
+
+[speed-v2]: https://buildplay.fun/games/2dae9817-7736-4184-b68a-831b98cae188/versions/2
+[speed-original]: https://github.com/yoav-zibin/course/blob/b89cac92e15b4064a7363457fda3ca4afa565c6f/games/declarative/speed.json
+[speed-ducale]: https://bk.jeux-ducale.fr/app/uploads/2022/06/cartes-a-jouer-Ducale-regle-jeu-speed-1-1.pdf
+[speed-pagat]: https://www.pagat.com/patience/spit.html#speed
+
 ### Phutball v2
 
 Export [pinned v1][phutball-v1] as `server.js`, `ui.js`, `presentation.json`

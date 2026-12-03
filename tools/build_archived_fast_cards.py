@@ -42,6 +42,32 @@ def rebuild(package, kind, reducer):
     }
 
 
+def rebuild_speed(package):
+    presentation = package["declarative_ui"]
+    strings = presentation["strings"]
+    reducer = (PACKAGES / "speed_ui.js").read_text(encoding="utf-8")
+    return {
+        "format": "buildplay-ui",
+        "version": 1,
+        "viewport": {"width": 400, "height": 365, "camera_enabled": False},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 400, "height": 365,
+             "color": "#233744", "line_color": "#445e66"},
+            {"id": "stage", "kind": "zone", "x": 8, "y": 97, "width": 384, "height": 149,
+             "color": "#2d4d4c", "line_color": "#557872"},
+        ],
+        "piece_types": {
+            "available": type_for(68, 78, "#86dbbc"),
+            "recent": type_for(68, 78, "#91b7db"),
+            "selected": type_for(68, 78, "#ffd885"),
+            "card_warm": type_for(58, 68, "#fcf0dd", font_size=28, text_color="#9f3b55"),
+            "card_cool": type_for(58, 68, "#fcf0dd", font_size=28, text_color="#293a4c"),
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + reducer,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=GAMES)
@@ -52,5 +78,7 @@ if __name__ == "__main__":
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        package["declarative_ui"] = rebuild(package, kind, source)
+        package["declarative_ui"] = (
+            rebuild_speed(package) if kind == "speed" else rebuild(package, kind, source)
+        )
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
