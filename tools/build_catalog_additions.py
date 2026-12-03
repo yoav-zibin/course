@@ -57,7 +57,10 @@ def schemas(kind):
         state.update(deck=array(word, 0, 20, unique=True), market=array(word, 0, 12, unique=True),
                      grid=array({'type': 'string', 'pattern': '^[A-Z]?$'}, 63, 63),
                      filled=array({'type': 'boolean'}, 7, 7), bonus=integer(0, 6),
-                     scores=array(integer(0, 100), 2, 3))
+                     scores=array(integer(0, 100), 2, 3),
+                     last=nullable(record(seat=integer(0, 2), slot=integer(-1, 6),
+                                          word={'type': 'string', 'pattern': '^([A-Z]{5})?$'},
+                                          points=integer(0, 14))))
         view = {key: value for key, value in state.items() if key != 'deck'}
         view['remaining'] = integer(0, 20)
         max_moves = 84
@@ -142,15 +145,19 @@ def presentation(kind, table, background):
         types['die'] = tile('dice', 44, 44, PAPER)
         mechanics, ui = ('ludo-layout',), 'ludo-ui'
     elif kind == 'junction_words':
-        width, height = 480, 568
-        boards = [board('main', 10, 70, 460, 332, color='#f0e4f8'),
-                  board('bank', 10, 422, 460, 146, color='#e2e9fd')]
-        # Labels are smaller than the slots to keep the letter cells readable.
+        width, height = 480, 637
+        boards = [board('main', 8, 88, 464, 324, color='#f0e4f8'),
+                  board('bank', 8, 462, 464, 175, color='#e2e9fd')]
         types = {name: tile('counter', w, h, color, contrast) for name, w, h, color, contrast in (
-            ('blank', 52, 34, '#fbf3f8', INK), ('placed', 52, 34, '#684f83', '#ffffff'),
-            ('marked', 52, 34, '#ffd274', INK), ('tag', 47, 20, '#e4ccf0', INK),
-            ('hot_tag', 47, 20, '#ffd274', INK), ('word', 130, 29, '#f6f8fd', INK),
-            ('choice', 130, 29, '#97dbc0', INK))}
+            ('blank', 65, 35, '#fbf3f8', INK), ('placed', 65, 35, '#684f83', '#ffffff'),
+            ('marked', 65, 35, '#ffe6ad', INK), ('matched', 65, 35, '#ffd274', INK),
+            ('recent', 65, 35, '#4c3268', '#ffffff'),
+            ('tag', 65, 35, '#e4ccf0', '#50425b'), ('filled_tag', 65, 35, '#684f83', '#ffffff'),
+            ('open_tag', 65, 35, '#196a56', '#ffffff'), ('hot_tag', 65, 35, '#ffd274', INK),
+            ('word', 143, 38, '#f6f8fd', INK), ('choice', 143, 38, '#196a56', '#ffffff'),
+            ('no_fit', 143, 38, '#dce1ee', '#505972'))}
+        for name in ('open_tag', 'hot_tag', 'choice'):
+            types[name]['action_outline'] = 'none'
         mechanics, ui = ('words-layout',), 'words-ui'
     else:
         width, height = 480, 393

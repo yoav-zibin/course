@@ -34,26 +34,29 @@ const game = {
     return result({
       deck, market: deck.splice(0, 12), grid: Array(63).fill(''),
       filled: slots.map(() => false), bonus: Math.floor(ctx.random() * slots.length),
-      scores: ctx.players.map(() => 0), turn: 0, winner: null,
+      scores: ctx.players.map(() => 0), turn: 0, winner: null, last: null,
     }, ctx);
   },
   applyMove(state, id, move, ctx) {
-    if (!canAct(state, id, ctx) || !legal(state).some(option => option.slot === move.slot && option.word === move.word)) {
+    if (!canAct(state, id, ctx) || !move ||
+        !legal(state).some(option => option.slot === move.slot && option.word === move.word)) {
       throw new InvalidMove('Illegal move');
     }
     const {slot, word} = move;
+    const earned = slot >= 0 ? points(state, slot) : 0;
     const next = {
       ...state, deck: state.deck.slice(), market: state.market.slice(),
       grid: state.grid.slice(), filled: state.filled.slice(), scores: state.scores.slice(),
+      last: {seat: state.turn, slot, word, points: earned},
     };
     if (slot >= 0) {
-      next.scores[state.turn] += points(state, slot);
+      next.scores[state.turn] += earned;
       slots[slot].forEach((cell, index) => { next.grid[cell] = word[index]; });
       next.filled[slot] = true;
       const index = next.market.indexOf(word);
       next.market.splice(index, 1, ...next.deck.splice(0, 1));
     } else {
-      // A blocked market rotates four words out without giving up a turn.
+      // A blocked market replaces up to four words without giving up a turn.
       // The finite bag guarantees that a completely blocked match can end.
       next.market.splice(0, Math.min(4, next.deck.length), ...next.deck.splice(0, 4));
     }

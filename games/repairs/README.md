@@ -3,6 +3,29 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Junction Words v2
+
+Export [pinned v1][junction-words-v1]. Write the server code and reducer to
+`server.js` and `ui.js`, the English rules and interface instructions to
+`rules.txt` and `ui_instructions.txt`, and the remaining presentation and
+seven authored translations to `presentation.json` and `translations.json`.
+Use the original [Junction Words package][junction-words-package] for
+`tutorial.json`, `images.json`, and `unit_tests.json`. Use sorted two-space
+UTF-8 JSON and one trailing newline in every file. Apply
+[junction-words-v1.patch](junction-words-v1.patch) with `patch -p1`.
+
+The board identifies playable lanes and words, previews points, and keeps the
+last placement or refresh visible through the turn change. The result names
+the winner or draw and explains how play ended. The two- and three-player
+BuildPlay rules use a shared English word market, seven five-letter lanes,
+crossing bonuses and an optional refresh when blocked. The
+[Hasbro Scrabble rules][junction-words-hasbro] document the related convention
+that new words must agree with letters already on the board.
+
+[junction-words-v1]: https://buildplay.fun/games/5fb5db54-129f-4020-963c-4340e5138a7e/versions/1
+[junction-words-package]: https://github.com/yoav-zibin/course/blob/592d3367bb7ea457fc1a79d6193687a6e6fb730b/games/declarative/junction_words.json
+[junction-words-hasbro]: https://www.hasbro.com/common/documents/dad2884b1c4311ddbd0b0800200c9a66/1A93F5AE19B9F369102938CC2275C388.pdf
+
 ### Cootie v2
 
 Export the [pinned v1 game][cootie-v1]. Write its rules engine, presentation
