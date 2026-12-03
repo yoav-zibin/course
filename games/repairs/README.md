@@ -5539,3 +5539,21 @@ The [Digital Ludeme Project reconstruction](https://ludii.games/details.php?keyw
 records a prescribed opening and subsequent rounds. The repair centers taps
 on the visible pits, names the active player, and shows the last start and
 landing pits and each seat's scoring gain, including the end-of-game sweep.
+
+### Crown and Anchor v2
+
+Export [pinned v1](https://buildplay.fun/games/0c6a571b-3060-4779-9844-4681e54323fc/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Use LF endings, sorted two-space UTF-8 JSON,
+and one trailing newline per file. Apply
+[crown-and-anchor-v1.patch](crown-and-anchor-v1.patch) with `patch -p1`.
+Regenerate the presentation with
+`python3 tools/build_archived_dice_games.py crown_and_anchor`.
+
+[Parker Brothers’ rule sheet](https://gamecatalog.org/rules/ParkerBrothers_AceyDucey_qu.pdf#page=4)
+and the [Western Australian rules](https://cits.wa.gov.au/docs/default-source/racing-gaming-and-liquor/gaming/rules-of-the-game/crown-and-anchor-rules.pdf)
+describe the six symbols, three dice, and how hits pay according to the
+number rolled. BuildPlay keeps its two-seat, eight-round virtual-points
+variant. The table names the current player, shows the stake and symbol
+choices together, identifies the previous wager, highlights matching dice,
+and shows the result with the correct final round.
