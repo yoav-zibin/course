@@ -3,6 +3,30 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Tabula v2
+
+Export [pinned v1][tabula-v1] as `server.js`, `ui.js`, `presentation.json`
+without `ui_code`, `rules.txt`, `ui_instructions.txt`, and `translations.json`
+without English. Use `unit_tests.json` from the original authored package.
+Write sorted two-space UTF-8 JSON and end each file with a newline. Apply
+[tabula-v1.patch](tabula-v1.patch) with `patch -p1`. Rebuild the
+[authored package](../declarative/tabula.json) from the
+[reducer](../declarative/tabula_ui.js) with
+`python3 tools/build_archived_race_games.py tabula`.
+
+BuildPlay uses pre-set fifteen-checker armies that race in opposite
+directions. Each die is spent once, captured checkers re-enter first,
+oversize bear-offs must use the farthest occupied point, and 360 actions
+end in a draw. [Masters Traditional Games][tabula-masters] and
+[Locus Ludi][tabula-locus] document reconstructions of the Roman game.
+The board wraps the track over four rows for wider touch targets, identifies
+legal steps and the active player, and reports the previous step, capture
+or pass and the final result.
+
+[tabula-v1]: https://buildplay.fun/games/5acddbf1-02ea-45c0-98c2-988cd6fecbd6/versions/1
+[tabula-masters]: https://www.mastersofgames.com/rules/tabula-rules.htm
+[tabula-locus]: https://locusludi.ch/wp-content/uploads/2020/05/Zenos-Tavli_ENG.pdf
+
 ### Quantum Tic-Tac-Toe v3
 
 Export [pinned v2][quantum-v2] as `server.js`, `ui.js`,

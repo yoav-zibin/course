@@ -8,6 +8,11 @@ GAMES = {"acey_deucey": 24, "nard": 24, "sugoroku": 24, "tabula": 24, "trictrac"
 
 
 def rebuild(kind, package, source):
+    if kind == "tabula":
+        ui = package["declarative_ui"]
+        tabula_source = (PACKAGES / "tabula_ui.js").read_text(encoding="utf-8")
+        ui["ui_code"] = f"const WORDS = {json.dumps(ui['strings'], ensure_ascii=False)};\n\n" + tabula_source
+        return
     points = GAMES[kind]
     bottom = 180 + 96 * (points // 12)
     height = bottom + 99
