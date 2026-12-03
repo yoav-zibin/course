@@ -3,6 +3,29 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Seega v9, export the [pinned v8 authoring package][seega-v8].
+Write the server and UI code and the UI instructions to `server.js`,
+`ui.js` and `ui_instructions.txt`. Serialize the rest of `declarative_ui`
+as `presentation.json`, the seven authored translations as
+`translations.json`, the existing examples and schemas as
+`unit_tests.json`, and the state visibility flag as
+`all_state_public.json`. Use sorted, two-space UTF-8 JSON and end each
+file with a newline. Apply `seega-v8.patch` with `patch -p1`.
+
+The larger grid identifies the active side, shows the pieces still to place,
+marks legal selections and destinations, and previews optional capture chains.
+The last turn and the reason for the result remain visible. Both seats see the
+same board, so pass-and-play can skip the handoff. The first player starts
+movement by entering the protected centre, or removes one enemy piece if
+unable to enter. A capture from that first move can continue with the same
+piece. Elimination wins. Two consecutive passes or 120 total turns end by
+piece count. [Quinta da Raza rule sheet][seega-rule-sheet] ·
+[Historical account and examples][seega-history]
+
+[seega-v8]: https://buildplay.fun/games/f6206e6c-a71b-4334-a979-6ae91a328906/versions/8
+[seega-rule-sheet]: https://quintadaraza.pt/wp-content/uploads/2024/11/Instructions-Seega-Game_EN.pdf#page=4
+[seega-history]: https://www.rarebooksocietyofindia.org/book_archive/196174216674_10152096483196675.pdf#page=84
+
 For Dragonimo v2, export the [pinned v1 authoring package][dragonimo-v1].
 Write its server code, UI code and UI instructions to `server.js`, `ui.js`
 and `ui_instructions.txt`. Serialize the declarative UI without `ui_code`,
